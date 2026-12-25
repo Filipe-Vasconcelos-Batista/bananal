@@ -15,18 +15,17 @@ const [mode = 'evolui', seed = '1', years = '30', a = 'sim', b = '4', c = '1'] =
 const w = new World(Number(seed)), end = Number(years) * YEAR, round = (v: number) => Math.round(v * 1000) / 1000;
 
 if (mode === 'prova') {
-  w.care = w.careMutates = false;
   for (let t = 0; t < end; t++) { w.step(); w.events.length = 0; }
   const none = w.creatures.map((x) => x.genome.slice()), some = none.map((g) => { const k = g.slice(); k[G.care] = Number(a); return k; });
   for (let i = 0; i < Number(b); i++) {
     // Metade das vezes trocam de lado, para a ordem não favorecer ninguém.
     const [l, r] = i % 2 ? [some, none] : [none, some];
-    const n = duel(l, r, 5000 + Number(seed) * 100 + i, Number(seed) * 91 + i, Number(c), undefined, (o) => { o.care = true; o.careMutates = false; });
+    const n = duel(l, r, 5000 + Number(seed) * 100 + i, Number(seed) * 91 + i, Number(c), undefined, (o) => { o.care = true; });
     const mine = n[i % 2 ? 0 : 1], all = n[0] + n[1];
     console.log(JSON.stringify({ seed: +seed, i, care: +a, mine, all, share: all ? round(mine / all) : null }));
   }
 } else {
-  w.care = a !== 'neutro';
+  w.care = a !== 'neutro'; w.careMutates = true;
   if (w.care && a !== 'sim') { const spawn = w.spawn.bind(w), v = Number(a); w.careMutates = false; w.spawn = (g, ...rest) => { g[G.care] = v; return spawn(g, ...rest); }; }
   /** Somas de uma janela de anos: dias, dias em que os três convivem, dias com caçadores, e as contagens. */
   const zero = () => ({ days: 0, all: 0, hunters: 0, swimmers: 0, pop: 0, hunt: 0, swim: 0, species: 0 });

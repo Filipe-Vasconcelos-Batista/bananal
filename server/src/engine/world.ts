@@ -85,9 +85,9 @@ export class World {
   weather: Weather = 'normal';
   /** Se podem aparecer parasitas novos. Desligada por omissão, porque falhou a validação do equilíbrio (ver README); não faz parte do estado guardado. */
   parasites = false;
-  /** Se cuidar das crias tem efeito, e se o gene do cuidado pode mudar. Separados para as experiências; não fazem parte do estado guardado. */
-  care = true;
-  careMutates = true;
+  /** Se cuidar das crias tem efeito, e se o gene do cuidado pode mudar. Separados para as experiências; quem abre a ilha é que decide, e não fazem parte do estado guardado. */
+  care = false;
+  careMutates = false;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;

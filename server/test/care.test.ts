@@ -8,6 +8,7 @@ import { World, type Creature } from '../src/engine/world.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const print = (w: World) => JSON.stringify(w.save());
+const caring = (w: World): World => { w.care = w.careMutates = true; return w; };
 /** Tira a um genoma o gene do cuidado: fica como se guardava antes de ele existir. */
 const old = (s: string): string => { const v = Array.from(decodeGenome(s)); v.splice(G.care, 1); return Buffer.from(Float32Array.from(v).buffer).toString('base64'); };
 const strict = (w: World) => print(w).replace(/"genome":"[^"]+"|"founder":"[^"]+"/g, '');
@@ -36,17 +37,17 @@ test('genomas antigos entram com o cuidado a 0 e o cérebro no sítio', () => {
   assert.ok(w.apply({ type: 'revive', id: 77, name: 'Musa perdida', genome: old(encodeGenome(g)) }));
 });
 test('uma ilha guardada antes do cuidado abre, e guardar a meio não muda o futuro', () => {
-  const s = JSON.parse(print(run(new World(11), 5000)));
+  const s = JSON.parse(print(run(caring(new World(11)), 5000)));
   for (const c of s.creatures) { const g = decodeGenome(c.genome); g[G.care] = 0; c.genome = old(encodeGenome(g)); }
   for (const x of s.species) { x.founder = old(x.founder); delete x.caring; }
   s.ways = s.ways.map((x: { genome: string } | null) => x && { ...x, genome: old(x.genome) });
-  const a = World.load(s); assert.ok(a.creatures.every((c) => c.genome[G.care] === 0));
+  const a = caring(World.load(s)); assert.ok(a.creatures.every((c) => c.genome[G.care] === 0));
   run(a, 6000); assert.ok(a.creatures.some((c) => c.genome[G.care]! > 0), 'o gene devia ter aparecido por mutação');
-  const b = World.load(JSON.parse(print(a)));
+  const b = caring(World.load(JSON.parse(print(a))));
   assert.equal(print(run(b, 4000)), print(run(a, 4000)));
 });
 test('enquanto o cuidado não tem efeito, o gene muda mas a história é a mesma', () => {
-  const off = new World(12), drift = new World(12); off.care = off.careMutates = drift.care = false;
+  const off = new World(12), drift = new World(12); drift.careMutates = true;
   run(off, 12000); run(drift, 12000);
   assert.ok(drift.creatures.some((c) => c.genome[G.care]! > 0)); assert.ok(off.creatures.every((c) => c.genome[G.care] === 0));
   assert.equal(strict(off), strict(drift));
@@ -80,6 +81,6 @@ test('a crónica conta uma vez por espécie, e as descendentes já não são not
   assert.equal(World.load(JSON.parse(print(w))).species.get(first.species)!.caring, true);
 });
 test('o painel diz quem dá e quem recebe', () => {
-  const { w, mother, kid } = pair(0.8); w.step();
+  const { w, mother, kid } = pair(0.8); w.care = true; w.step();
   assert.equal(w.inspect(mother.id)!.feeding, true); assert.equal(w.inspect(kid.id)!.fed, true); assert.equal(w.inspect(kid.id)!.feeding, false);
 });
