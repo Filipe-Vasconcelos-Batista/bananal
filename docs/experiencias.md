@@ -154,6 +154,24 @@ O controlo também não dá zero: vai-se um pouco atrás da fruta só por a come
 
 Fica por explicar porque é que um comportamento que evoluiu não dá vantagem nas provas. Uma prova dura um ano, com bichos de muitas linhagens misturadas, e pode medir outra coisa. Também não é memória: a idade média dos vivos anda por um décimo de ano, e quase ninguém vê a volta inteira. O que muda é o instinto, de geração em geração. A regra ficou só nas experiências.
 
+## Lembram-se de um lugar?
+
+**Se lhes derem com que, voltam mais a ele. Se isso os ajuda a viver, não sei.** Nas ilhas de sempre, um bicho que se afasta de uma boa árvore não tem maneira de saber para que lado ela ficou. Nesta experiência passa a sentir para que lado está o sítio da sua última refeição, e o cérebro faz disso o que quiser. Quem volta e não encontra nada esquece-o, porque a fruta acaba e as árvores morrem. No controlo a direção vem rodada, por um ângulo sorteado para cada bicho. Dez ilhas por braço, 10 anos, duas séries com sementes diferentes e critérios escritos antes: a [primeira](experiencias/2026-12-25-lugar.md) (711 a 720) e a [repetição](experiencias/2026-12-25-lugar-2.md) (731 a 740).
+
+| Sítio verdadeiro menos controlo (erro-padrão) | Primeira | Repetição |
+|---|---|---|
+| Descendentes que ficam às cópias sem o sentido | −7,9 pontos (2,8) | −6,5 pontos (3,5) |
+| Parte do caminho feita de volta ao sítio, de quem está longe | +8,1 pontos (3,6) | **+9,2 pontos** (3,8) |
+| Distância média ao sítio (não decide) | −6 (4) | −14 (3) |
+
+**Serve-lhes?** Não sei. A primeira série pedia também que as cópias sem o sentido ficassem abaixo de metade dos descendentes, e ficaram com 47,4% (2,5), que não chega. Na repetição só contava a diferença para o controlo, e ficou a 1,9 erros-padrão, quando eram precisos 2,3. As duas séries apontam para o mesmo lado, mas nenhuma cumpriu o critério que tinha.
+
+**Voltam mais?** Sim na repetição, a 2,44 erros-padrão. Na primeira tinha ficado em 2,23, logo abaixo do limite. Mesmo assim, quem já está longe da última refeição continua, em média, a afastar-se dela: afasta-se é menos.
+
+**Saber mal parece pior do que não saber.** No controlo da primeira série, quem perdia o sentido falso ficava com 55% dos descendentes (1,5). Na repetição foram 53% (2,0), que já não se distingue de metade.
+
+É o mesmo que se viu na migração: um sentido novo muda o que os bichos fazem, e não consigo mostrar que os faça viver melhor. Nada disto passa para as crias. A regra ficou só nas experiências.
+
 ## Alguém vive do que os outros deixam?
 
 Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
@@ -303,6 +321,7 @@ O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
 ./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
 ./dev.sh server node src/migrate.ts 651 15 certo 6 1 # semente, anos, sentidos (certo ou falso), provas, anos de cada uma; «junto» no fim larga-os também junto à fruta
+./dev.sh server node src/place.ts 711 10 certo normal 6 0.5 # semente, anos, sítio (certo ou falso), ilha (normal ou pomares), provas, anos de cada uma
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
