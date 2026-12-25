@@ -84,6 +84,6 @@ test('o fotograma tem o tamanho anunciado e diz quem está doente', () => {
   for (let i = 0; i < 1000; i++) w.step();
   w.creatures[2]!.plague = 1;
   const f = encodeFrame(w);
-  w.creatures.forEach((_, i) => assert.equal(f[12 + i * 23 + 15]! & 8, i === 2 ? 8 : 0));
-  assert.equal(f.length, 12 + f.readUInt16LE(8) * 23 + f.readUInt16LE(10) * 6);
+  w.creatures.forEach((_, i) => assert.equal(f[12 + i * 24 + 15]! & 8, i === 2 ? 8 : 0));
+  assert.equal(f.length, 12 + f.readUInt16LE(8) * 24 + f.readUInt16LE(10) * 6);
 });

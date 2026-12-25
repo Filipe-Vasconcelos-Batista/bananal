@@ -1,10 +1,13 @@
 /**
  * Aprender durante a vida compensa? Uma linha de JSON por ilha. Uso: learning [semente] [anos] [braço] [cópias] [anos da prova]
- *   braço: «certo» (cada um sente a opinião que tem da fruta à frente), «trocado» (metade dos bichos sente-a ao contrário, a vida
- *   toda: há sinal, com a mesma força, e não diz qual é a boa), «mudo» (o gene custa o mesmo e não se sente nada) ou «sem» (ilha de sempre)
+ *   braço: «certo» (cada um sente a opinião que tem da fruta à frente), «baralhado» (a cada refeição sorteia-se se a passa a sentir
+ *   certa ou ao contrário: há sinal, com a mesma força, e não diz qual é a boa), «mudo» (o gene custa o mesmo e não se sente nada) ou
+ *   «sem» (ilha de sempre). Há ainda «trocado», em que metade dos bichos a sente ao contrário a vida toda. Parecia um bom controlo e não
+ *   é: quem segue o sinal aposta a vida numa das cores, metade acerta, e os que acertam enchem a ilha.
  * No fim faz-se a prova direta: em cópias da ilha, metade dos bichos e das suas crias deixa de sentir o que aprende, e conta-se quem
  * deixa descendentes. Quem deixa de sentir paga o mesmo pelo gene. Faz-se de duas maneiras: ou sente sempre zero, como quem nasceu
  * agora («nada»), ou sente sempre o valor médio da ilha, seja a fruta qual for («média»).
+ * No braço «mudo» as duas metades são iguais, e a prova tem de dar metade para cada uma.
  */
 import { DAY, SEASON, YEAR } from './engine/config.ts';
 import { G } from './engine/genome.ts';
@@ -12,11 +15,11 @@ import { Rng } from './engine/rng.ts';
 import { wayOf, World, type Creature } from './engine/world.ts';
 
 const [seed = '831', years = '30', arm = 'certo', copies = '6', span = '0.5'] = process.argv.slice(2);
-if (!['certo', 'trocado', 'mudo', 'sem'].includes(arm)) throw new Error(`braço desconhecido: ${arm}`);
-/** Metade dos bichos calha sentir a opinião ao contrário. Quem é, sabe-se pelo número, e as crias tiram à sorte outra vez. */
-const wrongWay = (id: number): boolean => { let n = Math.imul(id ^ 0x9e3779b9, 0x85ebca6b); n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); return ((n ^ n >>> 13) & 1) === 1; };
+if (!['certo', 'baralhado', 'trocado', 'mudo', 'sem'].includes(arm)) throw new Error(`braço desconhecido: ${arm}`);
+/** Uma moeda ao ar por cada par de números, sempre com o mesmo resultado: não gasta a sorte da ilha. */
+const wrongWay = (id: number, meal = 0): boolean => { let n = Math.imul(id ^ Math.imul(meal, 0x27d4eb2f) ^ 0x9e3779b9, 0x85ebca6b); n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); return ((n ^ n >>> 13) & 1) === 1; };
 /** O que se sente neste braço em vez da opinião verdadeira. */
-const sham = arm === 'trocado' ? (c: Creature, v: number) => wrongWay(c.id) ? -v : v : arm === 'mudo' ? () => 0 : (_: Creature, v: number) => v;
+const sham = arm === 'baralhado' ? (c: Creature, v: number) => wrongWay(c.id, c.eaten + 1) ? -v : v : arm === 'trocado' ? (c: Creature, v: number) => wrongWay(c.id) ? -v : v : arm === 'mudo' ? () => 0 : (_: Creature, v: number) => v;
 let felt = 0, looks = 0;
 const w = new World(+seed), end = +years * YEAR, LATE = (+years - 10) * YEAR; if (arm !== 'sem') w.deceive();
 w.feel = (c, v) => { v = sham(c, v); if (w.tick > end - YEAR) { felt += v; looks++; } return v; };
@@ -56,7 +59,7 @@ function trials(still: number) {
   const all = Array.from({ length: +copies }, (_, k) => trial(k, still)), of = (f: (x: typeof all[number]) => number | null) => mean(all.map(f).filter((x) => x !== null));
   return { parte: of((x) => x.part), terra: of((x) => x.land), maSem: of((x) => x.ill[0]!), maCom: of((x) => x.ill[1]!), n: all.length };
 }
-const tested = w.creatures.length > 1 && (arm === 'certo' || arm === 'trocado');
+const tested = w.creatures.length > 1 && arm !== 'sem';
 console.log(JSON.stringify({
   seed: +seed, arm, gene: mean(late), geneTerra: mean(lateLand), aprendem: mean(most), caminho: path, trocas: flips, ger: w.maxGen, fim: w.creatures.length,
   pop: days.pop / days.n, convivem: days.all / days.n, cacadores: days.hunters / days.n, nadadores: days.swimmers / days.n, terrestres: days.landers / days.n,
