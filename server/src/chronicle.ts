@@ -29,7 +29,9 @@ export function narrate(e: WorldEvent): Entry | null {
   const turn = (...o: string[]): string => o[Math.floor(e.tick / YEAR) % o.length]!;
   switch (e.type) {
     case 'eva': return entry('O antepassado de todos', `Os ${d.vivos} bichos vivos hoje descendem todos, em linha direta, de ${d.nome}, um ${d.especie} que nasceu há ${years(+d.ha!)}. Todas as outras linhagens do seu tempo se perderam.`, 3);
-    case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo} na ilha. Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.`, 3, +d.id!);
+    case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo} na ilha. ${+(d.vezes ?? 1)! > 1
+      ? `${turn('O mar trouxe mais oito num tronco.', 'Chegaram outros oito, agarrados ao que resta de uma árvore.', 'Uma tempestade deixou mais oito na praia.')} É a ${d.vezes}.ª vez em dez anos: chegam, mas não têm conseguido ficar.`
+      : 'Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.'}`, 3, +d.id!);
     case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.
@@ -71,7 +73,7 @@ export function narrate(e: WorldEvent): Entry | null {
       `Ninguém passava pior do que ${d.nome}, um ${d.especie}. De manhã tinha doze bananas maduras à volta.`,
       `Durante a noite apareceram doze bananas maduras ao pé de ${d.nome}, um ${d.especie}, o mais esfomeado de todos. Não havia pegadas.`,
       `Este ano calhou a ${d.nome}, um ${d.especie}. Era quem mais precisava, e as doze bananas já vinham maduras.`,
-      `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 2, +d.id!);
+      `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 1, +d.id!);
     case 'princípio': return entry('No princípio', 'Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.', 3);
     default: return null;
   }

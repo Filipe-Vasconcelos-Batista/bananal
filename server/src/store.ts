@@ -27,6 +27,8 @@ export class Store {
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
     // Ilhas criadas antes desta medida ganham a coluna, vazia no passado.
     if (!(this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).some((c) => c.name === 'skill')) this.db.exec('ALTER TABLE stats ADD COLUMN skill INTEGER');
+    // O Natal vem todos os anos e chegou a encher um terço das notícias importantes: passou a notícia pequena.
+    this.db.exec("UPDATE entries SET weight = 1 WHERE type = 'natal' AND weight > 1");
   }
   /** Carrega o último instante guardado e apaga o que foi escrito depois dele. */
   restore(): Snapshot | null {
@@ -97,6 +99,8 @@ export class Store {
     const best = (order: string) => this.db.prepare(`SELECT * FROM species WHERE died > ? AND died <= ? ORDER BY ${order} DESC, id LIMIT 1`).get(from, to) as SpeciesRow | undefined;
     return { longest: best('died - born'), largest: best('peak'), ended: (this.db.prepare('SELECT COUNT(*) n FROM species WHERE died > ? AND died <= ?').get(from, to) as { n: number }).n };
   }
+  /** Quantas entradas deste tipo falam disto desde então. */
+  told(type: string, word: string, since: number): number { return (this.db.prepare('SELECT COUNT(*) n FROM entries WHERE type = ? AND tick > ? AND instr(text, ?) > 0').get(type, since, word) as { n: number }).n; }
   lastOf(type: string): number | null { return (this.db.prepare('SELECT MAX(tick) t FROM entries WHERE type = ?').get(type) as { t: number | null }).t; }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
   private filmCount = 0;

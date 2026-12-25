@@ -212,6 +212,7 @@ function drain(): void {
     // O antepassado pode já estar extinto, mas a história lembra-se dele.
     if (e.type === 'espécie' && e.data.pai && !e.data.paiNome && !String(e.data.nome).includes(' redivivus')) e.data.paiNome = store.speciesById(+e.data.pai)?.name ?? null;
     if (e.type === 'espécie') e.data.outra = store.lastNamed(String(e.data.nome), +e.data.id!);
+    if (e.type === 'jangada') e.data.vezes = store.told('jangada', String(e.data.modo), e.tick - 10 * YEAR) + 1;
     store.track(e);
     if (e.type === 'ano' && +e.data.ano! % 100 === 0) century(+e.data.ano!);
     const n = narrate(e);
