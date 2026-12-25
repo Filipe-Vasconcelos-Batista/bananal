@@ -1,0 +1,19 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { api, send } from '../net';
+interface Info { nome: string; quando: string; bichos: number; especies: number }
+const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>(), list = ref<Info[]>([]), now = ref(''), name = ref(''), failed = ref(false);
+onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });
+// Ao mudar de ilha a página recarrega sozinha, quando o servidor confirma.
+const go = (nome: string) => { send({ t: 'ilha', nome }); box.value!.close(); };
+</script>
+<template>
+  <dialog ref="box" aria-labelledby="ilhas" @close="emit('close')" @click.self="box!.close()">
+    <h2 id="ilhas">Ilhas</h2>
+    <p>Só uma vive de cada vez. As outras ficam paradas no tempo até lá voltares.</p>
+    <p v-if="failed">Não consegui ler a lista.</p>
+    <ul><li v-for="i in list" :key="i.nome"><button :disabled="i.nome === now" @click="go(i.nome)"><b>{{ i.nome }}</b><span>{{ i.nome === now ? 'Estás aqui' : `${i.quando}, ${i.bichos} bichos` }}</span></button></li></ul>
+    <form @submit.prevent="name.trim() && go(name)"><label for="nova">Criar ou abrir pelo nome</label><p class="quiet">O nome é a semente: o mesmo nome dá sempre o mesmo ponto de partida.</p><div><input id="nova" v-model="name" maxlength="40" autocomplete="off" /><button class="solid">Ir</button></div></form>
+    <button class="plain" @click="box!.close()">Fechar</button>
+  </dialog>
+</template>

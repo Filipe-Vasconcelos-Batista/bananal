@@ -22,7 +22,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `VELOCIDADE` | `4` | Velocidade ao arrancar: `0`, `1`, `4`, `16` ou `64` |
 | `PORTA` | `8765` | Porta local |
 
-Exemplo: `ILHA=madeira docker compose up -d`. A ilha anterior fica guardada.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
@@ -31,6 +31,7 @@ Exemplo: `ILHA=madeira docker compose up -d`. A ilha anterior fica guardada.
 - **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
 - **Experimentar um cérebro**: arrasta uma banana, carne ou um bicho grande à volta de uma cópia do bicho e vê por onde iria. Na ilha nada muda.
 - **Pôr duas espécies em duelo**: 60 de cada lado, em três ilhas novas, durante um ano. Também com espécies extintas.
+- **Ter várias ilhas**: cria-as pelo nome e volta a qualquer uma quando quiseres.
 - **Levar um bicho para outra ilha**: guarda-lhe o passaporte num ficheiro e abre-o na outra, ou envia-o a um amigo que também tenha um Bananal.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.

@@ -7,6 +7,7 @@ import { WebSocketServer, type WebSocket } from 'ws';
 import { dateOf, narrate } from './chronicle.ts';
 import { DAY, H, TH, TILE, TW, W, YEAR } from './engine/config.ts';
 import { decodeGenome, encodeGenome, G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
+import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { World, type Command } from './engine/world.ts';
 import { encodeFilm, encodeFrame } from './frame.ts';
@@ -15,17 +16,26 @@ import { STAT_EVERY, Store } from './store.ts';
 
 const env = process.env;
 const PORT = Number(env.PORT ?? 8000), DATA = env.DATA_DIR ?? '/data', WEB = env.WEB_DIR ?? '/app/web';
-const ISLAND = (env.ILHA ?? 'natal-2026').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40);
 const HOSTS = new Set((env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1').split(',').map((h) => h.trim()));
 const SPEEDS = [0, 1, 4, 16, 64];
 
 mkdirSync(DATA, { recursive: true });
-const store = new Store(join(DATA, `${ISLAND}.db`));
-const saved = store.restore();
-const world = saved ? World.load(saved) : new World(hashSeed(ISLAND));
+const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
+let store!: Store, world!: World;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
-if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
-console.log(`Ilha "${ISLAND}": ${saved ? `retomada no ${dateOf(world.tick)}` : 'criada agora'}, ${world.creatures.length} habitantes.`);
+function openIsland(name: string): void {
+  // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
+  const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), nextWorld = saved ? World.load(saved) : new World(hashSeed(name));
+  if (store) { keep(); store.close(); }
+  store = next; world = nextWorld; islands.open(name);
+  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
+  drain(); keep();
+  console.log(`Ilha "${name}": ${saved ? `retomada no ${dateOf(world.tick)}` : 'criada agora'}, ${world.creatures.length} habitantes.`);
+}
+function keep(): void {
+  store.save(world.save());
+  islands.note({ nome: islands.current, quando: dateOf(world.tick), bichos: world.creatures.length, especies: [...world.species.values()].filter((s) => s.recognised).length, visto: Date.now() });
+}
 
 // ---------- HTTP ----------
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
@@ -52,10 +62,11 @@ const server = createServer(async (req, res) => {
       });
       return json({ total: store.speciesTotal(), rows });
     }
+    if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
-      return json({ ilha: ISLAND, now, from, to, entries: store.between((from - 1) * YEAR, to * YEAR + 1).map((e) => {
+      return json({ ilha: islands.current, now, from, to, entries: store.between((from - 1) * YEAR, to * YEAR + 1).map((e) => {
         // O balanço escreve-se no primeiro instante do ano seguinte, mas pertence ao ano que fecha.
         const closing = e.type === 'ano'; return { ...e, year: Math.floor(e.tick / YEAR) + (closing ? 0 : 1), date: closing ? 'fim do ano' : dateOf(e.tick) };
       }).filter((e) => e.year >= from && e.year <= to) });
@@ -93,14 +104,15 @@ function join_(ws: WebSocket): void {
   ws.on('close', () => clients.delete(c));
   ws.on('error', () => clients.delete(c));
   ws.on('message', (raw) => { try { handle(c, JSON.parse(raw.toString())); } catch { /* mensagem inválida: ignora-se */ } });
-  send(c, {
-    t: 'ola', ilha: ISLAND, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
-    elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
-    fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
-  });
+  send(c, hello());
   send(c, status());
   if (match) send(c, match);
 }
+const hello = () => ({
+    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
+    elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
+    fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
+  });
 // ---------- duelos ----------
 interface Side { id: number; name: string }
 interface Match { t: 'duelo'; a: Side; b: Side; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
@@ -130,6 +142,16 @@ function handle(c: Client, m: Record<string, unknown>): void {
   if (c.tokens < 1) return;
   c.tokens--;
   if (m.t === 'duelo' && Number.isInteger(m.a) && Number.isInteger(m.b)) { startDuel(c, m.a as number, m.b as number); return; }
+  if (m.t === 'ilha' && typeof m.nome === 'string') {
+    const name = slug(m.nome);
+    if (name === islands.current) return;
+    if (!islands.canOpen(name)) { send(c, { t: 'aviso', texto: name ? 'Já há ilhas a mais.' : 'Esse nome não serve. Usa letras ou números.' }); return; }
+    if (match && !match.over) { send(c, { t: 'aviso', texto: 'Espera que o duelo acabe.' }); return; }
+    try { openIsland(name); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
+    match = null; owed = 0;
+    for (const o of clients) { o.follow = 0; o.trees = -1; }
+    broadcast(hello()); return;
+  }
   if (m.t === 'velocidade' && SPEEDS.includes(m.v as number)) { speed = m.v as number; broadcast(status()); return; }
   const inside = Number.isFinite(m.x) && Number.isFinite(m.y) && +m.x! >= 0 && +m.x! < W && +m.y! >= 0 && +m.y! < H;
   let cmd: Command | null = null;
@@ -150,7 +172,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
   if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : cmd.type === 'arrive' ? 'Não pôde entrar: o passaporte está estragado ou a ilha está cheia.' : 'Esse bicho já não está na ilha.' });
   drain();
   // Guarda já: em pausa o relógio não anda e o gesto do visitante perdia-se numa falha.
-  store.save(world.save());
+  keep();
 }
 const status = () => {
   const top = [...world.species.values()].filter((s) => s.recognised).sort((a, b) => b.count - a.count).slice(0, 12);
@@ -175,8 +197,7 @@ function drain(): void {
   world.events.length = 0;
 }
 const SAVE_MS = 60_000;
-drain();
-if (!saved) store.save(world.save());
+openIsland(islands.current);
 let owed = 0, last = performance.now(), loops = 0, tps = 0, counted = 0, countedAt = last, savedAt = last;
 const timer = setInterval(() => {
   const now = performance.now();
@@ -206,13 +227,13 @@ const timer = setInterval(() => {
     }
     if (loops % 12 === 0) broadcast(status());
   }
-  if (now - savedAt > SAVE_MS) { savedAt = now; store.save(world.save()); }
+  if (now - savedAt > SAVE_MS) { savedAt = now; keep(); }
 }, 40);
 
 server.listen(PORT, () => console.log(`Bananal à escuta na porta ${PORT}.`));
 for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => {
   clearInterval(timer);
-  store.save(world.save()); store.close();
+  keep(); store.close();
   console.log(`Ilha guardada no ${dateOf(world.tick)}.`);
   process.exit(0);
 });
