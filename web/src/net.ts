@@ -1,6 +1,6 @@
 import { reactive, shallowRef } from 'vue';
 
-export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; species: LiveSpecies[]; speciesTotal: number }
@@ -8,12 +8,14 @@ export interface Entry { id: number; tick: number; date: string; type: string; t
 export interface Bicho {
   id: number; name: string; baptised: boolean; species: string; speciesId: number; parent: number; parentAlive: boolean; gen: number; age: number; life: number;
   energy: number; health: number; kids: number; kills: number; eaten: number; genes: number[]; inputs: number[]; hidden: number[]; outputs: number[]; weights: number[]; range: number; fov: number; sight: number; r: number; vmax: number;
+  /** Se está agora a dar comida a uma cria, ou a recebê-la de quem a gerou. */
+  feeding: boolean; fed: boolean;
   /** Parasita que tem agora, e aquele de que se defende. */
   ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
 export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null }
-export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number }
+export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
 
 export interface Duel { a: { id: number; name: string }; b: { id: number; name: string }; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
@@ -28,12 +30,12 @@ export const live = { prev: null as Frame | null, cur: null as Frame | null, tre
 function decode(buf: ArrayBuffer): Frame {
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
   let o = 12;
-  for (let i = 0; i < n; i++, o += 20) {
+  for (let i = 0; i < n; i++, o += 21) {
     const f = v.getUint8(o + 15), id = v.getUint32(o, true);
     critters.set(id, {
       id, x: v.getUint16(o + 4, true) / 20, y: v.getUint16(o + 6, true) / 20, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
       hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
-      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true),
+      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true), care: v.getUint8(o + 20) / 255,
     });
   }
   const food = new Float32Array(nf * 4);

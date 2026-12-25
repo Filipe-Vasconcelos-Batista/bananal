@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { GENE, GENE_AT } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
 import BrainLab from './BrainLab.vue';
@@ -9,7 +10,6 @@ import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NI = 22, NH = 10, NO = 7;
 const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]! }; });
-const GENE = ['Tamanho', 'Velocidade', 'Visão', 'Campo de visão', 'Gosto por carne', 'Jeito para nadar', 'Investe nas crias', 'Taxa de mutação'];
 const yi = (i: number) => 9 + i * 14.2, yh = (h: number) => 24 + h * 30, yo = (o: number) => 50 + o * 40;
 /** Só as ligações que estão mesmo a pesar neste instante. */
 const links = computed(() => {
@@ -22,6 +22,7 @@ const doing = computed(() => {
   const b = bicho.value!, o = b.outputs, w: string[] = [];
   w.push(o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
+  if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
 });
 const age = computed(() => { const t = bicho.value!.age, d = Math.floor(t / 1200); return t < YEAR ? (d < 1 ? 'Nasceu hoje' : d === 1 ? 'Tem um dia' : `Tem ${d} dias`) : `Tem ${(t / YEAR).toFixed(1).replace('.', ',')} anos`; });
@@ -58,7 +59,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       </svg>
       <BrainLab :key="bicho.id" :b="bicho" />
       <h2>Corpo</h2>
-      <dl class="bars"><div v-for="(g, i) in GENE" :key="g"><dt>{{ g }}</dt><dd><i :style="{ width: pct(bicho.genes[i]!) }" /></dd></div></dl>
+      <dl class="bars"><template v-for="(g, i) in GENE" :key="g"><div v-if="GENE_AT[i] !== 10 || state.hello?.care"><dt>{{ g }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></template></dl>
     </template>
   </section>
 </template>
