@@ -20,7 +20,8 @@ export function ink(phase: number): RGB {
 /** Quanto é noite, de 0 a 1. É o contrário da luz do motor (`World.light`). */
 export const dark = (phase: number): number => 1 - clamp(0.65 - 0.75 * Math.cos(phase * TAU));
 const mean = (f: (phase: number) => number): number => { let s = 0; for (let i = 0; i < 96; i++) s += f(i / 96); return s / 96; };
-const MEAN_INK = [0, 1, 2].map((j) => mean((p) => ink(p)[j]!)) as RGB, MEAN_DARK = mean(dark);
+// Com o tempo a correr, os brilhos ficam sempre acesos: na média certa seriam nevoeiro, e por isso valem menos.
+const MEAN_INK = [0, 1, 2].map((j) => mean((p) => ink(p)[j]!)) as RGB, MEAN_DARK = mean(dark) * 0.3;
 
 /** A luz de agora. Segue a hora da ilha com suavidade e, quando o tempo corre depressa, fica parada na média de um dia. */
 export class Daylight {
