@@ -7,6 +7,7 @@ import Islands from './components/Islands.vue';
 import Film from './components/Film.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
 import { IslandSound } from './sound';
+import { scaleColor } from './draw';
 import { IslandMap } from './map';
 import { bicho, connect, follow, live, notify, send, state } from './net';
 
@@ -15,6 +16,9 @@ const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'
 const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira']];
 const WEATHER: Record<string, string> = { seca: 'seca', abundância: 'fartura', rigor: 'frio rigoroso', praga: 'praga' };
 const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanvasElement>(), species = ref(0), speed = computed(() => state.status?.speed ?? 1);
+const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'] } as const;
+const tint = ref<keyof typeof TINTS>('natural');
+watch(tint, (t) => { if (map) map.tint = t; });
 const film = ref(false), choosing = ref(false), sounding = ref(false);
 let sound: IslandSound | null = null;
 let map: IslandMap | null = null, ro: ResizeObserver | null = null, resume = 4;
@@ -74,6 +78,8 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
     <main>
       <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
       <div class="brand"><h1>Bananal</h1><p v-if="state.status && !film">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
+      <div v-if="!film" class="tint"><label>Colorir por <select v-model="tint"><option v-for="(t, k) in TINTS" :key="k" :value="k">{{ t[0] }}</option></select></label>
+        <p v-if="tint !== 'natural'"><span>{{ TINTS[tint][1] }}</span><i :style="{ background: `linear-gradient(90deg, ${scaleColor(0)}, ${scaleColor(1)})` }" /><span>{{ TINTS[tint][2] }}</span></p></div>
       <p v-if="!state.online" class="toast" role="status">A ligar à ilha…</p><p v-else-if="state.notice" class="toast" role="status">{{ state.notice }}</p>
       <Film v-if="film" @frame="(f) => { if (map) map.film = f; }" @season="(s) => { if (map) map.season = s; }" @close="film = false" />
       <div v-else class="controls">

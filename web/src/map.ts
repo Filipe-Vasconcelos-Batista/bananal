@@ -1,4 +1,4 @@
-import { drawCritter, bodyColor } from './draw';
+import { drawCritter, bodyColor, scaleColor } from './draw';
 import { live, type Critter, type Frame, type Hello } from './net';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -15,6 +15,8 @@ export class IslandMap {
   zoom = 1; x = 0; y = 0;
   followId = 0;
   highlight = 0;
+  /** Colorir por uma característica em vez da cor natural. */
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
@@ -138,8 +140,8 @@ export class IslandMap {
       }
       g.save(); g.translate(p.x, p.y);
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
-      g.rotate(p.a); g.globalAlpha = dim ? 0.18 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
-      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple);
+      g.rotate(p.a); g.globalAlpha = dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
+      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : scaleColor(c[this.tint]));
       if (FESTIVE && c.named) {
         const r = c.r; g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(r * 0.25, -r * 0.62); g.lineTo(r * 0.25, r * 0.62); g.lineTo(-r * 1.05, r * 0.25); g.closePath(); g.fill();
         g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();

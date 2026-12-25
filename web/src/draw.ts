@@ -2,9 +2,13 @@ import type { Look } from './net';
 
 export const bodyColor = (hue: number, light = 58): string => `hsl(${Math.round(hue * 360)} 72% ${light}%)`;
 
+/** Escala de uma só cor, clara para pouco e escura para muito; lê-se bem sobre o verde e o azul do mapa. */
+const LOW = [255, 246, 214], HIGH = [140, 8, 48];
+export const scaleColor = (v: number): string => `rgb(${LOW.map((a, i) => Math.round(a + (HIGH[i]! - a) * Math.max(0, Math.min(1, v)))).join(' ')})`;
+
 /** Desenha um bicho virado para a direita, com raio r, na origem. A forma conta o que ele é. */
-export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag = 0, biting = false, simple = false): void {
-  const fill = bodyColor(c.hue), dark = bodyColor(c.hue, 30), long = 1.12 + c.aqua * 0.35, wide = 0.92 - c.aqua * 0.2;
+export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag = 0, biting = false, simple = false, tint?: string): void {
+  const fill = tint ?? bodyColor(c.hue), dark = tint ? '#10213f' : bodyColor(c.hue, 30), long = 1.12 + c.aqua * 0.35, wide = 0.92 - c.aqua * 0.2;
   g.lineWidth = Math.max(0.8, r * 0.13); g.strokeStyle = '#10213f'; g.fillStyle = dark;
   // Cauda: leque nos nadadores, ponta nos terrestres
   g.beginPath();
@@ -24,7 +28,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
     g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();
   }
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.fillStyle = fill; g.fill();
-  if (!simple) {
+  if (!simple && !tint) {
     g.save(); g.clip(); g.fillStyle = dark; g.globalAlpha = 0.55;
     if (c.pattern > 0.66) for (let i = -2; i <= 0; i++) { g.fillRect(i * r * 0.46, -r, r * 0.2, r * 2); }
     else if (c.pattern > 0.33) for (const [x, y] of [[-0.6, -0.35], [-0.2, 0.32], [-0.75, 0.3], [0.05, -0.42]] as const) { g.beginPath(); g.arc(x * r, y * r, r * 0.17, 0, 7); g.fill(); }
