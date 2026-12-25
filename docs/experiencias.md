@@ -25,7 +25,26 @@ A mesma ilha segue dois caminhos a partir do ano 10: num fica como está, no out
 | Espécies com nome, na ilha toda | 6,8 | 10,1 |
 | Espécies que vivem nos dois lados | 3,4 | **0,1** |
 
-A diferença principal é de 30 pontos (erro-padrão 4,7) e apareceu nas 12 ilhas. Separar chega para criar espécies: em vinte anos, os dois lados quase deixaram de ter alguma em comum. O que isto **não** mostra é que cada lado se tenha adaptado ao sítio onde ficou, porque o acaso, sozinho, também afasta quem não se cruza.
+A diferença principal é de 30 pontos (erro-padrão 4,7) e apareceu nas 12 ilhas. Separar chega para criar espécies: em vinte anos, os dois lados quase deixaram de ter alguma em comum. O que isto **não** mostra é que cada lado se tenha adaptado ao sítio onde ficou, porque o acaso, sozinho, também afasta quem não se cruza. A pergunta seguinte trata disso.
+
+## Depois de separados, joga-se melhor em casa?
+
+Um pouco, sim. É a pergunta que a parede deixou por responder: os dois lados ficam diferentes por acaso, ou cada um se adapta ao sítio onde ficou? Dez ilhas (sementes 481 a 490) vivem 10 anos juntas e 20 com a parede. Depois, bichos dos dois lados são largados em partes iguais em cada um dos lados, quatro vezes, e vê-se um ano mais tarde quem lá deixou mais descendentes. Se cada um joga melhor em casa, os do oeste têm maior parte no oeste do que no leste.
+
+A vantagem em casa foi de **11 pontos** (erro-padrão 4,2; o critério pedia dois erros-padrão), e apareceu em 7 ilhas de 10. Separar, portanto, não produz só diferenças ao acaso.
+
+## Um lado frio e outro quente mudam os bichos?
+
+**Mudam o tamanho.** No oeste frio um corpo pequeno gasta mais energia, e no leste quente é um corpo grande que gasta mais. A diferença cresce até às pontas da ilha, onde a despesa de um corpo no extremo muda 60%. Ninguém é obrigado a nada: os dois lados continuam ligados e a evolução faz o que fizer. As mesmas dez ilhas vivem 10 anos sem clima e depois 20 com ele ou sem ele:
+
+| | Oeste (frio) | Leste (quente) | Oeste menos leste |
+|---|---|---|---|
+| Tamanho médio, com clima | 0,53 | 0,41 | +0,12 |
+| Tamanho médio, sem clima | 0,45 | 0,46 | 0,00 |
+
+A diferença entre as duas linhas é de **+0,12** (erro-padrão 0,02, quase seis vezes maior do que o erro) e tem o mesmo sentido nas dez ilhas. É a regra de Bergmann, que se vê em muitos animais de sangue quente. Aqui o preço do tamanho foi posto por mim; o que não estava escrito é que os bichos lhe respondessem a tempo, sem parede e misturando-se à vontade.
+
+**E o clima aumenta a vantagem de jogar em casa?** Fica por dizer. Com parede e clima a vantagem foi de 21 pontos, em vez de 11, mas a diferença ficou a 2,28 erros-padrão e o limite escrito antes era 2,3. Falhou por muito pouco, e falhou.
 
 ## Uma catástrofe abre espaço a algo novo?
 
@@ -100,6 +119,30 @@ Os caçadores contam: sem eles ficam mais 12,7 descendentes por chegada (erro-pa
 
 O que isto **não** mostra: o que aconteceria noutra ilha ou noutro ano, porque as dez chegadas partem todas do mesmo dia. E tirar os caçadores também deixa mais espaço e comida, não só mais segurança.
 
+## Usam os dez neurónios que têm?
+
+Quase não. Todos os cérebros têm dez neurónios no meio, e antes de os deixar crescer quis saber se estes chegam a ser precisos. Numa cópia da ilha viva, do ano 133, calo um neurónio de cada vez: em vez do que calculava, dá sempre o valor médio que tinha. Ponho esses bichos contra os mesmos bichos intactos, em 10 provas de meio ano. Um neurónio faz falta se a parte dos calados ficar abaixo de 50% por mais de 2,8 erros-padrão, porque são dez perguntas de uma vez.
+
+| Neurónio calado | Parte que fica para os calados (erro-padrão) |
+|---|---|
+| 5 | 23% (2) |
+| 1 | 30% (3) |
+| 8 | 33% (4) |
+| 4 | 37% (3) |
+| 7 | 37% (4) |
+| 9 | 40% (4) |
+| 3 | 39% (4), à justa abaixo do critério |
+| 0 | 50% (4) |
+| 2 | 50% (4) |
+| 6 | 58% (4) |
+| Nenhum (controlo, 20 provas) | 48% (3) |
+| Os seis que fazem falta, todos ao mesmo tempo | **2%** (1) |
+| Os outros quatro (0, 2, 3 e 6), todos ao mesmo tempo | 42% (4) |
+
+Seis neurónios fazem falta de certeza, e sem eles não há bicho que se aguente. Os outros quatro, juntos, valem pouco ou nada: a perda ficou mesmo em cima do limite de dois erros-padrão, sem o passar. Há, portanto, espaço livre nos cérebros de hoje, e dar-lhes mais neurónios sem lhes dar problemas mais difíceis não parece prometedor.
+
+O que isto **não** mostra: que um cérebro maior nunca compense, nem o que se passa noutras ilhas. E os números dos neurónios só valem para as três espécies aparentadas que viviam nesse dia.
+
 ## Repetir
 
 ```sh
@@ -109,6 +152,8 @@ O que isto **não** mostra: o que aconteceria noutra ilha ou noutro ano, porque 
 ./dev.sh server node src/disaster.ts 441 10 20 # semente, anos antes e depois do corte
 ./dev.sh server node src/archipelago.ts 461 5 25 0.5 # semente, ilhas, anos, jangadas por ilha e por ano
 ./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
+./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
+./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6), provas, anos
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
