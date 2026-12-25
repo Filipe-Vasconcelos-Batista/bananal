@@ -1,6 +1,6 @@
 import { reactive, shallowRef } from 'vue';
 
-export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se há fruta de duas cores e uma faz mal */ taste?: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; /** nível do mar, nas ilhas em que se mexe */ sea?: number; species: LiveSpecies[]; speciesTotal: number }
@@ -12,14 +12,16 @@ export interface Bicho {
   feeding: boolean; fed: boolean;
   /** Fôlego que lhe resta, velocidade com ele cheio e vazio, e instantes que dura; nada nas ilhas em que correr não cansa. */
   breath: { left: number; fast: number; slow: number; lasts: number } | null;
+  /** O que aprendeu de cada cor de fruta, de −1 a 1, e a cor que agora é boa; nada nas ilhas em que toda a fruta é boa. */
+  taste: { likes: number[]; good: number } | null;
   /** Parasita que tem agora, e aquele de que se defende. */
   ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
 export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; polpa: number | null; casca: number | null; raiz: number | null;
   /** nas ilhas com clima ou com mar; vazias se não os têm, ou se faltavam bichos ou árvores para medir */ lados: number | null; pedacos: number | null; tamOeste: number | null; tamLeste: number | null; climaOeste: number | null; climaLeste: number | null }
-export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number; /** gene do fôlego, e o que lhe resta */ breath: number; wind: number }
-export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number; /** com flora, polpa de cada banana: 1 a 63, ou 0 se não for banana */ pulp?: Uint8Array }
+export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number; /** gene do fôlego, e o que lhe resta */ breath: number; wind: number; /** gene de aprender */ learn: number }
+export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number; /** com flora, polpa de cada banana: 1 a 63, ou 0 se não for banana */ pulp?: Uint8Array; /** 1 se a banana é vermelha */ red?: Uint8Array }
 
 export interface Duel { a: { id: number; name: string }; b: { id: number; name: string }; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
 export const state = reactive({
@@ -28,23 +30,23 @@ export const state = reactive({
 });
 export const bicho = shallowRef<Bicho | null>(null);
 /** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
-export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, os genes de cada árvore, em centésimos: quatro, ou seis se a ilha tiver clima e época */ treeGenes: null as number[] | null, treesRev: 0 };
+export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, os genes de cada árvore, em centésimos: quatro, ou seis se a ilha tiver clima e época */ treeGenes: null as number[] | null, /** cor da fruta de cada árvore, onde ela engana */ treeTints: null as number[] | null, treesRev: 0 };
 
 function decode(buf: ArrayBuffer): Frame {
   const grain = state.hello?.grain ?? 20;
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
   let o = 12;
-  for (let i = 0; i < n; i++, o += 23) {
+  for (let i = 0; i < n; i++, o += 24) {
     const f = v.getUint8(o + 15), id = v.getUint32(o, true);
     critters.set(id, {
       id, x: v.getUint16(o + 4, true) / grain, y: v.getUint16(o + 6, true) / grain, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
       hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
-      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true), care: v.getUint8(o + 20) / 255, breath: v.getUint8(o + 21) / 255, wind: v.getUint8(o + 22) / 255,
+      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true), care: v.getUint8(o + 20) / 255, breath: v.getUint8(o + 21) / 255, wind: v.getUint8(o + 22) / 255, learn: v.getUint8(o + 23) / 255,
     });
   }
-  const food = new Float32Array(nf * 4), pulp = new Uint8Array(nf);
-  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / grain; food[i * 4 + 1] = v.getUint16(o + 2, true) / grain; const kind = v.getUint8(o + 4); food[i * 4 + 2] = kind & 3; pulp[i] = kind >> 2; food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
-  return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf, pulp };
+  const food = new Float32Array(nf * 4), pulp = new Uint8Array(nf), red = new Uint8Array(nf);
+  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / grain; food[i * 4 + 1] = v.getUint16(o + 2, true) / grain; const kind = v.getUint8(o + 4); food[i * 4 + 2] = kind & 3 || 1; red[i] = kind & 3 ? 0 : 1; pulp[i] = kind >> 2; food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
+  return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf, pulp, red };
 }
 
 /** Junta páginas da crónica sem repetir nem perder o que chegou entretanto. */
@@ -77,7 +79,7 @@ export function connect(): void {
     const m = JSON.parse(data as string);
     if (m.t === 'estado') state.status = m;
     else if (m.t === 'ola') { if (state.hello && state.hello.ilha !== m.ilha) location.reload(); else state.hello = m; }
-    else if (m.t === 'arvores') { live.trees = m.arvores; live.treeGenes = m.adn; live.treesRev++; }
+    else if (m.t === 'arvores') { live.trees = m.arvores; live.treeGenes = m.adn; live.treeTints = m.cores; live.treesRev++; }
     else if (m.t === 'cronica') { mergeEntries([m.entry]); if (!state.paged && state.entries.length > 400) state.entries = state.entries.slice(0, 400); }
     else if (m.t === 'bicho' && m.id === state.followId) { if (m.bicho) bicho.value = m.bicho; else state.lost = true; }
     else if (m.t === 'duelo') state.duel = m;

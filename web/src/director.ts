@@ -8,7 +8,7 @@ export interface Card { id: number; name: string; species: string; why: string }
 /** O que se sabe da ilha neste instante. `now` é o relógio de quem vê, em milissegundos. */
 export interface Scene {
   now: number; frame: Frame; status: Status; bicho: Bicho | null; /** o bicho seguido já não existe */ lost: boolean;
-  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean;
+  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean;
 }
 export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'bicho';
 export interface Shot {
@@ -46,6 +46,8 @@ export function doing(b: Bicho): string {
 }
 
 // ---------- o que se pode dizer de um bicho ----------
+/** A opinião mais forte que tem sobre uma cor de fruta. */
+const lesson = (likes: number[]) => { const i = Math.abs(likes[1]!) > Math.abs(likes[0]!) ? 1 : 0; return `aprendeu que a fruta ${i ? 'vermelha' : 'amarela'} faz ${likes[i]! > 0 ? 'bem' : 'mal'}`; };
 const slow = (c: { s: Scene }) => c.s.status.speed <= 4;
 const TOPICS: Topic<Ctx>[] = [
   { key: 'idade', say: [aged((a) => `Tem ${a}.`), aged((a) => `Nasceu há ${a}.`), aged((a) => `Já viveu ${a}.`), aged((a) => `Leva ${a} de vida.`)] },
@@ -65,6 +67,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'energia', ok: (c) => slow(c) && (c.b.energy < (c.held ? 0.35 : 0.25) || c.b.energy > (c.held ? 0.78 : 0.88)), say: [({ b }) => b.energy < 0.4 ? `Está com fome: a energia vai em ${pct(b.energy)}.` : `Está saciado: a energia vai em ${pct(b.energy)}.`, ({ b }) => b.energy < 0.4 ? `Só lhe resta ${pct(b.energy)} da energia. Tem fome.` : `Tem a energia a ${pct(b.energy)}.`] },
   { key: 'saúde', ok: (c) => slow(c) && c.b.health > 0 && c.b.health < (c.held ? 0.9 : 0.75), say: [({ b }) => `A saúde vai em ${pct(b.health)}.`, ({ b }) => `Já não está inteiro: tem a saúde a ${pct(b.health)}.`] },
   { key: 'fôlego', ok: (c) => slow(c) && !!c.b.breath && c.b.breath.left < 0.05 && c.b.breath.slow < 0.75 * c.b.breath.fast, say: [() => 'Está esfalfado, e por isso corre mais devagar.', () => 'Ficou sem fôlego. Só o recupera se abrandar.'] },
+  { key: 'opinião', ok: ({ b }) => !!b.taste && Math.max(...b.taste.likes.map(Math.abs)) >= 0.5, say: [({ b }) => `Do que já comeu, ${lesson(b.taste!.likes)}.`, ({ b }) => `Ao longo da vida, ${lesson(b.taste!.likes)}.`] },
   { key: 'doença', ok: (c) => slow(c) && !!c.b.ill, say: [() => 'Está doente: tem um parasita que lhe rouba energia.', ({ b }) => `Está doente. O parasita que tem prefere a cor ${b.ill?.colour}.`] },
   { key: 'defesa', ok: ({ b }) => !b.ill && !!b.immune, say: [({ b }) => `Já venceu um parasita da cor ${b.immune?.colour}.`, () => 'Já esteve doente e sarou. Agora resiste a parasitas parecidos.'] },
   { key: 'água', ok: (c) => slow(c) && !!c.me && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },
@@ -114,7 +117,8 @@ const LAND: Topic<Scene>[] = [
 const GROVE: Topic<Scene>[] = [
   { key: 'árvores', say: [({ status: t }) => `Há ${num(t.trees)} bananeiras na ilha.`, ({ status: t }) => `Das ${num(t.trees)} bananeiras da ilha, é aqui que estão mais juntas.`] },
   { key: 'bananas', say: [({ frame: f }) => { const n = count(f, 1); return `Contam-se ${num(n)} bananas no chão da ilha.`; }], ok: ({ frame: f, status: t }) => t.speed <= 16 && count(f, 1) > 1 },
-  { key: 'fruta', say: FRUIT.map((r) => () => r) },
+  { key: 'fruta', ok: (s) => !s.taste, say: FRUIT.map((r) => () => r) },
+  { key: 'engano', ok: (s) => !!s.taste, say: ['Uma das duas cores de banana faz mal a quem a come. De tempos a tempos, trocam.', 'À nascença, nenhum bicho distingue a banana amarela da vermelha.', 'O que um bicho aprende sobre a fruta não passa para as crias.'].map((r) => () => r) },
 ];
 const TREES: Topic<Scene> = { key: 'restam', say: [({ status: t }) => `Há ${num(t.trees)} bananeiras de pé.`] };
 const count = (f: Frame, kind: number) => { let n = 0; for (let i = 0; i < f.nf; i++) if (f.food[i * 4 + 2] === kind) n++; return n; };

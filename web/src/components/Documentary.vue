@@ -37,7 +37,7 @@ function step(now: number): void {
   const frame = live.cur, status = state.status; if (!frame || !status) return;
   if (now - asked > 6000) { asked = now; api<Scene['notables']>('notaveis').then((n) => { notables = n; }, () => { /* tenta outra vez a seguir */ }); }
   const was = director.shot;
-  director.step({ now, frame, status, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet });
+  director.step({ now, frame, status, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: state.hello?.taste });
   const t = director.shot!, c = director.caption, o = caption.value;
   if (t !== was) { shot.value = t.n; if (t.id !== state.followId) follow(t.id); }
   if (c?.key !== o?.key || c?.text !== o?.text || c?.title !== o?.title || c?.sub !== o?.sub) caption.value = c;

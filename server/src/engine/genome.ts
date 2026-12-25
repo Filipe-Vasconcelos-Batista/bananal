@@ -2,11 +2,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'aprende'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, learn: 12 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado e o fôlego vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego e o aprender vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -114,15 +114,16 @@ export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut
   if (hiddenOut) hiddenOut.set(hidden);
 }
 
-/** Quem tem o fôlego exatamente a meio guarda-se sem ele, como antes de o gene existir: sem essa regra, o que se escreve é igual, letra a letra. */
+/** Quem não aprende guarda-se sem esse gene, e se também tem o fôlego exatamente a meio, sem os dois, como antes de existirem: sem essas regras, o que se escreve é igual, letra a letra. */
 export function encodeGenome(g: Genome): string {
-  const v = g[G.breath] === MIDDLE ? Float32Array.from([...g.subarray(0, G.breath), ...g.subarray(NG)]) : g;
+  const body = g[G.learn] ? NG : g[G.breath] === MIDDLE ? G.breath : G.learn;
+  const v = body < NG ? Float32Array.from([...g.subarray(0, body), ...g.subarray(NG)]) : g;
   return Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64');
 }
-/** Também lê genomas de antes do fôlego, com menos um número, e de antes do cuidado, com menos dois: entram com o fôlego a meio e o cuidado a 0. */
+/** Também lê genomas de antes de aprender, do fôlego e do cuidado, com menos um, dois ou três números: entram com o fôlego a meio e o resto a 0. */
 export function decodeGenome(s: string): Genome {
   const b = Buffer.from(s, 'base64'), missing = GENOME_LEN - b.length / 4;
-  if (missing !== 0 && missing !== 1 && missing !== 2) throw new Error('genoma com tamanho errado');
+  if (![0, 1, 2, 3].includes(missing)) throw new Error('genoma com tamanho errado');
   const raw = new Float32Array(new Uint8Array(b).buffer);
   if (!missing) return raw;
   const g = new Float32Array(GENOME_LEN), body = NG - missing;

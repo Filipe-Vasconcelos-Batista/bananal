@@ -46,7 +46,7 @@ test('sem a regra, o gene muda mas a história é a mesma, e guarda-se como dant
   const strict = (w: World) => print(w).replace(/"genome":"[^"]+"|"founder":"[^"]+"/g, '');
   assert.ok(drift.creatures.some((c) => c.genome[G.breath] !== MIDDLE)); assert.equal(strict(off), strict(drift));
   assert.doesNotMatch(print(off), /"wind"|"breath"|"gait"/);
-  for (const c of off.save().creatures) assert.equal(Buffer.from(c.genome, 'base64').length, (GENOME_LEN - 1) * 4);
+  for (const c of off.save().creatures) assert.equal(Buffer.from(c.genome, 'base64').length, (GENOME_LEN - 2) * 4);
   const g = randomGenome(new Rng(1)), h = g.slice(); h[G.breath] = 1; assert.equal(distance(g, h), 0);
 });
 test('genomas de antes do fôlego, e de antes do cuidado, entram com o cérebro no sítio', () => {
@@ -54,7 +54,7 @@ test('genomas de antes do fôlego, e de antes do cuidado, entram com o cérebro 
   g[G.care] = 0; assert.equal(g[G.breath], MIDDLE);
   const before = [...all.slice(0, G.breath), ...all.slice(NG)], older = [...all.slice(0, G.care), ...all.slice(NG)];
   for (const s of [pack(before), pack(older), pack(all), encodeGenome(g)]) assert.deepEqual(decodeGenome(s), g);
-  const k = g.slice(); k[G.breath] = 0.7; assert.deepEqual(decodeGenome(encodeGenome(k)), k); assert.throws(() => decodeGenome(pack(all.slice(3))));
+  const k = g.slice(); k[G.breath] = 0.7; assert.deepEqual(decodeGenome(encodeGenome(k)), k); assert.throws(() => decodeGenome(pack(all.slice(4))));
   const inp = new Float64Array(22).fill(0.3), a = new Float32Array(7), b = new Float32Array(7); think(g, inp, a); think(decodeGenome(pack(older)), inp, b); assert.deepEqual(a, b);
 });
 test('a regra e o fôlego de cada um guardam-se, e guardar ou observar a meio não muda o futuro', () => {
