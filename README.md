@@ -110,6 +110,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
 | Se reconhecerem a família, poupam-na? | Não se viu, nem o cuidado com as crias vingou por isso |
 | Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
+| Um mar que sobe e desce faz espécies novas? | Não sei. Enquanto a terra está partida os dois lados afastam-se muito, mas cinco anos depois de se juntar já não se nota |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -134,6 +135,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O cuidado com as crias** (desligado por omissão). Um gene à parte, que começa a 0 em todos e só aparece por mutação. Quem o tem passa energia à própria cria enquanto ela é nova, está perto e tem mais fome do que quem a gerou; chegam-lhe nove décimos do que se dá, e a energia nunca se cria. Ninguém é premiado por cuidar. **Não vi o cuidado evoluir para além do acaso**: ao fim de 30 anos, em 45 ilhas, o gene valia em média 0,18, e 0,21 nas mesmas ilhas quando não fazia nada. O equilíbrio cumpriu o limite que fixei, mas por pouco, e quando obriguei todos a cuidar os três modos de vida conviveram menos tempo. Sem ganho à vista e com essa dúvida, só existe se ligares `CUIDADO`. Desligado, a ilha vive exatamente a mesma história que vivia antes.
 
 **O ADN das bananeiras** (só nas ilhas que nascem com ele, ou com `FLORA=1`). Cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
+
+**O mar que sobe e desce** (só nas ilhas que nascem com ele). Uma volta inteira demora 40 anos. O mar sobe devagar até cobrir as passagens mais baixas e deixar dois pedaços grandes de terra, fica cerca de onze anos em cima e volta a descer. A costa muda uma vez por estação. As bananeiras que ficam debaixo de água morrem e a fruta perde-se; os bichos têm de se arranjar, e quem não nada anda mais devagar na água e gasta mais. Pelo menos 55% da terra fica sempre seca. A crónica conta quando a terra se parte e quando se volta a juntar. São raros os terrenos que se partem assim, por isso uma ilha destas tem quase sempre um terreno diferente do que teria, com o mesmo nome, se o mar estivesse parado. O mar separa mesmo os dois lados, mas a diferença desfaz-se em cerca de cinco anos depois de a terra se juntar. Se faz mais ou menos espécies, ou se faz mal ao equilíbrio, ainda não sei. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

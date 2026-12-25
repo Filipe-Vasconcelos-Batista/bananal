@@ -192,6 +192,44 @@ Não desceu nada que se distinga do acaso, mas a incerteza é muito maior do que
 
 O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só percebe a planta mais próxima e come tudo aquilo em que toca, por isso escolhe pouco, e 20 anos são poucas gerações de árvores. Também não estudei o sentido contrário, se os bichos mudam por causa dos frutos: para isso era preciso outra experiência.
 
+## O mar que sobe e desce faz espécies novas?
+
+**Não sei, e se faz alguma coisa parece ser o contrário.** A parede da segunda experiência foi desenhada por mim, e a natureza faz as suas com o mar. Aqui ele sobe durante anos, parte a ilha em dois pedaços grandes e volta a descer, num ciclo de 40 anos. Foram dez ilhas por braço (sementes 571 a 580), 43 anos cada, comparadas semente a semente no mesmo terreno. As dez partiram-se, entre os anos 9 e 14, e voltaram a juntar-se 13 a 22 anos depois. As regras e o [critério](experiencias/2026-12-25-mar.md) ficaram escritos antes de validar.
+
+Com menos terra há menos bichos, e com menos bichos contam-se menos espécies só por isso. Por essa razão conto quantas espécies com nome se esperam ao sortear sempre 50 bichos. No terceiro braço o mar também sobe, mas enquanto a terra está partida trocam-se todos os dias bichos dos dois lados, como se houvesse barcas: perde-se a mesma terra, sem haver separação.
+
+| Espécies em 50 bichos | Mar vivo | Mar parado | Com barcas | Vivo menos parado (erro-padrão) | Vivo menos barcas |
+|---|---|---|---|---|---|
+| **Ciclo inteiro, anos 3 a 43 (decide)** | 6,4 | 7,2 | 5,9 | **−0,9** (0,5), ou 1,8 erros-padrão | +0,5 (0,3) |
+| Só enquanto a terra está partida | 6,3 | 7,7 | 5,3 | −1,5 (0,6) | +0,9 (0,4) |
+
+Eram precisos 2,3 erros-padrão para qualquer dos lados. Em 8 ilhas de 10 houve menos espécies com o mar vivo, mas isso não chega para o afirmar.
+
+**Depois de a terra se juntar, a diferença desfaz-se.** A medida é a da parede: que parte da diferença genética entre bichos de terra só existe por viverem em lados opostos.
+
+| | Mar vivo | Mar parado | Diferença (erro-padrão) |
+|---|---|---|---|
+| Últimos três anos partida | 62% | 28% | **+34 pontos** (7) |
+| 1 a 3 anos depois de se juntar (9 ilhas) | 50% | 27% | +21 pontos (8) |
+| **4 a 6 anos depois (decide)** | 28% | 29% | **−1 ponto** (7) |
+
+O mar separa tão bem como a parede: enquanto está em cima, as espécies que vivem nos dois lados passam de 1,2 para 0,2. Mas cinco anos depois já não se nota. A descida desde o fim da separação é de 34 pontos (erro-padrão 8).
+
+**Faz mal à ilha? Também não sei.**
+
+| | Mar vivo | Mar parado | Diferença (erro-padrão) | Pior caso a 95% | Limite |
+|---|---|---|---|---|---|
+| Os três modos de vida convivem | 73,5% | 79,2% | −5,8 pontos (6,0) | −17 | −10 |
+| Habitantes | 212 | 218 | −7 (9) | −22, ou −10,3% | −10% |
+
+**O que não esperava.** Nada disto estava no critério, por isso são observações e não provas:
+
+- Perder terra parece custar espécies, e a separação parece devolver só uma parte. Com barcas, em que só se perde a terra, houve menos 1,4 espécies do que com o mar parado (erro-padrão 0,4). Esperava que a separação ganhasse à falta de terra.
+- As diferenças parecem acabar mais por substituição do que por mistura. Um ano depois de a terra se juntar, em 7 ilhas de 10 ainda viviam descendentes, por linha materna, dos bichos de terra dos dois lados. Dez anos depois, só numa. Com o mar parado também se perdem, mais devagar: de 10 ilhas para 3.
+- Um lado pode ficar vazio. Enquanto a terra esteve partida, só em 74% do tempo houve pelo menos 8 bichos de terra de cada lado, contra 95% com o mar parado.
+
+O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam ver efeitos grandes, vi um só ciclo, e contar espécies na ilha toda é outra pergunta do que ver se os dois lados se afastam, e isso afastaram-se. Os terrenos também foram escolhidos por se partirem bem, e não representam as outras ilhas.
+
 ## Repetir
 
 ```sh
@@ -207,6 +245,7 @@ O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só p
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
+./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```

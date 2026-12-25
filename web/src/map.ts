@@ -92,7 +92,7 @@ export class IslandMap {
     const { sea: first, tide } = this.hello, season = this.season;
     if (first === null || !tide) return this.lands[season] ??= finish(this.paintLand(season));
     const sea = this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
-    return this.coast.at(`${season} ${sea}`, () => this.paintLand(season, sea));
+    return this.coast.at(`${season} ${sea}`, () => this.paintLand(season, sea), !!this.film);
   }
   private *paintLand(season: number, sea0 = SEA): Painting<HTMLCanvasElement> {
     const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1.5;
