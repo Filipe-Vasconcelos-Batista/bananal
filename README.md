@@ -28,6 +28,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 
 - **Ler a crónica**: espécies novas, extinções, secas, recordes e o balanço de cada ano, com pesquisa.
 - **Seguir um bicho**: clica nele para veres o que vê, o que sente e que ligações do cérebro pesam na decisão.
+- **Ver o tempo e os acontecimentos no mapa**: chuva, neve, chão gretado na seca e gelo no frio rigoroso; um salto onde alguém nasce, uma cruz onde alguém morre e um estalo onde há uma dentada. A 64× só se mostra parte, porque acontece tudo ao mesmo tempo.
 - **Colorir o mapa** pela dieta, pelo jeito para nadar ou pela energia, para ver num relance onde andam os caçadores ou quem tem fome.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
