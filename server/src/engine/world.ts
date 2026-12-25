@@ -37,6 +37,8 @@ export interface Species {
   name: string; born: number; count: number; peak: number; recognised: boolean; founder: Genome;
   /** Já foi notícia, ou descende de quem o foi, por cuidar das crias. */
   caring?: boolean;
+  /** Veio do mar numa jangada, ou nasceu de quem veio antes de ter nome. */
+  raft?: boolean;
 }
 export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 /** Modo de vida de um bicho, segundo o corpo. */
@@ -271,6 +273,7 @@ export class World {
         name, born: this.tick, count: 0, peak: 0, recognised: false, founder: c.genome,
       };
       if (own?.caring) home.caring = true;
+      if (own?.raft && !own.recognised) home.raft = true;
       this.species.set(home.id, home);
     }
     c.species = home.id;
@@ -280,7 +283,7 @@ export class World {
       home.recognised = true;
       this.emit('espécie', {
         id: home.id, nome: home.name, pai: home.root, paiNome: this.species.get(home.root)?.name ?? null, nasceu: home.born,
-        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder),
+        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder), ...(home.raft && { mar: 1 }),
       });
     }
   }
@@ -307,6 +310,7 @@ export class World {
         way.seen = this.tick;
         const genome = decodeGenome(way.genome), t = this.rng.pick(this.terrain.shallow), x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE;
         const first = this.spawn(genome, x, y, null, 120);
+        this.species.get(first.species)!.raft = true;
         for (let i = 1; i < 8; i++) this.spawn(this.child(genome, null), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 120);
         this.emit('jangada', { id: first.id, modo: WAYS[k]!, especie: this.species.get(first.species)!.name });
       }

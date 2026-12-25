@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { narrate } from '../src/chronicle.ts';
 import { YEAR } from '../src/engine/config.ts';
-import type { WorldEvent } from '../src/engine/world.ts';
+import { encodeGenome } from '../src/engine/genome.ts';
+import { World, type WorldEvent } from '../src/engine/world.ts';
 import { Store } from '../src/store.ts';
 
 const year = { ano: 3, total: 1, nasceram: 40, fome: 30, velhice: 6, predacao: 4, espontaneos: 0, dominante: 'Bananus primus', dominantes: 1, especies: 1, arvores: 12 };
@@ -65,4 +66,12 @@ test('jangadas repetidas contam-se, e só as do mesmo modo de vida', () => {
     assert.match(raft('terrestres', 11, 3).text, /É a 3\.ª vez em dez anos/); assert.doesNotMatch(raft('terrestres', 11).text, /vez em dez/);
     assert.notEqual(raft('terrestres', 11, 3).text, raft('terrestres', 12, 3).text);
   } finally { store.close(); rmSync(dir, { recursive: true }); }
+});
+
+test('de quem veio numa jangada, a crónica não diz que nasceu ao acaso', () => {
+  const w = new World(3); while (!w.creatures.length) w.step(); w.events.length = 0;
+  w.ways = [null, null, { genome: encodeGenome(w.creatures[0]!.genome), seen: -2 * YEAR }]; w.creatures.length = 0; w.byId.clear();
+  w['rafts'](); const raft = [...w.species.values()].filter((s) => s.raft); assert.ok(raft.length >= 1);
+  const first = w.creatures[0]!; for (let i = 0; i < 12; i++) w.spawn(first.genome.slice(), first.x, first.y, first, 90);
+  const e = w.events.find((x) => x.type === 'espécie')!; assert.equal(e.data.mar, 1); assert.match(narrate(e)!.text, /jangada|O mar trouxe/); assert.doesNotMatch(narrate(e)!.text, /acaso|Ninguém sabe/);
 });
