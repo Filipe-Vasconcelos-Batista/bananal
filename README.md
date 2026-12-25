@@ -102,6 +102,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | O que faz uma ilha partida ao meio? | Cria espécies. Em vinte anos os dois lados quase deixam de ter alguma em comum, em 12 ilhas de 12 |
 | Depois de separados, joga-se melhor em casa? | Um pouco: 11 pontos de vantagem. Os dois lados não ficam diferentes só por acaso |
 | Um lado frio e outro quente mudam os bichos? | Sim. No frio ficaram maiores do que no calor, em 10 ilhas de 10 |
+| Se um corpo grande pagar o seu peso, ainda há gigantes? | Menos: 12% dos bichos, em vez de 31%. Mas em algumas ilhas continuam a ser muitos |
 | Usam os dez neurónios que têm? | Só seis fazem falta de certeza. Os outros quatro, juntos, valem pouco ou nada |
 | Usam a memória que têm? | Não sei. Sem ela ficam com 46% dos descendentes, em vez de metade, mas por pouco não chega ao critério |
 | E se a fruta tiver lugar e hora? | Também não sei. Com pomares que dão à vez, esquecer não custou mais |
