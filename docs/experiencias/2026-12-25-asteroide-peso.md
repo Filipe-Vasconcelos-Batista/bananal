@@ -32,3 +32,9 @@ Réplicas 1 a 5, uma vez cada. São cinco futuros do mesmo mundo, e só valem pa
 - **Segunda pergunta: o mundo fica diferente?** O tamanho médio dos anos 8 a 12, entre **inverno** e **nada**.
 
 Se não chegar, «não sei». Este mundo também tem outras regras que o primeiro não tinha, por isso uma diferença entre os dois não se pode atribuir só ao peso.
+
+## O que aconteceu
+
+Escrito às 23:51. O mundo chegou ao ano 60 com 840 bichos de 16 espécies, e **nenhum gigante**: 0% com tamanho acima de 0,8. A pergunta principal não se pode fazer neste mundo, como ficou previsto acima, e a validação não se correu. Só correram as duas réplicas da afinação, com 15% da comida (sobraram 139 e 71).
+
+Não se pode dizer que foi o peso que os tirou de lá, porque é um só mundo e tem outras regras a mais. Mas a experiência do peso, em dez ilhas, já tinha visto que há menos gigantes com ele.

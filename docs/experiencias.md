@@ -84,7 +84,7 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 
 **O mundo fica diferente?** Não sei. A diferença média é quase nula, mas as réplicas vão de −0,23 a +0,17, por isso um efeito médio podia lá estar sem eu o ver. A população recuperou logo no primeiro ano.
 
-São cinco futuros de um só mundo, e só valem para ele. E este mundo é brando com os grandes: nas ilhas que nascem com a [regra do peso](#se-um-corpo-grande-pagar-o-seu-peso-ainda-há-gigantes), um gigante gasta muito mais, e o mesmo inverno pode acabar ao contrário. Isso ainda não experimentei.
+São cinco futuros de um só mundo, e só valem para ele. E este mundo é brando com os grandes: nas ilhas que nascem com a [regra do peso](#se-um-corpo-grande-pagar-o-seu-peso-ainda-há-gigantes), um gigante gasta muito mais, e o mesmo inverno pode acabar ao contrário. Tentei vê-lo noutro mundo, com essa regra e com asas, mas no ano 60 não havia lá um único gigante para derrubar ([o que ficou escrito](experiencias/2026-12-25-asteroide-peso.md)).
 
 ## Cuidar das crias evolui sem ninguém pedir?
 
