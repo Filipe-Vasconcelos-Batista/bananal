@@ -110,17 +110,17 @@ Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** m
 
 ## Alguém vive do que os outros deixam?
 
-Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em cinco ilhas novas com 15 anos (sementes 582 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
+Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
 
-| De onde vem a energia dos caçadores | 582 | 583 | 585 | 586 | Ilha viva |
-|---|---|---|---|---|---|
-| Carne de quem mataram | 23% | 38% | 30% | 32% | 29% |
-| Carne de quem outro matou | 14% | 22% | 14% | 14% | 7% |
-| Carne de quem morreu sozinho | 8% | 3% | 3% | 3% | 4% |
-| Fruta e algas | 56% | 37% | 53% | 51% | 60% |
-| **Caçadores que vivem sobretudo de restos** | **13%** | **19%** | **9%** | **11%** | **5%** |
+| De onde vem a energia dos caçadores | 581 | 582 | 583 | 585 | 586 | Ilha viva |
+|---|---|---|---|---|---|---|
+| Carne de quem mataram | 3% | 23% | 38% | 30% | 32% | 29% |
+| Carne de quem outro matou | 1% | 14% | 22% | 14% | 14% | 7% |
+| Carne de quem morreu sozinho | 23% | 8% | 3% | 3% | 3% | 4% |
+| Fruta e algas | 73% | 56% | 37% | 53% | 51% | 60% |
+| **Caçadores que vivem sobretudo de restos** | **9%** | **13%** | **19%** | **9%** | **11%** | **5%** |
 
-Ninguém criou necrófagos: há carne no chão, e alguns chegam lá primeiro. Também se vê que «caçador» é um nome generoso. Conto como tal quem tem dieta acima de 0,45, e em quatro das cinco ilhas mais de metade da energia deles vem de plantas. Entre os nadadores, os que vivem de restos nunca passam de 3%.
+Ninguém criou necrófagos: há carne no chão, e alguns chegam lá primeiro. Também se vê que «caçador» é um nome generoso. Conto como tal quem tem dieta acima de 0,45, e em cinco das seis ilhas mais de metade da energia deles vem de plantas. Na 581 quase nem caçam: a carne que comem é de quem morreu sozinho. Entre os nadadores, os que vivem de restos nunca passam de 3%.
 
 ## Uma ilha ou um mundo?
 
