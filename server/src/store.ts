@@ -137,6 +137,15 @@ export class Store {
   between(from: number, to: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE tick >= ? AND tick < ? ORDER BY id LIMIT 5000').all(from, to) as never;
   }
+  /** As medidas de um período, com o último instante incluído: a que se tira à meia-noite do último dia ainda é desse período. */
+  statsIn(from: number, to: number): StatRow[] { return this.db.prepare('SELECT * FROM stats WHERE tick > ? AND tick <= ? ORDER BY tick').all(from, to) as never; }
+  /** Os balanços de cada ano e, onde já se media o rio, quantos eram de cada espécie nesse mesmo instante. */
+  yearEnds(to: number): { tick: number; text: string | null; flows: Flow[] | null }[] {
+    const ends = new Map<number, { tick: number; text: string | null; flows: Flow[] | null }>();
+    for (const e of this.db.prepare("SELECT tick, text FROM entries WHERE type = 'ano' AND tick <= ?").all(to) as { tick: number; text: string }[]) ends.set(e.tick, { ...e, flows: null });
+    for (const r of this.db.prepare('SELECT tick, body FROM river WHERE tick % ? = 0 AND tick <= ?').all(YEAR, to) as { tick: number; body: string }[]) ends.set(r.tick, { tick: r.tick, text: ends.get(r.tick)?.text ?? null, flows: JSON.parse(r.body) as Flow[] });
+    return [...ends.values()].sort((a, b) => a.tick - b.tick);
+  }
   /** Todas as espécies com nome, sem os genomas, que são quase todo o peso da tabela. */
   lineages(): Omit<SpeciesRow, 'genome'>[] { return this.db.prepare('SELECT id, parent, name, born, recognised, died, peak FROM species ORDER BY id').all() as never; }
   speciesById(id: number): SpeciesRow | undefined { return this.db.prepare('SELECT * FROM species WHERE id = ?').get(id) as never; }
