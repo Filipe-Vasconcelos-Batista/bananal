@@ -1,5 +1,5 @@
 import { BANANA, H, W } from './engine/config.ts';
-import { F, NF } from './engine/flora.ts';
+import { F } from './engine/flora.ts';
 import { G } from './engine/genome.ts';
 import type { World } from './engine/world.ts';
 
@@ -30,7 +30,7 @@ export function encodeFrame(w: World): Buffer {
   }
   for (let i = 0; i < w.nf; i++) {
     b.writeUInt16LE(Math.round(w.fx[i]! * 20), o); b.writeUInt16LE(Math.round(w.fy[i]! * 20), o + 2);
-    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * NF + F.pulp]! * 62) << 2 : 0); b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
+    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
 }

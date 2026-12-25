@@ -25,7 +25,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com bananeiras que evoluem, ou com as duas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com bananeiras que evoluem, com bananeiras que também têm clima e época, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
@@ -112,6 +112,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Alguém vive do que os outros deixam? | Alguns. Entre 5% e 19% dos caçadores comem sobretudo carne que não mataram |
 | Se reconhecerem a família, poupam-na? | Não se viu, nem o cuidado com as crias vingou por isso |
 | Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
+| Aparecem tipos diferentes de árvores? | Ainda não. Em 30 anos as do lado frio ficam diferentes das do lado quente, mas sem um vazio entre elas |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -136,6 +137,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O cuidado com as crias** (desligado por omissão). Um gene à parte, que começa a 0 em todos e só aparece por mutação. Quem o tem passa energia à própria cria enquanto ela é nova, está perto e tem mais fome do que quem a gerou; chegam-lhe nove décimos do que se dá, e a energia nunca se cria. Ninguém é premiado por cuidar. **Não vi o cuidado evoluir para além do acaso**: ao fim de 30 anos, em 45 ilhas, o gene valia em média 0,18, e 0,21 nas mesmas ilhas quando não fazia nada. O equilíbrio cumpriu o limite que fixei, mas por pouco, e quando obriguei todos a cuidar os três modos de vida conviveram menos tempo. Sem ganho à vista e com essa dúvida, só existe se ligares `CUIDADO`. Desligado, a ilha vive exatamente a mesma história que vivia antes.
 
 **O ADN das bananeiras** (só nas ilhas que nascem com ele, ou com `FLORA=1`). Cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
+
+**Os tipos de árvores** (só nas ilhas que nascem com eles). Às bananeiras com ADN juntam-se dois genes em que ninguém pode ser bom em tudo. O *clima* é a temperatura de que a árvore gosta: numa ilha com um lado gelado e outro quente, dá mais fruta no sítio certo e pouca longe dele. A *época* é a altura do ano em que dá fruta. Nenhum dos dois muda a comida que a ilha dá num ano normal, só quem a dá e quando. Não desenhei tipo nenhum. Se um dia houver dois grupos separados por um vazio, durante dez anos, a crónica dá-lhes nome e avisa que também pode ter sido o acaso. Ainda não aconteceu: em dez ilhas, ao fim de 30 anos, as árvores do frio e as do calor já eram diferentes, mas com todas as do meio entre elas.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

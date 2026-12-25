@@ -1,6 +1,6 @@
 import { reactive, shallowRef } from 'vue';
 
-export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se as bananeiras têm ADN */ flora: boolean; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; species: LiveSpecies[]; speciesTotal: number }
@@ -25,7 +25,7 @@ export const state = reactive({
 });
 export const bicho = shallowRef<Bicho | null>(null);
 /** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
-export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, quatro genes por árvore, em centésimos */ treeGenes: null as number[] | null, treesRev: 0 };
+export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, os genes de cada árvore, em centésimos: quatro, ou seis se a ilha tiver clima e época */ treeGenes: null as number[] | null, treesRev: 0 };
 
 function decode(buf: ArrayBuffer): Frame {
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();

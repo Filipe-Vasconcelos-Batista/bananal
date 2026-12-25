@@ -1,4 +1,4 @@
-import { bunches, crownSize, fruitSize, leafColors } from './grove';
+import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { drawCritter, drawFood, bodyColor, scaleColor } from './draw';
 import { Effects } from './effects';
 import { live, type Critter, type Frame, type Hello } from './net';
@@ -78,9 +78,10 @@ export class IslandMap {
     g.drawImage(this.lands[this.season] ??= this.paintLand(this.season), 0, 0, w, h);
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
-      const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54;
+      const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54, b = 28 * fullness(d, live.cur?.tick);
+      drawClime(g, d, x, y, s);
       g.drawImage(d ? this.crown(d[3]!) : this.palm, x - s / 2, y - s / 2, s, s);
-      if (d) g.drawImage(bunches(d[0]!, d[1]!), x - 14, y - 14, 28, 28);
+      if (d) g.drawImage(bunches(d[0]!, d[1]!), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
     }
     g.restore();
   }
@@ -109,8 +110,8 @@ export class IslandMap {
     g.putImageData(img, 0, 0);
     return cv;
   }
-  /** Os quatro genes da árvore que está em `live.trees[i]`, entre 0 e 1, ou nada se a ilha não tem flora. */
-  private dna(i: number): number[] | null { const a = live.treeGenes; return a ? [0, 1, 2, 3].map((k) => (a[i * 2 + k] ?? 50) / 100) : null; }
+  /** Os genes da árvore que está em `live.trees[i]`, entre 0 e 1, ou nada se a ilha não tem flora. */
+  private dna(i: number): number[] | null { const a = live.treeGenes, n = a ? a.length / live.trees.length : 0; return a && a.slice(i * n, (i + 2) * n).map((v) => v / 100); }
   /** Copa com a cor do gene, sem os cachos, que se desenham à parte. Oito cores chegam para ver famílias. */
   private crown(hue: number): HTMLCanvasElement { const k = Math.floor(hue * 8) % 8; return this.crowns[k] ??= this.paintPalm(leafColors(k / 8)); }
   private paintPalm(leaves?: [string, string, string]): HTMLCanvasElement {
@@ -189,8 +190,10 @@ export class IslandMap {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
       const dna = this.dna(i);
       if (!dna) { this.fx.palm(g, this.palm, x, y, now, this.season, z); continue; }
-      this.fx.palm(g, this.crown(dna[3]!), x, y, now, this.season, z, crownSize(dna[2]!));
-      g.drawImage(bunches(dna[0]!, dna[1]!), x - 14, y - 14, 28, 28);
+      const s = crownSize(dna[2]!), b = 28 * fullness(dna, cur.tick);
+      drawClime(g, dna, x, y, s);
+      this.fx.palm(g, this.crown(dna[3]!), x, y, now, this.season, z, s);
+      g.drawImage(bunches(dna[0]!, dna[1]!), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
     }
     g.globalAlpha = 1;
     // Noite

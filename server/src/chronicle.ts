@@ -1,5 +1,6 @@
 /** O cronista: transforma acontecimentos do motor em português. Não conhece o mundo, só o que lhe contam. */
 import { DAY, SEASON, SEASONS, YEAR } from './engine/config.ts';
+import { F } from './engine/flora.ts';
 import type { WorldEvent } from './engine/world.ts';
 
 export interface Entry { tick: number; type: string; title: string; text: string; weight: 1 | 2 | 3; ref: number | null }
@@ -69,6 +70,11 @@ export function narrate(e: WorldEvent): Entry | null {
       const before = Math.round(+d.antes! * 100), now = Math.round(+d.agora! * 100);
       return entry('As bananeiras mudaram', `Têm hoje, em média, ${change} do que há ${years(+d.ha!)}. Numa escala de 0 a 100, a média passou de ${before} para ${now}. Pode ter sido a ilha a escolher, ou só o acaso.`, 2);
     }
+    case 'tipos': {
+      const when = (v: number) => { const s = Math.floor(v * 4) % 4; return `${['no princípio', 'a meio', 'no fim'][Math.floor(v * 4 % 1 * 3)]} ${s ? 'do' : 'da'} ${SEASONS[s]}`; };
+      const group = (n: 'A' | 'B') => `as ${d[`nome${n}`]}, que são ${d[`quantas${n}`]} e ${+d.gene! === F.clime ? `preferem terras mais ${n === 'A' ? 'frias' : 'quentes'}` : `carregam ${when(+d[n.toLowerCase()]!)}`}`;
+      return entry('Dois tipos de bananeira', `Há ${years(+d.ha! * YEAR)} que as bananeiras formam dois grupos: ${group('A')}, e ${group('B')}. Pelo meio quase não há nenhuma. Ninguém as separou. Pode ser a ilha a escolhê-las, ou só o acaso.`, 3);
+    }
     case 'fim-epidemia': if (+d.infetados! < 20) return entry('A doença não pegou', `Durou ${years(+d.durou!)} e acabou sozinha. ${+d.infetados! === 1 ? 'Só adoeceu um bicho' : `Adoeceram ${d.infetados} bichos`}${+d.mortos! ? `, e ${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : ''}.`, 1);
       return entry('A epidemia acabou', `Durou ${years(+d.durou!)}. Dos ${d.infetados} ${d.modo} de cor ${d.cor} que adoeceram, ${+d.mortos! ? `${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : 'nenhum morreu de fome'}. No pior momento havia ${d.pico} doentes.`, +d.infetados! >= 200 ? 3 : 2);
     case 'batismo': return entry(`Chama-se ${d.nome}`, `Um visitante deu nome a um ${d.especie}. O cronista promete não o perder de vista.`, 2, +d.id!);
@@ -83,7 +89,7 @@ export function narrate(e: WorldEvent): Entry | null {
       `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 1, +d.id!);
     // A diferença também aparece ao acaso, em ilhas sem clima: por isso não se diz que foi o frio.
     case 'adaptação': return entry('Os maiores vivem no frio', 'Há três anos seguidos que os bichos do oeste gelado são bem maiores do que os do leste quente. No frio, um corpo grande sai mais barato, e no calor é o pequeno. Pode ser essa a razão, mas às vezes a sorte faz o mesmo.', 3);
-    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}`, 3);
+    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}${d.tipos ? ' Cada uma tem a sua temperatura e a sua época de dar fruta.' : ''}`, 3);
     default: return null;
   }
 }

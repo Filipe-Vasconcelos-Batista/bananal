@@ -1,4 +1,5 @@
-/** Como se vê o ADN de uma bananeira: cachos (polpa e casca), tamanho da copa (raiz) e cor das folhas (cor). */
+/** Como se vê o ADN de uma bananeira: cachos (polpa e casca), tamanho da copa (raiz) e cor das folhas (cor).
+ * Nas ilhas com clima e época, também uma mancha por baixo da copa (clima) e uma flor na borda (época). */
 
 /** Lado do desenho da banana em relação à normal; a área acompanha o tamanho verdadeiro. */
 export const fruitSize = (pulp: number): number => Math.sqrt(2 ** (2 * pulp - 1));
@@ -24,4 +25,27 @@ export function bunches(pulp: number, husk: number): HTMLCanvasElement {
     g.fill();
   }
   cache.set(key, cv); return cv;
+}
+
+// ---------- clima e época, nas ilhas que os têm ----------
+/** Do frio ao calor. A do meio não se pinta: não gosta nem de um nem de outro. Cores fortes, para se verem na neve e no pó. */
+const CLIMES = ['#1d5fd6', '#5b9cf0', null, '#f08a4b', '#d8351f'] as const;
+export const climeColor = (clime: number): string | null => CLIMES[Math.min(4, Math.floor(clime * 5))]!;
+/** Primavera, verão, outono e inverno. */
+const BLOOMS = ['#ff8fc7', '#fff04d', '#ff9b3d', '#c9ecff'] as const;
+export const bloomColor = (epoch: number): string => BLOOMS[Math.floor(epoch * 4) % 4]!;
+/** Onde fica a flor: como um relógio de um ano, com o princípio da primavera em cima e o do verão à direita. */
+export const bloomAngle = (epoch: number): number => (epoch - 0.25) * Math.PI * 2;
+const YEAR = 14400;
+/** Tamanho dos cachos em relação ao normal: cheios na época da árvore, pequenos no resto do ano. */
+export const fullness = (dna: number[] | null, tick = 0): number => dna?.[5] === undefined ? 1 : 0.95 + 0.25 * Math.cos((tick / YEAR - dna[5]) * Math.PI * 2);
+export function drawClime(g: CanvasRenderingContext2D, dna: number[] | null, x: number, y: number, size: number): void {
+  const c = dna?.[4] === undefined ? null : climeColor(dna[4]); if (!c) return;
+  g.fillStyle = c; g.beginPath(); g.arc(x, y, size * 0.33, 0, 7); g.fill();
+}
+export function drawEpoch(g: CanvasRenderingContext2D, dna: number[] | null, x: number, y: number, size: number): void {
+  if (dna?.[5] === undefined) return;
+  const a = bloomAngle(dna[5]), r = size * 0.43;
+  g.fillStyle = bloomColor(dna[5]); g.strokeStyle = '#4a1f3d'; g.lineWidth = 1.6;
+  g.beginPath(); g.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 4.6, 0, 7); g.fill(); g.stroke();
 }

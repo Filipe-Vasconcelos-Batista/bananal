@@ -217,6 +217,32 @@ Não desceu nada que se distinga do acaso, mas a incerteza é muito maior do que
 
 O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só percebe a planta mais próxima e come tudo aquilo em que toca, por isso escolhe pouco, e 20 anos são poucas gerações de árvores. Também não estudei o sentido contrário, se os bichos mudam por causa dos frutos: para isso era preciso outra experiência.
 
+## Aparecem tipos diferentes de árvores?
+
+**Ainda não.** As árvores do frio ficam diferentes das do calor, mas passa-se de umas para as outras aos poucos, sem um vazio que faça dois tipos. As bananeiras com ADN tinham todas o mesmo modo de vida. Juntei-lhes dois genes em que ninguém pode ser bom em tudo: o clima, que é a temperatura de que a árvore gosta, e a época, a altura do ano em que dá fruta. Nenhum cria comida num ano normal, só muda quem a dá e quando. As regras e o [critério](experiencias/2026-12-25-tipos.md) ficaram escritos antes de validar. Dez ilhas por braço (sementes 631 a 640), 30 anos, comparadas semente a semente, com médias dos últimos cinco anos. Todas têm um oeste gelado e um leste quente.
+
+**O gene do clima separa-se entre os dois lados? Sim.**
+
+| Gene do clima, de 0 (frio) a 1 (quente) | As árvores sentem o clima | O gene não faz nada | Diferença (erro-padrão) |
+|---|---|---|---|
+| Terço oeste | 0,31 | 0,46 | −0,154 (0,068) |
+| Terço leste | 0,68 | 0,53 | +0,150 (0,066) |
+| **Leste menos oeste** | **0,37** | **0,07** | **+0,303** (0,087), ou 3,5 erros-padrão; eram precisos 2,3 |
+
+Aconteceu em 8 ilhas de 10. Isto mostra que a regra que escrevi tem tempo de atuar em 30 anos, apesar de os bichos levarem sementes de um lado para o outro. Não é uma surpresa: a vantagem fui eu que a pus.
+
+**As épocas espalham-se mais ou menos do que a cor? Não sei.** A distância média entre duas árvores foi de 0,212 na época e de 0,217 na cor (0,25 seria haver de tudo). A diferença é de −0,005 (erro-padrão 0,010), meio erro-padrão. Contra 200 genes de sombra, que são uma medida mais certa do acaso do que uma só cor, dá o mesmo: −0,004 (0,010).
+
+**Apareceram tipos?** Nenhuma notícia em 20 ilhas. Um tipo são dois grupos separados por um vazio que dura dez anos. Nos genes de sombra, que não fazem nada, a mesma regra dava a notícia em 1,5% dos casos na época e em 3,5% no clima, em 30 anos. A cor, sozinha, enganava-a numa das 20 ilhas. Numa ilha que viva séculos o acaso tem mais ocasiões, por isso a crónica nunca jura que foi a ilha a escolher.
+
+**A comida ficou igual?** A fruta por árvore foi de 172 por ano com o gene a funcionar e de 170 sem ele (diferença +2, erro-padrão 4). Habitantes: +16 (10). Convivência dos três modos de vida: +6 pontos (11). Com esta incerteza, um dano moderado passava despercebido.
+
+**Uma coisa que não procurava.** As árvores de verão quase desaparecem. Começam por ser 26% e no fim são 10% com o clima a funcionar e 13% sem ele, enquanto as de inverno e primavera passam de metade a 73%. A cor não mostra nada tão constante. Talvez a fruta que cai quando há pouca seja mais procurada, e as sementes dela vão mais longe. Vi isto depois de olhar para os números, sem critério escrito, por isso é uma pista e não um resultado.
+
+**O que correu mal.** A minha primeira regra para reconhecer tipos (um vazio de 0,15 durante cinco anos) era má: na afinação, o acaso enganava-a em quase um quarto dos casos, porque ao fim de uns anos as árvores descendem todas de poucas famílias. Apertei-a antes de validar. A medida do espalhamento também foi mal escolhida: diz se há de tudo, mas não se todas as épocas foram para o mesmo lado, que parece ter sido o que aconteceu.
+
+O que isto **não** mostra: que os tipos nunca apareçam. A temperatura muda aos poucos de uma ponta à outra e por isso há sempre lugar para árvores do meio. Com uma fronteira mais brusca, ou mais tempo, podia ser diferente.
+
 ## Repetir
 
 ```sh
@@ -233,6 +259,8 @@ O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só p
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
+./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
+./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```
