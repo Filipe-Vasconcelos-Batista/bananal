@@ -92,6 +92,12 @@ export class Store {
   lastNamed(name: string, except: number): number | null {
     return (this.db.prepare('SELECT died FROM species WHERE name = ? AND id != ? AND died IS NOT NULL ORDER BY died DESC LIMIT 1').get(name, except) as { died: number } | undefined)?.died ?? null;
   }
+  /** O que ficou de um período: a espécie com nome que durou mais e a que chegou a ser mais numerosa, entre as que acabaram. */
+  legends(from: number, to: number): { longest: SpeciesRow | undefined; largest: SpeciesRow | undefined; ended: number } {
+    const best = (order: string) => this.db.prepare(`SELECT * FROM species WHERE died > ? AND died <= ? ORDER BY ${order} DESC, id LIMIT 1`).get(from, to) as SpeciesRow | undefined;
+    return { longest: best('died - born'), largest: best('peak'), ended: (this.db.prepare('SELECT COUNT(*) n FROM species WHERE died > ? AND died <= ?').get(from, to) as { n: number }).n };
+  }
+  lastOf(type: string): number | null { return (this.db.prepare('SELECT MAX(tick) t FROM entries WHERE type = ?').get(type) as { t: number | null }).t; }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
   private filmCount = 0;
   film(tick: number, body: Buffer): void {

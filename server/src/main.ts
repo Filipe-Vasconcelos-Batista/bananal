@@ -34,6 +34,9 @@ function openIsland(name: string): void {
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
   if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
+  // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
+  const due = Math.floor(world.tick / YEAR / 100) * 100;
+  if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
   drain(); keep();
   console.log(`Ilha "${name}": ${saved ? `retomada no ${dateOf(world.tick)}` : 'criada agora'}, ${world.creatures.length} habitantes.`);
 }
@@ -203,12 +206,18 @@ const status = () => {
 function sendFollowed(c: Client): void { if (c.follow) send(c, { t: 'bicho', id: c.follow, bicho: world.inspect(c.follow) }); }
 
 // ---------- relógio ----------
+function century(year: number): void {
+  const l = store.legends((year - 100) * YEAR, world.tick);
+  world.events.push({ tick: world.tick, type: 'século', data: { ano: year, nasceram: world.everBorn, geracoes: world.maxGen, acabaram: l.ended, vivas: [...world.species.values()].filter((s) => s.recognised).length,
+    antiga: l.longest?.name ?? null, durou: l.longest ? l.longest.died! - l.longest.born : 0, maior: l.largest?.name ?? null, pico: l.largest?.peak ?? 0 } });
+}
 function drain(): void {
   for (const e of world.events) {
     // O antepassado pode já estar extinto, mas a história lembra-se dele.
     if (e.type === 'espécie' && e.data.pai && !e.data.paiNome && !String(e.data.nome).includes(' redivivus')) e.data.paiNome = store.speciesById(+e.data.pai)?.name ?? null;
     if (e.type === 'espécie') e.data.outra = store.lastNamed(String(e.data.nome), +e.data.id!);
     store.track(e);
+    if (e.type === 'ano' && +e.data.ano! % 100 === 0) century(+e.data.ano!);
     const n = narrate(e);
     if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
   }
