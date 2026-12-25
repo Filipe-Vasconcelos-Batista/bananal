@@ -20,6 +20,7 @@ onMounted(() => box.value!.showModal());
     <ul><li v-for="(s, i) in SIGNS" :key="s[0]"><canvas :ref="(el) => paint(el, i)" aria-hidden="true" /><span><b>{{ s[0] }}</b>{{ s[1] }}</span></li></ul>
     <p>De noite veem menos, e alguns brilham. Um bicho desbotado tem fome. Um ano dura {{ (14400 / 30 / 4 / 60).toFixed(0) }} minutos a 4×.</p>
     <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
+    <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
     <p><b>Teclas:</b> espaço pausa, Esc deixa de seguir.</p>
     <button class="solid" @click="box!.close()">Percebi</button>
   </dialog>
