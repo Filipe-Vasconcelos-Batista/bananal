@@ -416,6 +416,59 @@ As perseguições são curtas, segundo e meio, seja qual for o caçador. Não vi
 
 O que isto **não** mostra: que a chita e o caçador por exaustão não possam aparecer. Trinta anos podem ser poucos, a prova direta só vê um ano, e mede os genes em bichos com cérebros feitos a outra medida. Outros números para o cansaço dariam outra história.
 
+## Aprender durante a vida compensa?
+
+**Sim. Quando a fruta engana, aprender espalha-se, e quem aprende deixa muito mais descendentes. Mas a ilha fica menos equilibrada.** Até aqui só as famílias aprendiam, por evolução: cada bicho morria com o cérebro com que nasceu. Nestas ilhas as bananas têm duas cores, uma alimenta e a outra faz mal, e trocam ao fim de 3 a 7 dias. Os bichos têm crias com 2,2 dias de idade, em média, por isso uma família não chega a tempo. Um gene, `aprende`, que começa a 0 em todos, deixa cada um guardar uma opinião de cada cor conforme o que comeu. Dez ilhas por braço (sementes 841 a 850), 20 anos, comparadas semente a semente, com as regras e o [critério](experiencias/2026-12-25-aprender.md) escritos antes.
+
+**A evolução quer aprender?** Gene médio nos últimos dez anos. Nos dois controlos o gene custa o mesmo. No baralhado sorteia-se a cada refeição se a opinião se sente certa ou ao contrário, e no mudo não se sente nada.
+
+| | Gene médio | Opinião certa menos este (erro-padrão) | Em erros-padrão |
+|---|---|---|---|
+| Opinião certa | **0,318** | | |
+| Opinião baralhada | 0,112 | +0,206 (0,049) | **4,2** |
+| Não se sente nada | 0,142 | +0,176 (0,046) | **3,8** |
+
+Eram precisos 2,3 nos dois casos: **sim**. Aconteceu em 9 ilhas de 10, contra cada um dos controlos. Na outra (847) o gene ficou em 0,10. Os controlos não ficam em 0 porque o gene não pode descer daí, e o acaso sozinho já o faz subir. Os três braços andam juntos nos primeiros três anos e separam-se depois: ao fim de 20 anos o gene ia em 0,37, contra 0,10 e 0,14.
+
+**Aprender ajuda quem aprende?** No fim, em seis cópias de cada ilha, metade dos bichos e todas as suas crias deixam de sentir o que aprendem. Pagam o mesmo pelo gene. Meio ano depois contam-se os descendentes de quem continua a sentir. Se não servisse, seriam metade.
+
+| Os outros sentem | Parte que fica a quem sente o que aprendeu (erro-padrão) | Ilhas acima de 50% |
+|---|---|---|
+| Sempre zero, como quem acabou de nascer | **87,4%** (3,4) | 10 em 10 |
+| Sempre o valor médio, seja a fruta qual for | **86,8%** (3,6) | 10 em 10 |
+| Verificação: ilhas mudas, as duas metades iguais | 49,2% (1,6) | 4 em 10 |
+
+**Sim**, por mais de 10 erros-padrão. O segundo modo exclui que percam só por estranharem a falta do sinal: o que lhes falta é saber qual é a boa. Nestas provas, 33% das bananas que comeram os que sentem faziam mal, contra 53% dos outros.
+
+**Como o usam.** Ninguém lhes disse o que fazer com a opinião. Nos últimos dez anos, 35% das bananas comidas nas ilhas com a opinião certa faziam mal, contra 47% e 48% nos controlos. Não é perfeito: come-se tudo aquilo em que se tropeça, e só se sente a fruta mais próxima. No mapa veem-se montes da fruta má por comer à volta das árvores.
+
+**Faz mal à ilha? Pelo critério, sim.** Dos anos 3 a 20:
+
+| | Fruta que engana | Ilha de sempre | Diferença (erro-padrão) | Pior caso a 95% |
+|---|---|---|---|---|
+| Os três modos de vida convivem | 30,7% | 57,0% | **−26,3 pontos** (9,5), ou 2,8 erros-padrão | −44 |
+| Habitantes | 307 | 224 | +83 (33) | +23 |
+
+Há mais bichos e menos variedade de modos de vida. O tempo com caçadores (5 ou mais) desceu de 87% para 54%, e com nadadores (15 ou mais) de 89% para 57%. Os de terra, que vivem de fruta, são os que ganham. Estas partes não estavam no critério. O mal parece vir da regra, e não de se aprender: com a opinião baralhada a convivência também desceu, 32 pontos (7,8) abaixo da ilha de sempre. Mas esta conta fi-la depois de ver os números, e não a testei.
+
+**O que correu mal na afinação.** No primeiro controlo, metade dos bichos sentia a opinião ao contrário a vida toda. Parecia um sinal inútil, e afinal quem o sentia deixou mais descendentes, em três ilhas de três. Creio que é por cada um apostar a vida numa das cores: metade acerta, e os que acertam enchem a ilha. Troquei-o antes de validar por uma moeda atirada a cada refeição. Com ela a mesma prova deu 50,9% (1,9), que é o que devia dar.
+
+**O sentido que saiu.** O cérebro ficou do mesmo tamanho, por isso a opinião ocupou o lugar de outro sentido. Calei um de cada vez em seis ilhas de sempre (831 a 836, dez anos), em seis provas de meio ano contra os mesmos bichos intactos:
+
+| Sentido calado | Parte dos descendentes (erro-padrão) |
+|---|---|
+| **Acaso** | **56,0%** (2,7) |
+| Luz | 55,4% (2,4) |
+| Nenhum | 52,0% (1,8) |
+| Brilho dos outros | 51,9% (1,5) |
+| Saúde | 51,4% (2,5) |
+| Se a planta está madura | 42,8% (4,5) |
+| Se o vizinho é parente | 39,0% (6,7) |
+
+O acaso é só um número sorteado, e tirá-lo não custou nada. O brilho também servia, mas já dá lugar ao cansaço onde correr cansa, e as duas regras têm de caber na mesma ilha.
+
+O que isto **não** mostra: que aprender compense numa ilha onde a fruta não engana, porque aí não há o que aprender. A regra foi feita para dar vantagem a quem aprende, e sem a cor à vista os outros não tinham maneira de a adivinhar. O que não estava garantido era que o gene e o cérebro certo aparecessem juntos, sozinhos, e apareceram. Também não experimentei outros custos, outros ritmos de troca, nem mais de 20 anos.
+
 ## Repetir
 
 ```sh
@@ -441,6 +494,8 @@ O que isto **não** mostra: que a chita e o caçador por exaustão não possam a
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
+./dev.sh server node src/learning.ts 841 20 certo 6 0.5 # semente, anos, braço, provas, anos de cada uma; «baralhado», «mudo» e «sem» são os outros braços
+./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```
