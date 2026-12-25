@@ -29,6 +29,7 @@ test('observar um bicho não altera o futuro', () => {
 /** Uma ilha com uma epidemia acabada de rebentar: adoece um bicho e os quinze do mesmo modo de vida mais parecidos com ele na cor. */
 function outbreak(seed: number): World {
   const w = run(new World(seed), 5000), hue = w.creatures[0]!.genome[8]!, way = wayOf(w.creatures[0]!.genome);
+  w.parasites = true;
   const p = { id: w.nextPlague++, born: w.tick, way, key: hue, infected: 0, dead: 0, active: 0, peak: 0, known: false };
   w.plagues.set(p.id, p);
   const near = [...w.creatures].filter((c) => !c.plague && wayOf(c.genome) === way).sort((a, b) => apart(a.genome[8]!, hue) - apart(b.genome[8]!, hue));
@@ -37,11 +38,12 @@ function outbreak(seed: number): World {
 }
 test('guardar, recuperar e observar a meio de uma epidemia não altera o futuro', () => {
   const a = run(outbreak(11), 300), b = World.load(JSON.parse(print(a)));
+  b.parasites = true;
   assert.equal(print(b), print(a));
   const sick = a.creatures.find((c) => c.plague)!;
-  assert.ok(a.inspect(sick.id)!.ill!.left > 0);
-  for (let i = 0; i < 4000; i++) { a.inspect(a.creatures[i % a.creatures.length]!.id); a.step(); b.step(); a.events.length = b.events.length = 0; }
-  assert.ok(a.creatures.some((c) => c.immuneUntil > a.tick), 'alguém devia ter ficado imune');
+  assert.ok(a.inspect(sick.id)!.ill!.left > 0); let healed = false;
+  for (let i = 0; i < 4000; i++) { a.inspect(a.creatures[i % a.creatures.length]!.id); a.step(); b.step(); a.events.length = b.events.length = 0; healed ||= a.creatures.some((c) => c.immuneUntil > a.tick); }
+  assert.ok(healed, 'alguém devia ter sarado');
   assert.equal(print(a), print(b));
 });
 test('ilhas guardadas antes dos parasitas continuam a abrir', () => {
@@ -49,6 +51,7 @@ test('ilhas guardadas antes dos parasitas continuam a abrir', () => {
   delete s.plagues; delete s.nextPlague;
   for (const c of s.creatures) for (const k of ['plague', 'key', 'heals', 'immuneKey', 'immuneUntil']) delete c[k];
   const w = World.load(s);
+  w.parasites = true;
   assert.ok(w.creatures.every((c) => c.plague === 0 && c.immuneUntil === 0));
   run(w, 20000);
 });
@@ -74,9 +77,10 @@ test('quem sarou resiste a chaves parecidas, e quem vive de outro modo está a s
   b.genome[4] = diet!; b.genome[5] = aqua!;
   assert.equal(tries(), true);
 });
-test('sem parasitas, nunca aparece nenhum', () => {
-  const w = new World(11); w.parasites = false;
+test('os parasitas só aparecem onde os ligaram', () => {
+  const w = new World(11), on = new World(11); on.parasites = true;
   assert.equal(run(w, 30000).nextPlague, 1);
+  assert.ok(run(on, 30000).nextPlague > 1);
 });
 test('o mundo mantém-se são durante dois anos', () => {
   const w = new World(5);

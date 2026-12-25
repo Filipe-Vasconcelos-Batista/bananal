@@ -13,7 +13,7 @@ test('datas em português', () => {
   assert.equal(dateOf(YEAR + SEASON), 'Ano 2, 1.º dia do verão');
 });
 test('todos os acontecimentos reais têm texto completo', () => {
-  const w = new World(2), seen = new Set<string>();
+  const w = new World(2), seen = new Set<string>(); w.parasites = true;
   for (let i = 0; i < 45000; i++) {
     w.step();
     for (const e of w.events) {

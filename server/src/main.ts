@@ -27,6 +27,7 @@ let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4
 function openIsland(name: string): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
   const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), nextWorld = saved ? World.load(saved) : new World(hashSeed(name));
+  nextWorld.parasites = env.PARASITAS === '1';
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
   if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
@@ -119,7 +120,7 @@ function join_(ws: WebSocket): void {
   if (match) send(c, match);
 }
 const hello = () => ({
-    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
+    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, parasites: world.parasites, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
     elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });

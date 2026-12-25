@@ -3,7 +3,7 @@ import { YEAR } from './engine/config.ts';
 import { GENES } from './engine/genome.ts';
 import { World } from './engine/world.ts';
 
-const [seed = '1', ticks = '200000', every = '20000', parasites = '1'] = process.argv.slice(2);
+const [seed = '1', ticks = '200000', every = '20000', parasites = '0'] = process.argv.slice(2);
 const w = new World(Number(seed));
 w.parasites = parasites !== '0';
 const t0 = performance.now();

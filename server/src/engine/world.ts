@@ -77,8 +77,8 @@ export class World {
   plagues = new Map<number, Plague>();
   nextPlague = 1;
   weather: Weather = 'normal';
-  /** Se podem aparecer parasitas novos. Desligada só em experiências; não faz parte do estado guardado. */
-  parasites = true;
+  /** Se podem aparecer parasitas novos. Desligada por omissão, porque falhou a validação do equilíbrio (ver README); não faz parte do estado guardado. */
+  parasites = false;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;

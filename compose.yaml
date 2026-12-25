@@ -10,6 +10,7 @@ services:
     environment:
       ILHA: ${ILHA:-natal-2026}
       VELOCIDADE: ${VELOCIDADE:-4}
+      PARASITAS: ${PARASITAS:-0}
     volumes: ["dados:/data"]
     read_only: true
     tmpfs: [/tmp]

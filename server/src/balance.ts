@@ -3,7 +3,7 @@ import { DAY, YEAR } from './engine/config.ts';
 import { G } from './engine/genome.ts';
 import { World } from './engine/world.ts';
 
-const [seed = '1', years = '12', tag = '', parasites = '1', replica = '0'] = process.argv.slice(2);
+const [seed = '1', years = '12', tag = '', parasites = '0', replica = '0'] = process.argv.slice(2);
 const w = new World(Number(seed)), from = 3 * YEAR;
 w.parasites = parasites !== '0';
 for (let i = 0; i < Number(replica); i++) w.rng.next();
