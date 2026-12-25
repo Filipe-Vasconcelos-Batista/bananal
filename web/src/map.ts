@@ -110,7 +110,7 @@ export class IslandMap {
     for (let y = 0, o = 0; y < cv.height; y++, yield) for (let x = 0; x < cv.width; x++, o += 4) {
       const v = sample(e, x * S, y * S) - up;
       // Manchas lisas, como numa impressão a poucas tintas
-      const band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6)), wet = v <= 0.36;
+      const lush = this.hello.rain ? 1.5 - 1.15 * y * S / h : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
       let c = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
       if (this.hello.climate) {
         // De uma ponta à outra em degraus, com as margens a seguir o relevo.
