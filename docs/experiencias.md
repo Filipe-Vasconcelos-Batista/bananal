@@ -132,6 +132,28 @@ A diferença até foi ao contrário do que eu esperava: apagar a memória custou
 
 Há duas razões possíveis, que não testei. Dez anos podem ser poucos para aprender um calendário. E nenhum sentido lhes diz em que altura do ano estão, por isso um pomar vazio não lhes diz quando volta a dar. A regra dos pomares ficou só nas experiências: nenhuma ilha a usa.
 
+## Aprendem a migrar?
+
+**Sim, mudam de rumo. Se isso lhes serve, não sei.** Pus a fruta a amadurecer numa faixa que atravessa a ilha de leste para oeste e volta, todos os anos, sem mudar o que cada árvore dá num ano. Os bichos receberam dois sentidos: a estação e uma bússola. Ninguém lhes disse que os dois juntos apontam para onde vai a fruta. No controlo cada bicho tem os dois desacertados, sempre pelo mesmo tanto. Dez ilhas por braço (sementes 651 a 660), 15 anos, com o [critério](experiencias/2026-12-25-migracao.md) escrito antes.
+
+| | Sentidos certos | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Rumo: parte do caminho feita para o lado para onde a fruta vai (decide)** | 8,7% | 5,0% | **+3,7 pontos** (1,3), ou 2,9 erros-padrão |
+| Habitantes | 232 | 215 | +17 (14) |
+| Descendentes que ficam às cópias com os dois sentidos calados | **62%** (4) | 52% (3) | |
+
+O controlo também não dá zero: vai-se um pouco atrás da fruta só por a comer. Os sentidos acrescentam o resto.
+
+**O que não bate certo.** Se seguir a fruta ajudasse, as cópias sem os sentidos deviam perder. Ganharam: 62%, a 2,95 erros-padrão de metade, para o lado contrário. Suspeitei das provas. A estação diz para onde a faixa se move, e não onde está, e nas provas largam-se os bichos pela ilha toda. Escrevi um [segundo critério](experiencias/2026-12-25-migracao-2.md) e repeti em dez ilhas novas (691 a 700), largando-os também só junto à fruta:
+
+| Descendentes que ficam aos calados | Parte (erro-padrão) | Resposta |
+|---|---|---|
+| Largados pela ilha toda: repete-se? | 57% (3), ou 2,1 erros-padrão | Não sei |
+| Largados junto à fruta: os sentidos servem? | 54% (3) | Não sei |
+| Diferença entre os dois | −2,6 pontos (2,8) | Não sei: a minha suspeita não se confirmou |
+
+Fica por explicar porque é que um comportamento que evoluiu não dá vantagem nas provas. Uma prova dura um ano, com bichos de muitas linhagens misturadas, e pode medir outra coisa. Também não é memória: a idade média dos vivos anda por um décimo de ano, e quase ninguém vê a volta inteira. O que muda é o instinto, de geração em geração. A regra ficou só nas experiências.
+
 ## Alguém vive do que os outros deixam?
 
 Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
@@ -280,6 +302,7 @@ O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
 ./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
+./dev.sh server node src/migrate.ts 651 15 certo 6 1 # semente, anos, sentidos (certo ou falso), provas, anos de cada uma; «junto» no fim larga-os também junto à fruta
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas

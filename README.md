@@ -105,6 +105,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Usam os dez neurónios que têm? | Só seis fazem falta de certeza. Os outros quatro, juntos, valem pouco ou nada |
 | Usam a memória que têm? | Não sei. Sem ela ficam com 46% dos descendentes, em vez de metade, mas por pouco não chega ao critério |
 | E se a fruta tiver lugar e hora? | Também não sei. Com pomares que dão à vez, esquecer não custou mais |
+| Se a fruta atravessar a ilha todos os anos, aprendem a segui-la? | Um pouco: com uma bússola e a noção da estação, andam mais para onde ela vai. Se isso os ajuda a viver, não sei |
 | Uma catástrofe abre espaço a algo novo? | Não o consegui mostrar. A ilha já se renova depressa sozinha, e recupera num ano de perder nove em cada dez |
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
