@@ -71,6 +71,21 @@ Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 
 
 Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pontos, com erros-padrão de 6 e 5). A medida foi mal escolhida: esta ilha renova-se tão depressa que, mesmo sem catástrofe, quase tudo já é novo ao fim de cinco anos. O salto do primeiro ano é grande, mas não era a pergunta combinada, e com poucos sobreviventes a ilha volta a criar bichos ao acaso, o que pode explicar parte dele. O que se vê bem é a recuperação: de cerca de 13 sobreviventes, a população volta ao normal num ano.
 
+## Um inverno longo derruba os gigantes?
+
+**Não: sobraram os grandes, ao contrário do que se conta dos dinossauros. E oito anos depois já não se via diferença.** Num mundo de quatro ilhas, no ano 60, durante meio ano só nasceu 15% da fruta e das algas de sempre. Dos 734 bichos sobraram entre 62 e 102. Para comparar, noutro futuro do mesmo mundo morreram logo outros tantos, mas à sorte, e num terceiro não aconteceu nada. Cinco réplicas de 12 anos, com as regras e o [critério](experiencias/2026-12-25-asteroide.md) escritos antes. Com cinco pares são precisos 2,78 erros-padrão.
+
+| Tamanho médio (antes: 0,65) | Inverno | Comparação | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Quem sobra, contra mortes à sorte | **0,735** | 0,604 | +0,131 (0,031) | **4,2** |
+| Anos 8 a 12, contra não acontecer nada | 0,626 | 0,635 | −0,009 (0,068) | 0,1 |
+
+**Quem sobra?** Os grandes, nas cinco réplicas, embora numa delas por quase nada (+0,01). A conta explica-o: neste mundo o maior gasta parado 1,7 vezes mais do que o mais pequeno, mas tem quatro vezes mais reservas. Aguenta mais tempo sem comer.
+
+**O mundo fica diferente?** Não sei. A diferença média é quase nula, mas as réplicas vão de −0,23 a +0,17, por isso um efeito médio podia lá estar sem eu o ver. A população recuperou logo no primeiro ano.
+
+São cinco futuros de um só mundo, e só valem para ele. E este mundo é brando com os grandes: nas ilhas que nascem com a [regra do peso](#se-um-corpo-grande-pagar-o-seu-peso-ainda-há-gigantes), um gigante gasta muito mais, e o mesmo inverno pode acabar ao contrário. Isso ainda não experimentei.
+
 ## Cuidar das crias evolui sem ninguém pedir?
 
 Não vi sinal disso. Há um gene, `cuidado`, que começa a 0 em todos e só aparece por mutação. Quem o tem passa energia à própria cria, se ela estiver perto (60), tiver menos de meio dia de vida e estiver com mais fome do que quem a gerou. O máximo é 0,3 por instante, e perde-se um décimo. No controlo o gene muda da mesma maneira, mas não faz nada. É preciso, porque o gene não pode descer de 0 e o acaso, sozinho, já o faz subir. O [critério](experiencias/2026-12-25-cuidado.md) ficou escrito antes de validar, e experimentei uma só versão das regras.
@@ -619,6 +634,7 @@ O que isto **não** mostra: que aprender compense numa ilha onde a fruta não en
 ./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
 ./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
 ./dev.sh server node src/bulk.ts 911 30 peso   # semente, anos; «leve» é o controlo
+DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inverno 2 0.15 # cópia de um mundo guardado, réplica, anos, braço, estações, comida que resta; «acaso» e «nada» são os outros braços
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
