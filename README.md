@@ -85,6 +85,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 
+**O antepassado de todos.** Cada bicho sabe de que linhagem vem. Quando todos os vivos descendem em linha direta do mesmo, a crónica diz quem foi e há quanto tempo viveu, e a contagem recomeça. É a mesma ideia da «Eva mitocondrial» dos humanos.
+
 ## Porquê estas escolhas
 
 - **Porquê vida artificial.** Podia fazer o que quisesse, e quis algo que continuasse a surpreender depois de eu acabar. Eu escrevi as regras, mas não sei o que vai acontecer na tua ilha.
