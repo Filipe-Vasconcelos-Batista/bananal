@@ -46,6 +46,19 @@ A diferença entre as duas linhas é de **+0,12** (erro-padrão 0,02, quase seis
 
 **E o clima aumenta a vantagem de jogar em casa?** Fica por dizer. Com parede e clima a vantagem foi de 21 pontos, em vez de 11, mas a diferença ficou a 2,28 erros-padrão e o limite escrito antes era 2,3. Falhou por muito pouco, e falhou.
 
+## Se um corpo grande pagar o seu peso, ainda há gigantes?
+
+**Há menos, mas não acabam.** Nas contas de sempre, com o resto do corpo a meio, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno, e ainda é um pouco mais rápido. Com a regra do peso, quem passa do tamanho médio gasta como na natureza e fica mais lento. Dez ilhas, 30 anos, com e sem a regra ([critério](experiencias/2026-12-25-peso.md)).
+
+| Anos 21 a 30 | Com peso | Sem peso | Diferença (erro-padrão) |
+|---|---|---|---|
+| Bichos com tamanho acima de 0,8 | 12% | 31% | **−19 pontos** (7) |
+| Tempo com caçadores, nadadores e terrestres | 74% | 60% | +14 pontos (15) |
+
+**Há menos gigantes? Sim**, a 2,9 erros-padrão. Mas em duas das dez ilhas ainda eram mais de um terço dos bichos: continuam a morder com mais força e a aguentar mais tempo sem comer.
+
+**A ilha perde equilíbrio? Não sei.** Não se viu que perca, mas a diferença entre ilhas é grande demais para o garantir.
+
 ## Uma catástrofe abre espaço a algo novo?
 
 Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 10: nada acontece, morrem nove em cada dez ao acaso, ou desaparece só a espécie mais numerosa. Doze ilhas (sementes 441 a 452), critério fixado antes de correr: cinco anos depois, que parte dos vivos é de espécies que não existiam no dia do corte?
@@ -213,6 +226,62 @@ O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca v
 | 12 | 25,6 | 24,7 · 23,4 · 40,3 · 13,8 | 6,8 | 2,5 |
 
 Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Isto não mostra que viajar conte, nem que não conte: com estes números não sei. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
+
+## Porque é que as ilhas velhas param?
+
+**Travam a própria evolução.** Cada bicho tem um gene que diz quanto mudam as crias. Olhei para o fundador de cada espécie com nome, em cinco ilhas que estavam a correr. Entre parênteses, quantas espécies nasceram nesses vinte anos:
+
+| Gene da mutação, de 0 a 1 | natal-2026 | dois-mundos | mares | jardim |
+|---|---|---|---|---|
+| Anos 1 a 20 | 0,53 (38) | 0,50 (26) | 0,72 (98) | 0,53 (50) |
+| Anos 41 a 60 | 0,20 (10) | 0,41 (19) | 0,72 (114) | 0,55 (32) |
+| Anos 81 a 100 | 0,20 (8) | 0,27 (16) | 0,38 (37) | 0,83 (117) |
+| Anos 121 a 140 | 0,11 (7) | 0,12 (12) | 0,27 (14) | |
+| Anos 221 a 240 | 0,07 (6) | 0,10 (12) | | |
+
+Nas três mais velhas o gene desceu e nasceram menos espécies. No jardim subiu, e nasceram mais. A quinta, um mundo grande com 29 anos, ainda não tem passado que chegue: 0,64 e depois 0,58. Isto é só olhar para ilhas diferentes entre si, e uma espécie é um grupo que se afastou nos genes: é natural que com menos mutação nasçam menos.
+
+Para saber se a descida é coisa do acaso, soltei o travão. Peguei na natal-2026 no ano 238, pus esse gene a 0,5 em todos os bichos e deixei correr cinco futuros diferentes, ao lado de cinco sem mexer em nada ([critério](experiencias/2026-12-25-travao.md)).
+
+| Média de cinco futuros, 25 anos | Solta | Sem mexer |
+|---|---|---|
+| Gene da mutação no princípio | 0,50 | 0,07 |
+| Gene da mutação no fim | **0,29** (0,05) | 0,06 (0,00) |
+| Espécies novas por cinco anos, do princípio para o fim | 13, 9, 7, 8, 6 | 5, 4, 5, 3, 3 |
+| Chegam à comida que veem, no fim | 97% | 100% |
+
+**A ilha volta a travar? Sim.** Desceu nos cinco futuros, a 4,5 erros-padrão. **A novidade dura? Não sei.** Do ano 11 em diante nasceram mais 9,6 espécies na solta, mas a 1,8 erros-padrão, e metade da conta vem de um só futuro. Tudo isto vale para esta ilha, porque são futuros da mesma.
+
+A minha leitura, que esta experiência não prova: quando quase todos já vivem bem, uma cria diferente sai quase sempre pior, e ficam as famílias que menos mudam. O que falta a uma ilha velha não seria tempo nem mutação, seria um mundo que mudasse.
+
+## E num mundo que muda, a ilha não trava?
+
+**Não sei, e nada aponta para o que eu esperava.** Se as ilhas travam por o mundo estar parado, deviam travar menos onde ele muda. Fiz ilhas em que o clima inteiro aquece e arrefece, numa volta de 20 anos, e comparei-as com as mesmas ilhas de clima parado. Dez sementes, 30 anos ([critério](experiencias/2026-12-25-eras.md)).
+
+| | Com eras | Paradas | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gene da mutação, anos 21 a 30 | 0,44 | 0,49 | −0,05 (0,05) |
+| Espécies com nome, anos 11 a 30 | 67 | 66 | +1 (14) |
+
+O gene desceu nas duas, e a diferença, se existir, vai ao contrário do que eu pensava. Com estes números, um ganho maior do que 0,06 por causa das eras é pouco provável nestes 30 anos. Quanto às espécies, a conta varia tanto de ilha para ilha que não exclui quase nada.
+
+Isto não explica porque é que as ilhas travam. Só tira força à minha explicação, pelo menos para eras como estas. O mesmo gene governa o corpo e o cérebro, e uma ideia que fica por testar é ser o cérebro a puxá-lo para baixo: o clima pede corpos novos, mas uma cria com o cérebro trocado deixa de saber comer.
+
+## Quem trava a ilha, o corpo ou o cérebro?
+
+**O cérebro, sozinho, chega para a travar. Que o corpo não trave, não sei.** Um só gene diz quanto mudam as crias no corpo e no cérebro. Separei-os: em duas ilhas velhas pus o gene a 0,5 em todos e deixei-o mandar só no corpo, só no cérebro ou em nada. O resto mudava sempre como se ele valesse 0,5. Cinco futuros de 25 anos para cada caso ([critério](experiencias/2026-12-25-cerebro.md)).
+
+| Gene ao fim de 25 anos (erro-padrão) | natal-2026 | dois-mundos |
+|---|---|---|
+| Só manda no cérebro | **0,19** (0,05) | **0,24** (0,05) |
+| Só manda no corpo | 0,48 (0,04) | 0,39 (0,08) |
+| Não manda em nada | 0,47 (0,03) | 0,49 (0,02) |
+
+**Cada parte, sozinha, trava?** O cérebro sim, nas duas ilhas, a 5,1 e 4,3 erros-padrão do acaso. O corpo não se viu que travasse em nenhuma.
+
+**É o cérebro mais do que o corpo?** Pelo critério, não sei. Tinha de se ver nas duas ilhas: na natal-2026 a diferença está a 4,4 erros-padrão, mas na dois-mundos só a 1,5.
+
+Faz sentido com o resto. Os bichos destas ilhas quase nunca falham a comida que veem, e uma cria com o cérebro trocado tem muito a perder. Se for assim, o corpo muda pouco por ir preso ao mesmo gene. Na vida real também não há um botão único para tudo: há partes do ADN que mudam mais do que outras. Dar um gene a cada parte fica para uma próxima regra.
 
 ## Porque é que quem chega de jangada não fica?
 
@@ -416,6 +485,62 @@ As perseguições são curtas, segundo e meio, seja qual for o caçador. Não vi
 
 O que isto **não** mostra: que a chita e o caçador por exaustão não possam aparecer. Trinta anos podem ser poucos, a prova direta só vê um ano, e mede os genes em bichos com cérebros feitos a outra medida. Outros números para o cansaço dariam outra história.
 
+## Asas, e uma copa a que só alguns chegam
+
+**A evolução faz crescer asas mais do que o acaso. Que a maioria chegue a voar, não sei, e ao fim de 20 anos quem as tem deixa menos descendentes do que quem não as tem.** Na Terra cada invenção abre um sítio novo para viver. Aqui o sítio novo é a copa: parte da fruta fica lá em cima um dia antes de cair. Chega-se lá com um corpo grande, como a girafa, até meio da altura, ou com asas, até ao cimo. O gene começa a 0 em todos. As regras e o [critério](experiencias/2026-12-25-asas.md) ficaram escritos antes de validar. Foram dez ilhas por braço (sementes 891 a 900), 20 anos cada. No controlo a copa é a mesma e o gene muda, mas não faz nada nem custa nada.
+
+**A evolução chega às asas?** Médias dos anos 16 a 20:
+
+| | Com efeito | Sem efeito | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Gene das asas | 0,249 | 0,151 | **+0,098** (0,037) | 2,67 |
+| Bichos com asa que chega para voar | 16,4% | 6,9% | +9,5 pontos (8,9) | 1,07 |
+
+Eram precisos 2,3. Quanto ao gene, **sim**. Quanto ao voo, **não sei**: numa ilha podiam voar 55% e noutras duas quase ninguém. Em quatro das dez a crónica chegou a contar que havia um bando a voar.
+
+**E se as asas forem sorteadas?** No ano 20, em quatro cópias de cada ilha, sorteia-se a cada bicho não ter asas, ter meia asa (salta até meio da copa) ou ter asa que voa, acertada ao corpo dele. Um ano depois contam-se os descendentes. Sem seleção cabe um terço a cada um.
+
+| | Sem asas | Meia asa | Asa que voa |
+|---|---|---|---|
+| Parte dos descendentes (erro-padrão) | **48,1%** (3,2) | 25,1% (3,3) | 26,8% (4,1) |
+
+**Ganha quem não tem asas**, por 4,7 erros-padrão à meia asa e 3,2 à que voa. **Não vi um vale** entre não ter asas e voar: a meia asa não fica abaixo da que voa (−1,7 pontos, erro-padrão 6,7). Perdem as duas. O salto mais caro é o momento em que se passa a voar, porque estar no ar duplica o que o corpo gasta parado.
+
+**As duas respostas parecem contradizer-se.** Isto já não estava no critério: vi-o depois, ano a ano.
+
+| Gene médio | Ano 1 | 3 | 5 | 8 | 12 | 15 | 20 |
+|---|---|---|---|---|---|---|---|
+| Com efeito | 0,02 | 0,23 | 0,37 | 0,37 | 0,32 | 0,29 | 0,24 |
+| Sem efeito | 0,02 | 0,04 | 0,05 | 0,08 | 0,10 | 0,14 | 0,15 |
+
+O gene dispara nos primeiros cinco anos e depois desce, nas dez ilhas, enquanto no controlo sobe devagar. A diferença do ano 20 é o que resta dessa subida, e com mais anos podia desaparecer. A minha leitura, que não testei: no princípio a copa está cheia e ninguém lhe toca, e uma asa pequena paga-se logo; depois todos lá chegam e fica só a conta. A prova direta também tem um senão: um terço de cada é mais voadores do que tinham sete das dez ilhas, e se só há fruta alta para poucos, a mais perdem.
+
+**E a girafa?** Não a vi. Na tabela, o gene do tamanho nos anos 16 a 20. O tamanho não estava no critério, e isto é só descrição.
+
+| Tamanho médio | |
+|---|---|
+| Com asas | 0,19 |
+| A mesma copa, sem asas que sirvam | 0,46 |
+| Ilha de sempre | 0,39 |
+
+Com a copa só ao alcance dos grandes, os corpos não cresceram de forma que se distinga do acaso (+0,07, erro-padrão 0,08). Com asas ficaram mais pequenos do que no controlo nas dez ilhas (−0,27, erro-padrão 0,07): a mesma asa levanta melhor um corpo pequeno.
+
+**Faz mal à ilha? Há um sinal de alerta forte.** Também não estava no critério. Dos anos 3 a 20:
+
+| | Asas | Controlo | Ilha de sempre |
+|---|---|---|---|
+| Habitantes | 195 | 200 | 218 |
+| Os três modos de vida convivem | **26%** | 50% | 59% |
+| Tempo com caçadores (5 ou mais) | **31%** | 57% | 75% |
+| Tempo com nadadores (15 ou mais) | 85% | 88% | 79% |
+| Presas por ano | 109 | 616 | 834 |
+
+Os caçadores quase desaparecem. Contra o controlo, a convivência desce 24 pontos (erro-padrão 9) e o tempo com caçadores 26 (9). Não separei as causas: presas mais pequenas, saltos que tiram força às dentadas, ou presas no ar. Os nadadores não mudaram de forma que se note.
+
+**O que correu mal.** Na primeira versão as contas do voo cresciam com o peso, e para um corpo minúsculo voar era quase de graça: em quatro ilhas de quatro acabaram quase todos minúsculos e a voar. Mudei a conta, antes de validar, para vezes o que cada corpo gasta parado. A resposta depende, portanto, do preço que escolhi. A copa não dá mais fruta por árvore, mas comeu-se menos do que na ilha de sempre: 20 mil frutos e algas por ano contra 28 mil. Não sei porquê.
+
+O que isto **não** mostra: que voar não compense com outros preços, o que acontece depois do ano 20, nem se num mundo grande a evolução faz voadores que passam de ilha em ilha. Sei só que podem: num mundo de quatro ilhas dei asas a metade dos bichos, e em pouco mais de um dia houve 44 chegadas a terra noutra ilha, sem nenhuma tempestade. Fica por fazer dar também uma altura às árvores, para haver uma corrida entre elas e quem as come.
+
 ## Aprender durante a vida compensa?
 
 **Sim. Quando a fruta engana, aprender espalha-se, e quem aprende deixa muito mais descendentes. Mas a ilha fica menos equilibrada.** Até aqui só as famílias aprendiam, por evolução: cada bicho morria com o cérebro com que nasceu. Nestas ilhas as bananas têm duas cores, uma alimenta e a outra faz mal, e trocam ao fim de 3 a 7 dias. Os bichos têm crias com 2,2 dias de idade, em média, por isso uma família não chega a tempo. Um gene, `aprende`, que começa a 0 em todos, deixa cada um guardar uma opinião de cada cor conforme o que comeu. Dez ilhas por braço (sementes 841 a 850), 20 anos, comparadas semente a semente, com as regras e o [critério](experiencias/2026-12-25-aprender.md) escritos antes.
@@ -491,9 +616,13 @@ O que isto **não** mostra: que aprender compense numa ilha onde a fruta não en
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
+./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
+./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
+./dev.sh server node src/bulk.ts 911 30 peso   # semente, anos; «leve» é o controlo
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
+./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
 ./dev.sh server node src/learning.ts 841 20 certo 6 0.5 # semente, anos, braço, provas, anos de cada uma; «baralhado», «mudo» e «sem» são os outros braços
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { narrate, worldly } from '../src/chronicle.ts';
 import { YEAR } from '../src/engine/config.ts';
+import { leaderIn } from '../src/gazette.ts';
 import { encodeGenome } from '../src/engine/genome.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
 import { Store } from '../src/store.ts';
@@ -90,4 +91,11 @@ test('num mundo de várias ilhas a crónica fala do mundo, e as ilhas ficam para
   assert.equal(narrate(many)!.text, 'Contam-se 900 bichos na ilha.'); assert.equal(narrate(many, true)!.text, 'Contam-se 900 bichos no mundo.');
   assert.equal(worldly('A ilha perdeu a família. Cada ilha tem uma só ilha, e 100 anos de ilha.'), 'O mundo perdeu a família. Cada ilha tem uma só ilha, e 100 anos de mundo.');
   assert.match(narrate({ tick: YEAR, type: 'chegada', data: { especie: 'Aa bb', ilha: 'x', id: 1 } }, true)!.text, /vindos da ilha x/);
+});
+
+test('com uma só espécie com nome não se diz que ninguém é mais numeroso, e a gazeta continua a ler quem vai à frente', () => {
+  for (let y = 1; y <= 3; y++) {
+    const t = narrate({ tick: y * YEAR, type: 'ano', data: { ano: y, total: 105, nasceram: 9, fome: 5, velhice: 3, predacao: 1, dominante: 'Ilhovagus tenax', dominantes: 104, especies: 1, arvores: 60 } })!.text;
+    assert.doesNotMatch(t, /Entre 1|mais numeros|À frente/); assert.deepEqual(leaderIn(t), { name: 'Ilhovagus tenax', count: 104 });
+  }
 });

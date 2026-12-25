@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { duel } from '../src/duel.ts';
-import { encodeFrame } from '../src/frame.ts';
+import { BODY, encodeFrame } from '../src/frame.ts';
 import { BANANA, DAY, MATURITY, YEAR } from '../src/engine/config.ts';
 import { decodeGenome, distance, encodeGenome, G, GENOME_LEN, inherit, NG, NI, randomGenome } from '../src/engine/genome.ts';
 import { RAIN } from '../src/engine/rain.ts';
@@ -72,13 +72,13 @@ test('sem a regra, o gene muda mas a história é a mesma, e guarda-se como dant
   const off = run(new World(12), 12000), drift = new World(12); drift.learnMutates = true; run(drift, 12000);
   const strict = (w: World) => print(w).replace(/"genome":"[^"]+"|"founder":"[^"]+"/g, '');
   assert.ok(drift.creatures.some((c) => c.genome[G.learn]! > 0)); assert.equal(strict(off), strict(drift)); assert.doesNotMatch(print(off), /"taste"|"likes"|"tint"/);
-  for (const c of off.save().creatures) assert.equal(Buffer.from(c.genome, 'base64').length, (GENOME_LEN - 2) * 4);
+  for (const c of off.save().creatures) assert.equal(Buffer.from(c.genome, 'base64').length, (GENOME_LEN - NG + G.breath) * 4);
   const g = randomGenome(new Rng(1)), h = g.slice(); h[G.learn] = 1; assert.equal(distance(g, h), 0);
 });
 test('genomas de todas as idades leem-se, e quem não aprende escreve-se como antes', () => {
   const g = randomGenome(new Rng(4)), all = Array.from(g), pack = (v: number[]) => Buffer.from(Float32Array.from(v).buffer).toString('base64'), upTo = (n: number) => pack([...all.slice(0, n), ...all.slice(NG)]);
-  assert.equal(g[G.learn], 0); for (const n of [G.care, G.breath, G.learn, NG]) assert.deepEqual(decodeGenome(upTo(n)), g); assert.equal(encodeGenome(g), upTo(G.breath));
-  const fast = g.slice(); fast[G.breath] = 0.7; assert.equal(Buffer.from(encodeGenome(fast), 'base64').length, (GENOME_LEN - 1) * 4); assert.deepEqual(decodeGenome(encodeGenome(fast)), fast);
+  assert.equal(g[G.learn], 0); for (const n of [G.care, G.breath, G.wings, G.learn, NG]) assert.deepEqual(decodeGenome(upTo(n)), g); assert.equal(encodeGenome(g), upTo(G.breath));
+  const fast = g.slice(); fast[G.breath] = 0.7; assert.equal(Buffer.from(encodeGenome(fast), 'base64').length, (GENOME_LEN - NG + G.wings) * 4); assert.deepEqual(decodeGenome(encodeGenome(fast)), fast);
   const wise = g.slice(); wise[G.learn] = 0.3; assert.equal(Buffer.from(encodeGenome(wise), 'base64').length, GENOME_LEN * 4); assert.deepEqual(decodeGenome(encodeGenome(wise)), wise);
 });
 for (const [name, flora, more] of [['sozinha', false, () => {}], ['com flora, clima, chuva, fôlego, cuidado e parasitas', 2, (w: World) => { w.care = w.careMutates = w.parasites = true; }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
@@ -100,8 +100,8 @@ test('o gene herda-se de um dos pais e fica entre 0 e 1', () => {
 test('a ficha e o fotograma mostram as duas cores e a opinião, só onde existem', () => {
   const { w, c } = eater(1); c.likes = [0.5, -0.5]; assert.deepEqual(w.inspect(c.id)!.taste, { likes: [0.5, -0.5], good: w.taste!.good });
   w.nf = 0; for (const t of [0, 1] as const) w.addFood(BANANA, 500, 500, 0, w.tick, undefined, t); w.addFood(2, 500, 500, 0, w.tick, undefined, 1);
-  const b = encodeFrame(w); assert.equal(b.length, 12 + 24 + 18); assert.equal(b[12 + 23], 255); assert.deepEqual([0, 1, 2].map((i) => b[12 + 24 + i * 6 + 4]! & 3), [1, 0, 2]);
-  const off = eater(1, false); assert.equal(off.w.inspect(off.c.id)!.taste, null); off.w.nf = 0; off.w.addFood(BANANA, 500, 500, 0, 0, undefined, 1); assert.equal(encodeFrame(off.w)[12 + 24 + 4]! & 3, 1);
+  const b = encodeFrame(w); assert.equal(b.length, 12 + BODY + 18); assert.equal(b[12 + 23], 255); assert.deepEqual([0, 1, 2].map((i) => b[12 + BODY + i * 6 + 4]! & 3), [1, 0, 2]);
+  const off = eater(1, false); assert.equal(off.w.inspect(off.c.id)!.taste, null); off.w.nf = 0; off.w.addFood(BANANA, 500, 500, 0, 0, undefined, 1); assert.equal(encodeFrame(off.w)[12 + BODY + 4]! & 3, 1);
 });
 test('num duelo entre ilhas destas a fruta também engana, e repete-se igual', () => {
   const rng = new Rng(3), g = [randomGenome(rng), randomGenome(rng)]; let trick = false;

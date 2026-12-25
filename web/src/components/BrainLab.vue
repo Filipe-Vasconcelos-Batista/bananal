@@ -31,7 +31,7 @@ const run = computed(() => {
     }
     // Onde correr cansa, começa com o fôlego cheio.
     const force = Math.max(0, out[0]!), pace = breath ? paceOf(breath, wind) : 1; if (breath) wind = breathe(wind, force, breath.lasts);
-    a += out[1]! * 0.16; const m = wet.value ? 0.25 + 0.75 * g[5]! : 1 - 0.55 * g[5]!; v += (force * props.b.vmax * m * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v; path.push([x, y]);
+    a += out[1]! * 0.16; const wing = props.b.flight ? g[12]! : 0, m = props.b.flight && props.b.flight.lift >= 1 && force > 0.5 && energy.value > 0.15 ? 1 : wet.value ? 0.25 + 0.75 * g[5]! * (1 - 0.5 * wing) : 1 - 0.55 * g[5]!; v += (force * props.b.vmax * m * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v; path.push([x, y]);
     if (out[2]! > 0.3) bites++;
     for (const k of ['fruta', 'carne'] as const) if (things[k].on && Math.hypot(things[k].x - x, things[k].y - y) < props.b.r + 5) ate = k;
     if (ate) break;
@@ -54,7 +54,7 @@ function draw() {
   else if (things.fruta.on) { g.strokeStyle = FRUIT[red.value ? 1 : 0][1]; g.lineWidth = 6; g.beginPath(); g.arc(things.fruta.x, things.fruta.y - 5, 10, 0.35, 2.5); g.stroke(); }
   if (things.carne.on) { g.fillStyle = '#c9403a'; g.beginPath(); g.arc(things.carne.x, things.carne.y, 8, 0, 7); g.fill(); g.fillStyle = '#ffe9df'; g.beginPath(); g.arc(things.carne.x - 2, things.carne.y - 2, 3, 0, 7); g.fill(); }
   if (things.outro.on) { g.save(); g.translate(things.outro.x, things.outro.y); g.rotate(Math.PI); drawCritter(g, { hue: 0.02, size: 1, diet: 0.8, aqua: 0, pattern: 0.9 }, 16, 0.5); g.restore(); }
-  const q = props.b.genes, look = { size: q[0]!, diet: q[4]!, aqua: q[5]!, hue: q[8]!, pattern: q[9]! };
+  const q = props.b.genes, look = { size: q[0]!, diet: q[4]!, aqua: q[5]!, hue: q[8]!, pattern: q[9]!, wings: props.b.flight ? q[12]! : 0 };
   g.save(); g.globalAlpha = 0.4; g.translate(r.x, r.y); g.rotate(r.a); drawCritter(g, look, props.b.r * 1.2, 0.5); g.restore(); drawCritter(g, look, props.b.r * 1.2, 0.5);
 }
 onMounted(draw); watch([run, night, wet, red], draw, { flush: 'post' });

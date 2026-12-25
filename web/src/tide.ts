@@ -7,6 +7,8 @@ const YEAR = 14400, SEASON = YEAR / 4;
 export function seaAt(t: NonNullable<Hello['tide']>, tick: number): number {
   return SEA + (t.top - SEA) * Math.max(0, Math.min(1, 0.5 - 0.75 * Math.cos(Math.floor(tick / SEASON) / 4 / t.period * 2 * Math.PI)));
 }
+/** O que a era soma ao calor de todos os sítios. A mesma conta que o motor faz em server/src/engine/eras.ts. */
+export const driftAt = (period: number | null | undefined, tick: number): number => period ? Math.sin(Math.floor(tick / SEASON) * SEASON / YEAR / period * 2 * Math.PI) : 0;
 /** Uma pintura que se pode fazer aos bocados. */
 export type Painting<T> = Generator<void, T>;
 export function finish<T>(p: Painting<T>): T { for (;;) { const r = p.next(); if (r.done) return r.value; } }

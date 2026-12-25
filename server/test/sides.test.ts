@@ -79,7 +79,7 @@ test('uma base antiga abre, continua e fica em branco no passado', () => {
       old.close();
       const s = new Store(path), w = people(full(), some(30), some(30)); w.tick = 51 * STAT_EVERY;
       assert.equal(s.stats().length, 50); assert.ok(s.stats().every((r) => r.pop > 0 && r.lados === null && r.tamOeste === null && r.climaLeste === null));
-      s.stat({ tick: w.tick, pop: 51, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: null, polpa: null, casca: null, raiz: null, ...sidesOf(w) }); s.close();
+      s.stat({ tick: w.tick, pop: 51, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: null, muta: null, polpa: null, casca: null, raiz: null, ...sidesOf(w) }); s.close();
       const again = new Store(path), r = again.stats(); assert.equal(r.length, 51); assert.deepEqual({ ...r.at(-1)!, ...sidesOf(w) }, { ...r.at(-1)! }); assert.notEqual(r.at(-1)!.lados, null);
       assert.equal(again.statsIn(0, YEAR * 9).length, 51); again.close();
     }

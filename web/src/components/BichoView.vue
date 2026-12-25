@@ -11,7 +11,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NI = 22, NH = 10, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]! }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0 }; });
 const yi = (i: number) => 9 + i * 14.2, yh = (h: number) => 24 + h * 30, yo = (o: number) => 50 + o * 40;
 /** Só as ligações que estão mesmo a pesar neste instante. */
 const links = computed(() => {
@@ -22,7 +22,7 @@ const links = computed(() => {
 });
 const doing = computed(() => {
   const b = bicho.value!, o = b.outputs, w: string[] = [];
-  w.push(o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
+  w.push(b.flight?.aloft ? 'voa' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
@@ -33,6 +33,11 @@ const age = computed(() => { const t = bicho.value!.age, d = Math.floor(t / 1200
 const gait = computed(() => {
   const { fast, slow, lasts } = bicho.value!.breath!, x = (v: number) => `${Math.round(v * 100)}%`, g = bicho.value!.genes[11]!;
   return `${g < 0.3 ? 'É de arranque' : g > 0.7 ? 'É de resistência' : 'Está a meio caminho entre o arranque e a resistência'}: descansado corre a ${x(fast)} da velocidade do corpo, sem fôlego a ${x(slow)}. A toda a força, o fôlego dura-lhe ${(lasts / 30).toFixed(0)} segundos.`;
+});
+/** O que as asas lhe permitem, em palavras. */
+const wings = computed(() => {
+  const { lift, reach } = bicho.value!.flight!, up = `Chega a ${pct(reach)} da altura da copa`;
+  return !lift ? `Não tem asas. ${up}, só pelo tamanho.` : lift < 0.05 ? `${up}. As asas ainda quase não ajudam.` : lift < 1 ? `Não voa. ${up}, a saltar, e escapa a parte das dentadas.` : 'As asas chegam para voar: colhe fruta em toda a copa e passa por cima da água. Para apanhar o que está no chão, tem de pousar.';
 });
 const days = (ticks: number) => { const d = Math.max(1, Math.round(ticks / 1200)); return d === 1 ? 'um dia' : `${d} dias`; };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -70,6 +75,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <h2>Corpo</h2>
       <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></dl>
       <p v-if="bicho.breath" class="facts">{{ gait }}</p>
+      <p v-if="bicho.flight" class="facts">{{ wings }}</p>
       <template v-if="bicho.taste"><h2>O que aprendeu</h2><dl class="bars"><div v-for="(t, i) in TINTS" :key="t"><dt>Fruta {{ t }}</dt><dd class="both"><i :class="{ bad: bicho.taste.likes[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.taste.likes[i]!) / 2), width: pct(Math.abs(bicho.taste.likes[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ learned(bicho.taste.likes) }} Neste momento a boa é a {{ TINTS[bicho.taste.good] }}.{{ bicho.genes[12] ? '' : ' Não tem o gene de aprender.' }}</p></template>
     </template>

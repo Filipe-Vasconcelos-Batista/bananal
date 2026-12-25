@@ -40,7 +40,7 @@ export function lasting(ticks: number, digits = false): string {
 
 /** O nome e a conta da espécie da frente, como o cronista os escreveu no balanço do ano. */
 export function leaderIn(text: string): { name: string; count: number } | null {
-  const m = /Os mais numerosos são os (.+?), (\d+) ao todo/.exec(text) ?? /mais numeroso do que os (.+?), que são (\d+)/.exec(text) ?? /À frente vão os (.+?), com (\d+)\./.exec(text);
+  const m = /Os mais numerosos são os (.+?), (\d+) ao todo/.exec(text) ?? /mais numeroso do que os (.+?), que são (\d+)/.exec(text) ?? /À frente vão os (.+?), com (\d+)\./.exec(text) ?? /Só têm nome os (.+?), que são (\d+)\./.exec(text);
   return m ? { name: m[1]!, count: +m[2]! } : null;
 }
 export const totalIn = (text: string): number | null => { const m = /(\d+) habitantes?\b/.exec(text); return m ? +m[1]! : null; };
@@ -211,7 +211,7 @@ function edition(store: Store, w: World, n: number): Edition {
   }
 
   // ---------- o que a crónica já contou bem ----------
-  const TOLD: Record<string, number> = { século: 56, eva: 58, cuidado: 50, morte: 34, caçador: 32, longevo: 31, prolífico: 30, geração: 24 };
+  const TOLD: Record<string, number> = { século: 56, eva: 58, cuidado: 50, era: 45, morte: 34, caçador: 32, longevo: 31, prolífico: 30, geração: 24 };
   // De trás para a frente: de cada recorde fica o último, que é o que vale no fim da década.
   for (const e of [...entries].reverse()) {
     const weight = e.type === 'clima' && e.title.startsWith('Praga') ? 57 : e.type === 'fim-epidemia' && e.weight === 3 ? 61 : TOLD[e.type];

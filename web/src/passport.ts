@@ -3,8 +3,9 @@ import { notify, send, state, type Bicho } from './net';
 const KIND = 'bananal-passaporte';
 /** Guarda o bicho num ficheiro pequeno, com o genoma completo. */
 export function savePassport(b: Bicho): void {
-  // Sem o gene de aprender, e com o fôlego a meio, escreve-se como antes de esses genes existirem, para que uma ilha com um Bananal mais antigo o saiba ler.
-  const genes = b.genes[12] ? b.genes : b.genes.slice(0, b.genes[11] === 0.5 ? 11 : 12), bytes = new Uint8Array(Float32Array.from([...genes, ...b.weights]).buffer);
+  // Os últimos genes que estão no valor com que todos nascem não se escrevem, como antes de existirem, para que um Bananal mais antigo o saiba ler.
+  const born = [0.5, 0, 0]; let n = b.genes.length; while (n > 11 && b.genes[n - 1] === born[n - 12]) n--;
+  const genes = b.genes.slice(0, n), bytes = new Uint8Array(Float32Array.from([...genes, ...b.weights]).buffer);
   let s = ''; for (const v of bytes) s += String.fromCharCode(v);
   const file = new Blob([JSON.stringify({ tipo: KIND, versao: 1, nome: b.name, especie: b.species, geracao: b.gen, ilha: state.hello?.ilha, genoma: btoa(s) }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = `${b.name}-${b.species}.bicho.json`.replace(/\s+/g, '-').toLowerCase(); a.click();
