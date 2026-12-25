@@ -27,6 +27,7 @@ export function narrate(e: WorldEvent): Entry | null {
   const entry = (title: string, text: string, weight: 1 | 2 | 3, ref: number | null = null): Entry => ({ tick: e.tick, type: e.type, title, text, weight, ref });
   switch (e.type) {
     case 'eva': return entry('O antepassado de todos', `Os ${d.vivos} bichos vivos hoje descendem todos, em linha direta, de ${d.nome}, um ${d.especie} que nasceu há ${years(+d.ha!)}. Todas as outras linhagens do seu tempo se perderam.`, 3);
+    case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo} na ilha. Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.`, 3, +d.id!);
     case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.

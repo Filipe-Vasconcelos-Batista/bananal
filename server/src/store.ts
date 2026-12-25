@@ -66,6 +66,11 @@ export class Store {
   entries(before: number, limit: number, minWeight: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE id < ? AND weight >= ? ORDER BY id DESC LIMIT ?').all(before, minWeight, limit) as never;
   }
+  /** Procura no título e no texto; % e _ são letras como as outras. */
+  search(text: string, limit = 100): (Entry & { id: number })[] {
+    const like = `%${text.replace(/[\\%_]/g, '\\$&')}%`;
+    return this.db.prepare("SELECT * FROM entries WHERE title LIKE ? ESCAPE '\\' OR text LIKE ? ESCAPE '\\' ORDER BY id DESC LIMIT ?").all(like, like, limit) as never;
+  }
   /** As espécies que interessa desenhar: vivas, as extintas mais numerosas, a escolhida, e os antepassados de todas. */
   species(living: number[], selected: number, top = 40): SpeciesRow[] {
     const found = new Map<number, SpeciesRow>(), best = this.db.prepare('SELECT id FROM species ORDER BY peak DESC LIMIT ?').all(top) as { id: number }[];

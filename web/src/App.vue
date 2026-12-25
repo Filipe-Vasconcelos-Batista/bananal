@@ -84,12 +84,12 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
       <Islands v-if="choosing" @close="choosing = false" />
     </main>
     <aside>
-      <p v-if="state.status" class="tally"><span><b>{{ state.status.pop }}</b> bichos</span><span><b>{{ state.status.speciesTotal }}</b> espécies</span><span><b>{{ state.status.gen }}</b> gerações</span></p>
+      <p v-if="state.status" class="tally"><span><b>{{ state.status.pop }}</b> {{ state.status.pop === 1 ? 'bicho' : 'bichos' }}</span><span><b>{{ state.status.speciesTotal }}</b> {{ state.status.speciesTotal === 1 ? 'espécie' : 'espécies' }}</span><span><b>{{ state.status.gen }}</b> {{ state.status.gen === 1 ? 'geração' : 'gerações' }}</span></p>
       <nav role="tablist"><button v-for="t in TABS" :key="t[0]" role="tab" :aria-selected="tab === t[0]" @click="tab = t[0]">{{ t[1] }}</button></nav>
       <div class="body" role="tabpanel">
         <Chronicle v-if="tab === 'cronica'" @bicho="watchBicho" @species="(id) => { species = id; tab = 'especies'; }" />
         <SpeciesTree v-else-if="tab === 'especies'" :selected="species" @select="highlight" />
-        <Charts v-else-if="tab === 'numeros'" /><BichoView v-else />
+        <Charts v-else-if="tab === 'numeros'" /><BichoView v-else @bicho="watchBicho" />
       </div>
     </aside>
   </div>

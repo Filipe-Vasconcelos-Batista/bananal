@@ -26,6 +26,10 @@ export interface Species {
   id: number; parent: number; /** antepassado reconhecido mais próximo */ root: number;
   name: string; born: number; count: number; peak: number; recognised: boolean; founder: Genome;
 }
+export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
+/** Modo de vida de um bicho, segundo o corpo. */
+export const wayOf = (g: Genome): 0 | 1 | 2 => g[G.diet]! > 0.45 ? 0 : g[G.aqua]! > 0.6 ? 1 : 2;
+export interface Way { genome: string; seen: number }
 export interface House { born: number; species: string }
 export interface Tree { x: number; y: number; dies: number }
 export type Weather = 'normal' | 'seca' | 'abundância' | 'rigor' | 'praga';
@@ -40,7 +44,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][];
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[];
   creatures: (Omit<Creature, 'genome' | 'out' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[] };
@@ -60,6 +64,8 @@ export class World {
   trees: Tree[] = [];
   treesRev = 0;
   houses = new Map<number, House>();
+  /** O último exemplar próspero de cada modo de vida, para poder voltar numa jangada. */
+  ways: (Way | null)[] = [null, null, null];
   weather: Weather = 'normal';
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
@@ -248,6 +254,23 @@ export class World {
     this.houses.clear();
     for (const c of this.creatures) this.found(c);
   }
+  /** Efeito de resgate: um modo de vida ausente há um ano pode voltar do mar. Sem isto, uma extinção local era para sempre. */
+  private rafts(): void {
+    const groups: Creature[][] = [[], [], []];
+    for (const c of this.creatures) groups[wayOf(c.genome)]!.push(c);
+    for (let k = 0; k < 3; k++) {
+      const g = groups[k]!, way = this.ways[k];
+      if (g.length >= 12) this.ways[k] = { genome: encodeGenome(this.rng.pick(g).genome), seen: this.tick };
+      else if (way && g.length >= 3) way.seen = this.tick;
+      else if (way && this.tick - way.seen > YEAR && this.creatures.length + 8 <= MAX_CREATURES) {
+        way.seen = this.tick;
+        const genome = decodeGenome(way.genome), t = this.rng.pick(this.terrain.shallow), x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE;
+        const first = this.spawn(genome, x, y, null, 120);
+        for (let i = 1; i < 8; i++) this.spawn(mutate(genome, this.rng), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 120);
+        this.emit('jangada', { id: first.id, modo: WAYS[k]!, especie: this.species.get(first.species)!.name });
+      }
+    }
+  }
   private die(c: Creature, cause: Cause): void {
     this.year[cause]++;
     this.byId.delete(c.id);
@@ -340,7 +363,7 @@ export class World {
     this.tick++;
     if (this.tick % SEASON === 0) this.turnSeason();
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
-    if (this.tick % DAY === 0) this.lookForEve();
+    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); }
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
     if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
@@ -534,7 +557,7 @@ export class World {
     const f = <T extends ArrayLike<number>>(a: T) => Array.from(a).slice(0, this.nf);
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
-      weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses],
+      weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
       creatures: this.creatures.map(({ genome, out, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -546,7 +569,7 @@ export class World {
     if (s.version !== 1) throw new Error(`versão de mundo desconhecida: ${s.version}`);
     const w = new World(s.seed, false);
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
-    w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses);
+    w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
     for (const x of s.creatures) {
       const c = { ...x, house: x.house ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
       w.derive(c);
@@ -557,6 +580,24 @@ export class World {
     w.nf = s.food.x.length;
     w.fx.set(s.food.x); w.fy.set(s.food.y); w.fk.set(s.food.kind); w.fb.set(s.food.born); w.fv.set(s.food.value);
     return w;
+  }
+  /** Quem se destaca neste momento, e quem tem nome dado por um visitante. */
+  notables() {
+    const card = (c: Creature, why: string) => ({ id: c.id, name: c.name ?? personName(c.id), species: this.species.get(c.species)!.name, why, look: { size: c.genome[G.size]!, diet: c.genome[G.diet]!, aqua: c.genome[G.aqua]!, hue: c.genome[G.hue]!, pattern: c.genome[G.pattern]! } });
+    const best = (score: (c: Creature) => number, why: (c: Creature) => string, min: number) => {
+      let top: Creature | null = null;
+      for (const c of this.creatures) if (score(c) >= min && (!top || score(c) > score(top))) top = c;
+      return top ? [card(top, why(top))] : [];
+    };
+    const days = (c: Creature) => Math.floor((this.tick - c.born) / DAY);
+    return {
+      mine: this.creatures.filter((c) => c.name).map((c) => card(c, `${days(c)} dias de vida, ${c.kids} ${c.kids === 1 ? 'cria' : 'crias'}`)),
+      best: [
+        ...best((c) => this.tick - c.born, (c) => `O mais velho: ${days(c)} dias`, 1), ...best((c) => c.kids, (c) => `Mais descendência: ${c.kids} ${c.kids === 1 ? 'cria' : 'crias'}`, 1),
+        ...best((c) => c.kills, (c) => `Melhor caçador: ${c.kills} ${c.kills === 1 ? 'presa' : 'presas'}`, 1), ...best((c) => c.r, () => 'O maior', 1),
+        ...best((c) => c.vmax, () => 'O mais rápido', 0), ...best((c) => c.gen, (c) => `Linhagem mais longa: ${c.gen} gerações`, 2),
+      ],
+    };
   }
   inspect(id: number) {
     const c = this.byId.get(id);

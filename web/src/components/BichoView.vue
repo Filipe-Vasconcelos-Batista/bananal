@@ -3,7 +3,9 @@ import { computed, ref } from 'vue';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
 import BrainLab from './BrainLab.vue';
+import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
+const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NI = 22, NH = 10, NO = 7;
 const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]! }; });
 const GENE = ['Tamanho', 'Velocidade', 'Visão', 'Campo de visão', 'Gosto por carne', 'Jeito para nadar', 'Investe nas crias', 'Taxa de mutação'];
@@ -27,7 +29,8 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
 </script>
 <template>
   <section aria-label="Bicho">
-    <p v-if="!bicho" class="quiet">Clica num bicho no mapa para o seguires e veres o que lhe vai na cabeça.</p>
+    <p v-if="!bicho" class="quiet">Clica num bicho no mapa, ou escolhe um daqui, para o seguires e veres o que lhe vai na cabeça.</p>
+    <Notables v-if="!bicho" @bicho="(id) => emit('bicho', id)" />
     <div v-if="!bicho" class="arrive"><h2>Receber um bicho de outra ilha</h2><p class="quiet">Abre um passaporte guardado noutra ilha. O visitante chega com cinco irmãos.</p><label class="plain file">Escolher passaporte<input type="file" accept=".json" @change="(e) => { const i = e.target as HTMLInputElement; readPassport(i.files?.[0]); i.value = ''; }" /></label></div>
     <template v-else>
       <div class="card"><Sticker :look="look" :size="96" />

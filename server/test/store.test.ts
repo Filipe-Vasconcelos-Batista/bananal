@@ -65,6 +65,11 @@ test('listar espécies devolve antepassados mas não tudo', () => {
   for (const id of [3, 490, 495, 500]) assert.ok(ids.includes(id));
   assert.ok(ids.length < 20); assert.equal(s.speciesTotal(), 500);
 });
+test('a pesquisa trata % e _ como letras', () => {
+  const s = new Store(':memory:'), e = { tick: 1, type: 'x', weight: 1 as const, ref: null };
+  s.add({ ...e, title: 'Fim de Musa', text: 'nada' }); s.add({ ...e, title: 'Outra', text: 'perdeu 50% da Musa' });
+  assert.equal(s.search('musa').length, 2); assert.equal(s.search('%').length, 1); assert.equal(s.search('_').length, 0); assert.equal(s.search("' OR 1=1").length, 0);
+});
 test('o fotograma tem o tamanho anunciado', () => {
   const w = new World(4);
   for (let i = 0; i < 1000; i++) w.step();

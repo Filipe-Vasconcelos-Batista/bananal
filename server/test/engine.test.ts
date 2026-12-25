@@ -83,6 +83,11 @@ test('passaportes: chega quem é válido, e só esse', () => {
   assert.equal(w.creatures.length, n + 6); assert.equal([...w.species.values()].find((s) => s.name === 'Musa peregrina')!.count, 6);
   run(w, 100);
 });
+test('notáveis: só vivos, com os batizados à parte', () => {
+  const w = run(new World(9), 3000), id = w.creatures[3]!.id; w.apply({ type: 'name', id, name: 'Filó' });
+  const n = w.notables(); assert.deepEqual(n.mine.map((c) => c.name), ['Filó']); assert.ok(n.best.length >= 4 && n.best.every((c) => w.byId.has(c.id)));
+  assert.deepEqual(new World(1, false).notables(), { mine: [], best: [] });
+});
 test('duelo: conta os descendentes de cada equipa e é reprodutível', () => {
   const rng = new Rng(3), a = [randomGenome(rng)], b = [randomGenome(rng)], seen: number[] = [];
   const r = duel(a, b, 42, 7, 0.1, (_, done) => seen.push(done));

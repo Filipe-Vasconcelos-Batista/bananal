@@ -53,7 +53,8 @@ const server = createServer(async (req, res) => {
       const v = Number(url.searchParams.get(k) ?? d); return Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : d;
     };
     if (url.pathname === '/saude') return json({ ok: true, tick: world.tick });
-    if (url.pathname === '/api/cronica') return json(store.entries(q('antes', 2 ** 50, 2 ** 50), q('limite', 60, 200), q('peso', 1, 3)).map((e) => ({ ...e, date: dateOf(e.tick) })));
+    const find = url.searchParams.get('procura')?.trim().slice(0, 60);
+    if (url.pathname === '/api/cronica') return json((find ? store.search(find) : store.entries(q('antes', 2 ** 50, 2 ** 50), q('limite', 60, 200), q('peso', 1, 3))).map((e) => ({ ...e, date: dateOf(e.tick) })));
     if (url.pathname === '/api/especies') {
       const living = [...world.species.values()].filter((s) => s.recognised).map((s) => s.id);
       const rows = store.species(living, q('escolhida', 0, 2 ** 50)).map(({ genome, ...s }) => {
@@ -62,6 +63,7 @@ const server = createServer(async (req, res) => {
       });
       return json({ total: store.speciesTotal(), rows });
     }
+    if (url.pathname === '/api/notaveis') return json(world.notables());
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/livro') {
