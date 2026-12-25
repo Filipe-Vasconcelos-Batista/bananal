@@ -16,7 +16,7 @@ export function periodOf(years: number, most = 15): number {
 
 const known = new WeakMap<Store, Map<number, Fossil['look']>>();
 /** O aspeto do fundador. Uma espécie extinta já não muda, por isso cada genoma só se lê uma vez. */
-function portrait(store: Store, id: number): Fossil['look'] {
+export function portrait(store: Store, id: number): Fossil['look'] {
   let looks = known.get(store); if (!looks) known.set(store, looks = new Map());
   let look = looks.get(id);
   if (!look) {
@@ -26,12 +26,16 @@ function portrait(store: Store, id: number): Fossil['look'] {
   return look;
 }
 
+/** De quem descende cada espécie. A base só conhece espécies com nome, e o pai que guarda já salta as outras. Das vivas sabe-se a mãe verdadeira, que pode ainda não ter nome. */
+export const motherOf = (by: Map<number, { parent: number }>, w: World) => (id: number): number => {
+  const s = w.species.get(id); return s ? w.species.has(s.parent) || by.has(s.parent) ? s.parent : s.root : by.get(id)?.parent ?? 0;
+};
+
 /** A resposta tem tamanho limitado: até `most` fósseis. Se não couberem todos, cada camada mostra as mais numerosas. */
 export function museum(store: Store, w: World, most = 500): Museum {
   const rows = store.lineages(), by = new Map(rows.map((r) => [r.id, r])), heirs = new Map<number, Heirs>();
   const of = (id: number): Heirs => { let h = heirs.get(id); if (!h) heirs.set(id, h = { names: [], living: 0, unnamed: 0, gone: 0 }); return h; };
-  // A base só conhece espécies com nome, e o pai que guarda já salta as outras. Das vivas sabe-se a mãe verdadeira, que pode ainda não ter nome.
-  const up = (id: number): number => { const s = w.species.get(id); return s ? w.species.has(s.parent) || by.has(s.parent) ? s.parent : s.root : by.get(id)?.parent ?? 0; };
+  const up = motherOf(by, w);
   // Uma filha tem sempre um número maior do que a mãe: das mais novas para as mais velhas, basta uma passagem.
   for (const id of [...new Set([...by.keys(), ...w.species.keys()])].sort((a, b) => b - a)) {
     const p = up(id); if (!p || p >= id) continue;
