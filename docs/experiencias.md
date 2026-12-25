@@ -55,7 +55,7 @@ A diferença entre as duas linhas é de **+0,12** (erro-padrão 0,02, quase seis
 | Bichos com tamanho acima de 0,8 | 12% | 31% | **−19 pontos** (7) |
 | Tempo com caçadores, nadadores e terrestres | 74% | 60% | +14 pontos (15) |
 
-**Há menos gigantes? Sim**, a 2,9 erros-padrão. Mas em duas das dez ilhas ainda eram mais de um terço dos bichos: continuam a morder com mais força e a aguentar mais tempo sem comer.
+**Há menos gigantes? Sim**, a 2,9 erros-padrão. Mas em duas das dez ilhas ainda eram mais de um terço dos bichos: continuam a morder com mais força. (Aqui dizia também que aguentam mais tempo sem comer. Estava errado: com esta regra o maior aguenta parado 2,1 dias, e um do meio 2,9.)
 
 **A ilha perde equilíbrio? Não sei.** Não se viu que perca, mas a diferença entre ilhas é grande demais para o garantir.
 
