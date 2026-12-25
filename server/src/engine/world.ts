@@ -3,8 +3,9 @@ import {
   MAX_FOOD, MAX_TREES, MEAT, MEAT_LIFE, MIN_TREES, RECOGNISED_AT, RIPE_AT, ROT_AT, SEA, SEASON, SPECIES_THRESHOLD,
   START_TREES, TILE, TW, W, YEAR,
 } from './config.ts';
+import { CARE_AGE, CARE_KEPT, CARE_RATE, CARE_REACH, CARING_AT } from './care.ts';
 import {
-  crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, mutate, NH, NI, NO, randomGenome, think, type Genome,
+  crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, inheritCare, mutate, NG, NH, NI, NO, randomGenome, think, type Genome,
 } from './genome.ts';
 import { colourName, epithet, newGenus, personName } from './names.ts';
 import {
@@ -26,12 +27,16 @@ export interface Creature {
   plague: number; key: number; heals: number;
   /** A última chave que venceu, e até quando se defende dela. */
   immuneKey: number; immuneUntil: number;
+  /** Último instante em que deu comida a uma cria e em que a recebeu. Só para mostrar: não se guardam. */
+  gave: number; got: number;
   /** Derivados do genoma, recalculados ao carregar. */
   r: number; emax: number; vmax: number; range: number; cosFov: number; life: number; upkeep: number;
 }
 export interface Species {
   id: number; parent: number; /** antepassado reconhecido mais próximo */ root: number;
   name: string; born: number; count: number; peak: number; recognised: boolean; founder: Genome;
+  /** Já foi notícia, ou descende de quem o foi, por cuidar das crias. */
+  caring?: boolean;
 }
 export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 /** Modo de vida de um bicho, segundo o corpo. */
@@ -53,7 +58,7 @@ export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
   year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number;
-  creatures: (Omit<Creature, 'genome' | 'out' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
+  creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[] };
 }
@@ -80,6 +85,9 @@ export class World {
   weather: Weather = 'normal';
   /** Se podem aparecer parasitas novos. Desligada por omissão, porque falhou a validação do equilíbrio (ver README); não faz parte do estado guardado. */
   parasites = false;
+  /** Se cuidar das crias tem efeito, e se o gene do cuidado pode mudar. Separados para as experiências; quem abre a ilha é que decide, e não fazem parte do estado guardado. */
+  care = false;
+  careMutates = false;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;
@@ -210,7 +218,7 @@ export class World {
       id: this.nextId++, parent: parent?.id ?? 0, species: 0, gen: (parent?.gen ?? 0) + 1, born: this.tick,
       x: clamp(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
       energy, health: 1, cooldown: MATURITY, kids: 0, kills: 0, eaten: 0, name: null,
-      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0,
+      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, gave: -1, got: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0,
     };
     this.derive(c);
     c.energy = Math.min(energy, c.emax);
@@ -254,6 +262,7 @@ export class World {
         id: this.nextSpecies++, parent: own?.id ?? 0, root: own ? (own.recognised ? own.id : own.root) : 0,
         name, born: this.tick, count: 0, peak: 0, recognised: false, founder: c.genome,
       };
+      if (own?.caring) home.caring = true;
       this.species.set(home.id, home);
     }
     c.species = home.id;
@@ -290,9 +299,35 @@ export class World {
         way.seen = this.tick;
         const genome = decodeGenome(way.genome), t = this.rng.pick(this.terrain.shallow), x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE;
         const first = this.spawn(genome, x, y, null, 120);
-        for (let i = 1; i < 8; i++) this.spawn(mutate(genome, this.rng), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 120);
+        for (let i = 1; i < 8; i++) this.spawn(this.child(genome, null), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 120);
         this.emit('jangada', { id: first.id, modo: WAYS[k]!, especie: this.species.get(first.species)!.name });
       }
+    }
+  }
+  /** Uma cria de `mother`. O cuidado sorteia-se com um dado próprio, tirado do número da cria. */
+  private child(mother: Genome, mate: Genome | null): Genome {
+    const g = mutate(mate ? crossover(mother, mate, this.rng) : mother, this.rng);
+    if (this.careMutates) inheritCare(g, mother, mate, new Rng(Math.imul(this.seed ^ 0x5bd1e995, 31) + this.nextId));
+    return g;
+  }
+  /** Quem gerou `c` dá-lhe de comer, se estiver perto, tiver o gene e menos fome do que a cria. */
+  private nurse(c: Creature): void {
+    const p = this.byId.get(c.parent);
+    if (!p || p.health <= 0 || !p.genome[G.care] || (p.x - c.x) ** 2 + (p.y - c.y) ** 2 > CARE_REACH ** 2) return;
+    const give = Math.min(CARE_RATE * p.genome[G.care]!, p.energy - c.energy / c.emax * p.emax);
+    if (give <= 0) return;
+    p.energy -= give; c.energy = Math.min(c.emax, c.energy + give * CARE_KEPT);
+    p.gave = c.got = this.tick;
+  }
+  /** A primeira vez que mais de metade de uma espécie cuida das crias é notícia; nas espécies que dela descendem já não é. */
+  private lookForCarers(): void {
+    const n = new Map<number, number>();
+    for (const c of this.creatures) if (c.genome[G.care]! >= CARING_AT) n.set(c.species, (n.get(c.species) ?? 0) + 1);
+    for (const [id, k] of n) {
+      const s = this.species.get(id)!;
+      if (s.caring || !s.recognised || s.count < RECOGNISED_AT || k * 2 <= s.count) continue;
+      s.caring = true;
+      this.emit('cuidado', { id, nome: s.name, cuidam: k, total: s.count });
     }
   }
   private die(c: Creature, cause: Cause): void {
@@ -443,7 +478,7 @@ export class World {
     this.tick++;
     if (this.tick % SEASON === 0) this.turnSeason();
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
-    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); if (this.parasites) this.spark(); }
+    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); }
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
     if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
@@ -471,6 +506,7 @@ export class World {
   }
   private live(c: Creature): void {
     const g = c.genome, out = c.out;
+    if (this.care && this.tick - c.born < CARE_AGE) this.nurse(c);
     if ((this.tick + c.id) % 2 === 0) { this.sense(c, this.inp); think(g, this.inp, out); }
     // Movimento
     c.a += out[1]! * 0.16;
@@ -532,13 +568,13 @@ export class World {
     }
     const spare = 0.45 + 0.4 * g[G.invest]!;
     if (out[3]! > 0 && c.cooldown <= 0 && c.energy > c.emax * spare && this.creatures.length < MAX_CREATURES) {
-      const base = mate ? crossover(g, (mate as Creature).genome, this.rng) : g;
+      const genome = this.child(g, mate && (mate as Creature).genome);
       const give = c.energy * (0.25 + 0.35 * g[G.invest]!);
       c.energy -= give;
       c.cooldown = BIRTH_COOLDOWN;
       c.kids++;
       this.year.births++;
-      this.spawn(mutate(base, this.rng), c.x + this.rng.range(-8, 8), c.y + this.rng.range(-8, 8), c, give * 0.9);
+      this.spawn(genome, c.x + this.rng.range(-8, 8), c.y + this.rng.range(-8, 8), c, give * 0.9);
     }
   }
 
@@ -652,7 +688,7 @@ export class World {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
       plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague,
-      creatures: this.creatures.map(({ genome, out, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
+      creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
       trees: this.trees.map((t) => ({ ...t })),
@@ -666,7 +702,7 @@ export class World {
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
     w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1;
     for (const x of s.creatures) {
-      const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
+      const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), gave: -1, got: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
       w.derive(c);
       w.creatures.push(c); w.byId.set(c.id, c);
     }
@@ -708,10 +744,11 @@ export class World {
     return {
       id: c.id, name: c.name ?? personName(c.id), baptised: c.name !== null, species: s.name, speciesId: s.id, parent: c.parent,
       parentAlive: this.byId.has(c.parent), gen: c.gen, age: this.tick - c.born, life: c.life, energy: c.energy / c.emax, health: c.health,
-      kids: c.kids, kills: c.kills, eaten: c.eaten, genes: Array.from(c.genome.subarray(0, 10)),
-      inputs: Array.from(inputs), hidden: Array.from(hidden), outputs: Array.from(c.out), weights: Array.from(c.genome.subarray(10)),
+      kids: c.kids, kills: c.kills, eaten: c.eaten, genes: Array.from(c.genome.subarray(0, NG)),
+      inputs: Array.from(inputs), hidden: Array.from(hidden), outputs: Array.from(c.out), weights: Array.from(c.genome.subarray(NG)),
       ill: c.plague ? { colour: colourName(c.key), left: c.heals - this.tick } : null,
       immune: this.tick < c.immuneUntil ? { colour: colourName(c.immuneKey), left: c.immuneUntil - this.tick } : null,
+      feeding: c.gave >= 0 && this.tick - c.gave < 15, fed: c.got >= 0 && this.tick - c.got < 15,
       range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov), sight: c.range, r: c.r, vmax: c.vmax,
     };
   }

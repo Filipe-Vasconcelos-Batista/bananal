@@ -21,6 +21,7 @@ const env = process.env;
 const PORT = Number(env.PORT ?? 8000), DATA = env.DATA_DIR ?? '/data', WEB = env.WEB_DIR ?? '/app/web';
 const HOSTS = new Set((env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1').split(',').map((h) => h.trim()));
 const SPEEDS = [0, 1, 4, 16, 64];
+const CARE = env.CUIDADO === '1';
 
 mkdirSync(DATA, { recursive: true });
 const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
@@ -30,6 +31,7 @@ function openIsland(name: string): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
   const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), nextWorld = saved ? World.load(saved) : new World(hashSeed(name));
   nextWorld.parasites = env.PARASITAS === '1';
+  nextWorld.care = nextWorld.careMutates = CARE;
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
   if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
@@ -86,8 +88,10 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/mudanca') {
       const id = q('id', 0, 2 ** 50), row = store.speciesById(id), alive = world.creatures.filter((c) => c.species === id);
-      const founder = row ? Array.from(decodeGenome(row.genome).subarray(0, 8)) : null;
-      return json({ founder, now: alive.length ? founder?.map((_, i) => alive.reduce((s, c) => s + c.genome[i]!, 0) / alive.length) ?? null : null });
+      const body = (g: ArrayLike<number>) => [...Array.from(g).slice(0, 8), ...(world.care ? [g[G.care]!] : [])];
+      const all = alive.map((c) => body(c.genome));
+      const founder = row ? body(decodeGenome(row.genome)) : null;
+      return json({ founder, now: alive.length ? founder?.map((_, i) => all.reduce((s, g) => s + g[i]!, 0) / alive.length) ?? null : null });
     }
     if (url.pathname === '/api/historico') return json(store.stats());
     const path = normalize(url.pathname === '/' || url.pathname === '/livro' ? '/index.html' : decodeURIComponent(url.pathname));
@@ -127,7 +131,7 @@ function join_(ws: WebSocket): void {
   if (match) send(c, match);
 }
 const hello = () => ({
-    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
+    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, inputs: INPUTS, outputs: OUTPUTS,
     elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
@@ -148,7 +152,7 @@ function startDuel(c: Client, ia: number, ib: number): void {
   if (!a || !b || ia === ib) { send(c, { t: 'aviso', texto: 'Escolhe duas espécies diferentes.' }); return; }
   const m: Match = { t: 'duelo', a: a.side, b: b.side, rounds: [0, 1, 2].map(() => ({ n: [60, 60], done: 0 })), over: false, failed: false };
   match = m;
-  const worker = new Worker(new URL('./duel-worker.ts', import.meta.url), { workerData: { a: a.genomes, b: b.genomes, seed: hashSeed(`${ia}:${ib}:${world.tick}`), rounds: 3 }, resourceLimits: { maxOldGenerationSizeMb: 128 } });
+  const worker = new Worker(new URL('./duel-worker.ts', import.meta.url), { workerData: { a: a.genomes, b: b.genomes, seed: hashSeed(`${ia}:${ib}:${world.tick}`), rounds: 3, care: world.care }, resourceLimits: { maxOldGenerationSizeMb: 128 } });
   worker.on('message', (p: { r: number; n: [number, number]; done: number }) => { m.rounds[p.r] = { n: p.n, done: p.done }; broadcast(m); });
   worker.on('error', (e) => { console.error('Duelo falhou:', e.message); m.failed = true; });
   worker.on('exit', () => { m.over = true; broadcast(m); });

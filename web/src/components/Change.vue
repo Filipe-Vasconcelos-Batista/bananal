@@ -16,7 +16,7 @@ const said = computed(() => {
   <section v-if="data?.founder" class="change" aria-labelledby="mudanca">
     <h3 id="mudanca">{{ data.now ? 'O que mudou' : 'Como era o fundador' }}</h3>
     <p v-if="said">{{ said }}</p>
-    <dl><div v-for="(g, i) in GENE" :key="g"><dt>{{ g }}</dt>
+    <dl><div v-for="(g, i) in GENE.slice(0, data.founder.length)" :key="g"><dt>{{ g }}</dt>
       <dd :aria-label="`fundador ${Math.round(data.founder[i]! * 100)}${data.now ? `, agora ${Math.round(data.now[i]! * 100)}` : ''}`">
         <i v-if="data.now" class="link" :style="{ left: `${Math.min(data.founder[i]!, data.now[i]!) * 100}%`, width: `${Math.abs(data.founder[i]! - data.now[i]!) * 100}%` }" />
         <i class="then" :style="{ left: `${data.founder[i]! * 100}%` }" /><i v-if="data.now" class="now" :style="{ left: `${data.now[i]! * 100}%` }" /></dd></div></dl>

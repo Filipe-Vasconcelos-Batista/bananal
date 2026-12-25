@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { H, MAX_CREATURES, MAX_FOOD, W } from '../src/engine/config.ts';
 import { duel } from '../src/duel.ts';
-import { decodeGenome, distance, encodeGenome, mutate, randomGenome, think } from '../src/engine/genome.ts';
+import { decodeGenome, distance, encodeGenome, mutate, NG, randomGenome, think } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { skill } from '../src/skill.ts';
 import { think as thinkWeb } from '../../web/src/brain.ts';
@@ -67,7 +67,7 @@ test('o laboratório do browser pensa exatamente como o motor', () => {
   const rng = new Rng(8);
   for (let n = 0; n < 50; n++) {
     const g = randomGenome(rng), inp = Float64Array.from({ length: 22 }, () => rng.range(-1, 1)), a = new Float32Array(7), b = new Float32Array(7), ha = new Float32Array(10), hb = new Float64Array(10);
-    think(g, inp, a, ha); thinkWeb(Array.from(g.subarray(10)), inp, hb, b);
+    think(g, inp, a, ha); thinkWeb(Array.from(g.subarray(NG)), inp, hb, b);
     assert.deepEqual(a, b); assert.deepEqual(ha, Float32Array.from(hb));
   }
 });
