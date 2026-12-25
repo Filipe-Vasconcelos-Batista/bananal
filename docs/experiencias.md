@@ -172,6 +172,22 @@ Fica por explicar porque é que um comportamento que evoluiu não dá vantagem n
 
 É o mesmo que se viu na migração: um sentido novo muda o que os bichos fazem, e não consigo mostrar que os faça viver melhor. Nada disto passa para as crias. A regra ficou só nas experiências.
 
+## Compensa ensinar o caminho aos filhos?
+
+**Não sei, e se compensa é pouco.** Na experiência anterior cada um só sabe onde ele próprio comeu. Aqui a mãe passa à cria, à nascença, o sítio da sua última refeição. Largo duas equipas com cérebros sorteados dos mesmos bichos, sem diferenças de ADN: só numa as mães ensinam. O que as separar é o ensino ou a sorte. Dez ilhas (sementes 751 a 760), dez anos a evoluir com ensino, dez provas de meio ano por versão, com o [critério](experiencias/2026-12-25-ensino.md) escrito antes.
+
+| O que a mãe ensina | Descendentes que ficam à equipa que ensina (erro-padrão) |
+|---|---|
+| **O sítio certo (decide)** | **51,5%** (1,4), ou 1,1 erros-padrão acima de metade |
+| Um sítio errado, à mesma distância | 51,3% (1,0) |
+| Nada: as duas equipas são iguais | 52,0% (0,9) |
+
+Entre ensinar o certo e o errado há 0,2 pontos de diferença (1,4). Nem o ensino certo ajudou nem o errado estragou, em cerca de nove mil lições por ilha. Entre ensinar o certo e não ensinar há −0,5 pontos (1,4), e uma vantagem de mais de uns três pontos teria provavelmente aparecido.
+
+Reparo também na última linha: duas equipas iguais deviam ficar em 50%, e ficaram a 2,27 erros-padrão disso. O limite que tinha marcado para desconfiar da prova era 2,3. Não encontrei razão para a segunda equipa ter vantagem, e no controlo da experiência da memória, com vinte ilhas ao todo, tinha ficado em 50,0% e 51,1%. Fica a nota: desvios de um ou dois pontos nestas provas não querem dizer nada.
+
+Uma razão possível, que não testei: a cria nasce ao pé da mãe, e a mãe costuma andar perto de onde comeu. O que ela tem para ensinar, a cria quase o vê. O ensino pode valer mais onde o que se sabe está longe do sítio onde se nasce.
+
 ## Alguém vive do que os outros deixam?
 
 Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
@@ -348,6 +364,7 @@ O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam
 ./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
 ./dev.sh server node src/migrate.ts 651 15 certo 6 1 # semente, anos, sentidos (certo ou falso), provas, anos de cada uma; «junto» no fim larga-os também junto à fruta
 ./dev.sh server node src/place.ts 711 10 certo normal 6 0.5 # semente, anos, sítio (certo ou falso), ilha (normal ou pomares), provas, anos de cada uma
+./dev.sh server node src/teach.ts 751 10 10 0.5 # semente, anos, provas, anos de cada uma
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
