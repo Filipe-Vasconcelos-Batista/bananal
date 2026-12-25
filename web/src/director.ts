@@ -184,10 +184,11 @@ export class Director {
   private cut(s: Scene): void {
     const all = this.options(s), last = this.shot, fresh = all.filter((o) => o.kind !== last?.kind && o.key !== last?.key && !(o.id && o.id === last?.id));
     const p = (fresh.length ? fresh : all).reduce((a, b) => b.score > a.score ? b : a);
-    const shot: Shot = { id: 0, prey: 0, species: 0, entry: null, why: '', x: 0, y: 0, span: 750, ...p, n: ++this.shots, arrive: 0, hold: p.hold ?? 13_000 + this.random() * 5000, died: 0 };
+    const shot: Shot = { id: 0, prey: 0, species: 0, entry: null, why: '', x: 0, y: 0, span: 750, ...p, n: ++this.shots, arrive: 0, hold: p.hold ?? (p.id && s.status.speed > 1 ? 10_500 : 13_000) + this.random() * 4000, died: 0 };
     this.shot = shot; this.caption = null; this.line = null; this.last = null; this.act = { said: '', next: '', since: 0 };
     this.seen.set(shot.kind, shot.n);
     if (shot.entry) { this.news = this.news.filter((n) => n.e !== shot.entry); if (shot.entry.type === 'clima') this.seen.set('tempo', shot.n); }
+    if (shot.kind === 'tempo') this.news = this.news.filter((n) => n.e.type !== 'clima');
     this.recent = [shot.key, ...this.recent.filter((k) => k !== shot.key)].slice(0, MEMORY);
     shot.arrive = s.now + this.travel(shot, s);
   }
@@ -200,7 +201,11 @@ export class Director {
     // Quem está fraco dura pouco: preferem-se os outros, exceto quando o assunto é a fome.
     // Um bicho mexe-se mais depressa do que a câmara quando o tempo corre: filma-se de mais longe.
     const body = (kind: Kind, c: Critter, k = 1, more: Partial<Shot> = {}) => add({ kind, key: `b${c.id}`, id: c.id, x: c.x, y: c.y, span: (55 + c.r * 7) * (wild ? 3.2 : fast ? 1.8 : 1), ...more }, k * (kind === 'fome' ? 1 : 0.5 + 0.7 * c.energy) * (wild ? 0.35 : fast ? 0.8 : 1));
-    const any = (l: Critter[]) => l[Math.floor(r() * l.length)];
+    // Dos que podiam servir, tiram-se meia dúzia à sorte e fica quem tem mais hipóteses de chegar ao fim do plano:
+    // já provou que se aguenta (os números mais baixos nasceram antes) e tem energia.
+    let first = this.maxId; for (const c of list) if (c.id < first) first = c.id;
+    const sturdy = (c: Critter) => c.energy + 1.5 * (this.maxId - c.id) / Math.max(1, this.maxId - first);
+    const any = (l: Critter[]) => { let best: Critter | undefined; for (let i = 0; i < 6 && l.length; i++) { const c = l[Math.floor(r() * l.length)]!; if (!best || sturdy(c) > sturdy(best)) best = c; } return best; };
 
     // Longe do centro só se vê mar, por isso a câmara passeia pelo meio.
     if (!this.shots) return [{ kind: 'paisagem', key: 'ilha', x: 1200, y: 750, span: 750, hold: 10_000, score: 1 }];
@@ -219,7 +224,7 @@ export class Director {
     if (t.speed <= 1 && t.light < 0.35 && (!t.speed || f.tick % DAY > DAY * 0.8 || f.tick % DAY < 60)) {
       const g = crowd(list.filter((c) => c.glow >= 0.3)); if (g) add({ kind: 'noite', key: 'noite', x: g.x, y: g.y, span: 170 });
     }
-    for (const n of this.newborn) { const c = f.critters.get(n.id); if (c && s.now - n.at < 4000) { body('nascimento', c, wild ? 2 : 1); break; } }
+    for (const n of this.newborn.map((n) => s.now - n.at < 4000 ? f.critters.get(n.id) : undefined).filter((c) => !!c).sort((a, b) => b.energy - a.energy).slice(0, 1)) body('nascimento', n, wild ? 2 : t.speed > 1 ? 0.6 : 1);
     if (s.notables) {
       for (const [kind, cards] of [['batizado', s.notables.mine], ['notável', s.notables.best]] as const) for (const n of cards.slice(0, 40)) { const c = f.critters.get(n.id); if (c && !(wild && n.why.startsWith('O mais velho'))) body(kind, c, 1, { why: n.why }); }
     }
