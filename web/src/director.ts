@@ -24,6 +24,8 @@ interface Line { key: string; ok: () => boolean; text: () => string; since: numb
 
 const DAY = 1200, YEAR = 14400, SEASONS = ['primavera', 'verão', 'outono', 'inverno'];
 const WEATHER: Record<string, string> = { seca: 'Seca', abundância: 'Fartura', rigor: 'Frio rigoroso', praga: 'Praga nas bananeiras' };
+/** O que deixa de se ver depressa: ou se mostra logo, ou já não vale a pena. */
+const BRIEF = new Set(['natal', 'clima']);
 /** Entradas da crónica cujo `ref` é um bicho, ou uma espécie que se pode mostrar. As outras veem-se de longe. */
 const OF_BICHO = new Set(['natal', 'batismo']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso']);
 
@@ -62,6 +64,8 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'agora', ok: (c) => slow(c) && c.act !== '', say: [(c) => `Neste momento ${c.act}.`, (c) => `Agora ${c.act}.`, (c) => `${cap(c.act)}.`] },
   { key: 'energia', ok: (c) => slow(c) && (c.b.energy < (c.held ? 0.35 : 0.25) || c.b.energy > (c.held ? 0.78 : 0.88)), say: [({ b }) => b.energy < 0.4 ? `Está com fome: a energia vai em ${pct(b.energy)}.` : `Está saciado: a energia vai em ${pct(b.energy)}.`, ({ b }) => b.energy < 0.4 ? `Só lhe resta ${pct(b.energy)} da energia. Tem fome.` : `Tem a energia a ${pct(b.energy)}.`] },
   { key: 'saúde', ok: (c) => slow(c) && c.b.health > 0 && c.b.health < (c.held ? 0.9 : 0.75), say: [({ b }) => `A saúde vai em ${pct(b.health)}.`, ({ b }) => `Já não está inteiro: tem a saúde a ${pct(b.health)}.`] },
+  { key: 'doença', ok: (c) => slow(c) && !!c.b.ill, say: [() => 'Está doente: tem um parasita que lhe rouba energia.', ({ b }) => `Está doente. O parasita que tem prefere a cor ${b.ill?.colour}.`] },
+  { key: 'defesa', ok: ({ b }) => !b.ill && !!b.immune, say: [({ b }) => `Já venceu um parasita da cor ${b.immune?.colour}.`, () => 'Já esteve doente e sarou. Agora resiste a parasitas parecidos.'] },
   { key: 'água', ok: (c) => slow(c) && !!c.me && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },
   { key: 'companhia', ok: (c) => slow(c) && !!c.me && near(c, 150) > (c.held ? 0 : 1), say: [() => 'Tem outros da mesma espécie por perto.', () => 'Há mais da sua espécie aqui à volta.'] },
   { key: 'sozinho', ok: (c) => slow(c) && !!c.me && near(c, c.held ? 160 : 220) === 0, say: [() => 'Não há mais nenhum da sua espécie aqui à volta.', () => 'Por perto não se vê mais nenhum da sua espécie.'] },
@@ -166,7 +170,7 @@ export class Director {
     if (!s.entries.length) return;
     if (this.read >= 0) for (const e of s.entries) { if (e.id <= this.read) break; if (!(e.type === 'morte' && e.title === this.mourned)) this.news.push({ e, at: s.now }); }
     this.read = s.entries[0]!.id;
-    this.news = this.news.filter((n) => s.now - n.at < 90_000).sort((a, b) => b.e.weight - a.e.weight || b.e.id - a.e.id).slice(0, 8);
+    this.news = this.news.filter((n) => s.now - n.at < (BRIEF.has(n.e.type) ? 20_000 : 45_000)).sort((a, b) => b.e.weight - a.e.weight || b.e.id - a.e.id).slice(0, 8);
   }
   private over(s: Scene): boolean {
     const t = this.shot!, since = s.now - t.arrive;

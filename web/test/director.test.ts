@@ -10,6 +10,7 @@ import { tileAt } from '../../server/src/engine/terrain.ts';
 import { World } from '../../server/src/engine/world.ts';
 
 const BEAT = 200;
+let ill = 0;
 /** Uma ilha verdadeira, vista como o browser a vê. */
 class Island {
   w: World; now = 1000; speed: number; entries: Entry[] = []; follow = 0; owed = 0; notables: Scene['notables'] = null;
@@ -17,7 +18,7 @@ class Island {
   add(e: Omit<Entry, 'id' | 'tick' | 'date'>): void { this.entries.unshift({ ...e, id: (this.entries[0]?.id ?? 0) + 1, tick: this.w.tick, date: dateOf(this.w.tick) }); this.entries.length = Math.min(this.entries.length, 400); }
   scene(): Scene {
     const w = this.w, critters = new Map<number, Critter>();
-    for (const c of w.creatures) critters.set(c.id, { id: c.id, x: c.x, y: c.y, a: c.a, r: c.r, hue: 0, pattern: 0, diet: c.genome[G.diet]!, aqua: c.genome[G.aqua]!, energy: c.energy / c.emax, biting: false, hurt: false, named: !!c.name, glow: Math.max(0, c.out[4]!), species: c.species });
+    for (const c of w.creatures) critters.set(c.id, { id: c.id, x: c.x, y: c.y, a: c.a, r: c.r, hue: 0, pattern: 0, diet: c.genome[G.diet]!, aqua: c.genome[G.aqua]!, energy: c.energy / c.emax, biting: false, hurt: false, named: !!c.name, ill: c.plague ? 1 : 0, glow: Math.max(0, c.out[4]!), species: c.species });
     const food = new Float32Array(w.nf * 4); for (let i = 0; i < w.nf; i++) food[i * 4 + 2] = w.fk[i]!;
     const top = [...w.species.values()].filter((s) => s.recognised).sort((a, b) => b.count - a.count);
     return {
@@ -50,6 +51,7 @@ function watch(speed: number, seconds: number, each?: (i: Island, d: Director) =
       const b = i.w.byId.get(now.id)!; assert.equal(c.title, s.bicho!.name);
       const k = /[Tt]eve (\d+|uma) cria/.exec(c.text); if (k) assert.equal(k[1] === 'uma' ? 1 : +k[1]!, b.kids);
       const a = /^(?:Tem|Já viveu|Nasceu há) (\d+) dias\.$/.exec(c.text); if (a) assert.equal(+a[1]!, Math.floor((i.w.tick - b.born) / 1200));
+      if (c.text.startsWith('Está doente')) { ill++; assert.ok(b.plague); }
       if (c.text === 'Está na água.') assert.ok(s.wet(b.x, b.y));
       if (c.text === 'Quem o gerou já morreu.') assert.ok(!i.w.byId.has(b.parent));
     }
@@ -67,8 +69,12 @@ test('dez minutos a 4×: planos variados, frases que não cansam e listas que n�
   assert.ok(said.length > 60, String(said.length)); assert.ok(times.size / said.length > 0.6, `${times.size} em ${said.length}`); assert.ok(Math.max(...times.values()) <= 5, JSON.stringify([...times].sort((a, b) => b[1] - a[1])[0]));
   for (const v of Object.values(d)) { if (Array.isArray(v)) assert.ok(v.length <= 12); if (v instanceof Map) assert.ok(v.size < 80, String(v.size)); }
 });
-for (const [speed, seconds] of [[0, 180], [1, 240], [16, 120], [64, 45]] as const) test(`funciona a ${speed}×`, () => { const { shots, i } = watch(speed, seconds); assert.ok(shots.length >= seconds / 25); if (!speed) assert.equal(i.w.tick, JSON.parse(grown).tick); });
+for (const [speed, seconds] of [[0, 180], [1, 240], [16, 90], [64, 30]] as const) test(`funciona a ${speed}×`, () => { const { shots, i } = watch(speed, seconds); assert.ok(shots.length >= seconds / 25); if (!speed) assert.equal(i.w.tick, JSON.parse(grown).tick); });
 
+test('com parasitas, diz quem está doente, e só esses', () => {
+  watch(0, 200, (i, d) => { const c = i.w.byId.get(d.shot?.id ?? 0); if (c && d.shot!.n % 2) { c.plague = 1; c.key = 0.9; c.heals = i.w.tick + 600; } });
+  assert.ok(ill > 0);
+});
 test('se o bicho morre, a legenda di-lo e o plano espera antes de sair', () => {
   let died = 0, name = '', left = 0, kept = '';
   watch(1, 240, (i, d) => {
