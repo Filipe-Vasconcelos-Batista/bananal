@@ -6,6 +6,7 @@ import { Worker } from 'node:worker_threads';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { dateOf, narrate } from './chronicle.ts';
 import { DAY, H, TH, TILE, TW, W, YEAR } from './engine/config.ts';
+import { MEAN, meanFlora } from './engine/flora.ts';
 import { decodeGenome, encodeGenome, G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
 import { gazette } from './gazette.ts';
 import { Islands, slug } from './islands.ts';
@@ -22,21 +23,23 @@ const env = process.env;
 const PORT = Number(env.PORT ?? 8000), DATA = env.DATA_DIR ?? '/data', WEB = env.WEB_DIR ?? '/app/web';
 const HOSTS = new Set((env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1').split(',').map((h) => h.trim()));
 const SPEEDS = [0, 1, 4, 16, 64];
-const CARE = env.CUIDADO === '1';
+const CARE = env.CUIDADO === '1', FLORA = env.FLORA === '1';
 
 mkdirSync(DATA, { recursive: true });
 const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
 let store!: Store, world!: World, pedigree!: Pedigree;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
-function openIsland(name: string, climate = false): void {
+/** As regras só contam para uma ilha que nasce agora. Depois pertencem-lhe, e voltam com ela. */
+function openIsland(name: string, rules: { climate?: boolean; flora?: boolean } = {}): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
-  const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), nextWorld = saved ? World.load(saved) : new World(hashSeed(name));
-  if (!saved && climate) nextWorld.climate = { force: CLIMATE, years: 0, told: false };
+  const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), flora = FLORA || (saved ? !!saved.flora : !!rules.flora), nextWorld = saved ? World.load(saved) : new World(hashSeed(name), true, flora);
+  if (!saved && rules.climate) nextWorld.climate = { force: CLIMATE, years: 0, told: false };
   nextWorld.parasites = env.PARASITAS === '1';
   nextWorld.care = nextWorld.careMutates = CARE;
+  nextWorld.flora = flora;
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
-  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: climate ? 1 : 0 } });
+  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: rules.climate ? 1 : 0, flora: flora ? 1 : 0 } });
   // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
   const due = Math.floor(world.tick / YEAR / 100) * 100;
   if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
@@ -134,7 +137,7 @@ function join_(ws: WebSocket): void {
   if (match) send(c, match);
 }
 const hello = () => ({
-    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, climate: !!world.climate, inputs: INPUTS, outputs: OUTPUTS,
+    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, climate: !!world.climate, flora: world.flora, inputs: INPUTS, outputs: OUTPUTS,
     elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
@@ -172,7 +175,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (name === islands.current) return;
     if (!islands.canOpen(name)) { send(c, { t: 'aviso', texto: name ? 'Já há ilhas a mais.' : 'Esse nome não serve. Usa letras ou números.' }); return; }
     if (match && !match.over) { send(c, { t: 'aviso', texto: 'Espera que o duelo acabe.' }); return; }
-    try { openIsland(name, m.clima === true); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
+    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
     match = null; owed = 0;
     for (const o of clients) { o.follow = 0; o.trees = -1; }
     broadcast(hello()); return;
@@ -242,10 +245,12 @@ const timer = setInterval(() => {
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);
     if (world.tick % DAY === 0) { store.film(world.tick, encodeFilm(world)); store.flow(world.tick, measure(world)); }
-    if (world.tick % STAT_EVERY === 0) store.stat({
+    if (world.tick % STAT_EVERY !== 0) continue;
+    const [polpa, casca, raiz] = world.flora && world.trees.length ? meanFlora(world.trees).map((v) => Math.round(v * 100)) as [number, number, number] : [null, null, null];
+    store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures),
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures), polpa, casca, raiz,
     });
   }
   loops++;
@@ -254,7 +259,7 @@ const timer = setInterval(() => {
     const frame = encodeFrame(world);
     for (const c of clients) {
       if (!ready(c)) continue;
-      if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]) }); }
+      if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]), adn: world.flora ? world.trees.flatMap((t) => (t.genes ?? MEAN).map((v) => Math.round(v * 100))) : null }); }
       c.ws.send(frame);
       if (loops % 6 === 0) sendFollowed(c);
       c.tokens = Math.min(20, c.tokens + 0.4);

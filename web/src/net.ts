@@ -1,6 +1,6 @@
 import { reactive, shallowRef } from 'vue';
 
-export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se as bananeiras têm ADN */ flora: boolean; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; species: LiveSpecies[]; speciesTotal: number }
@@ -14,9 +14,9 @@ export interface Bicho {
   ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
-export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null }
+export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; polpa: number | null; casca: number | null; raiz: number | null }
 export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number }
-export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
+export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number; /** com flora, polpa de cada banana: 1 a 63, ou 0 se não for banana */ pulp?: Uint8Array }
 
 export interface Duel { a: { id: number; name: string }; b: { id: number; name: string }; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
 export const state = reactive({
@@ -25,7 +25,7 @@ export const state = reactive({
 });
 export const bicho = shallowRef<Bicho | null>(null);
 /** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
-export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], treesRev: 0 };
+export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, quatro genes por árvore, em centésimos */ treeGenes: null as number[] | null, treesRev: 0 };
 
 function decode(buf: ArrayBuffer): Frame {
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
@@ -38,9 +38,9 @@ function decode(buf: ArrayBuffer): Frame {
       energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true), care: v.getUint8(o + 20) / 255,
     });
   }
-  const food = new Float32Array(nf * 4);
-  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / 20; food[i * 4 + 1] = v.getUint16(o + 2, true) / 20; food[i * 4 + 2] = v.getUint8(o + 4); food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
-  return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf };
+  const food = new Float32Array(nf * 4), pulp = new Uint8Array(nf);
+  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / 20; food[i * 4 + 1] = v.getUint16(o + 2, true) / 20; const kind = v.getUint8(o + 4); food[i * 4 + 2] = kind & 3; pulp[i] = kind >> 2; food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
+  return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf, pulp };
 }
 
 /** Junta páginas da crónica sem repetir nem perder o que chegou entretanto. */
@@ -73,7 +73,7 @@ export function connect(): void {
     const m = JSON.parse(data as string);
     if (m.t === 'estado') state.status = m;
     else if (m.t === 'ola') { if (state.hello && state.hello.ilha !== m.ilha) location.reload(); else state.hello = m; }
-    else if (m.t === 'arvores') { live.trees = m.arvores; live.treesRev++; }
+    else if (m.t === 'arvores') { live.trees = m.arvores; live.treeGenes = m.adn; live.treesRev++; }
     else if (m.t === 'cronica') { mergeEntries([m.entry]); if (!state.paged && state.entries.length > 400) state.entries = state.entries.slice(0, 400); }
     else if (m.t === 'bicho' && m.id === state.followId) { if (m.bicho) bicho.value = m.bicho; else state.lost = true; }
     else if (m.t === 'duelo') state.duel = m;

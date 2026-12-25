@@ -64,6 +64,11 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'epidemia': return entry(pick('Uma doença na ilha', 'Há bichos doentes', 'Uma epidemia'), `${d.doentes} bichos estão doentes ao mesmo tempo. É um parasita que ataca ${d.modo} de cor ${d.cor}, e os ${d.especie} são os mais atingidos. Quem é diferente escapa.`, 2);
     case 'peste': return entry('Alguém largou uma doença', `${+d.doentes! === 1 ? `Um ${d.especie} adoeceu` : `Adoeceram ${d.doentes} bichos, a começar por um ${d.especie}`}. O parasita ataca ${d.modo} de cor ${d.cor}. Quem é diferente escapa.`, 2);
     case 'cuidado': return entry(pick('Quem dá de comer às crias', 'As crias já não estão sós', 'Um cuidado novo'), `Mais de metade dos ${d.nome} dá da sua energia às crias que tem por perto. ${pick('Ninguém lhes ensinou.', 'Os primeiros bichos não o faziam.', 'Nasceu de uma mutação, como tudo o resto.')}`, 2, +d.id!);
+    case 'bananeiras': {
+      const more = +d.agora! > +d.antes!, change = [['frutos maiores', 'frutos mais pequenos'], ['frutos de casca mais grossa', 'frutos de casca mais fina'], ['a raiz mais funda', 'a raiz mais curta']][+d.gene!]![more ? 0 : 1]!;
+      const before = Math.round(+d.antes! * 100), now = Math.round(+d.agora! * 100);
+      return entry('As bananeiras mudaram', `Têm hoje, em média, ${change} do que há ${years(+d.ha!)}. Numa escala de 0 a 100, a média passou de ${before} para ${now}. Pode ter sido a ilha a escolher, ou só o acaso.`, 2);
+    }
     case 'fim-epidemia': if (+d.infetados! < 20) return entry('A doença não pegou', `Durou ${years(+d.durou!)} e acabou sozinha. ${+d.infetados! === 1 ? 'Só adoeceu um bicho' : `Adoeceram ${d.infetados} bichos`}${+d.mortos! ? `, e ${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : ''}.`, 1);
       return entry('A epidemia acabou', `Durou ${years(+d.durou!)}. Dos ${d.infetados} ${d.modo} de cor ${d.cor} que adoeceram, ${+d.mortos! ? `${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : 'nenhum morreu de fome'}. No pior momento havia ${d.pico} doentes.`, +d.infetados! >= 200 ? 3 : 2);
     case 'batismo': return entry(`Chama-se ${d.nome}`, `Um visitante deu nome a um ${d.especie}. O cronista promete não o perder de vista.`, 2, +d.id!);
@@ -76,8 +81,9 @@ export function narrate(e: WorldEvent): Entry | null {
       `Durante a noite apareceram doze bananas maduras ao pé de ${d.nome}, um ${d.especie}, o mais esfomeado de todos. Não havia pegadas.`,
       `Este ano calhou a ${d.nome}, um ${d.especie}. Era quem mais precisava, e as doze bananas já vinham maduras.`,
       `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 1, +d.id!);
-    case 'adaptação': return entry('Os do frio são maiores', `Há três anos seguidos que os bichos do oeste gelado são maiores do que os do leste quente. No frio, um corpo grande sai mais barato; no calor, é o pequeno. Ninguém os escolheu: foram ficando os que gastavam menos.`, 3);
-    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}`, 3);
+    // A diferença também aparece ao acaso, em ilhas sem clima: por isso não se diz que foi o frio.
+    case 'adaptação': return entry('Os maiores vivem no frio', 'Há três anos seguidos que os bichos do oeste gelado são bem maiores do que os do leste quente. No frio, um corpo grande sai mais barato, e no calor é o pequeno. Pode ser essa a razão, mas às vezes a sorte faz o mesmo.', 3);
+    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}`, 3);
     default: return null;
   }
 }

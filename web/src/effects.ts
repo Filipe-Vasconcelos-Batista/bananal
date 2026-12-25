@@ -61,7 +61,8 @@ export class Effects {
   private now = 0;
   private camera = { x: 0, y: 0, ox: 0, oy: 0 };
   private dressed: { key: string; from: HTMLCanvasElement; to: HTMLCanvasElement } | null = null;
-  private crown = { key: 'nenhuma', sprite: null as HTMLCanvasElement | null, turned: new Map<number, HTMLCanvasElement>() };
+  /** Copas já vestidas para este tempo: uma sem flora, até oito com ela. */
+  private crowns = { key: 'nenhuma', of: new Map<HTMLCanvasElement, { sprite: HTMLCanvasElement; turned: Map<number, HTMLCanvasElement> }>() };
   private names = new Map<number, string>(); private askedAt = -1e9;
   private labels: Label[] = []; private side = new Map<number, number>();
 
@@ -105,21 +106,23 @@ export class Effects {
     return cv;
   }
   /** Copa a balouçar, com neve no inverno e amarelada na seca. */
-  palm(g: CanvasRenderingContext2D, sprite: HTMLCanvasElement, x: number, y: number, now: number, season: number, scale: number): void {
+  palm(g: CanvasRenderingContext2D, sprite: HTMLCanvasElement, x: number, y: number, now: number, season: number, scale: number, size = 54): void {
     const dry = state.status?.weather === 'seca', key = dry ? 'seca' : season === WINTER ? 'neve' : '';
-    if (this.crown.key !== key) this.crown = { key, sprite: key ? this.dressPalm(sprite, dry) : sprite, turned: new Map() };
-    if (this.still) { g.drawImage(this.crown.sprite!, x - 27, y - 27, 54, 54); return; }
+    if (this.crowns.key !== key) this.crowns = { key, of: new Map() };
+    let crown = this.crowns.of.get(sprite);
+    if (!crown) this.crowns.of.set(sprite, crown = { sprite: key ? this.dressPalm(sprite, dry) : sprite, turned: new Map() });
+    if (this.still) { g.drawImage(crown.sprite, x - size / 2, y - size / 2, size, size); return; }
     // O vento atravessa a ilha: palmeiras vizinhas mexem-se quase juntas.
     const wind = 1 + this.rain * 0.8 + (state.status?.weather === 'rigor' ? 0.8 : 0), t = now / 1000 - x * 0.006 - y * 0.003;
     const turn = Math.round((Math.sin(t * 1.3) * 0.045 + Math.sin(t * 2.9 + x) * 0.015) * wind / TURN), px = 54 * scale <= 60 ? 60 : 54 * scale <= 108 ? 108 : 192, key2 = px * 100 + turn;
     // Rodar cada copa em cada imagem sai caro: guardam-se já rodadas, em poucos passos e três tamanhos.
-    let img = this.crown.turned.get(key2);
+    let img = crown.turned.get(key2);
     if (!img) {
       img = document.createElement('canvas'); img.width = img.height = px;
-      const c = img.getContext('2d')!; c.imageSmoothingQuality = 'high'; c.translate(px / 2, px / 2); c.rotate(turn * TURN); c.drawImage(this.crown.sprite!, -px / 2, -px / 2, px, px);
-      this.crown.turned.set(key2, img);
+      const c = img.getContext('2d')!; c.imageSmoothingQuality = 'high'; c.translate(px / 2, px / 2); c.rotate(turn * TURN); c.drawImage(crown.sprite, -px / 2, -px / 2, px, px);
+      crown.turned.set(key2, img);
     }
-    g.drawImage(img, x - 27 + Math.sin(t * 1.3) * 0.9 * wind, y - 27, 54, 54);
+    g.drawImage(img, x - size / 2 + Math.sin(t * 1.3) * 0.9 * wind, y - size / 2, size, size);
   }
   private dressPalm(sprite: HTMLCanvasElement, dry: boolean): HTMLCanvasElement {
     const cv = document.createElement('canvas'); cv.width = cv.height = 192;

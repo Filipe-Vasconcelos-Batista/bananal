@@ -16,7 +16,7 @@ const named = (s: Store, id: number, pai: number, born: number, died: number | n
 };
 const told = (s: Store, tick: number, type: string, data = {}) => s.add(narrate({ tick, type, data })!);
 const balance = (s: Store, year: number, dominante: string, dominantes = 50, total = 200) => told(s, year * YEAR, 'ano', { ano: year, total, nasceram: 9, fome: 5, velhice: 3, predacao: 1, dominante, dominantes, especies: 3, arvores: 60 });
-const measured = (s: Store, from: number, to: number, pop: number) => { for (let t = from * YEAR + STAT_EVERY; t <= to * YEAR; t += STAT_EVERY) s.stat({ tick: t, pop, species: 2, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: null }); };
+const measured = (s: Store, from: number, to: number, pop: number) => { for (let t = from * YEAR + STAT_EVERY; t <= to * YEAR; t += STAT_EVERY) s.stat({ tick: t, pop, species: 2, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: null, polpa: null, casca: null, raiz: null }); };
 const all = (e: Edition) => [e.head, ...e.news].flatMap((n) => [n.title, n.lead, ...n.more]).join(' ');
 
 test('antes dos dez anos não há edição, e nunca se passa da última', () => {
