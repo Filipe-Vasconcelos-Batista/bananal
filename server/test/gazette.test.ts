@@ -80,6 +80,8 @@ test('jangadas: só se diz que não ficaram quando foi preciso vir outra', () =>
 });
 test('o que se lê na crónica acompanha o que o cronista escreve', () => {
   for (let y = 1; y <= 6; y++) { const t = narrate({ tick: y * YEAR, type: 'ano', data: { ano: y, total: 181, nasceram: 9, fome: 5, velhice: 3, predacao: 1, dominante: 'Zebunax natalis', dominantes: 57, especies: 3, arvores: 60 } })!.text; assert.deepEqual(leaderIn(t), { name: 'Zebunax natalis', count: 57 }); assert.equal(totalIn(t), 181); }
+  assert.equal(raftIn(narrate({ tick: DAY, type: 'jangada', data: { id: 1, modo: 'terrestres' } })!.text), 'terrestres');
+  assert.equal(raftIn('Há um ano que quase não se viam nadadores na ilha.'), 'nadadores', 'as notícias antigas continuam a ler-se');
   for (const vezes of [1, 3]) assert.equal(raftIn(narrate({ tick: DAY, type: 'jangada', data: { id: 1, modo: 'caçadores', vezes } })!.text), 'caçadores');
   const s = new Store(':memory:'), t = 13 * YEAR; named(s, 5, 0, t, t + 9 * DAY, 13, 'Paragale novus'); told(s, t, 'chegada', { id: 77, especie: 'Paragale novus', ilha: 'madeira' });
   const e = gazette(s, after(20)).edition!; assert.equal(e.head.title, 'Vieram de outra ilha e duraram nove dias'); assert.equal(e.head.who, 5);
