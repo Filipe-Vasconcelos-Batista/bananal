@@ -25,7 +25,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com bichos que se cansam a correr, com corpos grandes que pagam o seu peso, com fruta na copa das árvores e asas para lá chegar, com fruta de duas cores em que uma faz mal, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com bichos que se cansam a correr, com corpos grandes que pagam o seu peso, com fruta na copa das árvores e asas para lá chegar, com fruta de duas cores em que uma faz mal, com cérebros que crescem, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
@@ -56,7 +56,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
-- **Ver os números**: habitantes, os que comem carne, nadadores, espécies e bananeiras ao longo do tempo. Nas ilhas que os têm, também quanto diferem os dois lados, o tamanho dos bichos e o clima das árvores a oeste e a leste, e em faixas claras os anos em que o mar teve a terra partida. Cada gráfico diz o que não se pode concluir dele.
+- **Ver os números**: habitantes, os que comem carne, nadadores, espécies e bananeiras ao longo do tempo. Nas ilhas que os têm, também quantos neurónios tem cada bicho, quanto diferem os dois lados, o tamanho dos bichos e o clima das árvores a oeste e a leste, e em faixas claras os anos em que o mar teve a terra partida. Cada gráfico diz o que não se pode concluir dele.
 
 ### Interferir e guardar
 
@@ -138,7 +138,7 @@ server/src/          cronista, base de dados, servidor, laboratório e experiên
 web/src/             interface em Vue 3 e mapa em canvas
 ```
 
-**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais quatro à parte, para o cuidado com as crias, para o fôlego, para as asas e para aprender, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
+**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais quatro à parte, para o cuidado com as crias, para o fôlego, para as asas e para aprender, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Numa das regras o número de neurónios também evolui. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
 **A ilha.** Quatro estações, dia e noite. De noite, a luz à volta de um bicho é a que ele próprio acende, na sua cor. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
