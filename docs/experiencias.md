@@ -456,6 +456,62 @@ As perseguições são curtas, segundo e meio, seja qual for o caçador. Não vi
 
 O que isto **não** mostra: que a chita e o caçador por exaustão não possam aparecer. Trinta anos podem ser poucos, a prova direta só vê um ano, e mede os genes em bichos com cérebros feitos a outra medida. Outros números para o cansaço dariam outra história.
 
+## Asas, e uma copa a que só alguns chegam
+
+**A evolução faz crescer asas mais do que o acaso. Que a maioria chegue a voar, não sei, e ao fim de 20 anos quem as tem deixa menos descendentes do que quem não as tem.** Na Terra cada invenção abre um sítio novo para viver. Aqui o sítio novo é a copa: parte da fruta fica lá em cima um dia antes de cair. Chega-se lá com um corpo grande, como a girafa, até meio da altura, ou com asas, até ao cimo. O gene começa a 0 em todos. As regras e o [critério](experiencias/2026-12-25-asas.md) ficaram escritos antes de validar. Foram dez ilhas por braço (sementes 891 a 900), 20 anos cada. No controlo a copa é a mesma e o gene muda, mas não faz nada nem custa nada.
+
+**A evolução chega às asas?** Médias dos anos 16 a 20:
+
+| | Com efeito | Sem efeito | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Gene das asas | 0,249 | 0,151 | **+0,098** (0,037) | 2,67 |
+| Bichos com asa que chega para voar | 16,4% | 6,9% | +9,5 pontos (8,9) | 1,07 |
+
+Eram precisos 2,3. Quanto ao gene, **sim**. Quanto ao voo, **não sei**: numa ilha podiam voar 55% e noutras duas quase ninguém. Em quatro das dez a crónica chegou a contar que havia um bando a voar.
+
+**E se as asas forem sorteadas?** No ano 20, em quatro cópias de cada ilha, sorteia-se a cada bicho não ter asas, ter meia asa (salta até meio da copa) ou ter asa que voa, acertada ao corpo dele. Um ano depois contam-se os descendentes. Sem seleção cabe um terço a cada um.
+
+| | Sem asas | Meia asa | Asa que voa |
+|---|---|---|---|
+| Parte dos descendentes (erro-padrão) | **48,1%** (3,2) | 25,1% (3,3) | 26,8% (4,1) |
+
+**Ganha quem não tem asas**, por 4,7 erros-padrão à meia asa e 3,2 à que voa. **Não vi um vale** entre não ter asas e voar: a meia asa não fica abaixo da que voa (−1,7 pontos, erro-padrão 6,7). Perdem as duas. O salto mais caro é o momento em que se passa a voar, porque estar no ar duplica o que o corpo gasta parado.
+
+**As duas respostas parecem contradizer-se.** Isto já não estava no critério: vi-o depois, ano a ano.
+
+| Gene médio | Ano 1 | 3 | 5 | 8 | 12 | 15 | 20 |
+|---|---|---|---|---|---|---|---|
+| Com efeito | 0,02 | 0,23 | 0,37 | 0,37 | 0,32 | 0,29 | 0,24 |
+| Sem efeito | 0,02 | 0,04 | 0,05 | 0,08 | 0,10 | 0,14 | 0,15 |
+
+O gene dispara nos primeiros cinco anos e depois desce, nas dez ilhas, enquanto no controlo sobe devagar. A diferença do ano 20 é o que resta dessa subida, e com mais anos podia desaparecer. A minha leitura, que não testei: no princípio a copa está cheia e ninguém lhe toca, e uma asa pequena paga-se logo; depois todos lá chegam e fica só a conta. A prova direta também tem um senão: um terço de cada é mais voadores do que tinham sete das dez ilhas, e se só há fruta alta para poucos, a mais perdem.
+
+**E a girafa?** Não a vi. Na tabela, o gene do tamanho nos anos 16 a 20. O tamanho não estava no critério, e isto é só descrição.
+
+| Tamanho médio | |
+|---|---|
+| Com asas | 0,19 |
+| A mesma copa, sem asas que sirvam | 0,46 |
+| Ilha de sempre | 0,39 |
+
+Com a copa só ao alcance dos grandes, os corpos não cresceram de forma que se distinga do acaso (+0,07, erro-padrão 0,08). Com asas ficaram mais pequenos do que no controlo nas dez ilhas (−0,27, erro-padrão 0,07): a mesma asa levanta melhor um corpo pequeno.
+
+**Faz mal à ilha? Há um sinal de alerta forte.** Também não estava no critério. Dos anos 3 a 20:
+
+| | Asas | Controlo | Ilha de sempre |
+|---|---|---|---|
+| Habitantes | 195 | 200 | 218 |
+| Os três modos de vida convivem | **26%** | 50% | 59% |
+| Tempo com caçadores (5 ou mais) | **31%** | 57% | 75% |
+| Tempo com nadadores (15 ou mais) | 85% | 88% | 79% |
+| Presas por ano | 109 | 616 | 834 |
+
+Os caçadores quase desaparecem. Contra o controlo, a convivência desce 24 pontos (erro-padrão 9) e o tempo com caçadores 26 (9). Não separei as causas: presas mais pequenas, saltos que tiram força às dentadas, ou presas no ar. Os nadadores não mudaram de forma que se note.
+
+**O que correu mal.** Na primeira versão as contas do voo cresciam com o peso, e para um corpo minúsculo voar era quase de graça: em quatro ilhas de quatro acabaram quase todos minúsculos e a voar. Mudei a conta, antes de validar, para vezes o que cada corpo gasta parado. A resposta depende, portanto, do preço que escolhi. A copa não dá mais fruta por árvore, mas comeu-se menos do que na ilha de sempre: 20 mil frutos e algas por ano contra 28 mil. Não sei porquê.
+
+O que isto **não** mostra: que voar não compense com outros preços, o que acontece depois do ano 20, nem se num mundo grande a evolução faz voadores que passam de ilha em ilha. Sei só que podem: num mundo de quatro ilhas dei asas a metade dos bichos, e em pouco mais de um dia houve 44 chegadas a terra noutra ilha, sem nenhuma tempestade. Fica por fazer dar também uma altura às árvores, para haver uma corrida entre elas e quem as come.
+
 ## Repetir
 
 ```sh
@@ -483,6 +539,7 @@ O que isto **não** mostra: que a chita e o caçador por exaustão não possam a
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
+./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```

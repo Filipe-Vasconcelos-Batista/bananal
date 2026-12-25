@@ -16,28 +16,35 @@ const LOW = [255, 246, 214], HIGH = [140, 8, 48];
 export const scaleColor = (v: number): string => `rgb(${LOW.map((a, i) => Math.round(a + (HIGH[i]! - a) * Math.max(0, Math.min(1, v)))).join(' ')})`;
 
 /**
- * Uma asa de cada lado, do tamanho do gene. `spread` vai de 0 (fechada, ao longo do corpo) a 1 (aberta). Três penas na borda de trás e
- * duas cores, a do corpo e uma mais clara, com o mesmo contorno do resto.
+ * Uma asa de cada lado, do tamanho do gene, com três penas e duas cores: a do corpo e uma mais clara. `spread` diz quanto estão abertas;
+ * com 0 estão fechadas, pousadas nas costas.
  */
 function drawWings(g: CanvasRenderingContext2D, wing: number, r: number, spread: number, light: string, dark: string, simple: boolean): void {
-  const out = r * (0.62 + (0.35 + 1.35 * wing) * spread), back = r * (0.35 + 1.15 * wing) * (1 - 0.45 * spread), root = r * 0.42;
+  g.save(); g.lineJoin = 'round';
   for (const s of [-1, 1]) {
-    const tipX = root - back - r * 0.12 * spread, tipY = s * (spread ? out : r * 0.5), y0 = s * r * 0.45, end = root - r * (0.55 + 0.5 * wing);
-    g.beginPath(); g.moveTo(root, y0); g.quadraticCurveTo(root + r * 0.18 * spread, (y0 + tipY) * 0.62, tipX, tipY);
-    let x = tipX, y = tipY;
-    for (let i = 1; i <= 3; i++) { const nx = tipX + (end - tipX) * i / 3, ny = tipY + (y0 - tipY) * i / 3; g.quadraticCurveTo((x + nx) / 2 - r * (0.16 + 0.3 * wing), (y + ny) / 2 + s * r * 0.04, nx, ny); x = nx; y = ny; }
+    if (!spread) {
+      const long = r * (0.45 + 1.1 * wing), wide = r * (0.17 + 0.16 * wing), x = r * 0.3 - long / 2;
+      g.save(); g.translate(x, s * r * 0.42); g.rotate(s * -0.14);
+      g.beginPath(); g.moveTo(long / 2, 0); g.quadraticCurveTo(long * 0.3, -wide * 1.5, -long * 0.62, 0); g.quadraticCurveTo(long * 0.3, wide * 1.5, long / 2, 0); g.fillStyle = light; g.fill(); g.stroke();
+      g.restore(); continue;
+    }
+    const out = r * (0.75 + (0.3 + 1.75 * wing) * spread), deep = r * (0.5 + 0.7 * wing), front = r * 0.42, y0 = s * r * 0.5, tipX = front - deep * 0.95, tipY = s * out, end = front - deep * 1.15;
+    g.beginPath(); g.moveTo(front, y0); g.bezierCurveTo(front + r * 0.22, (y0 + tipY) / 2, front - r * 0.05, tipY, tipX, tipY);
+    // As penas: três bicos arredondados na borda de trás.
+    for (let i = 1; i <= 3; i++) { const u = i / 3, x = tipX + (end - tipX) * u, y = tipY + (y0 - tipY) * u, dy = (y0 - tipY) / 3; g.bezierCurveTo(x - deep * 0.42, y - dy, x - deep * 0.42, y - dy * 0.2, x, y); }
     g.closePath(); g.fillStyle = light; g.fill(); g.stroke();
-    if (simple || wing < 0.2) continue;
-    // A parte de dentro, da cor escura, lê-se como as penas curtas junto ao corpo.
-    g.beginPath(); g.moveTo(root, y0); g.quadraticCurveTo(root, (y0 + tipY) * 0.5, root - back * 0.45, y0 + (tipY - y0) * 0.55); g.lineTo(end * 0.6 + root * 0.4, y0); g.closePath(); g.fillStyle = dark; g.fill();
+    if (simple || wing < 0.15) continue;
+    // Junto ao corpo, as penas curtas.
+    g.beginPath(); g.moveTo(front, y0); g.quadraticCurveTo(front + r * 0.08, y0 + (tipY - y0) * 0.35, front - deep * 0.3, y0 + (tipY - y0) * 0.5); g.quadraticCurveTo(end + deep * 0.3, y0 + (tipY - y0) * 0.4, end + deep * 0.2, y0); g.closePath(); g.fillStyle = dark; g.fill();
   }
+  g.restore();
 }
 /** Gene a partir do qual as asas se veem. */
 const WINGED = 0.04;
 /** Sombra no chão de quem está no ar, afastada do corpo tanto quanto ele está alto. */
 export function drawShadow(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, wing: number): void {
   g.save(); g.translate(x + r * 0.9, y + r * 1.5); g.rotate(a); g.fillStyle = 'rgba(16,33,63,.28)';
-  g.beginPath(); g.ellipse(0, 0, r * 1.15, r * 0.7, 0, 0, 7); g.ellipse(-r * 0.15, 0, r * 0.42, r * (0.8 + 1.1 * wing), 0, 0, 7); g.fill(); g.restore();
+  g.beginPath(); g.ellipse(0, 0, r * 1.15, r * 0.7, 0, 0, 7); g.ellipse(-r * 0.15, 0, r * 0.42, r * (0.8 + 1.7 * wing), 0, 0, 7); g.fill(); g.restore();
 }
 /** Banana presa na copa: mais pequena e com contorno, para não se confundir com a que já caiu. */
 export function drawHanging(g: CanvasRenderingContext2D, x: number, y: number, size = 1): void {
