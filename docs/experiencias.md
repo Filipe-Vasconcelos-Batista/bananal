@@ -108,6 +108,20 @@ Não vi que o aprendessem. Os bichos já sentem se o vizinho é da mesma espéci
 
 Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** mostra: que nunca aprendessem, com mais tempo. Vinte anos podem ser poucos para dar significado novo a um sentido que os antepassados já usavam para outra coisa.
 
+## Alguém vive do que os outros deixam?
+
+Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em cinco ilhas novas com 15 anos (sementes 582 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
+
+| De onde vem a energia dos caçadores | 582 | 583 | 585 | 586 | Ilha viva |
+|---|---|---|---|---|---|
+| Carne de quem mataram | 23% | 38% | 30% | 32% | 29% |
+| Carne de quem outro matou | 14% | 22% | 14% | 14% | 7% |
+| Carne de quem morreu sozinho | 8% | 3% | 3% | 3% | 4% |
+| Fruta e algas | 56% | 37% | 53% | 51% | 60% |
+| **Caçadores que vivem sobretudo de restos** | **13%** | **19%** | **9%** | **11%** | **5%** |
+
+Ninguém criou necrófagos: há carne no chão, e alguns chegam lá primeiro. Também se vê que «caçador» é um nome generoso. Conto como tal quem tem dieta acima de 0,45, e em quatro das cinco ilhas mais de metade da energia deles vem de plantas. Entre os nadadores, os que vivem de restos nunca passam de 3%.
+
 ## Uma ilha ou um mundo?
 
 O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca viajar e do que viajar muito. **Não o consegui mostrar.** Cinco ilhas diferentes vivem ao mesmo tempo durante 25 anos. A partir do ano 5, um bicho e os três vizinhos mais próximos são de vez em quando levados numa jangada para outra. Conto os grupos de bichos parecidos (com cinco ou mais) nas cinco ilhas juntas, em média, nos últimos dez anos. O critério ficou escrito antes de correr: as duas diferenças tinham de passar 2,3 erros-padrão.
@@ -204,6 +218,7 @@ O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só p
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6), provas, anos
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
+./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços

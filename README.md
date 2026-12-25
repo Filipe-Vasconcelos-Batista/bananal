@@ -108,6 +108,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
 | Porque é que quem chega de jangada não fica? | São caçados, e comem-se uns aos outros. Sem caçadores ficam 7 chegadas em 10, em vez de 1 |
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
+| Alguém vive do que os outros deixam? | Alguns. Entre 5% e 19% dos caçadores comem sobretudo carne que não mataram |
 | Se reconhecerem a família, poupam-na? | Não se viu, nem o cuidado com as crias vingou por isso |
 | Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
 
