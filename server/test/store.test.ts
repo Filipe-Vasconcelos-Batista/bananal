@@ -72,8 +72,8 @@ test('a pesquisa trata % e _ como letras', () => {
 });
 test('princípio e fim de uma epidemia têm texto, no singular e no plural', () => {
   const story = (type: string, data: Record<string, string | number>) => { const n = narrate({ tick: YEAR, type, data })!; assert.doesNotMatch(n.title + n.text, /undefined|null|NaN/); return n.text; };
-  assert.match(story('epidemia', { id: 1, cor: 'azul', doentes: 20, especie: 'Musa velox', ha: DAY }), /^20 bichos .*cor azul.*Musa velox/);
-  const end = { id: 1, cor: 'azul', infetados: 90, pico: 31, durou: DAY * 5 };
+  assert.match(story('epidemia', { id: 1, modo: 'nadadores', cor: 'azul', doentes: 20, especie: 'Musa velox', ha: DAY }), /^20 bichos .*cor azul.*Musa velox/);
+  const end = { id: 1, modo: 'nadadores', cor: 'azul', infetados: 90, pico: 31, durou: DAY * 5 };
   assert.match(story('fim-epidemia', { ...end, mortos: 1 }), /5 dias.*90.*1 morreu de fome/);
   assert.match(story('fim-epidemia', { ...end, mortos: 9 }), /9 morreram/);
   assert.match(story('fim-epidemia', { ...end, mortos: 0 }), /nenhum morreu/);

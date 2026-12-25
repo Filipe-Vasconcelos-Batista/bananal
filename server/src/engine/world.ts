@@ -8,7 +8,7 @@ import {
 } from './genome.ts';
 import { colourName, epithet, newGenus, personName } from './names.ts';
 import {
-  apart, CATCH, DEFENCE, DRAIN, DRIFT, DRIFT_CHANCE, ILLNESS, IMMUNITY, MAX_PLAGUES, OUTBREAK_AT, REACH, SPARK, SPARK_POPULATION, wrap, type Plague,
+  apart, CATCH, DEFENCE, DRAIN, DRIFT, DRIFT_CHANCE, ILLNESS, IMMUNITY, MAX_PLAGUES, OUTBREAK_AT, REACH, SPARK, SPARK_HOSTS, wrap, type Plague,
 } from './parasites.ts';
 import { Rng } from './rng.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
@@ -318,14 +318,16 @@ export class World {
   }
 
   // ---------- parasitas ----------
-  /** De longe a longe um parasita salta para um bicho ao acaso: as cores mais comuns são também as mais sorteadas. */
+  /** De longe a longe um parasita salta para um bicho ao acaso, mas só pega onde há muitos parecidos com ele. */
   private spark(): void {
-    if (this.creatures.length < SPARK_POPULATION || this.plagues.size >= MAX_PLAGUES || !this.rng.chance(SPARK)) return;
+    if (this.creatures.length < SPARK_HOSTS || this.plagues.size >= MAX_PLAGUES || !this.rng.chance(SPARK)) return;
     const c = this.rng.pick(this.creatures);
-    if (c.plague) return;
-    const p: Plague = { id: this.nextPlague++, born: this.tick, key: c.genome[G.hue]!, infected: 0, dead: 0, active: 0, peak: 0, known: false };
+    const key = c.genome[G.hue]!, way = wayOf(c.genome); let hosts = 0;
+    for (const o of this.creatures) if (apart(key, o.genome[G.hue]!) < REACH && wayOf(o.genome) === way) hosts++;
+    if (c.plague || hosts < SPARK_HOSTS) return;
+    const p: Plague = { id: this.nextPlague++, born: this.tick, way, key, infected: 0, dead: 0, active: 0, peak: 0, known: false };
     this.plagues.set(p.id, p);
-    this.infect(c, p, p.key);
+    this.infect(c, p, key);
   }
   private infect(c: Creature, p: Plague, key: number): void {
     c.plague = p.id; c.key = key; c.heals = this.tick + ILLNESS;
@@ -336,13 +338,15 @@ export class World {
     const by = new Map<number, number>();
     for (const o of this.creatures) if (o.plague === p.id) by.set(o.species, (by.get(o.species) ?? 0) + 1);
     const [top] = [...by].sort((a, b) => b[1] - a[1])[0]!;
-    this.emit('epidemia', { id: p.id, cor: colourName(p.key), doentes: p.active, especie: this.species.get(top)!.name, ha: this.tick - p.born });
+    this.emit('epidemia', { id: p.id, modo: WAYS[p.way]!, cor: colourName(p.key), doentes: p.active, especie: this.species.get(top)!.name, ha: this.tick - p.born });
   }
   /** `from` está doente e tocou em `to`. Só gasta acaso quando o contágio é possível. */
   private expose(from: Creature, to: Creature): void {
     const near = 1 - apart(from.key, to.genome[G.hue]!) / REACH;
-    if (near <= 0 || this.tick < to.immuneUntil && apart(from.key, to.immuneKey) < DEFENCE || !this.rng.chance(CATCH * near)) return;
-    this.infect(to, this.plagues.get(from.plague)!, this.rng.chance(DRIFT_CHANCE) ? wrap(from.key + this.rng.gauss() * DRIFT) : from.key);
+    if (near <= 0 || this.tick < to.immuneUntil && apart(from.key, to.immuneKey) < DEFENCE) return;
+    const p = this.plagues.get(from.plague)!;
+    if (wayOf(to.genome) !== p.way || !this.rng.chance(CATCH * near)) return;
+    this.infect(to, p, this.rng.chance(DRIFT_CHANCE) ? wrap(from.key + this.rng.gauss() * DRIFT) : from.key);
   }
   private leave(c: Creature, dead: boolean): void {
     const p = this.plagues.get(c.plague)!;
@@ -350,7 +354,7 @@ export class World {
     if (dead) p.dead++;
     if (--p.active) return;
     this.plagues.delete(p.id);
-    if (p.known) this.emit('fim-epidemia', { id: p.id, cor: colourName(p.key), infetados: p.infected, mortos: p.dead, pico: p.peak, durou: this.tick - p.born });
+    if (p.known) this.emit('fim-epidemia', { id: p.id, modo: WAYS[p.way]!, cor: colourName(p.key), infetados: p.infected, mortos: p.dead, pico: p.peak, durou: this.tick - p.born });
   }
 
   // ---------- sentidos ----------

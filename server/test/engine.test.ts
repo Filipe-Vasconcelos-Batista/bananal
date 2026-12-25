@@ -7,7 +7,7 @@ import { apart, REACH } from '../src/engine/parasites.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { skill } from '../src/skill.ts';
 import { think as thinkWeb } from '../../web/src/brain.ts';
-import { World } from '../src/engine/world.ts';
+import { wayOf, World } from '../src/engine/world.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const print = (w: World) => JSON.stringify(w.save());
@@ -26,14 +26,17 @@ test('observar um bicho não altera o futuro', () => {
   a.events.length = b.events.length = 0;
   assert.equal(print(a), print(b));
 });
-/** Corre até haver pelo menos `n` doentes ao mesmo tempo. */
-function outbreak(seed: number, n: number): World {
-  const w = new World(seed);
-  for (let i = 0; i < 90000; i++) { w.step(); w.events.length = 0; if (w.tick % 50 === 0 && w.creatures.filter((c) => c.plague).length >= n) return w; }
-  throw new Error(`nunca houve ${n} doentes`);
+/** Uma ilha com uma epidemia acabada de rebentar: adoece um bicho e os quinze do mesmo modo de vida mais parecidos com ele na cor. */
+function outbreak(seed: number): World {
+  const w = run(new World(seed), 5000), hue = w.creatures[0]!.genome[8]!, way = wayOf(w.creatures[0]!.genome);
+  const p = { id: w.nextPlague++, born: w.tick, way, key: hue, infected: 0, dead: 0, active: 0, peak: 0, known: false };
+  w.plagues.set(p.id, p);
+  const near = [...w.creatures].filter((c) => !c.plague && wayOf(c.genome) === way).sort((a, b) => apart(a.genome[8]!, hue) - apart(b.genome[8]!, hue));
+  for (const c of near.slice(0, 16)) w['infect'](c, p, hue);
+  return w;
 }
 test('guardar, recuperar e observar a meio de uma epidemia não altera o futuro', () => {
-  const a = outbreak(11, 15), b = World.load(JSON.parse(print(a)));
+  const a = run(outbreak(11), 300), b = World.load(JSON.parse(print(a)));
   assert.equal(print(b), print(a));
   const sick = a.creatures.find((c) => c.plague)!;
   assert.ok(a.inspect(sick.id)!.ill!.left > 0);
@@ -49,23 +52,31 @@ test('ilhas guardadas antes dos parasitas continuam a abrir', () => {
   assert.ok(w.creatures.every((c) => c.plague === 0 && c.immuneUntil === 0));
   run(w, 20000);
 });
-test('os parasitas só pegam a quem tem cor parecida, e as contas batem certo', () => {
-  const w = new World(11), sick = new Map<number, number>(); let caught = 0;
-  for (let i = 0; i < 90000; i++) {
+test('os parasitas só pegam a quem tem cor parecida, e os doentes contados são sempre os que há', () => {
+  const w = outbreak(11), expose = w['expose'].bind(w), was = w['infect'].bind(w); let from = 0, caught = 0;
+  w['expose'] = (a, b) => { from = a.key; expose(a, b); };
+  w['infect'] = (c, p, key) => { if (p.infected && p.id === 1) { caught++; assert.ok(apart(from, c.genome[8]!) < REACH && wayOf(c.genome) === p.way); } was(c, p, key); };
+  for (let i = 0; i < 15000; i++) {
     w.step(); w.events.length = 0;
-    let active = 0;
-    for (const c of w.creatures) {
-      if (!c.plague) continue;
-      active++;
-      assert.ok(w.plagues.has(c.plague) && c.heals > w.tick - 1);
-      // A chave pode mudar no contágio, por isso compara-se com folga.
-      if (sick.get(c.id) !== c.heals) { sick.set(c.id, c.heals); caught++; assert.ok(apart(c.key, c.genome[8]!) < REACH + 0.2); }
-    }
-    assert.equal([...w.plagues.values()].reduce((s, p) => s + p.active, 0), active);
+    const active = new Map<number, number>();
+    for (const c of w.creatures) if (c.plague) { assert.ok(c.heals > w.tick); active.set(c.plague, (active.get(c.plague) ?? 0) + 1); }
+    assert.deepEqual(new Map([...w.plagues].map(([id, p]) => [id, p.active])), active);
   }
-  assert.ok(caught > 30, `só ${caught} contágios`);
-  const calm = new World(11); calm.parasites = false; run(calm, 30000);
-  assert.equal(calm.nextPlague, 1);
+  assert.ok(caught > 0, 'ninguém pegou a ninguém');
+});
+test('quem sarou resiste a chaves parecidas, e quem vive de outro modo está a salvo', () => {
+  const w = outbreak(11), a = w.creatures.find((c) => c.plague)!, b = w.creatures.find((c) => !c.plague && wayOf(c.genome) === wayOf(a.genome))!, tries = () => { for (let i = 0; i < 3000 && !b.plague; i++) w['expose'](a, b); return b.plague > 0; };
+  b.genome[8] = a.key; b.immuneKey = a.key; b.immuneUntil = w.tick + 10;
+  assert.equal(tries(), false);
+  b.immuneKey = (a.key + 0.4) % 1;
+  const { 4: diet, 5: aqua } = b.genome; b.genome[4] = 0; b.genome[5] = wayOf(a.genome) === 1 ? 0 : 1;
+  assert.equal(tries(), false);
+  b.genome[4] = diet!; b.genome[5] = aqua!;
+  assert.equal(tries(), true);
+});
+test('sem parasitas, nunca aparece nenhum', () => {
+  const w = new World(11); w.parasites = false;
+  assert.equal(run(w, 30000).nextPlague, 1);
 });
 test('o mundo mantém-se são durante dois anos', () => {
   const w = new World(5);
