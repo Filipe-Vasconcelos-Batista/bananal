@@ -100,9 +100,20 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 
 Ao fim de dez anos, o brilho é só luz: percebê-lo não ajuda ninguém, e também não acompanha a fome, a hora ou a companhia. A prova apanha bem um sentido que sirva, como mostra a comida, mas não vê vantagens de poucos pontos, e nada diz sobre ilhas mais velhas.
 
+**O que faz uma ilha partida ao meio?** A mesma ilha segue dois caminhos a partir do ano 10: num fica como está, no outro ergue-se uma parede de norte a sul que ninguém atravessa. Vinte anos depois, 12 ilhas (sementes 421 a 432), critério fixado antes de correr:
+
+| | Sem parede | Com parede |
+|---|---|---|
+| Parte da diferença genética que vem só de viver em lados opostos | 6% | **36%** |
+| Espécies com nome, na ilha toda | 6,8 | 10,1 |
+| Espécies que vivem nos dois lados | 3,4 | **0,1** |
+
+A diferença principal é de 30 pontos (erro-padrão 4,7) e apareceu nas 12 ilhas. Separar chega para criar espécies: em vinte anos, os dois lados quase deixaram de ter alguma em comum. O que isto **não** mostra é que cada lado se tenha adaptado ao sítio onde ficou, porque o acaso, sozinho, também afasta quem não se cruza.
+
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
+./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
