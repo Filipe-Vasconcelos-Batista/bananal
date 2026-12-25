@@ -62,13 +62,16 @@ function tell(e: WorldEvent): Entry | null {
       const deaths = [[+d.fome!, 'fome'], [+d.predacao!, 'dentes alheios'], [+d.velhice!, 'velhice']] as [number, string][];
       deaths.sort((a, b) => b[0] - a[0]);
       const all = deaths.reduce((n, [k]) => n + k, 0), share = (n: number) => Math.round(n / all * 100);
+      // Só as causas que chegam a uma morte em cem: «0 de velhice» não diz nada a ninguém.
+      const causes = ([[+d.fome!, 'fome'], [+d.predacao!, 'caça'], [+d.velhice!, 'velhice']] as const).map(([n, k]) => [share(n), k] as const).filter(([n]) => n > 0);
+      const hundred = causes.length === 1 && causes[0]![0] === 100 ? `Quase todas as mortes foram de ${causes[0]![1]}.` : causes.length ? `Em cada cem mortes, ${causes.map(([n, k], i) => `${n} ${i ? '' : n === 1 ? 'foi ' : 'foram '}de ${k}`).join(', ').replace(/, ([^,]*)$/, ' e $1')}.` : 'Ninguém morreu de fome, de caça ou de velhice.';
       const cause = all ? ` A maior causa de morte foi ${deaths[0]![1] === 'dentes alheios' ? 'a caça' : `a ${deaths[0]![1]}`}, com ${deaths[0]![0]}.` : '';
       const people = plural(+d.total!, 'habitante', 'habitantes'), kinds = plural(+d.especies!, 'espécie', 'espécies');
       const alone = +d.especies! === 1 ? `Só têm nome os ${d.dominante}, que são ${d.dominantes}.` : null;
       return entry(`Balanço do ano ${d.ano}`, turn(
         `Nasceram ${d.nasceram} e a ilha fecha o ano com ${people} de ${kinds}.${cause}${d.dominante ? ` ${alone ?? `Os mais numerosos são os ${d.dominante}, ${d.dominantes} ao todo.`}` : ''}`,
         `Contas feitas: ${d.nasceram} nascimentos, ${all} mortes e ${people}.${d.dominante ? ` ${alone ?? `Entre ${kinds}, ninguém é mais numeroso do que os ${d.dominante}, que são ${d.dominantes}.`}` : ''} Bananeiras de pé: ${d.arvores}.`,
-        `A ilha entra no novo ano com ${people} de ${kinds}.${all ? ` Em cada cem mortes, ${share(+d.fome!)} foram de fome, ${share(+d.predacao!)} de caça e ${share(+d.velhice!)} de velhice.` : ''}${d.dominante ? ` ${alone ?? `À frente vão os ${d.dominante}, com ${d.dominantes}.`}` : ''}`), 2);
+        `A ilha entra no novo ano com ${people} de ${kinds}.${all ? ` ${hundred}` : ''}${d.dominante ? ` ${alone ?? `À frente vão os ${d.dominante}, com ${d.dominantes}.`}` : ''}`), 2);
     }
     case 'século': return entry(`${d.ano} anos de ilha`, `Já passaram por aqui ${String(d.nasceram).replace(/\B(?=(\d{3})+$)/g, ' ')} bichos, em ${d.geracoes} gerações. ${+d.acabaram! ? `Nos últimos cem anos acabaram ${plural(+d.acabaram!, 'espécie', 'espécies')} com nome.` : 'Nos últimos cem anos não acabou nenhuma espécie com nome.'}${d.antiga ? ` ${d.antiga === d.maior ? `Nenhuma durou tanto nem foi tão numerosa como ${d.antiga}: ${years(+d.durou!)}, e ${d.pico} no melhor dia.` : `A que durou mais foi ${d.antiga}, ${years(+d.durou!)}. A mais numerosa foi ${d.maior}, com ${d.pico}.`}` : ''} Hoje vivem ${+d.vivas! === 1 ? 'cá só uma' : `cá ${d.vivas}`}.`, 3);
     case 'geração': return entry(`${d.gen} gerações`, `Nasceu um ${d.especie} com ${+d.gen! - 1} antepassados em linha direta. O primeiro da linha mexia-se ao acaso.`, 2);
