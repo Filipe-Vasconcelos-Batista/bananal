@@ -1,6 +1,6 @@
 import { reactive, shallowRef } from 'vue';
 
-export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se as bananeiras têm ADN */ flora: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; /** nível do mar, nas ilhas em que se mexe */ sea?: number; species: LiveSpecies[]; speciesTotal: number }
@@ -27,21 +27,22 @@ export const state = reactive({
 });
 export const bicho = shallowRef<Bicho | null>(null);
 /** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
-export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, quatro genes por árvore, em centésimos */ treeGenes: null as number[] | null, treesRev: 0 };
+export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, os genes de cada árvore, em centésimos: quatro, ou seis se a ilha tiver clima e época */ treeGenes: null as number[] | null, treesRev: 0 };
 
 function decode(buf: ArrayBuffer): Frame {
+  const grain = state.hello?.grain ?? 20;
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
   let o = 12;
   for (let i = 0; i < n; i++, o += 23) {
     const f = v.getUint8(o + 15), id = v.getUint32(o, true);
     critters.set(id, {
-      id, x: v.getUint16(o + 4, true) / 20, y: v.getUint16(o + 6, true) / 20, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
+      id, x: v.getUint16(o + 4, true) / grain, y: v.getUint16(o + 6, true) / grain, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
       hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
       energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true), care: v.getUint8(o + 20) / 255, breath: v.getUint8(o + 21) / 255, wind: v.getUint8(o + 22) / 255,
     });
   }
   const food = new Float32Array(nf * 4), pulp = new Uint8Array(nf);
-  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / 20; food[i * 4 + 1] = v.getUint16(o + 2, true) / 20; const kind = v.getUint8(o + 4); food[i * 4 + 2] = kind & 3; pulp[i] = kind >> 2; food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
+  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / grain; food[i * 4 + 1] = v.getUint16(o + 2, true) / grain; const kind = v.getUint8(o + 4); food[i * 4 + 2] = kind & 3; pulp[i] = kind >> 2; food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
   return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf, pulp };
 }
 

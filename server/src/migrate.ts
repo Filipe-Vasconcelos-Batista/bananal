@@ -1,5 +1,7 @@
 /**
- * Aprendem a migrar? Uso: migrate [semente] [anos] [certo | falso] [provas] [anos de cada prova]
+ * Aprendem a migrar? Uso: migrate [semente] [anos] [certo | falso] [provas] [anos de cada prova] [junto]
+ *
+ * Com `junto` cada prova faz-se duas vezes: com os bichos largados pela ilha toda e largados na faixa onde há fruta.
  *
  * A fruta amadurece numa faixa que atravessa a ilha de leste para oeste e volta, todos os anos. Cada árvore dá num ano o mesmo que
  * daria. Os bichos recebem dois sentidos novos: a estação (positiva quando a faixa anda para leste) e uma bússola (de que lado fica o leste).
@@ -13,6 +15,7 @@ import { G, NG, NH, NI, NO, think, type Genome } from './engine/genome.ts';
 import { World } from './engine/world.ts';
 
 const [seed, years, mode, tries, span] = [Number(process.argv[2] ?? 645), Number(process.argv[3] ?? 15), process.argv[4] ?? 'certo', Number(process.argv[5] ?? 6), Number(process.argv[6] ?? 1)];
+const both = process.argv[7] === 'junto';
 const TAU = Math.PI * 2, SEASON = 16, COMPASS = 21, WIDE = 330;
 const tile = (x: number, y: number) => Math.floor(y / TILE) * TW + Math.floor(x / TILE);
 /** Onde está a faixa: a leste no princípio do ano, a oeste a meio. */
@@ -63,6 +66,6 @@ const base = { semente: seed, modo: mode, bichos: Math.round(mean(pops)), fim: w
 const whole: Genome[] = w.creatures.map((c) => c.genome.slice()), cut = whole.map((g) => { const o = g.slice(); for (let h = 0; h < NH; h++) o[NG + h * NI + SEASON] = o[NG + h * NI + COMPASS] = 0; return o; });
 // Se a resposta à bússola muda com a estação: roda-se cada bicho e pergunta-se-lhe para que lado vira, só com estes dois sentidos a mexer.
 let turn = 0; for (const g of whole) { const f = (s: number, e: number) => { inp.fill(0); inp[0] = 1; inp[1] = 0.5; inp[2] = 1; inp[3] = 1; inp[SEASON] = s; inp[COMPASS] = e; think(g, inp, out); return out[1]!; }; turn += (f(1, 1) - f(1, -1) - f(-1, 1) + f(-1, -1)) / 4; }
-const shares: number[] = [];
-for (let r = 0; r < tries; r++) { const [a, b] = duel(whole, cut, seed, 5000 + r, span, undefined, rules); if (a + b) shares.push(b / (a + b)); }
-console.log(JSON.stringify({ ...base, vira: +(turn / whole.length).toFixed(4), sem_sentidos: shares.length ? mean(shares) : null, provas: shares.length }));
+const trials = (near?: (x: number) => boolean) => { const v: number[] = []; for (let r = 0; r < tries; r++) { const [a, b] = duel(whole, cut, seed, 5000 + r, span, undefined, rules, near); if (a + b) v.push(b / (a + b)); } return v; };
+const shares = trials(), close = both ? trials((x) => Math.abs(x - front(0)) < WIDE) : null;
+console.log(JSON.stringify({ ...base, vira: +(turn / whole.length).toFixed(4), sem_sentidos: shares.length ? mean(shares) : null, provas: shares.length, ...(close && { sem_sentidos_junto: close.length ? mean(close) : null, provas_junto: close.length }) }));

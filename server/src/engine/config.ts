@@ -1,6 +1,13 @@
 /** Todas as constantes que definem as "leis da física" do Bananal. */
-export const W = 2400;
-export const H = 1500;
+/**
+ * Quantas vezes o mundo é mais largo e mais alto do que a ilha de sempre: 1, 2 ou 3. Vale para o processo inteiro, porque decide o
+ * tamanho de tudo o que se reserva ao arrancar. O que é teto ou ritmo da ilha toda cresce com a área, e perto de cada bicho nada muda.
+ */
+export const SIZE = [1, 2, 3].includes(Number(process.env.MUNDO)) ? Number(process.env.MUNDO) : 1, AREA = SIZE * SIZE;
+/** Num mundo maior: uma ilha do tamanho de sempre em cada quadrado, com mar entre elas, ou um só continente. */
+export const ISLES = process.env.TERRA !== 'continente';
+export const W = 2400 * SIZE;
+export const H = 1500 * SIZE;
 export const TILE = 20;
 export const TW = W / TILE;
 export const TH = H / TILE;
@@ -18,11 +25,11 @@ export const SEASONS = ['primavera', 'verão', 'outono', 'inverno'] as const;
 export const SEA = 0.36;
 export const DEEP = 0.22;
 
-export const MAX_CREATURES = 900;
-export const MAX_FOOD = 5000;
-export const MAX_TREES = 190;
-export const MIN_TREES = 50;
-export const START_TREES = 140;
+export const MAX_CREATURES = 900 * AREA;
+export const MAX_FOOD = 5000 * AREA;
+export const MAX_TREES = 190 * AREA;
+export const MIN_TREES = 50 * AREA;
+export const START_TREES = 140 * AREA;
 
 export const BANANA = 1;
 export const ALGA = 2;

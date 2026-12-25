@@ -1,5 +1,5 @@
-import { BANANA, H, W } from './engine/config.ts';
-import { F, NF } from './engine/flora.ts';
+import { BANANA, H, SIZE, W } from './engine/config.ts';
+import { F } from './engine/flora.ts';
 import { G } from './engine/genome.ts';
 import type { World } from './engine/world.ts';
 
@@ -14,6 +14,9 @@ export function encodeFilm(w: World): Buffer {
   return b;
 }
 
+/** Casas por unidade nas posições. Num mundo maior são menos, para caberem nos mesmos dois bytes. */
+export const GRAIN = 20 / SIZE;
+
 /** Fotograma binário: cabeçalho de 12 bytes, 23 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * 23 + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -21,7 +24,7 @@ export function encodeFrame(w: World): Buffer {
   let o = 12;
   for (const c of w.creatures) {
     const g = c.genome, a = c.a / (2 * Math.PI);
-    b.writeUInt32LE(c.id, o); b.writeUInt16LE(Math.round(c.x * 20), o + 4); b.writeUInt16LE(Math.round(c.y * 20), o + 6);
+    b.writeUInt32LE(c.id, o); b.writeUInt16LE(Math.round(c.x * GRAIN), o + 4); b.writeUInt16LE(Math.round(c.y * GRAIN), o + 6);
     b[o + 8] = byte((a - Math.floor(a)) * 255); b[o + 9] = byte(c.r * 10); b[o + 10] = byte(g[G.hue]! * 255); b[o + 11] = byte(g[G.pattern]! * 255);
     b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
     b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
@@ -29,8 +32,8 @@ export function encodeFrame(w: World): Buffer {
     o += 23;
   }
   for (let i = 0; i < w.nf; i++) {
-    b.writeUInt16LE(Math.round(w.fx[i]! * 20), o); b.writeUInt16LE(Math.round(w.fy[i]! * 20), o + 2);
-    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * NF + F.pulp]! * 62) << 2 : 0); b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
+    b.writeUInt16LE(Math.round(w.fx[i]! * GRAIN), o); b.writeUInt16LE(Math.round(w.fy[i]! * GRAIN), o + 2);
+    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
 }

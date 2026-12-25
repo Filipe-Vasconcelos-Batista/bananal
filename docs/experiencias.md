@@ -132,6 +132,62 @@ A diferença até foi ao contrário do que eu esperava: apagar a memória custou
 
 Há duas razões possíveis, que não testei. Dez anos podem ser poucos para aprender um calendário. E nenhum sentido lhes diz em que altura do ano estão, por isso um pomar vazio não lhes diz quando volta a dar. A regra dos pomares ficou só nas experiências: nenhuma ilha a usa.
 
+## Aprendem a migrar?
+
+**Sim, mudam de rumo. Se isso lhes serve, não sei.** Pus a fruta a amadurecer numa faixa que atravessa a ilha de leste para oeste e volta, todos os anos, sem mudar o que cada árvore dá num ano. Os bichos receberam dois sentidos: a estação e uma bússola. Ninguém lhes disse que os dois juntos apontam para onde vai a fruta. No controlo cada bicho tem os dois desacertados, sempre pelo mesmo tanto. Dez ilhas por braço (sementes 651 a 660), 15 anos, com o [critério](experiencias/2026-12-25-migracao.md) escrito antes.
+
+| | Sentidos certos | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Rumo: parte do caminho feita para o lado para onde a fruta vai (decide)** | 8,7% | 5,0% | **+3,7 pontos** (1,3), ou 2,9 erros-padrão |
+| Habitantes | 232 | 215 | +17 (14) |
+| Descendentes que ficam às cópias com os dois sentidos calados | **62%** (4) | 52% (3) | |
+
+O controlo também não dá zero: vai-se um pouco atrás da fruta só por a comer. Os sentidos acrescentam o resto.
+
+**O que não bate certo.** Se seguir a fruta ajudasse, as cópias sem os sentidos deviam perder. Ganharam: 62%, a 2,95 erros-padrão de metade, para o lado contrário. Suspeitei das provas. A estação diz para onde a faixa se move, e não onde está, e nas provas largam-se os bichos pela ilha toda. Escrevi um [segundo critério](experiencias/2026-12-25-migracao-2.md) e repeti em dez ilhas novas (691 a 700), largando-os também só junto à fruta:
+
+| Descendentes que ficam aos calados | Parte (erro-padrão) | Resposta |
+|---|---|---|
+| Largados pela ilha toda: repete-se? | 57% (3), ou 2,1 erros-padrão | Não sei |
+| Largados junto à fruta: os sentidos servem? | 54% (3) | Não sei |
+| Diferença entre os dois | −2,6 pontos (2,8) | Não sei: a minha suspeita não se confirmou |
+
+Fica por explicar porque é que um comportamento que evoluiu não dá vantagem nas provas. Uma prova dura um ano, com bichos de muitas linhagens misturadas, e pode medir outra coisa. Também não é memória: a idade média dos vivos anda por um décimo de ano, e quase ninguém vê a volta inteira. O que muda é o instinto, de geração em geração. A regra ficou só nas experiências.
+
+## Lembram-se de um lugar?
+
+**Se lhes derem com que, voltam mais a ele. Se isso os ajuda a viver, não sei.** Nas ilhas de sempre, um bicho que se afasta de uma boa árvore não tem maneira de saber para que lado ela ficou. Nesta experiência passa a sentir para que lado está o sítio da sua última refeição, e o cérebro faz disso o que quiser. Quem volta e não encontra nada esquece-o, porque a fruta acaba e as árvores morrem. No controlo a direção vem rodada, por um ângulo sorteado para cada bicho. Dez ilhas por braço, 10 anos, duas séries com sementes diferentes e critérios escritos antes: a [primeira](experiencias/2026-12-25-lugar.md) (711 a 720) e a [repetição](experiencias/2026-12-25-lugar-2.md) (731 a 740).
+
+| Sítio verdadeiro menos controlo (erro-padrão) | Primeira | Repetição |
+|---|---|---|
+| Descendentes que ficam às cópias sem o sentido | −7,9 pontos (2,8) | −6,5 pontos (3,5) |
+| Parte do caminho feita de volta ao sítio, de quem está longe | +8,1 pontos (3,6) | **+9,2 pontos** (3,8) |
+| Distância média ao sítio (não decide) | −6 (4) | −14 (3) |
+
+**Serve-lhes?** Não sei. A primeira série pedia também que as cópias sem o sentido ficassem abaixo de metade dos descendentes, e ficaram com 47,4% (2,5), que não chega. Na repetição só contava a diferença para o controlo, e ficou a 1,9 erros-padrão, quando eram precisos 2,3. As duas séries apontam para o mesmo lado, mas nenhuma cumpriu o critério que tinha.
+
+**Voltam mais?** Sim na repetição, a 2,44 erros-padrão. Na primeira tinha ficado em 2,23, logo abaixo do limite. Mesmo assim, quem já está longe da última refeição continua, em média, a afastar-se dela: afasta-se é menos.
+
+**Saber mal parece pior do que não saber.** No controlo da primeira série, quem perdia o sentido falso ficava com 55% dos descendentes (1,5). Na repetição foram 53% (2,0), que já não se distingue de metade.
+
+É o mesmo que se viu na migração: um sentido novo muda o que os bichos fazem, e não consigo mostrar que os faça viver melhor. Nada disto passa para as crias. A regra ficou só nas experiências.
+
+## Compensa ensinar o caminho aos filhos?
+
+**Não sei, e se compensa é pouco.** Na experiência anterior cada um só sabe onde ele próprio comeu. Aqui a mãe passa à cria, à nascença, o sítio da sua última refeição. Largo duas equipas com cérebros sorteados dos mesmos bichos, sem diferenças de ADN: só numa as mães ensinam. O que as separar é o ensino ou a sorte. Dez ilhas (sementes 751 a 760), dez anos a evoluir com ensino, dez provas de meio ano por versão, com o [critério](experiencias/2026-12-25-ensino.md) escrito antes.
+
+| O que a mãe ensina | Descendentes que ficam à equipa que ensina (erro-padrão) |
+|---|---|
+| **O sítio certo (decide)** | **51,5%** (1,4), ou 1,1 erros-padrão acima de metade |
+| Um sítio errado, à mesma distância | 51,3% (1,0) |
+| Nada: as duas equipas são iguais | 52,0% (0,9) |
+
+Entre ensinar o certo e o errado há 0,2 pontos de diferença (1,4). Nem o ensino certo ajudou nem o errado estragou, em cerca de nove mil lições por ilha. Entre ensinar o certo e não ensinar há −0,5 pontos (1,4), e uma vantagem de mais de uns três pontos teria provavelmente aparecido.
+
+Reparo também na última linha: duas equipas iguais deviam ficar em 50%, e ficaram a 2,27 erros-padrão disso. O limite que tinha marcado para desconfiar da prova era 2,3. Não encontrei razão para a segunda equipa ter vantagem, e no controlo da experiência da memória, com vinte ilhas ao todo, tinha ficado em 50,0% e 51,1%. Fica a nota: desvios de um ou dois pontos nestas provas não querem dizer nada.
+
+Uma razão possível, que não testei: a cria nasce ao pé da mãe, e a mãe costuma andar perto de onde comeu. O que ela tem para ensinar, a cria quase o vê. O ensino pode valer mais onde o que se sabe está longe do sítio onde se nasce.
+
 ## Alguém vive do que os outros deixam?
 
 Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
@@ -229,6 +285,47 @@ Aconteceu em 9 ilhas de 10. A regra que mais deve pesar aqui fui eu que a pus: n
 Não desceu nada que se distinga do acaso, mas a incerteza é muito maior do que o limite. Dez ilhas por braço era o máximo que podia usar. Só mostram efeitos grandes, e um dano ou uma escolha moderados passavam despercebidos. Por isso, e porque assim ficou decidido antes, o ADN das bananeiras está desligado por omissão.
 
 O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só percebe a planta mais próxima e come tudo aquilo em que toca, por isso escolhe pouco, e 20 anos são poucas gerações de árvores. Também não estudei o sentido contrário, se os bichos mudam por causa dos frutos: para isso era preciso outra experiência.
+
+## Aparecem tipos diferentes de árvores?
+
+**Ainda não.** As árvores do frio ficam diferentes das do calor, mas passa-se de umas para as outras aos poucos, sem um vazio que faça dois tipos. As bananeiras com ADN tinham todas o mesmo modo de vida. Juntei-lhes dois genes em que ninguém pode ser bom em tudo: o clima, que é a temperatura de que a árvore gosta, e a época, a altura do ano em que dá fruta. Nenhum cria comida num ano normal, só muda quem a dá e quando. As regras e o [critério](experiencias/2026-12-25-tipos.md) ficaram escritos antes de validar. Dez ilhas por braço (sementes 631 a 640), 30 anos, comparadas semente a semente, com médias dos últimos cinco anos. Todas têm um oeste gelado e um leste quente.
+
+**O gene do clima separa-se entre os dois lados? Sim.**
+
+| Gene do clima, de 0 (frio) a 1 (quente) | As árvores sentem o clima | O gene não faz nada | Diferença (erro-padrão) |
+|---|---|---|---|
+| Terço oeste | 0,31 | 0,46 | −0,154 (0,068) |
+| Terço leste | 0,68 | 0,53 | +0,150 (0,066) |
+| **Leste menos oeste** | **0,37** | **0,07** | **+0,303** (0,087), ou 3,5 erros-padrão; eram precisos 2,3 |
+
+Aconteceu em 8 ilhas de 10. Isto mostra que a regra que escrevi tem tempo de atuar em 30 anos, apesar de os bichos levarem sementes de um lado para o outro. Não é uma surpresa: a vantagem fui eu que a pus.
+
+**As épocas espalham-se mais ou menos do que a cor? Não sei.** A distância média entre duas árvores foi de 0,212 na época e de 0,217 na cor (0,25 seria haver de tudo). A diferença é de −0,005 (erro-padrão 0,010), meio erro-padrão. Contra 200 genes de sombra, que são uma medida mais certa do acaso do que uma só cor, dá o mesmo: −0,004 (0,010).
+
+**Apareceram tipos?** Nenhuma notícia em 20 ilhas. Um tipo são dois grupos separados por um vazio que dura dez anos. Nos genes de sombra, que não fazem nada, a mesma regra dava a notícia em 1,5% dos casos na época e em 3,5% no clima, em 30 anos. A cor, sozinha, enganava-a numa das 20 ilhas. Numa ilha que viva séculos o acaso tem mais ocasiões, por isso a crónica nunca jura que foi a ilha a escolher.
+
+**A comida ficou igual?** A fruta por árvore foi de 172 por ano com o gene a funcionar e de 170 sem ele (diferença +2, erro-padrão 4). Habitantes: +16 (10). Convivência dos três modos de vida: +6 pontos (11). Com esta incerteza, um dano moderado passava despercebido.
+
+**Uma coisa que não procurava.** As árvores de verão quase desaparecem. Começam por ser 26% e no fim são 10% com o clima a funcionar e 13% sem ele, enquanto as de inverno e primavera passam de metade a 73%. A cor não mostra nada tão constante. Talvez a fruta que cai quando há pouca seja mais procurada, e as sementes dela vão mais longe. Vi isto depois de olhar para os números, sem critério escrito, por isso é uma pista e não um resultado.
+
+**O que correu mal.** A minha primeira regra para reconhecer tipos (um vazio de 0,15 durante cinco anos) era má: na afinação, o acaso enganava-a em quase um quarto dos casos, porque ao fim de uns anos as árvores descendem todas de poucas famílias. Apertei-a antes de validar. A medida do espalhamento também foi mal escolhida: diz se há de tudo, mas não se todas as épocas foram para o mesmo lado, que parece ter sido o que aconteceu.
+
+O que isto **não** mostra: que os tipos nunca apareçam. A temperatura muda aos poucos de uma ponta à outra e por isso há sempre lugar para árvores do meio. Com uma fronteira mais brusca, ou mais tempo, podia ser diferente.
+
+## Um norte chuvoso e um sul seco mudam a ilha?
+
+**Muda as árvores, sim. Os bichos, não sei.** A norte há muita fruta, a sul pouca e em aguaceiros, e lá as raízes fundas rendem mais. Dez ilhas, 20 anos, cada uma com e sem a regra ([critério](experiencias/2026-12-25-chuva.md)).
+
+| Terço sul menos terço norte | Com chuva desigual | Sem ela | Diferença (erro-padrão) |
+|---|---|---|---|
+| Raiz das árvores | +0,166 | 0,000 | **+0,166** (0,042) |
+| Parte da diferença genética dos bichos que vem do lado | 8,9% | 11,6% | −2,8 pontos (2,8) |
+
+**As árvores do sul enterram mais as raízes.** A diferença está a 3,9 erros-padrão, e vai nesse sentido em nove das dez ilhas. A vantagem da raiz no seco fui eu que a pus na regra; o que se vê aqui é que a evolução a encontra em 20 anos, apesar de os frutos viajarem e misturarem as famílias.
+
+**Os bichos de terra não se separam que se veja.** Só nove pares contam: na ilha 825, com chuva desigual, nunca houve oito bichos de terra em cada ponta ao mesmo tempo.
+
+**Uma coisa que não procurava.** Com chuva desigual vivem menos bichos: 152 em vez de 191. No sul os de terra são metade, 14 em vez de 28, e no norte ficam quase na mesma, 21 e 18. A abundância de um lado parece não pagar a falta do outro. Não era uma pergunta desta experiência, por isso é só uma pista.
 
 ## O mar que sobe e desce faz espécies novas?
 
@@ -331,11 +428,17 @@ O que isto **não** mostra: que a chita e o caçador por exaustão não possam a
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
 ./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
+./dev.sh server node src/migrate.ts 651 15 certo 6 1 # semente, anos, sentidos (certo ou falso), provas, anos de cada uma; «junto» no fim larga-os também junto à fruta
+./dev.sh server node src/place.ts 711 10 certo normal 6 0.5 # semente, anos, sítio (certo ou falso), ilha (normal ou pomares), provas, anos de cada uma
+./dev.sh server node src/teach.ts 751 10 10 0.5 # semente, anos, provas, anos de cada uma
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
+./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
+./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
+./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar

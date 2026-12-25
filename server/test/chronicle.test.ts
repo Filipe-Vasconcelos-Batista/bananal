@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { narrate } from '../src/chronicle.ts';
+import { narrate, worldly } from '../src/chronicle.ts';
 import { YEAR } from '../src/engine/config.ts';
 import { encodeGenome } from '../src/engine/genome.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
@@ -64,6 +64,7 @@ test('jangadas repetidas contam-se, e só as do mesmo modo de vida', () => {
     for (const [m, y] of [['terrestres', 1], ['terrestres', 8], ['nadadores', 9], ['terrestres', 10]] as const) store.add(raft(m, y));
     assert.equal(store.told('jangada', 'terrestres', 2 * YEAR), 2); assert.equal(store.told('jangada', 'caçadores', 0), 0);
     assert.match(raft('terrestres', 11, 3).text, /É a 3\.ª vez em dez anos/); assert.doesNotMatch(raft('terrestres', 11).text, /vez em dez/);
+    assert.deepEqual([1, 2, 3, 9].map((n) => raft('terrestres', 11, n).weight), [3, 3, 1, 1], 'à terceira já não é novidade');
     assert.match(raft('terrestres', 11).text, /terrestres que não caçam na ilha/); assert.match(raft('caçadores', 11).text, /viam caçadores na ilha/);
     assert.notEqual(raft('terrestres', 11, 3).text, raft('terrestres', 12, 3).text);
   } finally { store.close(); rmSync(dir, { recursive: true }); }
@@ -75,4 +76,18 @@ test('de quem veio numa jangada, a crónica não diz que nasceu ao acaso', () =>
   w['rafts'](); const raft = [...w.species.values()].filter((s) => s.raft); assert.ok(raft.length >= 1);
   const first = w.creatures[0]!; for (let i = 0; i < 12; i++) w.spawn(first.genome.slice(), first.x, first.y, first, 90);
   const e = w.events.find((x) => x.type === 'espécie')!; assert.equal(e.data.mar, 1); assert.match(narrate(e)!.text, /jangada|O mar trouxe/); assert.doesNotMatch(narrate(e)!.text, /acaso|Ninguém sabe/);
+});
+test('as travessias dizem quem foi, de onde e para onde, e só destacam o que é novo', () => {
+  const at = (x: Record<string, number | string>) => narrate({ tick: YEAR, type: 'travessia', data: { id: 1, especie: 'Musanax cursor', conhecida: 1, quantos: 5, todos: 5, de: 'Bruma', para: 'Canela', nova: 1, ...x } })!;
+  assert.deepEqual([at({}).text, at({}).weight], ['Uma tempestade apanhou 5 bichos numa praia de Bruma e deixou-os em Canela. Eram todos Musanax cursor, que lá não existiam.', 2]);
+  assert.equal(at({ quantos: 1, todos: 1 }).text, 'Uma tempestade apanhou um bicho numa praia de Bruma e deixou-o em Canela. Era um Musanax cursor, e lá não havia nenhum.');
+  assert.deepEqual([at({ nova: 0, quantos: 2 }).text, at({ nova: 0 }).weight], ['Uma tempestade apanhou 5 bichos numa praia de Bruma e deixou-os em Canela. Alguns eram Musanax cursor.', 1]);
+  assert.doesNotMatch(at({ conhecida: 0 }).text, /Musanax/);
+});
+
+test('num mundo de várias ilhas a crónica fala do mundo, e as ilhas ficam para as viagens', () => {
+  const many = { tick: YEAR, type: 'população', data: { total: 900 } } as const;
+  assert.equal(narrate(many)!.text, 'Contam-se 900 bichos na ilha.'); assert.equal(narrate(many, true)!.text, 'Contam-se 900 bichos no mundo.');
+  assert.equal(worldly('A ilha perdeu a família. Cada ilha tem uma só ilha, e 100 anos de ilha.'), 'O mundo perdeu a família. Cada ilha tem uma só ilha, e 100 anos de mundo.');
+  assert.match(narrate({ tick: YEAR, type: 'chegada', data: { especie: 'Aa bb', ilha: 'x', id: 1 } }, true)!.text, /vindos da ilha x/);
 });
