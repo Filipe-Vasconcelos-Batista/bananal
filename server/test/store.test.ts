@@ -6,6 +6,7 @@ import { encodeGenome, randomGenome } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
 import { encodeFilm, encodeFrame } from '../src/frame.ts';
+import { UNMEASURED } from '../src/sides.ts';
 import { STAT_EVERY, Store } from '../src/store.ts';
 
 test('datas em português', () => {
@@ -44,10 +45,10 @@ test('um gesto feito em pausa não deixa espécies fantasma', () => {
 });
 test('o histórico não cresce sem fim e acaba sempre no presente', () => {
   const s = new Store(':memory:');
-  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: 50, polpa: null, casca: null, raiz: null });
+  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: 50, polpa: null, casca: null, raiz: null, ...UNMEASURED, lados: i % 90 });
   const r = s.stats();
   assert.ok(r.length > 300 && r.length <= 402, String(r.length));
-  assert.equal(r.at(-1)!.pop, 60000);
+  assert.equal(r.at(-1)!.pop, 60000); assert.ok(r.every((x) => x.lados === x.pop % 90 && x.pedacos === null));
   assert.ok(r.every((x, i) => x.tick === x.pop * STAT_EVERY && (!i || x.tick > r[i - 1]!.tick)));
 });
 test('o filme tem limites e lê-se do princípio ao fim', () => {

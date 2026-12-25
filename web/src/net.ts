@@ -1,6 +1,6 @@
 import { reactive, shallowRef } from 'vue';
 
-export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; /** nível do mar, nas ilhas em que se mexe */ sea?: number; species: LiveSpecies[]; speciesTotal: number }
@@ -14,7 +14,8 @@ export interface Bicho {
   ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
-export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; polpa: number | null; casca: number | null; raiz: number | null }
+export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; polpa: number | null; casca: number | null; raiz: number | null;
+  /** nas ilhas com clima ou com mar; vazias se não os têm, ou se faltavam bichos ou árvores para medir */ lados: number | null; pedacos: number | null; tamOeste: number | null; tamLeste: number | null; climaOeste: number | null; climaLeste: number | null }
 export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number; /** com flora, polpa de cada banana: 1 a 63, ou 0 se não for banana */ pulp?: Uint8Array }
 

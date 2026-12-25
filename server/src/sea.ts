@@ -3,27 +3,24 @@
  *   mar: «vivo» (sobe e desce), «parado» (o mesmo terreno, com o mar de hoje) ou «barcas» (sobe e desce, mas enquanto a terra
  *   está partida trocam-se todos os dias de lugar alguns bichos dos dois lados: a mesma terra a menos, sem a separação)
  */
-import { DAY, SEASON, TH, TW, YEAR } from './engine/config.ts';
-import { distance, G } from './engine/genome.ts';
+import { DAY, SEASON, YEAR } from './engine/config.ts';
+import { G } from './engine/genome.ts';
 import { Rng } from './engine/rng.ts';
 import { tileAt } from './engine/terrain.ts';
 import { pieces, seaAt } from './engine/tide.ts';
 import { wayOf, World, type Creature } from './engine/world.ts';
+import { banks, division, ENOUGH, lander } from './sides.ts';
 
 const [seed = '561', years = '43', rule = 'vivo'] = process.argv.slice(2);
 if (!['vivo', 'parado', 'barcas'].includes(rule)) throw new Error(`mar desconhecido: ${rule}`);
-/** Quantos bichos se sorteiam para contar espécies, que parte dos bichos troca de lado por dia, e quantos são precisos de cada lado para comparar genes. */
-const DRAW = 50, FERRY = 0.1, ENOUGH = 8;
+/** Quantos bichos se sorteiam para contar espécies, e que parte dos bichos troca de lado por dia. */
+const DRAW = 50, FERRY = 0.1;
 const w = new World(+seed, true, false, true), tide = { ...w.tide! }, dice = new Rng(+seed ^ 0x7e57);
 if (rule === 'parado') w.tide = null;
 
 /** Lado de cada sítio: o do pedaço grande mais próximo, com o mar em cima. */
-const big = pieces(w.terrain.elevation, tide.top), side = new Int8Array(TW * TH);
-{
-  const near = big.slice(0, 2).map((p) => { const d = new Int32Array(TW * TH).fill(-1), q = [...p]; for (const t of p) d[t] = 0; for (let n = 0; n < q.length; n++) { const t = q[n]!, x = t % TW; for (const u of [x ? t - 1 : -1, x < TW - 1 ? t + 1 : -1, t - TW, t + TW]) if (u >= 0 && u < TW * TH && d[u]! < 0) { d[u] = d[t]! + 1; q.push(u); } } return d; });
-  for (let t = 0; t < side.length; t++) side[t] = near[0]![t]! <= near[1]![t]! ? 0 : 1;
-}
-const sideOf = (c: Creature) => side[tileAt(c.x, c.y)]!, dry = (c: Creature) => w.terrain.elevation[tileAt(c.x, c.y)]! > w.sea, lander = (c: Creature) => c.genome[G.aqua]! <= 0.6;
+const big = pieces(w.terrain.elevation, tide.top), side = banks(w.terrain.elevation, tide.top);
+const sideOf = (c: Creature) => side[tileAt(c.x, c.y)]!, dry = (c: Creature) => w.terrain.elevation[tileAt(c.x, c.y)]! > w.sea;
 const parted = (tick: number) => tide.split !== null && seaAt(tide, tick) >= tide.split;
 
 /** Espécies com nome que se esperam ao sortear 50 bichos: não sobe nem desce só por haver mais ou menos gente. */
@@ -33,11 +30,7 @@ function drawn(counts: number[]): number {
   return s;
 }
 /** Parte da diferença genética entre os bichos dos dois grupos que só existe por serem de grupos diferentes. */
-function division(a: Creature[], b: Creature[]): number | null {
-  if (a.length < ENOUGH || b.length < ENOUGH) return null;
-  const apart = (p: Creature[], q: Creature[]) => { let s = 0, n = 0; while (n < 1500) { const x = dice.pick(p), y = dice.pick(q); if (x !== y) { s += distance(x.genome, y.genome); n++; } } return s / n; };
-  return 1 - (apart(a, a) + apart(b, b)) / 2 / apart(a, b);
-}
+const apartness = (a: Creature[], b: Creature[]): number | null => division(a, b, dice)?.share ?? null;
 const mean = (v: (number | null)[]) => { const k = v.filter((x): x is number => x !== null); return k.length ? k.reduce((a, b) => a + b, 0) / k.length : null; };
 interface Row { year: number; drawn: number; species: number; both: number; pop: number; land: number; a: number; b: number; peopled: number; div: number | null; line: number | null; la: number; lb: number; trees: number; aqua: number; size: number; hunt: number; swim: number }
 const rows: Row[] = [], days = { n: 0, all: 0, pop: 0, hunters: 0, swimmers: 0, landers: 0 };
@@ -77,7 +70,7 @@ for (let t = 1; t <= +years * YEAR; t++) {
   const people = w.creatures.filter(lander), [a, b] = [0, 1].map((k) => people.filter((c) => sideOf(c) === k)) as [Creature[], Creature[]], [la, lb] = [0, 1].map((k) => people.filter((c) => line.get(c.id) === k)) as [Creature[], Creature[]];
   const named = [...w.species.values()].filter((x) => x.recognised), count = (v: Creature[], id: number) => v.filter((c) => c.species === id).length, avg = (v: Creature[], g: number) => v.reduce((n, c) => n + c.genome[g]!, 0) / (v.length || 1);
   rows.push({ year: t / YEAR, drawn: drawn(named.map((x) => x.count)), species: named.length, both: named.filter((x) => count(a, x.id) >= 3 && count(b, x.id) >= 3).length, pop: w.creatures.length, land: w.terrain.land.length, a: a.length, b: b.length, peopled: a.length >= ENOUGH && b.length >= ENOUGH ? 1 : 0,
-    div: division(a, b), line: joined ? division(la, lb) : null, la: la.length, lb: lb.length, trees: w.trees.length, aqua: avg(people, G.aqua), size: avg(w.creatures, G.size), hunt: ways[0]!, swim: ways[1]! });
+    div: apartness(a, b), line: joined ? apartness(la, lb) : null, la: la.length, lb: lb.length, trees: w.trees.length, aqua: avg(people, G.aqua), size: avg(w.creatures, G.size), hunt: ways[0]!, swim: ways[1]! });
 }
 const span = (from: number, to: number) => rows.filter((r) => r.year > from && r.year <= to), of = (k: keyof Row, from: number, to: number) => mean(span(from, to).map((r) => r[k]));
 const J = joined / YEAR, S = split / YEAR, all: [number, number] = [3, +years], phase = (k: keyof Row) => ({ antes: of(k, 3, S), partida: of(k, S, J), depois: of(k, J, +years) });

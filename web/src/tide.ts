@@ -30,3 +30,13 @@ export class Coast<T> {
     return this.ready;
   }
 }
+/** Os períodos em que a terra esteve partida em duas, entre dois instantes. Vem só das contas do mar: também se sabe de antes de haver medidas. */
+export function parted(t: Hello['tide'], from: number, to: number): [from: number, to: number][] {
+  if (!t || t.split === null) return [];
+  const all: [number, number][] = [], cycle = t.period * YEAR; let up = -1, down = -1;
+  // Num ciclo o mar sobe e desce uma só vez: basta procurar os dois degraus no primeiro.
+  for (let s = 0; s < cycle; s += SEASON) if (seaAt(t, s) >= t.split) { if (up < 0) up = s; down = s + SEASON; }
+  if (up < 0) return [];
+  for (let c = Math.floor(from / cycle) * cycle; c + up < to; c += cycle) { const a = Math.max(from, c + up), b = Math.min(to, c + down); if (a < b) all.push([a, b]); }
+  return all;
+}
