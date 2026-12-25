@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
+import { duel } from '../src/duel.ts';
 import { encodeFrame } from '../src/frame.ts';
 import { BANANA, DAY, MATURITY, YEAR } from '../src/engine/config.ts';
 import { decodeGenome, distance, encodeGenome, G, GENOME_LEN, inherit, NG, NI, randomGenome } from '../src/engine/genome.ts';
@@ -101,4 +102,8 @@ test('a ficha e o fotograma mostram as duas cores e a opinião, só onde existem
   w.nf = 0; for (const t of [0, 1] as const) w.addFood(BANANA, 500, 500, 0, w.tick, undefined, t); w.addFood(2, 500, 500, 0, w.tick, undefined, 1);
   const b = encodeFrame(w); assert.equal(b.length, 12 + 24 + 18); assert.equal(b[12 + 23], 255); assert.deepEqual([0, 1, 2].map((i) => b[12 + 24 + i * 6 + 4]! & 3), [1, 0, 2]);
   const off = eater(1, false); assert.equal(off.w.inspect(off.c.id)!.taste, null); off.w.nf = 0; off.w.addFood(BANANA, 500, 500, 0, 0, undefined, 1); assert.equal(encodeFrame(off.w)[12 + 24 + 4]! & 3, 1);
+});
+test('num duelo entre ilhas destas a fruta também engana, e repete-se igual', () => {
+  const rng = new Rng(3), g = [randomGenome(rng), randomGenome(rng)]; let trick = false;
+  const go = () => duel(g, g, 77, 5, 0.05, undefined, (w) => { w.deceive(); trick = !!w.taste && w.trees.every((t) => t.tint !== undefined); }); assert.deepEqual(go(), go()); assert.ok(trick);
 });
