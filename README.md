@@ -33,6 +33,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 - **Colorir o mapa** pela dieta, pelo jeito para nadar ou pela energia, para ver num relance onde andam os caçadores ou quem tem fome.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
+- **Deixar correr o documentário**: a câmara escolhe sozinha o que mostrar, segue-o um bocado, diz numa legenda o que se sabe dele e passa a outro. Qualquer tecla ou toque volta atrás.
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
 
 ### Conhecer um bicho
@@ -88,8 +89,20 @@ O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favor
 
 Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada por bichos grandes que comem de tudo: são menos certeiros, mas comem o suficiente para viver. A evolução dá o que chega, não o ideal. O painel Números mede isto ao vivo em cada ilha.
 
+**E o brilho, quer dizer alguma coisa?** Cada bicho pode acender uma luz no corpo e vê a do vizinho mais próximo. Não lhe dei significado: se um dia servir de sinal, foi a evolução que o inventou. Para o saber, ponho a competir pares com os mesmos genes, em que uma das equipas tem um sentido baralhado: recebe o valor que outro bicho sentiu há pouco. Continua a haver luz, mas já nada diz sobre quem está à frente. Critério fixado antes de correr, 12 ilhas com 10 anos de evolução (sementes 401 a 412), 4 provas de um ano em cada uma:
+
+| Sentido baralhado | Descendentes da equipa inteira | Diferença para o controlo (erro-padrão) |
+|---|---|---|
+| Nenhum (controlo) | 50,5% | |
+| De que lado está a comida | 95,6% | **+45,1 pontos** (2,7) |
+| Se o vizinho é da mesma espécie | 54,0% | +3,5 pontos (4,6) |
+| O brilho do vizinho | 51,1% | **+0,6 pontos** (3,1) |
+
+Ao fim de dez anos, o brilho é só luz: percebê-lo não ajuda ninguém, e também não acompanha a fome, a hora ou a companhia. A prova apanha bem um sentido que sirva, como mostra a comida, mas não vê vantagens de poucos pontos, e nada diz sobre ilhas mais velhas.
+
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
+./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
@@ -126,6 +139,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 - **Vue 3.** A interface são painéis reativos à volta de um canvas. O mapa fica fora da reatividade, porque muda 12 vezes por segundo.
 - **Aspeto de autocolante de fruta.** O azul e amarelo dos autocolantes das bananas. Cada espécie tem o seu.
 - **Um rio com as filhas encostadas à mãe.** O desenho habitual põe cada espécie dentro daquela de que descende, mas isso parte a mãe em pedaços e já não se vê quantos eram. Aqui cada corrente fica inteira: as filhas nascem na margem da mãe e quem vem de fora entra pelas margens do rio. Quando a vista passa de 33 anos, mede-se sempre no primeiro dia da primavera, para as estações não parecerem mudanças.
+- **Um documentário sem adivinhas.** Num filme sobre a natureza, o narrador costuma dizer o que o animal quer ou sente. Aqui as legendas só dizem o que a ilha sabe: idade, crias, presas, o que está a fazer agora. A câmara prefere o que não se viu há pouco, e se um bicho morre enquanto é filmado, diz-se, e espera-se um momento antes de sair.
 - **Uma crónica em vez de um registo.** Números dizem o que mudou, frases fazem-nos querer saber o resto.
 
 ## Segurança e recursos
@@ -140,7 +154,8 @@ Tudo corre em contentores através de `dev.sh`:
 ./dev.sh server npm ci && ./dev.sh server npm test
 ./dev.sh server npm run check
 ./dev.sh server node src/lab.ts 1 100000 20000   # semente, ticks, intervalo do relatório
-./dev.sh web npm ci && ./dev.sh web npm run build
+./dev.sh web npm ci && ./dev.sh web npm test
+./dev.sh web npm run build
 ```
 
 ---
