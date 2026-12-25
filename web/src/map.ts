@@ -62,6 +62,15 @@ export class IslandMap {
     return best;
   }
 
+  /** Desenha a ilha inteira, neste instante e à luz do dia, num retângulo de outra tela. */
+  paintWhole(g: CanvasRenderingContext2D, x: number, y: number, width: number): void {
+    const { w, h } = this.hello, s = width / w;
+    g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
+    g.drawImage(this.lands[this.season] ??= this.paintLand(this.season), 0, 0, w, h);
+    for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting); g.restore(); }
+    for (let i = 0; i < live.trees.length; i += 2) g.drawImage(this.palm, live.trees[i]! - 27, live.trees[i + 1]! - 27, 54, 54);
+    g.restore();
+  }
   private paintLand(season: number): HTMLCanvasElement {
     const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1.5;
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;

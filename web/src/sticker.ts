@@ -1,0 +1,10 @@
+import { drawCritter } from './draw';
+import type { Look } from './net';
+/** Autocolante de fruta com o retrato da espécie, centrado na origem e com largura w. */
+export function drawSticker(g: CanvasRenderingContext2D, look: Look, w: number): void {
+  const h = w * 0.78, oval = (rx: number, ry: number) => { g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 7); };
+  g.fillStyle = '#1746a2'; oval(w / 2, h / 2); g.fill();
+  g.strokeStyle = '#fffdf5'; g.lineWidth = w * 0.03; oval(w * 0.44, h * 0.42); g.stroke();
+  g.fillStyle = '#fffdf5'; oval(w * 0.4, h * 0.375); g.fill();
+  g.save(); g.translate(w * 0.04, 0); drawCritter(g, look, w * (0.13 + look.size * 0.07), 0.6); g.restore();
+}

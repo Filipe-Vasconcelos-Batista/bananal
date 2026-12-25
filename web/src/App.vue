@@ -8,6 +8,7 @@ import Islands from './components/Islands.vue';
 import Film from './components/Film.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
 import { IslandSound } from './sound';
+import { savePoster } from './poster';
 import { scaleColor } from './draw';
 import { IslandMap } from './map';
 import { bicho, connect, follow, live, notify, send, state } from './net';
@@ -53,6 +54,7 @@ function keys(e: KeyboardEvent) {
 // Depois de um clique com o rato o botão larga o foco, para o espaço voltar a ser a pausa.
 const unfocus = (e: MouseEvent) => { if (e.detail) (e.target as HTMLElement).closest('button')?.blur(); };
 function watchBicho(id: number) { if (!live.cur?.critters.has(id)) { notify('Esse bicho já não está na ilha.'); return; } follow(id); if (map) { map.followId = id; map.goTo(id); } tab.value = 'bicho'; }
+const poster = () => { if (map && state.status) savePoster(map).catch(() => notify('Não consegui fazer o cartaz.')); };
 function highlight(id: number) { species.value = id; }
 // Só se destaca no mapa uma espécie que ainda lá esteja.
 watch([species, tab, () => state.status?.species], () => { if (map) map.highlight = tab.value === 'especies' && [...live.cur?.critters.values() ?? []].some((c) => c.species === species.value) ? species.value : 0; });
@@ -89,7 +91,7 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
       <div v-else class="controls">
         <div class="group" role="group" aria-label="Velocidade"><button v-for="v in state.hello?.speeds" :key="v" :aria-pressed="speed === v" @click="setSpeed(v)">{{ v ? `${v}×` : 'Pausa' }}</button></div>
         <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
-        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><button @click="helping = true">Ajuda</button></div>
+        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
       </div>
       <Help v-if="helping" @close="helping = false" />
       <Islands v-if="choosing" @close="choosing = false" />

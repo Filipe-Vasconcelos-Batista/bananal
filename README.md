@@ -37,6 +37,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 - **Levar um bicho para outra ilha**: guarda-lhe o passaporte num ficheiro e abre-o na outra, ou envia-o a um amigo que também tenha um Bananal.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
+- **Guardar um cartaz**: uma imagem com o mapa daquele instante e os autocolantes das espécies vivas.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
