@@ -56,7 +56,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
-- **Ver os números**: habitantes, carnívoros, nadadores, espécies e bananeiras ao longo do tempo.
+- **Ver os números**: habitantes, os que comem carne, nadadores, espécies e bananeiras ao longo do tempo.
 
 ### Interferir e guardar
 

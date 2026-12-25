@@ -18,7 +18,7 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` :
 function portrait(d: WorldEvent['data']): string {
   const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!;
   const body = size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
-  const food = diet > 0.6 ? 'vivem de carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : 'vivem de fruta';
+  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : 'vivem de fruta';
   return `São ${body} e ${food}.`;
 }
 
