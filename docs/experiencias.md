@@ -108,6 +108,17 @@ Não vi que o aprendessem. Os bichos já sentem se o vizinho é da mesma espéci
 
 Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** mostra: que nunca aprendessem, com mais tempo. Vinte anos podem ser poucos para dar significado novo a um sentido que os antepassados já usavam para outra coisa.
 
+## Usam a memória que têm?
+
+Um pouco, ao que parece. Duas das saídas do cérebro voltam a entrar no instante seguinte: é a única maneira que um bicho tem de guardar alguma coisa. Em dez ilhas novas com dez anos (sementes 591 a 600), ponho os bichos a competir com cópias suas em que essas duas entradas dão sempre o valor médio, em seis provas de meio ano por ilha. Critério escrito antes: a parte dos que esquecem tem de ficar abaixo de 50% por mais de 2,3 erros-padrão entre ilhas.
+
+| | Parte que fica para eles, em média (erro-padrão) | Ilhas abaixo de 50% |
+|---|---|---|
+| Memória apagada | **45,5%** (1,9) | 7 em 10 |
+| Nada apagado (controlo) | 50,1% (1,4) | 5 em 10 |
+
+A perda está a 2,33 erros-padrão, quase em cima do limite: passou, mas outra dezena de ilhas podia dizer o contrário. É pouco, ao pé dos 2% que sobram a quem perde os seis neurónios que fazem falta. O que isto **não** mostra é que se lembrem de lugares ou de acontecimentos. Um número que passa de um instante para o outro também serve para coisas mais simples, como não mudar de ideias a cada passo.
+
 ## Alguém vive do que os outros deixam?
 
 Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
@@ -216,7 +227,7 @@ O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só p
 ./dev.sh server node src/archipelago.ts 461 5 25 0.5 # semente, ilhas, anos, jangadas por ilha e por ano
 ./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
-./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6), provas, anos
+./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
