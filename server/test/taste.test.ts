@@ -79,7 +79,7 @@ test('genomas de todas as idades leem-se, e quem não aprende escreve-se como an
   const g = randomGenome(new Rng(4)), all = Array.from(g), pack = (v: number[]) => Buffer.from(Float32Array.from(v).buffer).toString('base64'), upTo = (n: number) => pack([...all.slice(0, n), ...all.slice(NG)]);
   assert.equal(g[G.learn], 0); for (const n of [G.care, G.breath, G.wings, G.learn, NG]) assert.deepEqual(decodeGenome(upTo(n)), g); assert.equal(encodeGenome(g), upTo(G.breath));
   const fast = g.slice(); fast[G.breath] = 0.7; assert.equal(Buffer.from(encodeGenome(fast), 'base64').length, (GENOME_LEN - NG + G.wings) * 4); assert.deepEqual(decodeGenome(encodeGenome(fast)), fast);
-  const wise = g.slice(); wise[G.learn] = 0.3; assert.equal(Buffer.from(encodeGenome(wise), 'base64').length, GENOME_LEN * 4); assert.deepEqual(decodeGenome(encodeGenome(wise)), wise);
+  const wise = g.slice(); wise[G.learn] = 0.3; assert.equal(Buffer.from(encodeGenome(wise), 'base64').length, (GENOME_LEN - NG + G.learn + 1) * 4); assert.deepEqual(decodeGenome(encodeGenome(wise)), wise);
 });
 for (const [name, flora, more] of [['sozinha', false, () => {}], ['com flora, clima, chuva, fôlego, cuidado e parasitas', 2, (w: World) => { w.care = w.careMutates = w.parasites = true; }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
   const first = new World(11, true, flora); if (flora) { first.climate = { force: 0.6, years: 0, told: false }; first.rain = RAIN; first.breath = first.breathMutates = true; } more(first);
