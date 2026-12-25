@@ -1,0 +1,508 @@
+import {
+  ALGA, ALGA_LIFE, ALGA_RATE, BANANA, BANANA_RATE, BIRTH_COOLDOWN, CELL, DAY, GH, GW, H, MATURITY, MAX_CREATURES,
+  MAX_FOOD, MAX_TREES, MEAT, MEAT_LIFE, MIN_TREES, RECOGNISED_AT, RIPE_AT, ROT_AT, SEA, SEASON, SPECIES_THRESHOLD,
+  START_TREES, TILE, TW, W, YEAR,
+} from './config.ts';
+import {
+  crossover, decodeGenome, distance, encodeGenome, G, mutate, NH, NI, NO, randomGenome, think, type Genome,
+} from './genome.ts';
+import { epithet, newGenus, personName } from './names.ts';
+import { Rng } from './rng.ts';
+import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
+
+export type Cause = 'fome' | 'velhice' | 'predação';
+export interface Creature {
+  id: number; parent: number; species: number; gen: number; born: number;
+  x: number; y: number; a: number; v: number;
+  energy: number; health: number; cooldown: number;
+  kids: number; kills: number; eaten: number; name: string | null;
+  genome: Genome; out: Float32Array; attacker: number;
+  /** Derivados do genoma, recalculados ao carregar. */
+  r: number; emax: number; vmax: number; range: number; cosFov: number; life: number; upkeep: number;
+}
+export interface Species {
+  id: number; parent: number; /** antepassado reconhecido mais próximo */ root: number;
+  name: string; born: number; count: number; peak: number; recognised: boolean; founder: Genome;
+}
+export interface Tree { x: number; y: number; dies: number }
+export type Weather = 'normal' | 'seca' | 'abundância' | 'rigor' | 'praga';
+export interface WorldEvent { tick: number; type: string; data: Record<string, string | number | null> }
+export type Command =
+  | { type: 'bananas'; x: number; y: number }
+  | { type: 'tree'; x: number; y: number }
+  | { type: 'name'; id: number; name: string };
+
+export interface Snapshot {
+  version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
+  weather: Weather; everBorn: number; maxGen: number;
+  year: World['year']; records: World['records'];
+  creatures: (Omit<Creature, 'genome' | 'out' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
+  species: (Omit<Species, 'founder'> & { founder: string })[];
+  trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[] };
+}
+
+const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
+const emptyYear = () => ({ births: 0, fome: 0, velhice: 0, 'predação': 0, spontaneous: 0 });
+
+export class World {
+  readonly seed: number;
+  readonly terrain: Terrain;
+  rng: Rng;
+  tick = 0;
+  creatures: Creature[] = [];
+  byId = new Map<number, Creature>();
+  species = new Map<number, Species>();
+  trees: Tree[] = [];
+  treesRev = 0;
+  weather: Weather = 'normal';
+  nextId = 1;
+  nextSpecies = 1;
+  everBorn = 0;
+  maxGen = 0;
+  year = emptyYear();
+  records = { age: YEAR * 0.8, kids: 8, kills: 4, population: 150 };
+  /** Acontecimentos deste tick; quem corre o mundo esvazia a lista. */
+  events: WorldEvent[] = [];
+
+  nf = 0;
+  fx = new Float32Array(MAX_FOOD);
+  fy = new Float32Array(MAX_FOOD);
+  fk = new Uint8Array(MAX_FOOD);
+  fb = new Float64Array(MAX_FOOD);
+  fv = new Float32Array(MAX_FOOD);
+  private fHead = new Int32Array(GW * GH);
+  private fNext = new Int32Array(MAX_FOOD);
+  private cHead = new Int32Array(GW * GH);
+  private cNext = new Int32Array(MAX_CREATURES + 64);
+  private inp = new Float64Array(NI);
+
+  constructor(seed: number, populate = true) {
+    this.seed = seed | 0;
+    this.terrain = makeTerrain(this.seed);
+    this.rng = new Rng(this.seed);
+    if (!populate) return;
+    for (let i = 0; i < START_TREES; i++) this.sproutAnywhere();
+    for (let i = 0; i < 400; i++) this.stepPlants(3);
+  }
+
+  // ---------- tempo e clima ----------
+  get season(): number { return Math.floor(this.tick / SEASON) % 4; }
+  /** 0 à meia-noite, 1 ao meio-dia. */
+  get light(): number { return clamp(0.5 - 0.75 * Math.cos((this.tick % DAY) / DAY * 2 * Math.PI) + 0.15, 0, 1); }
+  /** Crescimento das plantas: pico no verão, mínimo no inverno. */
+  get growth(): number {
+    const base = 0.95 + 0.4 * Math.sin((this.tick / YEAR - 0.125) * 2 * Math.PI);
+    return base * (this.weather === 'seca' ? 0.45 : this.weather === 'abundância' ? 1.5 : 1);
+  }
+  private emit(type: string, data: WorldEvent['data'] = {}): void { this.events.push({ tick: this.tick, type, data }); }
+
+  // ---------- plantas ----------
+  addFood(kind: number, x: number, y: number, value = 0, born = this.tick): void {
+    if (this.nf >= MAX_FOOD) return;
+    const i = this.nf++;
+    this.fx[i] = clamp(x, 1, W - 1); this.fy[i] = clamp(y, 1, H - 1);
+    this.fk[i] = kind; this.fb[i] = born; this.fv[i] = value;
+  }
+  private sproutAnywhere(): void {
+    for (let k = 0; k < 12; k++) {
+      const t = this.rng.pick(this.terrain.land);
+      if (this.rng.chance(this.terrain.fertility[t]!) &&
+        this.sprout((t % TW + this.rng.next()) * TILE, (Math.floor(t / TW) + this.rng.next()) * TILE)) return;
+    }
+  }
+  sprout(x: number, y: number): boolean {
+    if (this.trees.length >= MAX_TREES || this.terrain.elevation[tileAt(x, y)]! <= SEA) return false;
+    for (const t of this.trees) if ((t.x - x) ** 2 + (t.y - y) ** 2 < 45 * 45) return false;
+    this.trees.push({ x, y, dies: this.tick + YEAR * this.rng.range(2, 7) });
+    this.treesRev++;
+    return true;
+  }
+  private stepPlants(mult = 1): void {
+    const { rng, terrain } = this, g = this.growth * mult;
+    for (let i = 0; i < this.trees.length; i++) {
+      const t = this.trees[i]!;
+      if (t.dies < this.tick) { this.trees.splice(i--, 1); this.treesRev++; continue; }
+      if (rng.chance(BANANA_RATE * g * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!))) {
+        const a = rng.next() * 6.2832, d = 10 + 45 * rng.next();
+        const x = t.x + Math.cos(a) * d, y = t.y + Math.sin(a) * d;
+        if (terrain.elevation[tileAt(x, y)]! > SEA) this.addFood(BANANA, x, y, 0, mult > 1 ? this.tick - rng.int(ROT_AT) : this.tick);
+      }
+    }
+    if (this.trees.length < MIN_TREES && rng.chance(0.01)) this.sproutAnywhere();
+    if (terrain.shallow.length && rng.chance(ALGA_RATE * (0.6 + 0.4 * g))) {
+      const t = rng.pick(terrain.shallow);
+      this.addFood(ALGA, (t % TW + rng.next()) * TILE, (Math.floor(t / TW) + rng.next()) * TILE);
+    }
+  }
+  /** 0 verde, 1 no ponto, 2 podre. */
+  ripeness(i: number): number {
+    const age = this.tick - this.fb[i]!;
+    return age < RIPE_AT ? age / RIPE_AT : 1 + (age - RIPE_AT) / (ROT_AT - RIPE_AT);
+  }
+  private foodEnergy(i: number): number {
+    const k = this.fk[i];
+    if (k === ALGA) return 13;
+    if (k === MEAT) return this.fv[i]!;
+    const r = this.ripeness(i);
+    return r < 1 ? 10 + 32 * r * r : 42 - 26 * (r - 1);
+  }
+  private ageFood(): void {
+    let j = 0;
+    for (let i = 0; i < this.nf; i++) {
+      const k = this.fk[i]!;
+      if (!k) continue;
+      const age = this.tick - this.fb[i]!;
+      if (age > (k === BANANA ? ROT_AT : k === ALGA ? ALGA_LIFE : MEAT_LIFE)) {
+        // Uma banana esquecida pode tornar-se bananeira.
+        if (k === BANANA && this.rng.chance(0.012 * this.terrain.fertility[tileAt(this.fx[i]!, this.fy[i]!)]!)) this.sprout(this.fx[i]!, this.fy[i]!);
+        continue;
+      }
+      if (i !== j) { this.fx[j] = this.fx[i]!; this.fy[j] = this.fy[i]!; this.fk[j] = k; this.fb[j] = this.fb[i]!; this.fv[j] = this.fv[i]!; }
+      j++;
+    }
+    this.nf = j;
+  }
+
+  // ---------- nascer e morrer ----------
+  private derive(c: Creature): void {
+    const g = c.genome, s = g[G.size]!;
+    c.r = 4 + 10 * s;
+    c.emax = 60 + 190 * s;
+    c.vmax = (0.7 + 2.3 * g[G.speed]!) * (0.9 + 0.2 * s);
+    c.range = 40 + 180 * g[G.vision]!;
+    const half = 0.5 + 2.4 * g[G.fov]!;
+    c.cosFov = Math.cos(half);
+    c.life = YEAR * (1.1 + 0.7 * s);
+    // Um corpo grande e bons olhos pagam-se todos os dias.
+    c.upkeep = 0.021 + 0.022 * s + 0.012 * g[G.speed]! + 0.014 * g[G.vision]! * (0.4 + g[G.fov]!);
+  }
+  spawn(genome: Genome, x: number, y: number, parent: Creature | null, energy: number): Creature {
+    const c: Creature = {
+      id: this.nextId++, parent: parent?.id ?? 0, species: 0, gen: (parent?.gen ?? 0) + 1, born: this.tick,
+      x: clamp(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
+      energy, health: 1, cooldown: MATURITY, kids: 0, kills: 0, eaten: 0, name: null,
+      genome, out: new Float32Array(NO), attacker: 0, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0,
+    };
+    this.derive(c);
+    c.energy = Math.min(energy, c.emax);
+    this.classify(c, parent);
+    this.creatures.push(c);
+    this.byId.set(c.id, c);
+    this.everBorn++;
+    if (c.gen > this.maxGen) {
+      this.maxGen = c.gen;
+      if (c.gen % 100 === 0) this.emit('geração', { gen: c.gen, especie: this.species.get(c.species)!.name });
+    }
+    return c;
+  }
+  private classify(c: Creature, parent: Creature | null): void {
+    const own = parent && this.species.get(parent.species);
+    let home: Species | undefined;
+    if (own) {
+      if (distance(c.genome, own.founder) < SPECIES_THRESHOLD) home = own;
+      else {
+        let best = SPECIES_THRESHOLD;
+        for (const s of this.species.values()) {
+          if (s.parent !== own.id && own.parent !== s.id) continue;
+          const d = distance(c.genome, s.founder);
+          if (d < best) { best = d; home = s; }
+        }
+      }
+    }
+    if (!home) {
+      const genus = own && this.rng.chance(0.7) ? own.name.split(' ')[0]! : newGenus(this.rng);
+      home = {
+        id: this.nextSpecies++, parent: own?.id ?? 0, root: own ? (own.recognised ? own.id : own.root) : 0,
+        name: `${genus} ${epithet(c.genome, this.rng)}`, born: this.tick, count: 0, peak: 0, recognised: false, founder: c.genome,
+      };
+      this.species.set(home.id, home);
+    }
+    c.species = home.id;
+    home.count++;
+    if (home.count > home.peak) home.peak = home.count;
+    if (!home.recognised && home.count >= RECOGNISED_AT) {
+      home.recognised = true;
+      this.emit('espécie', {
+        id: home.id, nome: home.name, pai: home.root, paiNome: this.species.get(home.root)?.name ?? null, nasceu: home.born,
+        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder),
+      });
+    }
+  }
+  private die(c: Creature, cause: Cause): void {
+    this.year[cause]++;
+    this.byId.delete(c.id);
+    const age = this.tick - c.born, s = this.species.get(c.species)!;
+    const who = { id: c.id, nome: c.name ?? personName(c.id), especie: s.name };
+    if (c.name) this.emit('morte', { ...who, causa: cause, idade: age, filhos: c.kids });
+    if (age > this.records.age * 1.06) { this.records.age = age; this.emit('longevo', { ...who, idade: age, filhos: c.kids }); }
+    if (c.kids > this.records.kids * 1.25) { this.records.kids = c.kids; this.emit('prolífico', { ...who, filhos: c.kids }); }
+    if (c.kills > this.records.kills * 1.5) { this.records.kills = c.kills; this.emit('caçador', { ...who, presas: c.kills }); }
+    if (--s.count === 0) {
+      this.species.delete(s.id);
+      if (s.recognised) this.emit('extinção', { id: s.id, nome: s.name, viveu: this.tick - s.born, pico: s.peak });
+    }
+    // O corpo volta à ilha como carne.
+    let left = 14 + 45 * c.genome[G.size]! + Math.max(0, c.energy) * 0.5;
+    while (left > 4) {
+      const v = Math.min(28, left);
+      this.addFood(MEAT, c.x + this.rng.range(-c.r, c.r), c.y + this.rng.range(-c.r, c.r), v);
+      left -= v;
+    }
+  }
+
+  // ---------- sentidos ----------
+  private index(): void {
+    this.fHead.fill(-1); this.cHead.fill(-1);
+    for (let i = 0; i < this.nf; i++) {
+      const k = Math.floor(this.fy[i]! / CELL) * GW + Math.floor(this.fx[i]! / CELL);
+      this.fNext[i] = this.fHead[k]!; this.fHead[k] = i;
+    }
+    for (let i = 0; i < this.creatures.length; i++) {
+      const c = this.creatures[i]!, k = Math.floor(c.y / CELL) * GW + Math.floor(c.x / CELL);
+      this.cNext[i] = this.cHead[k]!; this.cHead[k] = i;
+    }
+  }
+  /** Preenche `inp` com o que o bicho percebe. Procura em anéis e pára cedo. */
+  sense(c: Creature, inp: Float64Array): void {
+    const range = c.range * (0.45 + 0.55 * this.light), cx = Math.floor(c.x / CELL), cy = Math.floor(c.y / CELL);
+    const cos = Math.cos(c.a), sin = Math.sin(c.a);
+    let bp = range * range, bm = bp, bc = bp, ip = -1, im = -1, ic = -1;
+    const rings = Math.ceil(range / CELL);
+    for (let ring = 0; ring <= rings; ring++) {
+      const reach = Math.max(0, ring - 1) * CELL, reach2 = reach * reach;
+      if (bp < reach2 && bm < reach2 && bc < reach2) break;
+      for (let gy = cy - ring; gy <= cy + ring; gy++) {
+        if (gy < 0 || gy >= GH) continue;
+        const step = gy === cy - ring || gy === cy + ring ? 1 : Math.max(1, ring * 2);
+        for (let gx = cx - ring; gx <= cx + ring; gx += step) {
+          if (gx < 0 || gx >= GW) continue;
+          const k = gy * GW + gx;
+          for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
+            if (!this.fk[i]) continue;
+            const dx = this.fx[i]! - c.x, dy = this.fy[i]! - c.y, d = dx * dx + dy * dy;
+            const meat = this.fk[i] === MEAT;
+            if (d >= (meat ? bm : bp) || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
+            if (meat) { bm = d; im = i; } else { bp = d; ip = i; }
+          }
+          for (let i = this.cHead[k]!; i >= 0; i = this.cNext[i]!) {
+            const o = this.creatures[i]!;
+            if (o === c || o.health <= 0) continue;
+            const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy;
+            if (d >= bc || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
+            bc = d; ic = i;
+          }
+        }
+      }
+    }
+    inp.fill(0);
+    inp[0] = 1; inp[1] = c.energy / c.emax; inp[2] = c.health; inp[3] = this.light;
+    const put = (o: number, d2: number, x: number, y: number) => {
+      const d = Math.sqrt(d2) + 1e-6, dx = (x - c.x) / d, dy = (y - c.y) / d;
+      inp[o] = 1 - d / range; inp[o + 1] = dy * cos - dx * sin; inp[o + 2] = dx * cos + dy * sin;
+    };
+    if (ip >= 0) { put(4, bp, this.fx[ip]!, this.fy[ip]!); inp[7] = this.fk[ip] === ALGA ? -1 : this.ripeness(ip) / 2; }
+    if (im >= 0) put(8, bm, this.fx[im]!, this.fy[im]!);
+    if (ic >= 0) {
+      const o = this.creatures[ic]!;
+      put(11, bc, o.x, o.y);
+      inp[14] = clamp((o.r - c.r) / 6, -1, 1);
+      inp[15] = o.species === c.species ? 1 : 0;
+      inp[16] = Math.max(0, o.out[4]!);
+    }
+    const e = this.terrain.elevation;
+    inp[17] = e[tileAt(c.x, c.y)]! <= SEA ? 1 : 0;
+    inp[18] = e[tileAt(c.x + cos * 50, c.y + sin * 50)]! <= SEA ? 1 : 0;
+    inp[19] = c.out[5]!; inp[20] = c.out[6]!; inp[21] = this.rng.range(-1, 1);
+  }
+
+  // ---------- um instante ----------
+  step(): void {
+    this.tick++;
+    if (this.tick % SEASON === 0) this.turnSeason();
+    this.stepPlants();
+    // Geração espontânea: só enquanto a vida não se aguenta sozinha.
+    if (this.creatures.length < 60 && this.rng.chance(0.08)) {
+      const t = this.rng.pick(this.terrain.land), g = randomGenome(this.rng);
+      this.spawn(g, (t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, null, 70);
+      this.year.spontaneous++;
+    }
+    this.index();
+    const n = this.creatures.length;
+    for (let i = 0; i < n; i++) if (this.creatures[i]!.health > 0) this.live(this.creatures[i]!);
+    this.bury();
+    this.ageFood();
+    if (this.creatures.length > this.records.population * 1.2) {
+      this.records.population = this.creatures.length;
+      this.emit('população', { total: this.creatures.length });
+    }
+  }
+  private bury(): void {
+    let j = 0;
+    for (const c of this.creatures) {
+      const cause: Cause | null = c.health <= 0 ? 'predação' : c.energy <= 0 ? 'fome' : this.tick - c.born > c.life ? 'velhice' : null;
+      if (cause) this.die(c, cause); else this.creatures[j++] = c;
+    }
+    this.creatures.length = j;
+  }
+  private live(c: Creature): void {
+    const g = c.genome, out = c.out;
+    if ((this.tick + c.id) % 2 === 0) { this.sense(c, this.inp); think(g, this.inp, out); }
+    // Movimento
+    c.a += out[1]! * 0.16;
+    const wet = this.terrain.elevation[tileAt(c.x, c.y)]! <= SEA, aqua = g[G.aqua]!;
+    const medium = wet ? 0.25 + 0.75 * aqua : 1 - 0.55 * aqua;
+    c.v += (Math.max(0, out[0]!) * c.vmax * medium - c.v) * 0.2;
+    c.x = clamp(c.x + Math.cos(c.a) * c.v, 2, W - 2);
+    c.y = clamp(c.y + Math.sin(c.a) * c.v, 2, H - 2);
+    const mass = (c.r / 9) ** 1.5, effort = c.v / medium;
+    let cost = c.upkeep + 0.011 * mass * effort * effort + 0.004 * Math.abs(out[1]!) + 0.003 * Math.max(0, out[4]!);
+    if (wet) cost += 0.03 * (1 - aqua);
+    if (this.weather === 'rigor') cost *= 1.25;
+    c.energy -= cost;
+    if (c.health < 1 && c.energy > 0.3 * c.emax) { c.health = Math.min(1, c.health + 0.002); c.energy -= 0.01; }
+    if (c.cooldown > 0) c.cooldown--;
+
+    const biting = out[2]! > 0.3;
+    if (biting) c.energy -= 0.012 * mass;
+    const x0 = Math.max(0, Math.floor((c.x - 30) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + 30) / CELL));
+    const y0 = Math.max(0, Math.floor((c.y - 30) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + 30) / CELL));
+    const diet = g[G.diet]!;
+    let mate: Creature | null = null;
+    for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+      const k = gy * GW + gx;
+      if (c.energy < c.emax * 0.97) for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
+        const kind = this.fk[i]!;
+        if (!kind || (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2 > (c.r + 5) ** 2) continue;
+        const eff = kind === MEAT ? 0.08 + 0.92 * diet : (1 - 0.95 * diet) * (kind === ALGA ? 0.35 + 0.65 * aqua : 1);
+        c.energy = Math.min(c.emax, c.energy + this.foodEnergy(i) * eff);
+        c.eaten++;
+        this.fk[i] = 0;
+        // Quem come fruta madura espalha sementes: a ilha precisa dos bichos.
+        if (kind === BANANA && this.ripeness(i) > 0.7 && this.rng.chance(0.008 * this.terrain.fertility[tileAt(c.x, c.y)]!)) this.sprout(c.x, c.y);
+        break;
+      }
+      for (let i = this.cHead[k]!; i >= 0; i = this.cNext[i]!) {
+        const o = this.creatures[i]!;
+        if (o === c || o.health <= 0) continue;
+        const dx = o.x - c.x, dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d > c.r + o.r + 6) continue;
+        if (o.species === c.species && !mate) mate = o;
+        if (biting && d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d) {
+          o.health -= 0.05 * (0.25 + 0.75 * diet) * (c.r / o.r) ** 1.5;
+          o.attacker = c.id;
+          if (o.health <= 0) c.kills++;
+        }
+      }
+    }
+    const spare = 0.45 + 0.4 * g[G.invest]!;
+    if (out[3]! > 0 && c.cooldown <= 0 && c.energy > c.emax * spare && this.creatures.length < MAX_CREATURES) {
+      const base = mate ? crossover(g, (mate as Creature).genome, this.rng) : g;
+      const give = c.energy * (0.25 + 0.35 * g[G.invest]!);
+      c.energy -= give;
+      c.cooldown = BIRTH_COOLDOWN;
+      c.kids++;
+      this.year.births++;
+      this.spawn(mutate(base, this.rng), c.x + this.rng.range(-8, 8), c.y + this.rng.range(-8, 8), c, give * 0.9);
+    }
+  }
+
+  private turnSeason(): void {
+    const s = this.season;
+    if (s === 0) {
+      let top: Species | null = null;
+      for (const sp of this.species.values()) if (!top || sp.count > top.count) top = sp;
+      this.emit('ano', {
+        ano: Math.floor(this.tick / YEAR), total: this.creatures.length, nasceram: this.year.births, fome: this.year.fome,
+        velhice: this.year.velhice, predacao: this.year['predação'], espontaneos: this.year.spontaneous,
+        dominante: top?.name ?? null, dominantes: top?.count ?? 0, especies: [...this.species.values()].filter((x) => x.recognised).length,
+        arvores: this.trees.length,
+      });
+      this.year = emptyYear();
+    }
+    const before = this.weather;
+    this.weather = 'normal';
+    const r = this.rng.next();
+    if (r < 0.06) this.weather = 'seca';
+    else if (r < 0.13 && s < 3) this.weather = 'abundância';
+    else if (r < 0.2 && s === 3) this.weather = 'rigor';
+    else if (r > 0.985 && this.trees.length > 90) {
+      this.weather = 'praga';
+      const n = this.trees.length;
+      this.trees = this.trees.filter(() => this.rng.chance(0.55));
+      this.treesRev++;
+      this.emit('clima', { tipo: 'praga', arvores: n - this.trees.length });
+    }
+    if (this.weather !== 'normal' && this.weather !== 'praga') this.emit('clima', { tipo: this.weather, repetido: before === this.weather ? 1 : 0 });
+  }
+
+  // ---------- a mão do visitante ----------
+  apply(cmd: Command): boolean {
+    if (cmd.type === 'bananas') {
+      for (let i = 0; i < 25; i++) {
+        const a = this.rng.next() * 6.2832, d = 70 * Math.sqrt(this.rng.next());
+        this.addFood(BANANA, cmd.x + Math.cos(a) * d, cmd.y + Math.sin(a) * d, 0, this.tick - Math.floor(RIPE_AT * 0.8));
+      }
+      this.emit('dádiva', {});
+      return true;
+    }
+    if (cmd.type === 'tree') {
+      const ok = this.sprout(cmd.x, cmd.y);
+      if (ok) this.emit('plantada', {});
+      return ok;
+    }
+    const c = this.byId.get(cmd.id);
+    if (!c) return false;
+    c.name = cmd.name;
+    this.emit('batismo', { id: c.id, nome: cmd.name, especie: this.species.get(c.species)!.name });
+    return true;
+  }
+
+  // ---------- guardar e recuperar ----------
+  save(): Snapshot {
+    const f = <T extends ArrayLike<number>>(a: T) => Array.from(a).slice(0, this.nf);
+    return {
+      version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
+      weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records },
+      creatures: this.creatures.map(({ genome, out, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
+        ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
+      species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
+      trees: this.trees.map((t) => ({ ...t })),
+      food: { x: f(this.fx), y: f(this.fy), kind: f(this.fk), born: f(this.fb), value: f(this.fv) },
+    };
+  }
+  static load(s: Snapshot): World {
+    if (s.version !== 1) throw new Error(`versão de mundo desconhecida: ${s.version}`);
+    const w = new World(s.seed, false);
+    w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
+    w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records };
+    for (const x of s.creatures) {
+      const c = { ...x, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
+      w.derive(c);
+      w.creatures.push(c); w.byId.set(c.id, c);
+    }
+    for (const x of s.species) w.species.set(x.id, { ...x, founder: decodeGenome(x.founder) });
+    w.trees = s.trees.map((t) => ({ ...t }));
+    w.nf = s.food.x.length;
+    w.fx.set(s.food.x); w.fy.set(s.food.y); w.fk.set(s.food.kind); w.fb.set(s.food.born); w.fv.set(s.food.value);
+    return w;
+  }
+  inspect(id: number) {
+    const c = this.byId.get(id);
+    if (!c) return null;
+    const s = this.species.get(c.species)!;
+    // Lê os sentidos com um dado emprestado: olhar não pode mudar o futuro.
+    const rng = this.rng, inputs = new Float64Array(NI), hidden = new Float32Array(NH);
+    this.rng = new Rng([...rng.s]);
+    this.index();
+    this.sense(c, inputs);
+    this.rng = rng;
+    think(c.genome, inputs, new Float32Array(NO), hidden);
+    return {
+      id: c.id, name: c.name ?? personName(c.id), baptised: c.name !== null, species: s.name, speciesId: s.id, parent: c.parent,
+      parentAlive: this.byId.has(c.parent), gen: c.gen, age: this.tick - c.born, life: c.life, energy: c.energy / c.emax, health: c.health,
+      kids: c.kids, kills: c.kills, eaten: c.eaten, genes: Array.from(c.genome.subarray(0, 10)),
+      inputs: Array.from(inputs), hidden: Array.from(hidden), outputs: Array.from(c.out), weights: Array.from(c.genome.subarray(10)),
+      range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov),
+    };
+  }
+}
