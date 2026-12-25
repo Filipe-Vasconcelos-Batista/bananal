@@ -80,6 +80,7 @@ test('o mundo mantém-se são durante dois anos', () => {
       counts.set(c.species, (counts.get(c.species) ?? 0) + 1);
     }
     assert.equal(counts.size, w.species.size);
+    assert.equal(new Set([...w.species.values()].map((s) => s.name)).size, w.species.size, 'nomes repetidos');
     for (const [id, n] of counts) assert.equal(w.species.get(id)!.count, n);
   }
   assert.ok(w.maxGen > 5, `só ${w.maxGen} gerações`);
@@ -101,6 +102,8 @@ test('uma espécie extinta pode voltar, com ligação à original', () => {
   assert.deepEqual(w.events.map((e) => e.type), ['espécie', 'regresso']);
   assert.equal(w.events[0]!.data.pai, 77);
   assert.ok(Math.abs(w.portrait(s.id).size - g[0]!) < 1e-5);
+  assert.ok(w.apply({ type: 'revive', id: 77, name: 'Musa perdida', genome: encodeGenome(g) }));
+  assert.ok([...w.species.values()].some((x) => x.name === 'Musa redivivus II'));
 });
 test('o laboratório do browser pensa exatamente como o motor', () => {
   const rng = new Rng(8);

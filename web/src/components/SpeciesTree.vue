@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { api, send, state, type SpeciesRow } from '../net';
+import Change from './Change.vue';
 import Duel from './Duel.vue';
 import Sticker from './Sticker.vue';
 const YEAR = 14400, props = defineProps<{ selected: number }>();
@@ -42,6 +43,7 @@ const pick = (r: SpeciesRow) => emit('select', props.selected === r.id ? 0 : r.i
       <div><h3><em>{{ chosen.name }}</em></h3><p>{{ chosen.died === null ? `Vivos desde o ano ${yr(chosen.recognised)}. São ${chosen.count}, já foram ${chosen.peak}.` : `Viveram do ano ${yr(chosen.recognised)} ao ano ${yr(chosen.died)}. Chegaram a ser ${chosen.peak}.` }}</p>
         <button v-if="chosen.died !== null" class="plain" @click="send({ t: 'revive', id: chosen.id })">Trazer 12 de volta</button></div>
     </div>
+    <Change v-if="chosen" :id="chosen.id" />
     <Duel :rows="rows" :selected="selected" />
     <h2>Árvore da vida</h2>
     <p class="quiet">{{ total }} espécies reconhecidas até hoje. O tempo corre para a direita; as linhas que chegam ao fim ainda vivem.</p>

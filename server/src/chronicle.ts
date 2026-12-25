@@ -31,7 +31,7 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.
-    case 'espécie': if (String(d.nome).endsWith(' redivivus') && !d.paiNome) return null; return entry(String(d.nome), `${d.paiNome
+    case 'espécie': if (String(d.nome).includes(' redivivus') && !d.paiNome) return null; return entry(String(d.nome), `${d.paiNome
       ? pick(`Um ramo de ${d.paiNome} afastou-se tanto dos seus que já merece nome próprio.`, `Descendem de ${d.paiNome}, mas já não se confundem com eles.`, `Eram ${d.paiNome}. Deixaram de ser.`)
       : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}`, 2, +d.id!);
     case 'extinção': return entry(`Fim de ${d.nome}`, `${pick('Morreu o último.', 'Já não se encontra nenhum.', 'A ilha ficou sem eles.')} Duraram ${years(+d.viveu!)} e chegaram a ser ${d.pico}.`, +d.pico! > 80 ? 3 : 1, +d.id!);

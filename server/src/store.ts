@@ -21,6 +21,7 @@ export class Store {
       CREATE INDEX IF NOT EXISTS species_peak ON species(peak);
       CREATE TABLE IF NOT EXISTS stats(tick INTEGER PRIMARY KEY, pop INTEGER, species INTEGER, carn INTEGER, swim INTEGER, food INTEGER, trees INTEGER, gen INTEGER);
       CREATE TABLE IF NOT EXISTS film(tick INTEGER PRIMARY KEY, body BLOB);
+      CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
     // Ilhas criadas antes desta medida ganham a coluna, vazia no passado.
     if (!(this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).some((c) => c.name === 'skill')) this.db.exec('ALTER TABLE stats ADD COLUMN skill INTEGER');
@@ -45,6 +46,11 @@ export class Store {
   save(s: Snapshot): void {
     this.db.prepare('INSERT OR REPLACE INTO snapshots VALUES(?, ?)').run(s.tick, gzipSync(JSON.stringify(s), { level: 4 }));
     this.db.exec('DELETE FROM snapshots WHERE tick NOT IN (SELECT tick FROM snapshots ORDER BY tick DESC LIMIT 3)');
+  }
+  savePedigree(v: unknown): void { this.db.prepare('INSERT OR REPLACE INTO pedigree VALUES(1, ?)').run(gzipSync(JSON.stringify(v), { level: 4 })); }
+  pedigree<T>(): T[] {
+    const r = this.db.prepare('SELECT body FROM pedigree WHERE id = 1').get() as { body: Uint8Array } | undefined;
+    return r ? JSON.parse(gunzipSync(r.body).toString()) as T[] : [];
   }
   add(e: Entry): Entry & { id: number } {
     const r = this.db.prepare('INSERT INTO entries(tick,type,title,text,weight,ref) VALUES(?,?,?,?,?,?)').run(e.tick, e.type, e.title, e.text, e.weight, e.ref);
