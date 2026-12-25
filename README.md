@@ -54,20 +54,20 @@ Foi a pergunta que mais me interessou, por isso há uma experiência que lhe res
 
 | | Ilhas | Parte da população que descende do grupo mais recente |
 |---|---|---|
-| Ano 1 contra ano 8 | 24 (6 sementes × 4) | **média de 96%, entre 35% e 100%, ganhou em 23** |
-| Ano 8 contra ano 30 | 24 (6 sementes × 4) | média de 90%, entre 36% e 100%, ganhou em 23 |
-| Controlo: ano 3 contra ano 3 | 12 (3 sementes × 4) | média de 43%, entre 17% e 67% |
+| Ano 1 contra ano 8 | 24 (6 sementes × 4) | **média de 99%, entre 95% e 100%, ganhou em todas** |
+| Ano 8 contra ano 30 | 24 (6 sementes × 4) | média de 90%, entre 32% e 100%, ganhou em 23 |
+| Controlo: ano 3 contra ano 3 | 12 (3 sementes × 4) | média de 51%, entre 36% e 70% |
 
-O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favorece nenhum lado. Do ano 8 para o 30 a evolução continua. Em cada prova houve uma ilha em que os mais antigos ganharam: a sorte dos primeiros dias também conta. O que isto **não** prova: que os bichos melhorem para sempre, ou que sejam «inteligentes».
+O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favorece nenhum lado. Do ano 8 para o 30 a evolução continua. Mesmo assim, numa das 24 ilhas ganharam os mais antigos: a sorte dos primeiros dias também conta. O que isto **não** prova: que os bichos melhorem para sempre, ou que sejam «inteligentes».
 
 **E o que aprenderam?** Pus bichos sozinhos com um alimento à vista, um pouco de lado, durante dez segundos:
 
 | | Chegam à comida |
 |---|---|
 | Cérebros ao acaso | 309 em 3000 (10%) |
-| Habitantes ao fim de 7 anos (6 sementes) | 830 em 879 (**94%**) |
+| Habitantes ao fim de 7 anos (6 sementes) | 891 em 1040 (**86%**, entre 55% e 99% conforme a ilha) |
 
-Ninguém lhes ensinou a virar na direção da comida. O painel Números mede isto ao vivo em cada ilha.
+Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada por bichos grandes que comem de tudo: são menos certeiros, mas comem o suficiente para viver. A evolução dá o que chega, não o ideal. O painel Números mede isto ao vivo em cada ilha.
 
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
