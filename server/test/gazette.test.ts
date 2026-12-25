@@ -78,8 +78,15 @@ test('jangadas: só se diz que não ficaram quando foi preciso vir outra', () =>
   assert.equal(many.head.kind, 'jangada'); assert.match(many.head.lead, /Quatro jangadas.+Com as primeiras três não ficaram; da última ainda é cedo/);
   assert.match(all(one), /Os nadadores voltaram de jangada/);
 });
+test('pragas em dois anos dizem-se no plural', () => {
+  const s = new Store(':memory:'); named(s, 1, 0, 5, null);
+  for (const y of [3, 7]) s.add({ tick: y * YEAR - 1, type: 'clima', title: 'Praga nas bananeiras', text: 'x', weight: 3, ref: null });
+  assert.match(gazette(s, after(10), 1).edition!.weather, /Praga nas bananeiras nos anos 3 e 7\./);
+});
 test('o que se lê na crónica acompanha o que o cronista escreve', () => {
   for (let y = 1; y <= 6; y++) { const t = narrate({ tick: y * YEAR, type: 'ano', data: { ano: y, total: 181, nasceram: 9, fome: 5, velhice: 3, predacao: 1, dominante: 'Zebunax natalis', dominantes: 57, especies: 3, arvores: 60 } })!.text; assert.deepEqual(leaderIn(t), { name: 'Zebunax natalis', count: 57 }); assert.equal(totalIn(t), 181); }
+  assert.equal(raftIn(narrate({ tick: DAY, type: 'jangada', data: { id: 1, modo: 'terrestres' } })!.text), 'terrestres');
+  assert.equal(raftIn('Há um ano que quase não se viam nadadores na ilha.'), 'nadadores', 'as notícias antigas continuam a ler-se');
   for (const vezes of [1, 3]) assert.equal(raftIn(narrate({ tick: DAY, type: 'jangada', data: { id: 1, modo: 'caçadores', vezes } })!.text), 'caçadores');
   const s = new Store(':memory:'), t = 13 * YEAR; named(s, 5, 0, t, t + 9 * DAY, 13, 'Paragale novus'); told(s, t, 'chegada', { id: 77, especie: 'Paragale novus', ilha: 'madeira' });
   const e = gazette(s, after(20)).edition!; assert.equal(e.head.title, 'Vieram de outra ilha e duraram nove dias'); assert.equal(e.head.who, 5);

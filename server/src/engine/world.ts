@@ -17,6 +17,7 @@ import {
 } from './parasites.ts';
 import { Rng } from './rng.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
+import { makeTide, seaAt, shore, type Tide } from './tide.ts';
 
 export type Cause = 'fome' | 'velhice' | 'predação';
 export interface Creature {
@@ -71,7 +72,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate;
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; tide?: Tide;
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[] };
@@ -125,6 +126,10 @@ export class World {
    * grande, até `force` da despesa de base nas pontas. Pertence à ilha: escolhe-se quando nasce e guarda-se com ela.
    */
   climate: Climate | null = null;
+  /** O mar que sobe e desce, ou null se está parado. Escolhe-se quando a ilha nasce, porque decide o terreno, e guarda-se com ela. */
+  tide: Tide | null = null;
+  /** Nível do mar neste instante: só é terra o que estiver acima. */
+  sea = SEA;
   /** Quem conta como família para o sentido `bicho: parente`. Sem isto, toda a espécie conta por igual; não faz parte do estado guardado. */
   kin: ((c: Creature, o: Creature) => boolean) | null = null;
   /** Desligada só em experiências; não faz parte do estado guardado. */
@@ -153,9 +158,10 @@ export class World {
   private cNext = new Int32Array(MAX_CREATURES + 64);
   private inp = new Float64Array(NI);
 
-  constructor(seed: number, populate = true, flora: boolean | FloraVersion = false) {
+  constructor(seed: number, populate = true, flora: boolean | FloraVersion = false, tide: boolean | Tide = false) {
     this.seed = seed | 0;
-    this.terrain = makeTerrain(this.seed);
+    if (tide === true) ({ tide: this.tide, terrain: this.terrain } = makeTide(this.seed));
+    else { this.tide = tide ? { ...tide } : null; this.terrain = makeTerrain(tide ? tide.ground : this.seed); }
     this.rng = new Rng(this.seed);
     this.floraRng = new Rng(this.seed ^ 0x3f84d5b5);
     this.flora = !!flora; if (flora === 2) this.secondFlora();
@@ -172,6 +178,20 @@ export class World {
   get growth(): number {
     const base = 0.95 + 0.4 * Math.sin((this.tick / YEAR - 0.125) * 2 * Math.PI);
     return base * (this.weather === 'seca' ? 0.45 : this.weather === 'abundância' ? 1.5 : 1);
+  }
+  /** Um degrau do mar. O que fica debaixo de água perde-se: a bananeira morre e a fruta vai com a corrente. Os bichos que se arranjem. */
+  private moveSea(tide: Tide): void {
+    const sea = seaAt(tide, this.tick); if (sea === this.sea) return;
+    const e = this.terrain.elevation, drowned = (x: number, y: number) => e[tileAt(x, y)]! <= sea, up = sea > this.sea;
+    this.sea = sea; Object.assign(this.terrain, shore(e, sea));
+    if (up) {
+      const n = this.trees.length;
+      this.trees = this.trees.filter((t) => !drowned(t.x, t.y)); if (this.trees.length < n) this.treesRev++;
+      for (let i = 0; i < this.nf; i++) if (this.fk[i] === BANANA && drowned(this.fx[i]!, this.fy[i]!)) this.fk[i] = 0;
+    }
+    if (tide.split === null) return;
+    if (tide.since === null && sea >= tide.split) { tide.since = this.tick; this.emit('partida', {}); }
+    else if (tide.since !== null && sea < tide.split) { this.emit('junta', { ha: this.tick - tide.since }); tide.since = null; }
   }
   private emit(type: string, data: WorldEvent['data'] = {}): void { this.events.push({ tick: this.tick, type, data }); }
 
@@ -211,7 +231,7 @@ export class World {
   }
   /** Sem `mother`, uma ilha a nascer recebe genes ao acaso e uma já viva os de uma árvore qualquer. */
   sprout(x: number, y: number, mother?: Flora): boolean {
-    if (this.trees.length >= MAX_TREES || this.terrain.elevation[tileAt(x, y)]! <= SEA) return false;
+    if (this.trees.length >= MAX_TREES || this.terrain.elevation[tileAt(x, y)]! <= this.sea) return false;
     for (const t of this.trees) if ((t.x - x) ** 2 + (t.y - y) ** 2 < 45 * 45) return false;
     const tree: Tree = { x, y, dies: this.tick + YEAR * this.rng.range(3, 9) };
     if (this.flora) tree.genes = this.tick || mother ? mutateFlora(mother ?? this.anyTree(), this.floraRng) : wildFlora(this.floraRng, this.ng);
@@ -227,7 +247,7 @@ export class World {
       if (rng.chance(BANANA_RATE * g * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!) * (this.flora ? yieldOf(t.genes ?? MEAN, dry) : 1) * (place ? place(t) : 1))) {
         const a = rng.next() * 6.2832, d = 10 + 45 * rng.next();
         const x = t.x + Math.cos(a) * d, y = t.y + Math.sin(a) * d;
-        if (terrain.elevation[tileAt(x, y)]! > SEA) this.addFood(BANANA, x, y, 0, mult > 1 ? this.tick - rng.int(ROT_AT) : this.tick, t.genes ?? MEAN);
+        if (terrain.elevation[tileAt(x, y)]! > this.sea) this.addFood(BANANA, x, y, 0, mult > 1 ? this.tick - rng.int(ROT_AT) : this.tick, t.genes ?? MEAN);
       }
     }
     if (this.trees.length < MIN_TREES && rng.chance(0.01)) this.sproutAnywhere();
@@ -572,15 +592,15 @@ export class World {
       inp[16] = Math.max(0, o.out[4]!);
     }
     const e = this.terrain.elevation;
-    inp[17] = e[tileAt(c.x, c.y)]! <= SEA ? 1 : 0;
-    inp[18] = e[tileAt(c.x + cos * 50, c.y + sin * 50)]! <= SEA ? 1 : 0;
+    inp[17] = e[tileAt(c.x, c.y)]! <= this.sea ? 1 : 0;
+    inp[18] = e[tileAt(c.x + cos * 50, c.y + sin * 50)]! <= this.sea ? 1 : 0;
     inp[19] = c.out[5]!; inp[20] = c.out[6]!; inp[21] = this.rng.range(-1, 1);
   }
 
   // ---------- um instante ----------
   step(): void {
     this.tick++;
-    if (this.tick % SEASON === 0) this.turnSeason();
+    if (this.tick % SEASON === 0) { this.turnSeason(); if (this.tide) this.moveSea(this.tide); }
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
     if (this.climate && this.tick % YEAR === 0) this.compareSides(this.climate);
     if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); }
@@ -615,7 +635,7 @@ export class World {
     if ((this.tick + c.id) % 2 === 0) { this.sense(c, this.inp); think(g, this.inp, out); }
     // Movimento
     c.a += out[1]! * 0.16;
-    const wet = this.terrain.elevation[tileAt(c.x, c.y)]! <= SEA, aqua = g[G.aqua]!;
+    const wet = this.terrain.elevation[tileAt(c.x, c.y)]! <= this.sea, aqua = g[G.aqua]!;
     const medium = wet ? 0.25 + 0.75 * aqua : 1 - 0.55 * aqua;
     c.v += (Math.max(0, out[0]!) * c.vmax * medium - c.v) * 0.2;
     c.x = clamp(c.x + Math.cos(c.a) * c.v, 2, W - 2);
@@ -803,7 +823,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.tide && { tide: { ...this.tide } }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -815,11 +835,13 @@ export class World {
   static load(s: Snapshot): World {
     if (s.version !== 1) throw new Error(`versão de mundo desconhecida: ${s.version}`);
     if (s.flora?.version !== undefined && s.flora.version !== 2) throw new Error(`versão de flora desconhecida: ${s.flora.version}`);
-    const w = new World(s.seed, false);
+    const w = new World(s.seed, false, false, s.tide);
     if (s.flora?.version === 2) { w.secondFlora(); w.sorts = s.flora.sorts!.map((x) => ({ ...x })); }
+    w.flora = !!s.flora;
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
     w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null;
+    if (w.tide) { w.sea = seaAt(w.tide, w.tick); Object.assign(w.terrain, shore(w.terrain.elevation, w.sea)); }
     for (const x of s.creatures) {
       const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), gave: -1, got: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
       w.derive(c);

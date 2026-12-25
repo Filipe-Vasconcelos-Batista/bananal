@@ -23,6 +23,7 @@ onMounted(() => box.value!.showModal());
     <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
     <p v-if="state.hello?.flora">Nesta ilha as bananeiras também têm ADN. Os cachos mostram o tamanho dos frutos e um contorno escuro é casca grossa. Uma copa pequena quer dizer raiz funda. Folhas da mesma cor costumam ser parentes.</p>
     <p v-if="state.hello?.tipos">A mancha por baixo da copa é o clima de que a árvore gosta: azul para o frio, vermelho para o calor, nenhuma para o meio-termo. A flor na borda é a época em que dá mais fruta e lê-se como um relógio: em cima começa a primavera, à direita o verão, em baixo o outono e à esquerda o inverno. Nessa altura os cachos ficam maiores.</p>
+    <p v-if="state.hello?.tide">Nesta ilha o mar sobe e desce, devagar: uma volta inteira demora {{ state.hello.tide.period }} anos. As bananeiras que ficam debaixo de água morrem.</p>
     <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
     <p>O botão Museu guarda os fósseis das espécies que já se extinguiram, as mais antigas em baixo.</p>
     <p>O botão Documentário deixa a câmara escolher sozinha o que vale a pena ver.</p>

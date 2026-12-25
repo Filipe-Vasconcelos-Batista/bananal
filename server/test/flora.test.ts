@@ -41,7 +41,7 @@ test('uma ilha antiga abre com genes médios, com as mesmas árvores e a mesma f
 });
 test('guardar a meio não muda o futuro, com flora ligada', () => {
   for (const at of [3000, YEAR + 50]) {
-    const a = run(new World(23, true, true), at), b = World.load(JSON.parse(print(a))); b.flora = true;
+    const a = run(new World(23, true, true), at), b = World.load(JSON.parse(print(a)));
     assert.equal(print(b), print(a)); assert.equal(print(run(b, 3000)), print(run(a, 3000)));
   }
 });
@@ -83,4 +83,9 @@ test('a crónica só fala das bananeiras quando mudaram muito, e uma vez', () =>
   const set = (v: number) => { for (const t of w.trees) t.genes = [0.5, v, 0.5, 0]; };
   set(0.3); assert.equal(look().length, 0); set(0.7); w.tick = 4 * YEAR; assert.equal(look().length, 0); w.tick = 6 * YEAR;
   const [e] = look(); assert.match(narrate(e!)!.text, /casca mais grossa do que há 6 anos\. .* de 30 para 70/); assert.equal(look().length, 0);
+});
+test('com todas as regras ligadas, guardar a meio também não muda o futuro', () => {
+  const a = new World(5, true, 2, true); a.climate = { force: 0.6, years: 0, told: false }; run(a, 9000);
+  const b = World.load(JSON.parse(print(a)));
+  assert.equal(b.flora, true); assert.equal(print(b), print(a)); assert.equal(print(run(b, 3000)), print(run(a, 3000)));
 });

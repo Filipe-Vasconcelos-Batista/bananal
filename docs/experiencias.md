@@ -110,14 +110,67 @@ Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** m
 
 ## Usam a memória que têm?
 
-Um pouco, ao que parece. Duas das saídas do cérebro voltam a entrar no instante seguinte: é a única maneira que um bicho tem de guardar alguma coisa. Em dez ilhas novas com dez anos (sementes 591 a 600), ponho os bichos a competir com cópias suas em que essas duas entradas dão sempre o valor médio, em seis provas de meio ano por ilha. Critério escrito antes: a parte dos que esquecem tem de ficar abaixo de 50% por mais de 2,3 erros-padrão entre ilhas.
+Não sei. Os números apontam para um pouco, mas não chegam ao critério. Duas das saídas do cérebro voltam a entrar no instante seguinte: é a única maneira que um bicho tem de guardar alguma coisa. Em dez ilhas novas com dez anos (sementes 591 a 600), ponho os bichos a competir com cópias suas em que essas duas entradas dão sempre o valor médio, em seis provas de meio ano por ilha. Critério escrito antes: a parte dos que esquecem tem de ficar abaixo de 50% por mais de 2,3 erros-padrão entre ilhas.
 
 | | Parte que fica para eles, em média (erro-padrão) | Ilhas abaixo de 50% |
 |---|---|---|
-| Memória apagada | **45,5%** (1,9) | 7 em 10 |
-| Nada apagado (controlo) | 50,1% (1,4) | 5 em 10 |
+| Memória apagada | **45,6%** (2,0) | 7 em 10 |
+| Nada apagado (controlo) | 50,0% (1,4) | 5 em 10 |
 
-A perda está a 2,33 erros-padrão, quase em cima do limite: passou, mas outra dezena de ilhas podia dizer o contrário. É pouco, ao pé dos 2% que sobram a quem perde os seis neurónios que fazem falta. O que isto **não** mostra é que se lembrem de lugares ou de acontecimentos. Um número que passa de um instante para o outro também serve para coisas mais simples, como não mudar de ideias a cada passo.
+A perda está a 2,25 erros-padrão, abaixo do limite de 2,3. **Correção:** publiquei primeiro 2,33 e a conclusão «passou à justa». Tinha arredondado o valor de cada ilha antes de fazer a conta. Sem arredondar não passa, e a conclusão mudou. O que isto **não** mostra é que se lembrem de lugares ou de acontecimentos. Um número que passa de um instante para o outro também serve para coisas mais simples, como não mudar de ideias a cada passo.
+
+## A memória vale mais quando a comida tem lugar e hora?
+
+Não sei, e nada aponta para aí. Uma ilha onde há fruta por todo o lado e todo o ano dá poucos motivos para alguém se lembrar. Por isso fiz ilhas em que as bananeiras só crescem em sete pomares, e cada pomar dá a fruta toda num quarto do ano, sempre o mesmo. Repeti a prova anterior nas mesmas dez sementes (591 a 600), com evolução e provas nos pomares. Critério escrito antes: apagar a memória tem de custar mais nos pomares do que nas ilhas normais, por mais de 2,3 erros-padrão, emparelhando por semente.
+
+| Parte que fica para eles, em média (erro-padrão) | Ilhas normais | Pomares |
+|---|---|---|
+| Memória apagada | 45,6% (2,0) | 47,5% (1,9) |
+| Nada apagado (controlo) | 50,0% (1,4) | 51,1% (1,9) |
+
+A diferença até foi ao contrário do que eu esperava: apagar a memória custou menos 1,9 pontos nos pomares (erro-padrão 3,2), que não se distingue do acaso. Com este erro, só se veria um efeito de uns 7 pontos ou mais.
+
+Há duas razões possíveis, que não testei. Dez anos podem ser poucos para aprender um calendário. E nenhum sentido lhes diz em que altura do ano estão, por isso um pomar vazio não lhes diz quando volta a dar. A regra dos pomares ficou só nas experiências: nenhuma ilha a usa.
+
+## Aprendem a migrar?
+
+**Sim, mudam de rumo. Se isso lhes serve, não sei.** Pus a fruta a amadurecer numa faixa que atravessa a ilha de leste para oeste e volta, todos os anos, sem mudar o que cada árvore dá num ano. Os bichos receberam dois sentidos: a estação e uma bússola. Ninguém lhes disse que os dois juntos apontam para onde vai a fruta. No controlo cada bicho tem os dois desacertados, sempre pelo mesmo tanto. Dez ilhas por braço (sementes 651 a 660), 15 anos, com o [critério](experiencias/2026-12-25-migracao.md) escrito antes.
+
+| | Sentidos certos | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Rumo: parte do caminho feita para o lado para onde a fruta vai (decide)** | 8,7% | 5,0% | **+3,7 pontos** (1,3), ou 2,9 erros-padrão |
+| Habitantes | 232 | 215 | +17 (14) |
+| Descendentes que ficam às cópias com os dois sentidos calados | **62%** (4) | 52% (3) | |
+
+O controlo também não dá zero: vai-se um pouco atrás da fruta só por a comer. Os sentidos acrescentam o resto.
+
+**O que não bate certo.** Se seguir a fruta ajudasse, as cópias sem os sentidos deviam perder. Ganharam: 62%, a 2,95 erros-padrão de metade, para o lado contrário. Suspeitei das provas. A estação diz para onde a faixa se move, e não onde está, e nas provas largam-se os bichos pela ilha toda. Escrevi um [segundo critério](experiencias/2026-12-25-migracao-2.md) e repeti em dez ilhas novas (691 a 700), largando-os também só junto à fruta:
+
+| Descendentes que ficam aos calados | Parte (erro-padrão) | Resposta |
+|---|---|---|
+| Largados pela ilha toda: repete-se? | 57% (3), ou 2,1 erros-padrão | Não sei |
+| Largados junto à fruta: os sentidos servem? | 54% (3) | Não sei |
+| Diferença entre os dois | −2,6 pontos (2,8) | Não sei: a minha suspeita não se confirmou |
+
+Fica por explicar porque é que um comportamento que evoluiu não dá vantagem nas provas. Uma prova dura um ano, com bichos de muitas linhagens misturadas, e pode medir outra coisa. Também não é memória: a idade média dos vivos anda por um décimo de ano, e quase ninguém vê a volta inteira. O que muda é o instinto, de geração em geração. A regra ficou só nas experiências.
+
+## Lembram-se de um lugar?
+
+**Se lhes derem com que, voltam mais a ele. Se isso os ajuda a viver, não sei.** Nas ilhas de sempre, um bicho que se afasta de uma boa árvore não tem maneira de saber para que lado ela ficou. Nesta experiência passa a sentir para que lado está o sítio da sua última refeição, e o cérebro faz disso o que quiser. Quem volta e não encontra nada esquece-o, porque a fruta acaba e as árvores morrem. No controlo a direção vem rodada, por um ângulo sorteado para cada bicho. Dez ilhas por braço, 10 anos, duas séries com sementes diferentes e critérios escritos antes: a [primeira](experiencias/2026-12-25-lugar.md) (711 a 720) e a [repetição](experiencias/2026-12-25-lugar-2.md) (731 a 740).
+
+| Sítio verdadeiro menos controlo (erro-padrão) | Primeira | Repetição |
+|---|---|---|
+| Descendentes que ficam às cópias sem o sentido | −7,9 pontos (2,8) | −6,5 pontos (3,5) |
+| Parte do caminho feita de volta ao sítio, de quem está longe | +8,1 pontos (3,6) | **+9,2 pontos** (3,8) |
+| Distância média ao sítio (não decide) | −6 (4) | −14 (3) |
+
+**Serve-lhes?** Não sei. A primeira série pedia também que as cópias sem o sentido ficassem abaixo de metade dos descendentes, e ficaram com 47,4% (2,5), que não chega. Na repetição só contava a diferença para o controlo, e ficou a 1,9 erros-padrão, quando eram precisos 2,3. As duas séries apontam para o mesmo lado, mas nenhuma cumpriu o critério que tinha.
+
+**Voltam mais?** Sim na repetição, a 2,44 erros-padrão. Na primeira tinha ficado em 2,23, logo abaixo do limite. Mesmo assim, quem já está longe da última refeição continua, em média, a afastar-se dela: afasta-se é menos.
+
+**Saber mal parece pior do que não saber.** No controlo da primeira série, quem perdia o sentido falso ficava com 55% dos descendentes (1,5). Na repetição foram 53% (2,0), que já não se distingue de metade.
+
+É o mesmo que se viu na migração: um sentido novo muda o que os bichos fazem, e não consigo mostrar que os faça viver melhor. Nada disto passa para as crias. A regra ficou só nas experiências.
 
 ## Alguém vive do que os outros deixam?
 
@@ -243,6 +296,44 @@ Aconteceu em 8 ilhas de 10. Isto mostra que a regra que escrevi tem tempo de atu
 
 O que isto **não** mostra: que os tipos nunca apareçam. A temperatura muda aos poucos de uma ponta à outra e por isso há sempre lugar para árvores do meio. Com uma fronteira mais brusca, ou mais tempo, podia ser diferente.
 
+## O mar que sobe e desce faz espécies novas?
+
+**Não sei, e se faz alguma coisa parece ser o contrário.** A parede da segunda experiência foi desenhada por mim, e a natureza faz as suas com o mar. Aqui ele sobe durante anos, parte a ilha em dois pedaços grandes e volta a descer, num ciclo de 40 anos. Foram dez ilhas por braço (sementes 571 a 580), 43 anos cada, comparadas semente a semente no mesmo terreno. As dez partiram-se, entre os anos 9 e 14, e voltaram a juntar-se 13 a 22 anos depois. As regras e o [critério](experiencias/2026-12-25-mar.md) ficaram escritos antes de validar.
+
+Com menos terra há menos bichos, e com menos bichos contam-se menos espécies só por isso. Por essa razão conto quantas espécies com nome se esperam ao sortear sempre 50 bichos. No terceiro braço o mar também sobe, mas enquanto a terra está partida trocam-se todos os dias bichos dos dois lados, como se houvesse barcas: perde-se a mesma terra, sem haver separação.
+
+| Espécies em 50 bichos | Mar vivo | Mar parado | Com barcas | Vivo menos parado (erro-padrão) | Vivo menos barcas |
+|---|---|---|---|---|---|
+| **Ciclo inteiro, anos 3 a 43 (decide)** | 6,4 | 7,2 | 5,9 | **−0,9** (0,5), ou 1,8 erros-padrão | +0,5 (0,3) |
+| Só enquanto a terra está partida | 6,3 | 7,7 | 5,3 | −1,5 (0,6) | +0,9 (0,4) |
+
+Eram precisos 2,3 erros-padrão para qualquer dos lados. Em 8 ilhas de 10 houve menos espécies com o mar vivo, mas isso não chega para o afirmar.
+
+**Depois de a terra se juntar, a diferença desfaz-se.** A medida é a da parede: que parte da diferença genética entre bichos de terra só existe por viverem em lados opostos.
+
+| | Mar vivo | Mar parado | Diferença (erro-padrão) |
+|---|---|---|---|
+| Últimos três anos partida | 62% | 28% | **+34 pontos** (7) |
+| 1 a 3 anos depois de se juntar (9 ilhas) | 50% | 27% | +21 pontos (8) |
+| **4 a 6 anos depois (decide)** | 28% | 29% | **−1 ponto** (7) |
+
+O mar separa tão bem como a parede: enquanto está em cima, as espécies que vivem nos dois lados passam de 1,2 para 0,2. Mas cinco anos depois já não se nota. A descida desde o fim da separação é de 34 pontos (erro-padrão 8).
+
+**Faz mal à ilha? Também não sei.**
+
+| | Mar vivo | Mar parado | Diferença (erro-padrão) | Pior caso a 95% | Limite |
+|---|---|---|---|---|---|
+| Os três modos de vida convivem | 73,5% | 79,2% | −5,8 pontos (6,0) | −17 | −10 |
+| Habitantes | 212 | 218 | −7 (9) | −22, ou −10,3% | −10% |
+
+**O que não esperava.** Nada disto estava no critério, por isso são observações e não provas:
+
+- Perder terra parece custar espécies, e a separação parece devolver só uma parte. Com barcas, em que só se perde a terra, houve menos 1,4 espécies do que com o mar parado (erro-padrão 0,4). Esperava que a separação ganhasse à falta de terra.
+- As diferenças parecem acabar mais por substituição do que por mistura. Um ano depois de a terra se juntar, em 7 ilhas de 10 ainda viviam descendentes, por linha materna, dos bichos de terra dos dois lados. Dez anos depois, só numa. Com o mar parado também se perdem, mais devagar: de 10 ilhas para 3.
+- Um lado pode ficar vazio. Enquanto a terra esteve partida, só em 74% do tempo houve pelo menos 8 bichos de terra de cada lado, contra 95% com o mar parado.
+
+O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam ver efeitos grandes, vi um só ciclo, e contar espécies na ilha toda é outra pergunta do que ver se os dois lados se afastam, e isso afastaram-se. Os terrenos também foram escolhidos por se partirem bem, e não representam as outras ilhas.
+
 ## Repetir
 
 ```sh
@@ -254,6 +345,9 @@ O que isto **não** mostra: que os tipos nunca apareçam. A temperatura muda aos
 ./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
+./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
+./dev.sh server node src/migrate.ts 651 15 certo 6 1 # semente, anos, sentidos (certo ou falso), provas, anos de cada uma; «junto» no fim larga-os também junto à fruta
+./dev.sh server node src/place.ts 711 10 certo normal 6 0.5 # semente, anos, sítio (certo ou falso), ilha (normal ou pomares), provas, anos de cada uma
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
@@ -261,6 +355,7 @@ O que isto **não** mostra: que os tipos nunca apareçam. A temperatura muda aos
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
+./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```

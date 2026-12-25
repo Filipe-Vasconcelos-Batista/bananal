@@ -56,7 +56,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
-- **Ver os números**: habitantes, carnívoros, nadadores, espécies e bananeiras ao longo do tempo.
+- **Ver os números**: habitantes, os que comem carne, nadadores, espécies e bananeiras ao longo do tempo.
 
 ### Interferir e guardar
 
@@ -103,7 +103,10 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Depois de separados, joga-se melhor em casa? | Um pouco: 11 pontos de vantagem. Os dois lados não ficam diferentes só por acaso |
 | Um lado frio e outro quente mudam os bichos? | Sim. No frio ficaram maiores do que no calor, em 10 ilhas de 10 |
 | Usam os dez neurónios que têm? | Só seis fazem falta de certeza. Os outros quatro, juntos, valem pouco ou nada |
-| Usam a memória que têm? | Um pouco, e à justa: sem ela ficam com 45% dos descendentes, em vez de metade |
+| Usam a memória que têm? | Não sei. Sem ela ficam com 46% dos descendentes, em vez de metade, mas por pouco não chega ao critério |
+| E se a fruta tiver lugar e hora? | Também não sei. Com pomares que dão à vez, esquecer não custou mais |
+| Se a fruta atravessar a ilha todos os anos, aprendem a segui-la? | Um pouco: com uma bússola e a noção da estação, andam mais para onde ela vai. Se isso os ajuda a viver, não sei |
+| E se se lembrarem de onde comeram pela última vez? | Voltam mais ao sítio. Se isso os ajuda a viver, não sei: ficou perto do critério duas vezes, sem lá chegar |
 | Uma catástrofe abre espaço a algo novo? | Não o consegui mostrar. A ilha já se renova depressa sozinha, e recupera num ano de perder nove em cada dez |
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
@@ -113,6 +116,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Se reconhecerem a família, poupam-na? | Não se viu, nem o cuidado com as crias vingou por isso |
 | Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
 | Aparecem tipos diferentes de árvores? | Ainda não. Em 30 anos as do lado frio ficam diferentes das do lado quente, mas sem um vazio entre elas |
+| Um mar que sobe e desce faz espécies novas? | Não sei. Enquanto a terra está partida os dois lados afastam-se muito, mas cinco anos depois de se juntar já não se nota |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -126,7 +130,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais um à parte para o cuidado com as crias, que só tem efeito se o ligares, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
-**A ilha.** Quatro estações, dia e noite. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
+**A ilha.** Quatro estações, dia e noite. De noite, a luz à volta de um bicho é a que ele próprio acende, na sua cor. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
 **O equilíbrio.** Caçadores, nadadores e terrestres têm de caber todos, e isso não se consegue a olho. Três regras ajudam: morde melhor quem está no seu meio, por isso a água é um refúgio; os caçadores gastam menos enquanto esperam; e, se um modo de vida desaparece durante um ano, uma jangada pode trazer alguns de volta. As duas primeiras foram escolhidas comparando variantes e confirmadas em 16 sementes nunca usadas na escolha: os três grupos convivem **51% do tempo, contra 26%** sem elas. Duas variantes que pareciam boas nas primeiras sementes falharam em sementes novas e ficaram de fora. Nem todas as ilhas são equilibradas: em algumas, um dos grupos perde sempre.
 
@@ -139,6 +143,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O ADN das bananeiras** (só nas ilhas que nascem com ele, ou com `FLORA=1`). Cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
 
 **Os tipos de árvores** (só nas ilhas que nascem com eles). Às bananeiras com ADN juntam-se dois genes em que ninguém pode ser bom em tudo. O *clima* é a temperatura de que a árvore gosta: numa ilha com um lado gelado e outro quente, dá mais fruta no sítio certo e pouca longe dele. A *época* é a altura do ano em que dá fruta. Nenhum dos dois muda a comida que a ilha dá num ano normal, só quem a dá e quando. Não desenhei tipo nenhum. Se um dia houver dois grupos separados por um vazio, durante dez anos, a crónica dá-lhes nome e avisa que também pode ter sido o acaso. Ainda não aconteceu: em dez ilhas, ao fim de 30 anos, as árvores do frio e as do calor já eram diferentes, mas com todas as do meio entre elas.
+
+**O mar que sobe e desce** (só nas ilhas que nascem com ele). Uma volta inteira demora 40 anos. O mar sobe devagar até cobrir as passagens mais baixas e deixar dois pedaços grandes de terra, fica cerca de onze anos em cima e volta a descer. A costa muda uma vez por estação. As bananeiras que ficam debaixo de água morrem e a fruta perde-se; os bichos têm de se arranjar, e quem não nada anda mais devagar na água e gasta mais. Pelo menos 55% da terra fica sempre seca. A crónica conta quando a terra se parte e quando se volta a juntar. São raros os terrenos que se partem assim, por isso uma ilha destas tem quase sempre um terreno diferente do que teria, com o mesmo nome, se o mar estivesse parado. O mar separa mesmo os dois lados, mas a diferença desfaz-se em cerca de cinco anos depois de a terra se juntar. Se faz mais ou menos espécies, ou se faz mal ao equilíbrio, ainda não sei. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

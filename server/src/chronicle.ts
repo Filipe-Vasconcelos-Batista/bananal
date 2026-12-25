@@ -19,7 +19,7 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` :
 function portrait(d: WorldEvent['data']): string {
   const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!;
   const body = size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
-  const food = diet > 0.6 ? 'vivem de carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : 'vivem de fruta';
+  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : 'vivem de fruta';
   return `São ${body} e ${food}.`;
 }
 
@@ -30,9 +30,9 @@ export function narrate(e: WorldEvent): Entry | null {
   const turn = (...o: string[]): string => o[Math.floor(e.tick / YEAR) % o.length]!;
   switch (e.type) {
     case 'eva': return entry('O antepassado de todos', `Os ${d.vivos} bichos vivos hoje descendem todos, em linha direta, de ${d.nome}, um ${d.especie} que nasceu há ${years(+d.ha!)}. Todas as outras linhagens do seu tempo se perderam.`, 3);
-    case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo} na ilha. ${+(d.vezes ?? 1)! > 1
+    case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo}${d.modo === 'caçadores' ? '' : ' que não caçam'} na ilha. ${+(d.vezes ?? 1)! > 1
       ? `${turn('O mar trouxe mais oito num tronco.', 'Chegaram outros oito, agarrados ao que resta de uma árvore.', 'Uma tempestade deixou mais oito na praia.')} É a ${d.vezes}.ª vez em dez anos: chegam, mas não têm conseguido ficar.`
-      : 'Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.'}`, 3, +d.id!);
+      : 'Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.'}`, +(d.vezes ?? 1)! > 2 ? 1 : 3, +d.id!);
     case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.
@@ -89,7 +89,9 @@ export function narrate(e: WorldEvent): Entry | null {
       `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 1, +d.id!);
     // A diferença também aparece ao acaso, em ilhas sem clima: por isso não se diz que foi o frio.
     case 'adaptação': return entry('Os maiores vivem no frio', 'Há três anos seguidos que os bichos do oeste gelado são bem maiores do que os do leste quente. No frio, um corpo grande sai mais barato, e no calor é o pequeno. Pode ser essa a razão, mas às vezes a sorte faz o mesmo.', 3);
-    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}${d.tipos ? ' Cada uma tem a sua temperatura e a sua época de dar fruta.' : ''}`, 3);
+    case 'partida': return entry('O mar partiu a ilha', 'A água foi subindo e cobriu a última passagem. Há dois grandes pedaços de terra, e quem quiser ir de um para o outro tem de se meter ao mar.', 3);
+    case 'junta': return entry('A terra voltou a juntar-se', `O mar desceu e já se passa a pé de um lado para o outro. A ilha esteve partida ${years(+d.ha!)}.`, 3);
+    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.mar ? ' O mar há de subir e descer.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}${d.tipos ? ' Cada uma tem a sua temperatura e a sua época de dar fruta.' : ''}`, 3);
     default: return null;
   }
 }
