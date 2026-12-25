@@ -1,4 +1,5 @@
 import { drawCritter, drawFood, bodyColor, scaleColor } from './draw';
+import { Effects } from './effects';
 import { live, type Critter, type Frame, type Hello } from './net';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -29,6 +30,7 @@ export class IslandMap {
   private fitted = false;
   private still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private canvas: HTMLCanvasElement;
+  private fx: Effects;
   private hello: Hello;
   getLight: () => number;
 
@@ -36,6 +38,7 @@ export class IslandMap {
     this.canvas = canvas; this.hello = hello; this.getLight = getLight;
     this.g = canvas.getContext('2d')!;
     this.palm = this.paintPalm();
+    this.fx = new Effects(hello, this.still);
     this.resize();
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -125,9 +128,12 @@ export class IslandMap {
     const z = this.zoom * d;
     g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
     g.imageSmoothingEnabled = true;
-    g.drawImage(this.lands[this.season] ??= this.paintLand(this.season), 0, 0, hello.w, hello.h);
+    const land = this.lands[this.season] ??= this.paintLand(this.season);
+    g.drawImage(this.film ? land : this.fx.land(land, this.season), 0, 0, hello.w, hello.h);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
+
+    if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 
     // Comida
     for (let i = 0; i < cur.nf; i++) {
@@ -158,7 +164,7 @@ export class IslandMap {
     g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;
     if (!this.film) for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
-      g.drawImage(this.palm, x - 27, y - 27, 54, 54);
+      this.fx.palm(g, this.palm, x, y, now, this.season, z);
     }
     g.globalAlpha = 1;
     // Noite
@@ -173,5 +179,6 @@ export class IslandMap {
       }
       g.globalAlpha = 1;
     }
+    if (!this.film) this.fx.top(g);
   };
 }

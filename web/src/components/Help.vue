@@ -21,6 +21,7 @@ onMounted(() => box.value!.showModal());
     <p>De noite veem menos, e alguns brilham. Um bicho desbotado tem fome. Um ano dura {{ (14400 / 30 / 4 / 60).toFixed(0) }} minutos a 4×.</p>
     <p v-if="state.hello?.parasites">Às vezes aparece um parasita que só ataca quem tem uma cor parecida com a sua. Escolhe Doença em Colorir por para veres quem o tem.</p>
     <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
+    <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
     <p><b>Teclas:</b> espaço pausa, Esc deixa de seguir.</p>
     <button class="solid" @click="box!.close()">Percebi</button>
   </dialog>

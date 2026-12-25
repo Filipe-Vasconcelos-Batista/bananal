@@ -12,6 +12,7 @@ import { hashSeed } from './engine/rng.ts';
 import { World, type Command } from './engine/world.ts';
 import { encodeFilm, encodeFrame } from './frame.ts';
 import { Pedigree } from './pedigree.ts';
+import { measure, river } from './river.ts';
 import { skill } from './skill.ts';
 import { STAT_EVERY, Store } from './store.ts';
 
@@ -70,6 +71,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/notaveis') return json(world.notables());
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
+    if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
       return json({ ilha: islands.current, now, from, to, entries: store.between((from - 1) * YEAR, to * YEAR + 1).map((e) => {
@@ -219,7 +221,7 @@ const timer = setInterval(() => {
     world.step(); pedigree.watch(world); owed--; counted++;
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);
-    if (world.tick % DAY === 0) store.film(world.tick, encodeFilm(world));
+    if (world.tick % DAY === 0) { store.film(world.tick, encodeFilm(world)); store.flow(world.tick, measure(world)); }
     if (world.tick % STAT_EVERY === 0) store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
