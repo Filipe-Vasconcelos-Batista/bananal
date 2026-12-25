@@ -169,7 +169,8 @@ export class Effects {
     for (const m of this.marks) {
       const t = (v.now - m.at) / m.life, live = m.kind === 'death' ? undefined : v.cur.critters.get(m.id), p = live ? v.at(live) : m;
       if (!v.seen(p.x, p.y)) continue;
-      const r = Math.max(m.r, 7 / v.zoom), line = Math.max(1.6, 1.6 / v.zoom);
+      // Vistas de longe, as marcas encolhem com o mapa, para não o taparem num ecrã pequeno.
+      const r = Math.max(m.r, Math.min(7, 2.5 + 5 * v.zoom) / v.zoom), line = Math.max(1.6, Math.min(1.6, 0.7 + v.zoom) / v.zoom);
       if (m.kind === 'birth') {
         // Salta de dentro para fora: um anel e seis traços
         const k = this.still ? 0.6 : 1 - (1 - t) ** 3; g.globalAlpha = this.still ? 1 : Math.min(1, (1 - t) * 2);
