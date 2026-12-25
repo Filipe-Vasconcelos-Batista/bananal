@@ -68,9 +68,21 @@ A diferença é de −0,02 (erro-padrão 0,03; p = 0,36). O cuidado acontecia: n
 
 Cumpriu todos os limites, mas o do pior caso por meio ponto. E se o cuidado se espalhasse? Com todos a nascer com o gene em 0,5, em 10 ilhas (91 a 100) durante 10 anos, os três modos de vida conviveram 25% do tempo, contra 43% no controlo (−17 pontos, erro-padrão 9). Esta prova não decidia nada e é pequena, mas é um aviso. Como o cuidado não traz ganho que se veja e não se pode desfazer numa ilha que já vive, ficou desligado por omissão. Essa cautela foi decidida depois de ver os números; o critério, sozinho, deixava-o ligar.
 
-**A amostra foi encurtada.** Estavam previstas 80 ilhas. A meio, reduzi as simulações para poupar o computador, e parei antes de ver qualquer resultado. O erro-padrão da convivência ficou perto de 5 pontos, em vez de 4. As provas secundárias também encolheram: a direta de 24 sementes para 10 e de dois valores do gene para um, a do gene espalhado de 16 para 10.
+**A amostra foi encurtada.** Estavam previstas 80 ilhas. A meio, foi-me pedido que fizesse menos simulações, e parei antes de ver qualquer resultado. O erro-padrão da convivência ficou perto de 5 pontos, em vez de 4. As provas secundárias também encolheram: a direta de 24 sementes para 10 e de dois valores do gene para um, a do gene espalhado de 16 para 10.
 
 O que isto **não** mostra: que cuidar nunca compense. Uma vantagem ou um custo pequenos passavam despercebidos, só experimentei uma maneira de cuidar, e os bichos não têm nenhum sentido que lhes diga que uma cria é sua, por isso não podem aprender a ficar por perto. Também nada diz sobre ilhas com mais de 30 anos.
+
+## Uma ilha ou um mundo?
+
+O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca viajar e do que viajar muito. **Não o consegui mostrar.** Cinco ilhas diferentes vivem ao mesmo tempo durante 25 anos. A partir do ano 5, um bicho e os três vizinhos mais próximos são de vez em quando levados numa jangada para outra. Conto os grupos de bichos parecidos (com cinco ou mais) nas cinco ilhas juntas, em média, nos últimos dez anos. O critério ficou escrito antes de correr: as duas diferenças tinham de passar 2,3 erros-padrão.
+
+| Jangadas por ilha e por ano | Grupos no conjunto | Em cada mundo (sementes 461 a 464) | Grupos por ilha | Diferença genética entre ilhas |
+|---|---|---|---|---|
+| Nenhuma | 30,7 | 33,7 · 25,3 · 22,3 · 41,6 | 6,1 | 3,4 |
+| 0,5 | 26,2 | 26,9 · 28,1 · 27,7 · 22,1 | 5,5 | 3,1 |
+| 12 | 25,6 | 24,7 · 23,4 · 40,3 · 13,8 | 6,8 | 2,5 |
+
+Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Não prova que viajar não conte: mostra que, se conta, não é muito. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
 
 ## Repetir
 
@@ -79,6 +91,7 @@ O que isto **não** mostra: que cuidar nunca compense. Uma vantagem ou um custo 
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
 ./dev.sh server node src/disaster.ts 441 10 20 # semente, anos antes e depois do corte
+./dev.sh server node src/archipelago.ts 461 5 25 0.5 # semente, ilhas, anos, jangadas por ilha e por ano
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
