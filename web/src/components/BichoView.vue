@@ -24,6 +24,7 @@ const doing = computed(() => {
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
 });
 const age = computed(() => { const t = bicho.value!.age, d = Math.floor(t / 1200); return t < YEAR ? (d < 1 ? 'Nasceu hoje' : d === 1 ? 'Tem um dia' : `Tem ${d} dias`) : `Tem ${(t / YEAR).toFixed(1).replace('.', ',')} anos`; });
+const days = (ticks: number) => { const d = Math.max(1, Math.round(ticks / 1200)); return d === 1 ? 'um dia' : `${d} dias`; };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!.id, name: name.value }); name.value = ''; } }
 </script>
@@ -41,6 +42,8 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
+      <p v-if="bicho.ill && !state.lost" class="facts"><strong>Está doente.</strong> Tem um parasita que prefere a cor {{ bicho.ill.colour }} e lhe rouba energia. Se aguentar, sara em cerca de {{ days(bicho.ill.left) }}.</p>
+      <p v-else-if="bicho.immune && !state.lost" class="facts">Já venceu um parasita da cor {{ bicho.immune.colour }}. Resiste a outros parecidos durante mais {{ days(bicho.immune.left) }}.</p>
       <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="savePassport(bicho)">Guardar passaporte</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
       <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
       <h2>Cérebro</h2>

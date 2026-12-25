@@ -8,10 +8,12 @@ export interface Entry { id: number; tick: number; date: string; type: string; t
 export interface Bicho {
   id: number; name: string; baptised: boolean; species: string; speciesId: number; parent: number; parentAlive: boolean; gen: number; age: number; life: number;
   energy: number; health: number; kids: number; kills: number; eaten: number; genes: number[]; inputs: number[]; hidden: number[]; outputs: number[]; weights: number[]; range: number; fov: number; sight: number; r: number; vmax: number;
+  /** Parasita que tem agora, e aquele de que se defende. */
+  ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
 export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null }
-export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; glow: number; species: number }
+export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
 
 export interface Duel { a: { id: number; name: string }; b: { id: number; name: string }; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
@@ -31,7 +33,7 @@ function decode(buf: ArrayBuffer): Frame {
     critters.set(id, {
       id, x: v.getUint16(o + 4, true) / 20, y: v.getUint16(o + 6, true) / 20, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
       hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
-      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), glow: (f >> 4) / 15, species: v.getUint32(o + 16, true),
+      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true),
     });
   }
   const food = new Float32Array(nf * 4);

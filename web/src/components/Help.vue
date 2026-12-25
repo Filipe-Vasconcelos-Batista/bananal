@@ -19,6 +19,7 @@ onMounted(() => box.value!.showModal());
     <p>Cada bicho decide sozinho, com um cérebro que herdou. Ninguém os ensina: quem come vive, quem vive tem crias, e as crias saem parecidas com quem as gerou.</p>
     <ul><li v-for="(s, i) in SIGNS" :key="s[0]"><canvas :ref="(el) => paint(el, i)" aria-hidden="true" /><span><b>{{ s[0] }}</b>{{ s[1] }}</span></li></ul>
     <p>De noite veem menos, e alguns brilham. Um bicho desbotado tem fome. Um ano dura {{ (14400 / 30 / 4 / 60).toFixed(0) }} minutos a 4×.</p>
+    <p>Às vezes aparece um parasita que só ataca quem tem uma cor parecida com a sua. Escolhe Doença em Colorir por para veres quem o tem.</p>
     <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
     <p><b>Teclas:</b> espaço pausa, Esc deixa de seguir.</p>
     <button class="solid" @click="box!.close()">Percebi</button>

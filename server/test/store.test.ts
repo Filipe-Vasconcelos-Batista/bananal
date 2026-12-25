@@ -70,9 +70,19 @@ test('a pesquisa trata % e _ como letras', () => {
   s.add({ ...e, title: 'Fim de Musa', text: 'nada' }); s.add({ ...e, title: 'Outra', text: 'perdeu 50% da Musa' });
   assert.equal(s.search('musa').length, 2); assert.equal(s.search('%').length, 1); assert.equal(s.search('_').length, 0); assert.equal(s.search("' OR 1=1").length, 0);
 });
-test('o fotograma tem o tamanho anunciado', () => {
+test('princípio e fim de uma epidemia têm texto, no singular e no plural', () => {
+  const story = (type: string, data: Record<string, string | number>) => { const n = narrate({ tick: YEAR, type, data })!; assert.doesNotMatch(n.title + n.text, /undefined|null|NaN/); return n.text; };
+  assert.match(story('epidemia', { id: 1, cor: 'azul', doentes: 20, especie: 'Musa velox', ha: DAY }), /^20 bichos .*cor azul.*Musa velox/);
+  const end = { id: 1, cor: 'azul', infetados: 90, pico: 31, durou: DAY * 5 };
+  assert.match(story('fim-epidemia', { ...end, mortos: 1 }), /5 dias.*90.*1 morreu de fome/);
+  assert.match(story('fim-epidemia', { ...end, mortos: 9 }), /9 morreram/);
+  assert.match(story('fim-epidemia', { ...end, mortos: 0 }), /nenhum morreu/);
+});
+test('o fotograma tem o tamanho anunciado e diz quem está doente', () => {
   const w = new World(4);
   for (let i = 0; i < 1000; i++) w.step();
+  w.creatures[2]!.plague = 1;
   const f = encodeFrame(w);
+  w.creatures.forEach((_, i) => assert.equal(f[12 + i * 20 + 15]! & 8, i === 2 ? 8 : 0));
   assert.equal(f.length, 12 + f.readUInt16LE(8) * 20 + f.readUInt16LE(10) * 6);
 });

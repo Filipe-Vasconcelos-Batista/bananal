@@ -18,7 +18,7 @@ const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'
 const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira']];
 const WEATHER: Record<string, string> = { seca: 'seca', abundância: 'fartura', rigor: 'frio rigoroso', praga: 'praga' };
 const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanvasElement>(), species = ref(0), speed = computed(() => state.status?.speed ?? 1);
-const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'] } as const;
+const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'], ill: ['Doença', 'são', 'doente'] } as const;
 const tint = ref<keyof typeof TINTS>('natural');
 watch(tint, (t) => { if (map) map.tint = t; });
 const film = ref(false), choosing = ref(false), helping = ref(false), sounding = ref(false);

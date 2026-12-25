@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { H, MAX_CREATURES, MAX_FOOD, W } from '../src/engine/config.ts';
 import { duel } from '../src/duel.ts';
 import { decodeGenome, distance, encodeGenome, mutate, randomGenome, think } from '../src/engine/genome.ts';
+import { apart, REACH } from '../src/engine/parasites.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { skill } from '../src/skill.ts';
 import { think as thinkWeb } from '../../web/src/brain.ts';
@@ -24,6 +25,47 @@ test('observar um bicho não altera o futuro', () => {
   for (let i = 0; i < 300; i++) { assert.ok(a.inspect(a.creatures[i % a.creatures.length]!.id)); a.step(); b.step(); }
   a.events.length = b.events.length = 0;
   assert.equal(print(a), print(b));
+});
+/** Corre até haver pelo menos `n` doentes ao mesmo tempo. */
+function outbreak(seed: number, n: number): World {
+  const w = new World(seed);
+  for (let i = 0; i < 90000; i++) { w.step(); w.events.length = 0; if (w.tick % 50 === 0 && w.creatures.filter((c) => c.plague).length >= n) return w; }
+  throw new Error(`nunca houve ${n} doentes`);
+}
+test('guardar, recuperar e observar a meio de uma epidemia não altera o futuro', () => {
+  const a = outbreak(11, 15), b = World.load(JSON.parse(print(a)));
+  assert.equal(print(b), print(a));
+  const sick = a.creatures.find((c) => c.plague)!;
+  assert.ok(a.inspect(sick.id)!.ill!.left > 0);
+  for (let i = 0; i < 4000; i++) { a.inspect(a.creatures[i % a.creatures.length]!.id); a.step(); b.step(); a.events.length = b.events.length = 0; }
+  assert.ok(a.creatures.some((c) => c.immuneUntil > a.tick), 'alguém devia ter ficado imune');
+  assert.equal(print(a), print(b));
+});
+test('ilhas guardadas antes dos parasitas continuam a abrir', () => {
+  const s = JSON.parse(print(run(new World(11), 2000)));
+  delete s.plagues; delete s.nextPlague;
+  for (const c of s.creatures) for (const k of ['plague', 'key', 'heals', 'immuneKey', 'immuneUntil']) delete c[k];
+  const w = World.load(s);
+  assert.ok(w.creatures.every((c) => c.plague === 0 && c.immuneUntil === 0));
+  run(w, 20000);
+});
+test('os parasitas só pegam a quem tem cor parecida, e as contas batem certo', () => {
+  const w = new World(11), sick = new Map<number, number>(); let caught = 0;
+  for (let i = 0; i < 90000; i++) {
+    w.step(); w.events.length = 0;
+    let active = 0;
+    for (const c of w.creatures) {
+      if (!c.plague) continue;
+      active++;
+      assert.ok(w.plagues.has(c.plague) && c.heals > w.tick - 1);
+      // A chave pode mudar no contágio, por isso compara-se com folga.
+      if (sick.get(c.id) !== c.heals) { sick.set(c.id, c.heals); caught++; assert.ok(apart(c.key, c.genome[8]!) < REACH + 0.2); }
+    }
+    assert.equal([...w.plagues.values()].reduce((s, p) => s + p.active, 0), active);
+  }
+  assert.ok(caught > 30, `só ${caught} contágios`);
+  const calm = new World(11); calm.parasites = false; run(calm, 30000);
+  assert.equal(calm.nextPlague, 1);
 });
 test('o mundo mantém-se são durante dois anos', () => {
   const w = new World(5);

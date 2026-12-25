@@ -6,7 +6,10 @@ import {
 import {
   crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, mutate, NH, NI, NO, randomGenome, think, type Genome,
 } from './genome.ts';
-import { epithet, newGenus, personName } from './names.ts';
+import { colourName, epithet, newGenus, personName } from './names.ts';
+import {
+  apart, CATCH, DEFENCE, DRAIN, DRIFT, DRIFT_CHANCE, ILLNESS, IMMUNITY, MAX_PLAGUES, OUTBREAK_AT, REACH, SPARK, SPARK_POPULATION, wrap, type Plague,
+} from './parasites.ts';
 import { Rng } from './rng.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
 
@@ -19,6 +22,10 @@ export interface Creature {
   genome: Genome; out: Float32Array; attacker: number;
   /** Antepassado de quem descende em linha direta, desde a última Eva. */
   house: number;
+  /** Epidemia de que está doente (0 se nenhuma), chave do parasita que tem e instante em que sara. */
+  plague: number; key: number; heals: number;
+  /** A última chave que venceu, e até quando se defende dela. */
+  immuneKey: number; immuneUntil: number;
   /** Derivados do genoma, recalculados ao carregar. */
   r: number; emax: number; vmax: number; range: number; cosFov: number; life: number; upkeep: number;
 }
@@ -44,7 +51,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[];
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number;
   creatures: (Omit<Creature, 'genome' | 'out' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[] };
@@ -66,7 +73,12 @@ export class World {
   houses = new Map<number, House>();
   /** O último exemplar próspero de cada modo de vida, para poder voltar numa jangada. */
   ways: (Way | null)[] = [null, null, null];
+  /** Epidemias em curso; cada uma acaba com o último doente. */
+  plagues = new Map<number, Plague>();
+  nextPlague = 1;
   weather: Weather = 'normal';
+  /** Se podem aparecer parasitas novos. Desligada só em experiências; não faz parte do estado guardado. */
+  parasites = true;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;
@@ -197,7 +209,7 @@ export class World {
       id: this.nextId++, parent: parent?.id ?? 0, species: 0, gen: (parent?.gen ?? 0) + 1, born: this.tick,
       x: clamp(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
       energy, health: 1, cooldown: MATURITY, kids: 0, kills: 0, eaten: 0, name: null,
-      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0,
+      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0,
     };
     this.derive(c);
     c.energy = Math.min(energy, c.emax);
@@ -275,6 +287,7 @@ export class World {
   }
   private die(c: Creature, cause: Cause): void {
     this.year[cause]++;
+    if (c.plague) this.leave(c, cause === 'fome');
     this.byId.delete(c.id);
     const age = this.tick - c.born, s = this.species.get(c.species)!;
     const who = { id: c.id, nome: c.name ?? personName(c.id), especie: s.name };
@@ -293,6 +306,42 @@ export class World {
       this.addFood(MEAT, c.x + this.rng.range(-c.r, c.r), c.y + this.rng.range(-c.r, c.r), v);
       left -= v;
     }
+  }
+
+  // ---------- parasitas ----------
+  /** De longe a longe um parasita salta para um bicho ao acaso: as cores mais comuns são também as mais sorteadas. */
+  private spark(): void {
+    if (this.creatures.length < SPARK_POPULATION || this.plagues.size >= MAX_PLAGUES || !this.rng.chance(SPARK)) return;
+    const c = this.rng.pick(this.creatures);
+    if (c.plague) return;
+    const p: Plague = { id: this.nextPlague++, born: this.tick, key: c.genome[G.hue]!, infected: 0, dead: 0, active: 0, peak: 0, known: false };
+    this.plagues.set(p.id, p);
+    this.infect(c, p, p.key);
+  }
+  private infect(c: Creature, p: Plague, key: number): void {
+    c.plague = p.id; c.key = key; c.heals = this.tick + ILLNESS;
+    p.infected++;
+    if (++p.active > p.peak) p.peak = p.active;
+    if (p.known || p.active < OUTBREAK_AT) return;
+    p.known = true;
+    const by = new Map<number, number>();
+    for (const o of this.creatures) if (o.plague === p.id) by.set(o.species, (by.get(o.species) ?? 0) + 1);
+    const [top] = [...by].sort((a, b) => b[1] - a[1])[0]!;
+    this.emit('epidemia', { id: p.id, cor: colourName(p.key), doentes: p.active, especie: this.species.get(top)!.name, ha: this.tick - p.born });
+  }
+  /** `from` está doente e tocou em `to`. Só gasta acaso quando o contágio é possível. */
+  private expose(from: Creature, to: Creature): void {
+    const near = 1 - apart(from.key, to.genome[G.hue]!) / REACH;
+    if (near <= 0 || this.tick < to.immuneUntil && apart(from.key, to.immuneKey) < DEFENCE || !this.rng.chance(CATCH * near)) return;
+    this.infect(to, this.plagues.get(from.plague)!, this.rng.chance(DRIFT_CHANCE) ? wrap(from.key + this.rng.gauss() * DRIFT) : from.key);
+  }
+  private leave(c: Creature, dead: boolean): void {
+    const p = this.plagues.get(c.plague)!;
+    c.plague = 0;
+    if (dead) p.dead++;
+    if (--p.active) return;
+    this.plagues.delete(p.id);
+    if (p.known) this.emit('fim-epidemia', { id: p.id, cor: colourName(p.key), infetados: p.infected, mortos: p.dead, pico: p.peak, durou: this.tick - p.born });
   }
 
   // ---------- sentidos ----------
@@ -365,7 +414,7 @@ export class World {
     this.tick++;
     if (this.tick % SEASON === 0) this.turnSeason();
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
-    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); }
+    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); if (this.parasites) this.spark(); }
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
     if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
@@ -405,6 +454,10 @@ export class World {
     let cost = c.upkeep + 0.011 * mass * effort * effort + 0.004 * Math.abs(out[1]!) + 0.003 * Math.max(0, out[4]!);
     if (wet) cost += 0.03 * (1 - aqua);
     if (this.weather === 'rigor') cost *= 1.25;
+    if (c.plague) {
+      if (this.tick < c.heals) cost += c.upkeep * DRAIN;
+      else { c.immuneKey = c.key; c.immuneUntil = this.tick + IMMUNITY; this.leave(c, false); }
+    }
     c.energy -= cost;
     if (c.health < 1 && c.energy > 0.3 * c.emax) { c.health = Math.min(1, c.health + 0.002); c.energy -= 0.01; }
     if (c.cooldown > 0) c.cooldown--;
@@ -438,6 +491,7 @@ export class World {
         if (o === c || o.health <= 0) continue;
         const dx = o.x - c.x, dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy);
         if (d > c.r + o.r + 6) continue;
+        if (c.plague && !o.plague) this.expose(c, o);
         if (o.species === c.species && !mate) mate = o;
         if (biting && d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d) {
           // Morde melhor quem está no seu meio: a água é refúgio contra caçadores de terra, e vice-versa.
@@ -561,6 +615,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague,
       creatures: this.creatures.map(({ genome, out, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -573,8 +628,9 @@ export class World {
     const w = new World(s.seed, false);
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
+    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1;
     for (const x of s.creatures) {
-      const c = { ...x, house: x.house ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
+      const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
       w.derive(c);
       w.creatures.push(c); w.byId.set(c.id, c);
     }
@@ -618,6 +674,8 @@ export class World {
       parentAlive: this.byId.has(c.parent), gen: c.gen, age: this.tick - c.born, life: c.life, energy: c.energy / c.emax, health: c.health,
       kids: c.kids, kills: c.kills, eaten: c.eaten, genes: Array.from(c.genome.subarray(0, 10)),
       inputs: Array.from(inputs), hidden: Array.from(hidden), outputs: Array.from(c.out), weights: Array.from(c.genome.subarray(10)),
+      ill: c.plague ? { colour: colourName(c.key), left: c.heals - this.tick } : null,
+      immune: this.tick < c.immuneUntil ? { colour: colourName(c.immuneKey), left: c.immuneUntil - this.tick } : null,
       range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov), sight: c.range, r: c.r, vmax: c.vmax,
     };
   }
