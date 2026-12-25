@@ -95,7 +95,7 @@ export class IslandMap {
       let c = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
       if (this.hello.climate) {
         // De uma ponta à outra em degraus, com as margens a seguir o relevo.
-        const k = x * S / w * 2 - 1 + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? 0.45 : 0.92);
+        const k = x * S / w * 2 - 1 + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? 0.45 * Math.min(4, Math.floor(Math.min(x, y, cv.height - y) * S / 45)) / 4 : 0.92);
         const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
       }
       img.data[o] = c[0]!; img.data[o + 1] = c[1]!; img.data[o + 2] = c[2]!; img.data[o + 3] = 255;
