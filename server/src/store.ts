@@ -88,6 +88,10 @@ export class Store {
     }
     return [...found.values()].sort((a, b) => a.id - b.id);
   }
+  /** Quando se extinguiu a última espécie que teve este nome. Os nomes de espécies extintas podem voltar a ser dados. */
+  lastNamed(name: string, except: number): number | null {
+    return (this.db.prepare('SELECT died FROM species WHERE name = ? AND id != ? AND died IS NOT NULL ORDER BY died DESC LIMIT 1').get(name, except) as { died: number } | undefined)?.died ?? null;
+  }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
   private filmCount = 0;
   film(tick: number, body: Buffer): void {

@@ -202,6 +202,7 @@ function drain(): void {
   for (const e of world.events) {
     // O antepassado pode já estar extinto, mas a história lembra-se dele.
     if (e.type === 'espécie' && e.data.pai && !e.data.paiNome && !String(e.data.nome).includes(' redivivus')) e.data.paiNome = store.speciesById(+e.data.pai)?.name ?? null;
+    if (e.type === 'espécie') e.data.outra = store.lastNamed(String(e.data.nome), +e.data.id!);
     store.track(e);
     const n = narrate(e);
     if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
