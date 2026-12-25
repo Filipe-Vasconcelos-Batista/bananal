@@ -541,6 +541,57 @@ Os caçadores quase desaparecem. Contra o controlo, a convivência desce 24 pont
 
 O que isto **não** mostra: que voar não compense com outros preços, o que acontece depois do ano 20, nem se num mundo grande a evolução faz voadores que passam de ilha em ilha. Sei só que podem: num mundo de quatro ilhas dei asas a metade dos bichos, e em pouco mais de um dia houve 44 chegadas a terra noutra ilha, sem nenhuma tempestade. Fica por fazer dar também uma altura às árvores, para haver uma corrida entre elas e quem as come.
 
+## Carapaças e dentes: um adversário que responde
+
+**Não houve corrida entre os dois, e a regra quase acabou com a caça.** Um clima que muda não responde a ninguém. Um adversário responde. Dei às crias a possibilidade de nascer com carapaça, que tira força à dentada, e com dentes, que desfazem a carapaça. Os dois genes começam a 0 e custam sempre alguma coisa. As regras e o [critério](experiencias/2026-12-25-carapaca.md) ficaram escritos antes de validar, e os preços são os primeiros que experimentei. Foram dez ilhas por braço (sementes 931 a 940), 30 anos cada. No controlo os genes mudam mas não fazem nem custam nada, por isso a história é a de uma ilha sem a regra.
+
+**Os dois genes sobem acima do acaso? Não se viu.** Médias dos anos 21 a 30:
+
+| | Com efeito | Sem efeito | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Carapaça, em todos | 0,159 | 0,276 | −0,117 (0,090) | −1,3: não sei |
+| Dentes, nos caçadores (9 ilhas) | 0,040 | 0,183 | **−0,145** (0,038) | −3,8: menos do que ao acaso |
+
+A carapaça depende muito da ilha: no melhor ano chegou a 0,35, 0,38, 0,58 e 0,59 em quatro delas, e nas outras seis nunca passou de 0,11. Os dentes não pegaram em nenhuma.
+
+**Compensa tê-los?** No ano 30, em quatro cópias de cada ilha, metade dos bichos recebe o gene a 0,5 e a outra metade a 0. Um ano depois conto os descendentes. Sem seleção seria metade para cada lado.
+
+| Parte dos descendentes que vem de quem tinha o gene (erro-padrão) | Ilhas com a regra | Ilhas que nunca a conheceram |
+|---|---|---|
+| Carapaça a meio | **15%** (4), em 10 ilhas | 52% (8), em 10 ilhas |
+| Dentes a meio, entre caçadores | **7%** (4), em 6 ilhas | 11% (3), em 7 ilhas |
+
+Nenhum dos dois compensa no ano 30, a 8 e a 10 erros-padrão. A coluna da direita é só descrição: onde ainda se caça a sério, a carapaça ora ajuda muito ora atrapalha muito, conforme a ilha.
+
+**O que aconteceu à caça.** Isto não estava no critério como pergunta, mas é o maior efeito que vi. Nos últimos dez anos morreram por dentada 208 bichos por ano com a regra e 1515 sem ela: menos 1307 (erro-padrão 118), nas dez ilhas. Continuou a haver mais ou menos os mesmos bichos com gosto por carne (52 contra 54, anos 4 a 30), só que quase não matam. Do que vivem, não medi. A minha leitura, que não testei: basta que a carapaça *possa* aparecer. Quando se caça muito, ela sobe e caçar deixa de render. Quando se deixa de caçar, ela é só peso e volta a descer, mas os caçadores já perderam o jeito. Os dentes chegariam para a furar, mas para um dente pequeno valer a pena é preciso que já haja muita carapaça.
+
+**Há uma corrida no tempo?** Guardei corpos e cérebros dos anos 10, 20 e 30 e pus presas de cada ano à frente de caçadores de cada ano. Conta-se quantas presas morrem por caçador e por dia. O número é a diferença entre o ano 10 e o 30 a dividir pela soma, de −1 a 1. Acima de 0, os novos estão melhor.
+
+| | Presas escapam melhor (erro-padrão) | Caçadores caçam melhor (erro-padrão) |
+|---|---|---|
+| Com a regra, 3 ilhas | 0,48 (0,17) | −0,15 (0,43) |
+| O que disso se deve aos dois genes | 0,28 (0,13), a 2,1 erros-padrão | 0,00 (0,02) |
+| **Sem a regra, 10 ilhas** | **0,21** (0,08), a 2,7 | **0,42** (0,14), a 3,0 |
+
+- **Com a regra, não sei, e quase não se pôde medir.** Em sete das dez ilhas não havia caça que chegasse para a prova. As três que ficaram não são uma amostra qualquer: são as que ainda caçavam.
+- **Sem a regra, há**, pelo critério que escrevi: os caçadores do ano 30 apanham mais presas do que os do ano 10, e as presas do ano 30 escapam melhor do que as do ano 10. Cada lado dá-se melhor contra o passado do que contra o futuro. O adversário que eu queria criar já lá estava, nos corpos e nos cérebros.
+
+Dois avisos quanto a essa corrida. A prova mostra que os dois lados melhoram um contra o outro, mas não que seja *por causa* um do outro: quem aprende a andar melhor também foge melhor. E não parece durar. Vi depois, sem estar no critério, que os caçadores melhoraram do ano 10 para o 20 (0,42, erro-padrão 0,14) e nada do 20 para o 30 (0,01, erro-padrão 0,08).
+
+| Presas mortas, ilhas sem a regra, em vezes a média da ilha | Caçadores do ano 10 | do ano 20 | do ano 30 |
+|---|---|---|---|
+| Presas do ano 10 | 0,70 | 1,48 | 1,47 |
+| do ano 20 | 0,49 | 1,24 | 1,26 |
+| do ano 30 | 0,45 | 0,95 | 0,97 |
+
+**A ilha trava menos? Não sei.** O gene da mutação ficou em 0,38 com a regra e 0,34 sem ela: +0,04 (erro-padrão 0,05).
+
+**E o equilíbrio?** Só descrição, anos 4 a 30. Os três modos de vida conviveram 70% do tempo com a regra e 85% sem ela, uma diferença de 15 pontos (erro-padrão 10) que não se distingue do acaso. Em duas ilhas os caçadores passaram quase todo o tempo desaparecidos. Habitantes: 238 e 207, mais 31 (erro-padrão 19).
+
+**O que correu mal.** A afinação tinha seis ilhas e em duas não havia caça para medir. Contei perder outras tantas, um terço, e perdi sete em dez. Devia ter guardado mais do que três anos de cada ilha, sobretudo os primeiros, quando a carapaça estava a subir.
+
+O que isto **não** mostra: que uma corrida destas não possa acontecer. Outros preços, dentes que servissem para mais alguma coisa, ou um mundo grande, onde os caçadores não perdessem o jeito em todo o lado ao mesmo tempo, podiam dar outra história.
+
 ## Repetir
 
 ```sh
@@ -570,6 +621,9 @@ O que isto **não** mostra: que voar não compense com outros preços, o que aco
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
 ./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
+./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
+./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
+./dev.sh server node src/race-table.ts ilhas     # junta uma pasta com tudo isto e responde às perguntas
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```

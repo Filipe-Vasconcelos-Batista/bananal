@@ -25,14 +25,14 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com bichos que se cansam a correr, com corpos grandes que pagam o seu peso, com fruta na copa das árvores e asas para lá chegar, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com bichos que se cansam a correr, com corpos grandes que pagam o seu peso, com fruta na copa das árvores e asas para lá chegar, com carapaças e dentes para as furar, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
 ### Observar
 
 - **Ver o tempo e os acontecimentos no mapa**: chuva, neve, chão gretado na seca e gelo no frio rigoroso; um salto onde alguém nasce, uma cruz onde alguém morre e um estalo onde há uma dentada. A 16× e a 64× só se mostra parte dos nascimentos e mortes, e nenhuma dentada.
-- **Colorir o mapa** pela dieta, pelo jeito para nadar, pela energia ou, nas ilhas que os têm, pelo fôlego e pelas asas, para ver num relance onde andam os caçadores ou quem tem fome.
+- **Colorir o mapa** pela dieta, pelo jeito para nadar, pela energia ou, nas ilhas que os têm, pelo fôlego, pelas asas, pela carapaça e pelos dentes, para ver num relance onde andam os caçadores ou quem tem fome.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
 - **Deixar correr o documentário**: a câmara escolhe sozinha o que mostrar, segue-o um bocado, diz numa legenda o que se sabe dele e passa a outro. Qualquer tecla ou toque volta atrás.
@@ -125,6 +125,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Um mar que sobe e desce faz espécies novas? | Não sei. Enquanto a terra está partida os dois lados afastam-se muito, mas cinco anos depois de se juntar já não se nota |
 | Se correr cansar, aparecem a chita e o caçador por exaustão? | Não se viu. Entre as presas ganha quem fica a meio, e entre os caçadores não sei |
 | Se houver fruta que só se alcança com asas, aparecem? | Crescem mais do que ao acaso, mas ao fim de 20 anos quem não as tem deixa mais descendentes. E os caçadores quase desaparecem |
+| Se houver carapaças, e dentes para as furar, começa uma corrida entre caça e caçador? | Entre esses dois, não a vi: quase se deixou de caçar. Mas sem eles já havia uma, nos corpos e nos cérebros, pelo menos nos primeiros 20 anos |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -136,7 +137,7 @@ server/src/          cronista, base de dados, servidor, laboratório e experiên
 web/src/             interface em Vue 3 e mapa em canvas
 ```
 
-**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais três à parte, para o cuidado com as crias, para o fôlego e para as asas, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
+**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais cinco à parte, para o cuidado com as crias, para o fôlego, para as asas, para a carapaça e para os dentes, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
 **A ilha.** Quatro estações, dia e noite. De noite, a luz à volta de um bicho é a que ele próprio acende, na sua cor. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
@@ -167,6 +168,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O fôlego** (só nas ilhas que nascem com ele). Correr cansa, e andar devagar ou parar devolve o fôlego. Um gene escolhe entre arranque e resistência, e nenhum dos extremos é melhor em tudo. Quem é de arranque corre até 40% mais depressa do que o corpo daria, mas ao fim de três segundos fica-se pelos 60%. Quem é de resistência anda sempre perto dos 96% e quase não abranda. O meio, em que todos nascem, fica à volta da velocidade das outras ilhas. O bicho sente o próprio cansaço, no lugar do brilho dos outros, que nunca quis dizer nada. Procurei a chita e o caçador por exaustão, e não os vi aparecer mais do que ao acaso; entre as presas, quem ganha é o meio. Se isto faz mal ao equilíbrio, não sei: nas dez ilhas que comparei houve menos tempo com nadadores. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **As asas** (só nas ilhas que nascem com elas). Quase quatro em cada dez bananas nascem debaixo da coroa da árvore e ficam lá em cima um dia, verdes, antes de cair. Um corpo grande chega às mais baixas, até meio da copa. O resto do caminho faz-se com asas, um gene que começa a 0 em todos. Asas pequenas dão saltos, que chegam um pouco mais acima e escapam a parte das dentadas. Asas grandes num corpo pequeno voam: passam por cima da água e, no ar, só outro que voe lhes morde. Para apanhar o que está no chão é preciso pousar. Ninguém decide voar: voa quem pode e anda com força. As asas pesam sempre, voar duplica o que o corpo gasta parado, e com elas nada-se pior. Em dez ilhas cresceram mais do que ao acaso, sobretudo nos primeiros anos, e nalgumas houve bandos no ar. Mas os caçadores quase desapareceram, por isso é uma regra para experimentar, e não para melhorar a ilha. Sem ela, a ilha vive exatamente a mesma história.
+
+**A carapaça e os dentes** (só nas ilhas que nascem com eles). Dois genes que começam a 0 em todos. A carapaça de quem é mordido tira força à dentada: inteira, só deixa passar um décimo. Os dentes de quem morde desfazem até quatro quintos dela, e onde não há carapaças não servem para nada. A carapaça pesa e tira um quarto da velocidade, e os dentes estragam a fruta. No mapa veem-se de perto, como placas nas costas e bicos claros no focinho. Queria um adversário que respondesse, porque um clima não responde. Em dez ilhas não vi a corrida que esperava: em algumas a carapaça subiu muito, os dentes não pegaram, e as mortes por dentada caíram para um sétimo. Continua a haver quem goste de carne, mas quase não mata. É uma regra para uma ilha mais pacífica, e não para uma mais viva. Sem ela, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

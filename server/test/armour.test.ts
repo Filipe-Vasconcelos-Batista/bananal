@@ -9,6 +9,7 @@ import { CHEW, CLAD_DAYS, HEAVY, pierce, SHELL_KEEP, TEETH_KEEP } from '../src/e
 import { decodeGenome, distance, encodeGenome, G, GENOME_LEN, inherit, NG, NH, NI, randomGenome } from '../src/engine/genome.ts';
 import { RAIN } from '../src/engine/rain.ts';
 import { Rng } from '../src/engine/rng.ts';
+import { Pedigree } from '../src/pedigree.ts';
 import { CLIMATE, World, type Creature } from '../src/engine/world.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
@@ -93,5 +94,11 @@ test('o fotograma, o painel e a crónica do princípio falam deles só nas ilhas
   w.armour = false; assert.equal(encodeFrame(w)[12 + 24], 0); assert.equal(w.inspect(c.id)!.armour, null); assert.equal(w.portrait(c.species).shell, undefined);
   const start = (carapaca: number) => narrate({ tick: 0, type: 'princípio', data: { clima: 0, flora: 0, mar: 0, folego: 0, carapaca } })!.text; assert.match(start(1), /carapaça/); assert.doesNotMatch(start(0), /carapaça/);
   assert.ok(DAY);
+});
+test('a família lembra-se da carapaça e dos dentes, com ou sem asas, e nas outras ilhas não fala deles', () => {
+  for (const wings of [false, true]) {
+    const w = empty(), at = spot(w); w.wings = wings; const a = put(w, at, { shell: 0.8, teeth: 0.4 }), b = w.spawn(a.genome.slice(), at.x, at.y, a, 1000), look = new Pedigree(w).family(w, b.id)!.ancestors[0]!.look;
+    assert.equal(look.shell, 0.8); assert.equal(look.teeth, 0.4); assert.equal(look.wings, undefined); w.armour = false; assert.equal(new Pedigree(w).family(w, b.id)!.ancestors[0]!.look.shell, undefined);
+  }
 });
 test('o duelo aceita a regra', () => { const g = [randomGenome(new Rng(1))], n = duel(g, g, 5, 6, 0.05, undefined, (w) => { armed(w); }); assert.ok(n[0] + n[1] > 0); });
