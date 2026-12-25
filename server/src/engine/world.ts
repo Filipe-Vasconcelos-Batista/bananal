@@ -189,6 +189,8 @@ export class World {
     c.life = YEAR * (1.1 + 0.7 * s);
     // Um corpo grande e bons olhos pagam-se todos os dias.
     c.upkeep = 0.021 + 0.022 * s + 0.012 * g[G.speed]! + 0.014 * g[G.vision]! * (0.4 + g[G.fov]!);
+    // Quem vive de caçar passa muito tempo à espera, e gasta menos parado.
+    c.upkeep *= 1 - 0.4 * g[G.diet]!;
   }
   spawn(genome: Genome, x: number, y: number, parent: Creature | null, energy: number): Creature {
     const c: Creature = {
@@ -438,7 +440,8 @@ export class World {
         if (d > c.r + o.r + 6) continue;
         if (o.species === c.species && !mate) mate = o;
         if (biting && d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d) {
-          o.health -= 0.06 * (0.1 + 0.9 * diet) * (c.r / o.r) ** 1.5;
+          // Morde melhor quem está no seu meio: a água é refúgio contra caçadores de terra, e vice-versa.
+          o.health -= 0.06 * (0.1 + 0.9 * diet) * (wet ? 0.15 + 0.85 * aqua : 1 - 0.5 * aqua) * (c.r / o.r) ** 1.5;
           o.attacker = c.id;
           if (o.health <= 0) c.kills++;
         }

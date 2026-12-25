@@ -70,6 +70,7 @@ Ninguém lhes ensinou a virar na direção da comida. O painel Números mede ist
 
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
+./dev.sh server node src/balance.ts 31 10     # semente, anos
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
 
@@ -84,6 +85,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…) e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
 **A ilha.** Quatro estações, dia e noite. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
+
+**O equilíbrio.** Caçadores, nadadores e terrestres têm de caber todos, e isso não se consegue a olho. Três regras ajudam: morde melhor quem está no seu meio, por isso a água é um refúgio; os caçadores gastam menos enquanto esperam; e, se um modo de vida desaparece durante um ano, uma jangada pode trazer alguns de volta. As duas primeiras foram escolhidas comparando variantes e confirmadas em 16 sementes nunca usadas na escolha: os três grupos convivem **51% do tempo, contra 26%** sem elas. Duas variantes que pareciam boas nas primeiras sementes falharam em sementes novas e ficaram de fora. Nem todas as ilhas são equilibradas: em algumas, um dos grupos perde sempre.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 
