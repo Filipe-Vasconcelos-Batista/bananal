@@ -48,6 +48,7 @@ export class Store {
     return this.db.prepare('SELECT * FROM entries WHERE id < ? AND weight >= ? ORDER BY id DESC LIMIT ?').all(before, minWeight, limit) as never;
   }
   species(): SpeciesRow[] { return this.db.prepare('SELECT * FROM species ORDER BY id').all() as never; }
+  speciesById(id: number): SpeciesRow | undefined { return this.db.prepare('SELECT * FROM species WHERE id = ?').get(id) as never; }
   /** Histórico reduzido a, no máximo, ~`points` amostras. */
   stats(points = 400): StatRow[] {
     const { n } = this.db.prepare('SELECT COUNT(*) n FROM stats').get() as { n: number };

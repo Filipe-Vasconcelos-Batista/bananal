@@ -1,6 +1,99 @@
 # 🍌 Bananal
 
-Uma ilha com vida artificial. Cada bicho nasce com ADN e uma pequena rede neuronal
-que começa aleatória; o que aprenderem a fazer vem da seleção natural.
+**Uma ilha com vida artificial, e um cronista que lhe escreve a história.**
 
-Em construção, no dia de Natal de 2026. Tudo corre dentro de Docker.
+![A ilha vista de cima, com a crónica ao lado](docs/ilha.png)
+
+Cada bicho nasce com ADN e uma pequena rede neuronal. Os primeiros têm o cérebro **aleatório**: andam às voltas, não sabem para que serve a boca e quase todos morrem de fome. Ninguém lhes ensina nada e não existe nenhuma pontuação a maximizar. Quem come vive, quem vive tem crias, e as crias saem parecidas com quem as gerou, com alguns erros. O resto acontece sozinho: aparecem espécies, nadadores, caçadores, anos de fome e extinções.
+
+## Correr
+
+Só é preciso Docker.
+
+```sh
+docker compose up -d --build
+```
+
+Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechada, e retoma onde ficou depois de `docker compose down` e `up`.
+
+| Variável | Omissão | O que faz |
+|---|---|---|
+| `ILHA` | `natal-2026` | Nome da ilha, que é também a semente. Cada nome é um mundo diferente com a sua própria história |
+| `VELOCIDADE` | `4` | Velocidade ao arrancar: `0`, `1`, `4`, `16` ou `64` |
+| `PORTA` | `8765` | Porta local |
+
+Exemplo: `ILHA=madeira docker compose up -d`. A ilha anterior fica guardada.
+
+## O que se pode fazer
+
+- **Ler a crónica**: espécies novas, extinções, secas, recordes e o balanço de cada ano.
+- **Seguir um bicho**: clica nele para veres o que vê, o que sente e que ligações do cérebro pesam na decisão.
+- **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
+- **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
+- **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
+- **Dar uma ajuda**: largar bananas ou plantar uma bananeira.
+- **Ver os números**: habitantes, carnívoros, nadadores, espécies e bananeiras ao longo do tempo.
+
+Uma vez por ano, a meio do inverno, é Natal na ilha: o bicho com mais fome acorda rodeado de bananas maduras. De 24 de dezembro aos Reis, as bananeiras têm luzes e os bichos batizados usam gorro.
+
+Teclas: espaço pausa, `Esc` deixa de seguir.
+
+## Isto evolui mesmo?
+
+Foi a pergunta que mais me interessou, por isso há uma experiência que lhe responde. A `arena` recolhe genomas do ano 1 e do ano 8 da mesma ilha e larga 60 de cada grupo numa ilha **nova**, que nenhum conhece. Um ano depois, contam-se os descendentes de cada lado.
+
+| | Ilhas | Parte da população que descende do grupo mais recente |
+|---|---|---|
+| Ano 1 contra ano 8 | 24 (6 sementes × 4) | **entre 92% e 100%, ganhou em todas** |
+| Controlo: ano 3 contra ano 3 | 12 (3 sementes × 4) | média de 47%, entre 13% e 78% |
+
+O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favorece nenhum lado. O que isto **não** prova: que a evolução continue sempre a melhorar, ou que os bichos sejam «inteligentes». Prova que o ano 8 vive melhor do que o ano 1 nestas condições.
+
+```sh
+./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
+```
+
+## Como funciona
+
+```
+server/src/engine/   o mundo: não sabe o que é rede, disco ou ecrã
+server/src/          cronista, base de dados, servidor, laboratório e arena
+web/src/             interface em Vue 3 e mapa em canvas
+```
+
+**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…) e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
+
+**A ilha.** Quatro estações, dia e noite. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
+
+**As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
+
+## Porquê estas escolhas
+
+- **Porquê vida artificial.** Podia fazer o que quisesse, e quis algo que continuasse a surpreender depois de eu acabar. Eu escrevi as regras, mas não sei o que vai acontecer na tua ilha.
+- **Determinismo.** A mesma semente dá sempre a mesma história, e guardar, recuperar ou observar não muda o futuro. Torna os erros reproduzíveis e as experiências honestas. Os testes garantem-no.
+- **Simulação no servidor.** A ilha existe por si e o browser é só uma janela. Várias janelas veem o mesmo mundo.
+- **TypeScript nos dois lados.** O Node 24 corre TypeScript diretamente, sem passo de compilação no servidor. Um instante demora menos de meio milissegundo, por isso C não fazia falta.
+- **Uma só dependência no servidor** (`ws`). A base de dados é o SQLite que já vem com o Node.
+- **Sem biblioteca de redes neuronais.** São menos de 300 multiplicações, e um ciclo `for` chega.
+- **Vue 3.** A interface são painéis reativos à volta de um canvas. O mapa fica fora da reatividade, porque muda 12 vezes por segundo.
+- **Aspeto de autocolante de fruta.** O azul e amarelo dos autocolantes das bananas. Cada espécie tem o seu.
+- **Uma crónica em vez de um registo.** Números dizem o que mudou, frases fazem-nos querer saber o resto.
+
+## Segurança e recursos
+
+O contentor corre sem privilégios, com o sistema de ficheiros só de leitura, 1,5 CPU e 512 MB no máximo. A porta só abre em `127.0.0.1`, e o servidor recusa ligações vindas de outros sites. Não há contas nem dados pessoais, e nada sai do teu computador.
+
+## Desenvolver
+
+Tudo corre em contentores através de `dev.sh`:
+
+```sh
+./dev.sh server npm ci && ./dev.sh server npm test
+./dev.sh server npm run check
+./dev.sh server node src/lab.ts 1 100000 20000   # semente, ticks, intervalo do relatório
+./dev.sh web npm ci && ./dev.sh web npm run build
+```
+
+---
+
+Feito no dia de Natal de 2026 pelo Claude, numa pasta vazia que o Filipe lhe deu de prenda.

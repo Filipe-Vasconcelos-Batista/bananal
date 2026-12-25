@@ -34,7 +34,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div><dt>Energia</dt><dd><i :style="{ width: pct(bicho.energy) }" /></dd></div><div><dt>Saúde</dt><dd><i :style="{ width: pct(Math.max(0, bicho.health)) }" /></dd></div>
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
-      <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} refeições, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
+      <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
       <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
       <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
       <h2>Cérebro</h2>

@@ -26,7 +26,9 @@ export function narrate(e: WorldEvent): Entry | null {
   const d = e.data, pick = (...o: string[]): string => o[(Math.imul(e.tick, 2654435761) >>> 0) % o.length]!;
   const entry = (title: string, text: string, weight: 1 | 2 | 3, ref: number | null = null): Entry => ({ tick: e.tick, type: e.type, title, text, weight, ref });
   switch (e.type) {
-    case 'espécie': return entry(String(d.nome), `${d.paiNome
+    case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
+    // O regresso já conta esta história.
+    case 'espécie': if (String(d.nome).endsWith(' redivivus') && !d.paiNome) return null; return entry(String(d.nome), `${d.paiNome
       ? pick(`Um ramo de ${d.paiNome} afastou-se tanto dos seus que já merece nome próprio.`, `Descendem de ${d.paiNome}, mas já não se confundem com eles.`, `Eram ${d.paiNome}. Deixaram de ser.`)
       : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}`, 2, +d.id!);
     case 'extinção': return entry(`Fim de ${d.nome}`, `${pick('Morreu o último.', 'Já não se encontra nenhum.', 'A ilha ficou sem eles.')} Duraram ${years(+d.viveu!)} e chegaram a ser ${d.pico}.`, +d.pico! > 80 ? 3 : 1, +d.id!);
@@ -49,6 +51,7 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'morte': return entry(`Morreu ${d.nome}`, `${d.causa === 'fome' ? 'Foi a fome.' : d.causa === 'velhice' ? 'Morreu de velhice.' : 'Foi caçado.'} Viveu ${years(+d.idade!)} e deixou ${+d.filhos! ? plural(+d.filhos!, 'cria', 'crias') : 'só o nome'}.`, 3);
     case 'dádiva': return entry('Choveram bananas', 'Caíram do céu, já quase maduras. Ninguém na ilha fez perguntas.', 1);
     case 'plantada': return entry('Uma bananeira nova', 'Alguém de fora plantou-a. Dará fruta durante anos.', 1);
+    case 'natal': return entry('Noite de Natal', `${d.nome}, um ${d.especie}, era quem tinha mais fome na ilha. Acordou no meio de doze bananas maduras.`, 2, +d.id!);
     case 'princípio': return entry('No princípio', 'Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.', 3);
     default: return null;
   }

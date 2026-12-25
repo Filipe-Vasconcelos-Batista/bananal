@@ -5,7 +5,7 @@ import Charts from './components/Charts.vue';
 import Chronicle from './components/Chronicle.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
 import { IslandMap } from './map';
-import { bicho, connect, follow, live, notify, send, state, type Look } from './net';
+import { bicho, connect, follow, live, notify, send, state } from './net';
 
 type Tab = 'cronica' | 'especies' | 'numeros' | 'bicho'; type Tool = 'ver' | 'bananas' | 'tree';
 const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'], ['numeros', 'Números'], ['bicho', 'Bicho']];
@@ -19,8 +19,10 @@ onUnmounted(() => { map?.destroy(); ro?.disconnect(); removeEventListener('keydo
 watch(() => state.hello, (h) => {
   if (!h || !canvas.value || map) return;
   map = new IslandMap(canvas.value, h, () => state.status?.light ?? 1);
+  map.season = state.status?.season ?? 0;
   ro = new ResizeObserver(() => map?.resize()); ro.observe(canvas.value);
 });
+watch(() => state.status?.season, (s) => { if (map) map.season = s ?? 0; });
 watch(() => state.followId, (id) => { if (map) map.followId = id; });
 watch(bicho, (b) => { if (map) map.vision = b && !state.lost ? { range: b.range, fov: b.fov } : null; });
 
@@ -28,10 +30,12 @@ const setSpeed = (v: number) => send({ t: 'velocidade', v });
 const toggle = () => { if (speed.value) { resume = speed.value; setSpeed(0); } else setSpeed(resume); };
 function keys(e: KeyboardEvent) {
   if ((e.target as HTMLElement).closest('input, button, a, summary, [role=button]')) return;
-  if (e.key === ' ') { e.preventDefault(); toggle(); } else if (e.key === 'Escape') { follow(0); tool.value = 'ver'; highlight(null); }
+  if (e.key === ' ') { e.preventDefault(); toggle(); } else if (e.key === 'Escape') { follow(0); tool.value = 'ver'; highlight(0); }
 }
 function watchBicho(id: number) { if (!live.cur?.critters.has(id)) { notify('Esse bicho já não está na ilha.'); return; } follow(id); map?.goTo(id); tab.value = 'bicho'; }
-function highlight(s: { id: number; look: Look } | null) { species.value = s?.id ?? 0; if (map) map.highlight = s ? { hue: s.look.hue, near: 0.09 } : null; }
+function highlight(id: number) { species.value = id; }
+// Só se destaca no mapa uma espécie que ainda lá esteja.
+watch([species, tab, () => state.status?.species], () => { if (map) map.highlight = tab.value === 'especies' && state.status?.species.some((s) => s.id === species.value) ? species.value : 0; });
 
 // Rato e toque: arrastar move, dois dedos ou a roda aproximam, clicar usa a ferramenta.
 const ptr = new Map<number, { x: number; y: number }>(); let moved = 0;

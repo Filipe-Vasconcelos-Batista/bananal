@@ -1,16 +1,24 @@
 import { drawCritter, bodyColor } from './draw';
 import { live, type Critter, type Hello } from './net';
 
-const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'];
+const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
+  ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
+  ['#f6d98a', '#c9d062', '#a3c04f', '#79aa45', '#569243'],
+  ['#ecd09a', '#d9b85c', '#bfa84f', '#94994a', '#6c8646'],
+  ['#efe6d0', '#dbe3d2', '#bdd1c0', '#9abaa6', '#7aa18c'],
+];
+/** De 24 de dezembro aos Reis, a ilha enfeita-se. */
+const FESTIVE = (() => { const d = new Date(), m = d.getMonth(), n = d.getDate(); return (m === 11 && n >= 24) || (m === 0 && n <= 6); })();
 const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 export class IslandMap {
   zoom = 1; x = 0; y = 0;
   followId = 0;
-  highlight: { hue: number; near: number } | null = null;
+  highlight = 0;
   vision: { range: number; fov: number } | null = null;
   private g: CanvasRenderingContext2D;
-  private land: HTMLCanvasElement;
+  private lands: (HTMLCanvasElement | undefined)[] = [];
+  season = 0;
   private palm: HTMLCanvasElement;
   private raf = 0;
   private light = 1;
@@ -23,7 +31,6 @@ export class IslandMap {
   constructor(canvas: HTMLCanvasElement, hello: Hello, getLight: () => number) {
     this.canvas = canvas; this.hello = hello; this.getLight = getLight;
     this.g = canvas.getContext('2d')!;
-    this.land = this.paintLand();
     this.palm = this.paintPalm();
     this.resize();
     this.raf = requestAnimationFrame(this.frame);
@@ -51,12 +58,12 @@ export class IslandMap {
     return best;
   }
 
-  private paintLand(): HTMLCanvasElement {
-    const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1;
+  private paintLand(season: number): HTMLCanvasElement {
+    const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1.5;
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
     const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height);
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
-    const sea = SEA_BANDS.map(rgb), land = LAND_BANDS.map(rgb);
+    const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb);
     const sample = (a: Uint8Array, x: number, y: number) => {
       const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
       return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
@@ -81,6 +88,10 @@ export class IslandMap {
       g.strokeStyle = '#8fd07a'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(8, 0); g.lineTo(L * 0.88, 0); g.stroke(); g.restore();
     }
     g.fillStyle = '#ffd23f'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(Math.cos(i * 1.26) * 9, Math.sin(i * 1.26) * 9, 8, 4, i * 1.26, 0, 7); g.fill(); }
+    if (FESTIVE) for (let i = 0; i < 8; i++) {
+      const t = i / 8 * Math.PI * 2 + (i % 2) * 0.16, L = i % 2 ? 50 : 62;
+      g.fillStyle = ['#ff5a4f', '#fff3b0', '#6fd0ff', '#ffb52e'][i % 4]!; g.beginPath(); g.arc(Math.cos(t) * L, Math.sin(t) * L, 6.5, 0, 7); g.fill();
+    }
     return cv;
   }
 
@@ -101,7 +112,7 @@ export class IslandMap {
     const z = this.zoom * d;
     g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
     g.imageSmoothingEnabled = true;
-    g.drawImage(this.land, 0, 0, hello.w, hello.h);
+    g.drawImage(this.lands[this.season] ??= this.paintLand(this.season), 0, 0, hello.w, hello.h);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
@@ -119,7 +130,7 @@ export class IslandMap {
     const simple = z < 0.9;
     for (const c of cur.critters.values()) {
       const p = at(c); if (!seen(p.x, p.y)) continue;
-      const dim = this.highlight && Math.abs(((c.hue - this.highlight.hue + 1.5) % 1) - 0.5) > this.highlight.near;
+      const dim = this.highlight && c.species !== this.highlight;
       if (c.id === this.followId && this.vision) {
         g.fillStyle = 'rgba(255,253,245,.2)'; g.beginPath(); g.moveTo(p.x, p.y); g.arc(p.x, p.y, this.vision.range, p.a - this.vision.fov, p.a + this.vision.fov); g.closePath(); g.fill();
       }
@@ -127,6 +138,10 @@ export class IslandMap {
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       g.rotate(p.a); g.globalAlpha = dim ? 0.18 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
       drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple);
+      if (FESTIVE && c.named) {
+        const r = c.r; g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(r * 0.25, -r * 0.62); g.lineTo(r * 0.25, r * 0.62); g.lineTo(-r * 1.05, r * 0.25); g.closePath(); g.fill();
+        g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();
+      }
       g.restore();
     }
     g.globalAlpha = 1;

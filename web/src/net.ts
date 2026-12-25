@@ -11,7 +11,7 @@ export interface Bicho {
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; genome: string }
 export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number }
-export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; glow: number }
+export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; glow: number; species: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
 
 export const state = reactive({
@@ -24,12 +24,12 @@ export const live = { prev: null as Frame | null, cur: null as Frame | null, tre
 function decode(buf: ArrayBuffer): Frame {
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
   let o = 12;
-  for (let i = 0; i < n; i++, o += 16) {
+  for (let i = 0; i < n; i++, o += 20) {
     const f = v.getUint8(o + 15), id = v.getUint32(o, true);
     critters.set(id, {
       id, x: v.getUint16(o + 4, true) / 20, y: v.getUint16(o + 6, true) / 20, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
       hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
-      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), glow: (f >> 4) / 15,
+      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), glow: (f >> 4) / 15, species: v.getUint32(o + 16, true),
     });
   }
   const food = new Float32Array(nf * 4);

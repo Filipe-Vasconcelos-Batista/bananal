@@ -93,8 +93,12 @@ function handle(c: Client, m: Record<string, unknown>): void {
     const name = m.name.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 24);
     if (name) cmd = { type: 'name', id: m.id as number, name };
   }
+  if (m.t === 'revive' && Number.isInteger(m.id)) {
+    const s = store.speciesById(m.id as number);
+    if (s && s.died !== null) cmd = { type: 'revive', id: s.id, name: s.name, genome: s.genome };
+  }
   if (!cmd) return;
-  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : 'Esse bicho já não está na ilha.' });
+  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : 'Esse bicho já não está na ilha.' });
   drain();
 }
 const status = () => {
@@ -102,7 +106,7 @@ const status = () => {
   return {
     t: 'estado', tick: world.tick, date: dateOf(world.tick), season: world.season, light: world.light, weather: world.weather, speed,
     pop: world.creatures.length, gen: world.maxGen, born: world.everBorn, trees: world.trees.length, tps: Math.round(tps),
-    species: top.map((s) => ({ id: s.id, name: s.name, count: s.count, hue: s.founder[G.hue], size: s.founder[G.size], diet: s.founder[G.diet], aqua: s.founder[G.aqua], pattern: s.founder[G.pattern] })),
+    species: top.map((s) => ({ id: s.id, name: s.name, count: s.count, ...world.portrait(s.id) })),
     speciesTotal: [...world.species.values()].filter((s) => s.recognised).length,
   };
 };

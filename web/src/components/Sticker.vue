@@ -13,6 +13,6 @@ function paint() {
   g.fillStyle = '#fffdf5'; g.beginPath(); g.ellipse(0, 0, w * 0.4, h * 0.375, 0, 0, 7); g.fill();
   g.translate(w * 0.04, 0); drawCritter(g, p.look, w * (0.13 + p.look.size * 0.07), 0.6);
 }
-onMounted(paint); watch(() => [p.look.hue, p.look.size, p.size], paint);
+onMounted(paint); watch(() => [p.look.hue, p.look.size, p.look.pattern, p.look.diet, p.look.aqua, p.size].map((v) => (v ?? 0).toFixed(2)).join(), paint);
 </script>
 <template><canvas ref="cv" class="sticker" aria-hidden="true" /></template>

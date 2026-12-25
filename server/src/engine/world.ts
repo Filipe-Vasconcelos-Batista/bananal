@@ -30,7 +30,8 @@ export interface WorldEvent { tick: number; type: string; data: Record<string, s
 export type Command =
   | { type: 'bananas'; x: number; y: number }
   | { type: 'tree'; x: number; y: number }
-  | { type: 'name'; id: number; name: string };
+  | { type: 'name'; id: number; name: string }
+  | { type: 'revive'; id: number; name: string; genome: string };
 
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
@@ -321,6 +322,7 @@ export class World {
   step(): void {
     this.tick++;
     if (this.tick % SEASON === 0) this.turnSeason();
+    if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
     if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
@@ -413,6 +415,15 @@ export class World {
     }
   }
 
+  /** Uma vez por ano, no meio do inverno, quem tem mais fome acorda rodeado de bananas maduras. */
+  private christmas(): void {
+    let c: Creature | null = null;
+    for (const o of this.creatures) if (!c || o.energy / o.emax < c.energy / c.emax) c = o;
+    if (!c) return;
+    for (let i = 0; i < 12; i++) this.addFood(BANANA, c.x + Math.cos(i / 12 * 6.2832) * 24, c.y + Math.sin(i / 12 * 6.2832) * 24, 0, this.tick - RIPE_AT);
+    this.emit('natal', { id: c.id, nome: c.name ?? personName(c.id), especie: this.species.get(c.species)!.name });
+  }
+
   private turnSeason(): void {
     const s = this.season;
     if (s === 0) {
@@ -457,11 +468,34 @@ export class World {
       if (ok) this.emit('plantada', {});
       return ok;
     }
+    if (cmd.type === 'revive') return this.revive(cmd.id, cmd.name, decodeGenome(cmd.genome));
     const c = this.byId.get(cmd.id);
     if (!c) return false;
     c.name = cmd.name;
     this.emit('batismo', { id: c.id, nome: cmd.name, especie: this.species.get(c.species)!.name });
     return true;
+  }
+
+  /** Devolve à ilha doze exemplares iguais ao fundador de uma espécie extinta. */
+  private revive(id: number, name: string, genome: Genome): boolean {
+    if (this.creatures.length + RECOGNISED_AT > MAX_CREATURES) return false;
+    const water = genome[G.aqua]! > 0.6 && this.terrain.shallow.length > 0;
+    const t = this.rng.pick(water ? this.terrain.shallow : this.terrain.land), x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE;
+    const first = this.spawn(genome.slice(), x, y, null, 90), s = this.species.get(first.species)!;
+    s.name = `${name.split(' ')[0]} redivivus`; s.parent = s.root = id;
+    for (let i = 1; i < RECOGNISED_AT; i++) this.spawn(genome.slice(), x + this.rng.range(-50, 50), y + this.rng.range(-50, 50), first, 90);
+    this.emit('regresso', { id: s.id, nome: s.name, antiga: name });
+    return true;
+  }
+  /** Aspeto médio dos membros vivos: a espécie muda, e o seu retrato também. */
+  portrait(id: number): { hue: number; size: number; diet: number; aqua: number; pattern: number } {
+    let n = 0, sx = 0, sy = 0, size = 0, diet = 0, aqua = 0, pattern = 0;
+    for (const c of this.creatures) if (c.species === id) {
+      const g = c.genome, a = g[G.hue]! * 2 * Math.PI; n++;
+      sx += Math.cos(a); sy += Math.sin(a); size += g[G.size]!; diet += g[G.diet]!; aqua += g[G.aqua]!; pattern += g[G.pattern]!;
+    }
+    n ||= 1;
+    return { hue: (Math.atan2(sy, sx) / (2 * Math.PI) + 1) % 1, size: size / n, diet: diet / n, aqua: aqua / n, pattern: pattern / n };
   }
 
   // ---------- guardar e recuperar ----------

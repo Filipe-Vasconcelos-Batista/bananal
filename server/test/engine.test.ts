@@ -47,6 +47,16 @@ test('genomas: codificação, mutação e distância', () => {
   assert.ok(distance(g, randomGenome(rng)) > 1);
   assert.throws(() => decodeGenome('AAAA'));
 });
+test('uma espécie extinta pode voltar, com ligação à original', () => {
+  const w = run(new World(9), 500), g = randomGenome(new Rng(5)), n = w.creatures.length;
+  assert.ok(w.apply({ type: 'revive', id: 77, name: 'Musa perdida', genome: encodeGenome(g) }));
+  assert.equal(w.creatures.length, n + 12);
+  const s = [...w.species.values()].find((x) => x.name === 'Musa redivivus')!;
+  assert.ok(s.recognised && s.count === 12 && s.root === 77);
+  assert.deepEqual(w.events.map((e) => e.type), ['espécie', 'regresso']);
+  assert.equal(w.events[0]!.data.pai, 77);
+  assert.ok(Math.abs(w.portrait(s.id).size - g[0]!) < 1e-5);
+});
 test('os comandos do visitante', () => {
   const w = run(new World(9), 500), food = w.nf, id = w.creatures[0]!.id;
   w.apply({ type: 'bananas', x: 1200, y: 700 });

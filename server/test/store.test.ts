@@ -22,7 +22,7 @@ test('todos os acontecimentos reais têm texto completo', () => {
     }
     w.events.length = 0;
   }
-  for (const t of ['espécie', 'extinção', 'ano']) assert.ok(seen.has(t), `nunca aconteceu: ${t}`);
+  for (const t of ['espécie', 'extinção', 'ano', 'natal']) assert.ok(seen.has(t), `nunca aconteceu: ${t}`);
 });
 test('a base recupera o último instante e esquece o que veio depois', () => {
   const s = new Store(':memory:'), w = new World(4);
@@ -36,5 +36,5 @@ test('o fotograma tem o tamanho anunciado', () => {
   const w = new World(4);
   for (let i = 0; i < 1000; i++) w.step();
   const f = encodeFrame(w);
-  assert.equal(f.length, 12 + f.readUInt16LE(8) * 16 + f.readUInt16LE(10) * 6);
+  assert.equal(f.length, 12 + f.readUInt16LE(8) * 20 + f.readUInt16LE(10) * 6);
 });
