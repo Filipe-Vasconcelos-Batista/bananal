@@ -23,7 +23,7 @@ export function encodeFrame(w: World): Buffer {
     b.writeUInt32LE(c.id, o); b.writeUInt16LE(Math.round(c.x * 20), o + 4); b.writeUInt16LE(Math.round(c.y * 20), o + 6);
     b[o + 8] = byte((a - Math.floor(a)) * 255); b[o + 9] = byte(c.r * 10); b[o + 10] = byte(g[G.hue]! * 255); b[o + 11] = byte(g[G.pattern]! * 255);
     b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
-    b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
+    b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
     b.writeUInt32LE(c.species, o + 16);
     o += 20;
   }

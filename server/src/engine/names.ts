@@ -22,3 +22,7 @@ export function epithet(g: Genome, rng: Rng): string {
 }
 
 export const personName = (id: number): string => PEOPLE[(Math.imul(id, 2654435761) >>> 0) % PEOPLE.length]!;
+
+const COLOURS: [number, string][] = [[15, 'vermelha'], [45, 'laranja'], [70, 'amarela'], [160, 'verde'], [195, 'turquesa'], [255, 'azul'], [290, 'roxa'], [345, 'rosa'], [361, 'vermelha']];
+/** O nome da cor de um gene, para se poder escrever numa frase. */
+export const colourName = (hue: number): string => COLOURS.find(([to]) => hue * 360 < to)![1];
