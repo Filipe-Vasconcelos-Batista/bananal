@@ -17,6 +17,7 @@ import { encodeFilm, encodeFrame, GRAIN } from './frame.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
 import { measure, river } from './river.ts';
+import { sidesOf } from './sides.ts';
 import { skill } from './skill.ts';
 import { STAT_EVERY, Store } from './store.ts';
 
@@ -140,7 +141,7 @@ function join_(ws: WebSocket): void {
   if (match) send(c, match);
 }
 const hello = () => ({
-    t: 'ola', ilha: islands.current, grain: GRAIN, isles: world.isles, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, breath: world.breath, climate: !!world.climate, rain: !!world.rain, flora: world.flora, tipos: world.flora && world.floraVersion === 2, sea: world.tide && world.sea, tide: world.tide && { top: world.tide.top, period: world.tide.period }, inputs: world.breath ? INPUTS.map((n) => n === 'bicho: brilho' ? 'cansaço' : n) : INPUTS, outputs: OUTPUTS,
+    t: 'ola', ilha: islands.current, grain: GRAIN, isles: world.isles, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, breath: world.breath, climate: !!world.climate, rain: !!world.rain, flora: world.flora, tipos: world.flora && world.floraVersion === 2, sea: world.tide && world.sea, tide: world.tide && { top: world.tide.top, period: world.tide.period, split: world.tide.split }, inputs: world.breath ? INPUTS.map((n) => n === 'bicho: brilho' ? 'cansaço' : n) : INPUTS, outputs: OUTPUTS,
     elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
@@ -253,7 +254,7 @@ const timer = setInterval(() => {
     store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), polpa, casca, raiz,
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), polpa, casca, raiz, ...sidesOf(world),
     });
   }
   loops++;

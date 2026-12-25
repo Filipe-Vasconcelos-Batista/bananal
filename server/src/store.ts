@@ -4,11 +4,15 @@ import type { Entry } from './chronicle.ts';
 import { DAY, YEAR } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
 import { strideOf, type Flow } from './river.ts';
+import type { Sides } from './sides.ts';
 
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; genome: string }
-export interface StatRow { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null }
+export interface StatRow extends Sides { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null }
 
 export const STAT_EVERY = DAY / 2;
+/** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste'] as const;
+const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */
 export class Store {
@@ -25,9 +29,8 @@ export class Store {
       CREATE TABLE IF NOT EXISTS river(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
-    // Ilhas criadas antes destas medidas ganham as colunas, vazias no passado.
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
-    for (const c of ['skill', 'polpa', 'casca', 'raiz']) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
+    for (const c of LATER) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
     // O Natal vem todos os anos e chegou a encher um terço das notícias importantes: passou a notícia pequena.
     this.db.exec("UPDATE entries SET weight = 1 WHERE type = 'natal' AND weight > 1");
   }
@@ -69,7 +72,7 @@ export class Store {
   }
   private statCount = 0;
   stat(s: StatRow): void {
-    this.db.prepare('INSERT OR REPLACE INTO stats(tick,pop,species,carn,swim,food,trees,gen,skill,polpa,casca,raiz) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').run(s.tick, s.pop, s.species, s.carn, s.swim, s.food, s.trees, s.gen, s.skill, s.polpa, s.casca, s.raiz);
+    this.db.prepare(`INSERT OR REPLACE INTO stats(${COLUMNS.join()}) VALUES(${COLUMNS.map(() => '?').join()})`).run(...COLUMNS.map((c) => s[c]));
     // O passado distante fica com menos pormenor, para o histórico não crescer sem fim.
     if (++this.statCount % 500 === 0) for (const [age, keep] of [[2000, 8], [40000, 64]] as const) {
       this.db.prepare('DELETE FROM stats WHERE tick < ? AND CAST(tick / ? AS INTEGER) % ? != 0').run(s.tick - age * STAT_EVERY, STAT_EVERY, keep);
@@ -156,7 +159,7 @@ export class Store {
     if (a === null) return [];
     const step = Math.max(STAT_EVERY, Math.ceil((b - a) / points));
     // Com MAX(), o SQLite devolve as outras colunas da mesma linha.
-    return this.db.prepare('SELECT MAX(tick) tick, pop, species, carn, swim, food, trees, gen, skill, polpa, casca, raiz FROM stats GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, step) as never;
+    return this.db.prepare(`SELECT MAX(tick) tick, ${COLUMNS.slice(1).join()} FROM stats GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick`).all(b, step) as never;
   }
   close(): void { this.db.close(); }
 }

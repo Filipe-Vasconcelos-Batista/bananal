@@ -1,58 +1,59 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
-import { api, type Stat } from '../net';
-const YEAR = 14400, W = 340, H = 84;
+import { shown, when, YEAR, type Key, type Line } from '../chart';
+import { api, state, type Stat } from '../net';
+import { parted } from '../tide';
+import Chart from './Chart.vue';
 const rows = ref<Stat[]>([]), hover = ref<number | null>(null), failed = ref(false);
-const SERIES = [['pop', 'Habitantes'], ['skill', 'Sabem ir buscar comida (%)'], ['carn', 'Comem carne'], ['swim', 'Bons nadadores'], ['species', 'Espécies'], ['trees', 'Bananeiras']] as const;
-const GENES = [['polpa', 'Polpa', 'pouca', 'muita'], ['casca', 'Casca', 'fina', 'grossa'], ['raiz', 'Raiz', 'curta', 'funda']] as const;
 let timer = 0;
 const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r; failed.value = false; } catch { failed.value = true; } };
 onMounted(() => { void load(); timer = window.setInterval(load, 6000); });
 onUnmounted(() => clearInterval(timer));
-const span = computed(() => { const a = rows.value[0]?.tick ?? 0; return { a, d: Math.max(1, (rows.value.at(-1)?.tick ?? 1) - a) }; });
-const x = (i: number) => (rows.value[i]!.tick - span.value.a) / span.value.d * W;
-const charts = computed(() => SERIES.map(([key, label]) => {
-  const v = rows.value.map((r) => r[key]), max = key === 'skill' ? 100 : Math.max(4, ...v.map((n) => n ?? 0)), y = (n: number) => H - 2 - n / max * (H - 10);
-  return { key, label, max, y, line: v.map((n, i) => n === null ? '' : `${i && v[i - 1] !== null ? 'L' : 'M'}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join('') };
-}));
-/** Os três genes das bananeiras, na mesma escala; só existe se a ilha tiver medidas deles. */
-const grove = computed(() => rows.value.filter((r) => r.polpa !== null).length < 3 ? null : GENES.map(([key, label, low, high]) => ({ key, label, low, high,
-  line: rows.value.map((r, i) => { const n = r[key]; return n === null ? '' : `${i && rows.value[i - 1]![key] !== null ? 'L' : 'M'}${x(i).toFixed(1)} ${(H - 2 - n / 100 * (H - 10)).toFixed(1)}`; }).join('') })));
+
+interface Plot { title: string; lines: Line[]; top?: number; /** o que se vê e o que não se pode concluir */ note: string }
+const one = (key: Key, title: string, note: string, top?: number): Plot => ({ title, lines: [{ key, label: title }], note, top });
+/** Só os gráficos do que esta ilha tem, e só depois de haver medidas que cheguem para uma linha. */
+const plots = computed<Plot[]>(() => {
+  const h = state.hello, cold = !!h?.climate, sea = !!h?.tide && h.tide.split !== null, all: Plot[] = [
+    one('pop', 'Habitantes', 'Todos os bichos vivos. Uma subida não diz porquê: tanto pode ser mais comida como menos caçadores.'),
+    { title: 'Quanto os separa viver em lados opostos', top: 100, lines: [...(cold ? [{ key: 'lados', label: 'metades', hint: 'oeste e leste' } as const] : []), ...(sea ? [{ key: 'pedacos', label: 'pedaços', hint: 'as terras que o mar separa' } as const] : [])],
+      note: `Em cada 100 partes da diferença genética entre bichos de terra, as que só existem por viverem em lados opostos. Não prova que cada lado se adaptou${sea ? ', nem que a causa seja o mar' : ''}: o acaso também afasta quem não se cruza. Em branco, faltavam bichos de um lado.` },
+    { title: 'Tamanho dos bichos de terra', top: 100, lines: cold ? [{ key: 'tamOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'tamLeste', label: 'leste', hint: 'metade quente' }] : [],
+      note: 'A média de cada metade da ilha. No frio um corpo grande sai mais barato, mas uma diferença aqui não prova que foi do clima: às vezes a sorte faz o mesmo.' },
+    one('skill', 'Sabem ir buscar comida (%)', 'Com comida à vista, quantos chegam lá. Cérebros ao acaso: cerca de 10. Não diz se são espertos no resto.', 100),
+    one('carn', 'Comem carne', 'Bichos com corpo para comer carne. Não diz quantos caçam: alguns vivem do que os outros deixam.'),
+    one('swim', 'Bons nadadores', 'Bichos com corpo para nadar. Não diz quantos estão agora na água.'),
+    one('species', 'Espécies', 'As que têm nome na crónica. Uma descida pode ser só haver menos bichos, e não menos variedade entre eles.'),
+    one('trees', 'Bananeiras', 'Árvores de pé. Não diz quanta fruta há: isso também depende da estação e do tempo que faz.'),
+    { title: 'Genes das bananeiras', top: 100, lines: [{ key: 'polpa', label: 'polpa', hint: 'pouca → muita' }, { key: 'casca', label: 'casca', hint: 'fina → grossa' }, { key: 'raiz', label: 'raiz', hint: 'curta → funda' }],
+      note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
+    { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: 'leste', hint: 'metade quente' }] : [],
+      note: 'A temperatura de que gostam, em média, as árvores de cada metade: 0 é o frio e 100 o calor. Linhas afastadas não querem dizer que haja dois tipos de árvore: pode haver de tudo entre elas.' },
+  ];
+  return all.filter((p) => rows.value.filter((r) => p.lines.some((l) => r[l.key] !== null)).length >= 3);
+});
 const at = computed(() => rows.value[hover.value ?? rows.value.length - 1]);
-const when = (t: number) => `ano ${(t / YEAR + 1).toFixed(1).replace('.', ',')}`;
-function move(e: PointerEvent) { const b = (e.currentTarget as Element).getBoundingClientRect(); const t = span.value.a + (e.clientX - b.left) / b.width * span.value.d; let best = 0; rows.value.forEach((r, i) => { if (Math.abs(r.tick - t) < Math.abs(rows.value[best]!.tick - t)) best = i; }); hover.value = best; }
-function key(e: KeyboardEvent) { const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d) return; e.preventDefault(); hover.value = Math.max(0, Math.min(rows.value.length - 1, (hover.value ?? rows.value.length - 1) + d)); }
+/** Os anos em que o mar teve a terra partida, no tempo que os gráficos mostram. */
+const bands = computed(() => rows.value.length ? parted(state.hello?.tide ?? null, rows.value[0]!.tick, rows.value.at(-1)!.tick) : []);
+const cut = (tick: number) => bands.value.some(([a, b]) => tick >= a && tick < b || tick === b && b === rows.value.at(-1)!.tick && parted(state.hello!.tide, b, b + 1).length > 0);
+const last = computed(() => {
+  const b = bands.value.at(-1); if (!b) return ''; const year = (t: number) => Math.floor(t / YEAR) + 1, now = cut(rows.value.at(-1)!.tick);
+  return now ? `Está partida desde o ano ${year(b[0])}.` : `${bands.value.length > 1 ? 'A última vez foi' : 'Foi'} do ano ${year(b[0])} ao ${year(b[1])}.`;
+});
+const columns = computed(() => plots.value.flatMap((p) => p.lines.map((l) => ({ key: l.key, name: p.lines.length > 1 ? `${p.title}: ${l.label}` : p.title }))));
 </script>
 <template>
   <section aria-label="Números da ilha">
     <p v-if="failed" class="quiet">Não consegui ler o histórico. Volto a tentar daqui a nada.</p>
     <p v-else-if="rows.length < 3" class="quiet">Ainda não há história suficiente para um gráfico.</p>
     <template v-else>
-      <p class="quiet">{{ hover === null ? 'Agora' : when(at!.tick) }}<span v-if="hover === null">, {{ when(at!.tick) }}</span></p>
-      <figure v-for="c in charts" :key="c.key" class="chart">
-        <figcaption><span>{{ c.label }}</span><strong>{{ at![c.key] ?? 'sem dados' }}</strong></figcaption>
-        <svg :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" role="img" tabindex="0" :aria-label="`${c.label}: ${at![c.key]}, máximo ${c.max}`" @pointermove="move" @pointerleave="hover = null" @keydown="key" @blur="hover = null">
-          <line x1="0" :x2="W" :y1="H - 2" :y2="H - 2" class="axis" /><line x1="0" :x2="W" :y1="c.y(c.max)" :y2="c.y(c.max)" class="grid" />
-          <path :d="c.line" class="line" />
-          <line v-if="hover !== null" :x1="x(hover)" :x2="x(hover)" y1="0" :y2="H" class="cross" />
-        </svg>
-        <div class="scale"><span>{{ when(rows[0]!.tick) }}</span><span>{{ c.key === 'skill' ? 'topo: 100' : `máx. ${c.max}` }}</span></div>
-        <p v-if="c.key === 'skill'" class="quiet">Com comida à vista, quantos chegam lá. Cérebros ao acaso: cerca de 10.</p>
-      </figure>
-      <figure v-if="grove" class="chart grove">
-        <figcaption><span>Genes das bananeiras</span></figcaption>
-        <ul><li v-for="c in grove" :key="c.key" :class="c.key"><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M0 4H24" class="line" /></svg><span>{{ c.label }}<small>{{ c.low }} → {{ c.high }}</small></span><strong>{{ at![c.key] ?? '–' }}</strong></li></ul>
-        <svg class="plot" :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" role="img" tabindex="0" :aria-label="`Genes das bananeiras, de 0 a 100: ${grove.map((c) => `${c.label} ${at![c.key] ?? 'sem dados'}`).join(', ')}`" @pointermove="move" @pointerleave="hover = null" @keydown="key" @blur="hover = null">
-          <line x1="0" :x2="W" :y1="H - 2" :y2="H - 2" class="axis" /><line x1="0" :x2="W" y1="8" y2="8" class="grid" /><line x1="0" :x2="W" :y1="(H + 6) / 2" :y2="(H + 6) / 2" class="grid" />
-          <path v-for="c in grove" :key="c.key" :d="c.line" class="line" :class="c.key" />
-          <line v-if="hover !== null" :x1="x(hover)" :x2="x(hover)" y1="0" :y2="H" class="cross" />
-        </svg>
-        <div class="scale"><span>{{ when(rows[0]!.tick) }}</span><span>topo: 100</span></div>
-        <p class="quiet">Médias de todas as árvores, de 0 a 100. Com 50, a bananeira é a de sempre.</p>
-      </figure>
+      <p class="quiet">{{ hover === null ? 'Agora, ' : '' }}{{ when(at!.tick) }}{{ cut(at!.tick) ? ', com a terra partida' : '' }}</p>
+      <p v-if="bands.length" class="band-key"><svg viewBox="0 0 28 20" aria-hidden="true" class="band"><rect x="1" width="26" height="20" /><line x1="1" x2="1" y2="20" /><line x1="27" x2="27" y2="20" /></svg><span>As faixas claras são os anos em que o mar teve a terra partida em duas. {{ last }}</span></p>
+      <p v-else-if="state.hello?.tide && state.hello.tide.split !== null" class="quiet">Nestes anos o mar ainda não partiu a terra.</p>
+      <Chart v-for="p in plots" :key="p.title" v-bind="p" :rows="rows" :hover="hover" :bands="bands" @hover="hover = $event" />
       <details><summary>Ver em tabela</summary>
-        <div class="scroll"><table><thead><tr><th>Quando</th><th v-for="s in SERIES" :key="s[0]">{{ s[1] }}</th><template v-if="grove"><th v-for="s in GENES" :key="s[0]">{{ s[1] }}</th></template></tr></thead>
-          <tbody><tr v-for="r in rows.filter((_, i) => i % Math.ceil(rows.length / 40) === 0)" :key="r.tick"><td>{{ when(r.tick) }}</td><td v-for="s in SERIES" :key="s[0]">{{ r[s[0]] ?? '' }}</td><template v-if="grove"><td v-for="s in GENES" :key="s[0]">{{ r[s[0]] ?? '' }}</td></template></tr></tbody></table></div>
+        <div class="scroll"><table><thead><tr><th>Quando</th><th v-if="bands.length">Terra partida</th><th v-for="c in columns" :key="c.key">{{ c.name }}</th></tr></thead>
+          <tbody><tr v-for="r in rows.filter((_, i) => i % Math.ceil(rows.length / 40) === 0)" :key="r.tick"><td>{{ when(r.tick) }}</td><td v-if="bands.length">{{ cut(r.tick) ? 'sim' : 'não' }}</td><td v-for="c in columns" :key="c.key">{{ shown(r[c.key], '') }}</td></tr></tbody></table></div>
       </details>
     </template>
   </section>

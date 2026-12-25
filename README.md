@@ -56,7 +56,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
-- **Ver os números**: habitantes, os que comem carne, nadadores, espécies e bananeiras ao longo do tempo.
+- **Ver os números**: habitantes, os que comem carne, nadadores, espécies e bananeiras ao longo do tempo. Nas ilhas que os têm, também quanto diferem os dois lados, o tamanho dos bichos e o clima das árvores a oeste e a leste, e em faixas claras os anos em que o mar teve a terra partida. Cada gráfico diz o que não se pode concluir dele.
 
 ### Interferir e guardar
 
@@ -158,6 +158,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 
 **O antepassado de todos.** Cada bicho sabe de que linhagem vem. Quando todos os vivos descendem em linha direta do mesmo, a crónica diz quem foi e há quanto tempo viveu, e a contagem recomeça. É a mesma ideia da «Eva mitocondrial» dos humanos.
+
+**O que se mede dos dois lados.** O painel Números usa o mesmo código das experiências (`server/src/sides.ts`): a parte da diferença genética entre bichos de terra que só existe por viverem em lados opostos. Com clima, os lados são as metades oeste e leste; com mar, os dois pedaços de terra que ele separa. Se houver menos de oito bichos de um lado, a medida fica em branco. Mede-se uma vez por estação, com um dado à parte, e por isso não muda a história da ilha. Cada medida demora cerca de 4 milésimos de segundo, 0,2% do tempo que a ilha leva a viver essa estação. Uma ilha antiga começa a medir quando a abres, e o passado fica em branco. As faixas do mar não se guardam: calculam-se, e por isso também aparecem nos anos antigos.
 
 ## Porquê estas escolhas
 
