@@ -214,6 +214,33 @@ O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca v
 
 Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Isto não mostra que viajar conte, nem que não conte: com estes números não sei. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
 
+## Porque é que as ilhas velhas param?
+
+**Travam a própria evolução.** Cada bicho tem um gene que diz quanto mudam as crias. Olhei para o fundador de cada espécie com nome, em cinco ilhas que estavam a correr. Entre parênteses, quantas espécies nasceram nesses vinte anos:
+
+| Gene da mutação, de 0 a 1 | natal-2026 | dois-mundos | mares | jardim |
+|---|---|---|---|---|
+| Anos 1 a 20 | 0,53 (38) | 0,50 (26) | 0,72 (98) | 0,53 (50) |
+| Anos 41 a 60 | 0,20 (10) | 0,41 (19) | 0,72 (114) | 0,55 (32) |
+| Anos 81 a 100 | 0,20 (8) | 0,27 (16) | 0,38 (37) | 0,83 (117) |
+| Anos 121 a 140 | 0,11 (7) | 0,12 (12) | 0,27 (14) | |
+| Anos 221 a 240 | 0,07 (6) | 0,10 (12) | | |
+
+Nas três mais velhas o gene desceu e nasceram menos espécies. No jardim subiu, e nasceram mais. A quinta, um mundo grande com 29 anos, ainda não tem passado que chegue: 0,64 e depois 0,58. Isto é só olhar para ilhas diferentes entre si, e uma espécie é um grupo que se afastou nos genes: é natural que com menos mutação nasçam menos.
+
+Para saber se a descida é coisa do acaso, soltei o travão. Peguei na natal-2026 no ano 238, pus esse gene a 0,5 em todos os bichos e deixei correr cinco futuros diferentes, ao lado de cinco sem mexer em nada ([critério](experiencias/2026-12-25-travao.md)).
+
+| Média de cinco futuros, 25 anos | Solta | Sem mexer |
+|---|---|---|
+| Gene da mutação no princípio | 0,50 | 0,07 |
+| Gene da mutação no fim | **0,29** (0,05) | 0,06 (0,00) |
+| Espécies novas por cinco anos, do princípio para o fim | 13, 9, 7, 8, 6 | 5, 4, 5, 3, 3 |
+| Chegam à comida que veem, no fim | 97% | 100% |
+
+**A ilha volta a travar? Sim.** Desceu nos cinco futuros, a 4,5 erros-padrão. **A novidade dura? Não sei.** Do ano 11 em diante nasceram mais 9,6 espécies na solta, mas a 1,8 erros-padrão, e metade da conta vem de um só futuro. Tudo isto vale para esta ilha, porque são futuros da mesma.
+
+A minha leitura, que esta experiência não prova: quando quase todos já vivem bem, uma cria diferente sai quase sempre pior, e ficam as famílias que menos mudam. O que falta a uma ilha velha não seria tempo nem mutação, seria um mundo que mudasse.
+
 ## Porque é que quem chega de jangada não fica?
 
 Entre os anos 119 e 123 da ilha viva, o mar trouxe quatro jangadas com bichos de terra, e nenhuma pegou. Suspeitei dos caçadores. Numa cópia da ilha do ano 133 repeti a chegada dez vezes, com sorte diferente, em dois mundos: tal como estava, e sem os caçadores desse dia. Nos dois tirei antes os poucos bichos de terra que lá viviam, para só contar os que chegam. Critério fixado antes: descendentes vivos ao fim de um ano, com mais de 2,3 erros-padrão entre os dois mundos, e a maior parte das mortes por dentada.
@@ -438,6 +465,7 @@ O que isto **não** mostra: que a chita e o caçador por exaustão não possam a
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
+./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
