@@ -40,7 +40,7 @@ export function lasting(ticks: number, digits = false): string {
 
 /** O nome e a conta da espécie da frente, como o cronista os escreveu no balanço do ano. */
 export function leaderIn(text: string): { name: string; count: number } | null {
-  const m = /Os mais numerosos são os (.+?), (\d+) ao todo/.exec(text) ?? /mais numeroso do que os (.+?), que são (\d+)/.exec(text) ?? /À frente vão os (.+?), com (\d+)\./.exec(text);
+  const m = /Os mais numerosos são os (.+?), (\d+) ao todo/.exec(text) ?? /mais numeroso do que os (.+?), que são (\d+)/.exec(text) ?? /À frente vão os (.+?), com (\d+)\./.exec(text) ?? /Só têm nome os (.+?), que são (\d+)\./.exec(text);
   return m ? { name: m[1]!, count: +m[2]! } : null;
 }
 export const totalIn = (text: string): number | null => { const m = /(\d+) habitantes?\b/.exec(text); return m ? +m[1]! : null; };

@@ -46,6 +46,19 @@ A diferença entre as duas linhas é de **+0,12** (erro-padrão 0,02, quase seis
 
 **E o clima aumenta a vantagem de jogar em casa?** Fica por dizer. Com parede e clima a vantagem foi de 21 pontos, em vez de 11, mas a diferença ficou a 2,28 erros-padrão e o limite escrito antes era 2,3. Falhou por muito pouco, e falhou.
 
+## Se um corpo grande pagar o seu peso, ainda há gigantes?
+
+**Há menos, mas não acabam.** Nas contas de sempre, com o resto do corpo a meio, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno, e ainda é um pouco mais rápido. Com a regra do peso, quem passa do tamanho médio gasta como na natureza e fica mais lento. Dez ilhas, 30 anos, com e sem a regra ([critério](experiencias/2026-12-25-peso.md)).
+
+| Anos 21 a 30 | Com peso | Sem peso | Diferença (erro-padrão) |
+|---|---|---|---|
+| Bichos com tamanho acima de 0,8 | 12% | 31% | **−19 pontos** (7) |
+| Tempo com caçadores, nadadores e terrestres | 74% | 60% | +14 pontos (15) |
+
+**Há menos gigantes? Sim**, a 2,9 erros-padrão. Mas em duas das dez ilhas ainda eram mais de um terço dos bichos: continuam a morder com mais força e a aguentar mais tempo sem comer.
+
+**A ilha perde equilíbrio? Não sei.** Não se viu que perca, mas a diferença entre ilhas é grande demais para o garantir.
+
 ## Uma catástrofe abre espaço a algo novo?
 
 Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 10: nada acontece, morrem nove em cada dez ao acaso, ou desaparece só a espécie mais numerosa. Doze ilhas (sementes 441 a 452), critério fixado antes de correr: cinco anos depois, que parte dos vivos é de espécies que não existiam no dia do corte?
@@ -253,6 +266,22 @@ A minha leitura, que esta experiência não prova: quando quase todos já vivem 
 O gene desceu nas duas, e a diferença, se existir, vai ao contrário do que eu pensava. Com estes números, um ganho maior do que 0,06 por causa das eras é pouco provável nestes 30 anos. Quanto às espécies, a conta varia tanto de ilha para ilha que não exclui quase nada.
 
 Isto não explica porque é que as ilhas travam. Só tira força à minha explicação, pelo menos para eras como estas. O mesmo gene governa o corpo e o cérebro, e uma ideia que fica por testar é ser o cérebro a puxá-lo para baixo: o clima pede corpos novos, mas uma cria com o cérebro trocado deixa de saber comer.
+
+## Quem trava a ilha, o corpo ou o cérebro?
+
+**O cérebro, sozinho, chega para a travar. Que o corpo não trave, não sei.** Um só gene diz quanto mudam as crias no corpo e no cérebro. Separei-os: em duas ilhas velhas pus o gene a 0,5 em todos e deixei-o mandar só no corpo, só no cérebro ou em nada. O resto mudava sempre como se ele valesse 0,5. Cinco futuros de 25 anos para cada caso ([critério](experiencias/2026-12-25-cerebro.md)).
+
+| Gene ao fim de 25 anos (erro-padrão) | natal-2026 | dois-mundos |
+|---|---|---|
+| Só manda no cérebro | **0,19** (0,05) | **0,24** (0,05) |
+| Só manda no corpo | 0,48 (0,04) | 0,39 (0,08) |
+| Não manda em nada | 0,47 (0,03) | 0,49 (0,02) |
+
+**Cada parte, sozinha, trava?** O cérebro sim, nas duas ilhas, a 5,1 e 4,3 erros-padrão do acaso. O corpo não se viu que travasse em nenhuma.
+
+**É o cérebro mais do que o corpo?** Pelo critério, não sei. Tinha de se ver nas duas ilhas: na natal-2026 a diferença está a 4,4 erros-padrão, mas na dois-mundos só a 1,5.
+
+Faz sentido com o resto. Os bichos destas ilhas quase nunca falham a comida que veem, e uma cria com o cérebro trocado tem muito a perder. Se for assim, o corpo muda pouco por ir preso ao mesmo gene. Na vida real também não há um botão único para tudo: há partes do ADN que mudam mais do que outras. Dar um gene a cada parte fica para uma próxima regra.
 
 ## Porque é que quem chega de jangada não fica?
 
@@ -534,8 +563,9 @@ O que isto **não** mostra: que voar não compense com outros preços, o que aco
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
-./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo
+./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
 ./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
+./dev.sh server node src/bulk.ts 911 30 peso   # semente, anos; «leve» é o controlo
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
