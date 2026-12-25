@@ -26,27 +26,40 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 
 ## O que se pode fazer
 
-- **Ler a crónica**: espécies novas, extinções, secas, recordes e o balanço de cada ano, com pesquisa.
-- **Seguir um bicho**: clica nele para veres o que vê, o que sente e que ligações do cérebro pesam na decisão.
+### Observar
+
 - **Ver o tempo e os acontecimentos no mapa**: chuva, neve, chão gretado na seca e gelo no frio rigoroso; um salto onde alguém nasce, uma cruz onde alguém morre e um estalo onde há uma dentada. A 16× e a 64× só se mostra parte dos nascimentos e mortes, e nenhuma dentada.
 - **Colorir o mapa** pela dieta, pelo jeito para nadar ou pela energia, para ver num relance onde andam os caçadores ou quem tem fome.
-- **Conhecer a família**: antepassados, irmãos e crias de cada bicho, e saltar para os que estão vivos.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
-- **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
-- **Experimentar um cérebro**: arrasta uma banana, carne ou um bicho grande à volta de uma cópia do bicho e vê por onde iria. Na ilha nada muda.
-- **Pôr duas espécies em duelo**: 60 de cada lado, em três ilhas novas, durante um ano. Também com espécies extintas.
-- **Ter várias ilhas**: cria-as pelo nome e volta a qualquer uma quando quiseres.
-- **Levar um bicho para outra ilha**: guarda-lhe o passaporte num ficheiro e abre-o na outra, ou envia-o a um amigo que também tenha um Bananal.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
-- **Guardar um cartaz**: uma imagem com o mapa daquele instante e os autocolantes das espécies vivas.
+
+### Conhecer um bicho
+
+- **Seguir um bicho**: clica nele para veres o que vê, o que sente e que ligações do cérebro pesam na decisão.
+- **Conhecer a família**: antepassados, irmãos e crias de cada bicho, e saltar para os que estão vivos.
+- **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
+- **Experimentar um cérebro**: arrasta uma banana, carne ou um bicho grande à volta de uma cópia do bicho e vê por onde iria. Na ilha nada muda.
+- **Levar um bicho para outra ilha**: guarda-lhe o passaporte num ficheiro e abre-o na outra, ou envia-o a um amigo que também tenha um Bananal.
+
+### Perceber a história
+
+- **Ler a crónica**: espécies novas, extinções, secas, recordes e o balanço de cada ano, com pesquisa.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
-- **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
-- **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
-- **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
-- **Dar uma ajuda**: largar bananas ou plantar uma bananeira.
+- **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
+- **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
 - **Ver os números**: habitantes, carnívoros, nadadores, espécies e bananeiras ao longo do tempo.
+
+### Interferir e guardar
+
+- **Dar uma ajuda**: largar bananas ou plantar uma bananeira.
+- **Pôr duas espécies em duelo**: 60 de cada lado, em três ilhas novas, durante um ano. Também com espécies extintas.
+- **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
+- **Ter várias ilhas**: cria-as pelo nome e volta a qualquer uma quando quiseres.
+- **Guardar um cartaz**: uma imagem com o mapa daquele instante e os autocolantes das espécies vivas.
+
+### Pormenores
 
 Uma vez por ano, a meio do inverno, é Natal na ilha: o bicho com mais fome acorda rodeado de bananas maduras. De 24 de dezembro aos Reis, as bananeiras têm luzes e os bichos batizados usam gorro.
 
@@ -100,7 +113,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 ## Porquê estas escolhas
 
 - **Porquê vida artificial.** Podia fazer o que quisesse, e quis algo que continuasse a surpreender depois de eu acabar. Eu escrevi as regras, mas não sei o que vai acontecer na tua ilha.
-- **Determinismo.** A mesma semente dá sempre a mesma história, e guardar, recuperar ou observar não muda o futuro. Torna os erros reproduzíveis e as experiências honestas. Os testes garantem-no.
+- **Determinismo.** A mesma semente dá sempre a mesma história, se ninguém interferir, e guardar, recuperar ou observar não muda o futuro. Torna os erros reproduzíveis e as experiências honestas. Os testes garantem-no.
 - **Memória com limites.** A ilha pode ficar ligada durante semanas: o passado distante guarda-se com menos pormenor e quem deixa de ler deixa de receber.
 - **Simulação no servidor.** A ilha existe por si e o browser é só uma janela. Várias janelas veem o mesmo mundo.
 - **TypeScript nos dois lados.** O Node 24 corre TypeScript diretamente, sem passo de compilação no servidor. Um instante demora menos de meio milissegundo, por isso C não fazia falta.
