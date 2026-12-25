@@ -64,7 +64,7 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'peste': return entry('Alguém largou uma doença', `${+d.doentes! === 1 ? `Um ${d.especie} adoeceu` : `Adoeceram ${d.doentes} bichos, a começar por um ${d.especie}`}. O parasita ataca ${d.modo} de cor ${d.cor}. Quem é diferente escapa.`, 2);
     case 'cuidado': return entry(pick('Quem dá de comer às crias', 'As crias já não estão sós', 'Um cuidado novo'), `Mais de metade dos ${d.nome} dá da sua energia às crias que tem por perto. ${pick('Ninguém lhes ensinou.', 'Os primeiros bichos não o faziam.', 'Nasceu de uma mutação, como tudo o resto.')}`, 2, +d.id!);
     case 'bananeiras': {
-      const more = +d.agora! > +d.antes!, change = [['frutos maiores, e em menor número', 'frutos mais pequenos, e em maior número'], ['frutos de casca mais grossa', 'frutos de casca mais fina'], ['a raiz mais funda', 'a raiz mais curta']][+d.gene!]![more ? 0 : 1]!;
+      const more = +d.agora! > +d.antes!, change = [['frutos maiores', 'frutos mais pequenos'], ['frutos de casca mais grossa', 'frutos de casca mais fina'], ['a raiz mais funda', 'a raiz mais curta']][+d.gene!]![more ? 0 : 1]!;
       const before = Math.round(+d.antes! * 100), now = Math.round(+d.agora! * 100);
       return entry('As bananeiras mudaram', `Têm hoje, em média, ${change} do que há ${years(+d.ha!)}. Numa escala de 0 a 100, a média passou de ${before} para ${now}. Pode ter sido a ilha a escolher, ou só o acaso.`, 2);
     }

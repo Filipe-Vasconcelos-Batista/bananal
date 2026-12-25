@@ -23,6 +23,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `PORTA` | `8765` | Porta local |
 | `PARASITAS` | `0` | `1` liga os parasitas, uma experiência que mexe no equilíbrio (ver abaixo) |
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
+| `FLORA` | `0` | `1` dá ADN às bananeiras, outra experiência (ver abaixo) |
 
 Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
@@ -102,6 +103,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não se viu, em quatro mundos de cinco ilhas. O acaso pesa mais do que as viagens |
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
+| Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -122,6 +124,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **Os parasitas** (desligados por omissão). De vez em quando nasce um parasita que só ataca um modo de vida e só quem tem cor parecida com a sua chave. Passa por contacto, rouba energia durante um dia e deixa meio ano de defesa contra chaves parecidas; em cada contágio a chave pode mudar um pouco. Ser igual aos outros torna-se perigoso e ser raro compensa, a corrida da Rainha Vermelha. Funciona, e a crónica conta cada epidemia, mas **falhou a validação** que fixei antes de olhar: em 16 sementes novas (61 a 76, 10 anos) a convivência passou de 58% para 49%, quando o limite era perder 5 pontos, e as espécies de 7,4 para 6,8. A população (247 e 267) e a variedade de cores (5,7 e 5,8) não desceram. O acaso pesa muito entre ilhas, com um erro-padrão de 9 pontos na convivência, por isso isto não prova que façam mal, mas também não mostra que façam bem. Por isso nunca aparecem sozinhos, a não ser que ligues `PARASITAS`. Podes é largar uma doença com a tua própria mão: a escolha é tua, não da ilha, e as medições deste documento foram feitas sem eles.
 
 **O cuidado com as crias** (desligado por omissão). Um gene à parte, que começa a 0 em todos e só aparece por mutação. Quem o tem passa energia à própria cria enquanto ela é nova, está perto e tem mais fome do que quem a gerou; chegam-lhe nove décimos do que se dá, e a energia nunca se cria. Ninguém é premiado por cuidar. **Não vi o cuidado evoluir para além do acaso**: ao fim de 30 anos, em 45 ilhas, o gene valia em média 0,18, e 0,21 nas mesmas ilhas quando não fazia nada. O equilíbrio cumpriu o limite que fixei, mas por pouco, e quando obriguei todos a cuidar os três modos de vida conviveram menos tempo. Sem ganho à vista e com essa dúvida, só existe se ligares `CUIDADO`. Desligado, a ilha vive exatamente a mesma história que vivia antes.
+
+**O ADN das bananeiras** (desligado por omissão). Com `FLORA=1`, cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

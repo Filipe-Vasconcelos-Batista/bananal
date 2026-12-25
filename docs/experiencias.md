@@ -84,6 +84,38 @@ O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca v
 
 Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Não prova que viajar não conte: mostra que, se conta, não é muito. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
 
+## Bichos e bananeiras mudam-se uns aos outros?
+
+**Não sei.** O clima muda as bananeiras; que os bichos as mudem, não o consegui ver. Cada bananeira passou a ter quatro genes: polpa (frutos grandes e raros, ou pequenos e muitos), casca (o fruto dura mais e resiste a corpos pequenos, mas há menos), raiz (funda aguenta a seca e dá menos no resto do tempo) e cor, que não faz nada. Uma árvore nova herda da mãe, com pequenas mudanças. As regras completas e o [critério](experiencias/2026-12-25-bananeiras.md) ficaram escritos antes de validar. Foram dez ilhas por braço (sementes 511 a 520), 20 anos cada, comparadas semente a semente. Os genes são a média dos últimos cinco anos.
+
+**Adaptam-se ao clima? Sim.** Com o dobro das secas (9,6 em vez de 4,9 por ilha), as raízes ficam mais fundas:
+
+| Gene | Secas normais | O dobro das secas | Diferença (erro-padrão) | Preciso |
+|---|---|---|---|---|
+| **Raiz** | 0,57 | 0,67 | **+0,107** (0,030), ou 3,6 erros-padrão | 2,3 |
+
+Aconteceu em 9 ilhas de 10. A regra que mais deve pesar aqui fui eu que a pus: numa seca, uma árvore de raiz curta pode morrer. O que se vê é que 20 anos, poucas gerações de árvores, chegam para a ilha responder a isso.
+
+**Adaptam-se aos bichos? Não sei.** Quase todas as árvores nascem de fruta comida, por isso os bichos podiam escolher, sem querer, que árvores têm descendência. No controlo, a árvore nasce no mesmo sítio e com a mesma frequência, mas herda de um fruto sorteado entre os que há na ilha:
+
+| Gene | Herda do fruto comido | Herda de um fruto ao acaso | Diferença (erro-padrão) | Preciso |
+|---|---|---|---|---|
+| Polpa | 0,60 | 0,61 | −0,006 (0,032) | 2,7 erros-padrão |
+| Casca | 0,48 | 0,51 | −0,030 (0,064) | 2,7 erros-padrão |
+| Raiz (não decide) | 0,57 | 0,59 | −0,026 (0,044) | |
+
+**Faz mal à ilha? Também não sei.** Dos anos 3 aos 20:
+
+| | Com ADN | Sem ADN | Diferença (erro-padrão) | Pior caso a 95% | Limite |
+|---|---|---|---|---|---|
+| Os três modos de vida convivem | 53,8% | 62,1% | −8,3 pontos (13,5) | −33 | −10 |
+| Habitantes | 218 | 218 | 0 (24) | −43, ou −20% | −10% |
+| Bananeiras (não decide) | 116 | 126 | −10 (17) | | |
+
+Não desceu nada que se distinga do acaso, mas a incerteza é muito maior do que o limite. Dez ilhas por braço era o máximo que podia usar. Só mostram efeitos grandes, e um dano ou uma escolha moderados passavam despercebidos. Por isso, e porque assim ficou decidido antes, o ADN das bananeiras está desligado por omissão.
+
+O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só percebe a planta mais próxima e come tudo aquilo em que toca, por isso escolhe pouco, e 20 anos são poucas gerações de árvores. Também não estudei o sentido contrário, se os bichos mudam por causa dos frutos: para isso era preciso outra experiência.
+
 ## Repetir
 
 ```sh
@@ -94,6 +126,7 @@ Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 
 ./dev.sh server node src/archipelago.ts 461 5 25 0.5 # semente, ilhas, anos, jangadas por ilha e por ano
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
+./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```
