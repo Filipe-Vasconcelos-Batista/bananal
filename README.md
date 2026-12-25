@@ -110,10 +110,21 @@ Ao fim de dez anos, o brilho é só luz: percebê-lo não ajuda ninguém, e tamb
 
 A diferença principal é de 30 pontos (erro-padrão 4,7) e apareceu nas 12 ilhas. Separar chega para criar espécies: em vinte anos, os dois lados quase deixaram de ter alguma em comum. O que isto **não** mostra é que cada lado se tenha adaptado ao sítio onde ficou, porque o acaso, sozinho, também afasta quem não se cruza.
 
+**Uma catástrofe abre espaço a algo novo?** Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 10: nada acontece, morrem nove em cada dez ao acaso, ou desaparece só a espécie mais numerosa. Doze ilhas (sementes 441 a 452), critério fixado antes de correr: cinco anos depois, que parte dos vivos é de espécies que não existiam no dia do corte?
+
+| | Nada | Morrem 9 em 10 | Sem a dominante |
+|---|---|---|---|
+| Espécies novas ao fim de 1 ano | 19% | 35% | 25% |
+| **Ao fim de 5 anos (medida principal)** | **85%** | **89%** | **79%** |
+| Bichos vivos ao fim de 1 ano | 150 | 166 | 152 |
+
+Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pontos, com erros-padrão de 6 e 5). A medida foi mal escolhida: esta ilha renova-se tão depressa que, mesmo sem catástrofe, quase tudo já é novo ao fim de cinco anos. O salto do primeiro ano é grande, mas não era a pergunta combinada, e com poucos sobreviventes a ilha volta a criar bichos ao acaso, o que pode explicar parte dele. O que se vê bem é a recuperação: de cerca de 13 sobreviventes, a população volta ao normal num ano.
+
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
+./dev.sh server node src/disaster.ts 441 10 20 # semente, anos antes e depois do corte
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
