@@ -15,9 +15,9 @@ import { scaleColor } from './draw';
 import { IslandMap } from './map';
 import { bicho, connect, follow, live, notify, send, state } from './net';
 
-type Tab = 'cronica' | 'especies' | 'numeros' | 'bicho'; type Tool = 'ver' | 'bananas' | 'tree';
+type Tab = 'cronica' | 'especies' | 'numeros' | 'bicho'; type Tool = 'ver' | 'bananas' | 'tree' | 'plague';
 const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'], ['numeros', 'Números'], ['bicho', 'Bicho']];
-const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira']];
+const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira'], ['plague', 'Largar uma doença']];
 const WEATHER: Record<string, string> = { seca: 'seca', abundância: 'fartura', rigor: 'frio rigoroso', praga: 'praga' };
 const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanvasElement>(), species = ref(0), speed = computed(() => state.status?.speed ?? 1);
 const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'], ill: ['Doença', 'são', 'doente'] } as const;
@@ -77,7 +77,7 @@ function up(e: PointerEvent) {
   if (film.value) return;
   const p = pos(e);
   if (tool.value === 'ver') { const c = map.pick(p.x, p.y); if (c) { follow(c.id); map.followId = c.id; tab.value = 'bicho'; } }
-  else send({ t: tool.value, ...map.toWorld(p.x, p.y) });
+  else { send({ t: tool.value, ...map.toWorld(p.x, p.y) }); if (tool.value === 'plague') tint.value = 'ill'; }
 }
 function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }
 </script>
@@ -86,7 +86,7 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
     <main>
       <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
       <div class="brand"><h1>Bananal</h1><p v-if="state.status && !film">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
-      <div v-if="!film" class="tint"><label>Colorir por <select v-model="tint"><template v-for="(t, k) in TINTS" :key="k"><option v-if="k !== 'ill' || state.hello?.parasites" :value="k">{{ t[0] }}</option></template></select></label>
+      <div v-if="!film" class="tint"><label>Colorir por <select v-model="tint"><option v-for="(t, k) in TINTS" :key="k" :value="k">{{ t[0] }}</option></select></label>
         <p v-if="tint !== 'natural'"><span>{{ TINTS[tint][1] }}</span><i :style="{ background: `linear-gradient(90deg, ${scaleColor(0)}, ${scaleColor(1)})` }" /><span>{{ TINTS[tint][2] }}</span></p></div>
       <p v-if="!state.online" class="toast" role="status">A ligar à ilha…</p><p v-else-if="state.notice" class="toast" role="status">{{ state.notice }}</p>
       <Film v-if="film" @frame="(f) => { if (map) map.film = f; }" @season="(s) => { if (map) map.season = s; }" @close="film = false" />

@@ -8,7 +8,7 @@ import { DAY, YEAR } from './config.ts';
  */
 export interface Plague {
   id: number; born: number; /** modo de vida que ataca, o índice em WAYS */ way: number; /** chave com que começou; em cada doente pode já ser outra */ key: number;
-  infected: number; dead: number; active: number; peak: number; /** já entrou na crónica */ known: boolean;
+  infected: number; dead: number; active: number; peak: number; /** já entrou na crónica */ known: boolean; /** largada por um visitante */ sown?: boolean;
 }
 
 /** Distância máxima, no círculo da cor, entre a chave e o hospedeiro. */

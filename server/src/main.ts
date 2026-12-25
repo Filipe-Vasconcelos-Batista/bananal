@@ -122,7 +122,7 @@ function join_(ws: WebSocket): void {
   if (match) send(c, match);
 }
 const hello = () => ({
-    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, parasites: world.parasites, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
+    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
     elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
@@ -168,7 +168,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
   if (m.t === 'velocidade' && SPEEDS.includes(m.v as number)) { speed = m.v as number; broadcast(status()); return; }
   const inside = Number.isFinite(m.x) && Number.isFinite(m.y) && +m.x! >= 0 && +m.x! < W && +m.y! >= 0 && +m.y! < H;
   let cmd: Command | null = null;
-  if ((m.t === 'bananas' || m.t === 'tree') && inside) cmd = { type: m.t, x: +m.x!, y: +m.y! };
+  if ((m.t === 'bananas' || m.t === 'tree' || m.t === 'plague') && inside) cmd = { type: m.t, x: +m.x!, y: +m.y! };
   if (m.t === 'name' && Number.isInteger(m.id) && typeof m.name === 'string') {
     const name = m.name.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 24);
     if (name) cmd = { type: 'name', id: m.id as number, name };
@@ -182,7 +182,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (species && from) cmd = { type: 'arrive', species, from, genome: m.genome };
   }
   if (!cmd) return;
-  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : cmd.type === 'arrive' ? 'Não pôde entrar: o passaporte está estragado ou a ilha está cheia.' : 'Esse bicho já não está na ilha.' });
+  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'plague' ? 'Aqui não pegou: não há bichos sãos por perto, ou já há doenças a mais na ilha.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : cmd.type === 'arrive' ? 'Não pôde entrar: o passaporte está estragado ou a ilha está cheia.' : 'Esse bicho já não está na ilha.' });
   drain();
   // Guarda já: em pausa o relógio não anda e o gesto do visitante perdia-se numa falha.
   keep();
