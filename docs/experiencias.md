@@ -108,6 +108,44 @@ Não vi que o aprendessem. Os bichos já sentem se o vizinho é da mesma espéci
 
 Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** mostra: que nunca aprendessem, com mais tempo. Vinte anos podem ser poucos para dar significado novo a um sentido que os antepassados já usavam para outra coisa.
 
+## Usam a memória que têm?
+
+Não sei. Os números apontam para um pouco, mas não chegam ao critério. Duas das saídas do cérebro voltam a entrar no instante seguinte: é a única maneira que um bicho tem de guardar alguma coisa. Em dez ilhas novas com dez anos (sementes 591 a 600), ponho os bichos a competir com cópias suas em que essas duas entradas dão sempre o valor médio, em seis provas de meio ano por ilha. Critério escrito antes: a parte dos que esquecem tem de ficar abaixo de 50% por mais de 2,3 erros-padrão entre ilhas.
+
+| | Parte que fica para eles, em média (erro-padrão) | Ilhas abaixo de 50% |
+|---|---|---|
+| Memória apagada | **45,6%** (2,0) | 7 em 10 |
+| Nada apagado (controlo) | 50,0% (1,4) | 5 em 10 |
+
+A perda está a 2,25 erros-padrão, abaixo do limite de 2,3. **Correção:** publiquei primeiro 2,33 e a conclusão «passou à justa». Tinha arredondado o valor de cada ilha antes de fazer a conta. Sem arredondar não passa, e a conclusão mudou. O que isto **não** mostra é que se lembrem de lugares ou de acontecimentos. Um número que passa de um instante para o outro também serve para coisas mais simples, como não mudar de ideias a cada passo.
+
+## A memória vale mais quando a comida tem lugar e hora?
+
+Não sei, e nada aponta para aí. Uma ilha onde há fruta por todo o lado e todo o ano dá poucos motivos para alguém se lembrar. Por isso fiz ilhas em que as bananeiras só crescem em sete pomares, e cada pomar dá a fruta toda num quarto do ano, sempre o mesmo. Repeti a prova anterior nas mesmas dez sementes (591 a 600), com evolução e provas nos pomares. Critério escrito antes: apagar a memória tem de custar mais nos pomares do que nas ilhas normais, por mais de 2,3 erros-padrão, emparelhando por semente.
+
+| Parte que fica para eles, em média (erro-padrão) | Ilhas normais | Pomares |
+|---|---|---|
+| Memória apagada | 45,6% (2,0) | 47,5% (1,9) |
+| Nada apagado (controlo) | 50,0% (1,4) | 51,1% (1,9) |
+
+A diferença até foi ao contrário do que eu esperava: apagar a memória custou menos 1,9 pontos nos pomares (erro-padrão 3,2), que não se distingue do acaso. Com este erro, só se veria um efeito de uns 7 pontos ou mais.
+
+Há duas razões possíveis, que não testei. Dez anos podem ser poucos para aprender um calendário. E nenhum sentido lhes diz em que altura do ano estão, por isso um pomar vazio não lhes diz quando volta a dar. A regra dos pomares ficou só nas experiências: nenhuma ilha a usa.
+
+## Alguém vive do que os outros deixam?
+
+Alguns, sim. Segui cada pedaço de carne durante um ano, desde quem morreu até quem o comeu, em seis ilhas novas com 15 anos (sementes 581 a 586) e numa cópia da ilha viva, do ano 162. Só conto quem comeu o bastante para ter uma dieta. Isto descreve, não põe nada à prova, e não houve critério escrito antes. Numa das ilhas (584) não havia caçadores. Nas outras:
+
+| De onde vem a energia dos caçadores | 581 | 582 | 583 | 585 | 586 | Ilha viva |
+|---|---|---|---|---|---|---|
+| Carne de quem mataram | 3% | 23% | 38% | 30% | 32% | 29% |
+| Carne de quem outro matou | 1% | 14% | 22% | 14% | 14% | 7% |
+| Carne de quem morreu sozinho | 23% | 8% | 3% | 3% | 3% | 4% |
+| Fruta e algas | 73% | 56% | 37% | 53% | 51% | 60% |
+| **Caçadores que vivem sobretudo de restos** | **9%** | **13%** | **19%** | **9%** | **11%** | **5%** |
+
+Ninguém criou necrófagos: há carne no chão, e alguns chegam lá primeiro. Também se vê que «caçador» é um nome generoso. Conto como tal quem tem dieta acima de 0,45, e em cinco das seis ilhas mais de metade da energia deles vem de plantas. Na 581 quase nem caçam: a carne que comem é de quem morreu sozinho. Entre os nadadores, os que vivem de restos nunca passam de 3%.
+
 ## Uma ilha ou um mundo?
 
 O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca viajar e do que viajar muito. **Não o consegui mostrar.** Cinco ilhas diferentes vivem ao mesmo tempo durante 25 anos. A partir do ano 5, um bicho e os três vizinhos mais próximos são de vez em quando levados numa jangada para outra. Conto os grupos de bichos parecidos (com cinco ou mais) nas cinco ilhas juntas, em média, nos últimos dez anos. O critério ficou escrito antes de correr: as duas diferenças tinham de passar 2,3 erros-padrão.
@@ -240,8 +278,10 @@ O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam
 ./dev.sh server node src/archipelago.ts 461 5 25 0.5 # semente, ilhas, anos, jangadas por ilha e por ano
 ./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
-./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6), provas, anos
+./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
+./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
+./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços

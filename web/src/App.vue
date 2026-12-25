@@ -35,7 +35,7 @@ onMounted(() => {
 onUnmounted(() => { sound?.stop(); map?.destroy(); ro?.disconnect(); removeEventListener('keydown', keys); });
 watch(() => state.hello, (h) => {
   if (!h || !canvas.value || map) return;
-  map = new IslandMap(canvas.value, h, () => state.status?.light ?? 1);
+  map = new IslandMap(canvas.value, h);
   map.season = state.status?.season ?? 0;
   ro = new ResizeObserver(() => map?.resize()); ro.observe(canvas.value);
 });

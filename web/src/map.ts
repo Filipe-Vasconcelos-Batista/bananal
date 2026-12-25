@@ -1,6 +1,7 @@
 import { bunches, crownSize, fruitSize, leafColors } from './grove';
-import { drawCritter, drawFood, bodyColor, scaleColor } from './draw';
+import { drawCritter, drawFood, scaleColor } from './draw';
 import { Effects } from './effects';
+import { Night } from './night';
 import { live, state, type Critter, type Frame, type Hello } from './net';
 import { Coast, finish, SEA, seaAt, type Painting } from './tide';
 
@@ -35,19 +36,19 @@ export class IslandMap {
   private palm: HTMLCanvasElement;
   private crowns: (HTMLCanvasElement | undefined)[] = [];
   private raf = 0;
-  private light = 1;
   private fitted = false;
   private still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private canvas: HTMLCanvasElement;
   private fx: Effects;
+  private night: Night;
   private hello: Hello;
-  getLight: () => number;
 
-  constructor(canvas: HTMLCanvasElement, hello: Hello, getLight: () => number) {
-    this.canvas = canvas; this.hello = hello; this.getLight = getLight;
+  constructor(canvas: HTMLCanvasElement, hello: Hello) {
+    this.canvas = canvas; this.hello = hello;
     this.g = canvas.getContext('2d')!;
     this.palm = this.paintPalm();
     this.fx = new Effects(hello, this.still);
+    this.night = new Night(hello, this.still, FESTIVE);
     this.resize();
     this.raf = requestAnimationFrame(this.frame);
   }
@@ -169,6 +170,7 @@ export class IslandMap {
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
+    if (!this.film) this.night.under(g, now, cur.tick);
     if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 
     // Comida
@@ -208,18 +210,7 @@ export class IslandMap {
       g.drawImage(bunches(dna[0]!, dna[1]!), x - 14, y - 14, 28, 28);
     }
     g.globalAlpha = 1;
-    // Noite
-    this.light += (this.getLight() - this.light) * 0.05;
-    const night = this.film ? 0 : (1 - this.light) * 0.5;
-    if (night > 0.01) {
-      g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(13,20,66,${night})`; g.fillRect(0, 0, canvas.width, canvas.height);
-      g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
-      if (night > 0.15) for (const c of cur.critters.values()) {
-        if (c.glow < 0.2) continue; const p = at(c); if (!seen(p.x, p.y)) continue;
-        g.globalAlpha = c.glow * night; g.fillStyle = bodyColor(c.hue, 80); g.beginPath(); g.arc(p.x, p.y, c.r * 2.2, 0, 7); g.fill();
-      }
-      g.globalAlpha = 1;
-    }
+    if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (!this.film) this.fx.top(g);
   };
 }

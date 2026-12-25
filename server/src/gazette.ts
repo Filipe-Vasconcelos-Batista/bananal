@@ -44,7 +44,7 @@ export function leaderIn(text: string): { name: string; count: number } | null {
   return m ? { name: m[1]!, count: +m[2]! } : null;
 }
 export const totalIn = (text: string): number | null => { const m = /(\d+) habitantes?\b/.exec(text); return m ? +m[1]! : null; };
-export const raftIn = (text: string): string | null => /quase não se viam (\S+) na ilha/.exec(text)?.[1] ?? null;
+export const raftIn = (text: string): string | null => /quase não se viam (\S+)(?: que não caçam)? na ilha/.exec(text)?.[1] ?? null;
 
 /** Quem ia à frente no fim de cada ano. `id` é 0 quando não se sabe ao certo. */
 interface Turn { year: number; id: number; count: number; total: number | null; flows: Map<number, number> | null }
@@ -181,7 +181,7 @@ function edition(store: Store, w: World, n: number): Edition {
   for (const [way, ticks] of rafts) {
     // Só vem outra jangada quando se passa um ano quase sem nenhum: se não veio, é porque ficaram.
     const k = ticks.length, final = ticks.at(-1)!, stay = b - final > 1.1 * YEAR, years = ticks.map(yearOf), rider = living.find((r) => founderWay(r.id) === way)?.id ?? 0, failed = prior.get(way)?.at(-1), justBefore = failed !== undefined && ticks[0]! - failed < 1.5 * YEAR;
-    const kindly = what[way] ?? way, sign = `Uma jangada só aparece quando passa um ano quase sem ${way} na ilha.`;
+    const kindly = what[way] ?? way, sign = `Uma jangada só aparece quando passa um ano quase sem ${kindly} na ilha.`;
     if (stay && (k > 1 || justBefore)) add('jangada', 62, rider, justBefore ? `Os ${way} voltaram, e desta vez ficaram` : `Os ${way} quase desapareceram e voltaram de jangada`,
       `${justBefore ? k === 1 ? `A jangada do ano ${yearOf(failed)} não tinha bastado.` : `As jangadas ${inYears([failed, ...ticks.slice(0, -1)].map(yearOf)).replace(/^no/, 'do')} não tinham bastado.` : `No ano ${years[0]} já havia um ano que quase não se viam ${kindly}. ${k === 2 ? 'A primeira jangada não bastou.' : `As primeiras ${words(k - 1, true)} jangadas não bastaram.`}`} Depois da que chegou no ano ${years.at(-1)}, e até ao fim da década, os ${way} não voltaram a faltar um ano inteiro.`, sign);
     else if (stay) add('jangada', 52, rider, `Os ${way} voltaram de jangada`, `Durante um ano quase não se viram ${kindly}. No ano ${years[0]} o mar trouxe oito, e até ao fim da década não voltaram a faltar um ano inteiro.`);
@@ -245,7 +245,7 @@ function forecast(entries: Entry[]): string {
   if (dry.length) out.push(`${cap(words(dry.length, true))} ${dry.length === 1 ? 'seca' : 'secas'}: ${short(dry)}.`);
   if (cold.length) out.push(`${cold.length === 1 ? 'Um inverno rigoroso, no ano' : `${cap(words(cold.length))} invernos rigorosos, nos anos`} ${join(cold)}.`);
   if (rich.length) out.push(`${rich.length === 1 ? 'Uma estação de fartura, no ano' : `${cap(words(rich.length, true))} estações de fartura, ${new Set(rich).size > 1 ? 'nos anos' : 'todas no ano'}`} ${join([...new Set(rich)])}.`);
-  if (plague.length) out.push(`Praga nas bananeiras no ano ${join(plague)}.`);
+  if (plague.length) out.push(`Praga nas bananeiras ${inYears(plague.map(Number))}.`);
   if (!dry.length && !cold.length) out.push(dry.length + rich.length + plague.length ? 'Nem secas nem invernos rigorosos.' : 'Dez anos de tempo normal, sem secas nem invernos rigorosos.');
   return out.join(' ');
 }
