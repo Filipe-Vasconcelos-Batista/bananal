@@ -25,6 +25,8 @@ function portrait(d: WorldEvent['data']): string {
 export function narrate(e: WorldEvent): Entry | null {
   const d = e.data, pick = (...o: string[]): string => o[(Math.imul(e.tick, 2654435761) >>> 0) % o.length]!;
   const entry = (title: string, text: string, weight: 1 | 2 | 3, ref: number | null = null): Entry => ({ tick: e.tick, type: e.type, title, text, weight, ref });
+  // Para o que volta todos os anos: roda pela ordem, e assim nunca sai igual ao do ano anterior.
+  const turn = (...o: string[]): string => o[Math.floor(e.tick / YEAR) % o.length]!;
   switch (e.type) {
     case 'eva': return entry('O antepassado de todos', `Os ${d.vivos} bichos vivos hoje descendem todos, em linha direta, de ${d.nome}, um ${d.especie} que nasceu há ${years(+d.ha!)}. Todas as outras linhagens do seu tempo se perderam.`, 3);
     case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo} na ilha. Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.`, 3, +d.id!);
@@ -35,15 +37,20 @@ export function narrate(e: WorldEvent): Entry | null {
       ? pick(`Um ramo de ${d.paiNome} afastou-se tanto dos seus que já merece nome próprio.`, `Descendem de ${d.paiNome}, mas já não se confundem com eles.`, `Eram ${d.paiNome}. Deixaram de ser.`)
       : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}`, 2, +d.id!);
     case 'extinção': return entry(`Fim de ${d.nome}`, `${pick('Morreu o último.', 'Já não se encontra nenhum.', 'A ilha ficou sem eles.')} Duraram ${years(+d.viveu!)} e chegaram a ser ${d.pico}.`, +d.pico! > 80 ? 3 : 1, +d.id!);
-    case 'clima': return d.tipo === 'seca' ? entry('Seca', 'A chuva não veio. As bananeiras dão menos de metade da fruta.', 2)
-      : d.tipo === 'abundância' ? entry('Estação de fartura', 'Choveu na altura certa e há fruta por todo o lado.', 1)
-      : d.tipo === 'rigor' ? entry('Inverno rigoroso', 'O frio obriga cada corpo a gastar mais para se manter vivo.', 2)
+    case 'clima': return d.tipo === 'seca' ? entry('Seca', `${turn('A chuva não veio.', 'O céu ficou limpo a estação inteira.', 'A terra abriu fendas.')} As bananeiras dão menos de metade da fruta.`, 2)
+      : d.tipo === 'abundância' ? entry('Estação de fartura', turn('Choveu na altura certa e há fruta por todo o lado.', 'As bananeiras estão carregadas. Desta vez chega para quase todos.', 'Há mais fruta do que é costume, e nota-se.'), 1)
+      : d.tipo === 'rigor' ? entry('Inverno rigoroso', turn('O frio obriga cada corpo a gastar mais para se manter vivo.', 'Gela junto à costa. Só para se manterem quentes, todos precisam de comer mais.', 'Veio um frio dos que ficam na memória. Cada passo custa mais energia.'), 2)
       : entry('Praga nas bananeiras', `Um fungo levou ${plural(+d.arvores!, 'bananeira', 'bananeiras')} numa só estação.`, 3);
     case 'ano': {
       const deaths = [[+d.fome!, 'fome'], [+d.predacao!, 'dentes alheios'], [+d.velhice!, 'velhice']] as [number, string][];
       deaths.sort((a, b) => b[0] - a[0]);
-      const cause = deaths[0]![0] ? ` A maior causa de morte foi ${deaths[0]![1] === 'dentes alheios' ? 'a caça' : `a ${deaths[0]![1]}`}, com ${deaths[0]![0]}.` : '';
-      return entry(`Balanço do ano ${d.ano}`, `Nasceram ${d.nasceram} e a ilha fecha o ano com ${plural(+d.total!, 'habitante', 'habitantes')} de ${plural(+d.especies!, 'espécie', 'espécies')}.${cause}${d.dominante ? ` Os mais numerosos são os ${d.dominante}, ${d.dominantes} ao todo.` : ''}`, 2);
+      const all = deaths.reduce((n, [k]) => n + k, 0), share = (n: number) => Math.round(n / all * 100);
+      const cause = all ? ` A maior causa de morte foi ${deaths[0]![1] === 'dentes alheios' ? 'a caça' : `a ${deaths[0]![1]}`}, com ${deaths[0]![0]}.` : '';
+      const people = plural(+d.total!, 'habitante', 'habitantes'), kinds = plural(+d.especies!, 'espécie', 'espécies');
+      return entry(`Balanço do ano ${d.ano}`, turn(
+        `Nasceram ${d.nasceram} e a ilha fecha o ano com ${people} de ${kinds}.${cause}${d.dominante ? ` Os mais numerosos são os ${d.dominante}, ${d.dominantes} ao todo.` : ''}`,
+        `Contas feitas: ${d.nasceram} nascimentos, ${all} mortes e ${people}.${d.dominante ? ` Entre ${kinds}, ninguém é mais numeroso do que os ${d.dominante}, que são ${d.dominantes}.` : ''} Bananeiras de pé: ${d.arvores}.`,
+        `A ilha entra no novo ano com ${people} de ${kinds}.${all ? ` Em cada cem mortes, ${share(+d.fome!)} foram de fome, ${share(+d.predacao!)} de caça e ${share(+d.velhice!)} de velhice.` : ''}${d.dominante ? ` À frente vão os ${d.dominante}, com ${d.dominantes}.` : ''}`), 2);
     }
     case 'geração': return entry(`${d.gen} gerações`, `Nasceu um ${d.especie} com ${+d.gen! - 1} antepassados em linha direta. O primeiro da linha mexia-se ao acaso.`, 2);
     case 'população': return entry('Nunca foram tantos', `Contam-se ${d.total} bichos na ilha.`, 1);
@@ -54,7 +61,12 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'morte': return entry(`Morreu ${d.nome}`, `${d.causa === 'fome' ? 'Foi a fome.' : d.causa === 'velhice' ? 'Morreu de velhice.' : 'Foi caçado.'} Viveu ${years(+d.idade!)} e deixou ${+d.filhos! ? plural(+d.filhos!, 'cria', 'crias') : 'só o nome'}.`, 3);
     case 'dádiva': return entry('Choveram bananas', 'Caíram do céu, já quase maduras. Ninguém na ilha fez perguntas.', 1);
     case 'plantada': return entry('Uma bananeira nova', 'Alguém de fora plantou-a. Dará fruta durante anos.', 1);
-    case 'natal': return entry('Noite de Natal', `${d.nome}, um ${d.especie}, era quem tinha mais fome na ilha. Acordou no meio de doze bananas maduras.`, 2, +d.id!);
+    case 'natal': return entry('Noite de Natal', turn(
+      `${d.nome}, um ${d.especie}, era quem tinha mais fome na ilha. Acordou no meio de doze bananas maduras.`,
+      `Ninguém passava pior do que ${d.nome}, um ${d.especie}. De manhã tinha doze bananas maduras à volta.`,
+      `Durante a noite apareceram doze bananas maduras ao pé de ${d.nome}, um ${d.especie}, o mais esfomeado de todos. Não havia pegadas.`,
+      `Este ano calhou a ${d.nome}, um ${d.especie}. Era quem mais precisava, e as doze bananas já vinham maduras.`,
+      `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 2, +d.id!);
     case 'princípio': return entry('No princípio', 'Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.', 3);
     default: return null;
   }
