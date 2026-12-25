@@ -1,0 +1,65 @@
+import { reactive, shallowRef } from 'vue';
+
+export interface Hello { ilha: string; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number }
+export interface LiveSpecies extends Look { id: number; name: string; count: number }
+export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; species: LiveSpecies[]; speciesTotal: number }
+export interface Entry { id: number; tick: number; date: string; type: string; title: string; text: string; weight: number; ref: number | null }
+export interface Bicho {
+  id: number; name: string; baptised: boolean; species: string; speciesId: number; parent: number; parentAlive: boolean; gen: number; age: number; life: number;
+  energy: number; health: number; kids: number; kills: number; eaten: number; genes: number[]; inputs: number[]; hidden: number[]; outputs: number[]; weights: number[]; range: number; fov: number;
+}
+export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; genome: string }
+export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number }
+export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; glow: number }
+export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
+
+export const state = reactive({
+  online: false, hello: null as Hello | null, status: null as Status | null, entries: [] as Entry[], followId: 0, lost: false, notice: '',
+});
+export const bicho = shallowRef<Bicho | null>(null);
+/** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
+export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], treesRev: 0 };
+
+function decode(buf: ArrayBuffer): Frame {
+  const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
+  let o = 12;
+  for (let i = 0; i < n; i++, o += 16) {
+    const f = v.getUint8(o + 15), id = v.getUint32(o, true);
+    critters.set(id, {
+      id, x: v.getUint16(o + 4, true) / 20, y: v.getUint16(o + 6, true) / 20, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
+      hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
+      energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), glow: (f >> 4) / 15,
+    });
+  }
+  const food = new Float32Array(nf * 4);
+  for (let i = 0; i < nf; i++, o += 6) { food[i * 4] = v.getUint16(o, true) / 20; food[i * 4 + 1] = v.getUint16(o + 2, true) / 20; food[i * 4 + 2] = v.getUint8(o + 4); food[i * 4 + 3] = v.getUint8(o + 5) / 100; }
+  return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf };
+}
+
+let ws: WebSocket | null = null, wait = 500, noticeTimer = 0;
+export const send = (m: object): void => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+export function notify(text: string): void { state.notice = text; clearTimeout(noticeTimer); noticeTimer = window.setTimeout(() => { state.notice = ''; }, 3500); }
+export function follow(id: number): void { state.followId = id; state.lost = false; if (!id) bicho.value = null; send({ t: 'seguir', id }); }
+export async function api<T>(path: string): Promise<T> { const r = await fetch(`/api/${path}`); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<T>; }
+
+export function connect(): void {
+  ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ao-vivo`);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = async () => {
+    state.online = true; wait = 500;
+    if (state.followId) follow(state.followId);
+    try { state.entries = await api<Entry[]>('cronica?limite=80'); } catch { /* volta a tentar na próxima ligação */ }
+  };
+  ws.onclose = () => { state.online = false; setTimeout(connect, wait); wait = Math.min(8000, wait * 1.7); };
+  ws.onmessage = ({ data }) => {
+    if (data instanceof ArrayBuffer) { live.prev = live.cur; live.cur = decode(data); return; }
+    const m = JSON.parse(data as string);
+    if (m.t === 'estado') state.status = m;
+    else if (m.t === 'ola') state.hello = m;
+    else if (m.t === 'arvores') { live.trees = m.arvores; live.treesRev++; }
+    else if (m.t === 'cronica') { if (!state.entries.some((e) => e.id === m.entry.id)) state.entries = [m.entry, ...state.entries].slice(0, 400); }
+    else if (m.t === 'bicho' && m.id === state.followId) { if (m.bicho) bicho.value = m.bicho; else state.lost = true; }
+    else if (m.t === 'aviso') notify(m.texto);
+  };
+}

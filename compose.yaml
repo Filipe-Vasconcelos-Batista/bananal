@@ -1,0 +1,24 @@
+name: bananal
+services:
+  ilha:
+    build: .
+    image: bananal
+    init: true
+    restart: unless-stopped
+    # Só acessível a partir deste computador.
+    ports: ["127.0.0.1:${PORTA:-8765}:8000"]
+    environment:
+      ILHA: ${ILHA:-natal-2026}
+      VELOCIDADE: ${VELOCIDADE:-4}
+    volumes: ["dados:/data"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Tetos para nunca incomodar o resto do computador.
+    cpus: 1.5
+    mem_limit: 512m
+    pids_limit: 128
+    stop_grace_period: 15s
+volumes:
+  dados:

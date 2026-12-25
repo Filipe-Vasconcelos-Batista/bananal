@@ -1,0 +1,75 @@
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import BichoView from './components/BichoView.vue';
+import Charts from './components/Charts.vue';
+import Chronicle from './components/Chronicle.vue';
+import SpeciesTree from './components/SpeciesTree.vue';
+import { IslandMap } from './map';
+import { bicho, connect, follow, live, notify, send, state, type Look } from './net';
+
+type Tab = 'cronica' | 'especies' | 'numeros' | 'bicho'; type Tool = 'ver' | 'bananas' | 'tree';
+const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'], ['numeros', 'Números'], ['bicho', 'Bicho']];
+const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira']];
+const WEATHER: Record<string, string> = { seca: 'seca', abundância: 'fartura', rigor: 'frio rigoroso', praga: 'praga' };
+const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanvasElement>(), species = ref(0), speed = computed(() => state.status?.speed ?? 1);
+let map: IslandMap | null = null, ro: ResizeObserver | null = null, resume = 4;
+
+onMounted(() => { connect(); addEventListener('keydown', keys); });
+onUnmounted(() => { map?.destroy(); ro?.disconnect(); removeEventListener('keydown', keys); });
+watch(() => state.hello, (h) => {
+  if (!h || !canvas.value || map) return;
+  map = new IslandMap(canvas.value, h, () => state.status?.light ?? 1);
+  ro = new ResizeObserver(() => map?.resize()); ro.observe(canvas.value);
+});
+watch(() => state.followId, (id) => { if (map) map.followId = id; });
+watch(bicho, (b) => { if (map) map.vision = b && !state.lost ? { range: b.range, fov: b.fov } : null; });
+
+const setSpeed = (v: number) => send({ t: 'velocidade', v });
+const toggle = () => { if (speed.value) { resume = speed.value; setSpeed(0); } else setSpeed(resume); };
+function keys(e: KeyboardEvent) {
+  if ((e.target as HTMLElement).closest('input, button, a, summary, [role=button]')) return;
+  if (e.key === ' ') { e.preventDefault(); toggle(); } else if (e.key === 'Escape') { follow(0); tool.value = 'ver'; highlight(null); }
+}
+function watchBicho(id: number) { if (!live.cur?.critters.has(id)) { notify('Esse bicho já não está na ilha.'); return; } follow(id); map?.goTo(id); tab.value = 'bicho'; }
+function highlight(s: { id: number; look: Look } | null) { species.value = s?.id ?? 0; if (map) map.highlight = s ? { hue: s.look.hue, near: 0.09 } : null; }
+
+// Rato e toque: arrastar move, dois dedos ou a roda aproximam, clicar usa a ferramenta.
+const ptr = new Map<number, { x: number; y: number }>(); let moved = 0;
+const pos = (e: PointerEvent | WheelEvent) => { const b = canvas.value!.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+function down(e: PointerEvent) { canvas.value!.setPointerCapture(e.pointerId); ptr.set(e.pointerId, pos(e)); if (ptr.size === 1) moved = 0; }
+function move(e: PointerEvent) {
+  const a = ptr.get(e.pointerId); if (!a || !map) return; const b = pos(e);
+  if (ptr.size === 2) { const o = [...ptr.entries()].find(([k]) => k !== e.pointerId)![1]; map.zoomAt((b.x + o.x) / 2, (b.y + o.y) / 2, Math.hypot(b.x - o.x, b.y - o.y) / Math.max(1, Math.hypot(a.x - o.x, a.y - o.y))); moved = 99; }
+  else { moved += Math.hypot(b.x - a.x, b.y - a.y); if (moved > 5) { if (map.followId) map.followId = 0; map.pan(b.x - a.x, b.y - a.y); } }
+  ptr.set(e.pointerId, b);
+}
+function up(e: PointerEvent) {
+  const had = ptr.delete(e.pointerId); if (!had || !map || moved > 5 || ptr.size || e.type === 'pointercancel') return;
+  const p = pos(e);
+  if (tool.value === 'ver') { const c = map.pick(p.x, p.y); if (c) { follow(c.id); map.followId = c.id; tab.value = 'bicho'; } }
+  else send({ t: tool.value, ...map.toWorld(p.x, p.y) });
+}
+function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }
+</script>
+<template>
+  <div class="app">
+    <main>
+      <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
+      <div class="brand"><h1>Bananal</h1><p v-if="state.status">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
+      <p v-if="!state.online" class="toast" role="status">A ligar à ilha…</p><p v-else-if="state.notice" class="toast" role="status">{{ state.notice }}</p>
+      <div class="controls">
+        <div class="group" role="group" aria-label="Velocidade"><button v-for="v in state.hello?.speeds" :key="v" :aria-pressed="speed === v" @click="setSpeed(v)">{{ v ? `${v}×` : 'Pausa' }}</button></div>
+        <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
+      </div>
+    </main>
+    <aside>
+      <p v-if="state.status" class="tally"><span><b>{{ state.status.pop }}</b> bichos</span><span><b>{{ state.status.speciesTotal }}</b> espécies</span><span><b>{{ state.status.gen }}</b> gerações</span></p>
+      <nav role="tablist"><button v-for="t in TABS" :key="t[0]" role="tab" :aria-selected="tab === t[0]" @click="tab = t[0]">{{ t[1] }}</button></nav>
+      <div class="body" role="tabpanel">
+        <Chronicle v-if="tab === 'cronica'" @bicho="watchBicho" @species="(id) => { species = id; tab = 'especies'; }" />
+        <SpeciesTree v-else-if="tab === 'especies'" :selected="species" @select="highlight" />
+        <Charts v-else-if="tab === 'numeros'" /><BichoView v-else />
+      </div>
+    </aside>
+  </div>
+</template>

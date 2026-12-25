@@ -6,7 +6,7 @@ export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, inves
 export const NG = GENES.length;
 
 export const INPUTS = [
-  'constante', 'energia', 'saúde', 'luz', 'fruta: perto', 'fruta: lado', 'fruta: frente', 'fruta: madura',
+  'constante', 'energia', 'saúde', 'luz', 'planta: perto', 'planta: lado', 'planta: frente', 'planta: madura',
   'carne: perto', 'carne: lado', 'carne: frente', 'bicho: perto', 'bicho: lado', 'bicho: frente', 'bicho: maior',
   'bicho: parente', 'bicho: brilho', 'água aqui', 'água à frente', 'memória 1', 'memória 2', 'acaso',
 ] as const;

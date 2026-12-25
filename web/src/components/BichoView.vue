@@ -1,0 +1,52 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { bicho, follow, send, state } from '../net';
+import Sticker from './Sticker.vue';
+const name = ref(''), YEAR = 14400, NI = 22, NH = 10, NO = 7;
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]! }; });
+const GENE = ['Tamanho', 'Velocidade', 'Visão', 'Campo de visão', 'Gosto por carne', 'Jeito para nadar', 'Investe nas crias', 'Taxa de mutação'];
+const yi = (i: number) => 9 + i * 14.2, yh = (h: number) => 24 + h * 30, yo = (o: number) => 50 + o * 40;
+/** Só as ligações que estão mesmo a pesar neste instante. */
+const links = computed(() => {
+  const b = bicho.value!, out: { d: string; v: number }[] = [];
+  for (let h = 0; h < NH; h++) for (let i = 0; i < NI; i++) { const v = b.weights[h * NI + i]! * b.inputs[i]!; if (Math.abs(v) > 0.55) out.push({ d: `M112 ${yi(i)}C150 ${yi(i)} 145 ${yh(h)} 182 ${yh(h)}`, v }); }
+  for (let o = 0; o < NO; o++) for (let h = 0; h < NH; h++) { const v = b.weights[NI * NH + o * (NH + 1) + h]! * b.hidden[h]!; if (Math.abs(v) > 0.55) out.push({ d: `M182 ${yh(h)}C215 ${yh(h)} 215 ${yo(o)} 250 ${yo(o)}`, v }); }
+  return out;
+});
+const doing = computed(() => {
+  const b = bicho.value!, o = b.outputs, w: string[] = [];
+  w.push(o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
+  if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
+  return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
+});
+const age = computed(() => { const t = bicho.value!.age, d = Math.floor(t / 1200); return t < YEAR ? (d < 1 ? 'Nasceu hoje' : d === 1 ? 'Tem um dia' : `Tem ${d} dias`) : `Tem ${(t / YEAR).toFixed(1).replace('.', ',')} anos`; });
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!.id, name: name.value }); name.value = ''; } }
+</script>
+<template>
+  <section aria-label="Bicho">
+    <p v-if="!bicho" class="quiet">Clica num bicho no mapa para o seguires e veres o que lhe vai na cabeça.</p>
+    <template v-else>
+      <div class="card"><Sticker :look="look" :size="96" />
+        <div><h3>{{ bicho.name }}</h3><p><em>{{ bicho.species }}</em>, {{ bicho.gen }}.ª geração</p>
+          <p v-if="state.lost"><strong>Morreu.</strong> Fica aqui o último retrato.</p><p v-else>Neste momento {{ doing }}.</p></div></div>
+      <dl class="bars">
+        <div><dt>Energia</dt><dd><i :style="{ width: pct(bicho.energy) }" /></dd></div><div><dt>Saúde</dt><dd><i :style="{ width: pct(Math.max(0, bicho.health)) }" /></dd></div>
+        <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
+      </dl>
+      <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} refeições, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
+      <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
+      <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
+      <h2>Cérebro</h2>
+      <p class="quiet">Do que sente, à esquerda, ao que faz, à direita. Linha cheia puxa, tracejada trava.</p>
+      <svg viewBox="0 0 340 322" class="brain" role="img" :aria-label="`Rede neuronal: ${doing}`">
+        <path v-for="(l, i) in links" :key="i" :d="l.d" :class="l.v > 0 ? 'pos' : 'neg'" :stroke-width="Math.min(3.5, Math.abs(l.v) * 1.3)" />
+        <g v-for="(n, i) in state.hello?.inputs" :key="n"><text x="100" :y="yi(i) + 3.5" text-anchor="end">{{ n }}</text><circle cx="110" :cy="yi(i)" r="4.5" :style="{ '--v': Math.min(1, Math.abs(bicho.inputs[i]!)) }" /></g>
+        <circle v-for="(v, h) in bicho.hidden" :key="h" cx="182" :cy="yh(h)" r="8" :style="{ '--v': Math.abs(v) }" />
+        <g v-for="(n, o) in state.hello?.outputs" :key="n"><circle cx="252" :cy="yo(o)" r="8" :style="{ '--v': Math.abs(bicho.outputs[o]!) }" /><text x="266" :y="yo(o) + 4">{{ n }}</text></g>
+      </svg>
+      <h2>Corpo</h2>
+      <dl class="bars"><div v-for="(g, i) in GENE" :key="g"><dt>{{ g }}</dt><dd><i :style="{ width: pct(bicho.genes[i]!) }" /></dd></div></dl>
+    </template>
+  </section>
+</template>

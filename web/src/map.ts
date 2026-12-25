@@ -1,0 +1,153 @@
+import { drawCritter, bodyColor } from './draw';
+import { live, type Critter, type Hello } from './net';
+
+const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'];
+const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+export class IslandMap {
+  zoom = 1; x = 0; y = 0;
+  followId = 0;
+  highlight: { hue: number; near: number } | null = null;
+  vision: { range: number; fov: number } | null = null;
+  private g: CanvasRenderingContext2D;
+  private land: HTMLCanvasElement;
+  private palm: HTMLCanvasElement;
+  private raf = 0;
+  private light = 1;
+  private fitted = false;
+  private still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private canvas: HTMLCanvasElement;
+  private hello: Hello;
+  getLight: () => number;
+
+  constructor(canvas: HTMLCanvasElement, hello: Hello, getLight: () => number) {
+    this.canvas = canvas; this.hello = hello; this.getLight = getLight;
+    this.g = canvas.getContext('2d')!;
+    this.land = this.paintLand();
+    this.palm = this.paintPalm();
+    this.resize();
+    this.raf = requestAnimationFrame(this.frame);
+  }
+  destroy(): void { cancelAnimationFrame(this.raf); }
+  get minZoom(): number { return Math.min(this.canvas.clientWidth / this.hello.w, this.canvas.clientHeight / this.hello.h) * 0.95; }
+  resize(): void {
+    const d = Math.min(2, devicePixelRatio || 1);
+    this.canvas.width = Math.round(this.canvas.clientWidth * d); this.canvas.height = Math.round(this.canvas.clientHeight * d);
+    if (!this.fitted && this.canvas.clientWidth) this.fit();
+    this.bound();
+  }
+  fit(): void { this.fitted = true; this.zoom = Math.max(this.minZoom, Math.min(1.1, this.canvas.clientHeight / this.hello.h)); this.x = this.hello.w / 2; this.y = this.hello.h / 2; }
+  private bound(): void {
+    this.zoom = Math.max(this.minZoom, Math.min(6, this.zoom));
+    this.x = Math.max(0, Math.min(this.hello.w, this.x)); this.y = Math.max(0, Math.min(this.hello.h, this.y));
+  }
+  toWorld(px: number, py: number): { x: number; y: number } { return { x: this.x + (px - this.canvas.clientWidth / 2) / this.zoom, y: this.y + (py - this.canvas.clientHeight / 2) / this.zoom }; }
+  pan(dx: number, dy: number): void { this.x -= dx / this.zoom; this.y -= dy / this.zoom; this.bound(); }
+  zoomAt(px: number, py: number, f: number): void { const a = this.toWorld(px, py); this.zoom *= f; this.bound(); const b = this.toWorld(px, py); this.x += a.x - b.x; this.y += a.y - b.y; this.bound(); }
+  goTo(id: number): boolean { const c = live.cur?.critters.get(id); if (!c) return false; this.x = c.x; this.y = c.y; this.zoom = Math.max(this.zoom, 1.8); return true; }
+  pick(px: number, py: number): Critter | null {
+    const p = this.toWorld(px, py); let best: Critter | null = null, bd = Math.max(16 / this.zoom, 14);
+    for (const c of live.cur?.critters.values() ?? []) { const d = Math.hypot(c.x - p.x, c.y - p.y) - c.r; if (d < bd) { bd = d; best = c; } }
+    return best;
+  }
+
+  private paintLand(): HTMLCanvasElement {
+    const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1;
+    const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
+    const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height);
+    const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+    const sea = SEA_BANDS.map(rgb), land = LAND_BANDS.map(rgb);
+    const sample = (a: Uint8Array, x: number, y: number) => {
+      const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
+      return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
+    };
+    for (let y = 0, o = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++, o += 4) {
+      const v = sample(e, x * S, y * S);
+      // Manchas lisas, como numa impressão a poucas tintas
+      const c = v <= 0.36 ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : v < 0.385 ? land[0]! : land[1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6))]!;
+      img.data[o] = c[0]!; img.data[o + 1] = c[1]!; img.data[o + 2] = c[2]!; img.data[o + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    return cv;
+  }
+  private paintPalm(): HTMLCanvasElement {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 192;
+    const g = cv.getContext('2d')!; g.translate(96, 96);
+    g.fillStyle = 'rgba(16,33,63,.22)'; g.beginPath(); g.ellipse(9, 12, 62, 58, 0, 0, 7); g.fill();
+    for (let i = 0; i < 8; i++) {
+      g.save(); g.rotate(i / 8 * Math.PI * 2 + (i % 2) * 0.16);
+      const L = i % 2 ? 66 : 80;
+      g.fillStyle = i % 2 ? '#2c8a4b' : '#1f7340'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L * 0.5, -21, L, 0); g.quadraticCurveTo(L * 0.5, 21, 0, 0); g.fill();
+      g.strokeStyle = '#8fd07a'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(8, 0); g.lineTo(L * 0.88, 0); g.stroke(); g.restore();
+    }
+    g.fillStyle = '#ffd23f'; for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(Math.cos(i * 1.26) * 9, Math.sin(i * 1.26) * 9, 8, 4, i * 1.26, 0, 7); g.fill(); }
+    return cv;
+  }
+
+  private frame = (now: number): void => {
+    this.raf = requestAnimationFrame(this.frame);
+    const { g, canvas, hello } = this, d = canvas.width / Math.max(1, canvas.clientWidth), cur = live.cur, prev = live.prev;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = SEA_BANDS[0]!; g.fillRect(0, 0, canvas.width, canvas.height);
+    if (!cur) return;
+    const gap = prev ? Math.max(40, Math.min(300, cur.at - prev.at)) : 80, k = this.still ? 1 : Math.min(1, (now - cur.at) / gap);
+    const at = (c: Critter) => {
+      const p = prev?.critters.get(c.id); if (!p) return { x: c.x, y: c.y, a: c.a };
+      const da = ((c.a - p.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      return { x: p.x + (c.x - p.x) * k, y: p.y + (c.y - p.y) * k, a: p.a + da * k };
+    };
+    const target = this.followId ? cur.critters.get(this.followId) : undefined;
+    if (target) { const p = at(target); this.x += (p.x - this.x) * 0.12; this.y += (p.y - this.y) * 0.12; }
+    const z = this.zoom * d;
+    g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
+    g.imageSmoothingEnabled = true;
+    g.drawImage(this.land, 0, 0, hello.w, hello.h);
+    const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
+    const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
+
+    // Comida
+    for (let i = 0; i < cur.nf; i++) {
+      const x = cur.food[i * 4]!, y = cur.food[i * 4 + 1]!, kind = cur.food[i * 4 + 2]!, ripe = cur.food[i * 4 + 3]!;
+      if (!seen(x, y)) continue;
+      if (kind === 1) {
+        g.strokeStyle = ripe < 0.55 ? '#d3e84f' : ripe < 1.55 ? '#ffd21c' : '#8a5a22'; g.lineWidth = 3.4; g.lineCap = 'round';
+        g.beginPath(); g.arc(x, y - 3, 5, 0.35, 2.5); g.stroke();
+      } else if (kind === 2) { g.fillStyle = '#0d5a52'; g.beginPath(); g.ellipse(x, y, 1.8, 4.6, 0.5, 0, 7); g.ellipse(x + 3, y, 1.6, 3.8, -0.5, 0, 7); g.fill(); }
+      else { g.fillStyle = '#c9403a'; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.fillStyle = '#ffe9df'; g.beginPath(); g.arc(x - 0.8, y - 0.8, 1.4, 0, 7); g.fill(); }
+    }
+    // Bichos
+    const simple = z < 0.9;
+    for (const c of cur.critters.values()) {
+      const p = at(c); if (!seen(p.x, p.y)) continue;
+      const dim = this.highlight && Math.abs(((c.hue - this.highlight.hue + 1.5) % 1) - 0.5) > this.highlight.near;
+      if (c.id === this.followId && this.vision) {
+        g.fillStyle = 'rgba(255,253,245,.2)'; g.beginPath(); g.moveTo(p.x, p.y); g.arc(p.x, p.y, this.vision.range, p.a - this.vision.fov, p.a + this.vision.fov); g.closePath(); g.fill();
+      }
+      g.save(); g.translate(p.x, p.y);
+      if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
+      g.rotate(p.a); g.globalAlpha = dim ? 0.18 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
+      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple);
+      g.restore();
+    }
+    g.globalAlpha = 1;
+    // Copas por cima de tudo, transparentes quando se olha de perto
+    g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;
+    for (let i = 0; i < live.trees.length; i += 2) {
+      const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
+      g.drawImage(this.palm, x - 27, y - 27, 54, 54);
+    }
+    g.globalAlpha = 1;
+    // Noite
+    this.light += (this.getLight() - this.light) * 0.05;
+    const night = (1 - this.light) * 0.5;
+    if (night > 0.01) {
+      g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(13,20,66,${night})`; g.fillRect(0, 0, canvas.width, canvas.height);
+      g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
+      if (night > 0.15) for (const c of cur.critters.values()) {
+        if (c.glow < 0.2) continue; const p = at(c); if (!seen(p.x, p.y)) continue;
+        g.globalAlpha = c.glow * night; g.fillStyle = bodyColor(c.hue, 80); g.beginPath(); g.arc(p.x, p.y, c.r * 2.2, 0, 7); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+  };
+}

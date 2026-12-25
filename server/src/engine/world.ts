@@ -55,6 +55,8 @@ export class World {
   trees: Tree[] = [];
   treesRev = 0;
   weather: Weather = 'normal';
+  /** Desligada só em experiências; não faz parte do estado guardado. */
+  spontaneous = true;
   nextId = 1;
   nextSpecies = 1;
   everBorn = 0;
@@ -321,7 +323,7 @@ export class World {
     if (this.tick % SEASON === 0) this.turnSeason();
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
-    if (this.creatures.length < 60 && this.rng.chance(0.08)) {
+    if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
       const t = this.rng.pick(this.terrain.land), g = randomGenome(this.rng);
       this.spawn(g, (t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, null, 70);
       this.year.spontaneous++;
