@@ -84,6 +84,22 @@ O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca v
 
 Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Isto não mostra que viajar conte, nem que não conte: com estes números não sei. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
 
+## Porque é que quem chega de jangada não fica?
+
+Entre os anos 119 e 123 da ilha viva, o mar trouxe quatro jangadas com bichos de terra, e nenhuma pegou. Suspeitei dos caçadores. Numa cópia da ilha do ano 133 repeti a chegada dez vezes, com sorte diferente, em dois mundos: tal como estava, e sem os caçadores desse dia. Nos dois tirei antes os poucos bichos de terra que lá viviam, para só contar os que chegam. Critério fixado antes: descendentes vivos ao fim de um ano, com mais de 2,3 erros-padrão entre os dois mundos, e a maior parte das mortes por dentada.
+
+| | Com caçadores | Sem caçadores |
+|---|---|---|
+| Chegadas que ainda tinham descendentes ao fim de um ano | 1 em 10 | **7 em 10** |
+| Descendentes vivos, em média | 1,7 | 14,4 |
+| Mortos à fome | 46 | 110 |
+| Mortos por caçadores da ilha | 67 | 0 |
+| **Mortos por companheiros de jangada ou descendentes deles** | **81** | **681** |
+
+Os caçadores contam: sem eles ficam mais 12,7 descendentes por chegada (erro-padrão 4,7). Mas são só metade da resposta, e a outra metade não a previa: **os recém-chegados comem-se uns aos outros**, e mesmo com caçadores por perto isso mata mais do que eles. A jangada traz o último modo de vida terrestre que prosperou, e esse já quase vivia de carne (dieta 0,41, quando a partir de 0,45 conto um bicho como caçador).
+
+O que isto **não** mostra: o que aconteceria noutra ilha ou noutro ano, porque as dez chegadas partem todas do mesmo dia. E tirar os caçadores também deixa mais espaço e comida, não só mais segurança.
+
 ## Repetir
 
 ```sh
@@ -92,6 +108,7 @@ Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 
 ./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
 ./dev.sh server node src/disaster.ts 441 10 20 # semente, anos antes e depois do corte
 ./dev.sh server node src/archipelago.ts 461 5 25 0.5 # semente, ilhas, anos, jangadas por ilha e por ano
+./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
