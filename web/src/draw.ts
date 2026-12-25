@@ -53,6 +53,6 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
 /** Duas baforadas a sair do focinho de quem está esfalfado. `t` vai de 0 a 1 e recomeça. */
 export function drawPant(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, t: number): void {
   g.save(); g.translate(x, y); g.rotate(a); g.lineWidth = Math.max(0.7, r * 0.1); g.strokeStyle = `rgba(16,33,63,${0.75 * (1 - t)})`; g.fillStyle = `rgba(255,253,245,${0.95 * (1 - t * t)})`;
-  for (const s of [-1, 1]) { g.beginPath(); g.arc(r * (1.75 + t * 0.7), s * r * (0.35 + t * 0.35), r * (0.2 + t * 0.2), 0, 7); g.fill(); g.stroke(); }
+  for (const s of [-1, 1]) { g.beginPath(); g.arc(r * (1.5 + t * 0.55), s * r * (0.26 + t * 0.3), r * (0.14 + t * 0.2), 0, 7); g.fill(); g.stroke(); }
   g.restore();
 }

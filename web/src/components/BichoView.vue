@@ -68,7 +68,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <BrainLab :key="bicho.id" :b="bicho" />
       <h2>Corpo</h2>
       <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></dl>
-      <p v-if="bicho.breath" class="quiet">{{ gait }}</p>
+      <p v-if="bicho.breath" class="facts">{{ gait }}</p>
     </template>
   </section>
 </template>

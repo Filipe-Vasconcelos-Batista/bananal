@@ -268,6 +268,57 @@ O mar separa tão bem como a parede: enquanto está em cima, as espécies que vi
 
 O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam ver efeitos grandes, vi um só ciclo, e contar espécies na ilha toda é outra pergunta do que ver se os dois lados se afastam, e isso afastaram-se. Os terrenos também foram escolhidos por se partirem bem, e não representam as outras ilhas.
 
+## Correr cansa: aparecem a chita e o caçador por exaustão?
+
+**Não os vi aparecer mais do que ao acaso.** Até aqui corria-se à velocidade máxima para sempre. Com esta regra há um fôlego que se gasta, e um gene escolhe entre arrancar muito depressa e aguentar muito tempo. Todos nascem com ele a meio. Foram dez ilhas por braço (sementes 671 a 680), 30 anos cada, comparadas semente a semente. As regras e o [critério](experiencias/2026-12-25-folego.md) ficaram escritos antes de validar, e os números da regra são os primeiros que experimentei.
+
+**Na ilha, afastam-se do meio?** A medida é a distância média do gene a 0,5, nos últimos dez anos. No controlo todos se cansam por igual: o gene muda, mas não faz nada.
+
+| | Com efeito | Sem efeito | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Caçadores | 0,192 | 0,208 | −0,016 (0,033) | 0,5 |
+| Presas | 0,151 | 0,217 | −0,066 (0,041) | 1,6 |
+
+Eram precisos 3,1 erros-padrão. **Não sei**, para uns e para outros. O acaso leva este gene quase tão longe como o faria uma seleção forte, e com dez ilhas isso esconde quase tudo. Também não se vê que se dividam em dois grupos. Um terço dos caçadores acabou do lado do arranque (35%), exatamente como no controlo (35%). Do lado da resistência ficaram 9%, contra 14%.
+
+**E se o gene for sorteado?** No ano 30, em quatro cópias de cada ilha, sorteio a cada bicho o arranque (0,1), o meio (0,5) ou a resistência (0,9). Um ano depois conto os descendentes de cada um. Sem seleção, cabe um terço a cada valor.
+
+| Parte dos descendentes | Arranque | Meio | Resistência | Os dois extremos juntos (erro-padrão) |
+|---|---|---|---|---|
+| Caçadores (9 ilhas) | 30% | 38% | 32% | 62,1% (5,3), quando sem seleção são 66,7% |
+| Presas (10 ilhas) | 23% | 41% | 36% | **58,6%** (2,3) |
+
+- **Entre as presas ganha o meio**, por 3,6 erros-padrão. Quem perde é sobretudo o arranque.
+- **Entre os caçadores, não sei.** Nenhum dos três valores se distingue de um terço.
+- **Uns e outros não são iguais.** O arranque deixa mais descendentes entre os caçadores do que entre as presas: 8,9 pontos de diferença (erro-padrão 3,6), ou 2,45 erros-padrão quando eram precisos 2,3. Passou por pouco. Não quer dizer que arrancar compense a quem caça, só que lhe custa menos do que a quem foge.
+
+**Faz mal à ilha? Não sei, e há um sinal de alerta.**
+
+| | Correr cansa | Não cansa | Diferença (erro-padrão) | Pior caso a 95% | Limite |
+|---|---|---|---|---|---|
+| Os três modos de vida convivem | 73,9% | 59,7% | +14,3 pontos (15,6) | −14 | −10 |
+| Habitantes | 238 | 256 | −18 (13) | −43, ou −16,6% | −10% |
+
+O alerta não estava no critério: o tempo com nadadores (15 ou mais) desceu de 97% para 84%, uma diferença de 13 pontos (erro-padrão 4,2). Vi muitas medidas, e uma destas pode aparecer por acaso, mas é grande e em nenhuma das dez ilhas subiu.
+
+**Como acabam as perseguições** nas ilhas em que correr cansa, nos últimos dez anos. Cada número é a média das ilhas com pelo menos 20 perseguições desse tipo, com o erro-padrão. 30 instantes são um segundo, e um corpo médio tem 18 unidades de largura.
+
+| Caçador | Ilhas | Dão em presa | Duram (instantes) | Correm (unidades) | As que dão em presa: duram | e correm |
+|---|---|---|---|---|---|---|
+| De arranque | 7 | 16% (5) | 47 (2) | 76 (4) | 44 (4) | 55 (5) |
+| Do meio | 10 | 12% (4) | 46 (1) | 86 (4) | 43 (4) | 62 (6) |
+| De resistência | 6 | 5% (5) | 47 (1) | 96 (5) | 41 (7), em 3 ilhas | 73 (5) |
+
+As perseguições são curtas, segundo e meio, seja qual for o caçador. Não vi nenhuma maneira de caçar por exaustão: para isso, quem foge teria de se cansar primeiro, e não há tempo. Isto é descrição, e não prova. Estes caçadores vivem em ilhas diferentes, com outros cérebros e outras presas, e as diferenças entre linhas não estão testadas.
+
+**O que não esperava, e o que correu mal.**
+
+- **Os caçadores quase não descansam.** A qualquer hora, 47% deles têm menos de um décimo do fôlego, e os de arranque acabam as perseguições com 14%, em média. Sem descanso não há arranque: um bicho desses, sem fôlego, corre a pouco mais de metade da velocidade do corpo. Pode ser esta a razão de a vantagem não aparecer, mas não a testei.
+- A primeira medida tinha pouca força, e eu já o sabia pela afinação. Só o sorteio do gene deu respostas.
+- Uma ilha ficou fora da prova dos caçadores porque só tinha 8 no ano 30. Com ela, a diferença entre caçadores e presas seria de 8,0 pontos, 2,35 erros-padrão.
+
+O que isto **não** mostra: que a chita e o caçador por exaustão não possam aparecer. Trinta anos podem ser poucos, a prova direta só vê um ano, e mede os genes em bichos com cérebros feitos a outra medida. Outros números para o cansaço dariam outra história.
+
 ## Repetir
 
 ```sh
@@ -286,6 +337,7 @@ O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
+./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```

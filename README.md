@@ -25,14 +25,14 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com bananeiras que evoluem, ou com as duas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com bananeiras que evoluem, com um mar que sobe e desce ou com bichos que se cansam a correr, tudo junto ou à parte, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
 ### Observar
 
 - **Ver o tempo e os acontecimentos no mapa**: chuva, neve, chão gretado na seca e gelo no frio rigoroso; um salto onde alguém nasce, uma cruz onde alguém morre e um estalo onde há uma dentada. A 16× e a 64× só se mostra parte dos nascimentos e mortes, e nenhuma dentada.
-- **Colorir o mapa** pela dieta, pelo jeito para nadar ou pela energia, para ver num relance onde andam os caçadores ou quem tem fome.
+- **Colorir o mapa** pela dieta, pelo jeito para nadar, pela energia ou, onde correr cansa, pelo fôlego, para ver num relance onde andam os caçadores ou quem tem fome.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
 - **Deixar correr o documentário**: a câmara escolhe sozinha o que mostrar, segue-o um bocado, diz numa legenda o que se sabe dele e passa a outro. Qualquer tecla ou toque volta atrás.
@@ -114,6 +114,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Se reconhecerem a família, poupam-na? | Não se viu, nem o cuidado com as crias vingou por isso |
 | Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
 | Um mar que sobe e desce faz espécies novas? | Não sei. Enquanto a terra está partida os dois lados afastam-se muito, mas cinco anos depois de se juntar já não se nota |
+| Se correr cansar, aparecem a chita e o caçador por exaustão? | Não se viu. Entre as presas ganha quem fica a meio, e entre os caçadores não sei |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -125,7 +126,7 @@ server/src/          cronista, base de dados, servidor, laboratório e experiên
 web/src/             interface em Vue 3 e mapa em canvas
 ```
 
-**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais um à parte para o cuidado com as crias, que só tem efeito se o ligares, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
+**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais dois à parte, para o cuidado com as crias e para o fôlego, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
 **A ilha.** Quatro estações, dia e noite. De noite, a luz à volta de um bicho é a que ele próprio acende, na sua cor. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
@@ -140,6 +141,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O ADN das bananeiras** (só nas ilhas que nascem com ele, ou com `FLORA=1`). Cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
 
 **O mar que sobe e desce** (só nas ilhas que nascem com ele). Uma volta inteira demora 40 anos. O mar sobe devagar até cobrir as passagens mais baixas e deixar dois pedaços grandes de terra, fica cerca de onze anos em cima e volta a descer. A costa muda uma vez por estação. As bananeiras que ficam debaixo de água morrem e a fruta perde-se; os bichos têm de se arranjar, e quem não nada anda mais devagar na água e gasta mais. Pelo menos 55% da terra fica sempre seca. A crónica conta quando a terra se parte e quando se volta a juntar. São raros os terrenos que se partem assim, por isso uma ilha destas tem quase sempre um terreno diferente do que teria, com o mesmo nome, se o mar estivesse parado. O mar separa mesmo os dois lados, mas a diferença desfaz-se em cerca de cinco anos depois de a terra se juntar. Se faz mais ou menos espécies, ou se faz mal ao equilíbrio, ainda não sei. Sem esta regra, a ilha vive exatamente a mesma história.
+
+**O fôlego** (só nas ilhas que nascem com ele). Correr cansa, e andar devagar ou parar devolve o fôlego. Um gene escolhe entre arranque e resistência, e nenhum dos extremos é melhor em tudo. Quem é de arranque corre até 40% mais depressa do que o corpo daria, mas ao fim de três segundos fica-se pelos 60%. Quem é de resistência anda sempre perto dos 96% e quase não abranda. O meio, em que todos nascem, fica à volta da velocidade das outras ilhas. O bicho sente o próprio cansaço, no lugar do brilho dos outros, que nunca quis dizer nada. Procurei a chita e o caçador por exaustão, e não os vi aparecer mais do que ao acaso; entre as presas, quem ganha é o meio. Se isto faz mal ao equilíbrio, não sei: nas dez ilhas que comparei houve menos tempo com nadadores. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 
