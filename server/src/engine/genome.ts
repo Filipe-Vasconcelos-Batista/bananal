@@ -48,13 +48,13 @@ export function inherit(gene: number, child: Genome, mother: Genome, mate: Genom
 }
 export const inheritCare = (child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void => inherit(G.care, child, mother, mate, rng);
 
-export function mutate(parent: Genome, rng: Rng): Genome {
+/** `body` e `brain` dizem quanto muda cada parte: os dois são o gene da mutação, a não ser numa experiência que os separe. */
+export function mutate(parent: Genome, rng: Rng, body = parent[G.mutation]!, m = parent[G.mutation]!): Genome {
   const g = parent.slice();
-  const m = parent[G.mutation]!;
   const pw = 0.02 + 0.1 * m, sigma = 0.12 + 0.35 * m;
   for (let i = 0; i < OLD; i++) {
     if (!rng.chance(BODY_CHANCE)) continue;
-    const v = g[i]! + rng.gauss() * bodyStep(m);
+    const v = g[i]! + rng.gauss() * bodyStep(body);
     g[i] = i === G.hue ? v - Math.floor(v) : Math.max(0, Math.min(1, v));
   }
   for (let i = NG; i < GENOME_LEN; i++) {

@@ -139,6 +139,8 @@ export class World {
    * grande, até `force` da despesa de base nas pontas. Pertence à ilha: escolhe-se quando nasce e guarda-se com ela.
    */
   climate: Climate | null = null;
+  /** Só para experiências: quanto mudam o corpo e o cérebro das crias, quando não é o gene a dizê-lo. Não se guarda. */
+  fixedSteps: [body?: number | undefined, brain?: number | undefined] = [];
   /** O desvio da era em que se está. Só depende do instante: não se guarda. */
   private drift = 0;
   /** Quanto o norte é mais chuvoso do que o sul, ou 0 se chove por igual. Escolhe-se quando a ilha nasce e guarda-se com ela. */
@@ -448,7 +450,7 @@ export class World {
   }
   /** Uma cria de `mother`. O cuidado e o fôlego sorteiam-se com dados próprios, tirados do número da cria. */
   private child(mother: Genome, mate: Genome | null): Genome {
-    const g = mutate(mate ? crossover(mother, mate, this.rng) : mother, this.rng);
+    const g = mutate(mate ? crossover(mother, mate, this.rng) : mother, this.rng, ...this.fixedSteps);
     if (this.careMutates) inheritCare(g, mother, mate, new Rng(Math.imul(this.seed ^ 0x5bd1e995, 31) + this.nextId));
     if (this.breathMutates) inherit(G.breath, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x2c1b3c6d, 31) + this.nextId));
     return g;
