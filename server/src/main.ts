@@ -20,7 +20,7 @@ const env = process.env;
 const PORT = Number(env.PORT ?? 8000), DATA = env.DATA_DIR ?? '/data', WEB = env.WEB_DIR ?? '/app/web';
 const HOSTS = new Set((env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1').split(',').map((h) => h.trim()));
 const SPEEDS = [0, 1, 4, 16, 64];
-const CARE = env.CUIDADO !== '0';
+const CARE = env.CUIDADO === '1';
 
 mkdirSync(DATA, { recursive: true });
 const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');

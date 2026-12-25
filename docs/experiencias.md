@@ -39,6 +39,39 @@ Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 
 
 Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pontos, com erros-padrão de 6 e 5). A medida foi mal escolhida: esta ilha renova-se tão depressa que, mesmo sem catástrofe, quase tudo já é novo ao fim de cinco anos. O salto do primeiro ano é grande, mas não era a pergunta combinada, e com poucos sobreviventes a ilha volta a criar bichos ao acaso, o que pode explicar parte dele. O que se vê bem é a recuperação: de cerca de 13 sobreviventes, a população volta ao normal num ano.
 
+## Cuidar das crias evolui sem ninguém pedir?
+
+Não vi sinal disso. Há um gene, `cuidado`, que começa a 0 em todos e só aparece por mutação. Quem o tem passa energia à própria cria, se ela estiver perto (60), tiver menos de meio dia de vida e estiver com mais fome do que quem a gerou. O máximo é 0,3 por instante, e perde-se um décimo. No controlo o gene muda da mesma maneira, mas não faz nada. É preciso, porque o gene não pode descer de 0 e o acaso, sozinho, já o faz subir. O [critério](experiencias/2026-12-25-cuidado.md) ficou escrito antes de validar, e experimentei uma só versão das regras.
+
+Gene médio de cada ilha, em 45 ilhas (sementes 91 a 106 e 301 a 329):
+
+| | Com efeito | Controlo |
+|---|---|---|
+| Ano 10 | 0,11 | 0,11 |
+| Ano 20 | 0,16 | 0,17 |
+| **Ano 30 (medida principal)** | **0,18** | **0,21** |
+| Metade das ilhas do meio, ano 30 | 0,08 a 0,27 | 0,12 a 0,26 |
+| Mínimo e máximo, ano 30 | 0,03 a 0,60 | 0,04 a 0,50 |
+
+A diferença é de −0,02 (erro-padrão 0,03; p = 0,36). O cuidado acontecia: no último ano, as crias estavam a receber comida em 18% dos instantes, na ilha mediana. Numa prova direta, 60 bichos com o gene em 0,5 contra 60 iguais com ele a 0, em 10 sementes (401 a 410), quem cuida ficou com 47% dos descendentes (erro-padrão 3), e sem seleção esperava-se 50%.
+
+**Faz mal à ilha?** Dos anos 3 aos 30, nas mesmas 45 ilhas:
+
+| | Com cuidado | Controlo | Diferença (erro-padrão) | Limite |
+|---|---|---|---|---|
+| Tempo em que os três modos de vida convivem | 68,8% | 70,0% | −1,3 pontos (4,9) | −5 |
+| Pior caso dessa diferença, a 95% | | | −9,5 | −10 |
+| Tempo com caçadores | 78,6% | 77,3% | +1,3 (3,9) | −5 |
+| Tempo com nadadores | 86,7% | 89,7% | −3,0 (3,7) | −5 |
+| Bichos | 222 | 215 | +7 (7) | −10% |
+| Espécies | 7,7 | 7,2 | +0,5 (0,4) | −10% |
+
+Cumpriu todos os limites, mas o do pior caso por meio ponto. E se o cuidado se espalhasse? Com todos a nascer com o gene em 0,5, em 10 ilhas (91 a 100) durante 10 anos, os três modos de vida conviveram 25% do tempo, contra 43% no controlo (−17 pontos, erro-padrão 9). Esta prova não decidia nada e é pequena, mas é um aviso. Como o cuidado não traz ganho que se veja e não se pode desfazer numa ilha que já vive, ficou desligado por omissão. Essa cautela foi decidida depois de ver os números; o critério, sozinho, deixava-o ligar.
+
+**A amostra foi encurtada.** Estavam previstas 80 ilhas. A meio, o Filipe pediu menos simulações, e parei antes de ver qualquer resultado. O erro-padrão da convivência ficou perto de 5 pontos, em vez de 4. As provas secundárias também encolheram: a direta de 24 sementes para 10 e de dois valores do gene para um, a do gene espalhado de 16 para 10.
+
+O que isto **não** mostra: que cuidar nunca compense. Uma vantagem ou um custo pequenos passavam despercebidos, só experimentei uma maneira de cuidar, e os bichos não têm nenhum sentido que lhes diga que uma cria é sua, por isso não podem aprender a ficar por perto. Também nada diz sobre ilhas com mais de 30 anos.
+
 ## Repetir
 
 ```sh
@@ -48,4 +81,6 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 ./dev.sh server node src/disaster.ts 441 10 20 # semente, anos antes e depois do corte
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
+./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
+./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```
