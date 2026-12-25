@@ -6,7 +6,7 @@ export const W = 340, H = 84;
 export type Key = Exclude<keyof Stat, 'tick'>;
 export interface Line { key: Key; label: string; hint?: string }
 export const when = (t: number): string => `ano ${(t / YEAR + 1).toFixed(1).replace('.', ',')}`;
-export const shown = (n: number | null | undefined, none = '–'): string => n === null || n === undefined ? none : String(n).replace('-', '\u2212');
+export const shown = (n: number | null | undefined, none = '–'): string => n === null || n === undefined ? none : String(n).replace('-', '\u2212').replace('.', ',');
 /** Altura de um valor. Um pouco abaixo de zero, que é ruído, desenha-se no zero. */
 export const height = (n: number, max: number): number => H - 2 - Math.max(0, Math.min(max, n)) / max * (H - 10);
 /** O traço de uma medida. Onde não há medida a linha parte-se: nunca desce a zero nem salta por cima. */

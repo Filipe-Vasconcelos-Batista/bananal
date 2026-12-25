@@ -25,6 +25,7 @@ const plots = computed<Plot[]>(() => {
     one('swim', 'Bons nadadores', 'Bichos com corpo para nadar. Não diz quantos estão agora na água.'),
     one('species', 'Espécies', 'As que têm nome na crónica. Uma descida pode ser só haver menos bichos, e não menos variedade entre eles.'),
     one('muta', 'Quanto mudam as crias', 'A média do gene que diz quanto uma cria sai diferente da mãe, de 0 a 100. Mesmo a zero muda um pouco. Costuma nascer menos variedade quando desce, mas uma descida não diz porquê.', 100),
+    one('neuronios', 'Neurónios', 'Quantos tem cada bicho no meio do cérebro, em média. Os primeiros têm 4 e cabem até 24. Uma subida não prova que pensem melhor: uma cópia pode ficar só porque perdê-la faz mal.'),
     one('trees', 'Bananeiras', 'Árvores de pé. Não diz quanta fruta há: isso também depende da estação e do tempo que faz.'),
     { title: 'Genes das bananeiras', top: 100, lines: [{ key: 'polpa', label: 'polpa', hint: 'pouca → muita' }, { key: 'casca', label: 'casca', hint: 'fina → grossa' }, { key: 'raiz', label: 'raiz', hint: 'curta → funda' }],
       note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
