@@ -46,7 +46,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 
 ### Perceber a história
 
-- **Ler a crónica**: espécies novas, extinções, secas, recordes e o balanço de cada ano, com pesquisa.
+- **Ler a crónica**: espécies novas, extinções, secas, recordes, e o balanço de cada ano e de cada século, com pesquisa.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.

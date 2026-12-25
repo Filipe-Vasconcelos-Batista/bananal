@@ -43,3 +43,15 @@ test('a crónica conta o fim de uma doença pequena sem lhe chamar epidemia', ()
   assert.equal(one.title, 'A doença não pegou'); assert.match(one.text, /Só adoeceu um bicho\.$/); assert.match(few.text, /Adoeceram 7 bichos, e 1 morreu de fome antes de sarar\.$/);
   assert.equal(narrate({ type: 'fim-epidemia', tick: 0, data: { ...end, infetados: 40 } })!.title, 'A epidemia acabou');
 });
+
+test('ao fim de cem anos o cronista olha para trás', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'seculo-')), store = new Store(join(dir, 'x.db'));
+  const born = (id: number, nome: string, tick: number) => store.track({ type: 'espécie', tick, data: { id, pai: 0, nome, nasceu: tick, genoma: '' } }), end = (id: number, tick: number, pico: number) => store.track({ type: 'extinção', tick, data: { id, pico } });
+  try {
+    born(1, 'Longa vita', 0); end(1, 40 * YEAR, 50); born(2, 'Multa', 5 * YEAR); end(2, 9 * YEAR, 264); born(3, 'Viva', 50 * YEAR);
+    const l = store.legends(0, 100 * YEAR); assert.equal(l.longest!.name, 'Longa vita'); assert.equal(l.largest!.name, 'Multa'); assert.equal(l.ended, 2);
+    const base = { ano: 100, nasceram: 1234567, geracoes: 480, acabaram: 2, vivas: 6, antiga: 'Longa vita', durou: 40 * YEAR, maior: 'Multa', pico: 264 };
+    assert.equal(tell('século', base, 100), 'Já passaram por aqui 1 234 567 bichos, em 480 gerações. Nos últimos cem anos acabaram 2 espécies com nome. A que durou mais foi Longa vita, 40 anos. A mais numerosa foi Multa, com 264. Hoje vivem cá 6.');
+    assert.doesNotMatch(tell('século', { ...base, acabaram: 0, antiga: null, durou: 0, maior: null, pico: 0 }, 100), /null|undefined|NaN/);
+  } finally { store.close(); rmSync(dir, { recursive: true }); }
+});
