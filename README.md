@@ -25,7 +25,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com bichos que se cansam a correr, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com bichos que se cansam a correr, com corpos grandes que pagam o seu peso, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
@@ -143,6 +143,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O clima** (só nas ilhas que nascem com ele). A oeste faz frio e a leste calor, cada vez mais até às pontas. No frio um corpo pequeno gasta mais, no calor gasta mais um grande, até 60% da despesa de quem está parado, para os corpos nos extremos do tamanho. Os bichos não sentem a temperatura, só lhe pagam o preço. Se durante três anos seguidos os do frio forem bem maiores do que os do calor, a crónica conta-o, sem jurar que foi do clima: numa de três ilhas sem ele, a mesma diferença apareceu por acaso.
 
 **As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado. Em dez ilhas, durante 30 anos, não vi que as eras o evitassem.
+
+**O peso** (só nas ilhas que nascem com ele). Um corpo que cresce ganha força com a grossura, mas peso com o volume: é por isso que um elefante não salta. Sem esta regra, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno e ainda é um pouco mais rápido, e houve um mundo que se encheu de gigantes. Com ela, quem passa do tamanho médio paga como na natureza e fica mais lento. Do meio para baixo não muda nada.
 
 **A chuva** (só nas ilhas que nascem com ela). A norte chove muito, a sul quase nada. Uma árvore na ponta norte dá 1,6 vezes a fruta de sempre, e na ponta sul 0,4. A sul a fruta também vem em aguaceiros, quase toda num dia em cada três, e ter raízes fundas rende mais. O clima corre de oeste para leste e a chuva de norte para sul, por isso as duas regras juntas dão quatro cantos diferentes: frio e molhado, quente e molhado, frio e seco, quente e seco. A chuva não acrescenta comida: se as árvores estivessem espalhadas por igual, a ilha daria a mesma fruta. Em dez ilhas, ao fim de 20 anos, as árvores do sul tinham raízes mais fundas do que as do norte. Se os bichos dos dois lados também se tornam diferentes, não sei.
 
