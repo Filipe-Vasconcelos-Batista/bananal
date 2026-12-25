@@ -31,6 +31,7 @@ Exemplo: `ILHA=madeira docker compose up -d`. A ilha anterior fica guardada.
 - **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
 - **Experimentar um cérebro**: arrasta uma banana, carne ou um bicho grande à volta de uma cópia do bicho e vê por onde iria. Na ilha nada muda.
 - **Pôr duas espécies em duelo**: 60 de cada lado, em três ilhas novas, durante um ano. Também com espécies extintas.
+- **Levar um bicho para outra ilha**: guarda-lhe o passaporte num ficheiro e abre-o na outra, ou envia-o a um amigo que também tenha um Bananal.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.

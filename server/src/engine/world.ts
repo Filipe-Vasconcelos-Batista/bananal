@@ -4,7 +4,7 @@ import {
   START_TREES, TILE, TW, W, YEAR,
 } from './config.ts';
 import {
-  crossover, decodeGenome, distance, encodeGenome, G, mutate, NH, NI, NO, randomGenome, think, type Genome,
+  crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, mutate, NH, NI, NO, randomGenome, think, type Genome,
 } from './genome.ts';
 import { epithet, newGenus, personName } from './names.ts';
 import { Rng } from './rng.ts';
@@ -31,7 +31,8 @@ export type Command =
   | { type: 'bananas'; x: number; y: number }
   | { type: 'tree'; x: number; y: number }
   | { type: 'name'; id: number; name: string }
-  | { type: 'revive'; id: number; name: string; genome: string };
+  | { type: 'revive'; id: number; name: string; genome: string }
+  | { type: 'arrive'; species: string; from: string; genome: string };
 
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
@@ -469,6 +470,7 @@ export class World {
       return ok;
     }
     if (cmd.type === 'revive') return this.revive(cmd.id, cmd.name, decodeGenome(cmd.genome));
+    if (cmd.type === 'arrive') return this.arrive(cmd.species, cmd.from, cmd.genome);
     const c = this.byId.get(cmd.id);
     if (!c) return false;
     c.name = cmd.name;
@@ -485,6 +487,17 @@ export class World {
     s.name = `${name.split(' ')[0]} redivivus`; s.parent = s.root = id;
     for (let i = 1; i < RECOGNISED_AT; i++) this.spawn(genome.slice(), x + this.rng.range(-50, 50), y + this.rng.range(-50, 50), first, 90);
     this.emit('regresso', { id: s.id, nome: s.name, antiga: name });
+    return true;
+  }
+  /** Um bicho de outra ilha chega com cinco irmãos iguais; sozinho não teria hipótese. */
+  private arrive(species: string, from: string, code: string): boolean {
+    const genome = foreignGenome(code);
+    if (!genome || this.creatures.length + 6 > MAX_CREATURES) return false;
+    const t = this.rng.pick(genome[G.aqua]! > 0.6 && this.terrain.shallow.length ? this.terrain.shallow : this.terrain.land);
+    const x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE, first = this.spawn(genome, x, y, null, 90), s = this.species.get(first.species)!;
+    s.name = species;
+    for (let i = 1; i < 6; i++) this.spawn(genome.slice(), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 90);
+    this.emit('chegada', { id: first.id, especie: species, ilha: from });
     return true;
   }
   /** Aspeto médio dos membros vivos: a espécie muda, e o seu retrato também. */

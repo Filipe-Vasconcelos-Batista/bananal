@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
 import BrainLab from './BrainLab.vue';
 import Sticker from './Sticker.vue';
@@ -27,6 +28,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
 <template>
   <section aria-label="Bicho">
     <p v-if="!bicho" class="quiet">Clica num bicho no mapa para o seguires e veres o que lhe vai na cabeça.</p>
+    <div v-if="!bicho" class="arrive"><h2>Receber um bicho de outra ilha</h2><p class="quiet">Abre um passaporte guardado noutra ilha. O visitante chega com cinco irmãos.</p><label class="plain file">Escolher passaporte<input type="file" accept=".json" @change="(e) => { const i = e.target as HTMLInputElement; readPassport(i.files?.[0]); i.value = ''; }" /></label></div>
     <template v-else>
       <div class="card"><Sticker :look="look" :size="96" />
         <div><h3>{{ bicho.name }}</h3><p><em>{{ bicho.species }}</em>, {{ bicho.gen }}.ª geração</p>
@@ -36,7 +38,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
-      <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
+      <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="savePassport(bicho)">Guardar passaporte</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
       <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
       <h2>Cérebro</h2>
       <p class="quiet">Do que sente, à esquerda, ao que faz, à direita. Linha cheia puxa, tracejada trava.</p>

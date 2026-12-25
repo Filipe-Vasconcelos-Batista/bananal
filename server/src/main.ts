@@ -73,7 +73,7 @@ const server = createServer(async (req, res) => {
 // ---------- WebSocket ----------
 interface Client { ws: WebSocket; alive: boolean; follow: number; trees: number; tokens: number }
 const clients = new Set<Client>();
-const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
+const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
 server.on('upgrade', (req, socket, head) => {
   let same = false;
   try { same = new URL(req.headers.origin ?? '').host === req.headers.host; } catch { /* origem inválida */ }
@@ -142,8 +142,12 @@ function handle(c: Client, m: Record<string, unknown>): void {
     const s = store.speciesById(m.id as number);
     if (s && s.died !== null) cmd = { type: 'revive', id: s.id, name: s.name, genome: s.genome };
   }
+  if (m.t === 'arrive' && typeof m.species === 'string' && typeof m.from === 'string' && typeof m.genome === 'string') {
+    const species = m.species.replace(/[^\p{L} ]/gu, '').trim().slice(0, 40), from = m.from.replace(/[^\p{L}\p{N} -]/gu, '').trim().slice(0, 40);
+    if (species && from) cmd = { type: 'arrive', species, from, genome: m.genome };
+  }
   if (!cmd) return;
-  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : 'Esse bicho já não está na ilha.' });
+  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : cmd.type === 'arrive' ? 'Não pôde entrar: o passaporte está estragado ou a ilha está cheia.' : 'Esse bicho já não está na ilha.' });
   drain();
   // Guarda já: em pausa o relógio não anda e o gesto do visitante perdia-se numa falha.
   store.save(world.save());

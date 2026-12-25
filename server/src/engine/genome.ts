@@ -60,6 +60,14 @@ export function crossover(a: Genome, b: Genome, rng: Rng): Genome {
   return g;
 }
 
+/** Aceita um genoma vindo de fora: tamanho certo, sem valores impossíveis. */
+export function foreignGenome(s: string): Genome | null {
+  let g: Genome;
+  try { g = decodeGenome(s); } catch { return null; }
+  for (let i = 0; i < GENOME_LEN; i++) { const v = g[i]!; if (!Number.isFinite(v) || (i < NG ? v < 0 || v > 1 : Math.abs(v) > 4)) return null; }
+  return g;
+}
+
 /** Distância genética: 1 corresponde aproximadamente ao limiar de espécie. */
 export function distance(a: Genome, b: Genome): number {
   let body = 0;

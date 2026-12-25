@@ -26,6 +26,7 @@ export function narrate(e: WorldEvent): Entry | null {
   const d = e.data, pick = (...o: string[]): string => o[(Math.imul(e.tick, 2654435761) >>> 0) % o.length]!;
   const entry = (title: string, text: string, weight: 1 | 2 | 3, ref: number | null = null): Entry => ({ tick: e.tick, type: e.type, title, text, weight, ref });
   switch (e.type) {
+    case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.
     case 'espécie': if (String(d.nome).endsWith(' redivivus') && !d.paiNome) return null; return entry(String(d.nome), `${d.paiNome

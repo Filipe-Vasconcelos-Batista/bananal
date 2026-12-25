@@ -75,6 +75,14 @@ test('ao fim de alguns anos sabem ir buscar comida, e medir isso não muda o fut
   assert.equal(print(w), before);
   assert.ok(evolved > skill(novice.creatures, 300) + 30, `evoluídos ${evolved}%`);
 });
+test('passaportes: chega quem é válido, e só esse', () => {
+  const w = run(new World(9), 300), g = randomGenome(new Rng(5)), n = w.creatures.length, bad = g.slice(); bad[20] = NaN; const giant = g.slice(); giant[0] = 50;
+  for (const x of ['', 'lixo', encodeGenome(bad), encodeGenome(giant)]) assert.equal(w.apply({ type: 'arrive', species: 'Musa peregrina', from: 'madeira', genome: x }), false);
+  assert.equal(w.creatures.length, n);
+  assert.ok(w.apply({ type: 'arrive', species: 'Musa peregrina', from: 'madeira', genome: encodeGenome(g) }));
+  assert.equal(w.creatures.length, n + 6); assert.equal([...w.species.values()].find((s) => s.name === 'Musa peregrina')!.count, 6);
+  run(w, 100);
+});
 test('duelo: conta os descendentes de cada equipa e é reprodutível', () => {
   const rng = new Rng(3), a = [randomGenome(rng)], b = [randomGenome(rng)], seen: number[] = [];
   const r = duel(a, b, 42, 7, 0.1, (_, done) => seen.push(done));

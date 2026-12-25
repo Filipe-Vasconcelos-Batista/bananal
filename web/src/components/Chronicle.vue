@@ -12,7 +12,7 @@ async function more() {
   } catch { notify('Não consegui ler mais. Tenta outra vez.');
   } finally { busy.value = false; }
 }
-function open(e: Entry) { if (e.type === 'batismo' || e.type === 'natal') emit('bicho', e.ref!); else emit('species', e.ref!); }
+function open(e: Entry) { if (['batismo', 'natal', 'chegada'].includes(e.type)) emit('bicho', e.ref!); else emit('species', e.ref!); }
 </script>
 <template>
   <section aria-label="Crónica">
@@ -21,7 +21,7 @@ function open(e: Entry) { if (e.type === 'batismo' || e.type === 'natal') emit('
     <ol class="chronicle">
       <li v-for="e in shown" :key="e.id" :class="['w' + e.weight, 'k-' + e.type]">
         <time>{{ e.date }}</time>
-        <h3><button v-if="e.ref && ['espécie', 'extinção', 'regresso', 'batismo', 'natal'].includes(e.type)" class="link" @click="open(e)">{{ e.title }}</button><template v-else>{{ e.title }}</template></h3>
+        <h3><button v-if="e.ref && ['espécie', 'extinção', 'regresso', 'batismo', 'natal', 'chegada'].includes(e.type)" class="link" @click="open(e)">{{ e.title }}</button><template v-else>{{ e.title }}</template></h3>
         <p>{{ e.text }}</p>
       </li>
     </ol>
