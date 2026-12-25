@@ -11,6 +11,7 @@ import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { World, type Command } from './engine/world.ts';
 import { encodeFilm, encodeFrame } from './frame.ts';
+import { Pedigree } from './pedigree.ts';
 import { skill } from './skill.ts';
 import { STAT_EVERY, Store } from './store.ts';
 
@@ -21,19 +22,20 @@ const SPEEDS = [0, 1, 4, 16, 64];
 
 mkdirSync(DATA, { recursive: true });
 const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
-let store!: Store, world!: World;
+let store!: Store, world!: World, pedigree!: Pedigree;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
 function openIsland(name: string): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
   const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), nextWorld = saved ? World.load(saved) : new World(hashSeed(name));
   if (store) { keep(); store.close(); }
-  store = next; world = nextWorld; islands.open(name);
+  store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
   if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
   drain(); keep();
   console.log(`Ilha "${name}": ${saved ? `retomada no ${dateOf(world.tick)}` : 'criada agora'}, ${world.creatures.length} habitantes.`);
 }
 function keep(): void {
   store.save(world.save());
+  pedigree.watch(world); pedigree.prune(world); store.savePedigree(pedigree.save());
   islands.note({ nome: islands.current, quando: dateOf(world.tick), bichos: world.creatures.length, especies: [...world.species.values()].filter((s) => s.recognised).length, visto: Date.now() });
 }
 
@@ -63,6 +65,7 @@ const server = createServer(async (req, res) => {
       });
       return json({ total: store.speciesTotal(), rows });
     }
+    if (url.pathname === '/api/familia') { pedigree.watch(world); return json(pedigree.family(world, q('id', 0, 2 ** 50))); }
     if (url.pathname === '/api/notaveis') return json(world.notables());
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
@@ -207,8 +210,9 @@ const timer = setInterval(() => {
   owed = Math.min(owed + (now - last) / 1000 * 30 * speed, 30 * speed);
   last = now;
   while (owed >= 1 && performance.now() - now < 25) {
-    world.step(); owed--; counted++;
+    world.step(); pedigree.watch(world); owed--; counted++;
     if (world.events.length) drain();
+    if (world.tick % DAY === 0) pedigree.prune(world);
     if (world.tick % DAY === 0) store.film(world.tick, encodeFilm(world));
     if (world.tick % STAT_EVERY === 0) store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,

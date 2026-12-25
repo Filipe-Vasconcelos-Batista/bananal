@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
 import BrainLab from './BrainLab.vue';
+import Family from './Family.vue';
 import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
@@ -43,6 +44,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
       <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="savePassport(bicho)">Guardar passaporte</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
       <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
+      <Family :id="bicho.id" @bicho="(id) => emit('bicho', id)" />
       <h2>Cérebro</h2>
       <p class="quiet">Do que sente, à esquerda, ao que faz, à direita. Linha cheia puxa, tracejada trava.</p>
       <svg viewBox="0 0 340 322" class="brain" role="img" :aria-label="`Rede neuronal: ${doing}`">
