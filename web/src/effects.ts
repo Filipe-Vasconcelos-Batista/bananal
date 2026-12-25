@@ -7,6 +7,8 @@ interface Label { name: string; x: number; y: number; size: number }
 
 const DAY = 1200, SPRING = 0, AUTUMN = 2, WINTER = 3, TAU = Math.PI * 2;
 const INK = '#10213f', WHITE = '#fffdf5', YELLOW = '#ffd84d', RED = '#d7263d';
+/** O mar mais fundo do mapa (#0f5f8f) com a tinta do frio, a mesma mistura que se faz em `dress`. */
+const COLD_SEA = 'rgb(20 84 128)';
 const LIFE = { birth: 800, death: 3200, hit: 320 }, MAX_MARKS = 90;
 /** Entre dois fotogramas seguidos nunca passa tanto tempo; se passar, houve um corte e não se compara. */
 const MAX_GAP = 600;
@@ -74,6 +76,8 @@ export class Effects {
     if (this.dressed?.key !== key || this.dressed.from !== base) this.dressed = { key, from: base, to: this.dress(base, w) };
     return this.dressed.to;
   }
+  /** A cor do mar à volta do mapa: escurece com o frio rigoroso tanto como o mar pintado, para a margem não se notar. */
+  sea(deep: string): string { return state.status?.weather === 'rigor' ? COLD_SEA : deep; }
   private dress(base: HTMLCanvasElement, weather: 'seca' | 'rigor'): HTMLCanvasElement {
     const cv = document.createElement('canvas'), dry = weather === 'seca'; cv.width = base.width; cv.height = base.height;
     const g = cv.getContext('2d')!; g.drawImage(base, 0, 0);

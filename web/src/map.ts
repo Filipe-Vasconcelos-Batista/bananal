@@ -115,7 +115,7 @@ export class IslandMap {
     this.raf = requestAnimationFrame(this.frame);
     const { g, canvas, hello } = this, d = canvas.width / Math.max(1, canvas.clientWidth), cur = this.film ?? live.cur, prev = this.film ? null : live.prev;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = SEA_BANDS[0]!; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = this.film ? SEA_BANDS[0]! : this.fx.sea(SEA_BANDS[0]!); g.fillRect(0, 0, canvas.width, canvas.height);
     if (!cur) return;
     const gap = prev ? Math.max(40, Math.min(300, cur.at - prev.at)) : 80, k = this.still ? 1 : Math.min(1, (now - cur.at) / gap);
     const at = (c: Critter) => {
