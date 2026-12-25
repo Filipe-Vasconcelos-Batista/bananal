@@ -8,9 +8,10 @@ import { dateOf, narrate } from './chronicle.ts';
 import { DAY, H, TH, TILE, TW, W, YEAR } from './engine/config.ts';
 import { MEAN, meanFlora } from './engine/flora.ts';
 import { decodeGenome, encodeGenome, G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
+import { gazette } from './gazette.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
-import { World, type Command } from './engine/world.ts';
+import { CLIMATE, World, type Command } from './engine/world.ts';
 import { encodeFilm, encodeFrame } from './frame.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
@@ -28,15 +29,17 @@ mkdirSync(DATA, { recursive: true });
 const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
 let store!: Store, world!: World, pedigree!: Pedigree;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
-function openIsland(name: string): void {
+/** As regras só contam para uma ilha que nasce agora. Depois pertencem-lhe, e voltam com ela. */
+function openIsland(name: string, rules: { climate?: boolean; flora?: boolean } = {}): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
-  const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), nextWorld = saved ? World.load(saved) : new World(hashSeed(name), true, FLORA);
+  const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), flora = FLORA || (saved ? !!saved.flora : !!rules.flora), nextWorld = saved ? World.load(saved) : new World(hashSeed(name), true, flora);
+  if (!saved && rules.climate) nextWorld.climate = { force: CLIMATE, years: 0, told: false };
   nextWorld.parasites = env.PARASITAS === '1';
   nextWorld.care = nextWorld.careMutates = CARE;
-  nextWorld.flora = FLORA;
+  nextWorld.flora = flora;
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
-  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
+  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: rules.climate ? 1 : 0, flora: flora ? 1 : 0 } });
   // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
   const due = Math.floor(world.tick / YEAR / 100) * 100;
   if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
@@ -81,6 +84,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
     if (url.pathname === '/api/museu') return json(museum(store, world));
+    if (url.pathname === '/api/gazeta') return json({ ilha: islands.current, ...gazette(store, world, q('decada', 0, 2 ** 30)) });
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
       return json({ ilha: islands.current, now, from, to, entries: store.between((from - 1) * YEAR, to * YEAR + 1).map((e) => {
@@ -96,7 +100,7 @@ const server = createServer(async (req, res) => {
       return json({ founder, now: alive.length ? founder?.map((_, i) => all.reduce((s, g) => s + g[i]!, 0) / alive.length) ?? null : null });
     }
     if (url.pathname === '/api/historico') return json(store.stats());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/gazeta' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));
@@ -133,7 +137,7 @@ function join_(ws: WebSocket): void {
   if (match) send(c, match);
 }
 const hello = () => ({
-    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, flora: world.flora, inputs: INPUTS, outputs: OUTPUTS,
+    t: 'ola', ilha: islands.current, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, climate: !!world.climate, flora: world.flora, inputs: INPUTS, outputs: OUTPUTS,
     elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
@@ -171,7 +175,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (name === islands.current) return;
     if (!islands.canOpen(name)) { send(c, { t: 'aviso', texto: name ? 'Já há ilhas a mais.' : 'Esse nome não serve. Usa letras ou números.' }); return; }
     if (match && !match.over) { send(c, { t: 'aviso', texto: 'Espera que o duelo acabe.' }); return; }
-    try { openIsland(name); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
+    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
     match = null; owed = 0;
     for (const o of clients) { o.follow = 0; o.trees = -1; }
     broadcast(hello()); return;

@@ -37,6 +37,7 @@ export function narrate(e: WorldEvent): Entry | null {
     // O regresso já conta esta história.
     case 'espécie': if (String(d.nome).includes(' redivivus') && !d.paiNome) return null; return entry(String(d.nome), `${d.paiNome
       ? pick(`Um ramo de ${d.paiNome} afastou-se tanto dos seus que já merece nome próprio.`, `Descendem de ${d.paiNome}, mas já não se confundem com eles.`, `Eram ${d.paiNome}. Deixaram de ser.`)
+      : d.mar ? pick('Vieram numa jangada e desta vez ficaram.', 'O mar trouxe os primeiros num tronco. Já são uma dúzia.')
       : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}${d.outra ? ` Não são os mesmos que acabaram no ano ${Math.floor(+d.outra / YEAR) + 1}: só repetem o nome.` : ''}`, 2, +d.id!);
     case 'extinção': return entry(`Fim de ${d.nome}`, `${pick('Morreu o último.', 'Já não se encontra nenhum.', 'A ilha ficou sem eles.')} Duraram ${years(+d.viveu!)} e chegaram a ser ${d.pico}.`, +d.pico! > 80 ? 3 : 1, +d.id!);
     case 'clima': return d.tipo === 'seca' ? entry('Seca', `${turn('A chuva não veio.', 'O céu ficou limpo a estação inteira.', 'A terra abriu fendas.')} As bananeiras dão menos de metade da fruta.`, 2)
@@ -80,7 +81,9 @@ export function narrate(e: WorldEvent): Entry | null {
       `Durante a noite apareceram doze bananas maduras ao pé de ${d.nome}, um ${d.especie}, o mais esfomeado de todos. Não havia pegadas.`,
       `Este ano calhou a ${d.nome}, um ${d.especie}. Era quem mais precisava, e as doze bananas já vinham maduras.`,
       `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 1, +d.id!);
-    case 'princípio': return entry('No princípio', 'Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.', 3);
+    // A diferença também aparece ao acaso, em ilhas sem clima: por isso não se diz que foi o frio.
+    case 'adaptação': return entry('Os maiores vivem no frio', 'Há três anos seguidos que os bichos do oeste gelado são bem maiores do que os do leste quente. No frio, um corpo grande sai mais barato, e no calor é o pequeno. Pode ser essa a razão, mas às vezes a sorte faz o mesmo.', 3);
+    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}`, 3);
     default: return null;
   }
 }

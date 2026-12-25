@@ -23,9 +23,9 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `PORTA` | `8765` | Porta local |
 | `PARASITAS` | `0` | `1` liga os parasitas, uma experiência que mexe no equilíbrio (ver abaixo) |
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
-| `FLORA` | `0` | `1` dá ADN às bananeiras, outra experiência (ver abaixo) |
+| `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com bananeiras que evoluem, ou com as duas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
@@ -50,6 +50,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 
 - **Ler a crónica**: espécies novas, extinções, secas, recordes, e o balanço de cada ano e de cada século, com pesquisa.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
+- **Ler a Gazeta**: um jornal de uma página por década, com a história mais importante em manchete, a necrologia das espécies que acabaram e o tempo que fez. Imprime-se numa folha A4.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
 - **Visitar o museu**: as espécies extintas como fósseis em camadas de rocha, as mais antigas em baixo. Escolhe um para ver como era em vida, quanto durou e se deixou descendentes. As recordistas estão em âmbar.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
@@ -99,10 +100,15 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 |---|---|
 | O brilho dos bichos quer dizer alguma coisa? | Ao fim de dez anos, não: é só luz |
 | O que faz uma ilha partida ao meio? | Cria espécies. Em vinte anos os dois lados quase deixam de ter alguma em comum, em 12 ilhas de 12 |
+| Depois de separados, joga-se melhor em casa? | Um pouco: 11 pontos de vantagem. Os dois lados não ficam diferentes só por acaso |
+| Um lado frio e outro quente mudam os bichos? | Sim. No frio ficaram maiores do que no calor, em 10 ilhas de 10 |
+| Usam os dez neurónios que têm? | Só seis fazem falta de certeza. Os outros quatro, juntos, valem pouco ou nada |
 | Uma catástrofe abre espaço a algo novo? | Não o consegui mostrar. A ilha já se renova depressa sozinha, e recupera num ano de perder nove em cada dez |
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
-| Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não se viu, em quatro mundos de cinco ilhas. O acaso pesa mais do que as viagens |
+| Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
+| Porque é que quem chega de jangada não fica? | São caçados, e comem-se uns aos outros. Sem caçadores ficam 7 chegadas em 10, em vez de 1 |
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
+| Se reconhecerem a família, poupam-na? | Não se viu, nem o cuidado com as crias vingou por isso |
 | Bichos e bananeiras mudam-se uns aos outros? | Não sei. Com mais secas, as raízes ficam mais fundas. Que os bichos mudem as árvores, não o vi em 10 ilhas |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
@@ -115,17 +121,19 @@ server/src/          cronista, base de dados, servidor, laboratório e experiên
 web/src/             interface em Vue 3 e mapa em canvas
 ```
 
-**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…) e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
+**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais um à parte para o cuidado com as crias, que só tem efeito se o ligares, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
 **A ilha.** Quatro estações, dia e noite. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
 **O equilíbrio.** Caçadores, nadadores e terrestres têm de caber todos, e isso não se consegue a olho. Três regras ajudam: morde melhor quem está no seu meio, por isso a água é um refúgio; os caçadores gastam menos enquanto esperam; e, se um modo de vida desaparece durante um ano, uma jangada pode trazer alguns de volta. As duas primeiras foram escolhidas comparando variantes e confirmadas em 16 sementes nunca usadas na escolha: os três grupos convivem **51% do tempo, contra 26%** sem elas. Duas variantes que pareciam boas nas primeiras sementes falharam em sementes novas e ficaram de fora. Nem todas as ilhas são equilibradas: em algumas, um dos grupos perde sempre.
 
+**O clima** (só nas ilhas que nascem com ele). A oeste faz frio e a leste calor, cada vez mais até às pontas. No frio um corpo pequeno gasta mais, no calor gasta mais um grande, até 60% da despesa de quem está parado, para os corpos nos extremos do tamanho. Os bichos não sentem a temperatura, só lhe pagam o preço. Se durante três anos seguidos os do frio forem bem maiores do que os do calor, a crónica conta-o, sem jurar que foi do clima: numa de três ilhas sem ele, a mesma diferença apareceu por acaso.
+
 **Os parasitas** (desligados por omissão). De vez em quando nasce um parasita que só ataca um modo de vida e só quem tem cor parecida com a sua chave. Passa por contacto, rouba energia durante um dia e deixa meio ano de defesa contra chaves parecidas; em cada contágio a chave pode mudar um pouco. Ser igual aos outros torna-se perigoso e ser raro compensa, a corrida da Rainha Vermelha. Funciona, e a crónica conta cada epidemia, mas **falhou a validação** que fixei antes de olhar: em 16 sementes novas (61 a 76, 10 anos) a convivência passou de 58% para 49%, quando o limite era perder 5 pontos, e as espécies de 7,4 para 6,8. A população (247 e 267) e a variedade de cores (5,7 e 5,8) não desceram. O acaso pesa muito entre ilhas, com um erro-padrão de 9 pontos na convivência, por isso isto não prova que façam mal, mas também não mostra que façam bem. Por isso nunca aparecem sozinhos, a não ser que ligues `PARASITAS`. Podes é largar uma doença com a tua própria mão: a escolha é tua, não da ilha, e as medições deste documento foram feitas sem eles.
 
 **O cuidado com as crias** (desligado por omissão). Um gene à parte, que começa a 0 em todos e só aparece por mutação. Quem o tem passa energia à própria cria enquanto ela é nova, está perto e tem mais fome do que quem a gerou; chegam-lhe nove décimos do que se dá, e a energia nunca se cria. Ninguém é premiado por cuidar. **Não vi o cuidado evoluir para além do acaso**: ao fim de 30 anos, em 45 ilhas, o gene valia em média 0,18, e 0,21 nas mesmas ilhas quando não fazia nada. O equilíbrio cumpriu o limite que fixei, mas por pouco, e quando obriguei todos a cuidar os três modos de vida conviveram menos tempo. Sem ganho à vista e com essa dúvida, só existe se ligares `CUIDADO`. Desligado, a ilha vive exatamente a mesma história que vivia antes.
 
-**O ADN das bananeiras** (desligado por omissão). Com `FLORA=1`, cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
+**O ADN das bananeiras** (só nas ilhas que nascem com ele, ou com `FLORA=1`). Cada árvore tem genes para o tamanho dos frutos, a casca, a raiz e a cor, e passa-os às que nascem dos seus frutos. Nenhum é grátis: frutos maiores são mais raros, a casca grossa custa frutos e a raiz funda só compensa na seca. Vê-se nos cachos, na copa e nas folhas, e há um gráfico em Números. As árvores adaptam-se ao clima; se se adaptam aos bichos, ou se isto faz mal ao equilíbrio, ainda não sei. Desligado, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

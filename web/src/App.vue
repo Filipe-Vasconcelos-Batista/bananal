@@ -94,7 +94,7 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
       <div v-else class="controls">
         <div class="group" role="group" aria-label="Velocidade"><button v-for="v in state.hello?.speeds" :key="v" :aria-pressed="speed === v" @click="setSpeed(v)">{{ v ? `${v}×` : 'Pausa' }}</button></div>
         <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
-        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button @click="documentary = !!map">Documentário</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><button @click="river = true">Rio</button><button @click="museum = true">Museu</button><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
+        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button @click="documentary = !!map">Documentário</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><a href="/gazeta">Gazeta</a><button @click="river = true">Rio</button><button @click="museum = true">Museu</button><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
       </div>
       <Documentary v-if="documentary" :map="map!" @close="documentary = false" />
       <Help v-if="helping" @close="helping = false" />
