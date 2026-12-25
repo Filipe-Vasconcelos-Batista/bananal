@@ -45,9 +45,10 @@ Foi a pergunta que mais me interessou, por isso há uma experiência que lhe res
 | | Ilhas | Parte da população que descende do grupo mais recente |
 |---|---|---|
 | Ano 1 contra ano 8 | 24 (6 sementes × 4) | **entre 92% e 100%, ganhou em todas** |
+| Ano 8 contra ano 30 | 24 (6 sementes × 4) | média de 87%, entre 26% e 100%, ganhou em 22 |
 | Controlo: ano 3 contra ano 3 | 12 (3 sementes × 4) | média de 47%, entre 13% e 78% |
 
-O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favorece nenhum lado. O que isto **não** prova: que a evolução continue sempre a melhorar, ou que os bichos sejam «inteligentes». Prova que o ano 8 vive melhor do que o ano 1 nestas condições.
+O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favorece nenhum lado. Do ano 8 para o 30 a evolução continua, mas com uma vantagem menos certa: numa das sementes, o grupo mais recente perdeu em duas das quatro ilhas. O que isto **não** prova: que os bichos melhorem para sempre, ou que sejam «inteligentes».
 
 ```sh
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
