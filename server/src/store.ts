@@ -5,7 +5,7 @@ import { DAY } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
 
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; genome: string }
-export interface StatRow { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number }
+export interface StatRow { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null }
 
 export const STAT_EVERY = DAY / 2;
 
@@ -20,7 +20,10 @@ export class Store {
       CREATE TABLE IF NOT EXISTS species(id INTEGER PRIMARY KEY, parent INTEGER, name TEXT, born INTEGER, recognised INTEGER, died INTEGER, peak INTEGER, genome TEXT);
       CREATE INDEX IF NOT EXISTS species_peak ON species(peak);
       CREATE TABLE IF NOT EXISTS stats(tick INTEGER PRIMARY KEY, pop INTEGER, species INTEGER, carn INTEGER, swim INTEGER, food INTEGER, trees INTEGER, gen INTEGER);
+      CREATE TABLE IF NOT EXISTS film(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
+    // Ilhas criadas antes desta medida ganham a coluna, vazia no passado.
+    if (!(this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).some((c) => c.name === 'skill')) this.db.exec('ALTER TABLE stats ADD COLUMN skill INTEGER');
   }
   /** Carrega o último instante guardado e apaga o que foi escrito depois dele. */
   restore(): Snapshot | null {
@@ -28,6 +31,7 @@ export class Store {
     const tick = row?.tick ?? -1;
     this.db.prepare('DELETE FROM entries WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM stats WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM film WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
     this.db.prepare('UPDATE species SET died = NULL WHERE died > ?').run(tick);
     if (!row) return null;
@@ -53,7 +57,7 @@ export class Store {
   }
   private statCount = 0;
   stat(s: StatRow): void {
-    this.db.prepare('INSERT OR REPLACE INTO stats VALUES(?,?,?,?,?,?,?,?)').run(s.tick, s.pop, s.species, s.carn, s.swim, s.food, s.trees, s.gen);
+    this.db.prepare('INSERT OR REPLACE INTO stats(tick,pop,species,carn,swim,food,trees,gen,skill) VALUES(?,?,?,?,?,?,?,?,?)').run(s.tick, s.pop, s.species, s.carn, s.swim, s.food, s.trees, s.gen, s.skill);
     // O passado distante fica com menos pormenor, para o histórico não crescer sem fim.
     if (++this.statCount % 500 === 0) for (const [age, keep] of [[2000, 8], [40000, 64]] as const) {
       this.db.prepare('DELETE FROM stats WHERE tick < ? AND CAST(tick / ? AS INTEGER) % ? != 0').run(s.tick - age * STAT_EVERY, STAT_EVERY, keep);
@@ -71,6 +75,24 @@ export class Store {
     return [...found.values()].sort((a, b) => a.id - b.id);
   }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
+  private filmCount = 0;
+  film(tick: number, body: Buffer): void {
+    this.db.prepare('INSERT OR REPLACE INTO film VALUES(?, ?)').run(tick, body);
+    if (++this.filmCount % 200 === 0) for (const [age, keep] of [[1200, 4], [12000, 32]] as const) {
+      this.db.prepare('DELETE FROM film WHERE tick < ? AND CAST(tick / ? AS INTEGER) % ? != 0').run(tick - age * DAY, DAY, keep);
+    }
+  }
+  /** A história toda em, no máximo, cerca de 600 imagens. */
+  reel(points = 600): Buffer {
+    const { a, b } = this.db.prepare('SELECT MIN(tick) a, MAX(tick) b FROM film').get() as { a: number | null; b: number };
+    if (a === null) return Buffer.alloc(0);
+    const step = Math.max(DAY, Math.ceil((b - a) / points));
+    const rows = this.db.prepare('SELECT MAX(tick) tick, body FROM film GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, step) as { body: Uint8Array }[];
+    return Buffer.concat(rows.map((r) => r.body));
+  }
+  between(from: number, to: number): (Entry & { id: number })[] {
+    return this.db.prepare('SELECT * FROM entries WHERE tick >= ? AND tick < ? ORDER BY id LIMIT 5000').all(from, to) as never;
+  }
   speciesById(id: number): SpeciesRow | undefined { return this.db.prepare('SELECT * FROM species WHERE id = ?').get(id) as never; }
   /** Histórico reduzido a cerca de `points` amostras, espaçadas no tempo, com a mais recente incluída. */
   stats(points = 400): StatRow[] {
@@ -78,7 +100,7 @@ export class Store {
     if (a === null) return [];
     const step = Math.max(STAT_EVERY, Math.ceil((b - a) / points));
     // Com MAX(), o SQLite devolve as outras colunas da mesma linha.
-    return this.db.prepare('SELECT MAX(tick) tick, pop, species, carn, swim, food, trees, gen FROM stats GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, step) as never;
+    return this.db.prepare('SELECT MAX(tick) tick, pop, species, carn, swim, food, trees, gen, skill FROM stats GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, step) as never;
   }
   close(): void { this.db.close(); }
 }

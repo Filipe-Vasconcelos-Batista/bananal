@@ -1,5 +1,17 @@
+import { H, W } from './engine/config.ts';
 import { G } from './engine/genome.ts';
 import type { World } from './engine/world.ts';
+
+/** Um dia do filme: tick, número de bichos e 4 bytes por bicho (x, y, cor, tamanho). Lido em web/src/film.ts. */
+export function encodeFilm(w: World): Buffer {
+  const b = Buffer.allocUnsafe(8 + w.creatures.length * 4);
+  b.writeUInt32LE(w.tick >>> 0, 0); b.writeUInt32LE(w.creatures.length, 4);
+  w.creatures.forEach((c, i) => {
+    const o = 8 + i * 4;
+    b[o] = Math.min(255, c.x / W * 256); b[o + 1] = Math.min(255, c.y / H * 256); b[o + 2] = c.genome[G.hue]! * 255; b[o + 3] = c.genome[G.size]! * 127 + (c.genome[G.aqua]! > 0.5 ? 128 : 0);
+  });
+  return b;
+}
 
 /** Fotograma binário: cabeçalho de 12 bytes, 20 bytes por bicho e 6 por alimento. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {

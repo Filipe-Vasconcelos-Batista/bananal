@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { H, MAX_CREATURES, MAX_FOOD, W } from '../src/engine/config.ts';
-import { decodeGenome, distance, encodeGenome, mutate, randomGenome } from '../src/engine/genome.ts';
+import { duel } from '../src/duel.ts';
+import { decodeGenome, distance, encodeGenome, mutate, randomGenome, think } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
+import { skill } from '../src/skill.ts';
+import { think as thinkWeb } from '../../web/src/brain.ts';
 import { World } from '../src/engine/world.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
@@ -56,6 +59,27 @@ test('uma espécie extinta pode voltar, com ligação à original', () => {
   assert.deepEqual(w.events.map((e) => e.type), ['espécie', 'regresso']);
   assert.equal(w.events[0]!.data.pai, 77);
   assert.ok(Math.abs(w.portrait(s.id).size - g[0]!) < 1e-5);
+});
+test('o laboratório do browser pensa exatamente como o motor', () => {
+  const rng = new Rng(8);
+  for (let n = 0; n < 50; n++) {
+    const g = randomGenome(rng), inp = Float64Array.from({ length: 22 }, () => rng.range(-1, 1)), a = new Float32Array(7), b = new Float32Array(7), ha = new Float32Array(10), hb = new Float64Array(10);
+    think(g, inp, a, ha); thinkWeb(Array.from(g.subarray(10)), inp, hb, b);
+    assert.deepEqual(a, b); assert.deepEqual(ha, Float32Array.from(hb));
+  }
+});
+test('ao fim de alguns anos sabem ir buscar comida, e medir isso não muda o futuro', () => {
+  const novice = new World(6, false), rng = new Rng(6), w = new World(6);
+  for (let i = 0; i < 300; i++) novice.spawn(randomGenome(rng), 1000, 700, null, 50);
+  run(w, 45000); const before = print(w), evolved = skill(w.creatures, 200);
+  assert.equal(print(w), before);
+  assert.ok(evolved > skill(novice.creatures, 300) + 30, `evoluídos ${evolved}%`);
+});
+test('duelo: conta os descendentes de cada equipa e é reprodutível', () => {
+  const rng = new Rng(3), a = [randomGenome(rng)], b = [randomGenome(rng)], seen: number[] = [];
+  const r = duel(a, b, 42, 7, 0.1, (_, done) => seen.push(done));
+  assert.deepEqual(r, duel(a, b, 42, 7, 0.1)); assert.equal(seen.length, 2);
+  assert.ok(r.every((n) => Number.isInteger(n)));
 });
 test('os comandos do visitante', () => {
   const w = run(new World(9), 500), food = w.nf, id = w.creatures[0]!.id;

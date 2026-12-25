@@ -2,13 +2,15 @@ import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer, type IncomingMessage } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { Worker } from 'node:worker_threads';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { dateOf, narrate } from './chronicle.ts';
-import { H, TH, TILE, TW, W } from './engine/config.ts';
-import { decodeGenome, G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
+import { DAY, H, TH, TILE, TW, W, YEAR } from './engine/config.ts';
+import { decodeGenome, encodeGenome, G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
 import { hashSeed } from './engine/rng.ts';
 import { World, type Command } from './engine/world.ts';
-import { encodeFrame } from './frame.ts';
+import { encodeFilm, encodeFrame } from './frame.ts';
+import { skill } from './skill.ts';
 import { STAT_EVERY, Store } from './store.ts';
 
 const env = process.env;
@@ -50,8 +52,16 @@ const server = createServer(async (req, res) => {
       });
       return json({ total: store.speciesTotal(), rows });
     }
+    if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
+    if (url.pathname === '/api/livro') {
+      const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
+      return json({ ilha: ISLAND, now, from, to, entries: store.between((from - 1) * YEAR, to * YEAR + 1).map((e) => {
+        // O balanço escreve-se no primeiro instante do ano seguinte, mas pertence ao ano que fecha.
+        const closing = e.type === 'ano'; return { ...e, year: Math.floor(e.tick / YEAR) + (closing ? 0 : 1), date: closing ? 'fim do ano' : dateOf(e.tick) };
+      }).filter((e) => e.year >= from && e.year <= to) });
+    }
     if (url.pathname === '/api/historico') return json(store.stats());
-    const path = normalize(url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));
@@ -89,12 +99,37 @@ function join_(ws: WebSocket): void {
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
   send(c, status());
+  if (match) send(c, match);
+}
+// ---------- duelos ----------
+interface Side { id: number; name: string }
+interface Match { t: 'duelo'; a: Side; b: Side; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
+let match: Match | null = null;
+/** Se a espécie está viva lutam os membros de agora; se está extinta, luta o fundador. */
+function squad(id: number): { side: Side; genomes: string[] } | null {
+  const live = world.species.get(id), genomes = world.creatures.filter((x) => x.species === id).slice(0, 200).map((x) => encodeGenome(x.genome));
+  if (live?.recognised && genomes.length) return { side: { id, name: live.name }, genomes };
+  const row = store.speciesById(id);
+  return row ? { side: { id, name: row.name }, genomes: [row.genome] } : null;
+}
+function startDuel(c: Client, ia: number, ib: number): void {
+  if (match && !match.over) { send(c, { t: 'aviso', texto: 'Já há um duelo a decorrer.' }); return; }
+  const a = squad(ia), b = squad(ib);
+  if (!a || !b || ia === ib) { send(c, { t: 'aviso', texto: 'Escolhe duas espécies diferentes.' }); return; }
+  const m: Match = { t: 'duelo', a: a.side, b: b.side, rounds: [0, 1, 2].map(() => ({ n: [60, 60], done: 0 })), over: false, failed: false };
+  match = m;
+  const worker = new Worker(new URL('./duel-worker.ts', import.meta.url), { workerData: { a: a.genomes, b: b.genomes, seed: hashSeed(`${ia}:${ib}:${world.tick}`), rounds: 3 }, resourceLimits: { maxOldGenerationSizeMb: 128 } });
+  worker.on('message', (p: { r: number; n: [number, number]; done: number }) => { m.rounds[p.r] = { n: p.n, done: p.done }; broadcast(m); });
+  worker.on('error', (e) => { console.error('Duelo falhou:', e.message); m.failed = true; });
+  worker.on('exit', () => { m.over = true; broadcast(m); });
+  broadcast(m);
 }
 function handle(c: Client, m: Record<string, unknown>): void {
   // Só regista o pedido: a resposta sai com o próximo fotograma, por muitos pedidos que cheguem.
   if (m.t === 'seguir') { c.follow = Number.isInteger(m.id) ? m.id as number : 0; return; }
   if (c.tokens < 1) return;
   c.tokens--;
+  if (m.t === 'duelo' && Number.isInteger(m.a) && Number.isInteger(m.b)) { startDuel(c, m.a as number, m.b as number); return; }
   if (m.t === 'velocidade' && SPEEDS.includes(m.v as number)) { speed = m.v as number; broadcast(status()); return; }
   const inside = Number.isFinite(m.x) && Number.isFinite(m.y) && +m.x! >= 0 && +m.x! < W && +m.y! >= 0 && +m.y! < H;
   let cmd: Command | null = null;
@@ -147,10 +182,11 @@ const timer = setInterval(() => {
   while (owed >= 1 && performance.now() - now < 25) {
     world.step(); owed--; counted++;
     if (world.events.length) drain();
+    if (world.tick % DAY === 0) store.film(world.tick, encodeFilm(world));
     if (world.tick % STAT_EVERY === 0) store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen,
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures),
     });
   }
   loops++;

@@ -3,7 +3,9 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import BichoView from './components/BichoView.vue';
 import Charts from './components/Charts.vue';
 import Chronicle from './components/Chronicle.vue';
+import Film from './components/Film.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
+import { IslandSound } from './sound';
 import { IslandMap } from './map';
 import { bicho, connect, follow, live, notify, send, state } from './net';
 
@@ -12,17 +14,23 @@ const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'
 const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira']];
 const WEATHER: Record<string, string> = { seca: 'seca', abundância: 'fartura', rigor: 'frio rigoroso', praga: 'praga' };
 const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanvasElement>(), species = ref(0), speed = computed(() => state.status?.speed ?? 1);
+const film = ref(false), sounding = ref(false);
+let sound: IslandSound | null = null;
 let map: IslandMap | null = null, ro: ResizeObserver | null = null, resume = 4;
 
 onMounted(() => { connect(); addEventListener('keydown', keys); });
-onUnmounted(() => { map?.destroy(); ro?.disconnect(); removeEventListener('keydown', keys); });
+onUnmounted(() => { sound?.stop(); map?.destroy(); ro?.disconnect(); removeEventListener('keydown', keys); });
 watch(() => state.hello, (h) => {
   if (!h || !canvas.value || map) return;
   map = new IslandMap(canvas.value, h, () => state.status?.light ?? 1);
   map.season = state.status?.season ?? 0;
   ro = new ResizeObserver(() => map?.resize()); ro.observe(canvas.value);
 });
-watch(() => state.status?.season, (s) => { if (map) map.season = s ?? 0; });
+watch([() => state.status?.season, film], ([s, on]) => { if (map && !on) { map.film = null; map.season = s ?? 0; } });
+function toggleSound() {
+  if (sound) { sound.stop(); sound = null; } else sound = new IslandSound(() => live.cur, () => ({ season: state.status?.season ?? 0, light: state.status?.light ?? 1 }), () => ({ x: map?.x ?? 1200, y: map?.y ?? 750, radius: (canvas.value?.clientWidth ?? 900) / 2 / (map?.zoom ?? 1) }));
+  sounding.value = !!sound;
+}
 watch(() => state.followId, (id) => { if (map) map.followId = id; });
 watch(bicho, (b) => { if (map) map.vision = b && !state.lost ? { range: b.range, fov: b.fov } : null; });
 
@@ -53,6 +61,7 @@ function move(e: PointerEvent) {
 }
 function up(e: PointerEvent) {
   const had = ptr.delete(e.pointerId); if (!had || !map || moved > 5 || ptr.size || e.type === 'pointercancel') return;
+  if (film.value) return;
   const p = pos(e);
   if (tool.value === 'ver') { const c = map.pick(p.x, p.y); if (c) { follow(c.id); map.followId = c.id; tab.value = 'bicho'; } }
   else send({ t: tool.value, ...map.toWorld(p.x, p.y) });
@@ -63,11 +72,13 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
   <div class="app" @click="unfocus">
     <main>
       <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
-      <div class="brand"><h1>Bananal</h1><p v-if="state.status">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
+      <div class="brand"><h1>Bananal</h1><p v-if="state.status && !film">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
       <p v-if="!state.online" class="toast" role="status">A ligar à ilha…</p><p v-else-if="state.notice" class="toast" role="status">{{ state.notice }}</p>
-      <div class="controls">
+      <Film v-if="film" @frame="(f) => { if (map) map.film = f; }" @season="(s) => { if (map) map.season = s; }" @close="film = false" />
+      <div v-else class="controls">
         <div class="group" role="group" aria-label="Velocidade"><button v-for="v in state.hello?.speeds" :key="v" :aria-pressed="speed === v" @click="setSpeed(v)">{{ v ? `${v}×` : 'Pausa' }}</button></div>
         <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
+        <div class="group"><button @click="film = true">Filme</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a></div>
       </div>
     </main>
     <aside>

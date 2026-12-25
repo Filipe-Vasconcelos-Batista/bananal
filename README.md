@@ -29,6 +29,11 @@ Exemplo: `ILHA=madeira docker compose up -d`. A ilha anterior fica guardada.
 - **Ler a crónica**: espécies novas, extinções, secas, recordes e o balanço de cada ano.
 - **Seguir um bicho**: clica nele para veres o que vê, o que sente e que ligações do cérebro pesam na decisão.
 - **Batizar**: um bicho com nome entra na crónica, e o cronista avisa quando ele morrer.
+- **Experimentar um cérebro**: arrasta uma banana, carne ou um bicho grande à volta de uma cópia do bicho e vê por onde iria. Na ilha nada muda.
+- **Pôr duas espécies em duelo**: 60 de cada lado, em três ilhas novas, durante um ano. Também com espécies extintas.
+- **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
+- **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
+- **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
 - **Dar uma ajuda**: largar bananas ou plantar uma bananeira.
@@ -50,7 +55,17 @@ Foi a pergunta que mais me interessou, por isso há uma experiência que lhe res
 
 O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favorece nenhum lado. Do ano 8 para o 30 a evolução continua. Em cada prova houve uma ilha em que os mais antigos ganharam: a sorte dos primeiros dias também conta. O que isto **não** prova: que os bichos melhorem para sempre, ou que sejam «inteligentes».
 
+**E o que aprenderam?** Pus bichos sozinhos com um alimento à vista, um pouco de lado, durante dez segundos:
+
+| | Chegam à comida |
+|---|---|
+| Cérebros ao acaso | 309 em 3000 (10%) |
+| Habitantes ao fim de 7 anos (6 sementes) | 830 em 879 (**94%**) |
+
+Ninguém lhes ensinou a virar na direção da comida. O painel Números mede isto ao vivo em cada ilha.
+
 ```sh
+./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
 
@@ -58,7 +73,7 @@ O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favor
 
 ```
 server/src/engine/   o mundo: não sabe o que é rede, disco ou ecrã
-server/src/          cronista, base de dados, servidor, laboratório e arena
+server/src/          cronista, base de dados, servidor, laboratório e experiências
 web/src/             interface em Vue 3 e mapa em canvas
 ```
 

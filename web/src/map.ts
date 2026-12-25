@@ -1,5 +1,5 @@
 import { drawCritter, bodyColor } from './draw';
-import { live, type Critter, type Hello } from './net';
+import { live, type Critter, type Frame, type Hello } from './net';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -15,6 +15,8 @@ export class IslandMap {
   zoom = 1; x = 0; y = 0;
   followId = 0;
   highlight = 0;
+  /** Imagem do filme a mostrar em vez do presente. */
+  film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
   private g: CanvasRenderingContext2D;
   private lands: (HTMLCanvasElement | undefined)[] = [];
@@ -97,7 +99,7 @@ export class IslandMap {
 
   private frame = (now: number): void => {
     this.raf = requestAnimationFrame(this.frame);
-    const { g, canvas, hello } = this, d = canvas.width / Math.max(1, canvas.clientWidth), cur = live.cur, prev = live.prev;
+    const { g, canvas, hello } = this, d = canvas.width / Math.max(1, canvas.clientWidth), cur = this.film ?? live.cur, prev = this.film ? null : live.prev;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.fillStyle = SEA_BANDS[0]!; g.fillRect(0, 0, canvas.width, canvas.height);
     if (!cur) return;
@@ -107,7 +109,7 @@ export class IslandMap {
       const da = ((c.a - p.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       return { x: p.x + (c.x - p.x) * k, y: p.y + (c.y - p.y) * k, a: p.a + da * k };
     };
-    const target = this.followId ? cur.critters.get(this.followId) : undefined;
+    const target = this.followId && !this.film ? cur.critters.get(this.followId) : undefined;
     if (target) { const p = at(target); this.x += (p.x - this.x) * 0.12; this.y += (p.y - this.y) * 0.12; }
     const z = this.zoom * d;
     g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
@@ -131,7 +133,7 @@ export class IslandMap {
     for (const c of cur.critters.values()) {
       const p = at(c); if (!seen(p.x, p.y)) continue;
       const dim = this.highlight && c.species !== this.highlight;
-      if (c.id === this.followId && this.vision) {
+      if (c.id === this.followId && this.vision && !this.film) {
         g.fillStyle = 'rgba(255,253,245,.2)'; g.beginPath(); g.moveTo(p.x, p.y); g.arc(p.x, p.y, this.vision.range, p.a - this.vision.fov, p.a + this.vision.fov); g.closePath(); g.fill();
       }
       g.save(); g.translate(p.x, p.y);
@@ -147,14 +149,14 @@ export class IslandMap {
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto
     g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;
-    for (let i = 0; i < live.trees.length; i += 2) {
+    if (!this.film) for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
       g.drawImage(this.palm, x - 27, y - 27, 54, 54);
     }
     g.globalAlpha = 1;
     // Noite
     this.light += (this.getLight() - this.light) * 0.05;
-    const night = (1 - this.light) * 0.5;
+    const night = this.film ? 0 : (1 - this.light) * 0.5;
     if (night > 0.01) {
       g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(13,20,66,${night})`; g.fillRect(0, 0, canvas.width, canvas.height);
       g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);

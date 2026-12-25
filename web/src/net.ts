@@ -7,14 +7,16 @@ export interface Status { tick: number; date: string; season: number; light: num
 export interface Entry { id: number; tick: number; date: string; type: string; title: string; text: string; weight: number; ref: number | null }
 export interface Bicho {
   id: number; name: string; baptised: boolean; species: string; speciesId: number; parent: number; parentAlive: boolean; gen: number; age: number; life: number;
-  energy: number; health: number; kids: number; kills: number; eaten: number; genes: number[]; inputs: number[]; hidden: number[]; outputs: number[]; weights: number[]; range: number; fov: number;
+  energy: number; health: number; kids: number; kills: number; eaten: number; genes: number[]; inputs: number[]; hidden: number[]; outputs: number[]; weights: number[]; range: number; fov: number; sight: number; r: number; vmax: number;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
-export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number }
+export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null }
 export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; glow: number; species: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
 
+export interface Duel { a: { id: number; name: string }; b: { id: number; name: string }; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
 export const state = reactive({
+  duel: null as Duel | null,
   online: false, hello: null as Hello | null, status: null as Status | null, entries: [] as Entry[], followId: 0, lost: false, notice: '', /** o leitor recuou na crónica */ paged: false, /** já leu até ao princípio */ done: false,
 });
 export const bicho = shallowRef<Bicho | null>(null);
@@ -70,6 +72,7 @@ export function connect(): void {
     else if (m.t === 'arvores') { live.trees = m.arvores; live.treesRev++; }
     else if (m.t === 'cronica') { mergeEntries([m.entry]); if (!state.paged && state.entries.length > 400) state.entries = state.entries.slice(0, 400); }
     else if (m.t === 'bicho' && m.id === state.followId) { if (m.bicho) bicho.value = m.bicho; else state.lost = true; }
+    else if (m.t === 'duelo') state.duel = m;
     else if (m.t === 'aviso') notify(m.texto);
   };
 }

@@ -543,7 +543,7 @@ export class World {
       parentAlive: this.byId.has(c.parent), gen: c.gen, age: this.tick - c.born, life: c.life, energy: c.energy / c.emax, health: c.health,
       kids: c.kids, kills: c.kills, eaten: c.eaten, genes: Array.from(c.genome.subarray(0, 10)),
       inputs: Array.from(inputs), hidden: Array.from(hidden), outputs: Array.from(c.out), weights: Array.from(c.genome.subarray(10)),
-      range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov),
+      range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov), sight: c.range, r: c.r, vmax: c.vmax,
     };
   }
 }

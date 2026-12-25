@@ -1,0 +1,11 @@
+/** Corre o duelo noutra thread, para a ilha principal não parar. */
+import { parentPort, workerData } from 'node:worker_threads';
+import { duel } from './duel.ts';
+import { decodeGenome } from './engine/genome.ts';
+
+const { a, b, seed, rounds } = workerData as { a: string[]; b: string[]; seed: number; rounds: number };
+const ga = a.map(decodeGenome), gb = b.map(decodeGenome);
+for (let r = 0; r < rounds; r++) {
+  const counts = duel(ga, gb, seed + r * 7919, seed ^ (r + 1), 1, (n, done) => parentPort!.postMessage({ r, n, done }));
+  parentPort!.postMessage({ r, n: counts, done: 1 });
+}

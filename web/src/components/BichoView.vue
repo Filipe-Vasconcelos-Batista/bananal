@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { bicho, follow, send, state } from '../net';
+import BrainLab from './BrainLab.vue';
 import Sticker from './Sticker.vue';
 const name = ref(''), YEAR = 14400, NI = 22, NH = 10, NO = 7;
 const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]! }; });
@@ -45,6 +46,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <circle v-for="(v, h) in bicho.hidden" :key="h" cx="182" :cy="yh(h)" r="8" :style="{ '--v': Math.abs(v) }" />
         <g v-for="(n, o) in state.hello?.outputs" :key="n"><circle cx="252" :cy="yo(o)" r="8" :style="{ '--v': Math.abs(bicho.outputs[o]!) }" /><text x="266" :y="yo(o) + 4">{{ n }}</text></g>
       </svg>
+      <BrainLab :key="bicho.id" :b="bicho" />
       <h2>Corpo</h2>
       <dl class="bars"><div v-for="(g, i) in GENE" :key="g"><dt>{{ g }}</dt><dd><i :style="{ width: pct(bicho.genes[i]!) }" /></dd></div></dl>
     </template>

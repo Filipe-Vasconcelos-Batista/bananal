@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dateOf, narrate } from '../src/chronicle.ts';
-import { SEASON, YEAR } from '../src/engine/config.ts';
+import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
 import { encodeGenome, randomGenome } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
-import { encodeFrame } from '../src/frame.ts';
+import { encodeFilm, encodeFrame } from '../src/frame.ts';
 import { STAT_EVERY, Store } from '../src/store.ts';
 
 test('datas em português', () => {
@@ -44,11 +44,19 @@ test('um gesto feito em pausa não deixa espécies fantasma', () => {
 });
 test('o histórico não cresce sem fim e acaba sempre no presente', () => {
   const s = new Store(':memory:');
-  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0 });
+  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: 50 });
   const r = s.stats();
   assert.ok(r.length > 300 && r.length <= 402, String(r.length));
   assert.equal(r.at(-1)!.pop, 60000);
   assert.ok(r.every((x, i) => x.tick === x.pop * STAT_EVERY && (!i || x.tick > r[i - 1]!.tick)));
+});
+test('o filme tem limites e lê-se do princípio ao fim', () => {
+  const s = new Store(':memory:'), w = new World(4);
+  for (let i = 0; i < 1000; i++) w.step();
+  for (let d = 1; d <= 3000; d++) { w.tick = d * DAY; s.film(w.tick, encodeFilm(w)); }
+  const r = s.reel(); let o = 0, n = 0, last = 0;
+  while (o < r.length) { last = r.readUInt32LE(o); o += 8 + r.readUInt32LE(o + 4) * 4; n++; }
+  assert.equal(o, r.length); assert.ok(n > 300 && n <= 602, String(n)); assert.equal(last, 3000 * DAY);
 });
 test('listar espécies devolve antepassados mas não tudo', () => {
   const s = new Store(':memory:');
