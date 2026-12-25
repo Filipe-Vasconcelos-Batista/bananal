@@ -21,6 +21,8 @@ export class IslandMap {
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
+  /** Quem conduz a câmara no documentário, chamado antes de cada imagem. */
+  pilot: ((now: number, at: (c: Critter) => { x: number; y: number }) => void) | null = null;
   private g: CanvasRenderingContext2D;
   private lands: (HTMLCanvasElement | undefined)[] = [];
   season = 0;
@@ -123,7 +125,8 @@ export class IslandMap {
       const da = ((c.a - p.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       return { x: p.x + (c.x - p.x) * k, y: p.y + (c.y - p.y) * k, a: p.a + da * k };
     };
-    const target = this.followId && !this.film ? cur.critters.get(this.followId) : undefined;
+    this.pilot?.(now, at);
+    const target = this.followId && !this.film && !this.pilot ? cur.critters.get(this.followId) : undefined;
     if (target) { const p = at(target); this.x += (p.x - this.x) * 0.12; this.y += (p.y - this.y) * 0.12; }
     const z = this.zoom * d;
     g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
