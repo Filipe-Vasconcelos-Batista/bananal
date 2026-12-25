@@ -64,6 +64,7 @@ test('jangadas repetidas contam-se, e só as do mesmo modo de vida', () => {
     for (const [m, y] of [['terrestres', 1], ['terrestres', 8], ['nadadores', 9], ['terrestres', 10]] as const) store.add(raft(m, y));
     assert.equal(store.told('jangada', 'terrestres', 2 * YEAR), 2); assert.equal(store.told('jangada', 'caçadores', 0), 0);
     assert.match(raft('terrestres', 11, 3).text, /É a 3\.ª vez em dez anos/); assert.doesNotMatch(raft('terrestres', 11).text, /vez em dez/);
+    assert.deepEqual([1, 2, 3, 9].map((n) => raft('terrestres', 11, n).weight), [3, 3, 1, 1], 'à terceira já não é novidade');
     assert.match(raft('terrestres', 11).text, /terrestres que não caçam na ilha/); assert.match(raft('caçadores', 11).text, /viam caçadores na ilha/);
     assert.notEqual(raft('terrestres', 11, 3).text, raft('terrestres', 12, 3).text);
   } finally { store.close(); rmSync(dir, { recursive: true }); }

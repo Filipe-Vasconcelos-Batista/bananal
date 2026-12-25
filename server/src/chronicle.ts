@@ -31,7 +31,7 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'eva': return entry('O antepassado de todos', `Os ${d.vivos} bichos vivos hoje descendem todos, em linha direta, de ${d.nome}, um ${d.especie} que nasceu há ${years(+d.ha!)}. Todas as outras linhagens do seu tempo se perderam.`, 3);
     case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo}${d.modo === 'caçadores' ? '' : ' que não caçam'} na ilha. ${+(d.vezes ?? 1)! > 1
       ? `${turn('O mar trouxe mais oito num tronco.', 'Chegaram outros oito, agarrados ao que resta de uma árvore.', 'Uma tempestade deixou mais oito na praia.')} É a ${d.vezes}.ª vez em dez anos: chegam, mas não têm conseguido ficar.`
-      : 'Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.'}`, 3, +d.id!);
+      : 'Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.'}`, +(d.vezes ?? 1)! > 2 ? 1 : 3, +d.id!);
     case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.
