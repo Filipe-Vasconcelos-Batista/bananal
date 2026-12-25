@@ -1,0 +1,97 @@
+import type { Rng } from './rng.ts';
+
+/** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9 } as const;
+export const NG = GENES.length;
+
+export const INPUTS = [
+  'constante', 'energia', 'saúde', 'luz', 'fruta: perto', 'fruta: lado', 'fruta: frente', 'fruta: madura',
+  'carne: perto', 'carne: lado', 'carne: frente', 'bicho: perto', 'bicho: lado', 'bicho: frente', 'bicho: maior',
+  'bicho: parente', 'bicho: brilho', 'água aqui', 'água à frente', 'memória 1', 'memória 2', 'acaso',
+] as const;
+export const OUTPUTS = ['andar', 'virar', 'morder', 'reproduzir', 'brilhar', 'memória 1', 'memória 2'] as const;
+export const NI = INPUTS.length;
+export const NH = 10;
+export const NO = OUTPUTS.length;
+/** Pesos entrada→oculta, depois oculta→saída com um viés por saída. */
+export const NW = NI * NH + (NH + 1) * NO;
+export const GENOME_LEN = NG + NW;
+
+/** Genoma: NG genes do corpo seguidos de NW pesos do cérebro. */
+export type Genome = Float32Array;
+
+export function randomGenome(rng: Rng): Genome {
+  const g = new Float32Array(GENOME_LEN);
+  for (let i = 0; i < NG; i++) g[i] = rng.range(0.2, 0.8);
+  g[G.diet] = rng.range(0, 0.35);
+  g[G.aqua] = rng.range(0, 0.6);
+  g[G.hue] = rng.next();
+  for (let i = NG; i < GENOME_LEN; i++) g[i] = rng.gauss() * 0.8;
+  return g;
+}
+
+export function mutate(parent: Genome, rng: Rng): Genome {
+  const g = parent.slice();
+  const m = parent[G.mutation]!;
+  const pw = 0.02 + 0.1 * m, sigma = 0.12 + 0.35 * m;
+  for (let i = 0; i < NG; i++) {
+    if (!rng.chance(0.25)) continue;
+    const v = g[i]! + rng.gauss() * (0.02 + 0.05 * m);
+    g[i] = i === G.hue ? v - Math.floor(v) : Math.max(0, Math.min(1, v));
+  }
+  for (let i = NG; i < GENOME_LEN; i++) {
+    if (!rng.chance(pw)) continue;
+    const v = rng.chance(0.03) ? rng.gauss() : g[i]! + rng.gauss() * sigma;
+    g[i] = Math.max(-4, Math.min(4, v));
+  }
+  return g;
+}
+
+/** Cruza neurónio a neurónio, para não partir circuitos que funcionam juntos. */
+export function crossover(a: Genome, b: Genome, rng: Rng): Genome {
+  const g = a.slice();
+  for (let i = 0; i < NG; i++) if (rng.chance(0.5)) g[i] = b[i]!;
+  for (let h = 0; h < NH; h++) if (rng.chance(0.5)) {
+    const o = NG + h * NI;
+    for (let i = 0; i < NI; i++) g[o + i] = b[o + i]!;
+    for (let k = 0; k < NO; k++) { const w = NG + NH * NI + k * (NH + 1) + h; g[w] = b[w]!; }
+  }
+  return g;
+}
+
+/** Distância genética: 1 corresponde aproximadamente ao limiar de espécie. */
+export function distance(a: Genome, b: Genome): number {
+  let body = 0;
+  for (let i = 0; i < NG; i++) {
+    let d = Math.abs(a[i]! - b[i]!);
+    if (i === G.hue) d = Math.min(d, 1 - d) * 0.5;
+    body += d * d;
+  }
+  let brain = 0;
+  for (let i = NG; i < GENOME_LEN; i++) { const d = a[i]! - b[i]!; brain += d * d; }
+  return Math.sqrt(body / NG) * 4 + Math.sqrt(brain / NW) * 1.1;
+}
+
+const hidden = new Float64Array(NH);
+export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut?: Float32Array): void {
+  let w = NG;
+  for (let h = 0; h < NH; h++) {
+    let s = 0;
+    for (let i = 0; i < NI; i++) s += g[w++]! * inp[i]!;
+    hidden[h] = Math.tanh(s);
+  }
+  for (let k = 0; k < NO; k++) {
+    let s = 0;
+    for (let h = 0; h < NH; h++) s += g[w++]! * hidden[h]!;
+    out[k] = Math.tanh(s + g[w++]!);
+  }
+  if (hiddenOut) hiddenOut.set(hidden);
+}
+
+export const encodeGenome = (g: Genome): string => Buffer.from(g.buffer, g.byteOffset, g.byteLength).toString('base64');
+export function decodeGenome(s: string): Genome {
+  const b = Buffer.from(s, 'base64');
+  if (b.length !== GENOME_LEN * 4) throw new Error('genoma com tamanho errado');
+  return new Float32Array(new Uint8Array(b).buffer);
+}

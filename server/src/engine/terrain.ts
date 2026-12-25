@@ -1,0 +1,44 @@
+import { DEEP, SEA, TH, TILE, TW } from './config.ts';
+import { Rng } from './rng.ts';
+
+export interface Terrain { elevation: Float32Array; fertility: Float32Array; shallow: number[]; land: number[] }
+
+function noise(rng: Rng): (x: number, y: number) => number {
+  const N = 64;
+  const g = Float32Array.from({ length: N * N }, () => rng.next());
+  const at = (x: number, y: number) => g[(y & (N - 1)) * N + (x & (N - 1))]!;
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), u = smooth(x - xi), v = smooth(y - yi);
+    const a = at(xi, yi) * (1 - u) + at(xi + 1, yi) * u;
+    const b = at(xi, yi + 1) * (1 - u) + at(xi + 1, yi + 1) * u;
+    return a * (1 - v) + b * v;
+  };
+}
+
+/** A ilha depende só da semente, por isso nunca precisa de ser guardada. */
+export function makeTerrain(seed: number): Terrain {
+  const rng = new Rng(seed ^ 0x51a7d);
+  const n1 = noise(rng), n2 = noise(rng);
+  const elevation = new Float32Array(TW * TH), fertility = new Float32Array(TW * TH);
+  const shallow: number[] = [], land: number[] = [];
+  for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
+    const i = y * TW + x;
+    let e = 0, amp = 0.55, f = 0.055;
+    for (let o = 0; o < 4; o++) { e += amp * n1(x * f + o * 17, y * f + o * 9); amp *= 0.5; f *= 2.1; }
+    const dx = (x + 0.5) / TW * 2 - 1, dy = (y + 0.5) / TH * 2 - 1;
+    const edge = Math.pow(Math.abs(dx), 3.2) + Math.pow(Math.abs(dy), 3.2);
+    e = Math.max(0, Math.min(1, e * 1.05 + 0.08 - edge * 0.62));
+    elevation[i] = e;
+    const moist = n2(x * 0.09, y * 0.09) * 0.7 + n2(x * 0.24 + 5, y * 0.24) * 0.3;
+    fertility[i] = e > SEA ? Math.max(0.05, Math.min(1, moist * 1.5 - 0.2 - Math.max(0, e - 0.68) * 2)) : 0;
+    if (e > SEA + 0.01) land.push(i); else if (e > DEEP) shallow.push(i);
+  }
+  return { elevation, fertility, shallow, land };
+}
+
+export function tileAt(x: number, y: number): number {
+  const tx = Math.max(0, Math.min(TW - 1, Math.floor(x / TILE)));
+  const ty = Math.max(0, Math.min(TH - 1, Math.floor(y / TILE)));
+  return ty * TW + tx;
+}

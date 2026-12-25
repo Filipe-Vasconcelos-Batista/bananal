@@ -1,0 +1,14 @@
+{
+  "name": "bananal-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit",
+    "lab": "node src/lab.ts"
+  },
+  "dependencies": { "ws": "^8.18.0" },
+  "devDependencies": { "@types/node": "^24.0.0", "@types/ws": "^8.5.0", "typescript": "^5.7.0" }
+}
