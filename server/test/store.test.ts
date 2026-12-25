@@ -44,7 +44,7 @@ test('um gesto feito em pausa não deixa espécies fantasma', () => {
 });
 test('o histórico não cresce sem fim e acaba sempre no presente', () => {
   const s = new Store(':memory:');
-  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: 50 });
+  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: 50, polpa: null, casca: null, raiz: null });
   const r = s.stats();
   assert.ok(r.length > 300 && r.length <= 402, String(r.length));
   assert.equal(r.at(-1)!.pop, 60000);

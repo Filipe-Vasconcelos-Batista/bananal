@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { drawCritter, drawFood } from '../draw';
-import { type Look } from '../net';
+import { state, type Look } from '../net';
 const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>();
 const food = (kind: number, ripe = 1) => (g: CanvasRenderingContext2D) => { g.scale(2, 2); drawFood(g, kind, 0, kind === 1 ? 0 : 1, ripe); };
 const body = (o: Partial<Look>, bite = false) => (g: CanvasRenderingContext2D) => drawCritter(g, { hue: 0.08, size: 0.5, diet: 0, aqua: 0, pattern: 0, ...o }, 11, 0.6, bite);
@@ -21,6 +21,7 @@ onMounted(() => box.value!.showModal());
     <p>De noite veem menos, e alguns brilham. Um bicho desbotado tem fome. Um ano dura {{ (14400 / 30 / 4 / 60).toFixed(0) }} minutos a 4×.</p>
     <p>Se largares uma doença, ela só ataca quem tem cor e modo de vida parecidos com o primeiro doente. O mapa mostra a vermelho quem a tem.</p>
     <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
+    <p v-if="state.hello?.flora">Nesta ilha as bananeiras também têm ADN. Os cachos mostram o tamanho dos frutos e um contorno escuro é casca grossa. Uma copa pequena quer dizer raiz funda. Folhas da mesma cor costumam ser parentes.</p>
     <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
     <p>O botão Museu guarda os fósseis das espécies que já se extinguiram, as mais antigas em baixo.</p>
     <p>O botão Documentário deixa a câmara escolher sozinha o que vale a pena ver.</p>

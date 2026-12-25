@@ -63,6 +63,11 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'epidemia': return entry(pick('Uma doença na ilha', 'Há bichos doentes', 'Uma epidemia'), `${d.doentes} bichos estão doentes ao mesmo tempo. É um parasita que ataca ${d.modo} de cor ${d.cor}, e os ${d.especie} são os mais atingidos. Quem é diferente escapa.`, 2);
     case 'peste': return entry('Alguém largou uma doença', `${+d.doentes! === 1 ? `Um ${d.especie} adoeceu` : `Adoeceram ${d.doentes} bichos, a começar por um ${d.especie}`}. O parasita ataca ${d.modo} de cor ${d.cor}. Quem é diferente escapa.`, 2);
     case 'cuidado': return entry(pick('Quem dá de comer às crias', 'As crias já não estão sós', 'Um cuidado novo'), `Mais de metade dos ${d.nome} dá da sua energia às crias que tem por perto. ${pick('Ninguém lhes ensinou.', 'Os primeiros bichos não o faziam.', 'Nasceu de uma mutação, como tudo o resto.')}`, 2, +d.id!);
+    case 'bananeiras': {
+      const more = +d.agora! > +d.antes!, change = [['frutos maiores, e em menor número', 'frutos mais pequenos, e em maior número'], ['frutos de casca mais grossa', 'frutos de casca mais fina'], ['a raiz mais funda', 'a raiz mais curta']][+d.gene!]![more ? 0 : 1]!;
+      const before = Math.round(+d.antes! * 100), now = Math.round(+d.agora! * 100);
+      return entry('As bananeiras mudaram', `Têm hoje, em média, ${change} do que há ${years(+d.ha!)}. Numa escala de 0 a 100, a média passou de ${before} para ${now}. Pode ter sido a ilha a escolher, ou só o acaso.`, 2);
+    }
     case 'fim-epidemia': if (+d.infetados! < 20) return entry('A doença não pegou', `Durou ${years(+d.durou!)} e acabou sozinha. ${+d.infetados! === 1 ? 'Só adoeceu um bicho' : `Adoeceram ${d.infetados} bichos`}${+d.mortos! ? `, e ${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : ''}.`, 1);
       return entry('A epidemia acabou', `Durou ${years(+d.durou!)}. Dos ${d.infetados} ${d.modo} de cor ${d.cor} que adoeceram, ${+d.mortos! ? `${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : 'nenhum morreu de fome'}. No pior momento havia ${d.pico} doentes.`, +d.infetados! >= 200 ? 3 : 2);
     case 'batismo': return entry(`Chama-se ${d.nome}`, `Um visitante deu nome a um ${d.especie}. O cronista promete não o perder de vista.`, 2, +d.id!);

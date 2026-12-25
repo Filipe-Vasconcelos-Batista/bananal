@@ -4,6 +4,7 @@ import {
   START_TREES, TILE, TW, W, YEAR,
 } from './config.ts';
 import { CARE_AGE, CARE_KEPT, CARE_RATE, CARE_REACH, CARING_AT } from './care.ts';
+import { F, lasts, MEAN, meanFlora, mutateFlora, NF, opens, pulpOf, wildFlora, withers, yieldOf, type Flora } from './flora.ts';
 import {
   crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, inheritCare, mutate, NG, NH, NI, NO, randomGenome, think, type Genome,
 } from './genome.ts';
@@ -43,7 +44,10 @@ export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 export const wayOf = (g: Genome): 0 | 1 | 2 => g[G.diet]! > 0.45 ? 0 : g[G.aqua]! > 0.6 ? 1 : 2;
 export interface Way { genome: string; seen: number }
 export interface House { born: number; species: string }
-export interface Tree { x: number; y: number; dies: number }
+/** `genes` só existe em árvores nascidas com a flora ligada; sem ele, valem os genes médios. */
+export interface Tree { x: number; y: number; dies: number; genes?: Flora }
+/** O dado próprio das plantas, e a última média dos genes que foi notícia. */
+export interface FloraState { rng: [number, number, number, number]; told: [number, number, number] | null; since: number }
 export type Weather = 'normal' | 'seca' | 'abundância' | 'rigor' | 'praga';
 export interface WorldEvent { tick: number; type: string; data: Record<string, string | number | null> }
 export type Command =
@@ -60,7 +64,8 @@ export interface Snapshot {
   year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number;
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
-  trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[] };
+  trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro. */ genes?: number[] };
+  flora?: FloraState;
 }
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -88,6 +93,16 @@ export class World {
   /** Se cuidar das crias tem efeito, e se o gene do cuidado pode mudar. Separados para as experiências; quem abre a ilha é que decide, e não fazem parte do estado guardado. */
   care = false;
   careMutates = false;
+  /** Se as bananeiras têm ADN. Quem abre a ilha é que decide, antes de o tempo andar; o interruptor não faz parte do estado guardado. */
+  flora = false;
+  /** Só para experiências: quantas vezes o normal há secas (1 ou 2), e se a semente que um bicho espalha é de um fruto ao acaso em vez do que ele comeu. */
+  droughts = 1;
+  randomSeeds = false;
+  /** Quantas árvores nasceram de fruta comida e de fruta esquecida. Só para medir. */
+  sown = { eaten: 0, forgotten: 0 };
+  private floraRng: Rng;
+  private told: [number, number, number] | null = null;
+  private toldAt = 0;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;
@@ -105,16 +120,20 @@ export class World {
   fk = new Uint8Array(MAX_FOOD);
   fb = new Float64Array(MAX_FOOD);
   fv = new Float32Array(MAX_FOOD);
+  /** Genes de cada banana, `NF` a `NF`. */
+  fg = new Float64Array(MAX_FOOD * NF).fill(0.5);
   private fHead = new Int32Array(GW * GH);
   private fNext = new Int32Array(MAX_FOOD);
   private cHead = new Int32Array(GW * GH);
   private cNext = new Int32Array(MAX_CREATURES + 64);
   private inp = new Float64Array(NI);
 
-  constructor(seed: number, populate = true) {
+  constructor(seed: number, populate = true, flora = false) {
     this.seed = seed | 0;
     this.terrain = makeTerrain(this.seed);
     this.rng = new Rng(this.seed);
+    this.floraRng = new Rng(this.seed ^ 0x3f84d5b5);
+    this.flora = flora;
     if (!populate) return;
     for (let i = 0; i < START_TREES; i++) this.sproutAnywhere();
     for (let i = 0; i < 400; i++) this.stepPlants(3);
@@ -132,11 +151,23 @@ export class World {
   private emit(type: string, data: WorldEvent['data'] = {}): void { this.events.push({ tick: this.tick, type, data }); }
 
   // ---------- plantas ----------
-  addFood(kind: number, x: number, y: number, value = 0, born = this.tick): void {
+  addFood(kind: number, x: number, y: number, value = 0, born = this.tick, genes?: Flora): void {
     if (this.nf >= MAX_FOOD) return;
     const i = this.nf++;
     this.fx[i] = clamp(x, 1, W - 1); this.fy[i] = clamp(y, 1, H - 1);
     this.fk[i] = kind; this.fb[i] = born; this.fv[i] = value;
+    // Bananas sem mãe (as do Natal, as dos visitantes) são de uma árvore qualquer da ilha, para não puxarem os genes para lado nenhum.
+    if (this.flora && kind === BANANA) this.fg.set(genes ?? this.anyTree(), i * NF);
+  }
+  private anyTree(): Flora { return this.trees.length ? this.floraRng.pick(this.trees).genes ?? MEAN : wildFlora(this.floraRng); }
+  private fruitGenes(i: number): Flora { return Array.from(this.fg.subarray(i * NF, i * NF + NF)); }
+  /** Um fruto ao acaso entre os que há na ilha, com o peso que a sua semente teria se fosse comido. */
+  private anyFruit(eaten: number): number {
+    const weight = (i: number) => this.fk[i] === BANANA ? this.ripeness(i) * this.pulp(i) : 0;
+    let total = 0; for (let i = 0; i < this.nf; i++) total += weight(i);
+    let left = this.floraRng.next() * total;
+    for (let i = 0; i < this.nf; i++) if ((left -= weight(i)) < 0) return i;
+    return eaten;
   }
   private sproutAnywhere(): void {
     for (let k = 0; k < 12; k++) {
@@ -145,22 +176,25 @@ export class World {
         this.sprout((t % TW + this.rng.next()) * TILE, (Math.floor(t / TW) + this.rng.next()) * TILE)) return;
     }
   }
-  sprout(x: number, y: number): boolean {
+  /** Sem `mother`, uma ilha a nascer recebe genes ao acaso e uma já viva os de uma árvore qualquer. */
+  sprout(x: number, y: number, mother?: Flora): boolean {
     if (this.trees.length >= MAX_TREES || this.terrain.elevation[tileAt(x, y)]! <= SEA) return false;
     for (const t of this.trees) if ((t.x - x) ** 2 + (t.y - y) ** 2 < 45 * 45) return false;
-    this.trees.push({ x, y, dies: this.tick + YEAR * this.rng.range(3, 9) });
+    const tree: Tree = { x, y, dies: this.tick + YEAR * this.rng.range(3, 9) };
+    if (this.flora) tree.genes = this.tick || mother ? mutateFlora(mother ?? this.anyTree(), this.floraRng) : wildFlora(this.floraRng);
+    this.trees.push(tree);
     this.treesRev++;
     return true;
   }
   private stepPlants(mult = 1): void {
-    const { rng, terrain } = this, g = this.growth * mult;
+    const { rng, terrain } = this, g = this.growth * mult, dry = this.weather === 'seca';
     for (let i = 0; i < this.trees.length; i++) {
       const t = this.trees[i]!;
       if (t.dies < this.tick) { this.trees.splice(i--, 1); this.treesRev++; continue; }
-      if (rng.chance(BANANA_RATE * g * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!))) {
+      if (rng.chance(BANANA_RATE * g * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!) * (this.flora ? yieldOf(t.genes ?? MEAN, dry) : 1))) {
         const a = rng.next() * 6.2832, d = 10 + 45 * rng.next();
         const x = t.x + Math.cos(a) * d, y = t.y + Math.sin(a) * d;
-        if (terrain.elevation[tileAt(x, y)]! > SEA) this.addFood(BANANA, x, y, 0, mult > 1 ? this.tick - rng.int(ROT_AT) : this.tick);
+        if (terrain.elevation[tileAt(x, y)]! > SEA) this.addFood(BANANA, x, y, 0, mult > 1 ? this.tick - rng.int(ROT_AT) : this.tick, t.genes ?? MEAN);
       }
     }
     if (this.trees.length < MIN_TREES && rng.chance(0.01)) this.sproutAnywhere();
@@ -172,14 +206,18 @@ export class World {
   /** 0 verde, 1 no ponto, 2 podre. */
   ripeness(i: number): number {
     const age = this.tick - this.fb[i]!;
-    return age < RIPE_AT ? age / RIPE_AT : 1 + (age - RIPE_AT) / (ROT_AT - RIPE_AT);
+    return age < RIPE_AT ? age / RIPE_AT : 1 + (age - RIPE_AT) / (this.fk[i] === BANANA ? this.rotAt(i) - RIPE_AT : ROT_AT - RIPE_AT);
   }
+  /** Idade a que a banana `i` apodrece. */
+  private rotAt(i: number): number { return this.flora ? RIPE_AT + (ROT_AT - RIPE_AT) * lasts(this.fg[i * NF + F.husk]!) : ROT_AT; }
+  /** Tamanho da banana `i` em relação à normal. */
+  pulp(i: number): number { return this.flora ? pulpOf(this.fg[i * NF + F.pulp]!) : 1; }
   private foodEnergy(i: number): number {
     const k = this.fk[i];
     if (k === ALGA) return 13;
     if (k === MEAT) return this.fv[i]!;
     const r = this.ripeness(i);
-    return r < 1 ? 10 + 32 * r * r : 42 - 26 * (r - 1);
+    return (r < 1 ? 10 + 32 * r * r : 42 - 26 * (r - 1)) * this.pulp(i);
   }
   private ageFood(): void {
     let j = 0;
@@ -187,15 +225,26 @@ export class World {
       const k = this.fk[i]!;
       if (!k) continue;
       const age = this.tick - this.fb[i]!;
-      if (age > (k === BANANA ? ROT_AT : k === ALGA ? ALGA_LIFE : MEAT_LIFE)) {
+      if (age > (k === BANANA ? this.rotAt(i) : k === ALGA ? ALGA_LIFE : MEAT_LIFE)) {
         // Uma banana esquecida pode tornar-se bananeira.
-        if (k === BANANA && this.rng.chance(0.012 * this.terrain.fertility[tileAt(this.fx[i]!, this.fy[i]!)]!)) this.sprout(this.fx[i]!, this.fy[i]!);
+        if (k === BANANA && this.rng.chance(0.012 * this.pulp(i) * this.terrain.fertility[tileAt(this.fx[i]!, this.fy[i]!)]!) && this.sprout(this.fx[i]!, this.fy[i]!, this.flora ? this.fruitGenes(i) : undefined)) this.sown.forgotten++;
         continue;
       }
-      if (i !== j) { this.fx[j] = this.fx[i]!; this.fy[j] = this.fy[i]!; this.fk[j] = k; this.fb[j] = this.fb[i]!; this.fv[j] = this.fv[i]!; }
+      if (i !== j) { this.fx[j] = this.fx[i]!; this.fy[j] = this.fy[i]!; this.fk[j] = k; this.fb[j] = this.fb[i]!; this.fv[j] = this.fv[i]!; if (this.flora) this.fg.copyWithin(j * NF, i * NF, i * NF + NF); }
       j++;
     }
     this.nf = j;
+  }
+
+  /** Quando a média de um gene se afasta muito da última que foi notícia, e não antes de cinco anos, a crónica conta. */
+  private lookAtTrees(): void {
+    const now = meanFlora(this.trees);
+    if (!this.told) { this.told = now; this.toldAt = this.tick; return; }
+    if (this.tick - this.toldAt < 5 * YEAR || this.trees.length < MIN_TREES) return;
+    const gaps = now.map((v, i) => Math.abs(v - this.told![i]!)), k = gaps.indexOf(Math.max(...gaps));
+    if (gaps[k]! < 0.25) return;
+    this.emit('bananeiras', { gene: k, antes: this.told[k]!, agora: now[k]!, ha: this.tick - this.toldAt });
+    this.told = now; this.toldAt = this.tick;
   }
 
   // ---------- nascer e morrer ----------
@@ -458,7 +507,7 @@ export class World {
       const d = Math.sqrt(d2) + 1e-6, dx = (x - c.x) / d, dy = (y - c.y) / d;
       inp[o] = 1 - d / range; inp[o + 1] = dy * cos - dx * sin; inp[o + 2] = dx * cos + dy * sin;
     };
-    if (ip >= 0) { put(4, bp, this.fx[ip]!, this.fy[ip]!); inp[7] = this.fk[ip] === ALGA ? -1 : this.ripeness(ip) / 2; }
+    if (ip >= 0) { put(4, bp, this.fx[ip]!, this.fy[ip]!); inp[7] = this.fk[ip] === ALGA ? -1 : this.flora ? this.foodEnergy(ip) / 84 : this.ripeness(ip) / 2; }
     if (im >= 0) put(8, bm, this.fx[im]!, this.fy[im]!);
     if (ic >= 0) {
       const o = this.creatures[ic]!;
@@ -538,17 +587,18 @@ export class World {
       if (c.energy < c.emax * 0.97) for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
         const kind = this.fk[i]!;
         if (!kind || (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2 > (c.r + 5) ** 2) continue;
+        if (this.flora && kind === BANANA) { const p = opens(this.fg[i * NF + F.husk]!, g[G.size]!); if (p < 1 && !this.floraRng.chance(p)) continue; }
         const eff = kind === MEAT ? 0.05 + 0.95 * diet ** 0.7 : (1 - 0.95 * diet * diet) * (kind === ALGA ? 0.3 + 0.7 * aqua : 1);
         c.energy = Math.min(c.emax, c.energy + this.foodEnergy(i) * eff);
         c.eaten++;
-        this.fk[i] = 0;
         // Quem come fruta madura espalha sementes: a ilha precisa dos bichos.
-        if (kind === BANANA && this.rng.chance(0.06 * this.ripeness(i))) {
+        if (kind === BANANA && this.rng.chance(0.06 * this.ripeness(i) * this.pulp(i))) {
           // A semente viaja na barriga e cai longe da árvore-mãe.
           const a = this.rng.next() * 6.2832, d = this.rng.range(50, 260);
           const x = c.x + Math.cos(a) * d, y = c.y + Math.sin(a) * d;
-          if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!)) this.sprout(clamp(x, 0, W - 1), clamp(y, 0, H - 1));
+          if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!) && this.sprout(clamp(x, 0, W - 1), clamp(y, 0, H - 1), this.flora ? this.fruitGenes(this.randomSeeds ? this.anyFruit(i) : i) : undefined)) this.sown.eaten++;
         }
+        this.fk[i] = 0;
         break;
       }
       for (let i = this.cHead[k]!; i >= 0; i = this.cNext[i]!) {
@@ -599,11 +649,12 @@ export class World {
         arvores: this.trees.length,
       });
       this.year = emptyYear();
+      if (this.flora) this.lookAtTrees();
     }
     const before = this.weather;
     this.weather = 'normal';
     const r = this.rng.next();
-    if (r < 0.06) this.weather = 'seca';
+    if (r < 0.06 || r >= 0.2 && r < 0.2 + 0.06 * (this.droughts - 1)) this.weather = 'seca';
     else if (r < 0.13 && s < 3) this.weather = 'abundância';
     else if (r < 0.2 && s === 3) this.weather = 'rigor';
     else if (r > 0.985 && this.trees.length > 90) {
@@ -612,6 +663,11 @@ export class World {
       this.trees = this.trees.filter(() => this.rng.chance(0.55));
       this.treesRev++;
       this.emit('clima', { tipo: 'praga', arvores: n - this.trees.length });
+    }
+    if (this.flora && this.weather === 'seca') {
+      const n = this.trees.length;
+      this.trees = this.trees.filter((t) => !this.floraRng.chance(withers((t.genes ?? MEAN)[F.root]!)));
+      if (this.trees.length < n) this.treesRev++;
     }
     if (this.weather !== 'normal' && this.weather !== 'praga') this.emit('clima', { tipo: this.weather, repetido: before === this.weather ? 1 : 0 });
   }
@@ -683,6 +739,8 @@ export class World {
 
   // ---------- guardar e recuperar ----------
   save(): Snapshot {
+    const genes: number[] = [];
+    if (this.flora) for (let i = 0; i < this.nf; i++) if (this.fk[i] === BANANA) genes.push(...this.fruitGenes(i));
     const f = <T extends ArrayLike<number>>(a: T) => Array.from(a).slice(0, this.nf);
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
@@ -692,7 +750,8 @@ export class World {
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
       trees: this.trees.map((t) => ({ ...t })),
-      food: { x: f(this.fx), y: f(this.fy), kind: f(this.fk), born: f(this.fb), value: f(this.fv) },
+      food: { x: f(this.fx), y: f(this.fy), kind: f(this.fk), born: f(this.fb), value: f(this.fv), ...(this.flora && { genes }) },
+      ...(this.flora && { flora: { rng: [...this.floraRng.s] as FloraState['rng'], told: this.told && [...this.told], since: this.toldAt } }),
     };
   }
   static load(s: Snapshot): World {
@@ -710,6 +769,9 @@ export class World {
     w.trees = s.trees.map((t) => ({ ...t }));
     w.nf = s.food.x.length;
     w.fx.set(s.food.x); w.fy.set(s.food.y); w.fk.set(s.food.kind); w.fb.set(s.food.born); w.fv.set(s.food.value);
+    if (s.food.genes) for (let i = 0, k = 0; i < w.nf; i++) if (w.fk[i] === BANANA) for (let n = 0; n < NF; n++) w.fg[i * NF + n] = s.food.genes[k++]!;
+    w.floraRng = new Rng(s.flora?.rng ?? s.seed ^ 0x3f84d5b5 ^ s.tick);
+    if (s.flora) { w.told = s.flora.told && [...s.flora.told]; w.toldAt = s.flora.since; }
     return w;
   }
   /** Quem se destaca neste momento, e quem tem nome dado por um visitante. */

@@ -1,4 +1,5 @@
-import { H, W } from './engine/config.ts';
+import { BANANA, H, W } from './engine/config.ts';
+import { F, NF } from './engine/flora.ts';
 import { G } from './engine/genome.ts';
 import type { World } from './engine/world.ts';
 
@@ -13,7 +14,7 @@ export function encodeFilm(w: World): Buffer {
   return b;
 }
 
-/** Fotograma binário: cabeçalho de 12 bytes, 21 bytes por bicho e 6 por alimento. O mesmo formato é lido em web/src/net.ts. */
+/** Fotograma binário: cabeçalho de 12 bytes, 21 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * 21 + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
@@ -29,7 +30,7 @@ export function encodeFrame(w: World): Buffer {
   }
   for (let i = 0; i < w.nf; i++) {
     b.writeUInt16LE(Math.round(w.fx[i]! * 20), o); b.writeUInt16LE(Math.round(w.fy[i]! * 20), o + 2);
-    b[o + 4] = w.fk[i]!; b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
+    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * NF + F.pulp]! * 62) << 2 : 0); b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
 }
