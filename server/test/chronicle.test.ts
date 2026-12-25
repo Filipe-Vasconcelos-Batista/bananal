@@ -55,3 +55,14 @@ test('ao fim de cem anos o cronista olha para trás', () => {
     assert.doesNotMatch(tell('século', { ...base, acabaram: 0, antiga: null, durou: 0, maior: null, pico: 0 }, 100), /null|undefined|NaN/);
   } finally { store.close(); rmSync(dir, { recursive: true }); }
 });
+
+test('jangadas repetidas contam-se, e só as do mesmo modo de vida', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'jangada-')), store = new Store(join(dir, 'x.db'));
+  const raft = (modo: string, y: number, vezes = 1) => narrate({ type: 'jangada', tick: y * YEAR, data: { id: 1, modo, especie: 'Bananus primus', vezes } })!;
+  try {
+    for (const [m, y] of [['terrestres', 1], ['terrestres', 8], ['nadadores', 9], ['terrestres', 10]] as const) store.add(raft(m, y));
+    assert.equal(store.told('jangada', 'terrestres', 2 * YEAR), 2); assert.equal(store.told('jangada', 'caçadores', 0), 0);
+    assert.match(raft('terrestres', 11, 3).text, /É a 3\.ª vez em dez anos/); assert.doesNotMatch(raft('terrestres', 11).text, /vez em dez/);
+    assert.notEqual(raft('terrestres', 11, 3).text, raft('terrestres', 12, 3).text);
+  } finally { store.close(); rmSync(dir, { recursive: true }); }
+});
