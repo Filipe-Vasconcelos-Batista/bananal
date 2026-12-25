@@ -137,6 +137,8 @@ export class Store {
   between(from: number, to: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE tick >= ? AND tick < ? ORDER BY id LIMIT 5000').all(from, to) as never;
   }
+  /** Todas as espécies com nome, sem os genomas, que são quase todo o peso da tabela. */
+  lineages(): Omit<SpeciesRow, 'genome'>[] { return this.db.prepare('SELECT id, parent, name, born, recognised, died, peak FROM species ORDER BY id').all() as never; }
   speciesById(id: number): SpeciesRow | undefined { return this.db.prepare('SELECT * FROM species WHERE id = ?').get(id) as never; }
   /** Histórico reduzido a cerca de `points` amostras, espaçadas no tempo, com a mais recente incluída. */
   stats(points = 400): StatRow[] {

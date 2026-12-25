@@ -22,6 +22,7 @@ onMounted(() => box.value!.showModal());
     <p>Se largares uma doença, ela só ataca quem tem cor e modo de vida parecidos com o primeiro doente. O mapa mostra a vermelho quem a tem.</p>
     <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
     <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
+    <p>O botão Museu guarda os fósseis das espécies que já se extinguiram, as mais antigas em baixo.</p>
     <p>O botão Documentário deixa a câmara escolher sozinha o que vale a pena ver.</p>
     <p><b>Teclas:</b> espaço pausa, Esc deixa de seguir.</p>
     <button class="solid" @click="box!.close()">Percebi</button>

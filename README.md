@@ -49,6 +49,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 - **Ler a crónica**: espécies novas, extinções, secas, recordes, e o balanço de cada ano e de cada século, com pesquisa.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
+- **Visitar o museu**: as espécies extintas como fósseis em camadas de rocha, as mais antigas em baixo. Escolhe um para ver como era em vida, quanto durou e se deixou descendentes. As recordistas estão em âmbar.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
 - **Ver os números**: habitantes, carnívoros, nadadores, espécies e bananeiras ao longo do tempo.
