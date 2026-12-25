@@ -212,6 +212,15 @@ export class World {
     }
     return c;
   }
+  /** Nunca há duas espécies vivas com o mesmo nome. Se o género já gastou os epítetos que lhe servem, nasce outro género. */
+  private newName(g: Genome, genus: string): string {
+    const taken = new Set<string>(); for (const s of this.species.values()) taken.add(s.name);
+    for (let k = 0; ; k++) {
+      const name = `${genus} ${epithet(g, this.rng)}`;
+      if (!taken.has(name)) return name;
+      if (k % 6 === 5) genus = newGenus(this.rng);
+    }
+  }
   private classify(c: Creature, parent: Creature | null): void {
     const own = parent && this.species.get(parent.species);
     let home: Species | undefined;
@@ -227,10 +236,10 @@ export class World {
       }
     }
     if (!home) {
-      const genus = own && this.rng.chance(0.7) ? own.name.split(' ')[0]! : newGenus(this.rng);
+      const name = this.newName(c.genome, own && this.rng.chance(0.7) ? own.name.split(' ')[0]! : newGenus(this.rng));
       home = {
         id: this.nextSpecies++, parent: own?.id ?? 0, root: own ? (own.recognised ? own.id : own.root) : 0,
-        name: `${genus} ${epithet(c.genome, this.rng)}`, born: this.tick, count: 0, peak: 0, recognised: false, founder: c.genome,
+        name, born: this.tick, count: 0, peak: 0, recognised: false, founder: c.genome,
       };
       this.species.set(home.id, home);
     }
@@ -521,13 +530,19 @@ export class World {
     return true;
   }
 
+  /** Para nomes que vêm de fora: acrescenta um número romano se já houver uma espécie viva assim chamada. */
+  private freeName(name: string): string {
+    const taken = new Set([...this.species.values()].map((s) => s.name));
+    for (const n of ['', ' II', ' III', ' IV', ' V', ' VI', ' VII', ' VIII', ' IX', ' X']) if (!taken.has(name + n)) return name + n;
+    return `${name} ${this.nextSpecies}`;
+  }
   /** Devolve à ilha doze exemplares iguais ao fundador de uma espécie extinta. */
   private revive(id: number, name: string, genome: Genome): boolean {
     if (this.creatures.length + RECOGNISED_AT > MAX_CREATURES) return false;
     const water = genome[G.aqua]! > 0.6 && this.terrain.shallow.length > 0;
     const t = this.rng.pick(water ? this.terrain.shallow : this.terrain.land), x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE;
     const first = this.spawn(genome.slice(), x, y, null, 90), s = this.species.get(first.species)!;
-    s.name = `${name.split(' ')[0]} redivivus`; s.parent = s.root = id; this.found(first);
+    s.name = this.freeName(`${name.split(' ')[0]} redivivus`); s.parent = s.root = id; this.found(first);
     for (let i = 1; i < RECOGNISED_AT; i++) this.spawn(genome.slice(), x + this.rng.range(-50, 50), y + this.rng.range(-50, 50), first, 90);
     this.emit('regresso', { id: s.id, nome: s.name, antiga: name });
     return true;
@@ -538,7 +553,7 @@ export class World {
     if (!genome || this.creatures.length + 6 > MAX_CREATURES) return false;
     const t = this.rng.pick(genome[G.aqua]! > 0.6 && this.terrain.shallow.length ? this.terrain.shallow : this.terrain.land);
     const x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE, first = this.spawn(genome, x, y, null, 90), s = this.species.get(first.species)!;
-    s.name = species;
+    s.name = this.freeName(species);
     this.found(first);
     for (let i = 1; i < 6; i++) this.spawn(genome.slice(), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 90);
     this.emit('chegada', { id: first.id, especie: species, ilha: from });
