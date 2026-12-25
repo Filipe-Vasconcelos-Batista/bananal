@@ -33,6 +33,11 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'jangada': return entry('Uma jangada à deriva', `Há um ano que quase não se viam ${d.modo}${d.modo === 'caçadores' ? '' : ' que não caçam'} na ilha. ${+(d.vezes ?? 1)! > 1
       ? `${turn('O mar trouxe mais oito num tronco.', 'Chegaram outros oito, agarrados ao que resta de uma árvore.', 'Uma tempestade deixou mais oito na praia.')} É a ${d.vezes}.ª vez em dez anos: chegam, mas não têm conseguido ficar.`
       : 'Uma tempestade trouxe oito, agarrados a um tronco. São parentes dos que cá viveram.'}`, +(d.vezes ?? 1)! > 2 ? 1 : 3, +d.id!);
+    case 'travessia': {
+      const one = +d.todos! === 1, all = d.quantos === d.todos, who = !d.conhecida ? '' : one ? ` Era um ${d.especie}` : ` ${all ? 'Eram todos' : +d.quantos! * 2 > +d.todos! ? 'A maior parte eram' : 'Alguns eram'} ${d.especie}`;
+      const text = `Uma tempestade apanhou ${one ? 'um bicho' : `${d.todos} bichos`} numa praia de ${d.de} e deixou-${one ? 'o' : 'os'} em ${d.para}.${who && `${who}${d.nova ? one ? ', e lá não havia nenhum' : ', que lá não existiam' : ''}.`}`;
+      return entry(d.nova && d.conhecida ? `${d.especie} chegam a ${d.para}` : 'Levados pela tempestade', text, d.nova && d.conhecida ? 2 : 1, +d.id!);
+    }
     case 'chegada': return entry('Vieram do mar', `Seis ${d.especie} deram à costa, vindos da ilha ${d.ilha}. Ninguém sabe se cá se darão bem.`, 3, +d.id!);
     case 'regresso': return entry(`O regresso de ${d.antiga}`, `Estavam extintos. Voltaram a ser doze, iguais aos primeiros, numa ilha que entretanto mudou. Chamo-lhes ${d.nome}.`, 3, +d.id!);
     // O regresso já conta esta história.
@@ -91,7 +96,7 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'adaptação': return entry('Os maiores vivem no frio', 'Há três anos seguidos que os bichos do oeste gelado são bem maiores do que os do leste quente. No frio, um corpo grande sai mais barato, e no calor é o pequeno. Pode ser essa a razão, mas às vezes a sorte faz o mesmo.', 3);
     case 'partida': return entry('O mar partiu a ilha', 'A água foi subindo e cobriu a última passagem. Há dois grandes pedaços de terra, e quem quiser ir de um para o outro tem de se meter ao mar.', 3);
     case 'junta': return entry('A terra voltou a juntar-se', `O mar desceu e já se passa a pé de um lado para o outro. A ilha esteve partida ${years(+d.ha!)}.`, 3);
-    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.mar ? ' O mar há de subir e descer.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}${d.tipos ? ' Cada uma tem a sua temperatura e a sua época de dar fruta.' : ''}`, 3);
+    case 'princípio': return entry('No princípio', `${+(d.ilhas ?? 0)! > 1 ? `${{ 4: 'Quatro', 9: 'Nove' }[+d.ilhas!] ?? d.ilhas} ilhas` : 'Uma ilha'}, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.mar ? ' O mar há de subir e descer.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}${d.tipos ? ' Cada uma tem a sua temperatura e a sua época de dar fruta.' : ''}`, 3);
     default: return null;
   }
 }

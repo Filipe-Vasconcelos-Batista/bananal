@@ -1,4 +1,5 @@
-import { DEEP, SEA, TH, TILE, TW } from './config.ts';
+import { DEEP, ISLES, SEA, SIZE, TH, TILE, TW } from './config.ts';
+import { islesOf } from './isles.ts';
 import { Rng } from './rng.ts';
 
 export interface Terrain { elevation: Float32Array; fertility: Float32Array; shallow: number[]; land: number[] }
@@ -16,18 +17,25 @@ function noise(rng: Rng): (x: number, y: number) => number {
   };
 }
 
+/** Quanto a terra desce por estar longe do meio: nada no centro, 0,62 na borda. Com várias ilhas conta o centro mais próximo. */
+function shoreline(seed: number): (x: number, y: number) => number {
+  const drop = (dx: number, dy: number) => Math.pow(Math.abs(dx), 3.2) + Math.pow(Math.abs(dy), 3.2);
+  if (SIZE === 1 || !ISLES) return (x, y) => drop((x + 0.5) / TW * 2 - 1, (y + 0.5) / TH * 2 - 1);
+  const w = TW / SIZE, h = TH / SIZE, heart = islesOf(seed).map((p) => [p.x / TILE, p.y / TILE] as const);
+  return (x, y) => { let low = Infinity; for (const [a, b] of heart) low = Math.min(low, drop((x + 0.5 - a) / w * 2, (y + 0.5 - b) / h * 2)); return low; };
+}
+
 /** A ilha depende só da semente, por isso nunca precisa de ser guardada. */
 export function makeTerrain(seed: number): Terrain {
   const rng = new Rng(seed ^ 0x51a7d);
   const n1 = noise(rng), n2 = noise(rng);
   const elevation = new Float32Array(TW * TH), fertility = new Float32Array(TW * TH);
-  const shallow: number[] = [], land: number[] = [];
+  const shallow: number[] = [], land: number[] = [], edgeAt = shoreline(seed);
   for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
     const i = y * TW + x;
     let e = 0, amp = 0.55, f = 0.055;
     for (let o = 0; o < 4; o++) { e += amp * n1(x * f + o * 17, y * f + o * 9); amp *= 0.5; f *= 2.1; }
-    const dx = (x + 0.5) / TW * 2 - 1, dy = (y + 0.5) / TH * 2 - 1;
-    const edge = Math.pow(Math.abs(dx), 3.2) + Math.pow(Math.abs(dy), 3.2);
+    const edge = edgeAt(x, y);
     e = Math.max(0, Math.min(1, e * 1.05 + 0.08 - edge * 0.62));
     elevation[i] = e;
     const moist = n2(x * 0.09, y * 0.09) * 0.7 + n2(x * 0.24 + 5, y * 0.24) * 0.3;

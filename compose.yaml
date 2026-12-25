@@ -13,6 +13,9 @@ services:
       PARASITAS: ${PARASITAS:-0}
       CUIDADO: ${CUIDADO:-0}
       FLORA: ${FLORA:-0}
+      # 1 é a ilha de sempre; 2 ou 3 fazem um mundo com 4 ou 9 vezes a área (TERRA: ilhas ou continente).
+      MUNDO: ${MUNDO:-1}
+      TERRA: ${TERRA:-ilhas}
     volumes: ["dados:/data"]
     read_only: true
     tmpfs: [/tmp]

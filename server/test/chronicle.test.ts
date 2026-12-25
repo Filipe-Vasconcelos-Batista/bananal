@@ -77,3 +77,10 @@ test('de quem veio numa jangada, a crónica não diz que nasceu ao acaso', () =>
   const first = w.creatures[0]!; for (let i = 0; i < 12; i++) w.spawn(first.genome.slice(), first.x, first.y, first, 90);
   const e = w.events.find((x) => x.type === 'espécie')!; assert.equal(e.data.mar, 1); assert.match(narrate(e)!.text, /jangada|O mar trouxe/); assert.doesNotMatch(narrate(e)!.text, /acaso|Ninguém sabe/);
 });
+test('as travessias dizem quem foi, de onde e para onde, e só destacam o que é novo', () => {
+  const at = (x: Record<string, number | string>) => narrate({ tick: YEAR, type: 'travessia', data: { id: 1, especie: 'Musanax cursor', conhecida: 1, quantos: 5, todos: 5, de: 'Bruma', para: 'Canela', nova: 1, ...x } })!;
+  assert.deepEqual([at({}).text, at({}).weight], ['Uma tempestade apanhou 5 bichos numa praia de Bruma e deixou-os em Canela. Eram todos Musanax cursor, que lá não existiam.', 2]);
+  assert.equal(at({ quantos: 1, todos: 1 }).text, 'Uma tempestade apanhou um bicho numa praia de Bruma e deixou-o em Canela. Era um Musanax cursor, e lá não havia nenhum.');
+  assert.deepEqual([at({ nova: 0, quantos: 2 }).text, at({ nova: 0 }).weight], ['Uma tempestade apanhou 5 bichos numa praia de Bruma e deixou-os em Canela. Alguns eram Musanax cursor.', 1]);
+  assert.doesNotMatch(at({ conhecida: 0 }).text, /Musanax/);
+});

@@ -1,7 +1,7 @@
 import {
-  ALGA, ALGA_LIFE, ALGA_RATE, BANANA, BANANA_RATE, BIRTH_COOLDOWN, CELL, DAY, GH, GW, H, MATURITY, MAX_CREATURES,
+  ALGA, ALGA_LIFE, ALGA_RATE, AREA, BANANA, BANANA_RATE, BIRTH_COOLDOWN, CELL, DAY, GH, GW, H, MATURITY, MAX_CREATURES,
   MAX_FOOD, MAX_TREES, MEAT, MEAT_LIFE, MIN_TREES, RECOGNISED_AT, RIPE_AT, ROT_AT, SEA, SEASON, SPECIES_THRESHOLD,
-  START_TREES, TILE, TW, W, YEAR,
+  ISLES, SIZE, START_TREES, TILE, TW, W, YEAR,
 } from './config.ts';
 import { CARE_AGE, CARE_KEPT, CARE_RATE, CARE_REACH, CARING_AT } from './care.ts';
 import {
@@ -15,6 +15,7 @@ import { colourName, epithet, newGenus, personName } from './names.ts';
 import {
   apart, CATCH, DEFENCE, DRAIN, DRIFT, DRIFT_CHANCE, ILLNESS, IMMUNITY, MAX_PLAGUES, OUTBREAK_AT, REACH, SPARK, SPARK_HOSTS, wrap, type Plague,
 } from './parasites.ts';
+import { DAILY, isleAt, islesOf, voyage, type Isle } from './isles.ts';
 import { Rng } from './rng.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
 import { makeTide, seaAt, shore, type Tide } from './tide.ts';
@@ -72,7 +73,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; tide?: Tide;
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean;
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[] };
@@ -94,6 +95,8 @@ export class World {
   treesRev = 0;
   houses = new Map<number, House>();
   /** O último exemplar próspero de cada modo de vida, para poder voltar numa jangada. */
+  /** As ilhas de um mundo grande, ou nada. Vêm da semente. */
+  readonly isles: Isle[];
   ways: (Way | null)[] = [null, null, null];
   /** Epidemias em curso; cada uma acaba com o último doente. */
   plagues = new Map<number, Plague>();
@@ -162,6 +165,7 @@ export class World {
     this.seed = seed | 0;
     if (tide === true) ({ tide: this.tide, terrain: this.terrain } = makeTide(this.seed));
     else { this.tide = tide ? { ...tide } : null; this.terrain = makeTerrain(tide ? tide.ground : this.seed); }
+    this.isles = islesOf(this.seed);
     this.rng = new Rng(this.seed);
     this.floraRng = new Rng(this.seed ^ 0x3f84d5b5);
     this.flora = !!flora; if (flora === 2) this.secondFlora();
@@ -251,7 +255,7 @@ export class World {
       }
     }
     if (this.trees.length < MIN_TREES && rng.chance(0.01)) this.sproutAnywhere();
-    if (terrain.shallow.length && rng.chance(ALGA_RATE * (0.6 + 0.4 * g))) {
+    for (let n = 0; n < AREA; n++) if (terrain.shallow.length && rng.chance(ALGA_RATE * (0.6 + 0.4 * g))) {
       const t = rng.pick(terrain.shallow);
       this.addFood(ALGA, (t % TW + rng.next()) * TILE, (Math.floor(t / TW) + rng.next()) * TILE);
     }
@@ -401,6 +405,14 @@ export class World {
     for (const c of this.creatures) this.found(c);
   }
   /** Efeito de resgate: um modo de vida ausente há um ano pode voltar do mar. Sem isto, uma extinção local era para sempre. */
+  private storm(): void {
+    const v = voyage(this.isles, this.terrain, this.creatures, this.rng); if (!v) return;
+    const kinds = new Map<number, number>(); for (const c of v.crew) kinds.set(c.species, (kinds.get(c.species) ?? 0) + 1);
+    const [most] = [...kinds].sort((a, b) => b[1] - a[1])[0]!, fresh = !this.creatures.some((c) => c.species === most && isleAt(this.isles, c.x, c.y) === v.to), first = v.crew.find((c) => c.species === most)!;
+    for (const c of v.crew) { c.x = clamp(v.x + this.rng.range(-40, 40), 2, W - 2); c.y = clamp(v.y + this.rng.range(-40, 40), 2, H - 2); }
+    this.emit('travessia', { id: first.id, especie: this.species.get(most)!.name, conhecida: this.species.get(most)!.recognised ? 1 : 0, quantos: kinds.get(most)!, todos: v.crew.length, de: this.isles[v.from]!.name, para: this.isles[v.to]!.name, nova: fresh ? 1 : 0 });
+  }
+  /** Só na ilha de sempre, que não tem vizinhas de onde alguém possa vir. */
   private rafts(): void {
     const groups: Creature[][] = [[], [], []];
     for (const c of this.creatures) groups[wayOf(c.genome)]!.push(c);
@@ -603,7 +615,7 @@ export class World {
     if (this.tick % SEASON === 0) { this.turnSeason(); if (this.tide) this.moveSea(this.tide); }
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
     if (this.climate && this.tick % YEAR === 0) this.compareSides(this.climate);
-    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); }
+    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) { if (SIZE === 1) this.rafts(); else if (this.rng.chance(DAILY)) this.storm(); } if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); }
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
     if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
@@ -823,7 +835,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.tide && { tide: { ...this.tide } }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.tide && { tide: { ...this.tide } }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -834,6 +846,7 @@ export class World {
   }
   static load(s: Snapshot): World {
     if (s.version !== 1) throw new Error(`versão de mundo desconhecida: ${s.version}`);
+    if ((s.size ?? 1) !== SIZE || SIZE > 1 && s.isles !== ISLES) throw new Error(`este mundo tem tamanho ${s.size ?? 1} (${s.isles === false ? 'continente' : 'ilhas'}): arranca com MUNDO e TERRA iguais`);
     if (s.flora?.version !== undefined && s.flora.version !== 2) throw new Error(`versão de flora desconhecida: ${s.flora.version}`);
     const w = new World(s.seed, false, false, s.tide);
     if (s.flora?.version === 2) { w.secondFlora(); w.sorts = s.flora.sorts!.map((x) => ({ ...x })); }
