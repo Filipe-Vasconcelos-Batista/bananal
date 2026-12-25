@@ -103,7 +103,8 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Depois de separados, joga-se melhor em casa? | Um pouco: 11 pontos de vantagem. Os dois lados não ficam diferentes só por acaso |
 | Um lado frio e outro quente mudam os bichos? | Sim. No frio ficaram maiores do que no calor, em 10 ilhas de 10 |
 | Usam os dez neurónios que têm? | Só seis fazem falta de certeza. Os outros quatro, juntos, valem pouco ou nada |
-| Usam a memória que têm? | Um pouco, e à justa: sem ela ficam com 45% dos descendentes, em vez de metade |
+| Usam a memória que têm? | Não sei. Sem ela ficam com 46% dos descendentes, em vez de metade, mas por pouco não chega ao critério |
+| E se a fruta tiver lugar e hora? | Também não sei. Com pomares que dão à vez, esquecer não custou mais |
 | Uma catástrofe abre espaço a algo novo? | Não o consegui mostrar. A ilha já se renova depressa sozinha, e recupera num ano de perder nove em cada dez |
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |

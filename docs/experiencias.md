@@ -110,14 +110,27 @@ Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** m
 
 ## Usam a memória que têm?
 
-Um pouco, ao que parece. Duas das saídas do cérebro voltam a entrar no instante seguinte: é a única maneira que um bicho tem de guardar alguma coisa. Em dez ilhas novas com dez anos (sementes 591 a 600), ponho os bichos a competir com cópias suas em que essas duas entradas dão sempre o valor médio, em seis provas de meio ano por ilha. Critério escrito antes: a parte dos que esquecem tem de ficar abaixo de 50% por mais de 2,3 erros-padrão entre ilhas.
+Não sei. Os números apontam para um pouco, mas não chegam ao critério. Duas das saídas do cérebro voltam a entrar no instante seguinte: é a única maneira que um bicho tem de guardar alguma coisa. Em dez ilhas novas com dez anos (sementes 591 a 600), ponho os bichos a competir com cópias suas em que essas duas entradas dão sempre o valor médio, em seis provas de meio ano por ilha. Critério escrito antes: a parte dos que esquecem tem de ficar abaixo de 50% por mais de 2,3 erros-padrão entre ilhas.
 
 | | Parte que fica para eles, em média (erro-padrão) | Ilhas abaixo de 50% |
 |---|---|---|
-| Memória apagada | **45,5%** (1,9) | 7 em 10 |
-| Nada apagado (controlo) | 50,1% (1,4) | 5 em 10 |
+| Memória apagada | **45,6%** (2,0) | 7 em 10 |
+| Nada apagado (controlo) | 50,0% (1,4) | 5 em 10 |
 
-A perda está a 2,33 erros-padrão, quase em cima do limite: passou, mas outra dezena de ilhas podia dizer o contrário. É pouco, ao pé dos 2% que sobram a quem perde os seis neurónios que fazem falta. O que isto **não** mostra é que se lembrem de lugares ou de acontecimentos. Um número que passa de um instante para o outro também serve para coisas mais simples, como não mudar de ideias a cada passo.
+A perda está a 2,25 erros-padrão, abaixo do limite de 2,3. **Correção:** publiquei primeiro 2,33 e a conclusão «passou à justa». Tinha arredondado o valor de cada ilha antes de fazer a conta. Sem arredondar não passa, e a conclusão mudou. O que isto **não** mostra é que se lembrem de lugares ou de acontecimentos. Um número que passa de um instante para o outro também serve para coisas mais simples, como não mudar de ideias a cada passo.
+
+## A memória vale mais quando a comida tem lugar e hora?
+
+Não sei, e nada aponta para aí. Uma ilha onde há fruta por todo o lado e todo o ano dá poucos motivos para alguém se lembrar. Por isso fiz ilhas em que as bananeiras só crescem em sete pomares, e cada pomar dá a fruta toda num quarto do ano, sempre o mesmo. Repeti a prova anterior nas mesmas dez sementes (591 a 600), com evolução e provas nos pomares. Critério escrito antes: apagar a memória tem de custar mais nos pomares do que nas ilhas normais, por mais de 2,3 erros-padrão, emparelhando por semente.
+
+| Parte que fica para eles, em média (erro-padrão) | Ilhas normais | Pomares |
+|---|---|---|
+| Memória apagada | 45,6% (2,0) | 47,5% (1,9) |
+| Nada apagado (controlo) | 50,0% (1,4) | 51,1% (1,9) |
+
+A diferença até foi ao contrário do que eu esperava: apagar a memória custou menos 1,9 pontos nos pomares (erro-padrão 3,2), que não se distingue do acaso. Com este erro, só se veria um efeito de uns 7 pontos ou mais.
+
+Há duas razões possíveis, que não testei. Dez anos podem ser poucos para aprender um calendário. E nenhum sentido lhes diz em que altura do ano estão, por isso um pomar vazio não lhes diz quando volta a dar. A regra dos pomares ficou só nas experiências: nenhuma ilha a usa.
 
 ## Alguém vive do que os outros deixam?
 
@@ -228,6 +241,7 @@ O que isto **não** mostra: que os bichos não mudem as árvores. Um bicho só p
 ./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6, ou memoria), provas, anos; em vez da cópia pode ser uma semente
+./dev.sh server node src/neurons.ts 591@pomares memoria,nenhum 6 0.5 # o mesmo numa ilha nova com pomares; vírgulas separam vários cortes
 ./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/scraps.ts 582 15 1      # semente ou cópia de uma ilha guardada, anos antes, anos a medir
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
