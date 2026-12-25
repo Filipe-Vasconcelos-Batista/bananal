@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { H, MAX_CREATURES, MAX_FOOD, W } from '../src/engine/config.ts';
+import { decodeGenome, distance, encodeGenome, mutate, randomGenome } from '../src/engine/genome.ts';
+import { Rng } from '../src/engine/rng.ts';
+import { World } from '../src/engine/world.ts';
+
+const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
+const print = (w: World) => JSON.stringify(w.save());
+
+test('a mesma semente dá sempre a mesma história', () => {
+  assert.equal(print(run(new World(7), 4000)), print(run(new World(7), 4000)));
+  assert.notEqual(print(run(new World(7), 200)), print(run(new World(8), 200)));
+});
+test('guardar e recuperar não altera o futuro', () => {
+  const a = run(new World(11), 5000), b = World.load(JSON.parse(print(a)));
+  assert.equal(print(run(b, 3000)), print(run(a, 3000)));
+});
+test('observar um bicho não altera o futuro', () => {
+  const a = run(new World(3), 3000), b = World.load(JSON.parse(print(a)));
+  for (let i = 0; i < 300; i++) { assert.ok(a.inspect(a.creatures[i % a.creatures.length]!.id)); a.step(); b.step(); }
+  a.events.length = b.events.length = 0;
+  assert.equal(print(a), print(b));
+});
+test('o mundo mantém-se são durante dois anos', () => {
+  const w = new World(5);
+  for (let i = 0; i < 30000; i++) {
+    w.step(); w.events.length = 0;
+    if (i % 500) continue;
+    assert.ok(w.creatures.length <= MAX_CREATURES && w.nf <= MAX_FOOD);
+    assert.equal(w.byId.size, w.creatures.length);
+    const counts = new Map<number, number>();
+    for (const c of w.creatures) {
+      assert.ok(c.x >= 0 && c.x < W && c.y >= 0 && c.y < H && Number.isFinite(c.a) && c.energy > 0 && c.energy <= c.emax + 1e-3);
+      counts.set(c.species, (counts.get(c.species) ?? 0) + 1);
+    }
+    assert.equal(counts.size, w.species.size);
+    for (const [id, n] of counts) assert.equal(w.species.get(id)!.count, n);
+  }
+  assert.ok(w.maxGen > 5, `só ${w.maxGen} gerações`);
+});
+test('genomas: codificação, mutação e distância', () => {
+  const rng = new Rng(1), g = randomGenome(rng), m = mutate(g, rng);
+  assert.deepEqual(decodeGenome(encodeGenome(g)), g);
+  assert.equal(distance(g, g), 0);
+  assert.ok(distance(g, m) > 0 && distance(g, m) < 0.6);
+  assert.ok(distance(g, randomGenome(rng)) > 1);
+  assert.throws(() => decodeGenome('AAAA'));
+});
+test('os comandos do visitante', () => {
+  const w = run(new World(9), 500), food = w.nf, id = w.creatures[0]!.id;
+  w.apply({ type: 'bananas', x: 1200, y: 700 });
+  assert.equal(w.nf, food + 25);
+  assert.ok(w.apply({ type: 'name', id, name: 'Filó' }));
+  assert.equal(w.inspect(id)!.name, 'Filó');
+  assert.equal(w.apply({ type: 'name', id: 999999, name: 'x' }), false);
+  assert.equal(w.apply({ type: 'tree', x: 1, y: 1 }), false, 'no mar não crescem bananeiras');
+});

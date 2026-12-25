@@ -34,7 +34,7 @@ export const ROT_AT = 2700;
 export const ALGA_LIFE = 3000;
 export const MEAT_LIFE = 1600;
 
-export const BANANA_RATE = 0.0085;
+export const BANANA_RATE = 0.013;
 export const ALGA_RATE = 0.5;
 
 export const MATURITY = 600;

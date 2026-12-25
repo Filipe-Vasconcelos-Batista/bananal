@@ -1,0 +1,157 @@
+import { mkdirSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer, type IncomingMessage } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+import { WebSocketServer, type WebSocket } from 'ws';
+import { dateOf, narrate } from './chronicle.ts';
+import { DAY, H, TH, TILE, TW, W } from './engine/config.ts';
+import { G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
+import { hashSeed } from './engine/rng.ts';
+import { World, type Command } from './engine/world.ts';
+import { encodeFrame } from './frame.ts';
+import { Store } from './store.ts';
+
+const env = process.env;
+const PORT = Number(env.PORT ?? 8000), DATA = env.DATA_DIR ?? '/data', WEB = env.WEB_DIR ?? '/app/web';
+const ISLAND = (env.ILHA ?? 'natal-2026').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40);
+const HOSTS = new Set((env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1').split(',').map((h) => h.trim()));
+const SPEEDS = [0, 1, 4, 16, 64];
+
+mkdirSync(DATA, { recursive: true });
+const store = new Store(join(DATA, `${ISLAND}.db`));
+const saved = store.restore();
+const world = saved ? World.load(saved) : new World(hashSeed(ISLAND));
+let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
+if (!saved) world.events.push({ tick: 0, type: 'princípio', data: {} });
+console.log(`Ilha "${ISLAND}": ${saved ? `retomada no ${dateOf(world.tick)}` : 'criada agora'}, ${world.creatures.length} habitantes.`);
+
+// ---------- HTTP ----------
+const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
+/** Recusa outros nomes de anfitrião: impede que um site qualquer mexa na ilha através do browser. */
+const trusted = (req: IncomingMessage): boolean => HOSTS.has((req.headers.host ?? '').replace(/:\d+$/, ''));
+
+const server = createServer(async (req, res) => {
+  const json = (v: unknown) => { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(v)); };
+  res.setHeader('x-content-type-options', 'nosniff');
+  res.setHeader('content-security-policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'");
+  if (!trusted(req)) { res.writeHead(403); res.end('anfitrião não autorizado'); return; }
+  if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
+  try {
+    const url = new URL(req.url ?? '/', 'http://ilha'), q = (k: string, d: number, max: number) => {
+      const v = Number(url.searchParams.get(k) ?? d); return Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : d;
+    };
+    if (url.pathname === '/saude') return json({ ok: true, tick: world.tick });
+    if (url.pathname === '/api/cronica') return json(store.entries(q('antes', 2 ** 50, 2 ** 50), q('limite', 60, 200), q('peso', 1, 3)).map((e) => ({ ...e, date: dateOf(e.tick) })));
+    if (url.pathname === '/api/especies') return json(store.species().map((s) => {
+      const live = world.species.get(s.id); return { ...s, count: live?.count ?? 0, peak: live?.peak ?? s.peak };
+    }));
+    if (url.pathname === '/api/historico') return json(store.stats());
+    const path = normalize(url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname));
+    const type = MIME[extname(path)];
+    if (!type || path.includes('..')) throw new Error('não existe');
+    const body = await readFile(join(WEB, path));
+    res.writeHead(200, { 'content-type': type, 'cache-control': path.startsWith('/assets/') ? 'max-age=31536000, immutable' : 'no-cache' });
+    res.end(body);
+  } catch { if (!res.headersSent) res.writeHead(404); res.end('não existe'); }
+});
+
+// ---------- WebSocket ----------
+interface Client { ws: WebSocket; follow: number; trees: number; tokens: number }
+const clients = new Set<Client>();
+const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
+server.on('upgrade', (req, socket, head) => {
+  let same = false;
+  try { same = new URL(req.headers.origin ?? '').host === req.headers.host; } catch { /* origem inválida */ }
+  if (!trusted(req) || !same || clients.size >= 20) { socket.destroy(); return; }
+  wss.handleUpgrade(req, socket, head, (ws) => join_(ws));
+});
+const send = (c: Client, v: unknown) => { if (c.ws.readyState === 1) c.ws.send(JSON.stringify(v)); };
+const broadcast = (v: unknown) => { const s = JSON.stringify(v); for (const c of clients) if (c.ws.readyState === 1) c.ws.send(s); };
+
+function join_(ws: WebSocket): void {
+  const c: Client = { ws, follow: 0, trees: -1, tokens: 20 };
+  clients.add(c);
+  ws.on('close', () => clients.delete(c));
+  ws.on('error', () => clients.delete(c));
+  ws.on('message', (raw) => { try { handle(c, JSON.parse(raw.toString())); } catch { /* mensagem inválida: ignora-se */ } });
+  send(c, {
+    t: 'ola', ilha: ISLAND, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, inputs: INPUTS, outputs: OUTPUTS,
+    elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
+    fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
+  });
+  send(c, status());
+}
+function handle(c: Client, m: Record<string, unknown>): void {
+  if (m.t === 'seguir') { c.follow = Number.isInteger(m.id) ? m.id as number : 0; sendFollowed(c); return; }
+  if (c.tokens < 1) return;
+  c.tokens--;
+  if (m.t === 'velocidade' && SPEEDS.includes(m.v as number)) { speed = m.v as number; broadcast(status()); return; }
+  const inside = Number.isFinite(m.x) && Number.isFinite(m.y) && +m.x! >= 0 && +m.x! < W && +m.y! >= 0 && +m.y! < H;
+  let cmd: Command | null = null;
+  if ((m.t === 'bananas' || m.t === 'tree') && inside) cmd = { type: m.t, x: +m.x!, y: +m.y! };
+  if (m.t === 'name' && Number.isInteger(m.id) && typeof m.name === 'string') {
+    const name = m.name.replace(/[^\p{L}\p{N} .'-]/gu, '').trim().slice(0, 24);
+    if (name) cmd = { type: 'name', id: m.id as number, name };
+  }
+  if (!cmd) return;
+  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : 'Esse bicho já não está na ilha.' });
+  drain();
+}
+const status = () => {
+  const top = [...world.species.values()].filter((s) => s.recognised).sort((a, b) => b.count - a.count).slice(0, 12);
+  return {
+    t: 'estado', tick: world.tick, date: dateOf(world.tick), season: world.season, light: world.light, weather: world.weather, speed,
+    pop: world.creatures.length, gen: world.maxGen, born: world.everBorn, trees: world.trees.length, tps: Math.round(tps),
+    species: top.map((s) => ({ id: s.id, name: s.name, count: s.count, hue: s.founder[G.hue], size: s.founder[G.size], diet: s.founder[G.diet], aqua: s.founder[G.aqua], pattern: s.founder[G.pattern] })),
+    speciesTotal: [...world.species.values()].filter((s) => s.recognised).length,
+  };
+};
+function sendFollowed(c: Client): void { if (c.follow) send(c, { t: 'bicho', id: c.follow, bicho: world.inspect(c.follow) }); }
+
+// ---------- relógio ----------
+function drain(): void {
+  for (const e of world.events) {
+    store.track(e);
+    const n = narrate(e);
+    if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
+  }
+  world.events.length = 0;
+}
+const STAT_EVERY = DAY / 2, SAVE_MS = 60_000;
+let owed = 0, last = performance.now(), loops = 0, tps = 0, counted = 0, countedAt = last, savedAt = last;
+const timer = setInterval(() => {
+  const now = performance.now();
+  // No máximo 25 ms de simulação por cada 40 ms: a ilha nunca toma conta do computador.
+  owed = Math.min(owed + (now - last) / 1000 * 30 * speed, 30 * speed);
+  last = now;
+  while (owed >= 1 && performance.now() - now < 25) {
+    world.step(); owed--; counted++;
+    if (world.events.length) drain();
+    if (world.tick % STAT_EVERY === 0) store.stat({
+      tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
+      carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
+      food: world.nf, trees: world.trees.length, gen: world.maxGen,
+    });
+  }
+  loops++;
+  if (now - countedAt > 2000) { tps = counted / (now - countedAt) * 1000; counted = 0; countedAt = now; }
+  if (clients.size && loops % 2 === 0) {
+    const frame = encodeFrame(world);
+    for (const c of clients) {
+      if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]) }); }
+      if (c.ws.readyState === 1 && c.ws.bufferedAmount < 500_000) c.ws.send(frame);
+      if (loops % 6 === 0) sendFollowed(c);
+      c.tokens = Math.min(20, c.tokens + 0.4);
+    }
+    if (loops % 12 === 0) broadcast(status());
+  }
+  if (now - savedAt > SAVE_MS) { savedAt = now; store.save(world.save()); }
+}, 40);
+
+server.listen(PORT, () => console.log(`Bananal à escuta na porta ${PORT}.`));
+for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => {
+  clearInterval(timer);
+  store.save(world.save()); store.close();
+  console.log(`Ilha guardada no ${dateOf(world.tick)}.`);
+  process.exit(0);
+});

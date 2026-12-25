@@ -20,6 +20,6 @@ for (let i = 1; i <= Number(ticks); i++) {
   const mean = GENES.map((name, g) => `${name.slice(0, 4)}=${(w.creatures.reduce((s, c) => s + c.genome[g]!, 0) / n).toFixed(2)}`).slice(0, 8);
   const kinds = [0, 0, 0, 0];
   for (let f = 0; f < w.nf; f++) kinds[w.fk[f]!]!++;
-  const carn = w.creatures.filter((c) => c.genome[4]! > 0.6).length, swim = w.creatures.filter((c) => c.genome[5]! > 0.6).length;
+  const carn = w.creatures.filter((c) => c.genome[4]! > 0.45).length, swim = w.creatures.filter((c) => c.genome[5]! > 0.6).length;
   console.log(`ano ${(i / YEAR).toFixed(1)} pop=${w.creatures.length} ger=${w.maxGen} esp=${[...w.species.values()].filter((s) => s.recognised).length} (+${recognised}/-${extinct}) carn=${carn} nad=${swim} arv=${w.trees.length} com=${kinds.slice(1)} | fome=${starved} velh=${old} pred=${kills} espont=${spont} | ${mean.join(' ')} | ${((performance.now() - t0) / i).toFixed(3)}ms/t`);
 }

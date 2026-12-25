@@ -113,7 +113,7 @@ export class World {
   sprout(x: number, y: number): boolean {
     if (this.trees.length >= MAX_TREES || this.terrain.elevation[tileAt(x, y)]! <= SEA) return false;
     for (const t of this.trees) if ((t.x - x) ** 2 + (t.y - y) ** 2 < 45 * 45) return false;
-    this.trees.push({ x, y, dies: this.tick + YEAR * this.rng.range(2, 7) });
+    this.trees.push({ x, y, dies: this.tick + YEAR * this.rng.range(3, 9) });
     this.treesRev++;
     return true;
   }
@@ -242,7 +242,7 @@ export class World {
       if (s.recognised) this.emit('extinção', { id: s.id, nome: s.name, viveu: this.tick - s.born, pico: s.peak });
     }
     // O corpo volta à ilha como carne.
-    let left = 14 + 45 * c.genome[G.size]! + Math.max(0, c.energy) * 0.5;
+    let left = 24 + 70 * c.genome[G.size]! + Math.max(0, c.energy) * 0.5;
     while (left > 4) {
       const v = Math.min(28, left);
       this.addFood(MEAT, c.x + this.rng.range(-c.r, c.r), c.y + this.rng.range(-c.r, c.r), v);
@@ -373,12 +373,17 @@ export class World {
       if (c.energy < c.emax * 0.97) for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
         const kind = this.fk[i]!;
         if (!kind || (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2 > (c.r + 5) ** 2) continue;
-        const eff = kind === MEAT ? 0.08 + 0.92 * diet : (1 - 0.95 * diet) * (kind === ALGA ? 0.35 + 0.65 * aqua : 1);
+        const eff = kind === MEAT ? 0.05 + 0.95 * diet ** 0.7 : (1 - 0.95 * diet * diet) * (kind === ALGA ? 0.3 + 0.7 * aqua : 1);
         c.energy = Math.min(c.emax, c.energy + this.foodEnergy(i) * eff);
         c.eaten++;
         this.fk[i] = 0;
         // Quem come fruta madura espalha sementes: a ilha precisa dos bichos.
-        if (kind === BANANA && this.ripeness(i) > 0.7 && this.rng.chance(0.008 * this.terrain.fertility[tileAt(c.x, c.y)]!)) this.sprout(c.x, c.y);
+        if (kind === BANANA && this.rng.chance(0.06 * this.ripeness(i))) {
+          // A semente viaja na barriga e cai longe da árvore-mãe.
+          const a = this.rng.next() * 6.2832, d = this.rng.range(50, 260);
+          const x = c.x + Math.cos(a) * d, y = c.y + Math.sin(a) * d;
+          if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!)) this.sprout(clamp(x, 0, W - 1), clamp(y, 0, H - 1));
+        }
         break;
       }
       for (let i = this.cHead[k]!; i >= 0; i = this.cNext[i]!) {
@@ -388,7 +393,7 @@ export class World {
         if (d > c.r + o.r + 6) continue;
         if (o.species === c.species && !mate) mate = o;
         if (biting && d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d) {
-          o.health -= 0.05 * (0.25 + 0.75 * diet) * (c.r / o.r) ** 1.5;
+          o.health -= 0.06 * (0.1 + 0.9 * diet) * (c.r / o.r) ** 1.5;
           o.attacker = c.id;
           if (o.health <= 0) c.kills++;
         }
