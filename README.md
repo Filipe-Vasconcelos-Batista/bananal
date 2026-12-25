@@ -100,7 +100,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | O que faz uma ilha partida ao meio? | Cria espécies. Em vinte anos os dois lados quase deixam de ter alguma em comum, em 12 ilhas de 12 |
 | Uma catástrofe abre espaço a algo novo? | Não o consegui mostrar. A ilha já se renova depressa sozinha, e recupera num ano de perder nove em cada dez |
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
-| Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não se viu, em quatro mundos de cinco ilhas. O acaso pesa mais do que as viagens |
+| Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.

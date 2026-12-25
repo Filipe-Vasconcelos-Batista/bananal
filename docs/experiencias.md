@@ -82,7 +82,7 @@ O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca v
 | 0,5 | 26,2 | 26,9 · 28,1 · 27,7 · 22,1 | 5,5 | 3,1 |
 | 12 | 25,6 | 24,7 · 23,4 · 40,3 · 13,8 | 6,8 | 2,5 |
 
-Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Não prova que viajar não conte: mostra que, se conta, não é muito. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
+Poucas viagens deram 4,5 grupos a menos do que nenhuma (erro-padrão 5,6) e 0,7 a mais do que muitas (erro-padrão 4,6). Quatro mundos é uma amostra pequena, encurtada de dez antes de ver resultados, e o acaso muda tanto de um mundo para outro que só um efeito enorme se veria. Isto não mostra que viajar conte, nem que não conte: com estes números não sei. A última coluna desce com as viagens, como seria de esperar, mas não fazia parte da pergunta.
 
 ## Repetir
 
