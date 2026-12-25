@@ -75,7 +75,8 @@ export function narrate(e: WorldEvent): Entry | null {
       `Durante a noite apareceram doze bananas maduras ao pé de ${d.nome}, um ${d.especie}, o mais esfomeado de todos. Não havia pegadas.`,
       `Este ano calhou a ${d.nome}, um ${d.especie}. Era quem mais precisava, e as doze bananas já vinham maduras.`,
       `${d.nome} tinha mais fome do que qualquer outro. É um ${d.especie}, e acordou com doze bananas maduras em roda.`), 1, +d.id!);
-    case 'princípio': return entry('No princípio', 'Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.', 3);
+    case 'adaptação': return entry('Os do frio são maiores', `Há três anos seguidos que os bichos do oeste gelado são maiores do que os do leste quente. No frio, um corpo grande sai mais barato; no calor, é o pequeno. Ninguém os escolheu: foram ficando os que gastavam menos.`, 3);
+    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}`, 3);
     default: return null;
   }
 }

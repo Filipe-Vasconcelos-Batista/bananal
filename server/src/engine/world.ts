@@ -42,6 +42,9 @@ export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 /** Modo de vida de um bicho, segundo o corpo. */
 export const wayOf = (g: Genome): 0 | 1 | 2 => g[G.diet]! > 0.45 ? 0 : g[G.aqua]! > 0.6 ? 1 : 2;
 export interface Way { genome: string; seen: number }
+export interface Climate { force: number; /** há quantos anos seguidos os do frio são maiores do que os do calor */ years: number; told: boolean }
+/** Quanto pesa o clima numa ilha que o tem: o valor com que se fez a experiência (ver docs/experiencias.md). */
+export const CLIMATE = 0.6;
 export interface House { born: number; species: string }
 export interface Tree { x: number; y: number; dies: number }
 export type Weather = 'normal' | 'seca' | 'abundância' | 'rigor' | 'praga';
@@ -57,7 +60,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number;
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate;
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[] };
@@ -88,6 +91,11 @@ export class World {
   /** Se cuidar das crias tem efeito, e se o gene do cuidado pode mudar. Separados para as experiências; quem abre a ilha é que decide, e não fazem parte do estado guardado. */
   care = false;
   careMutates = false;
+  /**
+   * Um oeste frio e um leste quente, ou null se a ilha é toda igual. No frio um corpo pequeno gasta mais, no quente gasta mais um
+   * grande, até `force` da despesa de base nas pontas. Pertence à ilha: escolhe-se quando nasce e guarda-se com ela.
+   */
+  climate: Climate | null = null;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;
@@ -330,6 +338,16 @@ export class World {
       this.emit('cuidado', { id, nome: s.name, cuidam: k, total: s.count });
     }
   }
+  /** Uma vez por ano compara o tamanho dos dois lados. Só é notícia uma vez, e só depois de três anos seguidos com uma diferença grande. */
+  private compareSides(k: Climate): void {
+    const size = [0, 0], n = [0, 0];
+    for (const c of this.creatures) { const s = c.x < W / 3 ? 0 : c.x > W * 2 / 3 ? 1 : 2; if (s < 2) { size[s]! += c.genome[G.size]!; n[s]!++; } }
+    const cold = size[0]! / n[0]!, hot = size[1]! / n[1]!;
+    k.years = Math.min(...n) >= 15 && cold - hot > 0.2 ? k.years + 1 : 0;
+    if (k.years < 3 || k.told) return;
+    k.told = true;
+    this.emit('adaptação', { frio: Math.round(cold * 100), quente: Math.round(hot * 100) });
+  }
   private die(c: Creature, cause: Cause): void {
     this.year[cause]++;
     if (c.plague) this.leave(c, cause === 'fome');
@@ -478,6 +496,7 @@ export class World {
     this.tick++;
     if (this.tick % SEASON === 0) this.turnSeason();
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
+    if (this.climate && this.tick % YEAR === 0) this.compareSides(this.climate);
     if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) this.rafts(); if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); }
     this.stepPlants();
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
@@ -519,6 +538,7 @@ export class World {
     let cost = c.upkeep + 0.011 * mass * effort * effort + 0.004 * Math.abs(out[1]!) + 0.003 * Math.max(0, out[4]!);
     if (wet) cost += 0.03 * (1 - aqua);
     if (this.weather === 'rigor') cost *= 1.25;
+    if (this.climate) cost += c.upkeep * this.climate.force * (c.x / W * 2 - 1) * (g[G.size]! * 2 - 1);
     if (c.plague) {
       if (this.tick < c.heals) cost += c.upkeep * DRAIN;
       else { c.immuneKey = c.key; c.immuneUntil = this.tick + IMMUNITY; this.leave(c, false); }
@@ -687,7 +707,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague,
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
         ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -700,7 +720,7 @@ export class World {
     const w = new World(s.seed, false);
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
-    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1;
+    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null;
     for (const x of s.creatures) {
       const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), gave: -1, got: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
       w.derive(c);

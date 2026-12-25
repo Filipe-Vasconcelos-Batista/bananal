@@ -24,7 +24,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `PARASITAS` | `0` | `1` liga os parasitas, uma experiência que mexe no equilíbrio (ver abaixo) |
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, e fica assim para sempre: foi a experiência em que os bichos do frio se tornaram maiores. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 

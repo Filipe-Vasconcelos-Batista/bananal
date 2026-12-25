@@ -8,6 +8,8 @@ const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#ecd09a', '#d9b85c', '#bfa84f', '#94994a', '#6c8646'],
   ['#efe6d0', '#dbe3d2', '#bdd1c0', '#9abaa6', '#7aa18c'],
 ];
+/** As mesmas cinco manchas de terra, geladas e ressequidas, para as ilhas com um lado frio e outro quente. */
+const FROST = ['#e6eef0', '#f7fbfc', '#e4eff3', '#cfe1e8', '#b4d0da'], DUST = ['#f5d08a', '#efc474', '#dfab5b', '#cb9548', '#b07f3e'], ICE = '#cfe8f0';
 /** De 24 de dezembro aos Reis, a ilha enfeita-se. */
 const FESTIVE = (() => { const d = new Date(), m = d.getMonth(), n = d.getDate(); return (m === 11 && n >= 24) || (m === 0 && n <= 6); })();
 const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -81,7 +83,7 @@ export class IslandMap {
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
     const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height);
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
-    const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb);
+    const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE);
     const sample = (a: Uint8Array, x: number, y: number) => {
       const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
       return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
@@ -89,7 +91,13 @@ export class IslandMap {
     for (let y = 0, o = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++, o += 4) {
       const v = sample(e, x * S, y * S);
       // Manchas lisas, como numa impressão a poucas tintas
-      const c = v <= 0.36 ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : v < 0.385 ? land[0]! : land[1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6))]!;
+      const band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6)), wet = v <= 0.36;
+      let c = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
+      if (this.hello.climate) {
+        // De uma ponta à outra em degraus, com as margens a seguir o relevo.
+        const k = x * S / w * 2 - 1 + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? 0.45 : 0.92);
+        const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
+      }
       img.data[o] = c[0]!; img.data[o + 1] = c[1]!; img.data[o + 2] = c[2]!; img.data[o + 3] = 255;
     }
     g.putImageData(img, 0, 0);
