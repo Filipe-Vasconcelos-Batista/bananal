@@ -4,8 +4,8 @@
  * Cada história possível é uma notícia com um peso. A de maior peso faz a manchete e as seguintes ficam mais pequenas.
  * Nenhuma diz porquê: a base sabe quando e quantos, não sabe causas. O que falta na base não se escreve.
  */
-import type { Entry } from './chronicle.ts';
-import { DAY, SEASON, SEASONS, YEAR } from './engine/config.ts';
+import { worldly, type Entry } from './chronicle.ts';
+import { DAY, SEASON, SEASONS, SIZE, YEAR } from './engine/config.ts';
 import type { World } from './engine/world.ts';
 import { motherOf, portrait, type Fossil } from './museum.ts';
 import type { SpeciesRow, StatRow, Store } from './store.ts';
@@ -229,8 +229,10 @@ function edition(store: Store, w: World, n: number): Edition {
   const face = by.get(head.who) ?? by.get(L) ?? living[0];
 
   const nth = (r: Row) => rows.filter((o) => o.name === r.name && o.id <= r.id).length, lost = [...dead].sort((x, y) => life(y) - life(x) || x.id - y.id);
+  // Num mundo de várias ilhas fala-se do mundo, menos nas notícias de viagens, em que a ilha é uma delas.
+  const wide = (x: News): News => SIZE === 1 || x.kind === 'chegada' || x.kind === 'travessia' ? x : { ...x, title: worldly(x.title), lead: worldly(x.lead), more: x.more.map(worldly) };
   return {
-    number: n, from: (n - 1) * 10 + 1, to: n * 10, head, portrait: face ? { id: face.id, name: face.name, look: portrait(store, face.id), caption: `O primeiro ${face.name}${face.id === head.who && head.kind !== 'jangada' ? '' : face.id === L ? ', a espécie mais numerosa por esta altura' : ', uma das espécies da ilha'}` } : null, news: small,
+    number: n, from: (n - 1) * 10 + 1, to: n * 10, head: wide(head), portrait: face ? { id: face.id, name: face.name, look: portrait(store, face.id), caption: `O primeiro ${face.name}${face.id === head.who && head.kind !== 'jangada' ? '' : face.id === L ? ', a espécie mais numerosa por esta altura' : `, uma das espécies ${SIZE > 1 ? 'do mundo' : 'da ilha'}`}` } : null, news: small.map(wide),
     obituaries: lost.slice(0, 6).map((r) => ({ id: r.id, name: r.name, nth: nth(r), years: lasting(life(r), true), year: yearOf(r.died), peak: r.peak, heirs: `${legacy(r.id)}.`, look: portrait(store, r.id) })),
     also: [...lost.slice(6, 16).map((r) => `${r.name} (${lasting(life(r), true)})`), ...lost.length > 16 ? [`mais ${words(lost.length - 16, true)}`] : []], people, weather: forecast(entries), living: living.map((r) => r.name),
   };

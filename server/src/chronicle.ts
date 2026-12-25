@@ -1,5 +1,5 @@
 /** O cronista: transforma acontecimentos do motor em português. Não conhece o mundo, só o que lhe contam. */
-import { DAY, SEASON, SEASONS, YEAR } from './engine/config.ts';
+import { DAY, SEASON, SEASONS, SIZE, YEAR } from './engine/config.ts';
 import { F } from './engine/flora.ts';
 import type { WorldEvent } from './engine/world.ts';
 
@@ -23,7 +23,15 @@ function portrait(d: WorldEvent['data']): string {
   return `São ${body} e ${food}.`;
 }
 
-export function narrate(e: WorldEvent): Entry | null {
+/** Num mundo de várias ilhas, o que se diz «da ilha» é do mundo todo. */
+export const worldly = (t: string): string => t.replace(/(?<!\p{L})(A|a|na|da|numa|de) ilha(?!\p{L})/gu, (_, w: string) => `${{ A: 'O', a: 'o', na: 'no', da: 'do', numa: 'num', de: 'de' }[w]} mundo`).replace('O mundo está menos variada', 'O mundo está menos variado');
+/** Aqui a ilha é mesmo uma delas, com nome. */
+const PLACED = new Set(['travessia', 'chegada', 'princípio']);
+
+export function narrate(e: WorldEvent, big = SIZE > 1): Entry | null {
+  const n = tell(e); return n && big && !PLACED.has(e.type) ? { ...n, title: worldly(n.title), text: worldly(n.text) } : n;
+}
+function tell(e: WorldEvent): Entry | null {
   const d = e.data, pick = (...o: string[]): string => o[(Math.imul(e.tick, 2654435761) >>> 0) % o.length]!;
   const entry = (title: string, text: string, weight: 1 | 2 | 3, ref: number | null = null): Entry => ({ tick: e.tick, type: e.type, title, text, weight, ref });
   // Para o que volta todos os anos: roda pela ordem, e assim nunca sai igual ao do ano anterior.

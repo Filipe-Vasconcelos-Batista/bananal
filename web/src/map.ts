@@ -146,6 +146,15 @@ export class IslandMap {
     return cv;
   }
 
+  /** O nome de cada ilha, só ao longe: de perto já se sabe onde se está, e taparia os bichos. */
+  private names(g: CanvasRenderingContext2D, z: number, d: number): void {
+    const across = this.zoom * this.hello.w / Math.sqrt(this.hello.isles!.length), a = Math.max(0, Math.min(1, (1100 - across) / 400)); if (!a) return;
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+    g.font = `400 ${Math.max(14, Math.min(22, across / 20)) * d}px 'Bowlby One', sans-serif`; g.lineWidth = 5 * d; g.strokeStyle = '#10213f'; g.fillStyle = '#fffdf5';
+    for (const p of this.hello.isles!) { const x = (p.x - this.x) * z + this.canvas.width / 2, y = (p.y - this.y) * z + this.canvas.height / 2; g.strokeText(p.name, x, y); g.fillText(p.name, x, y); }
+    g.restore();
+  }
+
   private frame = (now: number): void => {
     this.raf = requestAnimationFrame(this.frame);
     const { g, canvas, hello } = this, d = canvas.width / Math.max(1, canvas.clientWidth), cur = this.film ?? live.cur, prev = this.film ? null : live.prev;
@@ -215,5 +224,6 @@ export class IslandMap {
     g.globalAlpha = 1;
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (!this.film) this.fx.top(g);
+    if (!this.film && hello.isles?.length) this.names(g, z, d);
   };
 }

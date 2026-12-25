@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { narrate } from '../src/chronicle.ts';
+import { narrate, worldly } from '../src/chronicle.ts';
 import { YEAR } from '../src/engine/config.ts';
 import { encodeGenome } from '../src/engine/genome.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
@@ -83,4 +83,11 @@ test('as travessias dizem quem foi, de onde e para onde, e só destacam o que é
   assert.equal(at({ quantos: 1, todos: 1 }).text, 'Uma tempestade apanhou um bicho numa praia de Bruma e deixou-o em Canela. Era um Musanax cursor, e lá não havia nenhum.');
   assert.deepEqual([at({ nova: 0, quantos: 2 }).text, at({ nova: 0 }).weight], ['Uma tempestade apanhou 5 bichos numa praia de Bruma e deixou-os em Canela. Alguns eram Musanax cursor.', 1]);
   assert.doesNotMatch(at({ conhecida: 0 }).text, /Musanax/);
+});
+
+test('num mundo de várias ilhas a crónica fala do mundo, e as ilhas ficam para as viagens', () => {
+  const many = { tick: YEAR, type: 'população', data: { total: 900 } } as const;
+  assert.equal(narrate(many)!.text, 'Contam-se 900 bichos na ilha.'); assert.equal(narrate(many, true)!.text, 'Contam-se 900 bichos no mundo.');
+  assert.equal(worldly('A ilha perdeu a família. Cada ilha tem uma só ilha, e 100 anos de ilha.'), 'O mundo perdeu a família. Cada ilha tem uma só ilha, e 100 anos de mundo.');
+  assert.match(narrate({ tick: YEAR, type: 'chegada', data: { especie: 'Aa bb', ilha: 'x', id: 1 } }, true)!.text, /vindos da ilha x/);
 });
