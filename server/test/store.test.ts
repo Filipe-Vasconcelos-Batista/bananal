@@ -5,7 +5,7 @@ import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
 import { encodeGenome, randomGenome } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
-import { encodeFilm, encodeFrame } from '../src/frame.ts';
+import { BODY, encodeFilm, encodeFrame } from '../src/frame.ts';
 import { UNMEASURED } from '../src/sides.ts';
 import { STAT_EVERY, Store } from '../src/store.ts';
 
@@ -84,6 +84,6 @@ test('o fotograma tem o tamanho anunciado e diz quem está doente', () => {
   for (let i = 0; i < 1000; i++) w.step();
   w.creatures[2]!.plague = 1;
   const f = encodeFrame(w);
-  w.creatures.forEach((_, i) => assert.equal(f[12 + i * 23 + 15]! & 8, i === 2 ? 8 : 0));
-  assert.equal(f.length, 12 + f.readUInt16LE(8) * 23 + f.readUInt16LE(10) * 6);
+  w.creatures.forEach((_, i) => assert.equal(f[12 + i * BODY + 15]! & 8, i === 2 ? 8 : 0));
+  assert.equal(f.length, 12 + f.readUInt16LE(8) * BODY + f.readUInt16LE(10) * 6);
 });

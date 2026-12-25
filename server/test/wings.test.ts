@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dateOf, narrate } from '../src/chronicle.ts';
-import { encodeFrame } from '../src/frame.ts';
+import { BODY, encodeFrame } from '../src/frame.ts';
 import { duel } from '../src/duel.ts';
 import { BANANA, DAY, MEAT, SEASON, YEAR } from '../src/engine/config.ts';
 import { ERAS } from '../src/engine/eras.ts';
@@ -113,7 +113,7 @@ test('o bando só é notícia uma vez, e só depois de durar um ano', () => {
 });
 test('o fotograma diz quem voa e que fruta está na copa, e a crónica fala delas no princípio', () => {
   const w = empty(), at = spot(w), c = put(w, at, { wings: 0.8 }); w.addFood(BANANA, at.x, at.y, 0.5, w.tick + 100); w.addFood(BANANA, at.x, at.y);
-  const b = encodeFrame(w); assert.equal(b.length, 12 + 24 + 12); assert.equal(b[12 + 23], Math.round(0.8 * 127) | 128); assert.equal(b[12 + 24 + 5], 228); assert.equal(b[12 + 24 + 11], 0);
+  const b = encodeFrame(w); assert.equal(b.length, 12 + BODY + 12); assert.equal(b[12 + 23], Math.round(0.8 * 127) | 128); assert.equal(b[12 + BODY + 5], 228); assert.equal(b[12 + BODY + 11], 0);
   w.wings = false; assert.equal(encodeFrame(w)[12 + 23], 0); assert.equal(w.inspect(c.id)!.flight, null); w.wings = true; assert.ok(w.inspect(c.id)!.flight!.aloft);
   const start = (asas: number) => narrate({ tick: 0, type: 'princípio', data: { clima: 0, flora: 0, mar: 0, folego: 0, asas } })!.text; assert.match(start(1), /asas/); assert.doesNotMatch(start(0), /asas/); assert.ok(dateOf(0));
 });

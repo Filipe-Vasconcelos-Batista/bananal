@@ -18,7 +18,7 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-const BODY = 24;
+export const BODY = 24;
 /** Fotograma binário: cabeçalho de 12 bytes, 24 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
