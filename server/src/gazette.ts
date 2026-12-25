@@ -211,7 +211,7 @@ function edition(store: Store, w: World, n: number): Edition {
   }
 
   // ---------- o que a crónica já contou bem ----------
-  const TOLD: Record<string, number> = { século: 56, eva: 58, cuidado: 50, morte: 34, caçador: 32, longevo: 31, prolífico: 30, geração: 24 };
+  const TOLD: Record<string, number> = { século: 56, eva: 58, cuidado: 50, era: 45, morte: 34, caçador: 32, longevo: 31, prolífico: 30, geração: 24 };
   // De trás para a frente: de cada recorde fica o último, que é o que vale no fim da década.
   for (const e of [...entries].reverse()) {
     const weight = e.type === 'clima' && e.title.startsWith('Praga') ? 57 : e.type === 'fim-epidemia' && e.weight === 3 ? 61 : TOLD[e.type];

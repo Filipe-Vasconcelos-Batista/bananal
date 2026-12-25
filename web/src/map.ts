@@ -4,7 +4,7 @@ import { Effects } from './effects';
 import { Night } from './night';
 import { live, state, type Critter, type Frame, type Hello } from './net';
 import { spentOnMap } from './stamina';
-import { Coast, finish, SEA, seaAt, type Painting } from './tide';
+import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -92,12 +92,12 @@ export class IslandMap {
   }
   /** O chão desta estação. Com o mar a mexer-se, pinta-se a costa nova aos bocados. */
   private ground(): HTMLCanvasElement {
-    const { sea: first, tide } = this.hello, season = this.season;
-    if (first === null || !tide) return this.lands[season] ??= finish(this.paintLand(season));
-    const sea = this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
-    return this.coast.at(`${season} ${sea}`, () => this.paintLand(season, sea), !!this.film);
+    const { sea: first, tide, eras } = this.hello, season = this.season;
+    if ((first === null || !tide) && !eras) return this.lands[season] ??= finish(this.paintLand(season));
+    const drift = driftAt(eras, this.film?.tick ?? live.cur?.tick ?? 0), sea = first === null || !tide ? SEA : this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
+    return this.coast.at(`${season} ${sea} ${drift}`, () => this.paintLand(season, sea, drift), !!this.film);
   }
-  private *paintLand(season: number, sea0 = SEA): Painting<HTMLCanvasElement> {
+  private *paintLand(season: number, sea0 = SEA, drift = 0): Painting<HTMLCanvasElement> {
     const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1.5;
     const up = sea0 - SEA, surf = this.hello.tide || !this.fx.surf.length ? yield* this.fx.traceSurf(up) : this.fx.surf;
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
@@ -115,7 +115,7 @@ export class IslandMap {
       let c = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
       if (this.hello.climate) {
         // De uma ponta à outra em degraus, com as margens a seguir o relevo.
-        const k = x * S / w * 2 - 1 + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
+        const k = x * S / w * 2 - 1 + drift + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
         const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
       }
       img.data[o] = c[0]!; img.data[o + 1] = c[1]!; img.data[o + 2] = c[2]!; img.data[o + 3] = 255;

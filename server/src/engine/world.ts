@@ -16,6 +16,7 @@ import {
   apart, CATCH, DEFENCE, DRAIN, DRIFT, DRIFT_CHANCE, ILLNESS, IMMUNITY, MAX_PLAGUES, OUTBREAK_AT, REACH, SPARK, SPARK_HOSTS, wrap, type Plague,
 } from './parasites.ts';
 import { DAILY, isleAt, islesOf, voyage, type Isle } from './isles.ts';
+import { dawn, driftAt, heatAt } from './eras.ts';
 import { rainAt } from './rain.ts';
 import { Rng } from './rng.ts';
 import { breathe, gaitOf, MIDDLE, paceOf, type Gait } from './stamina.ts';
@@ -56,7 +57,7 @@ export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 /** Modo de vida de um bicho, segundo o corpo. */
 export const wayOf = (g: Genome): 0 | 1 | 2 => g[G.diet]! > 0.45 ? 0 : g[G.aqua]! > 0.6 ? 1 : 2;
 export interface Way { genome: string; seen: number }
-export interface Climate { force: number; /** há quantos anos seguidos os do frio são maiores do que os do calor */ years: number; told: boolean }
+export interface Climate { force: number; /** há quantos anos seguidos os do frio são maiores do que os do calor */ years: number; told: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar; sem isto está parado */ eras?: number }
 /** Quanto pesa o clima numa ilha que o tem: o valor com que se fez a experiência (ver docs/experiencias.md). */
 export const CLIMATE = 0.6;
 export interface House { born: number; species: string }
@@ -138,6 +139,8 @@ export class World {
    * grande, até `force` da despesa de base nas pontas. Pertence à ilha: escolhe-se quando nasce e guarda-se com ela.
    */
   climate: Climate | null = null;
+  /** O desvio da era em que se está. Só depende do instante: não se guarda. */
+  private drift = 0;
   /** Quanto o norte é mais chuvoso do que o sul, ou 0 se chove por igual. Escolhe-se quando a ilha nasce e guarda-se com ela. */
   rain = 0;
   /** O mar que sobe e desce, ou null se está parado. Escolhe-se quando a ilha nasce, porque decide o terreno, e guarda-se com ela. */
@@ -195,6 +198,7 @@ export class World {
     return base * (this.weather === 'seca' ? 0.45 : this.weather === 'abundância' ? 1.5 : 1);
   }
   /** Um degrau do mar. O que fica debaixo de água perde-se: a bananeira morre e a fruta vai com a corrente. Os bichos que se arranjem. */
+  private turnEra(period: number): void { this.drift = driftAt(period, this.tick); const era = dawn(period, this.tick); if (era) this.emit('era', { tipo: era }); }
   private moveSea(tide: Tide): void {
     const sea = seaAt(tide, this.tick); if (sea === this.sea) return;
     const e = this.terrain.elevation, drowned = (x: number, y: number) => e[tileAt(x, y)]! <= sea, up = sea > this.sea;
@@ -214,7 +218,7 @@ export class World {
   private secondFlora(): void { this.floraVersion = 2; this.ng = genesOf(2); this.fg = new Float64Array(MAX_FOOD * this.ng).fill(0.5); }
   /** Quanto muda o ritmo de uma árvore com o clima do sítio e a época do ano; só na segunda versão da flora. */
   private place(dry: boolean): (t: Tree) => number {
-    const felt = !!this.climate && !this.numbTrees, key = `${felt} ${dry} ${this.treesRev}`, phase = phaseOf(this.tick), warmth = (x: number) => x / W;
+    const felt = !!this.climate && !this.numbTrees, drift = this.drift, key = `${felt} ${dry} ${this.treesRev}${drift ? ` ${drift}` : ''}`, phase = phaseOf(this.tick), warmth = (x: number) => drift ? (heatAt(x, drift) + 1) / 2 : x / W;
     if (this.evened.key !== key) this.evened = { key, by: felt ? share(this.trees, (i) => { const t = this.trees[i]!; return (0.35 + this.terrain.fertility[tileAt(t.x, t.y)]!) * yieldOf(t.genes!, dry); }, warmth) : 1 };
     const { by } = this.evened;
     return (t) => (felt ? by * suits(t.genes![F.clime]!, warmth(t.x)) : 1) * inSeason(t.genes![F.epoch]!, phase);
@@ -627,7 +631,7 @@ export class World {
   // ---------- um instante ----------
   step(): void {
     this.tick++;
-    if (this.tick % SEASON === 0) { this.turnSeason(); if (this.tide) this.moveSea(this.tide); }
+    if (this.tick % SEASON === 0) { this.turnSeason(); if (this.tide) this.moveSea(this.tide); if (this.climate?.eras) this.turnEra(this.climate.eras); }
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
     if (this.climate && this.tick % YEAR === 0) this.compareSides(this.climate);
     if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) { if (SIZE === 1) this.rafts(); else if (this.rng.chance(DAILY)) this.storm(); } if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); }
@@ -673,7 +677,7 @@ export class World {
     let cost = c.upkeep + 0.011 * mass * effort * effort + 0.004 * Math.abs(out[1]!) + 0.003 * Math.max(0, out[4]!);
     if (wet) cost += 0.03 * (1 - aqua);
     if (this.weather === 'rigor') cost *= 1.25;
-    if (this.climate) cost += c.upkeep * this.climate.force * (c.x / W * 2 - 1) * (g[G.size]! * 2 - 1);
+    if (this.climate) cost += c.upkeep * this.climate.force * heatAt(c.x, this.drift) * (g[G.size]! * 2 - 1);
     if (c.plague) {
       if (this.tick < c.heals) cost += c.upkeep * DRAIN;
       else { c.immuneKey = c.key; c.immuneUntil = this.tick + IMMUNITY; this.leave(c, false); }
@@ -870,7 +874,7 @@ export class World {
     w.flora = !!s.flora;
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
-    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0;
+    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.drift = driftAt(s.climate?.eras, s.tick);
     w.breath = w.breathMutates = !!s.breath;
     if (w.tide) { w.sea = seaAt(w.tide, w.tick); Object.assign(w.terrain, shore(w.terrain.elevation, w.sea)); }
     for (const x of s.creatures) {
