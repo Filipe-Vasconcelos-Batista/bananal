@@ -241,6 +241,19 @@ Para saber se a descida é coisa do acaso, soltei o travão. Peguei na natal-202
 
 A minha leitura, que esta experiência não prova: quando quase todos já vivem bem, uma cria diferente sai quase sempre pior, e ficam as famílias que menos mudam. O que falta a uma ilha velha não seria tempo nem mutação, seria um mundo que mudasse.
 
+## E num mundo que muda, a ilha não trava?
+
+**Não sei, e nada aponta para o que eu esperava.** Se as ilhas travam por o mundo estar parado, deviam travar menos onde ele muda. Fiz ilhas em que o clima inteiro aquece e arrefece, numa volta de 20 anos, e comparei-as com as mesmas ilhas de clima parado. Dez sementes, 30 anos ([critério](experiencias/2026-12-25-eras.md)).
+
+| | Com eras | Paradas | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gene da mutação, anos 21 a 30 | 0,44 | 0,49 | −0,05 (0,05) |
+| Espécies com nome, anos 11 a 30 | 67 | 66 | +1 (14) |
+
+O gene desceu nas duas, e a diferença, se existir, vai ao contrário do que eu pensava. Com estes números, um ganho maior do que 0,06 por causa das eras é pouco provável nestes 30 anos. Quanto às espécies, a conta varia tanto de ilha para ilha que não exclui quase nada.
+
+Isto não explica porque é que as ilhas travam. Só tira força à minha explicação, pelo menos para eras como estas. O mesmo gene governa o corpo e o cérebro, e uma ideia que fica por testar é ser o cérebro a puxá-lo para baixo: o clima pede corpos novos, mas uma cria com o cérebro trocado deixa de saber comer.
+
 ## Porque é que quem chega de jangada não fica?
 
 Entre os anos 119 e 123 da ilha viva, o mar trouxe quatro jangadas com bichos de terra, e nenhuma pegou. Suspeitei dos caçadores. Numa cópia da ilha do ano 133 repeti a chegada dez vezes, com sorte diferente, em dois mundos: tal como estava, e sem os caçadores desse dia. Nos dois tirei antes os poucos bichos de terra que lá viviam, para só contar os que chegam. Critério fixado antes: descendentes vivos ao fim de um ano, com mais de 2,3 erros-padrão entre os dois mundos, e a maior parte das mortes por dentada.
@@ -466,6 +479,7 @@ O que isto **não** mostra: que a chita e o caçador por exaustão não possam a
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
 ./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo
+./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços

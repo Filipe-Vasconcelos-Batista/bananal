@@ -112,6 +112,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
 | Porque é que as ilhas velhas param de inventar? | Travam a própria evolução. As crias mudam cada vez menos, e quando soltei o travão numa delas voltou a descer nos cinco futuros |
+| E num mundo que muda, a ilha não trava? | Não sei. Com eras quentes e geladas as crias foram mudando menos, tal como sem elas |
 | Porque é que quem chega de jangada não fica? | São caçados, e comem-se uns aos outros. Sem caçadores ficam 7 chegadas em 10, em vez de 1 |
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
 | Alguém vive do que os outros deixam? | Alguns. Entre 5% e 19% dos caçadores comem sobretudo carne que não mataram |
@@ -140,7 +141,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **O clima** (só nas ilhas que nascem com ele). A oeste faz frio e a leste calor, cada vez mais até às pontas. No frio um corpo pequeno gasta mais, no calor gasta mais um grande, até 60% da despesa de quem está parado, para os corpos nos extremos do tamanho. Os bichos não sentem a temperatura, só lhe pagam o preço. Se durante três anos seguidos os do frio forem bem maiores do que os do calor, a crónica conta-o, sem jurar que foi do clima: numa de três ilhas sem ele, a mesma diferença apareceu por acaso.
 
-**As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado.
+**As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado. Em dez ilhas, durante 30 anos, não vi que as eras o evitassem.
 
 **A chuva** (só nas ilhas que nascem com ela). A norte chove muito, a sul quase nada. Uma árvore na ponta norte dá 1,6 vezes a fruta de sempre, e na ponta sul 0,4. A sul a fruta também vem em aguaceiros, quase toda num dia em cada três, e ter raízes fundas rende mais. O clima corre de oeste para leste e a chuva de norte para sul, por isso as duas regras juntas dão quatro cantos diferentes: frio e molhado, quente e molhado, frio e seco, quente e seco. A chuva não acrescenta comida: se as árvores estivessem espalhadas por igual, a ilha daria a mesma fruta. Em dez ilhas, ao fim de 20 anos, as árvores do sul tinham raízes mais fundas do que as do norte. Se os bichos dos dois lados também se tornam diferentes, não sei.
 
