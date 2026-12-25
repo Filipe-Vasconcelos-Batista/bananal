@@ -17,9 +17,11 @@ export function encodeFilm(w: World): Buffer {
 /** Casas por unidade nas posições. Num mundo maior são menos, para caberem nos mesmos dois bytes. */
 export const GRAIN = 20 / SIZE;
 
-/** Fotograma binário: cabeçalho de 12 bytes, 23 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). O mesmo formato é lido em web/src/net.ts. */
+/** Bytes que cada bicho ocupa num fotograma. */
+const BODY = 24;
+/** Fotograma binário: cabeçalho de 12 bytes, 24 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
-  const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * 23 + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+  const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
   let o = 12;
   for (const c of w.creatures) {
@@ -29,11 +31,12 @@ export function encodeFrame(w: World): Buffer {
     b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
     b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
     b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255);
-    o += 23;
+    b[o + 23] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
+    o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {
     b.writeUInt16LE(Math.round(w.fx[i]! * GRAIN), o); b.writeUInt16LE(Math.round(w.fy[i]! * GRAIN), o + 2);
-    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = byte(w.ripeness(i) * 100); o += 6;
+    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = w.hangs(i) ? 201 + Math.round(w.fv[i]! * 54) : byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
 }

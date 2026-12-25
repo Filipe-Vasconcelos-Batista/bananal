@@ -1,5 +1,5 @@
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
-import { drawCritter, drawFood, drawPant, scaleColor } from './draw';
+import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
 import { Night } from './night';
 import { live, state, type Critter, type Frame, type Hello } from './net';
@@ -23,7 +23,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
@@ -81,7 +81,7 @@ export class IslandMap {
     const { w, h } = this.hello, s = width / w;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
     g.drawImage(this.ground(), 0, 0, w, h);
-    for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting); g.restore(); }
+    for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54, b = 28 * fullness(d, live.cur?.tick);
       drawClime(g, d, x, y, s);
@@ -184,18 +184,20 @@ export class IslandMap {
     if (!this.film) this.night.under(g, now, cur.tick);
     if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 
-    // Comida
+    // Comida. A que está na copa desenha-se no fim, por cima das folhas.
+    const high: number[] = [];
     for (let i = 0; i < cur.nf; i++) {
       const x = cur.food[i * 4]!, y = cur.food[i * 4 + 1]!, kind = cur.food[i * 4 + 2]!, ripe = cur.food[i * 4 + 3]!;
       if (!seen(x, y)) continue;
+      if (ripe < 0) { high.push(i); continue; }
       const pulp = cur.pulp?.[i];
       if (!pulp) { drawFood(g, kind, x, y, ripe); continue; }
       const s = fruitSize((pulp - 1) / 62); g.save(); g.translate(x, y); g.scale(s, s); drawFood(g, kind, 0, 0, ripe); g.restore();
     }
     // Bichos
     const simple = z < 0.9;
-    for (const c of cur.critters.values()) {
-      const p = at(c); if (!seen(p.x, p.y)) continue;
+    const critter = (c: Critter) => {
+      const p = at(c); if (!seen(p.x, p.y)) return;
       const dim = this.highlight && c.species !== this.highlight;
       if (c.id === this.followId && this.vision && !this.film) {
         g.fillStyle = 'rgba(255,253,245,.2)'; g.beginPath(); g.moveTo(p.x, p.y); g.arc(p.x, p.y, this.vision.range, p.a - this.vision.fov, p.a + this.vision.fov); g.closePath(); g.fill();
@@ -203,14 +205,15 @@ export class IslandMap {
       g.save(); g.translate(p.x, p.y);
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       g.rotate(p.a); g.globalAlpha = dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
-      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : scaleColor(c[this.tint]));
+      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if (FESTIVE && c.named) {
         const r = c.r; g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(r * 0.25, -r * 0.62); g.lineTo(r * 0.25, r * 0.62); g.lineTo(-r * 1.05, r * 0.25); g.closePath(); g.fill();
         g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();
       }
       g.restore();
       if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
-    }
+    };
+    for (const c of cur.critters.values()) if (!c.aloft) critter(c);
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto
     g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;
@@ -224,6 +227,9 @@ export class IslandMap {
       g.drawImage(bunches(dna[0]!, dna[1]!), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
     }
     g.globalAlpha = 1;
+    for (const i of high) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1);
+    // Quem está no ar passa por cima das árvores.
+    if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (!this.film) this.fx.top(g);
     if (!this.film && hello.isles?.length) this.names(g, z, d);

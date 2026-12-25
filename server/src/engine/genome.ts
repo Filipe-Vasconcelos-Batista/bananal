@@ -2,14 +2,20 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado e o fôlego vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego e as asas vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
+/** Os que vieram depois de já haver ilhas guardadas, do mais antigo para o mais novo, e o valor com que todos nascem. */
+const LATER: readonly (readonly [gene: number, born: number])[] = [
+  [G.care, 0],
+  [G.breath, MIDDLE],
+  [G.wings, 0],
+];
 
 export const INPUTS = [
   'constante', 'energia', 'saúde', 'luz', 'planta: perto', 'planta: lado', 'planta: frente', 'planta: madura',
@@ -114,19 +120,23 @@ export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut
   if (hiddenOut) hiddenOut.set(hidden);
 }
 
-/** Quem tem o fôlego exatamente a meio guarda-se sem ele, como antes de o gene existir: sem essa regra, o que se escreve é igual, letra a letra. */
+/**
+ * Os últimos genes que estão no valor com que todos nascem não se escrevem, como antes de existirem: sem essas regras, o que se
+ * guarda é igual, letra a letra. O cuidado escreve-se sempre, porque já se escrevia.
+ */
 export function encodeGenome(g: Genome): string {
-  const v = g[G.breath] === MIDDLE ? Float32Array.from([...g.subarray(0, G.breath), ...g.subarray(NG)]) : g;
+  let body = NG; while (body > G.breath && g[body - 1] === LATER[body - 1 - OLD]![1]) body--;
+  const v = body < NG ? Float32Array.from([...g.subarray(0, body), ...g.subarray(NG)]) : g;
   return Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64');
 }
-/** Também lê genomas de antes do fôlego, com menos um número, e de antes do cuidado, com menos dois: entram com o fôlego a meio e o cuidado a 0. */
+/** Também lê genomas de antes de um ou mais dos genes que vieram depois: os que faltam entram com o valor com que todos nascem. */
 export function decodeGenome(s: string): Genome {
   const b = Buffer.from(s, 'base64'), missing = GENOME_LEN - b.length / 4;
-  if (missing !== 0 && missing !== 1 && missing !== 2) throw new Error('genoma com tamanho errado');
+  if (!Number.isInteger(missing) || missing < 0 || missing > LATER.length) throw new Error('genoma com tamanho errado');
   const raw = new Float32Array(new Uint8Array(b).buffer);
   if (!missing) return raw;
   const g = new Float32Array(GENOME_LEN), body = NG - missing;
-  g[G.breath] = MIDDLE;
+  for (const [gene, born] of LATER) g[gene] = born;
   g.set(raw.subarray(0, body)); g.set(raw.subarray(body), NG);
   return g;
 }

@@ -15,10 +15,42 @@ export function drawFood(g: CanvasRenderingContext2D, kind: number, x: number, y
 const LOW = [255, 246, 214], HIGH = [140, 8, 48];
 export const scaleColor = (v: number): string => `rgb(${LOW.map((a, i) => Math.round(a + (HIGH[i]! - a) * Math.max(0, Math.min(1, v)))).join(' ')})`;
 
+/**
+ * Uma asa de cada lado, do tamanho do gene. `spread` vai de 0 (fechada, ao longo do corpo) a 1 (aberta). Três penas na borda de trás e
+ * duas cores, a do corpo e uma mais clara, com o mesmo contorno do resto.
+ */
+function drawWings(g: CanvasRenderingContext2D, wing: number, r: number, spread: number, light: string, dark: string, simple: boolean): void {
+  const out = r * (0.62 + (0.35 + 1.35 * wing) * spread), back = r * (0.35 + 1.15 * wing) * (1 - 0.45 * spread), root = r * 0.42;
+  for (const s of [-1, 1]) {
+    const tipX = root - back - r * 0.12 * spread, tipY = s * (spread ? out : r * 0.5), y0 = s * r * 0.45, end = root - r * (0.55 + 0.5 * wing);
+    g.beginPath(); g.moveTo(root, y0); g.quadraticCurveTo(root + r * 0.18 * spread, (y0 + tipY) * 0.62, tipX, tipY);
+    let x = tipX, y = tipY;
+    for (let i = 1; i <= 3; i++) { const nx = tipX + (end - tipX) * i / 3, ny = tipY + (y0 - tipY) * i / 3; g.quadraticCurveTo((x + nx) / 2 - r * (0.16 + 0.3 * wing), (y + ny) / 2 + s * r * 0.04, nx, ny); x = nx; y = ny; }
+    g.closePath(); g.fillStyle = light; g.fill(); g.stroke();
+    if (simple || wing < 0.2) continue;
+    // A parte de dentro, da cor escura, lê-se como as penas curtas junto ao corpo.
+    g.beginPath(); g.moveTo(root, y0); g.quadraticCurveTo(root, (y0 + tipY) * 0.5, root - back * 0.45, y0 + (tipY - y0) * 0.55); g.lineTo(end * 0.6 + root * 0.4, y0); g.closePath(); g.fillStyle = dark; g.fill();
+  }
+}
+/** Gene a partir do qual as asas se veem. */
+const WINGED = 0.04;
+/** Sombra no chão de quem está no ar, afastada do corpo tanto quanto ele está alto. */
+export function drawShadow(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, wing: number): void {
+  g.save(); g.translate(x + r * 0.9, y + r * 1.5); g.rotate(a); g.fillStyle = 'rgba(16,33,63,.28)';
+  g.beginPath(); g.ellipse(0, 0, r * 1.15, r * 0.7, 0, 0, 7); g.ellipse(-r * 0.15, 0, r * 0.42, r * (0.8 + 1.1 * wing), 0, 0, 7); g.fill(); g.restore();
+}
+/** Banana presa na copa: mais pequena e com contorno, para não se confundir com a que já caiu. */
+export function drawHanging(g: CanvasRenderingContext2D, x: number, y: number, size = 1): void {
+  g.lineCap = 'round';
+  for (const [w, c] of [[4.6, '#10213f'], [2.6, '#d3e84f']] as const) { g.strokeStyle = c; g.lineWidth = w * size; g.beginPath(); g.arc(x, y - 2.5 * size, 4 * size, 0.35, 2.5); g.stroke(); }
+}
+
 /** Desenha um bicho virado para a direita, com raio r, na origem. A forma conta o que ele é. */
-export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag = 0, biting = false, simple = false, tint?: string): void {
+export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag = 0, biting = false, simple = false, tint?: string, /** quanto abre as asas, se as tiver: 0 fechadas, 1 abertas */ spread = 1): void {
   const fill = tint ?? bodyColor(c.hue), dark = tint ? '#10213f' : bodyColor(c.hue, 30), long = 1.12 + c.aqua * 0.35, wide = 0.92 - c.aqua * 0.2;
   g.lineWidth = Math.max(0.8, r * 0.13); g.strokeStyle = '#10213f'; g.fillStyle = dark;
+  const wing = c.wings ?? 0, lid = tint ?? bodyColor(c.hue, 78);
+  if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple); g.fillStyle = dark; }
   // Cauda: leque nos nadadores, ponta nos terrestres
   g.beginPath();
   g.moveTo(-r * long * 0.75, 0);
@@ -44,6 +76,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
     g.restore();
   }
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.stroke();
+  if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
   for (const s of [-1, 1]) {
     g.fillStyle = '#fff'; g.beginPath(); g.arc(r * 0.58, s * r * 0.4, r * 0.27, 0, 7); g.fill();
     g.fillStyle = '#10213f'; g.beginPath(); g.arc(r * 0.68, s * r * 0.4, r * 0.14, 0, 7); g.fill();

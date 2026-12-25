@@ -67,7 +67,8 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'fôlego', ok: (c) => slow(c) && !!c.b.breath && c.b.breath.left < 0.05 && c.b.breath.slow < 0.75 * c.b.breath.fast, say: [() => 'Está esfalfado, e por isso corre mais devagar.', () => 'Ficou sem fôlego. Só o recupera se abrandar.'] },
   { key: 'doença', ok: (c) => slow(c) && !!c.b.ill, say: [() => 'Está doente: tem um parasita que lhe rouba energia.', ({ b }) => `Está doente. O parasita que tem prefere a cor ${b.ill?.colour}.`] },
   { key: 'defesa', ok: ({ b }) => !b.ill && !!b.immune, say: [({ b }) => `Já venceu um parasita da cor ${b.immune?.colour}.`, () => 'Já esteve doente e sarou. Agora resiste a parasitas parecidos.'] },
-  { key: 'água', ok: (c) => slow(c) && !!c.me && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },
+  { key: 'voo', ok: (c) => slow(c) && !!c.b.flight?.aloft, say: [() => 'Está no ar.', () => 'Vai a voar.'] },
+  { key: 'água', ok: (c) => slow(c) && !!c.me && !c.me.aloft && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },
   { key: 'companhia', ok: (c) => slow(c) && !!c.me && near(c, 150) > (c.held ? 0 : 1), say: [() => 'Tem outros da mesma espécie por perto.', () => 'Há mais da sua espécie aqui à volta.'] },
   { key: 'sozinho', ok: (c) => slow(c) && !!c.me && near(c, c.held ? 160 : 220) === 0, say: [() => 'Não há mais nenhum da sua espécie aqui à volta.', () => 'Por perto não se vê mais nenhum da sua espécie.'] },
 ];
@@ -117,7 +118,7 @@ const GROVE: Topic<Scene>[] = [
   { key: 'fruta', say: FRUIT.map((r) => () => r) },
 ];
 const TREES: Topic<Scene> = { key: 'restam', say: [({ status: t }) => `Há ${num(t.trees)} bananeiras de pé.`] };
-const count = (f: Frame, kind: number) => { let n = 0; for (let i = 0; i < f.nf; i++) if (f.food[i * 4 + 2] === kind) n++; return n; };
+const count = (f: Frame, kind: number) => { let n = 0; for (let i = 0; i < f.nf; i++) if (f.food[i * 4 + 2] === kind && f.food[i * 4 + 3]! >= 0) n++; return n; };
 const SKY: Record<string, string[]> = {
   seca: ['As bananeiras dão menos de metade da fruta.', 'Com a seca, as plantas crescem devagar.'], abundância: ['As plantas crescem mais depressa do que é costume.', 'É uma estação de fartura: há mais fruta nova.'],
   rigor: ['Com este frio, cada corpo gasta mais energia.', 'Para se manterem vivos, todos precisam de comer mais.'], praga: ['Um fungo levou parte das bananeiras.', 'O fungo matou bananeiras por toda a ilha.'],
@@ -237,7 +238,7 @@ export class Director {
       const hunt = this.hunt(list); if (hunt) body('caça', hunt[0], 1, { prey: hunt[1].id, span: 130 });
       const thin = any(list.filter((c) => c.energy < 0.2)); if (thin) body('fome', thin);
     }
-    const swim = any(list.filter((c) => c.aqua > 0.65 && s.wet(c.x, c.y))); if (swim) body('mar', swim);
+    const swim = any(list.filter((c) => c.aqua > 0.65 && !c.aloft && s.wet(c.x, c.y))); if (swim) body('mar', swim);
     const one = any(list); if (one) body('bicho', one);
     return out;
   }

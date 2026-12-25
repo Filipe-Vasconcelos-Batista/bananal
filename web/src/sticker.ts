@@ -6,5 +6,5 @@ export function drawSticker(g: CanvasRenderingContext2D, look: Look, w: number, 
   g.fillStyle = '#1746a2'; oval(w / 2, h / 2); g.fill();
   g.strokeStyle = '#fffdf5'; g.lineWidth = w * 0.03; oval(w * 0.44, h * 0.42); g.stroke();
   g.fillStyle = '#fffdf5'; oval(w * 0.4, h * 0.375); g.fill();
-  g.save(); g.translate(w * 0.04, 0); drawCritter(g, look, w * (0.13 + look.size * 0.07) * grow, 0.6); g.restore();
+  g.save(); g.translate(w * 0.04, 0); drawCritter(g, look, w * (0.13 + look.size * 0.07) * grow * (1 - 0.3 * (look.wings ?? 0)), 0.6); g.restore();
 }
