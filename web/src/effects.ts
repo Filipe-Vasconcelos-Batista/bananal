@@ -1,4 +1,5 @@
 import { api, state, type Critter, type Frame, type Hello } from './net';
+import type { Painting } from './tide';
 
 /** O que o mapa diz aos efeitos em cada imagem. `at` dá a posição já suavizada de um bicho. */
 export interface View { now: number; cur: Frame; prev: Frame | null; x: number; y: number; zoom: number; dpr: number; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number } }
@@ -53,7 +54,7 @@ function chain(pieces: number[][]): Path2D {
 export class Effects {
   private hello: Hello;
   private still: boolean;
-  private surf: [Path2D, Path2D][] = [];
+  surf: [Path2D, Path2D][] = [];
   private marks: Mark[] = [];
   private lastHit = new Map<number, number>();
   private last: Frame | null = null;
@@ -66,7 +67,7 @@ export class Effects {
   private names = new Map<number, string>(); private askedAt = -1e9;
   private labels: Label[] = []; private side = new Map<number, number>();
 
-  constructor(hello: Hello, still: boolean) { this.hello = hello; this.still = still; this.traceSurf(); }
+  constructor(hello: Hello, still: boolean) { this.hello = hello; this.still = still; }
 
   // ---------- terreno e copas: pintam-se uma vez e guardam-se ----------
   /** Terreno com as cores da seca ou do frio rigoroso; nos outros dias devolve o que recebeu. */
@@ -286,17 +287,18 @@ export class Effects {
   }
 
   // ---------- rebentação ----------
-  /** Curvas de nível do mar baixo, cada uma em duas versões com falhas em sítios diferentes. */
-  private traceSurf(): void {
+  /** Curvas de nível do mar baixo, cada uma em duas versões com falhas em sítios diferentes. `up` é quanto o mar está acima do de hoje. */
+  *traceSurf(up: number): Painting<[Path2D, Path2D][]> {
+    const surf: [Path2D, Path2D][] = [];
     const { tw, th, tile } = this.hello, e = Uint8Array.from(atob(this.hello.elevation), (c) => c.charCodeAt(0)), S = 2, step = tile / S, nx = (tw - 1) * S, ny = (th - 1) * S;
     const at = new Float32Array((nx + 1) * (ny + 1));
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
       const fx = Math.min(tw - 1.001, i / S), fy = Math.min(th - 1.001, j / S), a = Math.floor(fx), b = Math.floor(fy), u = fx - a, w = fy - b, k = b * tw + a;
       at[j * (nx + 1) + i] = ((e[k]! * (1 - u) + e[k + 1]! * u) * (1 - w) + (e[k + tw]! * (1 - u) + e[k + tw + 1]! * u) * w) / 255;
     }
-    for (let l = 0; l < LEVELS; l++) {
-      const level = FROM + (TO - FROM) * l / (LEVELS - 1), pieces: [number[][], number[][]] = [[], []];
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    for (let l = 0; l < LEVELS; l++, yield) {
+      const level = up + FROM + (TO - FROM) * l / (LEVELS - 1), pieces: [number[][], number[][]] = [[], []];
+      for (let j = 0; j < ny; j++, yield) for (let i = 0; i < nx; i++) {
         const k = j * (nx + 1) + i, c = [at[k]!, at[k + 1]!, at[k + nx + 2]!, at[k + nx + 1]!], pts: number[] = [];
         for (let s = 0; s < 4; s++) {
           const a = c[s]!, b = c[(s + 1) % 4]!; if (a < level === b < level) continue;
@@ -306,8 +308,9 @@ export class Effects {
         const gaps = Math.sin(i * 0.21 + j * 0.13) + Math.sin(j * 0.27 - i * 0.09);
         for (let q = 0; q + 3 < pts.length; q += 4) for (const [n, on] of [gaps > -0.5, gaps < 0.7].entries()) if (on) pieces[n]!.push(pts.slice(q, q + 4));
       }
-      this.surf.push([chain(pieces[0]), chain(pieces[1])]);
+      const first = chain(pieces[0]); yield; surf.push([first, chain(pieces[1])]);
     }
+    return surf;
   }
   private drawSurf(g: CanvasRenderingContext2D, now: number): void {
     g.strokeStyle = '#eaf7f6'; g.lineCap = 'butt'; g.lineJoin = 'bevel';
