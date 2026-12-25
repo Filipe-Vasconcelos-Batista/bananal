@@ -33,6 +33,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 - **Colorir o mapa** pela dieta, pelo jeito para nadar ou pela energia, para ver num relance onde andam os caçadores ou quem tem fome.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento.
+- **Deixar correr o documentário**: a câmara escolhe sozinha o que mostrar, segue-o um bocado, diz numa legenda o que se sabe dele e passa a outro. Qualquer tecla ou toque volta atrás.
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
 
 ### Conhecer um bicho
@@ -126,6 +127,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 - **Vue 3.** A interface são painéis reativos à volta de um canvas. O mapa fica fora da reatividade, porque muda 12 vezes por segundo.
 - **Aspeto de autocolante de fruta.** O azul e amarelo dos autocolantes das bananas. Cada espécie tem o seu.
 - **Um rio com as filhas encostadas à mãe.** O desenho habitual põe cada espécie dentro daquela de que descende, mas isso parte a mãe em pedaços e já não se vê quantos eram. Aqui cada corrente fica inteira: as filhas nascem na margem da mãe e quem vem de fora entra pelas margens do rio. Quando a vista passa de 33 anos, mede-se sempre no primeiro dia da primavera, para as estações não parecerem mudanças.
+- **Um documentário sem adivinhas.** Num filme sobre a natureza, o narrador costuma dizer o que o animal quer ou sente. Aqui as legendas só dizem o que a ilha sabe: idade, crias, presas, o que está a fazer agora. A câmara prefere o que não se viu há pouco, e se um bicho morre enquanto é filmado, diz-se, e espera-se um momento antes de sair.
 - **Uma crónica em vez de um registo.** Números dizem o que mudou, frases fazem-nos querer saber o resto.
 
 ## Segurança e recursos
@@ -140,7 +142,8 @@ Tudo corre em contentores através de `dev.sh`:
 ./dev.sh server npm ci && ./dev.sh server npm test
 ./dev.sh server npm run check
 ./dev.sh server node src/lab.ts 1 100000 20000   # semente, ticks, intervalo do relatório
-./dev.sh web npm ci && ./dev.sh web npm run build
+./dev.sh web npm ci && ./dev.sh web npm test
+./dev.sh web npm run build
 ```
 
 ---
