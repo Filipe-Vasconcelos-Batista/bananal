@@ -10,8 +10,8 @@ const INK = '#10213f', WHITE = '#fffdf5', YELLOW = '#ffd84d', RED = '#d7263d';
 const LIFE = { birth: 800, death: 3200, hit: 320 }, MAX_MARKS = 90;
 /** Entre dois fotogramas seguidos nunca passa tanto tempo; se passar, houve um corte e não se compara. */
 const MAX_GAP = 600;
-/** Acima disto (64×) acontece tanta coisa que só se mostra parte, e por menos tempo. */
-const FAST_GAP = 60;
+/** Acima disto (16× e 64×) acontece tanta coisa que só se mostra parte, e por menos tempo. */
+const FAST_GAP = 30;
 /** Passo, em radianos, com que as copas rodam. */
 const TURN = 0.015;
 /** Alturas do mar por onde passa a rebentação, do largo para a areia. */
@@ -144,8 +144,11 @@ export class Effects {
     if (gap <= 0 || gap > MAX_GAP) return;
     const fast = gap > FAST_GAP, max = fast ? 24 : MAX_MARKS;
     const add = (kind: Mark['kind'], c: Critter) => { if (v.seen(c.x, c.y)) this.marks.push({ kind, id: c.id, x: c.x, y: c.y, r: c.r, at: v.now, life: LIFE[kind] * (fast ? 0.5 : 1) }); };
-    for (const c of b.critters.values()) if (!a.critters.has(c.id)) add('birth', c);
-    for (const c of a.critters.values()) if (!b.critters.has(c.id)) add('death', c);
+    const born = [...b.critters.values()].filter((c) => !a.critters.has(c.id)), gone = [...a.critters.values()].filter((c) => !b.critters.has(c.id));
+    // Se mudou mais de metade da ilha, não morreram nem nasceram: é outra ilha ou outro momento.
+    if (a.critters.size > 20 && born.length + gone.length > a.critters.size / 2) return;
+    for (const c of born) add('birth', c);
+    for (const c of gone) add('death', c);
     if (this.marks.length > max) this.marks.splice(0, this.marks.length - max);
     if (fast) return;
     const hurt: Critter[] = [], biters: Critter[] = [];
