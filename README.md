@@ -2,7 +2,7 @@
 
 **Uma ilha com vida artificial, e um cronista que lhe escreve a história.**
 
-![A ilha vista de cima, com a crónica ao lado](docs/ilha.png)
+![A ilha vista de cima num verão de seca, com a crónica ao lado](docs/ilha.png)
 
 Cada bicho nasce com ADN e uma pequena rede neuronal. Os primeiros têm o cérebro **aleatório**: andam às voltas, não sabem para que serve a boca e quase todos morrem de fome. Ninguém lhes ensina nada e não existe nenhuma pontuação a maximizar. Quem come vive, quem vive tem crias, e as crias saem parecidas com quem as gerou, com alguns erros. O resto acontece sozinho: aparecem espécies, nadadores, caçadores, anos de fome e extinções.
 
