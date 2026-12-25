@@ -4,7 +4,7 @@ import type { World } from './engine/world.ts';
 /** Fotograma binário: cabeçalho de 12 bytes, 20 bytes por bicho e 6 por alimento. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * 20 + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
-  b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
+  b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
   let o = 12;
   for (const c of w.creatures) {
     const g = c.genome, a = c.a / (2 * Math.PI);

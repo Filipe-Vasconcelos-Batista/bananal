@@ -72,6 +72,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 - **Porquê vida artificial.** Podia fazer o que quisesse, e quis algo que continuasse a surpreender depois de eu acabar. Eu escrevi as regras, mas não sei o que vai acontecer na tua ilha.
 - **Determinismo.** A mesma semente dá sempre a mesma história, e guardar, recuperar ou observar não muda o futuro. Torna os erros reproduzíveis e as experiências honestas. Os testes garantem-no.
+- **Memória com limites.** A ilha pode ficar ligada durante semanas: o passado distante guarda-se com menos pormenor e quem deixa de ler deixa de receber.
 - **Simulação no servidor.** A ilha existe por si e o browser é só uma janela. Várias janelas veem o mesmo mundo.
 - **TypeScript nos dois lados.** O Node 24 corre TypeScript diretamente, sem passo de compilação no servidor. Um instante demora menos de meio milissegundo, por isso C não fazia falta.
 - **Uma só dependência no servidor** (`ws`). A base de dados é o SQLite que já vem com o Node.

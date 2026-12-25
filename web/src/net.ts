@@ -9,13 +9,13 @@ export interface Bicho {
   id: number; name: string; baptised: boolean; species: string; speciesId: number; parent: number; parentAlive: boolean; gen: number; age: number; life: number;
   energy: number; health: number; kids: number; kills: number; eaten: number; genes: number[]; inputs: number[]; hidden: number[]; outputs: number[]; weights: number[]; range: number; fov: number;
 }
-export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; genome: string }
+export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
 export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number }
 export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; glow: number; species: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number }
 
 export const state = reactive({
-  online: false, hello: null as Hello | null, status: null as Status | null, entries: [] as Entry[], followId: 0, lost: false, notice: '',
+  online: false, hello: null as Hello | null, status: null as Status | null, entries: [] as Entry[], followId: 0, lost: false, notice: '', /** o leitor recuou na crónica */ paged: false, /** já leu até ao princípio */ done: false,
 });
 export const bicho = shallowRef<Bicho | null>(null);
 /** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
@@ -37,6 +37,11 @@ function decode(buf: ArrayBuffer): Frame {
   return { at: performance.now(), tick: v.getUint32(4, true), critters, food, nf };
 }
 
+/** Junta páginas da crónica sem repetir nem perder o que chegou entretanto. */
+export function mergeEntries(more: Entry[]): void {
+  const by = new Map([...state.entries, ...more].map((e) => [e.id, e]));
+  state.entries = [...by.values()].sort((a, b) => b.id - a.id);
+}
 let ws: WebSocket | null = null, wait = 500, noticeTimer = 0;
 export const send = (m: object): void => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
 export function notify(text: string): void { state.notice = text; clearTimeout(noticeTimer); noticeTimer = window.setTimeout(() => { state.notice = ''; }, 3500); }
@@ -49,16 +54,21 @@ export function connect(): void {
   ws.onopen = async () => {
     state.online = true; wait = 500;
     if (state.followId) follow(state.followId);
-    try { state.entries = await api<Entry[]>('cronica?limite=80'); } catch { /* volta a tentar na próxima ligação */ }
+    try {
+      const page = await api<Entry[]>('cronica?limite=80'), oldest = page.at(-1)?.id ?? 0;
+      // Se ficou um buraco enquanto estivemos desligados, recomeça da página mais recente.
+      if (state.entries.length && !state.entries.some((e) => e.id === oldest)) { state.entries = state.entries.filter((e) => e.id > oldest); state.paged = state.done = false; }
+      mergeEntries(page);
+    } catch { /* volta a tentar na próxima ligação */ }
   };
   ws.onclose = () => { state.online = false; setTimeout(connect, wait); wait = Math.min(8000, wait * 1.7); };
   ws.onmessage = ({ data }) => {
     if (data instanceof ArrayBuffer) { live.prev = live.cur; live.cur = decode(data); return; }
     const m = JSON.parse(data as string);
     if (m.t === 'estado') state.status = m;
-    else if (m.t === 'ola') state.hello = m;
+    else if (m.t === 'ola') { if (state.hello && state.hello.ilha !== m.ilha) location.reload(); else state.hello = m; }
     else if (m.t === 'arvores') { live.trees = m.arvores; live.treesRev++; }
-    else if (m.t === 'cronica') { if (!state.entries.some((e) => e.id === m.entry.id)) state.entries = [m.entry, ...state.entries].slice(0, 400); }
+    else if (m.t === 'cronica') { mergeEntries([m.entry]); if (!state.paged && state.entries.length > 400) state.entries = state.entries.slice(0, 400); }
     else if (m.t === 'bicho' && m.id === state.followId) { if (m.bicho) bicho.value = m.bicho; else state.lost = true; }
     else if (m.t === 'aviso') notify(m.texto);
   };

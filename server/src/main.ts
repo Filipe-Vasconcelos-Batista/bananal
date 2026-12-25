@@ -4,16 +4,16 @@ import { createServer, type IncomingMessage } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { dateOf, narrate } from './chronicle.ts';
-import { DAY, H, TH, TILE, TW, W } from './engine/config.ts';
-import { G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
+import { H, TH, TILE, TW, W } from './engine/config.ts';
+import { decodeGenome, G, GENES, INPUTS, OUTPUTS } from './engine/genome.ts';
 import { hashSeed } from './engine/rng.ts';
 import { World, type Command } from './engine/world.ts';
 import { encodeFrame } from './frame.ts';
-import { Store } from './store.ts';
+import { STAT_EVERY, Store } from './store.ts';
 
 const env = process.env;
 const PORT = Number(env.PORT ?? 8000), DATA = env.DATA_DIR ?? '/data', WEB = env.WEB_DIR ?? '/app/web';
-const ISLAND = (env.ILHA ?? 'natal-2026').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40);
+const ISLAND = (env.ILHA ?? 'natal-2026').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40);
 const HOSTS = new Set((env.ALLOWED_HOSTS ?? 'localhost,127.0.0.1').split(',').map((h) => h.trim()));
 const SPEEDS = [0, 1, 4, 16, 64];
 
@@ -42,9 +42,14 @@ const server = createServer(async (req, res) => {
     };
     if (url.pathname === '/saude') return json({ ok: true, tick: world.tick });
     if (url.pathname === '/api/cronica') return json(store.entries(q('antes', 2 ** 50, 2 ** 50), q('limite', 60, 200), q('peso', 1, 3)).map((e) => ({ ...e, date: dateOf(e.tick) })));
-    if (url.pathname === '/api/especies') return json(store.species().map((s) => {
-      const live = world.species.get(s.id); return { ...s, count: live?.count ?? 0, peak: live?.peak ?? s.peak };
-    }));
+    if (url.pathname === '/api/especies') {
+      const living = [...world.species.values()].filter((s) => s.recognised).map((s) => s.id);
+      const rows = store.species(living, q('escolhida', 0, 2 ** 50)).map(({ genome, ...s }) => {
+        const live = world.species.get(s.id), g = decodeGenome(genome);
+        return { ...s, count: live?.count ?? 0, peak: live?.peak ?? s.peak, look: { size: g[G.size], diet: g[G.diet], aqua: g[G.aqua], hue: g[G.hue], pattern: g[G.pattern] } };
+      });
+      return json({ total: store.speciesTotal(), rows });
+    }
     if (url.pathname === '/api/historico') return json(store.stats());
     const path = normalize(url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
@@ -56,7 +61,7 @@ const server = createServer(async (req, res) => {
 });
 
 // ---------- WebSocket ----------
-interface Client { ws: WebSocket; follow: number; trees: number; tokens: number }
+interface Client { ws: WebSocket; alive: boolean; follow: number; trees: number; tokens: number }
 const clients = new Set<Client>();
 const wss = new WebSocketServer({ noServer: true, maxPayload: 2048 });
 server.on('upgrade', (req, socket, head) => {
@@ -65,12 +70,16 @@ server.on('upgrade', (req, socket, head) => {
   if (!trusted(req) || !same || clients.size >= 20) { socket.destroy(); return; }
   wss.handleUpgrade(req, socket, head, (ws) => join_(ws));
 });
-const send = (c: Client, v: unknown) => { if (c.ws.readyState === 1) c.ws.send(JSON.stringify(v)); };
-const broadcast = (v: unknown) => { const s = JSON.stringify(v); for (const c of clients) if (c.ws.readyState === 1) c.ws.send(s); };
+/** Quem não lê deixa de receber, em vez de encher a memória do servidor. */
+const ready = (c: Client) => c.ws.readyState === 1 && c.ws.bufferedAmount < 500_000;
+const send = (c: Client, v: unknown) => { if (ready(c)) c.ws.send(JSON.stringify(v)); };
+const broadcast = (v: unknown) => { const s = JSON.stringify(v); for (const c of clients) if (ready(c)) c.ws.send(s); };
+setInterval(() => { for (const c of clients) { if (!c.alive) { c.ws.terminate(); continue; } c.alive = false; c.ws.ping(); } }, 30_000).unref();
 
 function join_(ws: WebSocket): void {
-  const c: Client = { ws, follow: 0, trees: -1, tokens: 20 };
+  const c: Client = { ws, alive: true, follow: 0, trees: -1, tokens: 20 };
   clients.add(c);
+  ws.on('pong', () => { c.alive = true; });
   ws.on('close', () => clients.delete(c));
   ws.on('error', () => clients.delete(c));
   ws.on('message', (raw) => { try { handle(c, JSON.parse(raw.toString())); } catch { /* mensagem inválida: ignora-se */ } });
@@ -82,7 +91,8 @@ function join_(ws: WebSocket): void {
   send(c, status());
 }
 function handle(c: Client, m: Record<string, unknown>): void {
-  if (m.t === 'seguir') { c.follow = Number.isInteger(m.id) ? m.id as number : 0; sendFollowed(c); return; }
+  // Só regista o pedido: a resposta sai com o próximo fotograma, por muitos pedidos que cheguem.
+  if (m.t === 'seguir') { c.follow = Number.isInteger(m.id) ? m.id as number : 0; return; }
   if (c.tokens < 1) return;
   c.tokens--;
   if (m.t === 'velocidade' && SPEEDS.includes(m.v as number)) { speed = m.v as number; broadcast(status()); return; }
@@ -100,6 +110,8 @@ function handle(c: Client, m: Record<string, unknown>): void {
   if (!cmd) return;
   if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : 'Esse bicho já não está na ilha.' });
   drain();
+  // Guarda já: em pausa o relógio não anda e o gesto do visitante perdia-se numa falha.
+  store.save(world.save());
 }
 const status = () => {
   const top = [...world.species.values()].filter((s) => s.recognised).sort((a, b) => b.count - a.count).slice(0, 12);
@@ -115,13 +127,17 @@ function sendFollowed(c: Client): void { if (c.follow) send(c, { t: 'bicho', id:
 // ---------- relógio ----------
 function drain(): void {
   for (const e of world.events) {
+    // O antepassado pode já estar extinto, mas a história lembra-se dele.
+    if (e.type === 'espécie' && e.data.pai && !e.data.paiNome && !String(e.data.nome).endsWith(' redivivus')) e.data.paiNome = store.speciesById(+e.data.pai)?.name ?? null;
     store.track(e);
     const n = narrate(e);
     if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
   }
   world.events.length = 0;
 }
-const STAT_EVERY = DAY / 2, SAVE_MS = 60_000;
+const SAVE_MS = 60_000;
+drain();
+if (!saved) store.save(world.save());
 let owed = 0, last = performance.now(), loops = 0, tps = 0, counted = 0, countedAt = last, savedAt = last;
 const timer = setInterval(() => {
   const now = performance.now();
@@ -142,8 +158,9 @@ const timer = setInterval(() => {
   if (clients.size && loops % 2 === 0) {
     const frame = encodeFrame(world);
     for (const c of clients) {
+      if (!ready(c)) continue;
       if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]) }); }
-      if (c.ws.readyState === 1 && c.ws.bufferedAmount < 500_000) c.ws.send(frame);
+      c.ws.send(frame);
       if (loops % 6 === 0) sendFollowed(c);
       c.tokens = Math.min(20, c.tokens + 0.4);
     }

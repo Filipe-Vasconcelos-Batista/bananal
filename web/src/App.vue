@@ -29,18 +29,22 @@ watch(bicho, (b) => { if (map) map.vision = b && !state.lost ? { range: b.range,
 const setSpeed = (v: number) => send({ t: 'velocidade', v });
 const toggle = () => { if (speed.value) { resume = speed.value; setSpeed(0); } else setSpeed(resume); };
 function keys(e: KeyboardEvent) {
-  if ((e.target as HTMLElement).closest('input, button, a, summary, [role=button]')) return;
-  if (e.key === ' ') { e.preventDefault(); toggle(); } else if (e.key === 'Escape') { follow(0); tool.value = 'ver'; highlight(0); }
+  if (e.key === 'Escape') { follow(0); tool.value = 'ver'; highlight(0); return; }
+  if (e.repeat || (e.target as HTMLElement).closest('input, button, a, summary, [role=button]')) return;
+  if (e.key === ' ') { e.preventDefault(); toggle(); }
 }
-function watchBicho(id: number) { if (!live.cur?.critters.has(id)) { notify('Esse bicho já não está na ilha.'); return; } follow(id); map?.goTo(id); tab.value = 'bicho'; }
+// Depois de um clique com o rato o botão larga o foco, para o espaço voltar a ser a pausa.
+const unfocus = (e: MouseEvent) => { if (e.detail) (e.target as HTMLElement).closest('button')?.blur(); };
+function watchBicho(id: number) { if (!live.cur?.critters.has(id)) { notify('Esse bicho já não está na ilha.'); return; } follow(id); if (map) { map.followId = id; map.goTo(id); } tab.value = 'bicho'; }
 function highlight(id: number) { species.value = id; }
 // Só se destaca no mapa uma espécie que ainda lá esteja.
-watch([species, tab, () => state.status?.species], () => { if (map) map.highlight = tab.value === 'especies' && state.status?.species.some((s) => s.id === species.value) ? species.value : 0; });
+watch([species, tab, () => state.status?.species], () => { if (map) map.highlight = tab.value === 'especies' && [...live.cur?.critters.values() ?? []].some((c) => c.species === species.value) ? species.value : 0; });
 
 // Rato e toque: arrastar move, dois dedos ou a roda aproximam, clicar usa a ferramenta.
 const ptr = new Map<number, { x: number; y: number }>(); let moved = 0;
 const pos = (e: PointerEvent | WheelEvent) => { const b = canvas.value!.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
-function down(e: PointerEvent) { canvas.value!.setPointerCapture(e.pointerId); ptr.set(e.pointerId, pos(e)); if (ptr.size === 1) moved = 0; }
+function down(e: PointerEvent) {
+  if (e.button !== 0) return; canvas.value!.setPointerCapture(e.pointerId); ptr.set(e.pointerId, pos(e)); moved = ptr.size === 1 ? 0 : 99; }
 function move(e: PointerEvent) {
   const a = ptr.get(e.pointerId); if (!a || !map) return; const b = pos(e);
   if (ptr.size === 2) { const o = [...ptr.entries()].find(([k]) => k !== e.pointerId)![1]; map.zoomAt((b.x + o.x) / 2, (b.y + o.y) / 2, Math.hypot(b.x - o.x, b.y - o.y) / Math.max(1, Math.hypot(a.x - o.x, a.y - o.y))); moved = 99; }
@@ -56,7 +60,7 @@ function up(e: PointerEvent) {
 function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }
 </script>
 <template>
-  <div class="app">
+  <div class="app" @click="unfocus">
     <main>
       <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
       <div class="brand"><h1>Bananal</h1><p v-if="state.status">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>

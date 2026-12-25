@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dateOf, narrate } from '../src/chronicle.ts';
 import { SEASON, YEAR } from '../src/engine/config.ts';
+import { encodeGenome, randomGenome } from '../src/engine/genome.ts';
+import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
 import { encodeFrame } from '../src/frame.ts';
-import { Store } from '../src/store.ts';
+import { STAT_EVERY, Store } from '../src/store.ts';
 
 test('datas em português', () => {
   assert.equal(dateOf(0), 'Ano 1, 1.º dia da primavera');
@@ -31,6 +33,29 @@ test('a base recupera o último instante e esquece o que veio depois', () => {
   s.add({ ...e, tick: 50 }); s.save(w.save()); s.add({ ...e, tick: 150 });
   assert.deepEqual(s.restore(), JSON.parse(JSON.stringify(w.save())));
   assert.deepEqual(s.entries(1e9, 10, 1).map((x) => x.tick), [50]);
+});
+test('um gesto feito em pausa não deixa espécies fantasma', () => {
+  const s = new Store(':memory:'), w = new World(4), g = encodeGenome(randomGenome(new Rng(1)));
+  for (let i = 0; i < 100; i++) w.step();
+  w.events.length = 0; s.save(w.save());
+  w.apply({ type: 'revive', id: 77, name: 'Musa perdida', genome: g });
+  for (const e of w.events) s.track(e);
+  assert.equal(s.speciesTotal(), 1); s.restore(); assert.equal(s.speciesTotal(), 0);
+});
+test('o histórico não cresce sem fim e acaba sempre no presente', () => {
+  const s = new Store(':memory:');
+  for (let i = 1; i <= 60000; i++) s.stat({ tick: i * STAT_EVERY, pop: i, species: 1, carn: 0, swim: 0, food: 0, trees: 0, gen: 0 });
+  const r = s.stats();
+  assert.ok(r.length > 300 && r.length <= 402, String(r.length));
+  assert.equal(r.at(-1)!.pop, 60000);
+  assert.ok(r.every((x, i) => x.tick === x.pop * STAT_EVERY && (!i || x.tick > r[i - 1]!.tick)));
+});
+test('listar espécies devolve antepassados mas não tudo', () => {
+  const s = new Store(':memory:');
+  for (let id = 1; id <= 500; id++) s.track({ tick: id, type: 'espécie', data: { id, pai: id > 490 ? id - 1 : 0, nome: `E ${id}`, nasceu: id, genoma: '' } });
+  const ids = s.species([500], 3, 5).map((r) => r.id);
+  for (const id of [3, 490, 495, 500]) assert.ok(ids.includes(id));
+  assert.ok(ids.length < 20); assert.equal(s.speciesTotal(), 500);
 });
 test('o fotograma tem o tamanho anunciado', () => {
   const w = new World(4);

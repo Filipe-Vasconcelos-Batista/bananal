@@ -368,8 +368,8 @@ export class World {
 
     const biting = out[2]! > 0.3;
     if (biting) c.energy -= 0.012 * mass;
-    const x0 = Math.max(0, Math.floor((c.x - 30) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + 30) / CELL));
-    const y0 = Math.max(0, Math.floor((c.y - 30) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + 30) / CELL));
+    const x0 = Math.max(0, Math.floor((c.x - 36) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + 36) / CELL));
+    const y0 = Math.max(0, Math.floor((c.y - 36) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + 36) / CELL));
     const diet = g[G.diet]!;
     let mate: Creature | null = null;
     for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {

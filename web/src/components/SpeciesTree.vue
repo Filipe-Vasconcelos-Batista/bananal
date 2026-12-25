@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue';
-import { api, send, state, type Look, type SpeciesRow } from '../net';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { api, send, state, type SpeciesRow } from '../net';
 import Sticker from './Sticker.vue';
 const YEAR = 14400, props = defineProps<{ selected: number }>();
 const emit = defineEmits<{ select: [id: number] }>();
-const rows = ref<SpeciesRow[]>([]); let timer = 0;
-const load = async () => { try { rows.value = await api<SpeciesRow[]>('especies'); } catch { /* tenta outra vez a seguir */ } };
+const rows = ref<SpeciesRow[]>([]), total = ref(0); let timer = 0;
+const load = async () => { try { const r = await api<{ total: number; rows: SpeciesRow[] }>(`especies?escolhida=${props.selected}`); rows.value = r.rows; total.value = r.total; } catch { /* tenta outra vez a seguir */ } };
 onMounted(() => { void load(); timer = window.setInterval(load, 5000); }); onUnmounted(() => clearInterval(timer));
-function look(b64: string): Look { const f = new Float32Array(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer); return { size: f[0]!, diet: f[4]!, aqua: f[5]!, hue: f[8]!, pattern: f[9]! }; }
+watch(() => props.selected, (id) => { if (id && !rows.value.some((r) => r.id === id)) void load(); });
 const now = computed(() => state.status?.tick ?? 0);
 const ROW = 22, LW = 340;
 /** Mostra as linhagens mais numerosas, com os seus antepassados, e ordena-as como uma árvore. */
@@ -37,12 +37,12 @@ const pick = (r: SpeciesRow) => emit('select', props.selected === r.id ? 0 : r.i
         <Sticker :look="s" :size="58" /><span><em>{{ s.name }}</em><small>{{ s.count }} vivos</small></span></button></li>
     </ul>
     <div v-if="chosen" class="card">
-      <Sticker :look="state.status?.species.find((s) => s.id === chosen!.id) ?? look(chosen.genome)" :size="96" />
+      <Sticker :look="state.status?.species.find((s) => s.id === chosen!.id) ?? chosen.look" :size="96" />
       <div><h3><em>{{ chosen.name }}</em></h3><p>{{ chosen.died === null ? `Vivos desde o ano ${yr(chosen.recognised)}. São ${chosen.count}, já foram ${chosen.peak}.` : `Viveram do ano ${yr(chosen.recognised)} ao ano ${yr(chosen.died)}. Chegaram a ser ${chosen.peak}.` }}</p>
         <button v-if="chosen.died !== null" class="plain" @click="send({ t: 'revive', id: chosen.id })">Trazer 12 de volta</button></div>
     </div>
     <h2>Árvore da vida</h2>
-    <p class="quiet">{{ rows.length }} espécies reconhecidas até hoje. O tempo corre para a direita; as linhas que chegam ao fim ainda vivem.</p>
+    <p class="quiet">{{ total }} espécies reconhecidas até hoje. O tempo corre para a direita; as linhas que chegam ao fim ainda vivem.</p>
     <svg v-if="tree.length" :viewBox="`0 0 ${LW} ${tree.length * ROW + 8}`" class="tree">
       <g v-for="n in tree" :key="n.r.id" :class="{ on: selected === n.r.id, dead: n.r.died !== null }" role="button" tabindex="0" :aria-label="n.r.name" @click="pick(n.r)" @keydown.enter="pick(n.r)">
         <rect x="0" :y="n.y - 13" :width="LW" :height="ROW" class="hit" />

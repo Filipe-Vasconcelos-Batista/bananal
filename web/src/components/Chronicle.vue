@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { api, state, type Entry } from '../net';
-const major = ref(false), done = ref(false), busy = ref(false);
+import { api, mergeEntries, notify, state, type Entry } from '../net';
+const major = ref(false), busy = ref(false);
 const emit = defineEmits<{ species: [id: number]; bicho: [id: number] }>();
 const shown = computed(() => state.entries.filter((e) => !major.value || e.weight > 1));
 async function more() {
   busy.value = true;
   try {
     const last = state.entries.at(-1)?.id ?? 0, older = await api<Entry[]>(`cronica?limite=80&antes=${last}`);
-    done.value = older.length === 0; state.entries = [...state.entries, ...older];
+    state.paged = true; state.done = older.length < 80; mergeEntries(older);
+  } catch { notify('Não consegui ler mais. Tenta outra vez.');
   } finally { busy.value = false; }
 }
 function open(e: Entry) { if (e.type === 'batismo' || e.type === 'natal') emit('bicho', e.ref!); else emit('species', e.ref!); }
@@ -24,6 +25,6 @@ function open(e: Entry) { if (e.type === 'batismo' || e.type === 'natal') emit('
         <p>{{ e.text }}</p>
       </li>
     </ol>
-    <button v-if="state.entries.length >= 80 && !done" class="plain" :disabled="busy" @click="more">Ler mais para trás</button>
+    <button v-if="state.entries.length >= 80 && !state.done" class="plain" :disabled="busy" @click="more">Ler mais para trás</button>
   </section>
 </template>

@@ -5,17 +5,18 @@ const YEAR = 14400, W = 340, H = 84;
 const rows = ref<Stat[]>([]), hover = ref<number | null>(null), failed = ref(false);
 const SERIES = [['pop', 'Habitantes'], ['carn', 'Comem carne'], ['swim', 'Bons nadadores'], ['species', 'Espécies'], ['trees', 'Bananeiras']] as const;
 let timer = 0;
-const load = async () => { try { rows.value = await api<Stat[]>('historico'); failed.value = false; } catch { failed.value = true; } };
+const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r; failed.value = false; } catch { failed.value = true; } };
 onMounted(() => { void load(); timer = window.setInterval(load, 6000); });
 onUnmounted(() => clearInterval(timer));
-const x = (i: number) => rows.value.length < 2 ? 0 : i / (rows.value.length - 1) * W;
+const span = computed(() => { const a = rows.value[0]?.tick ?? 0; return { a, d: Math.max(1, (rows.value.at(-1)?.tick ?? 1) - a) }; });
+const x = (i: number) => (rows.value[i]!.tick - span.value.a) / span.value.d * W;
 const charts = computed(() => SERIES.map(([key, label]) => {
   const v = rows.value.map((r) => r[key]), max = Math.max(4, ...v), y = (n: number) => H - 2 - n / max * (H - 10);
   return { key, label, max, y, line: v.map((n, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join('') };
 }));
 const at = computed(() => rows.value[hover.value ?? rows.value.length - 1]);
 const when = (t: number) => `ano ${(t / YEAR + 1).toFixed(1).replace('.', ',')}`;
-function move(e: PointerEvent) { const b = (e.currentTarget as Element).getBoundingClientRect(); hover.value = Math.max(0, Math.min(rows.value.length - 1, Math.round((e.clientX - b.left) / b.width * (rows.value.length - 1)))); }
+function move(e: PointerEvent) { const b = (e.currentTarget as Element).getBoundingClientRect(); const t = span.value.a + (e.clientX - b.left) / b.width * span.value.d; let best = 0; rows.value.forEach((r, i) => { if (Math.abs(r.tick - t) < Math.abs(rows.value[best]!.tick - t)) best = i; }); hover.value = best; }
 function key(e: KeyboardEvent) { const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d) return; e.preventDefault(); hover.value = Math.max(0, Math.min(rows.value.length - 1, (hover.value ?? rows.value.length - 1) + d)); }
 </script>
 <template>
