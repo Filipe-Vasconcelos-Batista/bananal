@@ -40,6 +40,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 - **Ouvir a ilha**: cada nascimento é uma nota e cada morte uma nota grave. A cor escolhe a nota, por isso cada espécie tem a sua melodia, e a escala muda com a estação.
 - **Guardar um cartaz**: uma imagem com o mapa daquele instante e os autocolantes das espécies vivas.
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
+- **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
 - **Dar uma ajuda**: largar bananas ou plantar uma bananeira.

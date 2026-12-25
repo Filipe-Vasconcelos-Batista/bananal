@@ -76,6 +76,11 @@ const server = createServer(async (req, res) => {
         const closing = e.type === 'ano'; return { ...e, year: Math.floor(e.tick / YEAR) + (closing ? 0 : 1), date: closing ? 'fim do ano' : dateOf(e.tick) };
       }).filter((e) => e.year >= from && e.year <= to) });
     }
+    if (url.pathname === '/api/mudanca') {
+      const id = q('id', 0, 2 ** 50), row = store.speciesById(id), alive = world.creatures.filter((c) => c.species === id);
+      const founder = row ? Array.from(decodeGenome(row.genome).subarray(0, 8)) : null;
+      return json({ founder, now: alive.length ? founder?.map((_, i) => alive.reduce((s, c) => s + c.genome[i]!, 0) / alive.length) ?? null : null });
+    }
     if (url.pathname === '/api/historico') return json(store.stats());
     const path = normalize(url.pathname === '/' || url.pathname === '/livro' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
@@ -194,7 +199,7 @@ function sendFollowed(c: Client): void { if (c.follow) send(c, { t: 'bicho', id:
 function drain(): void {
   for (const e of world.events) {
     // O antepassado pode já estar extinto, mas a história lembra-se dele.
-    if (e.type === 'espécie' && e.data.pai && !e.data.paiNome && !String(e.data.nome).endsWith(' redivivus')) e.data.paiNome = store.speciesById(+e.data.pai)?.name ?? null;
+    if (e.type === 'espécie' && e.data.pai && !e.data.paiNome && !String(e.data.nome).includes(' redivivus')) e.data.paiNome = store.speciesById(+e.data.pai)?.name ?? null;
     store.track(e);
     const n = narrate(e);
     if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
