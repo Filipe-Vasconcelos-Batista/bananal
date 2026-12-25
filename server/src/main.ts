@@ -11,6 +11,7 @@ import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { World, type Command } from './engine/world.ts';
 import { encodeFilm, encodeFrame } from './frame.ts';
+import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
 import { measure, river } from './river.ts';
 import { skill } from './skill.ts';
@@ -75,6 +76,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
+    if (url.pathname === '/api/museu') return json(museum(store, world));
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
       return json({ ilha: islands.current, now, from, to, entries: store.between((from - 1) * YEAR, to * YEAR + 1).map((e) => {
