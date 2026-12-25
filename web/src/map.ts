@@ -4,6 +4,7 @@ import { Effects } from './effects';
 import { Night } from './night';
 import { live, state, type Critter, type Frame, type Hello } from './net';
 import { spentOnMap } from './stamina';
+import { BUNCH } from './taste';
 import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -23,7 +24,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'shell' | 'teeth' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
@@ -34,7 +35,8 @@ export class IslandMap {
   private coast = new Coast<HTMLCanvasElement>();
   private shown: HTMLCanvasElement | null = null;
   season = 0;
-  private palm: HTMLCanvasElement;
+  /** Bananeira de sempre, e a de frutos vermelhos. */
+  private palms: HTMLCanvasElement[];
   private crowns: (HTMLCanvasElement | undefined)[] = [];
   private raf = 0;
   private fitted = false;
@@ -47,7 +49,7 @@ export class IslandMap {
   constructor(canvas: HTMLCanvasElement, hello: Hello) {
     this.canvas = canvas; this.hello = hello;
     this.g = canvas.getContext('2d')!;
-    this.palm = this.paintPalm();
+    this.palms = [0, 1].map((t) => this.paintPalm(undefined, t));
     this.fx = new Effects(hello, this.still);
     this.night = new Night(hello, this.still, FESTIVE);
     this.resize();
@@ -85,8 +87,8 @@ export class IslandMap {
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54, b = 28 * fullness(d, live.cur?.tick);
       drawClime(g, d, x, y, s);
-      g.drawImage(d ? this.crown(d[3]!) : this.palm, x - s / 2, y - s / 2, s, s);
-      if (d) g.drawImage(bunches(d[0]!, d[1]!), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
+      g.drawImage(d ? this.crown(d[3]!) : this.palms[this.red(i)]!, x - s / 2, y - s / 2, s, s);
+      if (d) g.drawImage(bunches(d[0]!, d[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
     }
     g.restore();
   }
@@ -127,9 +129,11 @@ export class IslandMap {
   }
   /** Os genes da árvore que está em `live.trees[i]`, entre 0 e 1, ou nada se a ilha não tem flora. */
   private dna(i: number): number[] | null { const a = live.treeGenes, n = a ? a.length / live.trees.length : 0; return a && a.slice(i * n, (i + 2) * n).map((v) => v / 100); }
+  /** 1 se a árvore que está em `live.trees[i]` dá fruta vermelha. */
+  private red(i: number): 0 | 1 { return live.treeTints?.[i / 2] ? 1 : 0; }
   /** Copa com a cor do gene, sem os cachos, que se desenham à parte. Oito cores chegam para ver famílias. */
   private crown(hue: number): HTMLCanvasElement { const k = Math.floor(hue * 8) % 8; return this.crowns[k] ??= this.paintPalm(leafColors(k / 8)); }
-  private paintPalm(leaves?: [string, string, string]): HTMLCanvasElement {
+  private paintPalm(leaves?: [string, string, string], tint = 0): HTMLCanvasElement {
     const cv = document.createElement('canvas'); cv.width = cv.height = 192;
     const g = cv.getContext('2d')!; g.translate(96, 96);
     g.fillStyle = 'rgba(16,33,63,.22)'; g.beginPath(); g.ellipse(9, 12, 62, 58, 0, 0, 7); g.fill();
@@ -139,7 +143,7 @@ export class IslandMap {
       g.fillStyle = leaves ? leaves[i % 2]! : i % 2 ? '#2c8a4b' : '#1f7340'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(L * 0.5, -21, L, 0); g.quadraticCurveTo(L * 0.5, 21, 0, 0); g.fill();
       g.strokeStyle = leaves?.[2] ?? '#8fd07a'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(8, 0); g.lineTo(L * 0.88, 0); g.stroke(); g.restore();
     }
-    if (!leaves) for (let i = 0; i < 5; i++) { g.fillStyle = '#ffd23f'; g.beginPath(); g.ellipse(Math.cos(i * 1.26) * 9, Math.sin(i * 1.26) * 9, 8, 4, i * 1.26, 0, 7); g.fill(); }
+    if (!leaves) for (let i = 0; i < 5; i++) { g.fillStyle = BUNCH[tint]!; g.beginPath(); g.ellipse(Math.cos(i * 1.26) * 9, Math.sin(i * 1.26) * 9, 8, 4, i * 1.26, 0, 7); g.fill(); }
     if (FESTIVE) for (let i = 0; i < 8; i++) {
       const t = i / 8 * Math.PI * 2 + (i % 2) * 0.16, L = i % 2 ? 50 : 62;
       g.fillStyle = ['#ff5a4f', '#fff3b0', '#6fd0ff', '#ffb52e'][i % 4]!; g.beginPath(); g.arc(Math.cos(t) * L, Math.sin(t) * L, 6.5, 0, 7); g.fill();
@@ -190,9 +194,9 @@ export class IslandMap {
       const x = cur.food[i * 4]!, y = cur.food[i * 4 + 1]!, kind = cur.food[i * 4 + 2]!, ripe = cur.food[i * 4 + 3]!;
       if (!seen(x, y)) continue;
       if (ripe < 0) { high.push(i); continue; }
-      const pulp = cur.pulp?.[i];
-      if (!pulp) { drawFood(g, kind, x, y, ripe); continue; }
-      const s = fruitSize((pulp - 1) / 62); g.save(); g.translate(x, y); g.scale(s, s); drawFood(g, kind, 0, 0, ripe); g.restore();
+      const pulp = cur.pulp?.[i], red = cur.red?.[i] ? 1 : 0;
+      if (!pulp) { drawFood(g, kind, x, y, ripe, red); continue; }
+      const s = fruitSize((pulp - 1) / 62); g.save(); g.translate(x, y); g.scale(s, s); drawFood(g, kind, 0, 0, ripe, red); g.restore();
     }
     // Bichos
     const simple = z < 0.9;
@@ -220,11 +224,11 @@ export class IslandMap {
     if (!this.film) for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
       const dna = this.dna(i);
-      if (!dna) { this.fx.palm(g, this.palm, x, y, now, this.season, z); continue; }
+      if (!dna) { this.fx.palm(g, this.palms[this.red(i)]!, x, y, now, this.season, z); continue; }
       const s = crownSize(dna[2]!), b = 28 * fullness(dna, cur.tick);
       drawClime(g, dna, x, y, s);
       this.fx.palm(g, this.crown(dna[3]!), x, y, now, this.season, z, s);
-      g.drawImage(bunches(dna[0]!, dna[1]!), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
+      g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
     }
     g.globalAlpha = 1;
     for (const i of high) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1);

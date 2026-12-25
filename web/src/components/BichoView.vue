@@ -4,6 +4,7 @@ import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
 import { spent } from '../stamina';
+import { learned, TINTS } from '../taste';
 import BrainLab from './BrainLab.vue';
 import Family from './Family.vue';
 import Notables from './Notables.vue';
@@ -82,6 +83,8 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></dl>
       <p v-if="bicho.breath" class="facts">{{ gait }}</p>
       <p v-if="bicho.flight" class="facts">{{ wings }}</p>
+      <template v-if="bicho.taste"><h2>O que aprendeu</h2><dl class="bars"><div v-for="(t, i) in TINTS" :key="t"><dt>Fruta {{ t }}</dt><dd class="both"><i :class="{ bad: bicho.taste.likes[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.taste.likes[i]!) / 2), width: pct(Math.abs(bicho.taste.likes[i]!) / 2) }" /></dd></div></dl>
+        <p class="facts">{{ learned(bicho.taste.likes) }} Neste momento a boa é a {{ TINTS[bicho.taste.good] }}.{{ bicho.genes[12] ? '' : ' Não tem o gene de aprender.' }}</p></template>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
     </template>
   </section>

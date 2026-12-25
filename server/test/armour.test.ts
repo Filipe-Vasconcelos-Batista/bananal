@@ -64,7 +64,7 @@ test('no controlo os genes mudam, mas a história é a de uma ilha sem a regra',
 });
 test('genomas de antes destes genes entram com eles a 0 e o cérebro no sítio', () => {
   const g = randomGenome(new Rng(4)), all = Array.from(g), pack = (v: number[]) => Buffer.from(Float32Array.from(v).buffer).toString('base64');
-  for (const n of [G.care, G.breath, G.wings, G.shell, G.teeth]) assert.deepEqual(decodeGenome(pack([...all.slice(0, n), ...all.slice(NG)])), g);
+  for (const n of [G.care, G.breath, G.wings, G.learn, G.shell, G.teeth]) assert.deepEqual(decodeGenome(pack([...all.slice(0, n), ...all.slice(NG)])), g);
   for (const k of [G.shell, G.teeth]) { const a = g.slice(); a[k] = 0.3; assert.deepEqual(decodeGenome(encodeGenome(a)), a); const rng = new Rng(5); for (let i = 0; i < 300; i++) { const c = g.slice(); inherit(k, c, g, a, rng); assert.ok(c[k]! >= 0 && c[k]! <= 1); } }
 });
 test('a regra guarda-se com a ilha, e guardar ou observar a meio não muda o futuro, sozinha ou com as outras', () => {
@@ -89,9 +89,9 @@ test('cada lado é notícia uma só vez, e só depois de durar um ano', () => {
   const o = empty(); for (let i = 0; i < 5; i++) put(o, at, { shell: 1, teeth: 1 }); for (let d = 0; d < 30; d++) o['lookForArms'](); assert.equal(o.arms.shell.days + o.arms.teeth.days, 0);
 });
 test('o fotograma, o painel e a crónica do princípio falam deles só nas ilhas que os têm', () => {
-  const w = empty(), at = spot(w), c = put(w, at, { shell: 0.8, teeth: 0.4 }), b = encodeFrame(w); assert.equal(b.length, 12 + BODY); assert.equal(b[12 + 24], 204); assert.equal(b[12 + 25], 102);
+  const w = empty(), at = spot(w), c = put(w, at, { shell: 0.8, teeth: 0.4 }), b = encodeFrame(w); assert.equal(b.length, 12 + BODY); assert.equal(b[12 + 25], 204); assert.equal(b[12 + 26], 102);
   const a = w.inspect(c.id)!.armour!; near(a.shell, 0.8, 1e-6); near(a.lets[0], 10 ** -0.8, 1e-6); near(a.pace, 0.8, 1e-6); assert.ok(w.portrait(c.species).shell! > 0.79); assert.ok(w.notables().best[0]!.look.teeth! > 0.39);
-  w.armour = false; assert.equal(encodeFrame(w)[12 + 24], 0); assert.equal(w.inspect(c.id)!.armour, null); assert.equal(w.portrait(c.species).shell, undefined);
+  w.armour = false; assert.equal(encodeFrame(w)[12 + 25], 0); assert.equal(w.inspect(c.id)!.armour, null); assert.equal(w.portrait(c.species).shell, undefined);
   const start = (carapaca: number) => narrate({ tick: 0, type: 'princípio', data: { clima: 0, flora: 0, mar: 0, folego: 0, carapaca } })!.text; assert.match(start(1), /carapaça/); assert.doesNotMatch(start(0), /carapaça/);
   assert.ok(DAY);
 });

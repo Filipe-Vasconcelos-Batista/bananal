@@ -14,6 +14,7 @@ const RULES: [string, [string, string][]][] = [
   ['As árvores', [
     ['flora', 'Bananeiras com ADN'],
     ['tipos', 'E também com clima e época do ano'],
+    ['engana', 'Fruta que engana: duas cores, e uma faz mal'],
   ]],
   ['Os corpos', [
     ['folego', 'Correr cansa'],

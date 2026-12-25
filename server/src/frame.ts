@@ -18,8 +18,8 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 26;
-/** Fotograma binário: cabeçalho de 12 bytes, 26 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
+export const BODY = 27;
+/** Fotograma binário: cabeçalho de 12 bytes, 27 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
@@ -30,14 +30,14 @@ export function encodeFrame(w: World): Buffer {
     b[o + 8] = byte((a - Math.floor(a)) * 255); b[o + 9] = byte(c.r * 10); b[o + 10] = byte(g[G.hue]! * 255); b[o + 11] = byte(g[G.pattern]! * 255);
     b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
     b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
-    b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255);
-    b[o + 23] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
-    b[o + 24] = w.armour ? byte(g[G.shell]! * 255) : 0; b[o + 25] = w.armour ? byte(g[G.teeth]! * 255) : 0;
+    b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255); b[o + 23] = byte(g[G.learn]! * 255);
+    b[o + 24] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
+    b[o + 25] = w.armour ? byte(g[G.shell]! * 255) : 0; b[o + 26] = w.armour ? byte(g[G.teeth]! * 255) : 0;
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {
     b.writeUInt16LE(Math.round(w.fx[i]! * GRAIN), o); b.writeUInt16LE(Math.round(w.fy[i]! * GRAIN), o + 2);
-    b[o + 4] = w.fk[i]! | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = w.hangs(i) ? 201 + Math.round(w.fv[i]! * 54) : byte(w.ripeness(i) * 100); o += 6;
+    b[o + 4] = (w.taste && w.fk[i] === BANANA && w.ft[i] ? 0 : w.fk[i]!) | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = w.hangs(i) ? 201 + Math.round(w.fv[i]! * 54) : byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
 }

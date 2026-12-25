@@ -55,7 +55,7 @@ A diferença entre as duas linhas é de **+0,12** (erro-padrão 0,02, quase seis
 | Bichos com tamanho acima de 0,8 | 12% | 31% | **−19 pontos** (7) |
 | Tempo com caçadores, nadadores e terrestres | 74% | 60% | +14 pontos (15) |
 
-**Há menos gigantes? Sim**, a 2,9 erros-padrão. Mas em duas das dez ilhas ainda eram mais de um terço dos bichos: continuam a morder com mais força e a aguentar mais tempo sem comer.
+**Há menos gigantes? Sim**, a 2,9 erros-padrão. Mas em duas das dez ilhas ainda eram mais de um terço dos bichos: continuam a morder com mais força. (Aqui dizia também que aguentam mais tempo sem comer. Estava errado: com esta regra o maior aguenta parado 2,1 dias, e um do meio 2,9.)
 
 **A ilha perde equilíbrio? Não sei.** Não se viu que perca, mas a diferença entre ilhas é grande demais para o garantir.
 
@@ -70,6 +70,21 @@ Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 
 | Bichos vivos ao fim de 1 ano | 150 | 166 | 152 |
 
 Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pontos, com erros-padrão de 6 e 5). A medida foi mal escolhida: esta ilha renova-se tão depressa que, mesmo sem catástrofe, quase tudo já é novo ao fim de cinco anos. O salto do primeiro ano é grande, mas não era a pergunta combinada, e com poucos sobreviventes a ilha volta a criar bichos ao acaso, o que pode explicar parte dele. O que se vê bem é a recuperação: de cerca de 13 sobreviventes, a população volta ao normal num ano.
+
+## Um inverno longo derruba os gigantes?
+
+**Não: sobraram os grandes, ao contrário do que se conta dos dinossauros. E oito anos depois já não se via diferença.** Num mundo de quatro ilhas, no ano 60, durante meio ano só nasceu 15% da fruta e das algas de sempre. Dos 734 bichos sobraram entre 62 e 102. Para comparar, noutro futuro do mesmo mundo morreram logo outros tantos, mas à sorte, e num terceiro não aconteceu nada. Cinco réplicas de 12 anos, com as regras e o [critério](experiencias/2026-12-25-asteroide.md) escritos antes. Com cinco pares são precisos 2,78 erros-padrão.
+
+| Tamanho médio (antes: 0,65) | Inverno | Comparação | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Quem sobra, contra mortes à sorte | **0,735** | 0,604 | +0,131 (0,031) | **4,2** |
+| Anos 8 a 12, contra não acontecer nada | 0,626 | 0,635 | −0,009 (0,068) | 0,1 |
+
+**Quem sobra?** Os grandes, nas cinco réplicas, embora numa delas por quase nada (+0,01). A conta explica-o: neste mundo o maior gasta parado 1,7 vezes mais do que o mais pequeno, mas tem quatro vezes mais reservas. Aguenta mais tempo sem comer.
+
+**O mundo fica diferente?** Não sei. A diferença média é quase nula, mas as réplicas vão de −0,23 a +0,17, por isso um efeito médio podia lá estar sem eu o ver. A população recuperou logo no primeiro ano.
+
+São cinco futuros de um só mundo, e só valem para ele. E este mundo é brando com os grandes: nas ilhas que nascem com a [regra do peso](#se-um-corpo-grande-pagar-o-seu-peso-ainda-há-gigantes), um gigante gasta muito mais, e o mesmo inverno pode acabar ao contrário. Isso ainda não experimentei.
 
 ## Cuidar das crias evolui sem ninguém pedir?
 
@@ -541,6 +556,59 @@ Os caçadores quase desaparecem. Contra o controlo, a convivência desce 24 pont
 
 O que isto **não** mostra: que voar não compense com outros preços, o que acontece depois do ano 20, nem se num mundo grande a evolução faz voadores que passam de ilha em ilha. Sei só que podem: num mundo de quatro ilhas dei asas a metade dos bichos, e em pouco mais de um dia houve 44 chegadas a terra noutra ilha, sem nenhuma tempestade. Fica por fazer dar também uma altura às árvores, para haver uma corrida entre elas e quem as come.
 
+## Aprender durante a vida compensa?
+
+**Sim. Quando a fruta engana, aprender espalha-se, e quem aprende deixa muito mais descendentes. Mas a ilha fica menos equilibrada.** Até aqui só as famílias aprendiam, por evolução: cada bicho morria com o cérebro com que nasceu. Nestas ilhas as bananas têm duas cores, uma alimenta e a outra faz mal, e trocam ao fim de 3 a 7 dias. Os bichos têm crias com 2,2 dias de idade, em média, por isso uma família não chega a tempo. Um gene, `aprende`, que começa a 0 em todos, deixa cada um guardar uma opinião de cada cor conforme o que comeu. Dez ilhas por braço (sementes 841 a 850), 20 anos, comparadas semente a semente, com as regras e o [critério](experiencias/2026-12-25-aprender.md) escritos antes.
+
+**A evolução quer aprender?** Gene médio nos últimos dez anos. Nos dois controlos o gene custa o mesmo. No baralhado sorteia-se a cada refeição se a opinião se sente certa ou ao contrário, e no mudo não se sente nada.
+
+| | Gene médio | Opinião certa menos este (erro-padrão) | Em erros-padrão |
+|---|---|---|---|
+| Opinião certa | **0,318** | | |
+| Opinião baralhada | 0,112 | +0,206 (0,049) | **4,2** |
+| Não se sente nada | 0,142 | +0,176 (0,046) | **3,8** |
+
+Eram precisos 2,3 nos dois casos: **sim**. Aconteceu em 9 ilhas de 10, contra cada um dos controlos. Na outra (847) o gene ficou em 0,10. Os controlos não ficam em 0 porque o gene não pode descer daí, e o acaso sozinho já o faz subir. Os três braços andam juntos nos primeiros três anos e separam-se depois: ao fim de 20 anos o gene ia em 0,37, contra 0,10 e 0,14.
+
+**Aprender ajuda quem aprende?** No fim, em seis cópias de cada ilha, metade dos bichos e todas as suas crias deixam de sentir o que aprendem. Pagam o mesmo pelo gene. Meio ano depois contam-se os descendentes de quem continua a sentir. Se não servisse, seriam metade.
+
+| Os outros sentem | Parte que fica a quem sente o que aprendeu (erro-padrão) | Ilhas acima de 50% |
+|---|---|---|
+| Sempre zero, como quem acabou de nascer | **87,4%** (3,4) | 10 em 10 |
+| Sempre o valor médio, seja a fruta qual for | **86,8%** (3,6) | 10 em 10 |
+| Verificação: ilhas mudas, as duas metades iguais | 49,2% (1,6) | 4 em 10 |
+
+**Sim**, por mais de 10 erros-padrão. O segundo modo exclui que percam só por estranharem a falta do sinal: o que lhes falta é saber qual é a boa. Nestas provas, 33% das bananas que comeram os que sentem faziam mal, contra 53% dos outros.
+
+**Como o usam.** Ninguém lhes disse o que fazer com a opinião. Nos últimos dez anos, 35% das bananas comidas nas ilhas com a opinião certa faziam mal, contra 47% e 48% nos controlos. Não é perfeito: come-se tudo aquilo em que se tropeça, e só se sente a fruta mais próxima. No mapa veem-se montes da fruta má por comer à volta das árvores.
+
+**Faz mal à ilha? Pelo critério, sim.** Dos anos 3 a 20:
+
+| | Fruta que engana | Ilha de sempre | Diferença (erro-padrão) | Pior caso a 95% |
+|---|---|---|---|---|
+| Os três modos de vida convivem | 30,7% | 57,0% | **−26,3 pontos** (9,5), ou 2,8 erros-padrão | −44 |
+| Habitantes | 307 | 224 | +83 (33) | +23 |
+
+Há mais bichos e menos variedade de modos de vida. O tempo com caçadores (5 ou mais) desceu de 87% para 54%, e com nadadores (15 ou mais) de 89% para 57%. Os de terra, que vivem de fruta, são os que ganham. Estas partes não estavam no critério. O mal parece vir da regra, e não de se aprender: com a opinião baralhada a convivência também desceu, 32 pontos (7,8) abaixo da ilha de sempre. Mas esta conta fi-la depois de ver os números, e não a testei.
+
+**O que correu mal na afinação.** No primeiro controlo, metade dos bichos sentia a opinião ao contrário a vida toda. Parecia um sinal inútil, e afinal quem o sentia deixou mais descendentes, em três ilhas de três. Creio que é por cada um apostar a vida numa das cores: metade acerta, e os que acertam enchem a ilha. Troquei-o antes de validar por uma moeda atirada a cada refeição. Com ela a mesma prova deu 50,9% (1,9), que é o que devia dar.
+
+**O sentido que saiu.** O cérebro ficou do mesmo tamanho, por isso a opinião ocupou o lugar de outro sentido. Calei um de cada vez em seis ilhas de sempre (831 a 836, dez anos), em seis provas de meio ano contra os mesmos bichos intactos:
+
+| Sentido calado | Parte dos descendentes (erro-padrão) |
+|---|---|
+| **Acaso** | **56,0%** (2,7) |
+| Luz | 55,4% (2,4) |
+| Nenhum | 52,0% (1,8) |
+| Brilho dos outros | 51,9% (1,5) |
+| Saúde | 51,4% (2,5) |
+| Se a planta está madura | 42,8% (4,5) |
+| Se o vizinho é parente | 39,0% (6,7) |
+
+O acaso é só um número sorteado, e tirá-lo não custou nada. O brilho também servia, mas já dá lugar ao cansaço onde correr cansa, e as duas regras têm de caber na mesma ilha.
+
+O que isto **não** mostra: que aprender compense numa ilha onde a fruta não engana, porque aí não há o que aprender. A regra foi feita para dar vantagem a quem aprende, e sem a cor à vista os outros não tinham maneira de a adivinhar. O que não estava garantido era que o gene e o cérebro certo aparecessem juntos, sozinhos, e apareceram. Também não experimentei outros custos, outros ritmos de troca, nem mais de 20 anos.
+
 ## Carapaças e dentes: um adversário que responde
 
 **Não houve corrida entre os dois, e a regra quase acabou com a caça.** Um clima que muda não responde a ninguém. Um adversário responde. Dei às crias a possibilidade de nascer com carapaça, que tira força à dentada, e com dentes, que desfazem a carapaça. Os dois genes começam a 0 e custam sempre alguma coisa. As regras e o [critério](experiencias/2026-12-25-carapaca.md) ficaram escritos antes de validar, e os preços são os primeiros que experimentei. Foram dez ilhas por braço (sementes 931 a 940), 30 anos cada. No controlo os genes mudam mas não fazem nem custam nada, por isso a história é a de uma ilha sem a regra.
@@ -617,10 +685,13 @@ O que isto **não** mostra: que uma corrida destas não possa acontecer. Outros 
 ./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
 ./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
 ./dev.sh server node src/bulk.ts 911 30 peso   # semente, anos; «leve» é o controlo
+DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inverno 2 0.15 # cópia de um mundo guardado, réplica, anos, braço, estações, comida que resta; «acaso» e «nada» são os outros braços
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
 ./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
+./dev.sh server node src/learning.ts 841 20 certo 6 0.5 # semente, anos, braço, provas, anos de cada uma; «baralhado», «mudo» e «sem» são os outros braços
+./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
 ./dev.sh server node src/race-table.ts ilhas     # junta uma pasta com tudo isto e responde às perguntas
