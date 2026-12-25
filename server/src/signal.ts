@@ -65,5 +65,5 @@ function correlation(k: string): number {
   return aa && bb ? ab / Math.sqrt(aa * bb) : 0;
 }
 const round = (v: number) => Math.round(v * 1000) / 1000;
-console.log(JSON.stringify({ semente: seed, bichos: people.length, brilho: round(mean(glow)), acesos: round(glow.filter((g) => g > 0.2).length / (glow.length || 1)),
+console.log(JSON.stringify({ semente: seed, bichos: people.length, luz_media: round(mean(glow)), acesos: round(glow.filter((g) => g > 0.2).length / (glow.length || 1)),
   ...Object.fromEntries(Object.entries(share).map(([k, v]) => [k, round(mean(v))])), correlacao: Object.fromEntries([...new Set(pairs.map((p) => p[0]))].map((k) => [k, round(correlation(k))])) }));

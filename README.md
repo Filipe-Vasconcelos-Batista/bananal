@@ -89,8 +89,20 @@ O controlo mostra que o acaso, sozinho, mexe muito nos resultados mas não favor
 
 Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada por bichos grandes que comem de tudo: são menos certeiros, mas comem o suficiente para viver. A evolução dá o que chega, não o ideal. O painel Números mede isto ao vivo em cada ilha.
 
+**E o brilho, quer dizer alguma coisa?** Cada bicho pode acender uma luz no corpo e vê a do vizinho mais próximo. Não lhe dei significado: se um dia servir de sinal, foi a evolução que o inventou. Para o saber, ponho a competir pares com os mesmos genes, em que uma das equipas tem um sentido baralhado: recebe o valor que outro bicho sentiu há pouco. Continua a haver luz, mas já nada diz sobre quem está à frente. Critério fixado antes de correr, 12 ilhas com 10 anos de evolução (sementes 401 a 412), 4 provas de um ano em cada uma:
+
+| Sentido baralhado | Descendentes da equipa inteira | Diferença para o controlo (erro-padrão) |
+|---|---|---|
+| Nenhum (controlo) | 50,5% | |
+| De que lado está a comida | 95,6% | **+45,1 pontos** (2,7) |
+| Se o vizinho é da mesma espécie | 54,0% | +3,5 pontos (4,6) |
+| O brilho do vizinho | 51,1% | **+0,6 pontos** (3,1) |
+
+Ao fim de dez anos, o brilho é só luz: percebê-lo não ajuda ninguém, e também não acompanha a fome, a hora ou a companhia. A prova apanha bem um sentido que sirva, como mostra a comida, mas não vê vantagens de poucos pontos, e nada diz sobre ilhas mais velhas.
+
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
+./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
