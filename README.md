@@ -43,6 +43,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
+- **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
 - **Trazer de volta uma espécie extinta**: doze exemplares iguais aos fundadores, numa ilha que entretanto mudou.
 - **Dar uma ajuda**: largar bananas ou plantar uma bananeira.
 - **Ver os números**: habitantes, carnívoros, nadadores, espécies e bananeiras ao longo do tempo.
@@ -107,6 +108,7 @@ web/src/             interface em Vue 3 e mapa em canvas
 - **Sem biblioteca de redes neuronais.** São menos de 300 multiplicações, e um ciclo `for` chega.
 - **Vue 3.** A interface são painéis reativos à volta de um canvas. O mapa fica fora da reatividade, porque muda 12 vezes por segundo.
 - **Aspeto de autocolante de fruta.** O azul e amarelo dos autocolantes das bananas. Cada espécie tem o seu.
+- **Um rio com as filhas encostadas à mãe.** O desenho habitual põe cada espécie dentro daquela de que descende, mas isso parte a mãe em pedaços e já não se vê quantos eram. Aqui cada corrente fica inteira: as filhas nascem na margem da mãe e quem vem de fora entra pelas margens do rio. Quando a vista passa de 33 anos, mede-se sempre no primeiro dia da primavera, para as estações não parecerem mudanças.
 - **Uma crónica em vez de um registo.** Números dizem o que mudou, frases fazem-nos querer saber o resto.
 
 ## Segurança e recursos

@@ -1,8 +1,9 @@
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import type { Entry } from './chronicle.ts';
-import { DAY } from './engine/config.ts';
+import { DAY, YEAR } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
+import { strideOf, type Flow } from './river.ts';
 
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; genome: string }
 export interface StatRow { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null }
@@ -21,6 +22,7 @@ export class Store {
       CREATE INDEX IF NOT EXISTS species_peak ON species(peak);
       CREATE TABLE IF NOT EXISTS stats(tick INTEGER PRIMARY KEY, pop INTEGER, species INTEGER, carn INTEGER, swim INTEGER, food INTEGER, trees INTEGER, gen INTEGER);
       CREATE TABLE IF NOT EXISTS film(tick INTEGER PRIMARY KEY, body BLOB);
+      CREATE TABLE IF NOT EXISTS river(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
     // Ilhas criadas antes desta medida ganham a coluna, vazia no passado.
@@ -33,6 +35,7 @@ export class Store {
     this.db.prepare('DELETE FROM entries WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM stats WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM film WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
     this.db.prepare('UPDATE species SET died = NULL WHERE died > ?').run(tick);
     if (!row) return null;
@@ -100,6 +103,22 @@ export class Store {
     const step = Math.max(DAY, Math.ceil((b - a) / points));
     const rows = this.db.prepare('SELECT MAX(tick) tick, body FROM film GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, step) as { body: Uint8Array }[];
     return Buffer.concat(rows.map((r) => r.body));
+  }
+  private riverCount = 0;
+  flow(tick: number, flows: Flow[]): void {
+    this.db.prepare('INSERT OR REPLACE INTO river VALUES(?, ?)').run(tick, JSON.stringify(flows));
+    // Ao fim de 100 anos fica uma medida por ano, ao fim de 1000 uma de três em três: sempre no mesmo dia do ano, para as estações não enganarem. A primeira nunca se apaga: diz desde quando se conta.
+    if (++this.riverCount % 200 === 0) for (const [age, keep] of [[1200, 12], [12000, 36]] as const) {
+      this.db.prepare('DELETE FROM river WHERE tick < ? AND CAST(tick / ? AS INTEGER) % ? != 0 AND tick > (SELECT MIN(tick) FROM river)').run(tick - age * DAY, DAY, keep);
+    }
+  }
+  /** As medidas desde `from`, em cerca de `points` no máximo: todos os dias, ou só primeiros dias de ano, com o mais recente incluído. */
+  river(from: number, points: number): { since: number | null; rows: { tick: number; flows: Flow[] }[] } {
+    const { a, b } = this.db.prepare('SELECT MIN(tick) a, MAX(tick) b FROM river').get() as { a: number | null; b: number };
+    if (a === null) return { since: null, rows: [] };
+    const start = Math.max(a, from), stride = strideOf(b - start, points), phase = stride > DAY ? YEAR : DAY;
+    const rows = this.db.prepare('SELECT MIN(tick) tick, body FROM river WHERE tick >= ? AND tick % ? = 0 GROUP BY CAST(tick / ? AS INTEGER) UNION SELECT tick, body FROM river WHERE tick = (SELECT MAX(tick) FROM river WHERE tick % ? = 0) ORDER BY tick').all(start, phase, stride, phase) as { tick: number; body: string }[];
+    return { since: a, rows: rows.map((r) => ({ tick: r.tick, flows: JSON.parse(r.body) as Flow[] })) };
   }
   between(from: number, to: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE tick >= ? AND tick < ? ORDER BY id LIMIT 5000').all(from, to) as never;
