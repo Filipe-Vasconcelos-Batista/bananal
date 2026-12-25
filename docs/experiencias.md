@@ -312,6 +312,21 @@ Aconteceu em 8 ilhas de 10. Isto mostra que a regra que escrevi tem tempo de atu
 
 O que isto **não** mostra: que os tipos nunca apareçam. A temperatura muda aos poucos de uma ponta à outra e por isso há sempre lugar para árvores do meio. Com uma fronteira mais brusca, ou mais tempo, podia ser diferente.
 
+## Um norte chuvoso e um sul seco mudam a ilha?
+
+**Muda as árvores, sim. Os bichos, não sei.** A norte há muita fruta, a sul pouca e em aguaceiros, e lá as raízes fundas rendem mais. Dez ilhas, 20 anos, cada uma com e sem a regra ([critério](experiencias/2026-12-25-chuva.md)).
+
+| Terço sul menos terço norte | Com chuva desigual | Sem ela | Diferença (erro-padrão) |
+|---|---|---|---|
+| Raiz das árvores | +0,166 | 0,000 | **+0,166** (0,042) |
+| Parte da diferença genética dos bichos que vem do lado | 8,9% | 11,6% | −2,8 pontos (2,8) |
+
+**As árvores do sul enterram mais as raízes.** A diferença está a 3,9 erros-padrão, e vai nesse sentido em nove das dez ilhas. A vantagem da raiz no seco fui eu que a pus na regra; o que se vê aqui é que a evolução a encontra em 20 anos, apesar de os frutos viajarem e misturarem as famílias.
+
+**Os bichos de terra não se separam que se veja.** Só nove pares contam: na ilha 825, com chuva desigual, nunca houve oito bichos de terra em cada ponta ao mesmo tempo.
+
+**Uma coisa que não procurava.** Com chuva desigual vivem menos bichos: 152 em vez de 191. No sul os de terra são metade, 14 em vez de 28, e no norte ficam quase na mesma, 21 e 18. A abundância de um lado parece não pagar a falta do outro. Não era uma pergunta desta experiência, por isso é só uma pista.
+
 ## O mar que sobe e desce faz espécies novas?
 
 **Não sei, e se faz alguma coisa parece ser o contrário.** A parede da segunda experiência foi desenhada por mim, e a natureza faz as suas com o mar. Aqui ele sobe durante anos, parte a ilha em dois pedaços grandes e volta a descer, num ciclo de 40 anos. Foram dez ilhas por braço (sementes 571 a 580), 43 anos cada, comparadas semente a semente no mesmo terreno. As dez partiram-se, entre os anos 9 e 14, e voltaram a juntar-se 13 a 22 anos depois. As regras e o [critério](experiencias/2026-12-25-mar.md) ficaram escritos antes de validar.
@@ -372,6 +387,7 @@ O que isto **não** mostra: que o mar não faça espécies. Dez ilhas só deixam
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
+./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
