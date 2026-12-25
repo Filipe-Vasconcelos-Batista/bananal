@@ -1,7 +1,8 @@
 import { bunches, crownSize, fruitSize, leafColors } from './grove';
 import { drawCritter, drawFood, bodyColor, scaleColor } from './draw';
 import { Effects } from './effects';
-import { live, type Critter, type Frame, type Hello } from './net';
+import { live, state, type Critter, type Frame, type Hello } from './net';
+import { Coast, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -28,6 +29,8 @@ export class IslandMap {
   pilot: ((now: number, at: (c: Critter) => { x: number; y: number }) => void) | null = null;
   private g: CanvasRenderingContext2D;
   private lands: (HTMLCanvasElement | undefined)[] = [];
+  private coast = new Coast<HTMLCanvasElement>();
+  private shown: HTMLCanvasElement | null = null;
   season = 0;
   private palm: HTMLCanvasElement;
   private crowns: (HTMLCanvasElement | undefined)[] = [];
@@ -75,7 +78,7 @@ export class IslandMap {
   paintWhole(g: CanvasRenderingContext2D, x: number, y: number, width: number): void {
     const { w, h } = this.hello, s = width / w;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-    g.drawImage(this.lands[this.season] ??= this.paintLand(this.season), 0, 0, w, h);
+    g.drawImage(this.ground(), 0, 0, w, h);
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54;
@@ -84,18 +87,26 @@ export class IslandMap {
     }
     g.restore();
   }
-  private paintLand(season: number): HTMLCanvasElement {
+  /** O chão desta estação. Com o mar a mexer-se, pinta-se a costa nova aos bocados. */
+  private ground(): HTMLCanvasElement {
+    const { sea: first, tide } = this.hello, season = this.season;
+    if (first === null || !tide) return this.lands[season] ??= finish(this.paintLand(season));
+    const sea = this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
+    return this.coast.at(`${season} ${sea}`, () => this.paintLand(season, sea));
+  }
+  private *paintLand(season: number, sea0 = SEA): Painting<HTMLCanvasElement> {
     const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1.5;
+    const up = sea0 - SEA, surf = this.hello.tide || !this.fx.surf.length ? yield* this.fx.traceSurf(up) : this.fx.surf;
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
-    const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height);
+    const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height); yield;
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
     const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE);
     const sample = (a: Uint8Array, x: number, y: number) => {
       const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
       return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
     };
-    for (let y = 0, o = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++, o += 4) {
-      const v = sample(e, x * S, y * S);
+    for (let y = 0, o = 0; y < cv.height; y++, yield) for (let x = 0; x < cv.width; x++, o += 4) {
+      const v = sample(e, x * S, y * S) - up;
       // Manchas lisas, como numa impressão a poucas tintas
       const band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6)), wet = v <= 0.36;
       let c = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
@@ -106,7 +117,9 @@ export class IslandMap {
       }
       img.data[o] = c[0]!; img.data[o + 1] = c[1]!; img.data[o + 2] = c[2]!; img.data[o + 3] = 255;
     }
-    g.putImageData(img, 0, 0);
+    // Passar tudo de uma vez para a tela demora: vai às tiras.
+    for (let y = 0; y < cv.height; y += 100, yield) g.putImageData(img, 0, 0, 0, y, cv.width, 100);
+    this.fx.surf = surf;
     return cv;
   }
   /** Os quatro genes da árvore que está em `live.trees[i]`, entre 0 e 1, ou nada se a ilha não tem flora. */
@@ -149,8 +162,10 @@ export class IslandMap {
     const z = this.zoom * d;
     g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
     g.imageSmoothingEnabled = true;
-    const land = this.lands[this.season] ??= this.paintLand(this.season);
-    g.drawImage(this.film ? land : this.fx.land(land, this.season), 0, 0, hello.w, hello.h);
+    const land = this.ground();
+    // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
+    if (!this.coast.busy || !this.shown || this.film) this.shown = this.film ? land : this.fx.land(land, this.season);
+    g.drawImage(this.shown, 0, 0, hello.w, hello.h);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 

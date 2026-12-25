@@ -3,6 +3,7 @@ import { nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { Camera, inside, type Pose } from '../camera';
 import { Director, type Caption, type Scene, type Shot } from '../director';
 import type { IslandMap } from '../map';
+import { SEA } from '../tide';
 import { api, bicho, follow, live, state, type Critter } from '../net';
 const props = defineProps<{ map: IslandMap }>(), emit = defineEmits<{ close: [] }>();
 const caption = shallowRef<Caption | null>(null), shut = ref(false), hint = ref(true), shot = ref(0);
@@ -10,7 +11,7 @@ const map = props.map, hello = state.hello!, still = matchMedia('(prefers-reduce
 // Tudo o que é preciso para voltar exatamente onde se estava.
 const before = { x: map.x, y: map.y, zoom: map.zoom, ring: map.followId, vision: map.vision, highlight: map.highlight, tint: map.tint, id: state.followId, lost: state.lost, bicho: bicho.value, focus: document.querySelector<HTMLElement>('button:focus-visible') };
 const heights = Uint8Array.from(atob(hello.elevation), (c) => c.charCodeAt(0));
-const wet = (x: number, y: number) => heights[Math.min(hello.th - 1, Math.floor(y / hello.tile)) * hello.tw + Math.min(hello.tw - 1, Math.floor(x / hello.tile))]! <= 0.36 * 255;
+const wet = (x: number, y: number) => heights[Math.min(hello.th - 1, Math.floor(y / hello.tile)) * hello.tw + Math.min(hello.tw - 1, Math.floor(x / hello.tile))]! <= (state.status?.sea ?? SEA) * 255;
 
 const camera = new Camera({ x: map.x, y: map.y, zoom: map.zoom });
 let notables: Scene['notables'] = null, asked = -1e9, stepped = 0, online = true, swap = 0, swapped = 0, seen = { x: 0, y: 0 }, closed = false, full = false, timer = 0, lock: WakeLockSentinel | null = null;
