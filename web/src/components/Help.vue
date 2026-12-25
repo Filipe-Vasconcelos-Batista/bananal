@@ -1,0 +1,26 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import { drawCritter, drawFood } from '../draw';
+import type { Look } from '../net';
+const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>();
+const food = (kind: number, ripe = 1) => (g: CanvasRenderingContext2D) => { g.scale(2, 2); drawFood(g, kind, 0, kind === 1 ? 0 : 1, ripe); };
+const body = (o: Partial<Look>, bite = false) => (g: CanvasRenderingContext2D) => drawCritter(g, { hue: 0.08, size: 0.5, diet: 0, aqua: 0, pattern: 0, ...o }, 11, 0.6, bite);
+const SIGNS: [string, string, (g: CanvasRenderingContext2D) => void, string][] = [
+  ['Banana verde', 'Alimenta pouco.', food(1, 0.2), '#86bb58'], ['Banana madura', 'A melhor refeição da ilha.', food(1, 1), '#86bb58'], ['Banana passada', 'Ainda serve, e pode dar uma bananeira.', food(1, 1.9), '#86bb58'],
+  ['Alga', 'Rende mais a quem sabe nadar.', food(2), '#5cb8cf'], ['Carne', 'O que resta de um bicho que morreu.', food(3), '#86bb58'],
+  ['Com patas', 'Vive em terra.', body({}), '#86bb58'], ['Com cauda em leque', 'Bom nadador.', body({ aqua: 0.9, hue: 0.5 }), '#5cb8cf'], ['Com focinho pontiagudo', 'Gosta de carne. De boca aberta, está a morder.', body({ diet: 0.8, hue: 0.98 }, true), '#86bb58'],
+];
+const paint = (el: unknown, i: number) => { const c = el as HTMLCanvasElement | null; if (!c || c.width === 112) return; c.width = 112; c.height = 88; const g = c.getContext('2d')!, s = SIGNS[i]!; g.scale(2, 2); g.fillStyle = s[3]; g.fillRect(0, 0, 56, 44); g.translate(28, 22); s[2](g); };
+onMounted(() => box.value!.showModal());
+</script>
+<template>
+  <dialog ref="box" class="help" aria-labelledby="ajuda" @close="emit('close')" @click.self="box!.close()">
+    <h2 id="ajuda">Como ler a ilha</h2>
+    <p>Cada bicho decide sozinho, com um cérebro que herdou. Ninguém os ensina: quem come vive, quem vive tem crias, e as crias saem parecidas com quem as gerou.</p>
+    <ul><li v-for="(s, i) in SIGNS" :key="s[0]"><canvas :ref="(el) => paint(el, i)" aria-hidden="true" /><span><b>{{ s[0] }}</b>{{ s[1] }}</span></li></ul>
+    <p>De noite veem menos, e alguns brilham. Um bicho desbotado tem fome. Um ano dura {{ (14400 / 30 / 4 / 60).toFixed(0) }} minutos a 4×.</p>
+    <p><b>Para começar:</b> abre Bicho, escolhe um dos notáveis, segue-o e dá-lhe um nome. Passa a entrar na crónica.</p>
+    <p><b>Teclas:</b> espaço pausa, Esc deixa de seguir.</p>
+    <button class="solid" @click="box!.close()">Percebi</button>
+  </dialog>
+</template>

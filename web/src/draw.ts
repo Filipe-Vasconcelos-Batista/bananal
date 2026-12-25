@@ -2,6 +2,15 @@ import type { Look } from './net';
 
 export const bodyColor = (hue: number, light = 58): string => `hsl(${Math.round(hue * 360)} 72% ${light}%)`;
 
+/** Alimento centrado em (x, y): 1 banana, 2 alga, 3 carne. `ripe` vai de 0 (verde) a 2 (podre). */
+export function drawFood(g: CanvasRenderingContext2D, kind: number, x: number, y: number, ripe = 1): void {
+  if (kind === 1) {
+    g.strokeStyle = ripe < 0.55 ? '#d3e84f' : ripe < 1.55 ? '#ffd21c' : '#8a5a22'; g.lineWidth = 3.4; g.lineCap = 'round';
+    g.beginPath(); g.arc(x, y - 3, 5, 0.35, 2.5); g.stroke();
+  } else if (kind === 2) { g.fillStyle = '#0d5a52'; g.beginPath(); g.ellipse(x, y, 1.8, 4.6, 0.5, 0, 7); g.ellipse(x + 3, y, 1.6, 3.8, -0.5, 0, 7); g.fill(); }
+  else { g.fillStyle = '#c9403a'; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.fillStyle = '#ffe9df'; g.beginPath(); g.arc(x - 0.8, y - 0.8, 1.4, 0, 7); g.fill(); }
+}
+
 /** Escala de uma só cor, clara para pouco e escura para muito; lê-se bem sobre o verde e o azul do mapa. */
 const LOW = [255, 246, 214], HIGH = [140, 8, 48];
 export const scaleColor = (v: number): string => `rgb(${LOW.map((a, i) => Math.round(a + (HIGH[i]! - a) * Math.max(0, Math.min(1, v)))).join(' ')})`;

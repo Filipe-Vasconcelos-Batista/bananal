@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import BichoView from './components/BichoView.vue';
 import Charts from './components/Charts.vue';
 import Chronicle from './components/Chronicle.vue';
+import Help from './components/Help.vue';
 import Islands from './components/Islands.vue';
 import Film from './components/Film.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
@@ -19,11 +20,14 @@ const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanva
 const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'] } as const;
 const tint = ref<keyof typeof TINTS>('natural');
 watch(tint, (t) => { if (map) map.tint = t; });
-const film = ref(false), choosing = ref(false), sounding = ref(false);
+const film = ref(false), choosing = ref(false), helping = ref(false), sounding = ref(false);
 let sound: IslandSound | null = null;
 let map: IslandMap | null = null, ro: ResizeObserver | null = null, resume = 4;
 
-onMounted(() => { connect(); addEventListener('keydown', keys); });
+onMounted(() => {
+  // Só se abre sozinha na primeira visita.
+  try { if (!localStorage.getItem('bananal-visto')) { helping.value = true; localStorage.setItem('bananal-visto', '1'); } } catch { /* sem armazenamento, sem ajuda automática */ }
+  connect(); addEventListener('keydown', keys); });
 onUnmounted(() => { sound?.stop(); map?.destroy(); ro?.disconnect(); removeEventListener('keydown', keys); });
 watch(() => state.hello, (h) => {
   if (!h || !canvas.value || map) return;
@@ -85,8 +89,9 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
       <div v-else class="controls">
         <div class="group" role="group" aria-label="Velocidade"><button v-for="v in state.hello?.speeds" :key="v" :aria-pressed="speed === v" @click="setSpeed(v)">{{ v ? `${v}×` : 'Pausa' }}</button></div>
         <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
-        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a></div>
+        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><button @click="helping = true">Ajuda</button></div>
       </div>
+      <Help v-if="helping" @close="helping = false" />
       <Islands v-if="choosing" @close="choosing = false" />
     </main>
     <aside>

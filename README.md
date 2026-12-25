@@ -45,7 +45,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vi
 
 Uma vez por ano, a meio do inverno, é Natal na ilha: o bicho com mais fome acorda rodeado de bananas maduras. De 24 de dezembro aos Reis, as bananeiras têm luzes e os bichos batizados usam gorro.
 
-Teclas: espaço pausa, `Esc` deixa de seguir.
+A ajuda dentro da página explica os símbolos do mapa. Teclas: espaço pausa, `Esc` deixa de seguir.
 
 ## Isto evolui mesmo?
 

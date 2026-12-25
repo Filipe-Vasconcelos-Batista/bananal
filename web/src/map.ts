@@ -1,4 +1,4 @@
-import { drawCritter, bodyColor, scaleColor } from './draw';
+import { drawCritter, drawFood, bodyColor, scaleColor } from './draw';
 import { live, type Critter, type Frame, type Hello } from './net';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -124,11 +124,7 @@ export class IslandMap {
     for (let i = 0; i < cur.nf; i++) {
       const x = cur.food[i * 4]!, y = cur.food[i * 4 + 1]!, kind = cur.food[i * 4 + 2]!, ripe = cur.food[i * 4 + 3]!;
       if (!seen(x, y)) continue;
-      if (kind === 1) {
-        g.strokeStyle = ripe < 0.55 ? '#d3e84f' : ripe < 1.55 ? '#ffd21c' : '#8a5a22'; g.lineWidth = 3.4; g.lineCap = 'round';
-        g.beginPath(); g.arc(x, y - 3, 5, 0.35, 2.5); g.stroke();
-      } else if (kind === 2) { g.fillStyle = '#0d5a52'; g.beginPath(); g.ellipse(x, y, 1.8, 4.6, 0.5, 0, 7); g.ellipse(x + 3, y, 1.6, 3.8, -0.5, 0, 7); g.fill(); }
-      else { g.fillStyle = '#c9403a'; g.beginPath(); g.arc(x, y, 3.6, 0, 7); g.fill(); g.fillStyle = '#ffe9df'; g.beginPath(); g.arc(x - 0.8, y - 0.8, 1.4, 0, 7); g.fill(); }
+      drawFood(g, kind, x, y, ripe);
     }
     // Bichos
     const simple = z < 0.9;
