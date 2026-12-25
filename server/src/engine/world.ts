@@ -18,6 +18,7 @@ import {
 import { DAILY, isleAt, islesOf, voyage, type Isle } from './isles.ts';
 import { dawn, driftAt, heatAt } from './eras.ts';
 import { rainAt } from './rain.ts';
+import { burden, nimble } from './weight.ts';
 import { Rng } from './rng.ts';
 import { breathe, gaitOf, MIDDLE, paceOf, type Gait } from './stamina.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
@@ -78,7 +79,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true;
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true;
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'wind'> & { genome: string; out: number[]; wind?: number })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[] };
@@ -143,6 +144,8 @@ export class World {
   fixedSteps: [body?: number | undefined, brain?: number | undefined] = [];
   /** O desvio da era em que se está. Só depende do instante: não se guarda. */
   private drift = 0;
+  /** Se um corpo grande paga o seu peso. Escolhe-se quando a ilha nasce, antes de haver bichos, e guarda-se com ela. */
+  weight = false;
   /** Quanto o norte é mais chuvoso do que o sul, ou 0 se chove por igual. Escolhe-se quando a ilha nasce e guarda-se com ela. */
   rain = 0;
   /** O mar que sobe e desce, ou null se está parado. Escolhe-se quando a ilha nasce, porque decide o terreno, e guarda-se com ela. */
@@ -336,13 +339,13 @@ export class World {
     const g = c.genome, s = g[G.size]!;
     c.r = 4 + 10 * s;
     c.emax = 60 + 190 * s;
-    c.vmax = (0.7 + 2.3 * g[G.speed]!) * (0.9 + 0.2 * s);
+    c.vmax = (0.7 + 2.3 * g[G.speed]!) * (this.weight ? nimble(s) : 0.9 + 0.2 * s);
     c.range = 40 + 180 * g[G.vision]!;
     const half = 0.5 + 2.4 * g[G.fov]!;
     c.cosFov = Math.cos(half);
     c.life = YEAR * (1.1 + 0.7 * s);
     // Um corpo grande e bons olhos pagam-se todos os dias.
-    c.upkeep = 0.021 + 0.022 * s + 0.012 * g[G.speed]! + 0.014 * g[G.vision]! * (0.4 + g[G.fov]!);
+    c.upkeep = (this.weight ? burden(s) : 0.021 + 0.022 * s) + 0.012 * g[G.speed]! + 0.014 * g[G.vision]! * (0.4 + g[G.fov]!);
     // Quem vive de caçar passa muito tempo à espera, e gasta menos parado.
     c.upkeep *= 1 - 0.4 * g[G.diet]!;
     c.gait = gaitOf(this.breathEven ? MIDDLE : g[G.breath]!);
@@ -858,7 +861,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, wind, ...rest }) =>
         ({ ...rest, ...(this.breath && { wind }), genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -876,7 +879,7 @@ export class World {
     w.flora = !!s.flora;
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
-    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.drift = driftAt(s.climate?.eras, s.tick);
+    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.weight = !!s.weight; w.drift = driftAt(s.climate?.eras, s.tick);
     w.breath = w.breathMutates = !!s.breath;
     if (w.tide) { w.sea = seaAt(w.tide, w.tick); Object.assign(w.terrain, shore(w.terrain.elevation, w.sea)); }
     for (const x of s.creatures) {

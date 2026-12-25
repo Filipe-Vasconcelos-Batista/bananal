@@ -113,6 +113,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
 | Porque é que as ilhas velhas param de inventar? | Travam a própria evolução. As crias mudam cada vez menos, e quando soltei o travão numa delas voltou a descer nos cinco futuros |
 | E num mundo que muda, a ilha não trava? | Não sei. Com eras quentes e geladas as crias foram mudando menos, tal como sem elas |
+| Quem trava a ilha, o corpo ou o cérebro? | O cérebro, sozinho, chega para a travar. No corpo, sozinho, não o vi, mas não posso dizer que não trave |
 | Porque é que quem chega de jangada não fica? | São caçados, e comem-se uns aos outros. Sem caçadores ficam 7 chegadas em 10, em vez de 1 |
 | Cuidar das crias evolui sem ninguém pedir? | Não se viu. Em 30 anos, em 45 ilhas, o gene não subiu mais do que ao acaso |
 | Alguém vive do que os outros deixam? | Alguns. Entre 5% e 19% dos caçadores comem sobretudo carne que não mataram |

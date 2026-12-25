@@ -254,6 +254,22 @@ O gene desceu nas duas, e a diferença, se existir, vai ao contrário do que eu 
 
 Isto não explica porque é que as ilhas travam. Só tira força à minha explicação, pelo menos para eras como estas. O mesmo gene governa o corpo e o cérebro, e uma ideia que fica por testar é ser o cérebro a puxá-lo para baixo: o clima pede corpos novos, mas uma cria com o cérebro trocado deixa de saber comer.
 
+## Quem trava a ilha, o corpo ou o cérebro?
+
+**O cérebro, sozinho, chega para a travar. Que o corpo não trave, não sei.** Um só gene diz quanto mudam as crias no corpo e no cérebro. Separei-os: em duas ilhas velhas pus o gene a 0,5 em todos e deixei-o mandar só no corpo, só no cérebro ou em nada. O resto mudava sempre como se ele valesse 0,5. Cinco futuros de 25 anos para cada caso ([critério](experiencias/2026-12-25-cerebro.md)).
+
+| Gene ao fim de 25 anos (erro-padrão) | natal-2026 | dois-mundos |
+|---|---|---|
+| Só manda no cérebro | **0,19** (0,05) | **0,24** (0,05) |
+| Só manda no corpo | 0,48 (0,04) | 0,39 (0,08) |
+| Não manda em nada | 0,47 (0,03) | 0,49 (0,02) |
+
+**Cada parte, sozinha, trava?** O cérebro sim, nas duas ilhas, a 5,1 e 4,3 erros-padrão do acaso. O corpo não se viu que travasse em nenhuma.
+
+**É o cérebro mais do que o corpo?** Pelo critério, não sei. Tinha de se ver nas duas ilhas: na natal-2026 a diferença está a 4,4 erros-padrão, mas na dois-mundos só a 1,5.
+
+Faz sentido com o resto. Os bichos destas ilhas quase nunca falham a comida que veem, e uma cria com o cérebro trocado tem muito a perder. Se for assim, o corpo muda pouco por ir preso ao mesmo gene. Na vida real também não há um botão único para tudo: há partes do ADN que mudam mais do que outras. Dar um gene a cada parte fica para uma próxima regra.
+
 ## Porque é que quem chega de jangada não fica?
 
 Entre os anos 119 e 123 da ilha viva, o mar trouxe quatro jangadas com bichos de terra, e nenhuma pegou. Suspeitei dos caçadores. Numa cópia da ilha do ano 133 repeti a chegada dez vezes, com sorte diferente, em dois mundos: tal como estava, e sem os caçadores desse dia. Nos dois tirei antes os poucos bichos de terra que lá viviam, para só contar os que chegam. Critério fixado antes: descendentes vivos ao fim de um ano, com mais de 2,3 erros-padrão entre os dois mundos, e a maior parte das mortes por dentada.
@@ -478,7 +494,7 @@ O que isto **não** mostra: que a chita e o caçador por exaustão não possam a
 ./dev.sh server node src/grove.ts 511 20 normal # semente, anos; «secas», «acaso» e «sem» são os outros braços
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
-./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo
+./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
 ./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
 ./dev.sh server node src/sea.ts 571 43 vivo    # semente, anos; «parado» e «barcas» são os outros braços
