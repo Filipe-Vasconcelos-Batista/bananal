@@ -254,7 +254,7 @@ const timer = setInterval(() => {
     store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), polpa, casca, raiz, ...sidesOf(world),
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, ...sidesOf(world),
     });
   }
   loops++;

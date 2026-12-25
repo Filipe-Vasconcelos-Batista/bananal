@@ -16,7 +16,7 @@ export interface Bicho {
   ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
-export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; polpa: number | null; casca: number | null; raiz: number | null;
+export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** gene da mutação, em média */ muta: number | null; polpa: number | null; casca: number | null; raiz: number | null;
   /** nas ilhas com clima ou com mar; vazias se não os têm, ou se faltavam bichos ou árvores para medir */ lados: number | null; pedacos: number | null; tamOeste: number | null; tamLeste: number | null; climaOeste: number | null; climaLeste: number | null }
 export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number; /** gene do fôlego, e o que lhe resta */ breath: number; wind: number }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; food: Float32Array; nf: number; /** com flora, polpa de cada banana: 1 a 63, ou 0 se não for banana */ pulp?: Uint8Array }

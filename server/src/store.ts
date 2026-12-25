@@ -7,11 +7,11 @@ import { strideOf, type Flow } from './river.ts';
 import type { Sides } from './sides.ts';
 
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; genome: string }
-export interface StatRow extends Sides { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null }
+export interface StatRow extends Sides { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** gene da mutação, em média, em centésimos */ muta: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null }
 
 export const STAT_EVERY = DAY / 2;
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */

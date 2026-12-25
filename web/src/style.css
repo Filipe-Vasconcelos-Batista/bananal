@@ -14,7 +14,7 @@ main { position: relative; overflow: hidden; } .map { width: 100%; height: 100%;
 .group { display: flex; background: var(--white); border-radius: 8px; padding: 4px; pointer-events: auto; } .group button { padding: 8px 13px; border-radius: 5px; font-weight: 600; white-space: nowrap; }
 .group button:hover { background: var(--pale); } .group button[aria-pressed=true] { background: var(--blue); color: var(--white); }
 aside { background: var(--yellow); display: flex; flex-direction: column; min-height: 0; }
-.tally { display: flex; justify-content: space-between; padding: 18px 24px 12px; } .tally b { font: 400 1.5rem/1 'Bowlby One', sans-serif; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.tally { display: flex; justify-content: space-between; gap: 10px; padding: 18px 24px 12px; font-size: .9375rem; white-space: nowrap; } .tally b { font: 400 1.35rem/1 'Bowlby One', sans-serif; margin-right: 4px; font-variant-numeric: tabular-nums; }
 aside nav { display: flex; padding: 0 16px; border-bottom: 2px solid var(--ink); } aside nav button { flex: 1; padding: 10px 4px; font-weight: 600; border-radius: 6px 6px 0 0; } aside nav button:hover { background: var(--pale); } aside nav button[aria-selected=true] { background: var(--ink); color: var(--white); }
 .body { overflow-y: auto; padding: 20px 24px 40px; flex: 1; scrollbar-color: var(--ink) transparent; } .quiet { color: var(--soft); }
 h2 { font-size: 1.2rem; line-height: 1.2; margin: 28px 0 4px; } h3 { font-size: 1.1rem; line-height: 1.25; } em { font-style: normal; font-weight: 700; }
