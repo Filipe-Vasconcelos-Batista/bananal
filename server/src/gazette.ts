@@ -245,7 +245,7 @@ function forecast(entries: Entry[]): string {
   if (dry.length) out.push(`${cap(words(dry.length, true))} ${dry.length === 1 ? 'seca' : 'secas'}: ${short(dry)}.`);
   if (cold.length) out.push(`${cold.length === 1 ? 'Um inverno rigoroso, no ano' : `${cap(words(cold.length))} invernos rigorosos, nos anos`} ${join(cold)}.`);
   if (rich.length) out.push(`${rich.length === 1 ? 'Uma estação de fartura, no ano' : `${cap(words(rich.length, true))} estações de fartura, ${new Set(rich).size > 1 ? 'nos anos' : 'todas no ano'}`} ${join([...new Set(rich)])}.`);
-  if (plague.length) out.push(`Praga nas bananeiras no ano ${join(plague)}.`);
+  if (plague.length) out.push(`Praga nas bananeiras ${inYears(plague.map(Number))}.`);
   if (!dry.length && !cold.length) out.push(dry.length + rich.length + plague.length ? 'Nem secas nem invernos rigorosos.' : 'Dez anos de tempo normal, sem secas nem invernos rigorosos.');
   return out.join(' ');
 }

@@ -78,6 +78,11 @@ test('jangadas: só se diz que não ficaram quando foi preciso vir outra', () =>
   assert.equal(many.head.kind, 'jangada'); assert.match(many.head.lead, /Quatro jangadas.+Com as primeiras três não ficaram; da última ainda é cedo/);
   assert.match(all(one), /Os nadadores voltaram de jangada/);
 });
+test('pragas em dois anos dizem-se no plural', () => {
+  const s = new Store(':memory:'); named(s, 1, 0, 5, null);
+  for (const y of [3, 7]) s.add({ tick: y * YEAR - 1, type: 'clima', title: 'Praga nas bananeiras', text: 'x', weight: 3, ref: null });
+  assert.match(gazette(s, after(10), 1).edition!.weather, /Praga nas bananeiras nos anos 3 e 7\./);
+});
 test('o que se lê na crónica acompanha o que o cronista escreve', () => {
   for (let y = 1; y <= 6; y++) { const t = narrate({ tick: y * YEAR, type: 'ano', data: { ano: y, total: 181, nasceram: 9, fome: 5, velhice: 3, predacao: 1, dominante: 'Zebunax natalis', dominantes: 57, especies: 3, arvores: 60 } })!.text; assert.deepEqual(leaderIn(t), { name: 'Zebunax natalis', count: 57 }); assert.equal(totalIn(t), 181); }
   assert.equal(raftIn(narrate({ tick: DAY, type: 'jangada', data: { id: 1, modo: 'terrestres' } })!.text), 'terrestres');
