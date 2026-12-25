@@ -17,7 +17,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;

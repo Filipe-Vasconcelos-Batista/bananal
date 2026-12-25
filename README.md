@@ -21,6 +21,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `ILHA` | `natal-2026` | Nome da ilha, que é também a semente. Cada nome é um mundo diferente com a sua própria história |
 | `VELOCIDADE` | `4` | Velocidade ao arrancar: `0`, `1`, `4`, `16` ou `64` |
 | `PORTA` | `8765` | Porta local |
+| `PARASITAS` | `0` | `1` liga os parasitas, uma experiência que mexe no equilíbrio (ver abaixo) |
 
 Também podes criar e trocar de ilha na página, no botão **Ilhas**. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
@@ -89,7 +90,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 
 ```sh
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
-./dev.sh server node src/balance.ts 31 10     # semente, anos
+./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ```
 
@@ -106,6 +107,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **A ilha.** Quatro estações, dia e noite. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
 **O equilíbrio.** Caçadores, nadadores e terrestres têm de caber todos, e isso não se consegue a olho. Três regras ajudam: morde melhor quem está no seu meio, por isso a água é um refúgio; os caçadores gastam menos enquanto esperam; e, se um modo de vida desaparece durante um ano, uma jangada pode trazer alguns de volta. As duas primeiras foram escolhidas comparando variantes e confirmadas em 16 sementes nunca usadas na escolha: os três grupos convivem **51% do tempo, contra 26%** sem elas. Duas variantes que pareciam boas nas primeiras sementes falharam em sementes novas e ficaram de fora. Nem todas as ilhas são equilibradas: em algumas, um dos grupos perde sempre.
+
+**Os parasitas** (desligados por omissão). De vez em quando nasce um parasita que só ataca um modo de vida e só quem tem cor parecida com a sua chave. Passa por contacto, rouba energia durante um dia e deixa meio ano de defesa contra chaves parecidas; em cada contágio a chave pode mudar um pouco. Ser igual aos outros torna-se perigoso e ser raro compensa, a corrida da Rainha Vermelha. Funciona, e a crónica conta cada epidemia, mas **falhou a validação** que fixei antes de olhar: em 16 sementes novas (61 a 76, 10 anos) a convivência passou de 58% para 49%, quando o limite era perder 5 pontos, e as espécies de 7,4 para 6,8. A população (247 e 267) e a variedade de cores (5,7 e 5,8) não desceram. O acaso pesa muito entre ilhas, com um erro-padrão de 9 pontos na convivência, por isso isto não prova que façam mal, mas também não mostra que façam bem. Por isso só existem se os ligares, e as medições deste documento foram feitas sem eles.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

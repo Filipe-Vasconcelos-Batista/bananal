@@ -35,7 +35,7 @@ export function narrate(e: WorldEvent): Entry | null {
     // O regresso já conta esta história.
     case 'espécie': if (String(d.nome).includes(' redivivus') && !d.paiNome) return null; return entry(String(d.nome), `${d.paiNome
       ? pick(`Um ramo de ${d.paiNome} afastou-se tanto dos seus que já merece nome próprio.`, `Descendem de ${d.paiNome}, mas já não se confundem com eles.`, `Eram ${d.paiNome}. Deixaram de ser.`)
-      : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}`, 2, +d.id!);
+      : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}${d.outra ? ` Não são os mesmos que acabaram no ano ${Math.floor(+d.outra / YEAR) + 1}: só repetem o nome.` : ''}`, 2, +d.id!);
     case 'extinção': return entry(`Fim de ${d.nome}`, `${pick('Morreu o último.', 'Já não se encontra nenhum.', 'A ilha ficou sem eles.')} Duraram ${years(+d.viveu!)} e chegaram a ser ${d.pico}.`, +d.pico! > 80 ? 3 : 1, +d.id!);
     case 'clima': return d.tipo === 'seca' ? entry('Seca', `${turn('A chuva não veio.', 'O céu ficou limpo a estação inteira.', 'A terra abriu fendas.')} As bananeiras dão menos de metade da fruta.`, 2)
       : d.tipo === 'abundância' ? entry('Estação de fartura', turn('Choveu na altura certa e há fruta por todo o lado.', 'As bananeiras estão carregadas. Desta vez chega para quase todos.', 'Há mais fruta do que é costume, e nota-se.'), 1)
@@ -57,6 +57,8 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'longevo': return entry(`Vida longa de ${d.nome}`, `Morreu com ${years(+d.idade!)}, a maior idade registada. Era ${d.especie} e deixou ${plural(+d.filhos!, 'cria', 'crias')}.`, 1);
     case 'prolífico': return entry(`Descendência de ${d.nome}`, `Teve ${d.filhos} crias, mais do que qualquer outro até hoje. Era ${d.especie}.`, 1);
     case 'caçador': return entry(`${d.nome}, caçador`, `Morreu com ${d.presas} presas no currículo, um recorde da ilha. Era ${d.especie}.`, 2);
+    case 'epidemia': return entry(pick('Uma doença na ilha', 'Há bichos doentes', 'Uma epidemia'), `${d.doentes} bichos estão doentes ao mesmo tempo. É um parasita que ataca ${d.modo} de cor ${d.cor}, e os ${d.especie} são os mais atingidos. Quem é diferente escapa.`, 2);
+    case 'fim-epidemia': return entry('A epidemia acabou', `Durou ${years(+d.durou!)}. Dos ${d.infetados} ${d.modo} de cor ${d.cor} que adoeceram, ${+d.mortos! ? `${d.mortos} ${+d.mortos! === 1 ? 'morreu' : 'morreram'} de fome antes de sarar` : 'nenhum morreu de fome'}. No pior momento havia ${d.pico} doentes.`, +d.infetados! >= 200 ? 3 : 2);
     case 'batismo': return entry(`Chama-se ${d.nome}`, `Um visitante deu nome a um ${d.especie}. O cronista promete não o perder de vista.`, 2, +d.id!);
     case 'morte': return entry(`Morreu ${d.nome}`, `${d.causa === 'fome' ? 'Foi a fome.' : d.causa === 'velhice' ? 'Morreu de velhice.' : 'Foi caçado.'} Viveu ${years(+d.idade!)} e deixou ${+d.filhos! ? plural(+d.filhos!, 'cria', 'crias') : 'só o nome'}.`, 3);
     case 'dádiva': return entry('Choveram bananas', 'Caíram do céu, já quase maduras. Ninguém na ilha fez perguntas.', 1);

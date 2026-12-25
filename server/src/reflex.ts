@@ -15,5 +15,7 @@ const pct = (list: Creature[]) => `${list.filter(reaches).length} de ${list.leng
 const nursery = new World(seed, false), rng = new Rng(seed);
 for (let i = 0; i < 500; i++) nursery.spawn(randomGenome(rng), 1000, 700, null, 50);
 const w = new World(seed);
+// Sem epidemias: aqui mede-se o que o cérebro aprendeu, não a sorte com os parasitas.
+w.parasites = false;
 for (let t = 0; t < years * YEAR; t++) { w.step(); w.events.length = 0; }
 console.log(`semente ${seed}: ao acaso ${pct(nursery.creatures)}; ano ${years} ${pct(w.creatures)}`);
