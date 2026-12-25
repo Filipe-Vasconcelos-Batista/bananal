@@ -91,6 +91,23 @@ Cumpriu todos os limites, mas o do pior caso por meio ponto. E se o cuidado se e
 
 O que isto **não** mostra: que cuidar nunca compense. Uma vantagem ou um custo pequenos passavam despercebidos, só experimentei uma maneira de cuidar, e os bichos não têm nenhum sentido que lhes diga que uma cria é sua, por isso não podem aprender a ficar por perto. Também nada diz sobre ilhas com mais de 30 anos.
 
+## Se reconhecerem a família, poupam-na?
+
+Não vi que o aprendessem. Os bichos já sentem se o vizinho é da mesma espécie. Aqui o mesmo sentido passa a valer 1 para mãe, cria e irmãos, e 0,5 para o resto da espécie. No controlo falso o 1 acende-se com frequência parecida (38% dos encontros, contra 45%), mas para desconhecidos sorteados. Dez ilhas (sementes 531 a 540), 20 anos, com o gene do cuidado ligado nas três versões e o critério escrito antes. No fim pergunta-se a cada bicho, no mesmo encontro, se morde o vizinho quando ele é «da espécie» e quando é «da família», sem mudar mais nada:
+
+| | Família | Sinal falso | Como hoje |
+|---|---|---|---|
+| Mudança na parte dos que mordem, por o vizinho ser família | +0,9 pontos | −2,1 pontos | |
+| Gene do cuidado, nos dois últimos anos | 0,17 | 0,16 | 0,18 |
+| Tempo em que os três modos de vida convivem | 54% | 66% | 59% |
+| Bichos | 204 | 236 | 240 |
+
+- **Poupam a família?** Não se viu. Esperava uma diferença negativa e saiu +3,0 pontos (erro-padrão 1,8), que não se distingue do acaso.
+- **O cuidado vinga quando os pais reconhecem as crias?** Também não se viu: +0,005 (erro-padrão 0,05). Tinha suspeitado de que era por isso que o cuidado não evoluía, e esta experiência não me dá razão.
+- **Faz mal à ilha?** Viveram lá menos 36 bichos (erro-padrão 15), menos 15%, quando o limite era perder 10%. Falhou.
+
+Por isso o sentido não ficou disponível em ilha nenhuma. O que isto **não** mostra: que nunca aprendessem, com mais tempo. Vinte anos podem ser poucos para dar significado novo a um sentido que os antepassados já usavam para outra coisa.
+
 ## Uma ilha ou um mundo?
 
 O que esperava: que viajar pouco entre ilhas desse mais variedade do que nunca viajar e do que viajar muito. **Não o consegui mostrar.** Cinco ilhas diferentes vivem ao mesmo tempo durante 25 anos. A partir do ano 5, um bicho e os três vizinhos mais próximos são de vez em quando levados numa jangada para outra. Conto os grupos de bichos parecidos (com cinco ou mais) nas cinco ilhas juntas, em média, nos últimos dez anos. O critério ficou escrito antes de correr: as duas diferenças tinham de passar 2,3 erros-padrão.
@@ -154,6 +171,7 @@ O que isto **não** mostra: que um cérebro maior nunca compense, nem o que se p
 ./dev.sh server node src/raft.ts ilha.db 10 1  # cópia de uma ilha guardada, chegadas, anos
 ./dev.sh server node src/home.ts 481 10 20 4 0 1   # semente, anos juntos e separados, provas, clima (0,6 nas experiências), parede (1 ou 0)
 ./dev.sh server node src/neurons.ts ilha.db 5 10 0.5 # cópia de uma ilha guardada, neurónios calados (0+2+6), provas, anos
+./dev.sh server node src/kin.ts 531 20 familia 1 0.4 # semente, anos, versão (familia, falso ou nenhum), cuidado, frequência do sinal falso
 ./dev.sh server node src/balance.ts 31 10     # semente, anos; junta «x 1» para ligar os parasitas
 ./dev.sh server node src/arena.ts 1 1 8 4 1   # semente, ano antigo, ano recente, repetições, anos de prova
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar

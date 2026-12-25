@@ -40,6 +40,8 @@ export interface Species {
   /** Veio do mar numa jangada, ou nasceu de quem veio antes de ter nome. */
   raft?: boolean;
 }
+/** Mãe, cria ou irmão. */
+export const family = (c: Creature, o: Creature): boolean => o.id === c.parent || o.parent === c.id || !!c.parent && o.parent === c.parent;
 export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 /** Modo de vida de um bicho, segundo o corpo. */
 export const wayOf = (g: Genome): 0 | 1 | 2 => g[G.diet]! > 0.45 ? 0 : g[G.aqua]! > 0.6 ? 1 : 2;
@@ -98,6 +100,8 @@ export class World {
    * grande, até `force` da despesa de base nas pontas. Pertence à ilha: escolhe-se quando nasce e guarda-se com ela.
    */
   climate: Climate | null = null;
+  /** Quem conta como família para o sentido `bicho: parente`. Sem isto, toda a espécie conta por igual; não faz parte do estado guardado. */
+  kin: ((c: Creature, o: Creature) => boolean) | null = null;
   /** Desligada só em experiências; não faz parte do estado guardado. */
   spontaneous = true;
   nextId = 1;
@@ -486,7 +490,7 @@ export class World {
       const o = this.creatures[ic]!;
       put(11, bc, o.x, o.y);
       inp[14] = clamp((o.r - c.r) / 6, -1, 1);
-      inp[15] = o.species === c.species ? 1 : 0;
+      inp[15] = o.species !== c.species ? 0 : !this.kin || this.kin(c, o) ? 1 : 0.5;
       inp[16] = Math.max(0, o.out[4]!);
     }
     const e = this.terrain.elevation;
