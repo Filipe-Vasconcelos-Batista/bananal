@@ -1,12 +1,13 @@
 import type { Rng } from './rng.ts';
+import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado veio depois e fica à parte: não conta para separar espécies e
- * sorteia-se com outro dado (ver `inheritCare`), para que uma ilha onde ninguém cuida viva exatamente a mesma história.
+ * Genes que existem desde o princípio. O cuidado e o fôlego vieram depois e ficam à parte: não contam para separar espécies
+ * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
 
@@ -32,18 +33,20 @@ export function randomGenome(rng: Rng): Genome {
   g[G.diet] = rng.range(0, 0.35);
   g[G.aqua] = rng.range(0, 0.6);
   g[G.hue] = rng.next();
+  g[G.breath] = MIDDLE;
   for (let i = NG; i < GENOME_LEN; i++) g[i] = rng.gauss() * 0.8;
   return g;
 }
 
 /** Com que frequência e em quanto muda cada gene do corpo. */
 const BODY_CHANCE = 0.25, bodyStep = (m: number) => 0.02 + 0.05 * m;
-/** O cuidado herda-se e muda como os outros genes do corpo: metade das vezes vem do par, se o houver. */
-export function inheritCare(child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void {
-  let v = mate && rng.chance(0.5) ? mate[G.care]! : mother[G.care]!;
+/** Os genes à parte herdam-se e mudam como os outros do corpo: metade das vezes vêm do par, se o houver. */
+export function inherit(gene: number, child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void {
+  let v = mate && rng.chance(0.5) ? mate[gene]! : mother[gene]!;
   if (rng.chance(BODY_CHANCE)) v += rng.gauss() * bodyStep(mother[G.mutation]!);
-  child[G.care] = Math.max(0, Math.min(1, v));
+  child[gene] = Math.max(0, Math.min(1, v));
 }
+export const inheritCare = (child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void => inherit(G.care, child, mother, mate, rng);
 
 export function mutate(parent: Genome, rng: Rng): Genome {
   const g = parent.slice();
@@ -111,14 +114,19 @@ export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut
   if (hiddenOut) hiddenOut.set(hidden);
 }
 
-export const encodeGenome = (g: Genome): string => Buffer.from(g.buffer, g.byteOffset, g.byteLength).toString('base64');
-/** Também lê genomas de antes do cuidado, que têm menos um número: entram com o gene a 0. */
+/** Quem tem o fôlego exatamente a meio guarda-se sem ele, como antes de o gene existir: sem essa regra, o que se escreve é igual, letra a letra. */
+export function encodeGenome(g: Genome): string {
+  const v = g[G.breath] === MIDDLE ? Float32Array.from([...g.subarray(0, G.breath), ...g.subarray(NG)]) : g;
+  return Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64');
+}
+/** Também lê genomas de antes do fôlego, com menos um número, e de antes do cuidado, com menos dois: entram com o fôlego a meio e o cuidado a 0. */
 export function decodeGenome(s: string): Genome {
-  const b = Buffer.from(s, 'base64');
-  if (b.length !== GENOME_LEN * 4 && b.length !== (GENOME_LEN - 1) * 4) throw new Error('genoma com tamanho errado');
+  const b = Buffer.from(s, 'base64'), missing = GENOME_LEN - b.length / 4;
+  if (missing !== 0 && missing !== 1 && missing !== 2) throw new Error('genoma com tamanho errado');
   const raw = new Float32Array(new Uint8Array(b).buffer);
-  if (raw.length === GENOME_LEN) return raw;
-  const g = new Float32Array(GENOME_LEN);
-  g.set(raw.subarray(0, OLD)); g.set(raw.subarray(OLD), NG);
+  if (!missing) return raw;
+  const g = new Float32Array(GENOME_LEN), body = NG - missing;
+  g[G.breath] = MIDDLE;
+  g.set(raw.subarray(0, body)); g.set(raw.subarray(body), NG);
   return g;
 }

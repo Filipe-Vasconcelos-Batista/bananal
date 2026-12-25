@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { GENE, GENE_AT } from '../genes';
+import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
+import { spent } from '../stamina';
 import BrainLab from './BrainLab.vue';
 import Family from './Family.vue';
 import Notables from './Notables.vue';
@@ -21,11 +22,17 @@ const links = computed(() => {
 const doing = computed(() => {
   const b = bicho.value!, o = b.outputs, w: string[] = [];
   w.push(o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
+  if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
 });
 const age = computed(() => { const t = bicho.value!.age, d = Math.floor(t / 1200); return t < YEAR ? (d < 1 ? 'Nasceu hoje' : d === 1 ? 'Tem um dia' : `Tem ${d} dias`) : `Tem ${(t / YEAR).toFixed(1).replace('.', ',')} anos`; });
+/** O que o gene do fôlego lhe faz ao corpo, em palavras. */
+const gait = computed(() => {
+  const { fast, slow, lasts } = bicho.value!.breath!, x = (v: number) => `${Math.round(v * 100)}%`, g = bicho.value!.genes[11]!;
+  return `${g < 0.3 ? 'É de arranque' : g > 0.7 ? 'É de resistência' : 'Está a meio caminho entre o arranque e a resistência'}: descansado corre a ${x(fast)} da velocidade do corpo, sem fôlego a ${x(slow)}. A toda a força, o fôlego dura-lhe ${(lasts / 30).toFixed(0)} segundos.`;
+});
 const days = (ticks: number) => { const d = Math.max(1, Math.round(ticks / 1200)); return d === 1 ? 'um dia' : `${d} dias`; };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!.id, name: name.value }); name.value = ''; } }
@@ -41,6 +48,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
           <p v-if="state.lost"><strong>Morreu.</strong> Fica aqui o último retrato.</p><p v-else>Neste momento {{ doing }}.</p></div></div>
       <dl class="bars">
         <div><dt>Energia</dt><dd><i :style="{ width: pct(bicho.energy) }" /></dd></div><div><dt>Saúde</dt><dd><i :style="{ width: pct(Math.max(0, bicho.health)) }" /></dd></div>
+        <div v-if="bicho.breath"><dt>Fôlego</dt><dd><i :style="{ width: pct(bicho.breath.left) }" /></dd></div>
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
@@ -59,7 +67,8 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       </svg>
       <BrainLab :key="bicho.id" :b="bicho" />
       <h2>Corpo</h2>
-      <dl class="bars"><template v-for="(g, i) in GENE" :key="g"><div v-if="GENE_AT[i] !== 10 || state.hello?.care"><dt>{{ g }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></template></dl>
+      <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></dl>
+      <p v-if="bicho.breath" class="quiet">{{ gait }}</p>
     </template>
   </section>
 </template>

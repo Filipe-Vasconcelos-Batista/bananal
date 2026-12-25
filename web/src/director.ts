@@ -64,6 +64,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'agora', ok: (c) => slow(c) && c.act !== '', say: [(c) => `Neste momento ${c.act}.`, (c) => `Agora ${c.act}.`, (c) => `${cap(c.act)}.`] },
   { key: 'energia', ok: (c) => slow(c) && (c.b.energy < (c.held ? 0.35 : 0.25) || c.b.energy > (c.held ? 0.78 : 0.88)), say: [({ b }) => b.energy < 0.4 ? `Está com fome: a energia vai em ${pct(b.energy)}.` : `Está saciado: a energia vai em ${pct(b.energy)}.`, ({ b }) => b.energy < 0.4 ? `Só lhe resta ${pct(b.energy)} da energia. Tem fome.` : `Tem a energia a ${pct(b.energy)}.`] },
   { key: 'saúde', ok: (c) => slow(c) && c.b.health > 0 && c.b.health < (c.held ? 0.9 : 0.75), say: [({ b }) => `A saúde vai em ${pct(b.health)}.`, ({ b }) => `Já não está inteiro: tem a saúde a ${pct(b.health)}.`] },
+  { key: 'fôlego', ok: (c) => slow(c) && !!c.b.breath && c.b.breath.left < 0.05 && c.b.breath.slow < 0.75 * c.b.breath.fast, say: [() => 'Está esfalfado, e por isso corre mais devagar.', () => 'Ficou sem fôlego. Só o recupera se abrandar.'] },
   { key: 'doença', ok: (c) => slow(c) && !!c.b.ill, say: [() => 'Está doente: tem um parasita que lhe rouba energia.', ({ b }) => `Está doente. O parasita que tem prefere a cor ${b.ill?.colour}.`] },
   { key: 'defesa', ok: ({ b }) => !b.ill && !!b.immune, say: [({ b }) => `Já venceu um parasita da cor ${b.immune?.colour}.`, () => 'Já esteve doente e sarou. Agora resiste a parasitas parecidos.'] },
   { key: 'água', ok: (c) => slow(c) && !!c.me && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },

@@ -14,9 +14,9 @@ export function encodeFilm(w: World): Buffer {
   return b;
 }
 
-/** Fotograma binário: cabeçalho de 12 bytes, 21 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). O mesmo formato é lido em web/src/net.ts. */
+/** Fotograma binário: cabeçalho de 12 bytes, 23 bytes por bicho e 6 por alimento. Com flora, os seis bits de cima do tipo de cada banana dizem o tamanho (1 a 63). O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
-  const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * 21 + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+  const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * 23 + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
   let o = 12;
   for (const c of w.creatures) {
@@ -25,8 +25,8 @@ export function encodeFrame(w: World): Buffer {
     b[o + 8] = byte((a - Math.floor(a)) * 255); b[o + 9] = byte(c.r * 10); b[o + 10] = byte(g[G.hue]! * 255); b[o + 11] = byte(g[G.pattern]! * 255);
     b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
     b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
-    b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255);
-    o += 21;
+    b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255);
+    o += 23;
   }
   for (let i = 0; i < w.nf; i++) {
     b.writeUInt16LE(Math.round(w.fx[i]! * 20), o); b.writeUInt16LE(Math.round(w.fy[i]! * 20), o + 2);

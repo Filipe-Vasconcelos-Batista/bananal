@@ -6,13 +6,14 @@ import {
 import { CARE_AGE, CARE_KEPT, CARE_RATE, CARE_REACH, CARING_AT } from './care.ts';
 import { F, lasts, MEAN, meanFlora, mutateFlora, NF, opens, pulpOf, wildFlora, withers, yieldOf, type Flora } from './flora.ts';
 import {
-  crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, inheritCare, mutate, NG, NH, NI, NO, randomGenome, think, type Genome,
+  crossover, decodeGenome, distance, encodeGenome, foreignGenome, G, inherit, inheritCare, mutate, NG, NH, NI, NO, randomGenome, think, type Genome,
 } from './genome.ts';
 import { colourName, epithet, newGenus, personName } from './names.ts';
 import {
   apart, CATCH, DEFENCE, DRAIN, DRIFT, DRIFT_CHANCE, ILLNESS, IMMUNITY, MAX_PLAGUES, OUTBREAK_AT, REACH, SPARK, SPARK_HOSTS, wrap, type Plague,
 } from './parasites.ts';
 import { Rng } from './rng.ts';
+import { breathe, gaitOf, MIDDLE, paceOf, type Gait } from './stamina.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
 import { makeTide, seaAt, shore, type Tide } from './tide.ts';
 
@@ -31,8 +32,10 @@ export interface Creature {
   immuneKey: number; immuneUntil: number;
   /** Último instante em que deu comida a uma cria e em que a recebeu. Só para mostrar: não se guardam. */
   gave: number; got: number;
+  /** Fôlego que lhe resta, de 0 a 1. Só mexe, e só se guarda, nas ilhas em que correr cansa. */
+  wind: number;
   /** Derivados do genoma, recalculados ao carregar. */
-  r: number; emax: number; vmax: number; range: number; cosFov: number; life: number; upkeep: number;
+  r: number; emax: number; vmax: number; range: number; cosFov: number; life: number; upkeep: number; gait: Gait;
 }
 export interface Species {
   id: number; parent: number; /** antepassado reconhecido mais próximo */ root: number;
@@ -69,8 +72,8 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; tide?: Tide;
-  creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep'> & { genome: string; out: number[] })[];
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; tide?: Tide; breath?: true;
+  creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'wind'> & { genome: string; out: number[]; wind?: number })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro. */ genes?: number[] };
   flora?: FloraState;
@@ -101,6 +104,11 @@ export class World {
   /** Se cuidar das crias tem efeito, e se o gene do cuidado pode mudar. Separados para as experiências; quem abre a ilha é que decide, e não fazem parte do estado guardado. */
   care = false;
   careMutates = false;
+  /** Se correr cansa. Escolhe-se quando a ilha nasce e guarda-se com ela. */
+  breath = false;
+  /** Se o gene do fôlego pode mudar, e se todos correm como se o tivessem a meio. Separados para as experiências; não fazem parte do estado guardado. */
+  breathMutates = false;
+  breathEven = false;
   /** Se as bananeiras têm ADN. Quem abre a ilha é que decide, antes de o tempo andar; o interruptor não faz parte do estado guardado. */
   flora = false;
   /** Só para experiências: quantas vezes o normal há secas (1 ou 2), e se a semente que um bicho espalha é de um fruto ao acaso em vez do que ele comeu. */
@@ -295,13 +303,14 @@ export class World {
     c.upkeep = 0.021 + 0.022 * s + 0.012 * g[G.speed]! + 0.014 * g[G.vision]! * (0.4 + g[G.fov]!);
     // Quem vive de caçar passa muito tempo à espera, e gasta menos parado.
     c.upkeep *= 1 - 0.4 * g[G.diet]!;
+    c.gait = gaitOf(this.breathEven ? MIDDLE : g[G.breath]!);
   }
   spawn(genome: Genome, x: number, y: number, parent: Creature | null, energy: number): Creature {
     const c: Creature = {
       id: this.nextId++, parent: parent?.id ?? 0, species: 0, gen: (parent?.gen ?? 0) + 1, born: this.tick,
       x: clamp(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
       energy, health: 1, cooldown: MATURITY, kids: 0, kills: 0, eaten: 0, name: null,
-      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, gave: -1, got: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0,
+      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, gave: -1, got: -1, wind: 1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE),
     };
     this.derive(c);
     c.energy = Math.min(energy, c.emax);
@@ -389,10 +398,11 @@ export class World {
       }
     }
   }
-  /** Uma cria de `mother`. O cuidado sorteia-se com um dado próprio, tirado do número da cria. */
+  /** Uma cria de `mother`. O cuidado e o fôlego sorteiam-se com dados próprios, tirados do número da cria. */
   private child(mother: Genome, mate: Genome | null): Genome {
     const g = mutate(mate ? crossover(mother, mate, this.rng) : mother, this.rng);
     if (this.careMutates) inheritCare(g, mother, mate, new Rng(Math.imul(this.seed ^ 0x5bd1e995, 31) + this.nextId));
+    if (this.breathMutates) inherit(G.breath, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x2c1b3c6d, 31) + this.nextId));
     return g;
   }
   /** Quem gerou `c` dá-lhe de comer, se estiver perto, tiver o gene e menos fome do que a cria. */
@@ -562,6 +572,8 @@ export class World {
       inp[15] = o.species !== c.species ? 0 : !this.kin || this.kin(c, o) ? 1 : 0.5;
       inp[16] = Math.max(0, o.out[4]!);
     }
+    // Onde correr cansa, sente-se o próprio cansaço em vez do brilho dos outros, que nunca quis dizer nada (ver docs/experiencias.md).
+    if (this.breath) inp[16] = 1 - c.wind;
     const e = this.terrain.elevation;
     inp[17] = e[tileAt(c.x, c.y)]! <= this.sea ? 1 : 0;
     inp[18] = e[tileAt(c.x + cos * 50, c.y + sin * 50)]! <= this.sea ? 1 : 0;
@@ -608,7 +620,9 @@ export class World {
     c.a += out[1]! * 0.16;
     const wet = this.terrain.elevation[tileAt(c.x, c.y)]! <= this.sea, aqua = g[G.aqua]!;
     const medium = wet ? 0.25 + 0.75 * aqua : 1 - 0.55 * aqua;
-    c.v += (Math.max(0, out[0]!) * c.vmax * medium - c.v) * 0.2;
+    const force = Math.max(0, out[0]!); let pace = 1;
+    if (this.breath) { pace = paceOf(c.gait, c.wind); c.wind = breathe(c.wind, force, c.gait.lasts); }
+    c.v += (force * c.vmax * medium * pace - c.v) * 0.2;
     c.x = clamp(c.x + Math.cos(c.a) * c.v, 2, W - 2);
     c.y = clamp(c.y + Math.sin(c.a) * c.v, 2, H - 2);
     const mass = (c.r / 9) ** 1.5, effort = c.v / medium;
@@ -793,9 +807,9 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.tide && { tide: { ...this.tide } }),
-      creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, ...rest }) =>
-        ({ ...rest, genome: encodeGenome(genome), out: Array.from(out) })),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }),
+      creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, wind, ...rest }) =>
+        ({ ...rest, ...(this.breath && { wind }), genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
       trees: this.trees.map((t) => ({ ...t })),
       food: { x: f(this.fx), y: f(this.fy), kind: f(this.fk), born: f(this.fb), value: f(this.fv), ...(this.flora && { genes }) },
@@ -808,9 +822,10 @@ export class World {
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
     w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null;
+    w.breath = w.breathMutates = !!s.breath;
     if (w.tide) { w.sea = seaAt(w.tide, w.tick); Object.assign(w.terrain, shore(w.terrain.elevation, w.sea)); }
     for (const x of s.creatures) {
-      const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), gave: -1, got: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0 };
+      const c = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome: decodeGenome(x.genome), out: Float32Array.from(x.out), gave: -1, got: -1, wind: x.wind ?? 1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE) };
       w.derive(c);
       w.creatures.push(c); w.byId.set(c.id, c);
     }
@@ -860,7 +875,7 @@ export class World {
       ill: c.plague ? { colour: colourName(c.key), left: c.heals - this.tick } : null,
       immune: this.tick < c.immuneUntil ? { colour: colourName(c.immuneKey), left: c.immuneUntil - this.tick } : null,
       feeding: c.gave >= 0 && this.tick - c.gave < 15, fed: c.got >= 0 && this.tick - c.got < 15,
-      range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov), sight: c.range, r: c.r, vmax: c.vmax,
+      range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov), sight: c.range, r: c.r, vmax: c.vmax, breath: this.breath ? { left: c.wind, ...c.gait } : null,
     };
   }
 }

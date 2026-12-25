@@ -85,7 +85,7 @@ export function narrate(e: WorldEvent): Entry | null {
     case 'adaptação': return entry('Os maiores vivem no frio', 'Há três anos seguidos que os bichos do oeste gelado são bem maiores do que os do leste quente. No frio, um corpo grande sai mais barato, e no calor é o pequeno. Pode ser essa a razão, mas às vezes a sorte faz o mesmo.', 3);
     case 'partida': return entry('O mar partiu a ilha', 'A água foi subindo e cobriu a última passagem. Há dois grandes pedaços de terra, e quem quiser ir de um para o outro tem de se meter ao mar.', 3);
     case 'junta': return entry('A terra voltou a juntar-se', `O mar desceu e já se passa a pé de um lado para o outro. A ilha esteve partida ${years(+d.ha!)}.`, 3);
-    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.mar ? ' O mar há de subir e descer.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}`, 3);
+    case 'princípio': return entry('No princípio', `Uma ilha, bananeiras e os primeiros bichos, que ainda não sabem para que serve a boca.${d.clima ? ' A oeste faz sempre frio, a leste faz sempre calor.' : ''}${d.mar ? ' O mar há de subir e descer.' : ''}${d.folego ? ' Aqui correr cansa, e nem todos se cansam da mesma maneira.' : ''}${d.flora ? ' As bananeiras também têm ADN, e não há duas iguais.' : ''}`, 3);
     default: return null;
   }
 }

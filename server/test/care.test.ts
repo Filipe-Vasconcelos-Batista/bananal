@@ -9,8 +9,8 @@ import { World, type Creature } from '../src/engine/world.ts';
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const print = (w: World) => JSON.stringify(w.save());
 const caring = (w: World): World => { w.care = w.careMutates = true; return w; };
-/** Tira a um genoma o gene do cuidado: fica como se guardava antes de ele existir. */
-const old = (s: string): string => { const v = Array.from(decodeGenome(s)); v.splice(G.care, 1); return Buffer.from(Float32Array.from(v).buffer).toString('base64'); };
+/** Tira a um genoma o gene do cuidado: fica como se guardava antes de ele existir, e antes de existir o do fôlego. */
+const old = (s: string): string => { const v = Array.from(decodeGenome(s)); v.splice(G.care, NG - G.care); return Buffer.from(Float32Array.from(v).buffer).toString('base64'); };
 const strict = (w: World) => print(w).replace(/"genome":"[^"]+"|"founder":"[^"]+"/g, '');
 
 /** Um adulto e a sua cria, lado a lado e parados, numa ilha só deles. */

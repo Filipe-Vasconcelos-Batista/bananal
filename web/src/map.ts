@@ -1,8 +1,9 @@
 import { bunches, crownSize, fruitSize, leafColors } from './grove';
-import { drawCritter, drawFood, scaleColor } from './draw';
+import { drawCritter, drawFood, drawPant, scaleColor } from './draw';
 import { Effects } from './effects';
 import { Night } from './night';
 import { live, state, type Critter, type Frame, type Hello } from './net';
+import { spentOnMap } from './stamina';
 import { Coast, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -22,7 +23,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
@@ -198,6 +199,7 @@ export class IslandMap {
         g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();
       }
       g.restore();
+      if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
     }
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto

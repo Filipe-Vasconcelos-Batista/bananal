@@ -3,12 +3,13 @@ import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { NH, NI, NO, think } from '../brain';
 import { drawCritter } from '../draw';
 import type { Bicho } from '../net';
+import { breathe, paceOf } from '../stamina';
 /** Corre no browser uma cópia do cérebro do bicho, num mundo de brincar: nada disto toca na ilha. */
 const props = defineProps<{ b: Bicho }>();
 const W = 360, H = 270, S = 0.8, cv = ref<HTMLCanvasElement>();
 type Key = 'fruta' | 'carne' | 'outro';
 // A comida começa onde ele a consegue ver, um pouco de lado, para ter de virar.
-const near = Math.min(170, props.b.sight * 0.65), side = Math.min(0.55, props.b.fov * 0.6);
+const breath = props.b.breath, near = Math.min(170, props.b.sight * 0.65), side = Math.min(0.55, props.b.fov * 0.6);
 const things = reactive<Record<Key, { on: boolean; x: number; y: number; label: string }>>({
   fruta: { on: true, x: near * Math.cos(side), y: -near * Math.sin(side), label: 'Fruta ou alga' }, carne: { on: false, x: 100, y: 80, label: 'Carne' }, outro: { on: false, x: 150, y: 10, label: 'Bicho grande' },
 });
@@ -17,17 +18,19 @@ watch(() => props.b.id, () => { brain.value = props.b.weights; });
 const clamp = (v: number, a: number, z: number) => Math.max(a, Math.min(z, v));
 const run = computed(() => {
   const w = brain.value, g = props.b.genes, light = night.value ? 0 : 1, range = props.b.sight * (0.45 + 0.55 * light), cosFov = Math.cos(props.b.fov), inp = new Float64Array(NI), hid = new Float64Array(NH), out = new Float32Array(NO), path = [[0, 0]];
-  let x = 0, y = 0, a = 0, v = 0, bites = 0, ate: Key | null = null, saw = false;
+  let x = 0, y = 0, a = 0, v = 0, wind = 1, bites = 0, ate: Key | null = null, saw = false;
   const put = (o: number, t: { x: number; y: number; on: boolean }) => { if (!t.on) return false; const dx = t.x - x, dy = t.y - y, d = Math.hypot(dx, dy) + 1e-6, c = Math.cos(a), s = Math.sin(a); if (d > range || (dx * c + dy * s) / d < cosFov && d > 20) return false; inp[o] = 1 - d / range; inp[o + 1] = (dy * c - dx * s) / d; inp[o + 2] = (dx * c + dy * s) / d; return true; };
   for (let t = 0; t < 300; t++) {
     if (t % 2 === 0) {
       inp.fill(0); inp[0] = 1; inp[1] = energy.value; inp[2] = 1; inp[3] = light; if (put(4, things.fruta)) { inp[7] = wet.value ? -1 : 0.5; saw = true; } if (put(8, things.carne)) saw = true;
       if (put(11, things.outro)) saw = true, inp[14] = clamp((14 - props.b.r) / 6, -1, 1);
-      inp[19] = out[5]!; inp[20] = out[6]!;
+      inp[19] = out[5]!; inp[20] = out[6]!; if (breath) inp[16] = 1 - wind;
       if (wet.value) inp[17] = inp[18] = 1;
       think(w, inp, hid, out);
     }
-    a += out[1]! * 0.16; const m = wet.value ? 0.25 + 0.75 * g[5]! : 1 - 0.55 * g[5]!; v += (Math.max(0, out[0]!) * props.b.vmax * m - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v; path.push([x, y]);
+    // Onde correr cansa, começa com o fôlego cheio.
+    const force = Math.max(0, out[0]!), pace = breath ? paceOf(breath, wind) : 1; if (breath) wind = breathe(wind, force, breath.lasts);
+    a += out[1]! * 0.16; const m = wet.value ? 0.25 + 0.75 * g[5]! : 1 - 0.55 * g[5]!; v += (force * props.b.vmax * m * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v; path.push([x, y]);
     if (out[2]! > 0.3) bites++;
     for (const k of ['fruta', 'carne'] as const) if (things[k].on && Math.hypot(things[k].x - x, things[k].y - y) < props.b.r + 5) ate = k;
     if (ate) break;

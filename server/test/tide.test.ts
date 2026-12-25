@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { BANANA, DEEP, SEA, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
-import { G } from '../src/engine/genome.ts';
+import { G, GENOME_LEN } from '../src/engine/genome.ts';
 import { tileAt } from '../src/engine/terrain.ts';
 import { DRY, makeTide, PERIOD, PIECE, pieces, seaAt, unbroken } from '../src/engine/tide.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
@@ -64,7 +64,7 @@ test('uma terra que nunca se parte tem mar que se mexe e nada para contar', () =
 test('quem fica debaixo de água não é tirado de lá: paga o que o motor já cobra a quem não nada', () => {
   const w = new World(561, true, false, true), e = w.terrain.elevation, t = w.terrain.land.find((i) => e[i]! < w.tide!.top)!;
   w.creatures.length = 0; w.byId.clear(); w.nf = 0; w.spontaneous = false;
-  const c = w.spawn(new Float32Array(new World(5).creatures[0]?.genome.length ?? 308), (t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, null, 1000), spent = () => { w.nf = 0; c.energy = c.emax * 0.5; w['index'](); const was = c.energy; w['live'](c); return was - c.energy; };
+  const c = w.spawn(new Float32Array(GENOME_LEN), (t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, null, 1000), spent = () => { w.nf = 0; c.energy = c.emax * 0.5; w['index'](); const was = c.energy; w['live'](c); return was - c.energy; };
   assert.equal(c.genome[G.aqua], 0); const on = spent(), x = c.x, y = c.y;
   w.tick = PERIOD / 2 * YEAR; w['moveSea'](w.tide!); assert.equal(c.x, x); assert.equal(c.y, y); assert.ok(e[tileAt(x, y)]! <= w.sea); assert.ok(Math.abs(spent() - on - 0.03) < 1e-6);
 });
