@@ -44,6 +44,7 @@ export interface WorldEvent { tick: number; type: string; data: Record<string, s
 export type Command =
   | { type: 'bananas'; x: number; y: number }
   | { type: 'tree'; x: number; y: number }
+  | { type: 'plague'; x: number; y: number }
   | { type: 'name'; id: number; name: string }
   | { type: 'revive'; id: number; name: string; genome: string }
   | { type: 'arrive'; species: string; from: string; genome: string };
@@ -325,9 +326,23 @@ export class World {
     const key = c.genome[G.hue]!, way = wayOf(c.genome); let hosts = 0;
     for (const o of this.creatures) if (apart(key, o.genome[G.hue]!) < REACH && wayOf(o.genome) === way) hosts++;
     if (c.plague || hosts < SPARK_HOSTS) return;
-    const p: Plague = { id: this.nextPlague++, born: this.tick, way, key, infected: 0, dead: 0, active: 0, peak: 0, known: false };
+    this.infect(c, this.strain(way, key, false), key);
+  }
+  private strain(way: number, key: number, sown: boolean): Plague {
+    const p: Plague = { id: this.nextPlague++, born: this.tick, way, key, infected: 0, dead: 0, active: 0, peak: 0, known: false, sown };
     this.plagues.set(p.id, p);
-    this.infect(c, p, key);
+    return p;
+  }
+  /** Um visitante larga uma doença: apanha o bicho mais próximo e até quatro parecidos à volta dele. Resulta mesmo com os parasitas desligados. */
+  private sow(x: number, y: number): boolean {
+    const away = (c: Creature) => Math.hypot(c.x - x, c.y - y);
+    const near = this.creatures.filter((c) => !c.plague && away(c) < 160).sort((a, b) => away(a) - away(b) || a.id - b.id), first = near[0];
+    if (!first || this.plagues.size >= MAX_PLAGUES) return false;
+    const key = first.genome[G.hue]!, way = wayOf(first.genome), hit = near.filter((c) => c === first || wayOf(c.genome) === way && apart(key, c.genome[G.hue]!) < REACH / 2).slice(0, 5);
+    const p = this.strain(way, key, true);
+    this.emit('peste', { id: p.id, cor: colourName(key), modo: WAYS[way]!, doentes: hit.length, especie: this.species.get(first.species)!.name });
+    for (const c of hit) this.infect(c, p, key);
+    return true;
   }
   private infect(c: Creature, p: Plague, key: number): void {
     c.plague = p.id; c.key = key; c.heals = this.tick + ILLNESS;
@@ -354,7 +369,8 @@ export class World {
     if (dead) p.dead++;
     if (--p.active) return;
     this.plagues.delete(p.id);
-    if (p.known) this.emit('fim-epidemia', { id: p.id, modo: WAYS[p.way]!, cor: colourName(p.key), infetados: p.infected, mortos: p.dead, pico: p.peak, durou: this.tick - p.born });
+    // Quem largou a doença quer saber como acabou, mesmo que tenha sido pequena.
+    if (p.known || p.sown) this.emit('fim-epidemia', { id: p.id, modo: WAYS[p.way]!, cor: colourName(p.key), infetados: p.infected, mortos: p.dead, pico: p.peak, durou: this.tick - p.born });
   }
 
   // ---------- sentidos ----------
@@ -579,6 +595,7 @@ export class World {
       if (ok) this.emit('plantada', {});
       return ok;
     }
+    if (cmd.type === 'plague') return this.sow(cmd.x, cmd.y);
     if (cmd.type === 'revive') return this.revive(cmd.id, cmd.name, decodeGenome(cmd.genome));
     if (cmd.type === 'arrive') return this.arrive(cmd.species, cmd.from, cmd.genome);
     const c = this.byId.get(cmd.id);

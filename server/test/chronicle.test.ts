@@ -37,3 +37,9 @@ test('quando um nome volta a ser usado, o cronista avisa', () => {
     assert.doesNotMatch(tell('espécie', { ...data, outra: null }, 8), /repetem/);
   } finally { store.close(); rmSync(dir, { recursive: true }); }
 });
+
+test('a crónica conta o fim de uma doença pequena sem lhe chamar epidemia', () => {
+  const end = { modo: 'nadadores', cor: 'azul', mortos: 1, pico: 4, durou: 2400 }, one = narrate({ type: 'fim-epidemia', tick: 0, data: { ...end, infetados: 1, mortos: 0 } })!, few = narrate({ type: 'fim-epidemia', tick: 0, data: { ...end, infetados: 7 } })!;
+  assert.equal(one.title, 'A doença não pegou'); assert.match(one.text, /Só adoeceu um bicho\.$/); assert.match(few.text, /Adoeceram 7 bichos, e 1 morreu de fome antes de sarar\.$/);
+  assert.equal(narrate({ type: 'fim-epidemia', tick: 0, data: { ...end, infetados: 40 } })!.title, 'A epidemia acabou');
+});
