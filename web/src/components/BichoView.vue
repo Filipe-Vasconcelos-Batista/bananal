@@ -10,7 +10,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NI = 22, NH = 10, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0 }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0 }; });
 const yi = (i: number) => 9 + i * 14.2, yh = (h: number) => 24 + h * 30, yo = (o: number) => 50 + o * 40;
 /** Só as ligações que estão mesmo a pesar neste instante. */
 const links = computed(() => {
@@ -37,6 +37,13 @@ const gait = computed(() => {
 const wings = computed(() => {
   const { lift, reach } = bicho.value!.flight!, up = `Chega a ${pct(reach)} da altura da copa`;
   return !lift ? `Não tem asas. ${up}, só pelo tamanho.` : lift < 0.05 ? `${up}. As asas ainda quase não ajudam.` : lift < 1 ? `Não voa. ${up}, a saltar, e escapa a parte das dentadas.` : 'As asas chegam para voar: colhe fruta em toda a copa e passa por cima da água. Para apanhar o que está no chão, tem de pousar.';
+});
+/** O que a carapaça e os dentes lhe dão e lhe tiram, em palavras. */
+const armour = computed(() => {
+  const { shell, teeth, lets, pace, chews, upkeep } = bicho.value!.armour!;
+  const back = shell < 0.02 ? 'Não tem carapaça.' : `A carapaça deixa passar ${pct(lets[0])} de cada dentada, ou ${pct(lets[1])} se quem morde tiver os dentes no máximo. Anda a ${pct(pace)} da velocidade que teria sem ela.`;
+  const mouth = teeth < 0.02 ? 'Não tem dentes para carapaças.' : `Os dentes desfazem ${pct(0.8 * teeth)} da carapaça de quem ele morde, e da fruta só aproveita ${pct(chews)}.`;
+  return `${back} ${mouth}${upkeep > 0.005 ? ` Com isto gasta mais ${pct(upkeep)} parado.` : ''}`;
 });
 const days = (ticks: number) => { const d = Math.max(1, Math.round(ticks / 1200)); return d === 1 ? 'um dia' : `${d} dias`; };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -75,6 +82,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></dl>
       <p v-if="bicho.breath" class="facts">{{ gait }}</p>
       <p v-if="bicho.flight" class="facts">{{ wings }}</p>
+      <p v-if="bicho.armour" class="facts">{{ armour }}</p>
     </template>
   </section>
 </template>

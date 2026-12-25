@@ -68,6 +68,8 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'doença', ok: (c) => slow(c) && !!c.b.ill, say: [() => 'Está doente: tem um parasita que lhe rouba energia.', ({ b }) => `Está doente. O parasita que tem prefere a cor ${b.ill?.colour}.`] },
   { key: 'defesa', ok: ({ b }) => !b.ill && !!b.immune, say: [({ b }) => `Já venceu um parasita da cor ${b.immune?.colour}.`, () => 'Já esteve doente e sarou. Agora resiste a parasitas parecidos.'] },
   { key: 'voo', ok: (c) => slow(c) && !!c.b.flight?.aloft, say: [() => 'Está no ar.', () => 'Vai a voar.'] },
+  { key: 'carapaça', ok: ({ b }) => (b.armour?.shell ?? 0) > 0.3, say: [({ b }) => `Tem uma carapaça que só deixa passar ${pct(b.armour!.lets[0])} de cada dentada, se quem morde não tiver dentes para ela.`, () => 'As placas nas costas tiram força às dentadas, mas pesam.'] },
+  { key: 'dentes', ok: ({ b }) => (b.armour?.teeth ?? 0) > 0.3, say: [() => 'Tem dentes que desfazem parte de uma carapaça.', () => 'Os dentes servem-lhe para furar carapaças. Para a fruta, só atrapalham.'] },
   { key: 'água', ok: (c) => slow(c) && !!c.me && !c.me.aloft && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },
   { key: 'companhia', ok: (c) => slow(c) && !!c.me && near(c, 150) > (c.held ? 0 : 1), say: [() => 'Tem outros da mesma espécie por perto.', () => 'Há mais da sua espécie aqui à volta.'] },
   { key: 'sozinho', ok: (c) => slow(c) && !!c.me && near(c, c.held ? 160 : 220) === 0, say: [() => 'Não há mais nenhum da sua espécie aqui à volta.', () => 'Por perto não se vê mais nenhum da sua espécie.'] },

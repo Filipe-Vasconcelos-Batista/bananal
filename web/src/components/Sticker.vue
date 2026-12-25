@@ -10,6 +10,6 @@ function paint() {
   const g = c.getContext('2d')!; g.scale(d, d); g.translate(w / 2, h / 2);
   drawSticker(g, p.look, w, p.grow);
 }
-onMounted(paint); watch(() => [p.look.hue, p.look.size, p.look.pattern, p.look.diet, p.look.aqua, p.look.wings, p.size].map((v) => (v ?? 0).toFixed(2)).join(), paint);
+onMounted(paint); watch(() => [p.look.hue, p.look.size, p.look.pattern, p.look.diet, p.look.aqua, p.look.wings, p.look.shell, p.look.teeth, p.size].map((v) => (v ?? 0).toFixed(2)).join(), paint);
 </script>
 <template><canvas ref="cv" class="sticker" aria-hidden="true" /></template>
