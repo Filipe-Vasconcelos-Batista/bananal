@@ -96,7 +96,56 @@ Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, c
 
 O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com que começou. O das três maneiras de morder desce devagar. Os dois últimos ainda sobem, mas são novos de mais para se saber. É um mundo de cada, com várias regras diferentes ao mesmo tempo: não diz qual delas ajuda, nem se foi sorte.
 
+**E perder nomes não é o mesmo que perder vidas.** Contei os modos de vida com pelo menos doze bichos (explicados na secção seguinte), em média, nos últimos dois anos de cada mundo de quatro ilhas:
+
+| Mundo | Idade | Modos de vida | Espécies |
+|---|---|---|---|
+| Peso, terra que muda, sede e crias nunca iguais | 63 anos | 9,5 | 43 |
+| Peso, insetos e três maneiras de morder | 97 | 8,0 | 20 |
+| Chuva, peso e asas | 400 | 6,6 | 10 |
+| Peso, erva, três maneiras de morder e escolha de par | 10 | 6,2 | 40 |
+| Peso, sede e insetos | 150 | 5,6 | 15 |
+| Quase tudo junto | 72 | 4,2 | 22 |
+
+O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Mas um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
+
+**Não é só por terem mais bichos.** Para o ver, sorteei em cada mundo 200 bichos, quatrocentas vezes, e contei os modos de vida só entre esses. Fica toda a gente com o mesmo tamanho:
+
+| Mundo | Idade | Modos de vida em 200 bichos |
+|---|---|---|
+| Peso, terra que muda, sede e crias nunca iguais | 91 anos | **6,0** |
+| Peso, erva, três maneiras de morder e escolha de par | 33 | **5,9** |
+| Peso, insetos e três maneiras de morder | 120 | **5,1** |
+| Peso, erva, insetos, três maneiras de morder e caça em companhia | 21 | **5,0** |
+| Peso, sede e insetos | 176 | **4,9** |
+| Quase tudo junto | 98 | 4,4 |
+| Chuva, peso e asas | 441 | 4,3 |
+| Clima e chuva | 346 | 3,6 |
+| Clima, peso e fruta que engana | 164 | 3,0 |
+| Clima e árvores com ADN | 421 | 2,0 |
+| Cinco ilhas sozinhas | 251 a 1227 | 2,0 a 3,0 |
+
+Os quatro primeiros mundos grandes, com poucas regras, têm tantos modos de vida como as ilhas sozinhas, ou pouco mais, à exceção do das asas. Por isso não chega ser grande. Também não é só serem novos: o das asas e o do clima têm quase a mesma idade, e o da fruta que engana é mais novo do que o dos rios. O que parece contar é haver mais do que fazer na vida.
+
+É uma fotografia e não uma experiência. Há um mundo de cada, as regras vêm às molhadas, e não sei qual delas pesa mais. Mas encaixa na suspeita da secção seguinte: a estas ilhas faltavam lugares.
+
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
+
+## As espécies de um mundo são parentes?
+
+**Sim, quase todas. Muitas vezes descendem todas de um só bicho.** Quem nasce sem pais funda sempre uma espécie sua, e uma cria só pode ficar na espécie da mãe, numa vizinha dela ou numa nova. Por isso dá para subir de mãe em mãe, desde cada espécie viva até ao princípio. É a leitura dos arquivos na madrugada de 26 de dezembro, e não uma experiência:
+
+| Mundo | Ano | Espécies vivas | Bichos de que descendem | Espécies na linha de cada uma, em média |
+|---|---|---|---|---|
+| Quase tudo junto | 108 | 33 | **1** | 39 |
+| Peso, sede e insetos | 189 | 14 | **1** | 28 |
+| Peso, insetos e três maneiras de morder | 130 | 12 | **1** | 29 |
+| Peso, terra que muda, sede e crias nunca iguais | 105 | 29 | 2 | 61 |
+| Chuva, peso e asas | 461 | 10 | 2 | 88 |
+| Peso, erva, três maneiras de morder e escolha de par | 45 | 38 | 3 | 12 |
+| Peso, erva, insetos, três maneiras de morder e caça em companhia | 29 | 41 | 3 | 9 |
+
+Todos os antepassados são do primeiro ano, quando centenas de bichos ao acaso tentaram a sorte. Os mundos mais velhos têm menos famílias do que os mais novos, como se espera: uma linha que acaba não volta. No mundo com quase tudo, as 33 espécies vivas vêm todas de um *Orovagus paciens* do primeiro ano. Só se contam as espécies que chegaram a ter nome, e só a linha das mães: com os pais, o parentesco é ainda maior.
 
 ## É a mutação que falta aos mundos velhos?
 
@@ -1025,6 +1074,44 @@ São 1,27 erros-padrão. Na 1124 o lado certo só teve 74 mortes por dentada em 
 
 O que isto **não** mostra: que a companhia não sirva de nada. Os dois braços sabem que há alguém a morder por perto, e os dois têm a regra da carne: só se pôs à prova saber para onde ir. E um lado falso não é neutro, porque leva quem o segue para o sítio errado. Também não medi se há quem só apareça para dar uma dentada no fim e comer: a regra deixa, e nada o trava. Com quatro ilhas tão diferentes entre si, só uma diferença de uns 21 pontos passava o limite.
 
+## Repartem o dia entre si?
+
+**Não sei.** De noite toda a gente via pior, e por igual. Dei-lhes um gene que troca vista de dia por vista de noite, sem ganho nem perda ao fim de 24 horas, e um corpo que gasta menos quando está parado e a ver mal. Quem brilha passou a ver-se de mais longe no escuro. Se uns ficarem com a noite e outros com o dia, a parte das refeições feitas de noite tem de variar mais de bicho para bicho. As regras, o [critério](experiencias/2026-12-26-noite.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1141 a 1145), 25 anos cada. No controlo o gene muda mas nada disto faz efeito.
+
+| Desvio-padrão da parte comida de noite, sem o acaso, em pontos, anos 16 a 25 | Com a regra | Controlo |
+|---|---|---|
+| 1141 | 6,5 | 6,1 |
+| 1142 | 6,7 | 5,5 |
+| 1143 | 8,5 | 6,9 |
+| 1144 | 7,7 | 4,9 |
+| 1145 | 6,3 | 6,8 |
+| Média | 7,1 | 6,0 |
+
+A diferença é de +1,1 pontos (erro-padrão 0,6), a **2,0 erros-padrão**, e o limite era 2,78. Em quatro das cinco ilhas foi para o lado esperado, e não chega.
+
+**O que se viu.** Só descrição, nos mesmos anos:
+
+| | Com a regra | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Refeições feitas de noite | 48,3% | 49,1% | −0,8 pontos (0,6) |
+| Gene médio, de 0 a 1 | 0,14 | 0,16 | −0,02 (0,03) |
+| Ligação entre o gene e comer de noite (correlação) | 0,10 | 0,01 | +0,09 (0,02) |
+| Modos de vida com gente | 3,4 | 3,5 | −0,1 (0,3) |
+| Habitantes | 218 | 222 | −4 (45) |
+| Espécies com nome | 6,6 | 8,6 | −2,0 (2,1) |
+| Brilho de dia | 0,29 | 0,36 | −0,07 (0,13) |
+| Brilho de noite | 0,34 | 0,38 | −0,04 (0,14) |
+
+- **O gene ficou onde o acaso o leva.** Andou tão baixo com a regra como no controlo, e nenhuma ilha passou a ver melhor de noite.
+- **Quem o tinha comia um pouco mais de noite.** A ligação é positiva nas cinco ilhas, mas fraca: explica cerca de um centésimo das diferenças. Não era a pergunta, e não lhe pus critério.
+- **A crónica nunca anunciou uma espécie da noite.**
+
+**Uma explicação possível, que não pus à prova.** Medi três ilhas de sempre antes de começar: à meia-noite come-se só 6% a 9% menos do que ao meio-dia, embora se veja menos de metade da distância. Há fruta por perto a qualquer hora, e quem vê pior quase não perde nada. Sem um custo a sério numa das metades do dia, não há razão para a deixar a outros.
+
+**O que correu mal.** A medida que eu trazia contava todos os bichos com 20 refeições. Há ilhas de bichos miúdos que as fazem em menos de um dia, e quem só viveu uma tarde parece um bicho do dia sem ter escolhido nada. Vi isso na afinação e passei a pedir três dias de vida, antes de validar. Com a medida antiga a resposta é a mesma: +1,6 pontos (2,6). Depois de validar tornei a conta de quem brilha mais rápida, e confirmei, numa ilha e em 20 mil instantes, que dá exatamente a mesma história.
+
+O que isto **não** mostra: que os bichos não repartam o dia. Com cinco ilhas só se veria uma diferença de um ponto e meio ou mais. Também não separa os olhos, o brilho e o descanso, que vieram juntos, nem diz se o brilho passou a querer dizer alguma coisa.
+
 ## O fundo do mar dá mais maneiras de viver?
 
 **Não sei.** Perto de um terço do mapa é mar fundo e não tinha nada para comer. Pus lá cardumes, e um gene que começa a 0 e deixa mergulhar até aos que andam em baixo. As regras, o [critério](experiencias/2026-12-26-fundo.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1161 a 1165), 25 anos cada. O controlo é a mesma ilha com o mar fundo vazio e, em troca, algas a mais no mar baixo: as que chegam para tirarem delas a mesma energia.
@@ -1066,6 +1153,8 @@ O que isto **não** mostra: que o fundo não faça diferença. Com ilhas tão di
 ## Repetir
 
 ```sh
+node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
+MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
@@ -1109,6 +1198,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/together.ts evolui 1121 25 certo > ilhas/1121-certo.json # semente, anos; «torto» é o controlo, com o lado falso, e «sem» a ilha de sempre
 ./dev.sh server node src/together.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/owls.ts evolui 1141 25 noite > ilhas/1141-noite.json # semente, anos; «neutro» é o controlo
+./dev.sh server node src/owls.ts junta ilhas     # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/abyss.ts 1161 25 fundo > ilhas/1161-fundo.json # semente, anos; «sem» é a ilha de sempre
 ./dev.sh server node src/abyss.ts 1161 25 algas ilhas/1161-fundo.json > ilhas/1161-algas.json # o controlo, com a mesma energia em algas: precisa do ficheiro anterior
 ./dev.sh server node src/abyss.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta

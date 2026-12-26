@@ -2,6 +2,7 @@ import { attackColor } from './attacks';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
+import { drawGleam } from './eyes';
 import { Glances } from './glances';
 import { drawMunch, Meadow } from './grass';
 import { lawn } from './lawn';
@@ -34,7 +35,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'attack' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'attack' | 'night' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -302,6 +303,8 @@ export class IslandMap {
     // Quem está no ar passa por cima das árvores.
     if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
+    // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
+    if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z); }
     if (!this.film) this.fx.top(g);
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });

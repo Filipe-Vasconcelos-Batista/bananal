@@ -4,6 +4,7 @@ import { fights } from '../attacks';
 import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
+import { sees } from '../eyes';
 import { courts, said } from '../glances';
 import { feeds } from '../grass';
 import { helped } from '../hunts';
@@ -17,7 +18,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, kit: bicho.value!.attacks?.genes }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene }; });
 /** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
 const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
@@ -111,6 +112,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.courtship" class="facts"><i class="swatch" :style="{ background: `hsl(${bicho.courtship.fancy * 360} 85% 56%)` }" />{{ courts(bicho.courtship) }}</p>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
       <p v-if="bicho.water" class="facts">{{ water }}</p>
+      <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
       <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>

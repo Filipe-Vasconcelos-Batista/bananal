@@ -6,5 +6,5 @@ import { G } from '../../server/src/engine/genome.ts';
 test('as asas aparecem na página só nas ilhas que as têm, e no lugar certo do genoma', () => {
   const at = GENE.indexOf('Asas'); assert.equal(GENE_AT[at], G.wings); assert.equal(GENE.length, GENE_AT.length); assert.equal(MORE.length, GENE.length); assert.equal(LESS.length, GENE.length);
   assert.ok(genesOf({ care: false, breath: false, wings: true }).includes(at)); assert.ok(!genesOf({ care: true, breath: true, wings: false }).includes(at)); assert.ok(!genesOf(null).includes(at));
-  assert.equal(genesOf({ care: true, breath: true, wings: true, taste: true, armour: true, rivers: true, attacks: true, courtship: true, deep: true }).length, GENE.length);
+  assert.equal(genesOf({ care: true, breath: true, wings: true, taste: true, armour: true, rivers: true, attacks: true, courtship: true, nights: true, deep: true }).length, GENE.length);
 });

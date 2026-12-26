@@ -1,4 +1,5 @@
 import { parts, VIOLET } from './attacks';
+import { drawEyes } from './eyes';
 import type { Look } from './net';
 import { FRUIT } from './taste';
 
@@ -163,10 +164,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (kit) drawGuards(g, kit.body, r, long, wide);
   if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple);
   if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
-  for (const s of [-1, 1]) {
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(r * 0.58, s * r * 0.4, r * 0.27, 0, 7); g.fill();
-    g.fillStyle = '#10213f'; g.beginPath(); g.arc(r * 0.68, s * r * 0.4, r * 0.14, 0, 7); g.fill();
-  }
+  drawEyes(g, c.night ?? 0, r);
 }
 
 /** Duas baforadas a sair do focinho de quem está esfalfado. `t` vai de 0 a 1 e recomeça. */
