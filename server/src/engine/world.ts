@@ -1062,7 +1062,7 @@ export class World {
       home.recognised = true;
       this.emit('espécie', {
         id: home.id, nome: home.name, pai: home.root, paiNome: this.species.get(home.root)?.name ?? null, nasceu: home.born,
-        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder), ...(home.raft && { mar: 1 }),
+        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder), ...(home.root && this.species.has(home.root) && { antes: encodeGenome(this.species.get(home.root)!.founder) }), ...((this.grass || this.leaves) && { verde: 1 }), ...(home.raft && { mar: 1 }),
       });
     }
   }
