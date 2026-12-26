@@ -274,7 +274,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso? | É a seleção, com folga: nos anos 16 a 25 o gene das patas vai em 0,80, e em 0,18 nas ilhas onde não servem para nada. Primeiro saem de rastos, e só depois inventam as patas |
 | Começar sem cérebro ajuda a vida a pegar? | Não sei. Em ilhas pequenas e simples pareceu ajudar muito, mas no mundo grande com todas as regras não se confirmou. O aperto do princípio parece vir das dificuldades do mundo, e foi daí que nasceu a ideia de elas chegarem aos poucos |
 
-Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
+Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo. O que ainda está por fazer está em [ideias](docs/ideias.md).
 
 ## Como funciona
 
