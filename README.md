@@ -30,9 +30,9 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo n
 
 | | O que muda |
 |---|---|
-| **O lugar** | Um oeste gelado e um leste quente |
+| **O lugar** | Um oeste gelado e um leste quente, ou um equador: quente a meio, frio nas pontas norte e sul |
 | | Eras quentes e geladas, à vez |
-| | Um norte chuvoso e um sul seco |
+| | Um norte chuvoso e um sul seco ou, com equador, duas faixas secas |
 | | Um mar que sobe e desce |
 | | Rios, lagos e sede |
 | | Terra que muda, e leva os rios com ela |
@@ -247,7 +247,11 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **O clima** (só nas ilhas que nascem com ele). A oeste faz frio e a leste calor, cada vez mais até às pontas. No frio um corpo pequeno gasta mais, no calor gasta mais um grande, até 60% da despesa de quem está parado, para os corpos nos extremos do tamanho. Os bichos não sentem a temperatura, só lhe pagam o preço. Se durante três anos seguidos os do frio forem bem maiores do que os do calor, a crónica conta-o, sem jurar que foi do clima: numa de três ilhas sem ele, a mesma diferença apareceu por acaso.
 
-**As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado. Em dez ilhas, durante 30 anos, não vi que as eras o evitassem.
+**As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado. Em dez ilhas, durante 30 anos, não vi que as eras o evitassem. Ao criar a ilha podes escolher uma volta mais longa, de 60 ou 200 anos.
+
+**O equador** (só nas ilhas que nascem com ele). Em vez de o frio estar a oeste e o calor a leste, a linha do meio do mapa é a mais quente, e arrefece-se a caminho das duas pontas. A terra tem, em média, o mesmo calor que teria sem ele. Mas numa só ilha os extremos ficam mais perto uns dos outros, e há mais terra muito quente e muito fria. O corpo, a fruta, a geada, a sede, a erva e o desenho do chão usam todos a mesma conta. Com as eras, uma era quente alarga a faixa quente para as pontas, e uma gelada encolhe-a contra o equador. Com a chuva, chove muito no equador e nas pontas, e quase nada nas duas faixas entre eles, que não se mexem com as eras.
+
+**Atrás do calor.** Num mundo com equador mede-se, uma vez por estação, a que distância dele vive cada espécie com doze bichos ou mais. O botão **Atrás do calor** desenha isso ao longo do tempo, por cima das faixas do clima. De um auge das eras ao seguinte, se uma espécie se deslocou para o lado da faixa em que vivia, a crónica conta-o, com os números. E separa duas coisas que se confundem: o que foi andado, de mães para crias, e o que é só ter morrido mais gente de um lado e nascido mais do outro. A conta é exata, porque cada bicho sabe onde estava no último auge o seu antepassado. Os bichos não a sentem, e nada no mundo olha para ela.
 
 **O peso** (só nas ilhas que nascem com ele). Um corpo que cresce ganha força com a grossura, mas peso com o volume: é por isso que um elefante não salta. Sem esta regra, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno e ainda é um pouco mais rápido, e houve um mundo que se encheu de gigantes. Com ela, quem passa do tamanho médio paga como na natureza e fica mais lento. Do meio para baixo não muda nada.
 
