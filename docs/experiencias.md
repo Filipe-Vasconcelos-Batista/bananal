@@ -660,6 +660,24 @@ Dois avisos quanto a essa corrida. A prova mostra que os dois lados melhoram um 
 
 O que isto **não** mostra: que uma corrida destas não possa acontecer. Outros preços, dentes que servissem para mais alguma coisa, ou um mundo grande, onde os caçadores não perdessem o jeito em todo o lado ao mesmo tempo, podiam dar outra história.
 
+## Insetos: comida que pica e poliniza
+
+**Não vi que façam uma ilha mais variada, nem menos.** Juntei enxames que polinizam as bananeiras, alimentam quem os apanha e picam quem lhes morde. A ideia era abrir lugar a bichos pequenos e a mais espécies. Para não confundir os insetos com a comida que trazem, comparei cada ilha com outra igual, sem insetos, em que caíram bananas a mais: as que chegaram para os bichos comerem delas a mesma energia, estação a estação. As regras, o [critério](experiencias/2026-12-26-insetos.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 981 a 985), 25 anos cada, e conta a segunda metade. O limite era 2,78 erros-padrão.
+
+| | Insetos | A mesma comida em fruta | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Espécies com nome | 6,9 | 7,1 | −0,3 (1,3) | −0,2: não sei |
+| Bichos com tamanho abaixo de 0,3 | 73% | 77% | −4 pontos (16) | −0,2: não sei |
+| Tempo em que os três modos de vida convivem | 51% | 62% | −11 pontos (23) | −0,5: não sei |
+
+Era o que eu previa. As ilhas são tão diferentes umas das outras que, com cinco pares, só se veria uma diferença de quase quatro espécies. Uma mais pequena pode existir, para um lado ou para o outro. A comida a mais em fruta foi a certa: em todas as ilhas comeu-se mais de 99,5% do que era devido.
+
+**As cores.** Só descrição. A cor de um enxame não faz nada, mas os bichos aprendem o que esperar de cada uma. Esperava ver cores que avisam, e depois mentirosos que as copiam sem picar. Quase não apareceram: uma família de cores em que pelo menos seis em cada dez picassem a sério existiu, em média, um terço do tempo numa ilha, e pouco mais de 1% do tempo ou nada nas outras quatro. O ferrão ficou, em média, entre 0,15 e 0,20, perto de onde começou. Os mentirosos são tão poucos que não digo nada sobre eles.
+
+**O que correu mal.** Na afinação, primeiro os enxames eram comidos até quase desaparecer. Depois encheram a ilha e deixaram de se dividir, e a evolução deles parou. Depois uma dentada rendia tanto que os corpos grandes viviam de enxames, ao contrário do que eu queria. As regras finais corrigem as três coisas, mas não conseguem o que eu procurava. Na última volta da afinação, os três modos de vida conviveram menos 38 pontos com insetos (erro-padrão 18). Nas ilhas da validação a descida foi mais pequena e não se distingue do acaso, por isso não sei se é real.
+
+O que isto **não** mostra: que os insetos não façam diferença. O plano tinha quatro braços e mais ilhas, e foi encurtado antes de validar. Não testei se aprender as cores serve de alguma coisa, nem mais de 25 anos.
+
 ## Repetir
 
 ```sh
@@ -695,6 +713,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
 ./dev.sh server node src/race-table.ts ilhas     # junta uma pasta com tudo isto e responde às perguntas
+./dev.sh server node src/swarms.ts 981 25 insetos > ilhas/981-insetos.json # semente, anos
+./dev.sh server node src/swarms.ts 981 25 fruta ilhas/981-insetos.json > ilhas/981-fruta.json # a mesma comida em fruta: precisa do ficheiro anterior; «sem» é a ilha de sempre
+./dev.sh server node src/swarms-table.ts ilhas/98*.json # junta tudo e responde à pergunta
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```
