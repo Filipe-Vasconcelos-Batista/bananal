@@ -6,7 +6,7 @@ import type { World } from './engine/world.ts';
 import type { Store } from './store.ts';
 
 export interface Heirs { /** nomes de algumas das espécies vivas que dela descendem */ names: string[]; /** quantas espécies vivas com nome */ living: number; /** quantas vivas ainda sem nome */ unnamed: number; /** quantas com nome, já extintas */ gone: number }
-export interface Fossil { id: number; name: string; born: number; died: number; peak: number; /** a espécie com nome de que descendia */ from: string; look: { size: number; diet: number; aqua: number; hue: number; pattern: number; wings: number; shell: number; teeth: number; kit?: number[]; night?: number; neck?: number; dive?: number; dig?: number; legs?: number }; heirs: Heirs }
+export interface Fossil { id: number; name: string; born: number; died: number; peak: number; /** a espécie com nome de que descendia */ from: string; look: { size: number; diet: number; aqua: number; hue: number; pattern: number; wings: number; shell: number; teeth: number; kit?: number[]; night?: number; neck?: number; dive?: number; dig?: number; legs?: number; mane?: number }; heirs: Heirs }
 export interface Layer { /** primeiro e último ano */ from: number; to: number; fossils: Fossil[]; /** quantas ficaram por mostrar */ hidden: number }
 export interface Museum { now: number; living: number; total: number; period: number; /** a que durou mais e a mais numerosa, 0 se não há */ longest: number; largest: number; /** da mais antiga para a mais recente */ layers: Layer[] }
 
@@ -22,7 +22,7 @@ export function portrait(store: Store, id: number): Fossil['look'] {
   let look = looks.get(id);
   if (!look) {
     const g = decodeGenome(store.speciesById(id)!.genome), v = (k: number) => Math.round((g[k] ?? 0) * 1000) / 1000;
-    looks.set(id, look = { size: v(G.size), diet: v(G.diet), aqua: v(G.aqua), hue: v(G.hue), pattern: v(G.pattern), wings: v(G.wings), shell: v(G.shell), teeth: v(G.teeth), ...(kitGenes(g).some((x) => x > 0) && { kit: kitGenes(g) }), ...(v(G.night) && { night: v(G.night) }), ...(v(G.neck) && { neck: v(G.neck) }), ...(v(G.dive) && { dive: v(G.dive) }), ...(v(G.dig) && { dig: v(G.dig) }), ...(v(G.legs) && { legs: v(G.legs) }) });
+    looks.set(id, look = { size: v(G.size), diet: v(G.diet), aqua: v(G.aqua), hue: v(G.hue), pattern: v(G.pattern), wings: v(G.wings), shell: v(G.shell), teeth: v(G.teeth), ...(kitGenes(g).some((x) => x > 0) && { kit: kitGenes(g) }), ...(v(G.night) && { night: v(G.night) }), ...(v(G.neck) && { neck: v(G.neck) }), ...(v(G.dive) && { dive: v(G.dive) }), ...(v(G.dig) && { dig: v(G.dig) }), ...(v(G.legs) && { legs: v(G.legs) }), ...(v(G.mane) && { mane: v(G.mane) }) });
   }
   return look;
 }

@@ -45,6 +45,7 @@ const RULES: [string, [string, string][]][] = [
     ['encontros', 'Memória das cores de quem os mordeu'],
     ['sono', 'É preciso dormir: quem está acordado cansa-se, e quem dorme não vê quem chega'],
     ['disfarce', 'Quem está quieto e tem a cor do chão vê-se mal, e quem se mostra parece maior'],
+    ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
     ['limpeza', 'Carraças, e quem as tira aos outros'],
     ['estomago', 'Barriga: a carne enche pouco, as folhas e as algas enchem muito'],
