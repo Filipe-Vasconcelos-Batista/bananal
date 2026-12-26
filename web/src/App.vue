@@ -7,6 +7,7 @@ import Help from './components/Help.vue';
 import Islands from './components/Islands.vue';
 import Documentary from './components/Documentary.vue';
 import Film from './components/Film.vue';
+import Lives from './components/Lives.vue';
 import Museum from './components/Museum.vue';
 import River from './components/River.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
@@ -25,7 +26,7 @@ const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanva
 const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'], ill: ['Doença', 'são', 'doente'], care: ['Cuidado com as crias', 'nenhum', 'muito'], breath: ['Fôlego', 'arranque', 'resistência'], wings: ['Asas', 'nenhumas', 'grandes'], learn: ['Aprende com o que come', 'nada', 'muito'], shell: ['Carapaça', 'nenhuma', 'inteira'], teeth: ['Dentes', 'fracos', 'fortes'], dive: ['Mergulho', 'nenhum', 'fundo'], dig: ['Garras de escavar', 'nenhumas', 'grandes'], attack: ['Como mordem', '', ''], night: ['Olhos', 'de dia', 'de noite'], neck: ['Pescoço', 'nenhum', 'comprido'] } as const;
 const tint = ref<keyof typeof TINTS>('natural');
 watch(tint, (t) => { if (map) map.tint = t; });
-const film = ref(false), documentary = ref(false), river = ref(false), museum = ref(false), choosing = ref(false), helping = ref(false), old = ref(false), sounding = ref(false);
+const film = ref(false), documentary = ref(false), river = ref(false), lives = ref(false), museum = ref(false), choosing = ref(false), helping = ref(false), old = ref(false), sounding = ref(false);
 watch(old, (o) => { if (map) map.old = o; }); watch([film, documentary], ([f, d]) => { if (f || d) old.value = false; });
 let sound: IslandSound | null = null;
 let map: IslandMap | null = null, ro: ResizeObserver | null = null, resume = 4;
@@ -98,11 +99,12 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
         <div class="group" role="group" aria-label="Velocidade"><button v-for="v in state.hello?.speeds" :key="v" :aria-pressed="speed === v" @click="setSpeed(v)">{{ v ? `${v}×` : 'Pausa' }}</button></div>
         <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
         <div v-if="state.hello?.geography" class="group"><button :aria-pressed="old" @click="old = !old">Mapa antigo</button></div>
-        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button @click="documentary = !!map">Documentário</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><a href="/gazeta">Gazeta</a><button @click="river = true">Rio</button><button @click="museum = true">Museu</button><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
+        <div class="group"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button @click="documentary = !!map">Documentário</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><a href="/gazeta">Gazeta</a><button @click="river = true">Rio</button><button @click="lives = true">Vidas</button><button @click="museum = true">Museu</button><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
       </div>
       <Documentary v-if="documentary" :map="map!" @close="documentary = false" />
       <Help v-if="helping" @close="helping = false" />
       <River v-if="river" @close="river = false" @species="(id) => { species = id; tab = 'especies'; }" />
+      <Lives v-if="lives" @close="lives = false" @species="(id) => { species = id; tab = 'especies'; }" />
       <Museum v-if="museum" @close="museum = false" />
       <Islands v-if="choosing" @close="choosing = false" />
     </main>
