@@ -42,6 +42,32 @@ function drawWings(g: CanvasRenderingContext2D, wing: number, r: number, spread:
 }
 /** Gene a partir do qual as asas se veem. */
 const WINGED = 0.04;
+/** Genes a partir dos quais a carapaça e os dentes se veem. */
+const CLAD = 0.05;
+/** As pontas das placas, que saem do corpo dos dois lados. Desenham-se antes dele, e é por elas que se reconhece a silhueta. */
+function drawSpikes(g: CanvasRenderingContext2D, shell: number, r: number, long: number, wide: number, light: string): void {
+  g.fillStyle = light;
+  for (const s of [-1, 1]) for (const x of [-0.62, -0.2, 0.22]) {
+    const px = x * r * long, py = s * r * wide * Math.sqrt(1 - x * x) * 0.9, out = r * (0.08 + 0.34 * shell), half = r * (0.15 + 0.1 * shell);
+    g.beginPath(); g.moveTo(px + half, py); g.lineTo(px - out * 0.45, py + s * out); g.lineTo(px - half, py); g.closePath(); g.fill(); g.stroke();
+  }
+}
+/** As placas das costas: três ao longo da espinha, que crescem até se tocarem, e outras de cada lado quando a carapaça já é grande. */
+function drawPlates(g: CanvasRenderingContext2D, shell: number, r: number, long: number, wide: number, light: string, simple: boolean): void {
+  g.save(); g.lineJoin = 'round'; g.fillStyle = light; g.lineWidth *= 0.8;
+  const plate = (x: number, y: number, a: number) => { g.beginPath(); for (let i = 0; i < 6; i++) { const t = i / 6 * 2 * Math.PI; g.lineTo((x + Math.cos(t) * a) * r * long, (y + Math.sin(t) * a * 1.3) * r * wide); } g.closePath(); g.fill(); g.stroke(); };
+  const side = (shell - 0.3) / 0.7;
+  if (side > 0 && !simple) for (const s of [-1, 1]) for (const x of [-0.46, -0.08]) plate(x, s * 0.56, 0.1 + 0.13 * side);
+  for (const x of [-0.66, -0.27, 0.12]) plate(x, 0, 0.12 + 0.14 * shell);
+  g.restore();
+}
+/** Dois dentes claros à frente do focinho, um de cada lado, tão compridos como o gene. */
+function drawTeeth(g: CanvasRenderingContext2D, teeth: number, r: number, long: number, open: boolean): void {
+  const root = r * long * 0.8, tip = r * (long + 0.22 + 0.6 * teeth), thick = r * (0.13 + 0.1 * teeth), at = r * (open ? 0.5 : 0.36);
+  g.save(); g.lineJoin = 'round'; g.fillStyle = '#fffdf5';
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(root, s * (at + thick)); g.quadraticCurveTo(tip, s * (at + thick * 0.9), tip, s * (at - r * (open ? 0.08 : 0.24))); g.quadraticCurveTo(tip - r * 0.22, s * (at - thick * 0.6), root, s * (at - thick)); g.closePath(); g.fill(); g.stroke(); }
+  g.restore();
+}
 /** Sombra no chão de quem está no ar, afastada do corpo tanto quanto ele está alto. */
 export function drawShadow(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, wing: number): void {
   g.save(); g.translate(x + r * 0.9, y + r * 1.5); g.rotate(a); g.fillStyle = 'rgba(16,33,63,.28)';
@@ -59,6 +85,8 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   g.lineWidth = Math.max(0.8, r * 0.13); g.strokeStyle = '#10213f'; g.fillStyle = dark;
   const wing = c.wings ?? 0, lid = tint ?? bodyColor(c.hue, 78);
   if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple); g.fillStyle = dark; }
+  const shell = c.shell ?? 0, teeth = c.teeth ?? 0;
+  if (shell > CLAD) { drawSpikes(g, shell, r, long, wide, lid); g.fillStyle = dark; }
   // Cauda: leque nos nadadores, ponta nos terrestres
   g.beginPath();
   g.moveTo(-r * long * 0.75, 0);
@@ -76,6 +104,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (c.diet > 0.4) {
     g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();
   }
+  if (teeth > CLAD) drawTeeth(g, teeth, r, long, biting);
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.fillStyle = fill; g.fill();
   if (!simple && !tint) {
     g.save(); g.clip(); g.fillStyle = dark; g.globalAlpha = 0.55;
@@ -84,6 +113,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
     g.restore();
   }
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.stroke();
+  if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple);
   if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
   for (const s of [-1, 1]) {
     g.fillStyle = '#fff'; g.beginPath(); g.arc(r * 0.58, s * r * 0.4, r * 0.27, 0, 7); g.fill();

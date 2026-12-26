@@ -25,7 +25,7 @@ function winter(w: World): { low: number; born: number } {
 }
 function note(w: World) {
   const dice = new Rng(77), n = w.creatures.length; let far = 0; for (let i = 0; i < 3000; i++) far += distance(dice.pick(w.creatures).genome, dice.pick(w.creatures).genome) / 3000;
-  return { bichos: n, tamanho: mean(w, G.size), pequenos: small(w), mutacao: mean(w, G.mutation), variedade: far, modos: [0, 1, 2].map((k) => w.creatures.filter((c) => wayOf(c.genome) === k).length), especies: [...w.species.values()].filter((s) => s.recognised && s.count >= 5).length };
+  return { bichos: n, tamanho: mean(w, G.size), pequenos: small(w), /** acima de 0,8, como na experiência do peso */ gigantes: w.creatures.filter((c) => c.genome[G.size]! > 0.8).length / n, mutacao: mean(w, G.mutation), variedade: far, modos: [0, 1, 2].map((k) => w.creatures.filter((c) => wayOf(c.genome) === k).length), especies: [...w.species.values()].filter((s) => s.recognised && s.count >= 5).length };
 }
 const w = fresh(), before = note(w), alive = new Set(w.creatures.map((c) => c.species)); let low = 0, done = 0;
 if (arm === 'inverno') { low = winter(w).low; done = seasons * SEASON; }

@@ -1,10 +1,12 @@
 import { notify, send, state, type Bicho } from './net';
 
 const KIND = 'bananal-passaporte';
+/** Os genes que vieram depois, a partir do fôlego, e o valor com que todos nascem. */
+const LATER = 11, BORN = [0.5, 0, 0, 0, 0];
 /** Guarda o bicho num ficheiro pequeno, com o genoma completo. */
 export function savePassport(b: Bicho): void {
-  // Os últimos genes que estão no valor com que todos nascem não se escrevem, como antes de existirem, para que um Bananal mais antigo o saiba ler.
-  const born = [0.5, 0, 0]; let n = b.genes.length; while (n > 11 && b.genes[n - 1] === born[n - 12]) n--;
+  // Os últimos que estão como nasceram não se escrevem, para que um Bananal de antes de esses genes existirem o saiba ler.
+  let n = b.genes.length; while (n > LATER && b.genes[n - 1] === BORN[n - 1 - LATER]) n--;
   // Um cérebro que cresce já vem escrito do servidor.
   const genes = b.genes.slice(0, n), bytes = new Uint8Array(Float32Array.from([...genes, ...b.weights]).buffer);
   let s = ''; for (const v of bytes) s += String.fromCharCode(v);

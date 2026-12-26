@@ -11,7 +11,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NI = 22, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0 }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0 }; });
 const yi = (i: number) => 9 + i * 14.2, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
 const gap = computed(() => Math.min(30, 270 / Math.max(1, bicho.value!.hidden.length - 1))), yh = (h: number) => 159 + (h - (bicho.value!.hidden.length - 1) / 2) * gap.value;
@@ -40,6 +40,13 @@ const gait = computed(() => {
 const wings = computed(() => {
   const { lift, reach } = bicho.value!.flight!, up = `Chega a ${pct(reach)} da altura da copa`;
   return !lift ? `Não tem asas. ${up}, só pelo tamanho.` : lift < 0.05 ? `${up}. As asas ainda quase não ajudam.` : lift < 1 ? `Não voa. ${up}, a saltar, e escapa a parte das dentadas.` : 'As asas chegam para voar: colhe fruta em toda a copa e passa por cima da água. Para apanhar o que está no chão, tem de pousar.';
+});
+/** O que a carapaça e os dentes lhe dão e lhe tiram, em palavras. */
+const armour = computed(() => {
+  const { shell, teeth, lets, pace, chews, upkeep } = bicho.value!.armour!;
+  const back = shell < 0.02 ? 'Não tem carapaça.' : `A carapaça deixa passar ${pct(lets[0])} de cada dentada, ou ${pct(lets[1])} se quem morde tiver os dentes no máximo. Anda a ${pct(pace)} da velocidade que teria sem ela.`;
+  const mouth = teeth < 0.02 ? 'Não tem dentes para carapaças.' : `Os dentes desfazem ${pct(0.8 * teeth)} da carapaça de quem ele morde, e da fruta só aproveita ${pct(chews)}.`;
+  return `${back} ${mouth}${upkeep > 0.005 ? ` Com isto gasta mais ${pct(upkeep)} parado.` : ''}`;
 });
 const days = (ticks: number) => { const d = Math.max(1, Math.round(ticks / 1200)); return d === 1 ? 'um dia' : `${d} dias`; };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -80,6 +87,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.flight" class="facts">{{ wings }}</p>
       <template v-if="bicho.taste"><h2>O que aprendeu</h2><dl class="bars"><div v-for="(t, i) in TINTS" :key="t"><dt>Fruta {{ t }}</dt><dd class="both"><i :class="{ bad: bicho.taste.likes[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.taste.likes[i]!) / 2), width: pct(Math.abs(bicho.taste.likes[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ learned(bicho.taste.likes) }} Neste momento a boa é a {{ TINTS[bicho.taste.good] }}.{{ bicho.genes[12] ? '' : ' Não tem o gene de aprender.' }}</p></template>
+      <p v-if="bicho.armour" class="facts">{{ armour }}</p>
     </template>
   </section>
 </template>

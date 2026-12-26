@@ -3,11 +3,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas e o aprender vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça e os dentes vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -17,6 +17,8 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.breath, MIDDLE],
   [G.wings, 0],
   [G.learn, 0],
+  [G.shell, 0],
+  [G.teeth, 0],
 ];
 
 export const INPUTS = [
@@ -227,7 +229,7 @@ export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut
 /**
  * Os últimos genes que estão no valor com que todos nascem não se escrevem, como antes de existirem: sem essas regras, o que se
  * guarda é igual, letra a letra. O cuidado escreve-se sempre, porque já se escrevia.
- * Um cérebro que cresce escreve-se de outra maneira, que diz a versão e quantos genes do corpo tem: `n1.14:` e os números todos.
+ * Um cérebro que cresce escreve-se de outra maneira, que diz a versão e quantos genes do corpo tem: `n1.` com o número de genes do corpo e os números todos.
  */
 export function encodeGenome(g: Genome): string {
   if (grows(g)) return `n1.${NG}:${Buffer.from(g.buffer, g.byteOffset, g.byteLength).toString('base64')}`;

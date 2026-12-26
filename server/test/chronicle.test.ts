@@ -99,3 +99,8 @@ test('com uma só espécie com nome não se diz que ninguém é mais numeroso, e
     assert.doesNotMatch(t, /Entre 1|mais numeros|À frente/); assert.deepEqual(leaderIn(t), { name: 'Ilhovagus tenax', count: 104 });
   }
 });
+test('o balanço não fala de causas de morte que não houve', () => {
+  const year = (fome: number, predacao: number, velhice: number) => [0, 1, 2].map((k) => narrate({ tick: (k + 1) * YEAR, type: 'ano', data: { ano: k + 1, nasceram: 9, vivos: 50, especies: 2, fome, predacao, velhice, arvores: 5 } })!.text).join(' ');
+  assert.match(year(20, 80, 0), /Em cada cem mortes, 20 foram de fome e 80 de caça\./); assert.match(year(70, 20, 10), /70 foram de fome, 20 de caça e 10 de velhice\./);
+  assert.match(year(50, 0, 0), /Quase todas as mortes foram de fome\./); assert.doesNotMatch(year(999, 1, 0), /\b0 de|100 foram/);
+});

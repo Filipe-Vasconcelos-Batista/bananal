@@ -55,7 +55,7 @@ function silhouette(look: Look, r: number, x: number, w: number, h: number, d: n
 }
 /** Fóssil centrado numa tela de w por h, com `d` píxeis por unidade. As recordistas ficam em âmbar. */
 export function drawFossil(g: CanvasRenderingContext2D, look: Look, w: number, h: number, d: number, amber: boolean): void {
-  const long = 1.12 + look.aqua * 0.35, wide = 0.92 - look.aqua * 0.2, tail = 1.75 + look.aqua * 0.35, nose = long + (look.diet > 0.4 ? 0.42 : 0);
+  const long = 1.12 + look.aqua * 0.35, wide = 0.92 - look.aqua * 0.2, tail = 1.75 + look.aqua * 0.35, nose = long + Math.max(look.diet > 0.4 ? 0.42 : 0, look.teeth ? 0.22 + 0.6 * look.teeth : 0);
   // Ocupa quase toda a tela, com a cauda e o focinho à mesma distância das margens; os corpulentos ficam maiores.
   const r = Math.min(w * (0.62 + look.size * 0.3) / (tail + nose), h * 0.43 / Math.max(1, look.wings ? 1.1 + 1.75 * look.wings : 1)), x = w / 2 + (tail - nose) / 2 * r;
   if (amber) {
