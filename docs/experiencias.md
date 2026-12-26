@@ -2013,3 +2013,11 @@ Quem andava cá fora também abriu mais a boca, e até mais. Por isso, mesmo que
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-sabores.md) estão à parte. Em cinco ilhas por braço (sementes 1751 a 1755), 25 anos cada, mediu-se quanto o sabor da fruta comida corresponde ao paladar de quem a come, para lá do que daria trocar as frutas do dia entre os bichos: 0 é nada, 1 é o máximo. Deu 0,129 com a regra e −0,010 onde cada fruta valia como se tivesse o sabor de outra árvore. A diferença foi de 0,139, com um erro-padrão de 0,068, e são 2,04 erros-padrão quando o limite era 2,78.
 
 Em quatro ilhas foi para cima, mas entre 0,044 e 0,388, e numa ficou no zero. Em duas a crónica viu duas espécies a comerem cada uma a sua fruta. A regra não deu nem tirou comida: a fruta rendeu 1,0003 vezes o que renderia sem ela.
+
+## As árvores roídas passam a chamar quem caça?
+
+**Não sei, e nada aponta para o sim.** O [critério, a previsão e os números](experiencias/2026-12-26-socorro.md) estão à parte. Uma árvore pode agora largar um cheiro quando lhe roem as folhas, e paga-o em fruta. Antes de a ligar medi se havia um primeiro passo, e há: em duas ilhas sem a regra, quem cheirasse e andasse contra o vento ficava mais perto de quem roeu 90% e 89% das vezes, contra 43% e 42% num passo à sorte.
+
+Em cinco ilhas por braço (sementes 1771 a 1775), 25 anos cada, vi para que lado viram os que já mataram alguém, quando cheiram folha roída. Viraram para o lado certo 50,6% das vezes com o cheiro certo, e 51,3% com o cheiro a sair de outra árvore. A diferença foi de −0,7 pontos, com um erro-padrão de 0,8. São 0,89 erros-padrão, e o limite era 2,78. Só quatro dos cinco pares contam, porque numa ilha houve 380 casos e eram precisos 1000.
+
+Nas pontas da cadeia também não se viu nada: roeram-se 7,1 casas de folhas por árvore e por ano com o cheiro certo e 6,4 com o trocado, com diferenças enormes de ilha para ilha. O passo existe e ninguém mostrou tê-lo descoberto. As árvores começaram com meio gene, por isso não perguntei se ele aparece sozinho.

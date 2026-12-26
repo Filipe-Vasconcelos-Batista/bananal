@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { bodyColor, drawCritter, drawFood } from '../draw';
 import { drawSign } from '../glances';
+import { drawCry } from '../outcry';
 import { drawHunt } from '../hunts';
 import { state, type Look } from '../net';
 import { drawShine, drawTicks } from '../cleaning';
@@ -22,6 +23,7 @@ const SIGNS = computed<Sign[]>(() => [
   ...(state.hello?.courtship ? [['Agradaram-se', 'Acabaram de ter uma cria juntos.', sign(5), '#86bb58'], ['Recusou-o', 'Não quis ter crias com o outro.', sign(6), '#86bb58']] as Sign[] : []),
   ...(state.hello?.company ? [['Mordido por vários', 'Uma marca por cada um dos que o mordem.', (g) => { g.scale(0.75, 0.75); body({ hue: 0.3 })(g); drawHunt(g, { r: 12, n: 3 }, 1.2, 1, [2.6, 0.2]); }, '#86bb58']] as Sign[] : []),
   ...(state.hello?.leaves ? [['Pescoço comprido', 'Chega às folhas das árvores mais altas.', (g) => { g.translate(-12, 0); g.scale(0.8, 0.8); body({ neck: 0.9, hue: 0.12, pattern: 0.5 })(g); }, '#86bb58']] as Sign[] : []),
+  ...(state.hello?.outcry ? [['Fios verdes na copa', 'Roeram-lhe as folhas, e largou cheiro.', (g) => { g.save(); g.translate(0, 12); g.fillStyle = '#2f7d32'; for (let k = 0; k < 8; k++) { g.rotate(Math.PI / 4); g.beginPath(); g.ellipse(8, 0, 9, 3, 0, 0, 7); g.fill(); } g.restore(); drawCry(g, 0, 12, 40, 0); }, '#86bb58']] as Sign[] : []),
   ...(state.hello?.brine ? [['Fitas na água', 'Algas do mar baixo. Voltam a crescer onde as comeram.', (g) => { g.lineCap = 'round'; g.lineWidth = 2.4; for (const [x, y, c] of [[-16, -9, '#0b6a63'], [2, -3, '#17857a'], [-12, 5, '#3fae93'], [4, 11, '#0b6a63']] as const) { g.strokeStyle = c; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 5, y - 5, x + 9, y + 5, x + 14, y); g.stroke(); } }, '#5cb8cf'], ['Sem patas, ou com cotos', 'Em terra quase não anda.', body({ aqua: 0.9, hue: 0.05, legs: 0.15 }), '#5cb8cf']] as Sign[] : []),
   ...(state.hello?.display ? [['Com juba', 'Eriçada, faz parecer maior do que é. A morder vale o mesmo.', (g) => { g.scale(0.8, 0.8); body({ mane: 0.9, shown: 1, hue: 0.09 })(g); }, '#86bb58']] as Sign[] : []),
   ...(state.hello?.nights ? [['Olhos grandes, cor de âmbar', 'Vê melhor de noite, e pior de dia.', body({ night: 1, hue: 0.6 }), '#86bb58']] as Sign[] : []),
