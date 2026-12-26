@@ -1,0 +1,42 @@
+<script setup lang="ts">
+/** A porta de entrada: todos os mundos que estão a correr, um resumo de cada um, e as histórias. Só existe onde corre o porteiro (server/src/gate.ts). */
+import { onMounted, onUnmounted, ref } from 'vue';
+import Tale from './components/Tale.vue';
+import { api } from './net';
+import { STORIES } from './stories';
+interface Note { date: string; title: string; text: string }
+interface World { nome: string; sobre: string; porta: number; vivo: { quando: string; bichos: number; especies: number } | null; balanco: Note | null; seculo: Note | null; novas: Note[] }
+document.documentElement.classList.add('reading'); document.title = 'Bananal: os mundos';
+const worlds = ref<World[]>([]), failed = ref(false), open = ref(location.hash.slice(3)); let timer = 0;
+const load = async () => { try { worlds.value = await api<World[]>('casa'); failed.value = false; } catch { failed.value = true; } };
+const link = (w: World, path = '/') => `http://${location.hostname}:${w.porta}${path}`;
+onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmounted(() => clearInterval(timer));
+</script>
+<template>
+  <header class="home-head"><h1>Bananal</h1><p>Mundos onde a vida se inventa sozinha. Podes ver tudo e dar nome aos bichos. O resto é com eles.</p><nav aria-label="Nesta página"><a href="#mundos">Os mundos</a><a href="#historias">As histórias</a></nav></header>
+  <main class="home">
+    <section id="mundos" aria-labelledby="t-mundos"><h2 id="t-mundos">Os mundos</h2>
+      <p v-if="failed" role="status">Não consegui falar com os mundos. Volto a tentar daqui a pouco.</p><p v-else-if="!worlds.length" role="status">A ligar aos mundos…</p>
+      <article v-for="w in worlds" :key="w.porta" class="world">
+        <h3>{{ w.nome }}</h3><p>{{ w.sobre }}</p>
+        <template v-if="w.vivo">
+          <p class="now"><b>{{ w.vivo.quando }}</b><span>{{ w.vivo.bichos }} bichos</span><span>{{ w.vivo.especies }} espécies</span></p>
+          <p class="ways"><a class="solid" :href="link(w)">Ver ao vivo</a><a class="plain" :href="link(w, '/livro')">Livro</a><a class="plain" :href="link(w, '/gazeta')">Gazeta</a></p>
+          <div v-if="w.balanco" class="note"><h4>{{ w.balanco.title }}</h4><p>{{ w.balanco.text }}</p></div>
+          <details v-if="w.novas.length || w.seculo"><summary>O que lá aconteceu de maior</summary><ol><li v-for="n in [...w.novas, ...(w.seculo ? [w.seculo] : [])]" :key="n.date + n.title"><time>{{ n.date }}</time><b>{{ n.title }}</b><p>{{ n.text }}</p></li></ol></details>
+        </template>
+        <p v-else class="now">Este mundo não responde agora.</p>
+      </article>
+    </section>
+    <section id="historias" class="stories" aria-labelledby="t-historias"><h2 id="t-historias">As histórias</h2><p>A crónica conta tudo o que acontece. Aqui está só o que me pareceu bonito, em qualquer dos mundos.</p>
+      <details v-for="s in STORIES" :id="`h-${s.key}`" :key="s.key" class="tale" :open="open === s.key"><summary><b>{{ s.title }}</b><span>{{ s.where }}</span></summary><Tale :s="s" /></details>
+    </section>
+  </main>
+</template>
+<style>
+.home-head { background: var(--blue); color: var(--white); padding: 36px max(20px, calc(50vw - 340px)) 28px; } .home-head h1 { font: 400 clamp(2.4rem, 12vw, 4rem)/1 'Bowlby One', sans-serif; color: var(--yellow); } .home-head p { margin-top: 12px; font-size: 1.15rem; max-width: 34ch; } .home-head nav { margin-top: 18px; display: flex; gap: 20px; } .home-head nav a { font-weight: 600; padding: 8px 0; }
+main.home { overflow: visible; max-width: 720px; margin: 0 auto; padding: 8px 20px 64px; } main.home :focus-visible { outline-color: var(--ink); } .home h2 { font: 400 1.6rem/1.15 'Bowlby One', sans-serif; margin: 32px 0 10px; }
+.world { padding: 22px 0; border-bottom: 2px solid var(--ink); } .world h3 { font-size: 1.45rem; } .world h4 { font-size: 1rem; } .now { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; font-variant-numeric: tabular-nums; } .now b { flex: 1 1 100%; } .ways { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; } .ways a { margin: 0; padding: 11px 18px; text-decoration: none; }
+.world .note { background: var(--pale); border-radius: 8px; padding: 12px 16px; } .world li { padding: 10px 0; border-top: 1px solid var(--line); } .world time { display: block; font-size: .875rem; color: var(--soft); } .world summary { padding: 8px 0; } .world details { margin-top: 8px; } .world ol { margin-top: 4px; }
+.tale { margin: 0; border-bottom: 1px solid var(--line); } .tale > summary { padding: 14px 0; } .tale > summary span { display: block; font-size: .875rem; color: var(--soft); font-weight: 400; } .home .stories article { padding: 10px 0 24px; border: 0; }
+</style>

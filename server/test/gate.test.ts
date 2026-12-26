@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { createServer, get } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { WebSocket, WebSocketServer } from 'ws';
+import { allowed, openGate } from '../src/gate.ts';
+
+test('de quem vê só passa o bicho que está a seguir e o nome que lhe dá', () => {
+  assert.equal(allowed('{"t":"seguir","id":7,"x":1}'), '{"t":"seguir","id":7}');
+  assert.equal(allowed('{"t":"name","id":7,"name":"Rosa","x":1}'), '{"t":"name","id":7,"name":"Rosa"}');
+  for (const m of ['{"t":"velocidade","v":0}', '{"t":"ilha","nome":"x"}', '{"t":"bananas","x":1,"y":1}', '{"t":"tree","x":1,"y":1}', '{"t":"plague","x":1,"y":1}', '{"t":"name","id":1}', '{"t":"name","id":1.5,"name":"a"}', '{"t":"revive","id":1}', '{"t":"arrive"}', '{"t":"duelo","a":1,"b":2}', '{"t":"seguir","id":"7"}', 'null', '[]', 'lixo']) assert.equal(allowed(m), null, m);
+});
+test('o porteiro mostra os mundos, não deixa mandar neles, e só abre a quem entra pelo nome certo', async () => {
+  const heard: string[] = [], hosts = new Set<string | undefined>(), world = createServer((q, r) => { hosts.add(q.headers.host); r.setHeader('content-type', q.url === '/' ? 'text/html' : 'application/json'); r.end(q.url === '/' ? '<head></head><body></body>' : q.url!.startsWith('/api/ilhas') ? '{"atual":"a","ilhas":[{"nome":"a","quando":"Ano 3","bichos":9,"especies":2}]}' : '[{"type":"ano","date":"d","title":"Balanço","text":"t"}]'); }).listen(0);
+  const inner = new WebSocketServer({ server: world }); inner.on('connection', (w) => { w.send('{"t":"ola"}'); w.on('message', (m) => heard.push(m.toString())); }); await once(world, 'listening');
+  const web = await mkdtemp(join(tmpdir(), 'casa-')); await writeFile(join(web, 'index.html'), 'casa'); const base = 18_800 + process.pid % 1000 * 2, gates = openGate([{ nome: 'A', sobre: 's', url: `http://127.0.0.1:${(world.address() as AddressInfo).port}` }], base, ['127.0.0.1'], web); await Promise.all(gates.map((g) => g.listening || once(g, 'listening')));
+  try {
+    const home = `http://127.0.0.1:${base}`, there = `http://127.0.0.1:${base + 1}`;
+    const [w] = await (await fetch(`${home}/api/casa`)).json() as any[]; assert.deepEqual([w.nome, w.porta, w.vivo.bichos, w.balanco.title], ['A', base + 1, 9, 'Balanço']);
+    assert.equal(await (await fetch(home)).text(), 'casa'); assert.equal((await fetch(`${home}/..%2f..%2fetc/passwd`)).status, 404);
+    assert.match(await (await fetch(there)).text(), /casa\.js/); assert.equal((await fetch(there, { method: 'POST' })).status, 405); assert.deepEqual([...hosts], ['localhost']);
+    const status = await new Promise((ok) => get(home, { headers: { host: 'outro.exemplo' } }, (r) => { r.resume(); ok(r.statusCode); })); assert.equal(status, 403);
+    const eye = new WebSocket(`ws://127.0.0.1:${base + 1}/ao-vivo`, { headers: { origin: there } }); assert.equal(String((await once(eye, 'message'))[0]), '{"t":"ola"}');
+    for (const m of ['{"t":"velocidade","v":0}', '{"t":"bananas","x":1,"y":1}', '{"t":"seguir","id":4}']) eye.send(m); for (let i = 0; i < 100 && !heard.length; i++) await new Promise((r) => setTimeout(r, 20)); assert.deepEqual(heard, ['{"t":"seguir","id":4}']); eye.terminate();
+    const alien = new WebSocket(`ws://127.0.0.1:${base + 1}/ao-vivo`, { headers: { origin: 'http://outro.exemplo' } }); await once(alien, 'error');
+  } finally { for (const g of gates) { g.close(); g.closeAllConnections(); } for (const c of inner.clients) c.terminate(); world.close(); world.closeAllConnections(); }
+});

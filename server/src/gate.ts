@@ -1,0 +1,87 @@
+/**
+ * O porteiro: deixa ver os mundos a partir de outros aparelhos da casa, sem deixar mexer: o mais que se pode é dar nome a um bicho. Os mundos continuam fechados neste computador; ele fala com
+ * eles por dentro e só deixa passar leituras e nomes. Na primeira porta está a página com todos; em cada uma das seguintes, um mundo.
+ *
+ * MUNDOS é uma lista JSON de { nome, sobre, url }, PORTA a primeira porta, e NOMES os endereços por que se pode entrar.
+ */
+import { readFile } from 'node:fs/promises';
+import { createServer, get, type IncomingMessage, type ServerResponse } from 'node:http';
+import { extname, join, normalize } from 'node:path';
+import { WebSocket, WebSocketServer } from 'ws';
+
+export interface Place { nome: string; sobre: string; url: string }
+interface Entry { type: string; date: string; title: string; text: string }
+const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'";
+const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
+/** Quantos aparelhos podem ver ao vivo ao mesmo tempo. Cada mundo aceita vinte, e sobram alguns para este computador. */
+const CROWD = 12;
+/** O que se tira da página de um mundo para quem só vê, e o caminho de volta. */
+const guest = (home: number) => `<style>[aria-label="Velocidade"],[aria-label="Ferramenta"],.extras button:first-child{display:none!important}#casa{position:fixed;left:20px;top:128px;z-index:5;background:#fffdf5;color:#10213f;padding:9px 14px;border-radius:6px;font-weight:600}.reading #casa{left:auto;top:auto;right:16px;bottom:16px;background:#1746a2;color:#fffdf5}</style><script src="/casa.js" data-porta="${home}" defer></script>`;
+const BACK = "{const s=document.currentScript,a=document.createElement('a');a.id='casa';a.textContent='Todos os mundos';a.href='http://'+location.hostname+':'+s.dataset.porta+'/';document.body.append(a)}";
+/** Só isto passa de quem vê para o mundo: qual é o bicho que está a seguir, e o nome que lhe quer dar. Nada que mude o que acontece lá dentro. */
+export function allowed(raw: string): string | null {
+  try {
+    const m = JSON.parse(raw); if (!Number.isInteger(m?.id)) return null; if (m.t === 'seguir') return JSON.stringify({ t: 'seguir', id: m.id });
+    return m.t === 'name' && typeof m.name === 'string' && m.name.length <= 40 ? JSON.stringify({ t: 'name', id: m.id, name: m.name }) : null;
+  } catch { return null; }
+}
+const HUSH = JSON.stringify({ t: 'aviso', texto: 'Daqui só se vê, e dá-se nome aos bichos. O resto é com eles.' });
+/** O que é notícia grande sem ser o fim de mais uma espécie. */
+const DULL = new Set(['extinção', 'espécie', 'jangada', 'ano', 'século']);
+/** Os mundos só respondem a quem os chama por `localhost`, e o `fetch` não deixa escolher o nome. */
+const fetchFrom = (url: string, wait: number) => new Promise<{ status: number; type: string; cache: string; body: Buffer }>((ok, fail) => {
+  const q = get(url, { headers: { host: 'localhost' }, timeout: wait }, (r) => { const all: Buffer[] = []; r.on('data', (b: Buffer) => all.push(b)); r.on('error', fail); r.on('end', () => ok({ status: r.statusCode ?? 502, type: r.headers['content-type'] ?? 'application/octet-stream', cache: r.headers['cache-control'] ?? 'no-store', body: Buffer.concat(all) })); });
+  q.on('timeout', () => q.destroy(new Error('demorou demais'))); q.on('error', fail);
+});
+const note = (e?: Entry) => e ? { date: e.date, title: e.title, text: e.text } : null;
+
+export function openGate(places: Place[], first: number, names: string[], web: string) {
+  const hosts = new Set(names), known = (req: IncomingMessage) => hosts.has((req.headers.host ?? '').replace(/:\d+$/, ''));
+  const ask = async <T>(p: Place, path: string): Promise<T> => { const r = await fetchFrom(`${p.url}/api/${path}`, 6000); if (r.status !== 200) throw new Error(`HTTP ${r.status}`); return JSON.parse(r.body.toString()) as T; };
+  let last = { at: 0, body: Promise.resolve('[]') };
+  const summary = async (): Promise<string> => JSON.stringify(await Promise.all(places.map(async (p, k) => {
+    const base = { nome: p.nome, sobre: p.sobre, porta: first + 1 + k };
+    try {
+      const [all, big, some] = await Promise.all([ask<{ atual: string; ilhas: { nome: string; quando: string; bichos: number; especies: number }[] }>(p, 'ilhas'), ask<Entry[]>(p, 'cronica?peso=3&limite=200'), ask<Entry[]>(p, 'cronica?peso=2&limite=200')]), i = all.ilhas.find((x) => x.nome === all.atual);
+      return { ...base, vivo: i ? { quando: i.quando, bichos: i.bichos, especies: i.especies } : null, balanco: note(some.find((e) => e.type === 'ano')), seculo: note(big.find((e) => e.type === 'século')), novas: big.filter((e, i) => !DULL.has(e.type) && big.findIndex((o) => o.type === e.type) === i).slice(0, 6).map(note) };
+    } catch { return { ...base, vivo: null, balanco: null, seculo: null, novas: [] }; }
+  })));
+  const start = (port: number, answer: (req: IncomingMessage, res: ServerResponse, url: URL) => Promise<void>) => createServer(async (req, res) => {
+    res.setHeader('x-content-type-options', 'nosniff'); res.setHeader('content-security-policy', CSP); res.setHeader('referrer-policy', 'no-referrer');
+    if (!known(req)) { res.writeHead(403); res.end('endereço não autorizado'); return; } if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
+    try { await answer(req, res, new URL(req.url ?? '/', 'http://casa')); } catch { if (!res.headersSent) res.writeHead(502); res.end('este mundo não respondeu'); }
+  }).listen(port);
+  const out = [start(first, async (_req, res, url) => {
+    if (url.pathname === '/') { res.writeHead(302, { location: '/casa' }); res.end(); return; }
+    if (url.pathname === '/api/casa') { if (Date.now() - last.at > 15_000) last = { at: Date.now(), body: summary() }; const body = await last.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
+    const path = url.pathname === '/casa' ? '/index.html' : normalize(decodeURIComponent(url.pathname)); let body: Buffer;
+    try { if (path.includes('..') || path.includes('\0')) throw new Error(); body = await readFile(join(web, path)); } catch { res.writeHead(404); res.end('não existe'); return; }
+    res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream', 'cache-control': path.startsWith('/assets/') ? 'max-age=31536000, immutable' : 'no-cache' }); res.end(body);
+  })];
+  places.forEach((p, k) => {
+    const server = start(first + 1 + k, async (_req, res, url) => {
+      if (url.pathname === '/casa.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(BACK); return; }
+      const r = await fetchFrom(p.url + url.pathname + url.search, 20_000); let { body } = r;
+      if (r.type.startsWith('text/html')) body = Buffer.from(body.toString().replace('</head>', () => `${guest(first)}</head>`));
+      res.writeHead(r.status, { 'content-type': r.type, 'cache-control': r.cache }); res.end(body);
+    }), wss = new WebSocketServer({ noServer: true, maxPayload: 1024 });
+    server.on('upgrade', (req, socket, head) => {
+      let same = false; try { same = new URL(req.headers.origin ?? '').host === req.headers.host; } catch { /* origem inválida */ }
+      if (!known(req) || !same || wss.clients.size >= CROWD) { socket.destroy(); return; }
+      wss.handleUpgrade(req, socket, head, (seen) => {
+        const world = new WebSocket(`${p.url.replace(/^http/, 'ws')}/ao-vivo`, { headers: { host: 'localhost', origin: 'http://localhost' } });
+        // Um telemóvel lento perde fotogramas, em vez de encher a memória. Os recados em texto têm de chegar todos: se nem esses couberem, desliga-se e ele volta a entrar.
+        world.on('message', (data, binary) => { if (seen.readyState !== 1) return; if (seen.bufferedAmount > 400_000) { if (!binary) seen.terminate(); return; } seen.send(data, { binary }); });
+        seen.on('message', (raw) => { const m = allowed(raw.toString()); if (!m) { if (seen.readyState === 1) seen.send(HUSH); return; } if (world.readyState === 1) world.send(m); });
+        for (const [a, b] of [[seen, world], [world, seen]] as const) { a.on('close', () => b.terminate()); a.on('error', () => b.terminate()); }
+        const beat = setInterval(() => { if (!alive) { seen.terminate(); return; } alive = false; seen.ping(); }, 30_000); let alive = true; seen.on('pong', () => { alive = true; }); seen.on('close', () => clearInterval(beat));
+      });
+    });
+    out.push(server);
+  });
+  return out;
+}
+if (process.argv[1]?.endsWith('gate.ts')) {
+  const { MUNDOS = '[]', PORTA = '8800', NOMES = 'localhost,127.0.0.1', WEB_DIR = 'web' } = process.env;
+  openGate(JSON.parse(MUNDOS), +PORTA, NOMES.split(',').map((n) => n.trim()), WEB_DIR); console.log(`Porteiro na porta ${PORTA}.`); process.on('SIGTERM', () => process.exit(0));
+}
