@@ -27,7 +27,7 @@ const RULES: [string, [string, string][]][] = [
     ['folego', 'Correr cansa'],
     ['copia', 'Nenhuma cria é uma cópia perfeita'],
     ['peso', 'Um corpo grande gasta muito mais'],
-    ['boia', 'A água segura o peso dos grandes (e em terra pagam-no)'],
+    ['boia', 'A água segura o peso dos grandes, que só o pagam em terra'],
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
     ['ataques', 'Três maneiras de morder, e três de resistir'],

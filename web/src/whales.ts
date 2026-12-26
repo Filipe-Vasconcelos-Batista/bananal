@@ -7,8 +7,9 @@ export const whale = (c: Critter): boolean => c.r > GIANT && c.aqua > SWIMS && !
 /** O rasto na água, com o bicho na origem e virado para a direita: duas linhas que se abrem para trás e se apagam. */
 export function drawWake(g: CanvasRenderingContext2D, r: number, zoom: number): void {
   g.strokeStyle = '#f2fbff'; g.lineCap = 'round';
-  for (const [from, to, a] of [[0.7, 1.9, 0.75], [1.9, 3.1, 0.45], [3.1, 4.3, 0.2]] as const) {
-    g.globalAlpha = a; g.lineWidth = Math.max(r * 0.13, 1.2 / zoom); g.beginPath(); for (const s of [-1, 1]) { g.moveTo(-r * from, s * r * (0.45 + from * 0.24)); g.lineTo(-r * to, s * r * (0.45 + to * 0.24)); } g.stroke();
+  // Três pedaços de cada lado, cada vez mais finos e mais apagados.
+  for (const [from, to, a, w] of [[0.9, 2, 0.8, 0.2], [2, 3.2, 0.5, 0.15], [3.2, 4.6, 0.25, 0.1]] as const) {
+    g.globalAlpha = a; g.lineWidth = Math.max(r * w, 1.4 / zoom); g.beginPath(); for (const s of [-1, 1]) { g.moveTo(-r * from, s * r * (0.55 + from * 0.3)); g.lineTo(-r * to, s * r * (0.55 + to * 0.3)); } g.stroke();
   }
 }
 const LIFE = 1600, MOST = 12;
