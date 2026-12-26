@@ -45,3 +45,18 @@ export function drain(elevation: Float32Array, sea = SEA, rain?: (tile: number) 
   }
   return { down, flow, fresh, level };
 }
+
+/** Para cada casa, a casa de água doce mais próxima em passos de terra (o mar não se atravessa a cheirar), ou −1 se não há caminho. */
+export function nearestFresh(fresh: Uint8Array, elevation: Float32Array, sea = SEA): Int32Array {
+  const near = new Int32Array(TW * TH).fill(-1), line: number[] = [];
+  for (let i = 0; i < fresh.length; i++) if (fresh[i]) { near[i] = i; line.push(i); }
+  for (let k = 0; k < line.length; k++) {
+    const i = line[k]!, x = i % TW, y = i / TW | 0;
+    for (const [dx, dy] of STEPS) {
+      const a = x + dx, b = y + dy, j = b * TW + a;
+      if (a < 0 || b < 0 || a >= TW || b >= TH || near[j]! >= 0 || elevation[j]! <= sea) continue;
+      near[j] = near[i]!; line.push(j);
+    }
+  }
+  return near;
+}

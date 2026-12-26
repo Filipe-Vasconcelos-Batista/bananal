@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SEA, TH, TW } from '../src/engine/config.ts';
-import { drain, LAKE, SPRING } from '../src/engine/rivers.ts';
+import { drain, LAKE, nearestFresh, SPRING } from '../src/engine/rivers.ts';
 import { makeTerrain } from '../src/engine/terrain.ts';
 
 for (const seed of [2026, 12, 841]) test(`a água doce da ilha ${seed} desce sempre, chega toda ao mar e repete-se igual`, () => {
@@ -28,4 +28,9 @@ test('com mais chuva a norte, os rios do norte levam mais água', () => {
   const { elevation } = makeTerrain(12), even = drain(elevation), north = drain(elevation, SEA, (i) => 2 * (1 - (i / TW | 0) / TH));
   const mouths = (r: ReturnType<typeof drain>, top: boolean) => { let s = 0; for (let i = 0; i < TW * TH; i++) if (r.down[i]! < 0 && (i / TW < TH / 2) === top) s += r.flow[i]!; return s; };
   assert.ok(mouths(north, true) > mouths(even, true)); assert.ok(mouths(north, false) < mouths(even, false));
+});
+test('de cada sítio com caminho por terra sabe-se onde fica a água doce mais próxima, e o mar não conta', () => {
+  const { elevation } = makeTerrain(841), { fresh } = drain(elevation), near = nearestFresh(fresh, elevation); let dry = 0;
+  for (let i = 0; i < TW * TH; i++) { if (fresh[i]) assert.equal(near[i], i); else if (elevation[i]! <= SEA) assert.equal(near[i], -1); else if (near[i]! < 0) dry++; else assert.ok(fresh[near[i]!]); }
+  assert.ok(dry < 400, 'só ilhéus ficam sem água: ' + dry);
 });
