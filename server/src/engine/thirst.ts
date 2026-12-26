@@ -2,7 +2,7 @@ import { DAY, H, TH, TILE, TW } from './config.ts';
 import { drain, nearestFresh, SPRING, type Waters } from './rivers.ts';
 
 /**
- * A sede. Cada bicho leva água consigo, e só a volta a encher num rio, num lago ou na margem deles: o mar não conta. Gasta mais quem corre
+ * A sede. Cada bicho leva água consigo, e só a volta a encher num rio, num lago ou na margem deles: o mar não se bebe, mas quem está feito para ele gasta ali menos água, e quem nada na perfeição não gasta nenhuma. Gasta mais quem corre
  * e quem anda ao calor. Sem água perde-se saúde. Os rios são baixos: passa-se a pé, devagar, e quem nada bem mexe-se e morde ali como no mar.
  */
 /** Água que se gasta por instante, da reserva de um corpo sem o gene: parado e à sombra dá para dois dias. */

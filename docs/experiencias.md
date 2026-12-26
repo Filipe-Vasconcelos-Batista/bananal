@@ -71,6 +71,18 @@ Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 
 
 Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pontos, com erros-padrão de 6 e 5). A medida foi mal escolhida: esta ilha renova-se tão depressa que, mesmo sem catástrofe, quase tudo já é novo ao fim de cinco anos. O salto do primeiro ano é grande, mas não era a pergunta combinada, e com poucos sobreviventes a ilha volta a criar bichos ao acaso, o que pode explicar parte dele. O que se vê bem é a recuperação: de cerca de 13 sobreviventes, a população volta ao normal num ano.
 
+## Os mundos grandes envelhecem?
+
+**Parece que sim, mas isto não é uma experiência: é o que está escrito nos arquivos de três mundos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. Conto as espécies com nome no balanço de cada ano.
+
+| Mundo | Máximo nos anos que vi | Ano 25 | Ano 50 | Ano 80 | Ano 100 |
+|---|---|---|---|---|---|
+| Clima e árvores com ADN | 25 | 25 | 13 | 5 | 4 |
+| O mesmo, com chuva | 16 | 10 | 9 | 3 | 3 |
+| O mesmo, com chuva, peso e asas | 58 | 40 | 23 | 7 | 9 |
+
+Os três nascem cheios de espécies e perdem quase todas. O das asas foi de longe o mais rico enquanto novo e acabou só um pouco acima dos outros. São três mundos, um de cada, por isso não digo que alguma regra ajude. Mas chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar. O que falta saber é o que mantém um mundo variado ao fim de 80.
+
 ## Um inverno longo derruba os gigantes?
 
 **Não: sobraram os grandes, ao contrário do que se conta dos dinossauros. E oito anos depois já não se via diferença.** Num mundo de quatro ilhas, no ano 60, durante meio ano só nasceu 15% da fruta e das algas de sempre. Dos 734 bichos sobraram entre 62 e 102. Para comparar, noutro futuro do mesmo mundo morreram logo outros tantos, mas à sorte, e num terceiro não aconteceu nada. Cinco réplicas de 12 anos, com as regras e o [critério](experiencias/2026-12-25-asteroide.md) escritos antes. Com cinco pares são precisos 2,78 erros-padrão.
@@ -702,6 +714,24 @@ No mundo simples, **não faz mal que se note**. Na fruta que engana, **não sei*
 
 O que isto **não** mostra: que um cérebro maior nunca compense. Vinte anos são umas 150 gerações, e nos dois mundos o número ainda ia a subir devagar no fim, também no controlo mudo da fruta que engana. Só experimentei um tipo de problema difícil, e esse talvez se resolva com poucos neurónios: basta ligar a opinião sobre a fruta à vontade de andar para ela.
 
+## Insetos: comida que pica e poliniza
+
+**Não vi que façam uma ilha mais variada, nem menos.** Juntei enxames que polinizam as bananeiras, alimentam quem os apanha e picam quem lhes morde. A ideia era abrir lugar a bichos pequenos e a mais espécies. Para não confundir os insetos com a comida que trazem, comparei cada ilha com outra igual, sem insetos, em que caíram bananas a mais: as que chegaram para os bichos comerem delas a mesma energia, estação a estação. As regras, o [critério](experiencias/2026-12-26-insetos.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 981 a 985), 25 anos cada, e conta a segunda metade. O limite era 2,78 erros-padrão.
+
+| | Insetos | A mesma comida em fruta | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Espécies com nome | 6,9 | 7,1 | −0,3 (1,3) | −0,2: não sei |
+| Bichos com tamanho abaixo de 0,3 | 73% | 77% | −4 pontos (16) | −0,2: não sei |
+| Tempo em que os três modos de vida convivem | 51% | 62% | −11 pontos (23) | −0,5: não sei |
+
+Era o que eu previa. As ilhas são tão diferentes umas das outras que, com cinco pares, só se veria uma diferença de quase quatro espécies. Uma mais pequena pode existir, para um lado ou para o outro. A comida a mais em fruta foi a certa: em todas as ilhas comeu-se mais de 99,5% do que era devido.
+
+**As cores.** Só descrição. A cor de um enxame não faz nada, mas os bichos aprendem o que esperar de cada uma. Esperava ver cores que avisam, e depois mentirosos que as copiam sem picar. Quase não apareceram: uma família de cores em que pelo menos seis em cada dez picassem a sério existiu, em média, um terço do tempo numa ilha, e pouco mais de 1% do tempo ou nada nas outras quatro. O ferrão ficou, em média, entre 0,15 e 0,20, perto de onde começou. Os mentirosos são tão poucos que não digo nada sobre eles.
+
+**O que correu mal.** Na afinação, primeiro os enxames eram comidos até quase desaparecer. Depois encheram a ilha e deixaram de se dividir, e a evolução deles parou. Depois uma dentada rendia tanto que os corpos grandes viviam de enxames, ao contrário do que eu queria. As regras finais corrigem as três coisas, mas não conseguem o que eu procurava. Na última volta da afinação, os três modos de vida conviveram menos 38 pontos com insetos (erro-padrão 18). Nas ilhas da validação a descida foi mais pequena e não se distingue do acaso, por isso não sei se é real.
+
+O que isto **não** mostra: que os insetos não façam diferença. O plano tinha quatro braços e mais ilhas, e foi encurtado antes de validar. Não testei se aprender as cores serve de alguma coisa, nem mais de 25 anos.
+
 ## A sede junta espécies diferentes?
 
 Cada bicho parecia viver no seu canto. A um rio têm de ir todos, os que comem e os que são comidos, e pensei que a sede os juntasse. Dei à ilha rios e lagos, a cada bicho uma reserva de água, e ao cérebro quatro sentidos novos: a sede, e a água doce mais próxima. Comparei-a com a mesma terra e os mesmos rios sem sede. Critério em [2026-12-26-sede.md](experiencias/2026-12-26-sede.md), escrito antes de correr: cinco sementes (1001 a 1005), 25 anos, limite de 2,78 erros-padrão.
@@ -735,6 +765,8 @@ Cada bicho parecia viver no seu canto. A um rio têm de ir todos, os que comem e
 A sede leva-os à água, isso vê-se. Mas houve menos bichos e, em três das cinco ilhas, muito menos espécies. Com menos espécies há menos outras para encontrar, e a terceira linha mostra quanto. De sede foram entre 34% e 43% das mortes.
 
 **O que correu mal.** Na afinação, em três ilhas e 12 anos, a sede quase não custava habitantes: 221 contra 225 na ilha de sempre. Tinha por limite perder 25%. Na validação perderam-se 29% contra as ilhas só com rios, e não corri a ilha de sempre para comparar. Os nadadores, que na afinação ainda se aguentavam numa ilha, não chegaram a 15 em dia nenhum que contasse. Não mudei os valores depois de ver isto.
+
+**Uma mudança que veio depois.** Todos os números desta secção são da versão em que o mar secava toda a gente por igual, e por isso quem vivia nele não tinha saída. Os peixes e as focas resolvem o sal de outras maneiras. Agora quem está no mar gasta tanto menos água quanto melhor nadar, e quem nada na perfeição não gasta nenhuma. Em três ilhas de dez anos (sementes 991 a 993), só para ver se resultava, voltou a haver nadadores em duas. Não repeti a experiência com a regra nova.
 
 O que isto **não** mostra: que a sede separe as espécies, nem que uma sede mais leve fizesse o mesmo. Cinco ilhas são poucas para uma medida que varia tanto de umas para as outras. Também não medi se quem se encontra na água faz alguma coisa por causa disso.
 
@@ -776,6 +808,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
 ./dev.sh server node src/race-table.ts ilhas     # junta uma pasta com tudo isto e responde às perguntas
+./dev.sh server node src/swarms.ts 981 25 insetos > ilhas/981-insetos.json # semente, anos
+./dev.sh server node src/swarms.ts 981 25 fruta ilhas/981-insetos.json > ilhas/981-fruta.json # a mesma comida em fruta: precisa do ficheiro anterior; «sem» é a ilha de sempre
+./dev.sh server node src/swarms-table.ts ilhas/98*.json # junta tudo e responde à pergunta
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```

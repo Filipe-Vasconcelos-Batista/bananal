@@ -3,6 +3,8 @@
  * e não sabe que horas são: recebe tudo em `step`. As legendas só dizem o que os dados dizem.
  */
 import type { Bicho, Critter, Entry, Frame, Status } from './net';
+import { FAMILIES } from './swarms.ts';
+import { opinion } from './taste.ts';
 
 export interface Card { id: number; name: string; species: string; why: string }
 /** O que se sabe da ilha neste instante. `now` é o relógio de quem vê, em milissegundos. */
@@ -48,6 +50,8 @@ export function doing(b: Bicho): string {
 // ---------- o que se pode dizer de um bicho ----------
 /** A opinião mais forte que tem sobre uma cor de fruta. */
 const lesson = (likes: number[]) => { const i = Math.abs(likes[1]!) > Math.abs(likes[0]!) ? 1 : 0; return `aprendeu que a fruta ${i ? 'vermelha' : 'amarela'} faz ${likes[i]! > 0 ? 'bem' : 'mal'}`; };
+/** A opinião mais forte que tem sobre uma cor de enxame. */
+const sting = (h: number[]) => { const i = h.reduce((k, v, j) => Math.abs(v) > Math.abs(h[k]!) ? j : k, 0); return `Dos enxames ${FAMILIES[i]![0]}, ${opinion(h[i]!)}.`; };
 const slow = (c: { s: Scene }) => c.s.status.speed <= 4;
 const TOPICS: Topic<Ctx>[] = [
   { key: 'idade', say: [aged((a) => `Tem ${a}.`), aged((a) => `Nasceu há ${a}.`), aged((a) => `Já viveu ${a}.`), aged((a) => `Leva ${a} de vida.`)] },
@@ -68,6 +72,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'saúde', ok: (c) => slow(c) && c.b.health > 0 && c.b.health < (c.held ? 0.9 : 0.75), say: [({ b }) => `A saúde vai em ${pct(b.health)}.`, ({ b }) => `Já não está inteiro: tem a saúde a ${pct(b.health)}.`] },
   { key: 'fôlego', ok: (c) => slow(c) && !!c.b.breath && c.b.breath.left < 0.05 && c.b.breath.slow < 0.75 * c.b.breath.fast, say: [() => 'Está esfalfado, e por isso corre mais devagar.', () => 'Ficou sem fôlego. Só o recupera se abrandar.'] },
   { key: 'opinião', ok: ({ b }) => !!b.taste && Math.max(...b.taste.likes.map(Math.abs)) >= 0.5, say: [({ b }) => `Do que já comeu, ${lesson(b.taste!.likes)}.`, ({ b }) => `Ao longo da vida, ${lesson(b.taste!.likes)}.`] },
+  { key: 'enxames', ok: ({ b }) => !!b.insects && Math.max(...b.insects.hunch.map(Math.abs)) >= 0.4, say: [({ b }) => sting(b.insects!.hunch), ({ b }) => `Aprendeu com o que provou. ${sting(b.insects!.hunch)}`] },
   { key: 'doença', ok: (c) => slow(c) && !!c.b.ill, say: [() => 'Está doente: tem um parasita que lhe rouba energia.', ({ b }) => `Está doente. O parasita que tem prefere a cor ${b.ill?.colour}.`] },
   { key: 'defesa', ok: ({ b }) => !b.ill && !!b.immune, say: [({ b }) => `Já venceu um parasita da cor ${b.immune?.colour}.`, () => 'Já esteve doente e sarou. Agora resiste a parasitas parecidos.'] },
   { key: 'voo', ok: (c) => slow(c) && !!c.b.flight?.aloft, say: [() => 'Está no ar.', () => 'Vai a voar.'] },

@@ -4,6 +4,7 @@ import { Effects } from './effects';
 import { Night } from './night';
 import { live, state, type Critter, type Frame, type Hello } from './net';
 import { spentOnMap } from './stamina';
+import { drawSting, drawSwarm, Hives } from './swarms';
 import { BUNCH } from './taste';
 import { Rivers } from './water';
 import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
@@ -45,6 +46,7 @@ export class IslandMap {
   private canvas: HTMLCanvasElement;
   private fx: Effects;
   private night: Night;
+  private hives = new Hives();
   private rivers = new Rivers();
   private hello: Hello;
 
@@ -236,6 +238,13 @@ export class IslandMap {
     }
     g.globalAlpha = 1;
     for (const i of high) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1);
+    // Os enxames andam por cima das folhas, e mal se notam ao longe.
+    if (hello.insects && !this.film) {
+      const t = this.still ? 0 : now / 1000; g.globalAlpha = this.highlight ? 0.3 : 0.95;
+      for (const s of live.swarms) { const p = this.hives.place(live.swarms, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawSwarm(g, s, t, this.zoom); g.restore(); }
+      if (this.zoom > 1.2) for (const s of live.swarms) { const c = s.victim ? cur.critters.get(s.victim) : undefined; if (!c) continue; const p = at(c); if (seen(p.x, p.y)) drawSting(g, p.x, p.y, c.r, t); }
+      g.globalAlpha = 1;
+    }
     // Quem está no ar passa por cima das árvores.
     if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });

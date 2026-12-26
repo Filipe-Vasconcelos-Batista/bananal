@@ -108,3 +108,7 @@ test('passaportes e duelos: cada ilha recebe os sentidos que tem', () => {
   for (const x of [g, randomGenome(new Rng(2)), widen(g)]) { assert.ok(send(w, x)); assert.equal(extrasOf(w.creatures.at(-1)!.genome), ALL); same(grows(x) ? narrow(x)! : x, w.creatures.at(-1)!.genome); } run(w, 50);
   const go = () => duel([g], [randomGenome(new Rng(3))], 77, 5, 0.1, undefined, (v) => { v.irrigate(); }); assert.deepEqual(go(), go());
 });
+test('no mar gasta menos água quem está feito para ele', () => {
+  const spent = (aqua: number, salt: number) => { const w = new World(3, false); w.spontaneous = false; w.irrigate(); w.spawn(randomGenome(new Rng(2)), 600, 600, null, 100); const c = w.creatures[0]!; w.now!.bank.fill(0); c.water = 0.5; w['drink'](c, 0, false, salt * aqua); return 0.5 - c.water; };
+  assert.ok(spent(1, 0) > 0); assert.equal(spent(1, 1), 0); assert.ok(Math.abs(spent(0.5, 1) - spent(0.5, 0) / 2) < 1e-9);
+});
