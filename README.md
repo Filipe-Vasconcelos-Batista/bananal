@@ -215,6 +215,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Se um corpo não deixar carne vinda do nada, caça-se mais? | Não sei: 10% das mortes em vez de 23%, mas a diferença vem quase toda de duas ilhas. Com a regra não ficou quem viva sobretudo de carne |
 | Quando se nasce pequeno e se cresce com o que se come, dá-se mais a cada cria? | Não sei: em quatro de cinco ilhas deu-se mais, mas a diferença não passa o critério. A maior parte das mortes passou a ser de quem ainda não era adulto |
 | Se a fruta trouxer pouca matéria para fazer crias, a dieta aproxima-se da carne? | Não sei. Subiu em três ilhas de cinco e desceu em duas. Nos anos que contam a matéria quase nunca faltava, por isso a regra apertava pouco |
+| Com uma barriga por encher, quem come plantas e quem come carne afastam-se mais? | Não sei. As dietas ficaram até um pouco mais parecidas, mas a diferença não passa o critério. A barriga anda quase sempre longe de cheia, e ninguém chegou a viver de carne |
 | Se todos começarem com o mesmo corpo, há no fim tantos modos de vida? | Há mais, por pouco: 4,5 em vez de 3,9 nos anos 16 a 25. A diferença passa o critério à justa, e não sei porquê. Demoram é mais a aparecer |
 | Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso? | É a seleção, com folga: nos anos 16 a 25 o gene das patas vai em 0,80, e em 0,18 nas ilhas onde não servem para nada. Primeiro saem de rastos, e só depois inventam as patas |
 
