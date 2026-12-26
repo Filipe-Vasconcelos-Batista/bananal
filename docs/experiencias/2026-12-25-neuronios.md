@@ -76,3 +76,4 @@ Dê o que der, a regra só existe nas ilhas em que alguém a escolher.
 
 - **2026-12-26, 00:05.** A sessão reiniciou a meio e parou as corridas. Estavam completas 5 de 60. Quatro ficaram cortadas (961 mudo e fixo, na fruta que engana; 962 mudo e fixo, no mundo simples) e repetiram-se do princípio, com o mesmo código congelado. As outras 51 ainda não tinham começado.
 - **2026-12-26, 00:40.** Foi pedido que se fizessem menos provas. A regra foi: se já houvesse mais de metade, acabava-se; se não, ficavam só cinco sementes. Estavam completas 39 de 60, por isso acaba-se a validação como estava escrita, e não se corre mais nada. A decisão tomou-se só pela contagem: até aqui não se olhou para nenhum resultado da validação.
+- **2026-12-26, 00:55.** As 60 corridas acabaram sem erros. Os resultados estão no [caderno](../experiencias.md#a-evolução-quer-um-cérebro-maior-quando-o-pode-ter).

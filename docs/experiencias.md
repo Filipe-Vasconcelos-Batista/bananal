@@ -609,6 +609,48 @@ O acaso é só um número sorteado, e tirá-lo não custou nada. O brilho també
 
 O que isto **não** mostra: que aprender compense numa ilha onde a fruta não engana, porque aí não há o que aprender. A regra foi feita para dar vantagem a quem aprende, e sem a cor à vista os outros não tinham maneira de a adivinhar. O que não estava garantido era que o gene e o cérebro certo aparecessem juntos, sozinhos, e apareceram. Também não experimentei outros custos, outros ritmos de troca, nem mais de 20 anos.
 
+## A evolução quer um cérebro maior, quando o pode ter?
+
+**Não sei. Os neurónios a mais não ficaram em maior número do que ao acaso, nem onde há mais em que pensar. Mas os que ficam são usados, e fazem coisas novas.** Todos os cérebros têm dez neurónios, e numa ilha velha [só seis faziam falta](#usam-os-dez-neurónios-que-têm). Nestas ilhas nascem com quatro, e de longe a longe uma cria traz a cópia de um ou perde outro. Cada um gasta 1% do que um corpo médio gasta parado. Dez ilhas por braço (sementes 961 a 970), 20 anos, em dois mundos: um simples, e um em que a fruta engana e é preciso aprender qual é a boa. As regras e o [critério](experiencias/2026-12-25-neuronios.md) ficaram escritos antes.
+
+**A evolução quer mais?** Neurónios por bicho, em média, nos últimos dez anos. No controlo mudo os que vêm a mais herdam-se e custam o mesmo, mas ninguém os ouve.
+
+| | A crescer | Mudo | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Mundo simples | 4,84 | 4,37 | +0,48 (0,43) | 1,1 |
+| Fruta que engana | 4,49 | 4,93 | −0,44 (0,40) | −1,1 |
+
+Eram precisos 2,3. **Não sei**, nos dois. O acaso, sozinho, também põe e tira neurónios, e um que não serve custa pouco. Com dez ilhas, uma diferença maior do que um neurónio e meio, para cima ou para baixo, é pouco provável.
+
+**E só onde há em que pensar?** A diferença na fruta que engana ficou 0,92 (0,67) abaixo da do mundo simples, quando eu perguntava se ficava acima. São 1,4 erros-padrão: **não sei**, e nada aponta para o sim.
+
+**Os neurónios a mais servem?** No fim, em seis cópias de cada ilha, metade dos bichos e as suas crias deixam de ouvir os neurónios que não vêm dos quatro primeiros, e continuam a pagá-los. Meio ano depois contam-se os descendentes de quem ouve o cérebro todo. Se não servissem, seriam metade.
+
+| Aos outros | Mundo simples (erro-padrão) | Fruta que engana (erro-padrão) |
+|---|---|---|
+| Calam-se os neurónios a mais | **79,4%** (4,1) | **84,5%** (4,5) |
+| Cada um devolve a força àquele de que foi copiado | **67,1%** (5,1) | **63,7%** (1,7) |
+| Verificação: ilhas mudas, as duas metades iguais | 51,1% (1,3) | 48,4% (1,9) |
+
+**Sim**, nos dois mundos e das duas maneiras, por mais de 3 erros-padrão. A primeira linha, sozinha, dizia pouco: o original fica a meia força quando se divide, e sem a cópia pensa mal. Na segunda essa força volta para ele, e uma cópia igual ao original não faria falta nenhuma. Faz falta porque os dois já não são iguais.
+
+**Como pode ser sim aqui e não sei em cima?** São perguntas diferentes. Uma máquina com cinco peças avaria se lhe tirarem uma, e isso não prova que precisasse de cinco: outra podia fazer o mesmo com quatro. O que se viu é que o cérebro se reparte pelas peças que tem. Não se viu que ter mais peças dê mais descendentes.
+
+**Faz mal à ilha?** Contra as ilhas de sempre, com dez neurónios de graça, dos anos 3 a 20:
+
+| | A crescer | De sempre | Diferença (erro-padrão) | Pior caso a 95% |
+|---|---|---|---|---|
+| Mundo simples: os três modos de vida convivem | 63,2% | 45,9% | +17,3 pontos (9,2) | +0,5 |
+| Mundo simples: habitantes | 254 | 230 | +23 (14) | −3 |
+| Fruta que engana: os três convivem | 40,6% | 42,1% | −1,5 pontos (12,0) | −23 |
+| Fruta que engana: habitantes | 306 | 295 | +11 (30) | −44 |
+
+No mundo simples, **não faz mal que se note**. Na fruta que engana, **não sei**: as ilhas variam demais entre si.
+
+**O que correu mal.** Na afinação os neurónios inúteis não desapareciam, e pensei que o custo fosse pequeno demais. Experimentei 3% em vez de 1%, com a regra para escolher decidida antes. Não serviu: em seis ilhas ficaram ainda mais inúteis, por acaso, e voltei a 1%. A meio da validação a sessão reiniciou, e as quatro ilhas que estavam a correr repetiram-se do princípio.
+
+O que isto **não** mostra: que um cérebro maior nunca compense. Vinte anos são umas 150 gerações, e nos dois mundos o número ainda ia a subir devagar no fim, também no controlo mudo da fruta que engana. Só experimentei um tipo de problema difícil, e esse talvez se resolva com poucos neurónios: basta ligar a opinião sobre a fruta à vontade de andar para ela.
+
 ## Repetir
 
 ```sh
@@ -640,6 +682,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
 ./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
 ./dev.sh server node src/learning.ts 841 20 certo 6 0.5 # semente, anos, braço, provas, anos de cada uma; «baralhado», «mudo» e «sem» são os outros braços
+./dev.sh server node src/minds.ts 961 20 cresce simples 6 0.5 # semente, anos, braço («mudo» e «fixo» são os outros), mundo (simples ou engana), provas, anos de cada uma
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
