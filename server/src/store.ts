@@ -11,11 +11,12 @@ export interface StatRow extends Sides { tick: number; pop: number; species: num
   /** Enxames que vivem das flores e dos restos, e o ferrão e o mel médios, em centésimos; vazios sem insetos. */ flores?: number | null; restos?: number | null; ferrao?: number | null; mel?: number | null;
   /** Percentagem das mortes por dentada que coube a cada ataque no último ano completo; vazias onde só há um. */ agarrar?: number | null; apertar?: number | null; veneno?: number | null;
   /** Percentagem das mortes por dentada do último ano completo em que morderam pelo menos dois; vazia onde não se caça em companhia. */ juntos?: number | null;
-  /** Modos de vida com gente que chegue (ver ways.ts). */ modos?: number | null }
+  /** Modos de vida com gente que chegue (ver ways.ts). */ modos?: number | null;
+  /** Percentagem da energia do último ano completo que veio da erva, e do prado que está de pé; vazias onde não a há. */ pasto?: number | null; erva?: number | null }
 
 export const STAT_EVERY = DAY / 2;
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'juntos'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'pasto', 'erva', 'juntos'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */

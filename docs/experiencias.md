@@ -73,7 +73,7 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 
 ## Os mundos grandes envelhecem?
 
-**Sim, todos os que têm idade para isso. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
+**Os primeiros, sim, todos. Os mais novos, talvez não. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
 
 | Mundo | Anos 0 a 20 | Anos 80 a 100 | Anos 200 a 220 | Anos 300 a 320 |
 |---|---|---|---|---|
@@ -83,6 +83,18 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 | Clima, peso e fruta que engana | 20, gene 59 | 12, gene 12 | | |
 
 Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, com 11 a 13 espécies entre os anos 80 e 180, mas depois voltou a descer. O mesmo se vê nas ilhas pequenas, que aos 700 anos andam por uma a três. Chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar.
+
+**Os mundos mais novos têm mais regras, e nem todos descem.** Fui ver os arquivos deles na madrugada de 26 de dezembro. São as mesmas médias por 20 anos, só das espécies com nome. O último valor de cada linha ainda é de um período por acabar.
+
+| Mundo | 0 a 20 | 20 a 40 | 40 a 60 | 60 a 80 | 80 a 100 | 100 a 120 | 120 a 140 |
+|---|---|---|---|---|---|---|---|
+| Chuva, peso e asas (o da tabela de cima) | 40 | 38 | 22 | 18 | 11 | 12 | 13 |
+| Peso, sede e insetos | 15 | 9 | 14 | 14 | 15 | 16 | 14 |
+| Peso, insetos e três maneiras de morder | 33 | 29 | 32 | 27 | 23 | | |
+| Peso, terra que muda, sede e crias nunca iguais | 33 | 35 | 43 | | | | |
+| Quase tudo junto | 16 | 23 | 26 | | | | |
+
+O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com que começou. O das três maneiras de morder desce devagar. Os dois últimos ainda sobem, mas são novos de mais para se saber. É um mundo de cada, com várias regras diferentes ao mesmo tempo: não diz qual delas ajuda, nem se foi sorte.
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
@@ -940,6 +952,43 @@ A diferença é de +0,4 espécies (erro-padrão 1,4), a 0,25 erros-padrão, e o 
 
 O que isto **não** mostra: que a escolha não separe espécies. Com uma exigência de 8 em 100 quase não houve escolha para pôr à prova, e com cinco ilhas só se veria uma diferença de umas quatro espécies. A regra também faz duas coisas ao mesmo tempo, porque deixa escolher e abre a porta entre espécies parecidas, e não as separei. Se a porta aberta tirar espécies e a escolha as der, aqui não se notava.
 
+## Um lugar novo na vida dá uma maneira nova de viver?
+
+Mais mutação tinha dado mais nomes, mas não mais maneiras de viver. Pensei que talvez faltasse o que haja para inventar, e pus erva na ilha: há muita, alimenta pouco, e só compensa a quem é grande. Comparei cinco ilhas com as mesmas ilhas sem erva, em que caem bananas a mais com a energia que os bichos da ilha gémea tiraram da erva. Critério em [2026-12-26-erva.md](experiencias/2026-12-26-erva.md), escrito antes de correr: sementes 1101 a 1105, 25 anos, limite de 2,78 erros-padrão.
+
+**Quantos modos de vida têm pelo menos doze bichos?** Média dos anos 16 a 25:
+
+| Semente | Erva | A mesma energia em fruta | Diferença |
+|---|---|---|---|
+| 1101 | 3,72 | 2,93 | +0,79 |
+| 1102 | 3,42 | 3,69 | −0,27 |
+| 1103 | 3,05 | 4,10 | −1,05 |
+| 1104 | 3,94 | 2,39 | +1,55 |
+| 1105 | 3,24 | 2,56 | +0,68 |
+| Média | 3,47 | 3,13 | +0,34 (0,45) |
+
+**Não sei.** A diferença é de 0,75 erros-padrão. Era o que eu esperava.
+
+**Quase ninguém pastou.** Em quatro das cinco ilhas o prado ficou por comer: estava de pé entre 98% e 100%, e nenhum bicho vivia sobretudo de erva. Só na 1104 houve quem o fizesse, 36% dos habitantes, com o tamanho quase no máximo (0,99 em 1), e o prado desceu a 42%. A pergunta era o que acontece quando se enche um lugar novo, e em quatro ilhas ele ficou vazio.
+
+**Só para descrever**, sem tirar conclusões:
+
+| | Erva | Fruta | Diferença (erro-padrão) |
+|---|---|---|---|
+| Habitantes | 232 | 183 | +48 (36) |
+| Espécies com nome | 8,2 | 6,2 | +2,0 (2,1) |
+| Vivem sobretudo de erva | 7,2% | 0% | +7,2 pontos (7,2) |
+| Tamanho médio, de 0 a 1 | 0,22 | 0,41 | −0,19 (0,11) |
+| Caçadores | 15,1% | 24,2% | −9,1 pontos (14,1) |
+
+A média de quem vive de erva vem toda de uma ilha. E o tamanho médio, que eu esperava maior com erva, saiu menor, sem se distinguir do acaso.
+
+Uma explicação possível, que não testei: quando os corpos pequenos ganham nos primeiros anos, já ninguém está perto do tamanho a que a erva compensa. Em seis ilhas de nove anos que fiz só para ver a página, a erva deu entre 1% e 26% do que se comeu no último ano.
+
+**O que correu mal.** A afinação era para ser uma volta e foram quatro, porque a erva ou não servia para nada ou enchia a ilha de gente. Os números com que fiquei estão entre a terceira e a quarta volta, e não os experimentei antes de validar. Também não corri a ilha de sempre nas sementes da validação, por isso não sei se cumpri o meu limite de 25% a mais ou a menos de habitantes.
+
+O que isto **não** mostra: que um lugar novo não dê maneiras novas de viver. Para isso era preciso que alguém o ocupasse, e só aconteceu numa ilha. E a medida não distingue quem pasta de quem come fruta com o mesmo corpo.
+
 ## Caçam juntos mais do que calhava?
 
 **Não sei.** Um bicho não sabia que havia outro a morder, nem onde, e quem chegava primeiro comia tudo. Dei-lhes dois sentidos: se alguém da mesma cor, à vista, anda a morder outro bicho, sentem se está perto e para que lado. E quem mordeu o morto nos seus últimos dois segundos tem cinco segundos para comer antes dos outros. As regras, o [critério](experiencias/2026-12-26-bando.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1121 a 1125), 25 anos cada. No controlo tudo é igual, mas o lado é falso: o companheiro parece estar noutro sítio, tirado à sorte dentro do que se vê.
@@ -1017,6 +1066,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/course.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/suitors.ts evolui 1081 25 escolhe > ilhas/1081-escolhe.json # semente, anos; «neutro» é o controlo
 ./dev.sh server node src/suitors.ts junta ilhas  # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/meadow.ts 1101 25 erva > ilhas/1101-erva.json # semente, anos; «sem» é a ilha de sempre
+./dev.sh server node src/meadow.ts 1101 25 fruta ilhas/1101-erva.json > ilhas/1101-fruta.json # o controlo, com a mesma energia em fruta: precisa do ficheiro anterior
+./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/together.ts evolui 1121 25 certo > ilhas/1121-certo.json # semente, anos; «torto» é o controlo, com o lado falso, e «sem» a ilha de sempre
 ./dev.sh server node src/together.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma

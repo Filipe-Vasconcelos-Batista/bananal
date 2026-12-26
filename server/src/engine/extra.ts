@@ -1,5 +1,6 @@
 import { BRISK, FIERCE } from './encounters.ts';
 import { G } from './genome.ts';
+import { tileAt } from './terrain.ts';
 import { familyOf } from './insects.ts';
 import type { Creature, World } from './world.ts';
 
@@ -11,6 +12,12 @@ import type { Creature, World } from './world.ts';
  * mais próximo que se vê, ou null. Quem liga a regra em world.ts chama `wake` a seguir. A ordem faz parte do formato guardado: nunca se muda nem se tira nenhum.
  */
 export interface Extra { name: string; on: (w: World) => boolean; feel: (w: World, c: Creature, o: Creature | null) => number; /** se fala do vizinho */ other?: true }
+/** De que lado há mais erva, a dois passos daqui. O seno e o cosseno só se fazem uma vez: isto corre para todos, a toda a hora. */
+const REACH = [Math.cos(0.8) * 45, Math.sin(0.8) * 45] as const;
+const greener = (lawn: Float32Array, c: Creature): number => {
+  const cos = Math.cos(c.a), sin = Math.sin(c.a), [u, v] = REACH;
+  return lawn[tileAt(c.x + cos * u - sin * v, c.y + sin * u + cos * v)]! - lawn[tileAt(c.x + cos * u + sin * v, c.y + sin * u - cos * v)]!;
+};
 const hue = (o: Creature): number => familyOf(o.genome[G.hue]!);
 export const EXTRA: readonly Extra[] = [
   { name: 'sede', on: (w) => w.rivers, feel: (_, c) => 1 - c.water },
@@ -22,6 +29,9 @@ export const EXTRA: readonly Extra[] = [
   { name: 'bicho: anda a morder', on: (w) => !!w.encounters, other: true, feel: (w, _, o) => o ? Math.max(0, 1 - (w.tick - o.struck) / FIERCE) : 0 },
   { name: 'bicho: opinião', on: (w) => !!w.encounters, other: true, feel: (w, c, o) => o ? w.regard ? w.regard(c, hue(o)) : c.memory.views[hue(o)]! : 0 },
   { name: 'bicho: cor nova', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? 1 - c.memory.known[hue(o)]! : 0 },
+  { name: 'erva: aqui', on: (w) => !!w.grass, feel: (w, c) => w.grass!.lawn[tileAt(c.x, c.y)]! },
+  // De que lado há mais, à frente: positivo é o lado para onde vira a saída `virar` quando é positiva.
+  { name: 'erva: lado', on: (w) => !!w.grass, feel: (w, c) => greener(w.grass!.lawn, c) },
   // Alguém da minha cor está a morder outro bicho, que não eu.
   { name: 'caçada: perto', on: (w) => !!w.company, feel: (w) => w.call[0] },
   { name: 'caçada: lado', on: (w) => !!w.company, feel: (w) => w.call[1] },

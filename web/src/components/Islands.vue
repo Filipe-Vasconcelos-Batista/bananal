@@ -13,11 +13,12 @@ const RULES: [string, [string, string][]][] = [
     ['sede', 'Rios e lagos, e sede'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
   ]],
-  ['As árvores', [
+  ['As plantas', [
     ['flora', 'Bananeiras com ADN'],
     ['tipos', 'E também com clima e época do ano'],
     ['engana', 'Fruta que engana: duas cores, e uma faz mal'],
     ['insetos', 'Enxames que polinizam, limpam e picam'],
+    ['erva', 'Erva, que só sustenta quem é grande'],
   ]],
   ['Os corpos', [
     ['folego', 'Correr cansa'],

@@ -3,6 +3,8 @@ import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColo
 import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
 import { Glances } from './glances';
+import { drawMunch, Meadow } from './grass';
+import { lawn } from './lawn';
 import { Hunts } from './hunts';
 import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
@@ -59,6 +61,7 @@ export class IslandMap {
   private glances = new Glances();
   private hunts = new Hunts();
   private rivers = new Rivers();
+  private meadow = new Meadow();
   private hello: Hello;
 
   constructor(canvas: HTMLCanvasElement, hello: Hello) {
@@ -97,7 +100,7 @@ export class IslandMap {
   paintWhole(g: CanvasRenderingContext2D, x: number, y: number, width: number): void {
     const { w, h } = this.hello, s = width / w, old = this.old; this.old = false;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-    g.drawImage(this.ground(), 0, 0, w, h); this.water(g, null); this.old = old;
+    g.drawImage(this.ground(), 0, 0, w, h); this.grass(g, 1, { x: 0, y: 0 }, { x: w, y: h }); this.water(g, null); this.old = old;
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54, b = 28 * fullness(d, live.cur?.tick);
@@ -106,6 +109,10 @@ export class IslandMap {
       if (d) g.drawImage(bunches(d[0]!, d[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
     }
     g.restore();
+  }
+  /** A erva de agora: no filme e no mapa antigo não se sabe como estava. */
+  private grass(g: CanvasRenderingContext2D, zoom: number, a: { x: number; y: number }, b: { x: number; y: number }): void {
+    if (this.hello.grass && !this.film && !this.old) this.meadow.draw(g, this.hello.tw, this.hello.th, this.season, state.status?.weather === 'seca', zoom, a, b);
   }
   /** Rios e lagos por cima do chão. No filme mostram-se os de agora, a não ser que o mar tenha outra altura. */
   private water(g: CanvasRenderingContext2D, now: number | null): void {
@@ -224,9 +231,9 @@ export class IslandMap {
     const land = this.ground();
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
     if (this.old || !this.coast.busy && !this.patch || !this.shown || this.film) this.shown = this.film || this.old ? land : this.fx.land(land, this.season, soil.rev);
-    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.water(g, now);
-    if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
+    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b); this.water(g, now);
+    if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
     if (!this.film) this.night.under(g, now, cur.tick);
@@ -254,6 +261,7 @@ export class IslandMap {
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       g.rotate(p.a); g.globalAlpha = dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
       drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
+      if (hello.grass && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (FESTIVE && c.named) {
         const r = c.r; g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(r * 0.25, -r * 0.62); g.lineTo(r * 0.25, r * 0.62); g.lineTo(-r * 1.05, r * 0.25); g.closePath(); g.fill();
         g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();
