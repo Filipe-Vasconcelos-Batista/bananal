@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { lived, type Census } from './census.ts';
 import type { Entry } from './chronicle.ts';
 import { DAY, YEAR } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
@@ -15,13 +16,14 @@ export interface StatRow extends Sides { tick: number; pop: number; species: num
   /** Em cada cem bichos, os que num dia do último ano completo dormiram numa toca, em média; vazia onde não as há. */ tocas?: number | null;
   /** Percentagem da terra que cheira sobretudo a uma só cor; vazia onde não se cheira nada. */ territorios?: number | null;
   /** Modos de vida com gente que chegue (ver ways.ts). */ modos?: number | null;
+  /** Lugares do mapa das vidas com gente que chegue, no princípio do ano; vazia até ao primeiro ano que se contou. */ lugares?: number | null;
   /** Percentagem da energia do último ano completo que veio da erva, e do prado que está de pé; vazias onde não a há. */ pasto?: number | null; erva?: number | null;
   /** Percentagem do que se comeu no último ano completo que foi comido de noite, e média do gene dos olhos de noite; vazias onde não os há. */ noite?: number | null; olhos?: number | null;
   /** Altura média das árvores e pescoço médio dos bichos, em centésimos; vazios onde não se comem as folhas. */ altura?: number | null; pescoco?: number | null }
 
 export const STAT_EVERY = DAY / 2;
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */
@@ -37,6 +39,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS stats(tick INTEGER PRIMARY KEY, pop INTEGER, species INTEGER, carn INTEGER, swim INTEGER, food INTEGER, trees INTEGER, gen INTEGER);
       CREATE TABLE IF NOT EXISTS film(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS river(tick INTEGER PRIMARY KEY, body TEXT);
+      CREATE TABLE IF NOT EXISTS census(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
@@ -52,6 +55,7 @@ export class Store {
     this.db.prepare('DELETE FROM stats WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM film WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
     this.db.prepare('UPDATE species SET died = NULL WHERE died > ?').run(tick);
     if (!row) return null;
@@ -152,6 +156,23 @@ export class Store {
     const start = Math.max(a, from), stride = strideOf(b - start, points), phase = stride > DAY ? YEAR : DAY;
     const rows = this.db.prepare('SELECT MIN(tick) tick, body FROM river WHERE tick >= ? AND tick % ? = 0 GROUP BY CAST(tick / ? AS INTEGER) UNION SELECT tick, body FROM river WHERE tick = (SELECT MAX(tick) FROM river WHERE tick % ? = 0) ORDER BY tick').all(start, phase, stride, phase) as { tick: number; body: string }[];
     return { since: a, rows: rows.map((r) => ({ tick: r.tick, flows: JSON.parse(r.body) as Flow[] })) };
+  }
+  /** Uma vez por ano, sempre no primeiro instante da primavera. Ao fim de 1000 anos fica um em cada três, como no rio, e o primeiro nunca se apaga. */
+  remember(tick: number, c: Census): void {
+    this.db.prepare('INSERT OR REPLACE INTO census VALUES(?, ?)').run(tick, JSON.stringify([c.places, c.kin]));
+    if (tick / YEAR % 50 === 0) this.db.prepare('DELETE FROM census WHERE tick < ? AND CAST(tick / ? AS INTEGER) % 3 != 0 AND tick > (SELECT MIN(tick) FROM census)').run(tick - 1000 * YEAR, YEAR);
+  }
+  /** Os anos de que há memória, cerca de `points` no máximo, com o mais recente incluído. */
+  memories(points: number): { tick: number; census: Census }[] {
+    const { a, b } = this.db.prepare('SELECT MIN(tick) a, MAX(tick) b FROM census').get() as { a: number | null; b: number };
+    if (a === null) return [];
+    const rows = this.db.prepare('SELECT MAX(tick) tick, body FROM census GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, Math.max(1, Math.ceil((b - a) / YEAR / points)) * YEAR) as { tick: number; body: string }[];
+    return rows.map((r) => { const [places, kin] = JSON.parse(r.body) as [Census['places'], Census['kin']]; return { tick: r.tick, census: { places, kin } }; });
+  }
+  /** Quantos lugares tinham gente que chegasse da última vez que se contou. */
+  livedLast(): number | null {
+    const r = this.db.prepare('SELECT body FROM census ORDER BY tick DESC LIMIT 1').get() as { body: string } | undefined;
+    return r ? lived((JSON.parse(r.body) as [number[]])[0]) : null;
   }
   between(from: number, to: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE tick >= ? AND tick < ? ORDER BY id LIMIT 5000').all(from, to) as never;

@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { WebSocketServer, type WebSocket } from 'ws';
+import { census, memory } from './census.ts';
 import { dateOf, narrate } from './chronicle.ts';
 import { waysOfLife } from './ways.ts';
 import { DAY, H, SIZE, TH, TILE, TW, W, YEAR } from './engine/config.ts';
@@ -113,6 +114,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
+    if (url.pathname === '/api/memoria') return json(memory(store, world));
     if (url.pathname === '/api/museu') return json(museum(store, world));
     if (url.pathname === '/api/gazeta') return json({ ilha: islands.current, ...gazette(store, world, q('decada', 0, 2 ** 30)) });
     if (url.pathname === '/api/livro') {
@@ -276,12 +278,13 @@ const timer = setInterval(() => {
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);
     if (world.tick % DAY === 0) { store.film(world.tick, encodeFilm(world)); store.flow(world.tick, measure(world)); }
+    if (world.tick % YEAR === 0) store.remember(world.tick, census(world));
     if (world.tick % STAT_EVERY !== 0) continue;
     const [polpa, casca, raiz] = world.flora && world.trees.length ? meanFlora(world.trees).map((v) => Math.round(v * 100)) as [number, number, number] : [null, null, null];
     store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null), juntos: sharedPart(world.company), fundo: world.depths?.last ? Math.round((partOf(world.depths.last) ?? 0) * 100) : null, tocas: world.burrows?.last ? Math.round((shareIn(world.burrows.last.slept) ?? 0) * 100) : null, territorios: world.singleScent(), modos: waysOfLife(world.creatures), ...grassStats(world), ...nightStats(world), ...leafStats(world),
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null), juntos: sharedPart(world.company), fundo: world.depths?.last ? Math.round((partOf(world.depths.last) ?? 0) * 100) : null, tocas: world.burrows?.last ? Math.round((shareIn(world.burrows.last.slept) ?? 0) * 100) : null, territorios: world.singleScent(), modos: waysOfLife(world.creatures), lugares: store.livedLast(), ...grassStats(world), ...nightStats(world), ...leafStats(world),
     });
   }
   loops++;

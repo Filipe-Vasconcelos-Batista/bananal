@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AIR, bandOf, bandsOf, boxOf, census, DEEP, dotSize, LAND, placeOf, scatter, tags, TAG_H, tell, TOP } from '../src/lives.ts';
+import { AIR, bandOf, bandsOf, between, boxOf, captions, census, DEEP, discs, dotSize, kinOf, LAND, placeOf, placesIn, scatter, tags, TAG_H, tell, TOP, unit, type Kin } from '../src/lives.ts';
 
 const body = (o: object = {}) => ({ id: 1, r: 5, diet: 0.1, aqua: 0.1, wings: 0, dive: 0, ...o });
 
@@ -30,4 +30,29 @@ test('os pontos não se tapam, não saem do seu lugar, e quem já lá estava nã
 test('os nomes cabem no painel e não se tapam uns aos outros', () => {
   const dots = Array.from({ length: 40 }, (_, i) => ({ x: 20 + i % 8 * 6, y: 20 + Math.floor(i / 8) * 6 })), t = tags([1, 2, 3].map((id) => ({ id, name: 'Musa insularis', dots })), dots, [], 300, 120);
   assert.equal(t.length, 3); for (const a of t) { assert.ok(a.x >= 0 && a.x + a.w <= 300 && a.y >= 0 && a.y + TAG_H <= 120); for (const o of t) assert.ok(a === o || a.x + a.w <= o.x || o.x + o.w <= a.x || a.y + TAG_H <= o.y || o.y + TAG_H <= a.y); }
+});
+
+test('a frase de um ano que passou fala no passado', () => {
+  const n = placesIn(Array.from({ length: 36 }, (_, i) => i === 9 ? 20 : i === 26 ? 1 : 0), bandsOf(null));
+  assert.equal(tell(n, 312), 'No ano 312, dos 18 lugares deste mapa, 2 tinham habitantes, mas só um tinha doze ou mais. O mais cheio era o dos pequenos que comiam fruta e plantas em terra, com 20 bichos. Por exemplo, não havia ninguém a comer de tudo em terra, nem ninguém a comer carne em terra.');
+  assert.equal(tell(placesIn(Array(36).fill(0), bandsOf(null)), 3), 'No ano 3 não vivia cá ninguém.');
+});
+
+test('entre dois anos as espécies deslizam, e quem chega, parte ou muda de meio aparece e apaga-se', () => {
+  const a: Kin[] = [[1, 100, 10, 20, LAND], [2, 30, 50, 50, LAND], [3, 40, 80, 80, TOP]], b: Kin[] = [[1, 200, 30, 40, LAND], [3, 40, 80, 80, DEEP], [4, 12, 0, 0, LAND]];
+  assert.deepEqual(between(a, b, 0).map((c) => c.id), [1, 2, 3]);
+  const m = between(a, b, 0.25), of = (id: number, band = LAND) => m.find((c) => c.id === id && c.band === band)!;
+  assert.deepEqual([of(1).n, of(1).diet, of(1).size, of(1).alpha], [125, 0.15, 0.25, 1]); assert.equal(of(2).alpha, 0.75); assert.equal(of(4).alpha, 0.25);
+  assert.equal(of(3, TOP).alpha, 0.75); assert.equal(of(3, DEEP).alpha, 0.25);
+  assert.deepEqual(kinOf([{ ...body(), species: 9 }, { ...body({ aqua: 0.9 }), species: 9 }, { ...body({ aqua: 0.9 }), species: 9 }, { ...body(), species: 5 }], (id) => id === 9).map((k) => [k[0], k[1], k[4]]), [[9, 3, TOP]]);
+});
+
+test('os círculos cabem no painel, a área diz quantos são e os nomes não se tapam', () => {
+  const w = 300, h = 120, u = unit(400, w, h), all = discs(between([[1, 400, 0, 0, LAND], [2, 100, 100, 100, LAND], [3, 100, 5, 5, LAND]], [], 0), w, h, u);
+  assert.equal(all[0]!.id, 1); assert.ok(Math.abs(all[0]!.r / all[1]!.r - 2) < 1e-9); for (const c of all) assert.ok(c.x - c.r >= 0 && c.x + c.r <= w && c.y - c.r >= 0 && c.y + c.r <= h);
+  const named = all.map((c) => ({ ...c, name: `Musa ${c.id}` })), t = captions(named, [], w, h, []); assert.equal(t.length, 3);
+  for (const a of t) for (const o of t) assert.ok(a === o || a.x + a.w <= o.x || o.x + o.w <= a.x || a.y + TAG_H <= o.y || o.y + TAG_H <= a.y);
+  assert.deepEqual(captions(named, [], w, h, [], t), t);
+  // O nome foge do que está escrito no chão, se tiver para onde.
+  const one = captions(named.slice(1, 2), [], w, h, [])[0]!, away = captions(named.slice(1, 2), [], w, h, [{ x: one.x, y: one.y, w: 20, h: 10 }])[0]!; assert.notEqual(away.side, one.side);
 });
