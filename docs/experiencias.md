@@ -1874,3 +1874,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/nurture.ts evolui 91 30 sim      # semente, anos; «neutro» é o controlo, 0.5 obriga todos a cuidar
 ./dev.sh server node src/nurture.ts prova 401 10 0.5 6 1  # semente, anos, gene, provas, anos de cada prova
 ```
+
+## Quem se pode esconder ganha a cor do chão onde vive?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-disfarce.md) estão à parte. Em cinco ilhas por braço (sementes 1651 a 1655), 25 anos cada, a cor dos bichos pareceu-se com a do seu chão mais 0,007 do que onde as cores estavam trocadas, com um erro-padrão de 0,021.
+
+A regra quase não chegou a contar. Os bichos só estavam quietos 5% do tempo, e viam-se a 99,8% da distância de sempre. Parar custa refeições, e nestas ilhas poucos morrem caçados. Falta-lhes uma razão para parar.
