@@ -2,7 +2,7 @@ import { DEEP, ISLES, SEA, SIZE, TH, TILE, TW } from './config.ts';
 import { islesOf } from './isles.ts';
 import { Rng } from './rng.ts';
 
-export interface Terrain { elevation: Float32Array; fertility: Float32Array; shallow: number[]; land: number[] }
+export interface Terrain { elevation: Float32Array; fertility: Float32Array; shallow: number[]; land: number[]; /** a humidade de cada sítio, que não muda com o relevo */ moist: Float64Array }
 
 function noise(rng: Rng): (x: number, y: number) => number {
   const N = 64;
@@ -25,11 +25,13 @@ function shoreline(seed: number): (x: number, y: number) => number {
   return (x, y) => { let low = Infinity; for (const [a, b] of heart) low = Math.min(low, drop((x + 0.5 - a) / w * 2, (y + 0.5 - b) / h * 2)); return low; };
 }
 
-/** A ilha depende só da semente, por isso nunca precisa de ser guardada. */
+/** Quanto dá a terra, com esta humidade e a esta altura. */
+export const richness = (moist: number, e: number): number => Math.max(0.05, Math.min(1, moist * 1.5 - 0.2 - Math.max(0, e - 0.68) * 2));
+/** A ilha depende só da semente, por isso só se guarda se o relevo dela mudar (ver geography.ts). */
 export function makeTerrain(seed: number): Terrain {
   const rng = new Rng(seed ^ 0x51a7d);
   const n1 = noise(rng), n2 = noise(rng);
-  const elevation = new Float32Array(TW * TH), fertility = new Float32Array(TW * TH);
+  const elevation = new Float32Array(TW * TH), fertility = new Float32Array(TW * TH), moist = new Float64Array(TW * TH);
   const shallow: number[] = [], land: number[] = [], edgeAt = shoreline(seed);
   for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
     const i = y * TW + x;
@@ -38,11 +40,11 @@ export function makeTerrain(seed: number): Terrain {
     const edge = edgeAt(x, y);
     e = Math.max(0, Math.min(1, e * 1.05 + 0.08 - edge * 0.62));
     elevation[i] = e;
-    const moist = n2(x * 0.09, y * 0.09) * 0.7 + n2(x * 0.24 + 5, y * 0.24) * 0.3;
-    fertility[i] = e > SEA ? Math.max(0.05, Math.min(1, moist * 1.5 - 0.2 - Math.max(0, e - 0.68) * 2)) : 0;
+    const m = moist[i] = n2(x * 0.09, y * 0.09) * 0.7 + n2(x * 0.24 + 5, y * 0.24) * 0.3;
+    fertility[i] = e > SEA ? richness(m, e) : 0;
     if (e > SEA + 0.01) land.push(i); else if (e > DEEP) shallow.push(i);
   }
-  return { elevation, fertility, shallow, land };
+  return { elevation, fertility, shallow, land, moist };
 }
 
 export function tileAt(x: number, y: number): number {

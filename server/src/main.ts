@@ -5,6 +5,7 @@ import { extname, join, normalize } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { dateOf, narrate } from './chronicle.ts';
+import { waysOfLife } from './ways.ts';
 import { DAY, H, SIZE, TH, TILE, TW, W, YEAR } from './engine/config.ts';
 import { MEAN, meanFlora } from './engine/flora.ts';
 import { EXTRA } from './engine/extra.ts';
@@ -16,7 +17,7 @@ import { gazette } from './gazette.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
-import { courses, encodeFilm, encodeFrame, encodeGlances, encodeSwarms, GRAIN, swarmStats } from './frame.ts';
+import { birthMap, courses, encodeFilm, encodeFrame, encodeGlances, encodeSwarms, GRAIN, Ground, oldBeds, swarmStats } from './frame.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
 import { measure, river } from './river.ts';
@@ -32,10 +33,10 @@ const CARE = env.CUIDADO === '1', FLORA = env.FLORA === '1';
 
 mkdirSync(DATA, { recursive: true });
 const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
-let store!: Store, world!: World, pedigree!: Pedigree;
+let store!: Store, world!: World, pedigree!: Pedigree, ground!: Ground, birth: ReturnType<typeof birthMap> | null = null, landRev = 0;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
 /** As regras só contam para uma ilha que nasce agora. Depois pertencem-lhe, e voltam com ela. */
-function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; sorts?: boolean; tide?: boolean; rain?: boolean; breath?: boolean; wings?: boolean; armour?: boolean; attacks?: boolean; eras?: boolean; weight?: boolean; slips?: boolean; taste?: boolean; minds?: boolean; insects?: boolean; rivers?: boolean; encounters?: boolean; courtship?: boolean } = {}): void {
+function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; sorts?: boolean; tide?: boolean; rain?: boolean; breath?: boolean; wings?: boolean; armour?: boolean; attacks?: boolean; eras?: boolean; weight?: boolean; slips?: boolean; taste?: boolean; minds?: boolean; insects?: boolean; rivers?: boolean; encounters?: boolean; geography?: boolean; courtship?: boolean } = {}): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
   const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), flora = FLORA || (saved ? !!saved.flora : !!rules.flora || !!rules.sorts), nextWorld = saved ? World.load(saved) : new World(hashSeed(name), true, flora && rules.sorts ? 2 : flora, !!rules.tide && SIZE === 1);
   if (!saved && rules.rain) nextWorld.rain = RAIN;
@@ -51,13 +52,14 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   if (!saved && rules.insects) nextWorld.hive();
   if (!saved && rules.rivers) nextWorld.irrigate();
   if (!saved && rules.encounters) nextWorld.acquaint();
+  if (!saved && rules.geography) nextWorld.mould();
   if (!saved && rules.courtship) nextWorld.choose();
   nextWorld.parasites = env.PARASITAS === '1';
   nextWorld.care = nextWorld.careMutates = CARE;
   nextWorld.flora = flora;
   if (store) { keep(); store.close(); }
-  store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
-  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: nextWorld.climate ? 1 : 0, eras: nextWorld.climate?.eras ? 1 : 0, peso: nextWorld.weight ? 1 : 0, copia: nextWorld.slips ? 1 : 0, flora: flora ? 1 : 0, tipos: nextWorld.floraVersion === 2 ? 1 : 0, mar: nextWorld.tide ? 1 : 0, ilhas: nextWorld.isles.length, chuva: nextWorld.rain ? 1 : 0, folego: nextWorld.breath ? 1 : 0, asas: nextWorld.wings ? 1 : 0, engana: nextWorld.taste ? 1 : 0, carapaca: nextWorld.armour ? 1 : 0, ataques: nextWorld.attacks ? 1 : 0, cerebro: nextWorld.minds ? 1 : 0, insetos: nextWorld.insects ? 1 : 0, sede: nextWorld.rivers ? 1 : 0, encontros: nextWorld.encounters ? 1 : 0, par: nextWorld.courtship ? 1 : 0 } });
+  store = next; world = nextWorld; ground = new Ground(world); landRev = world.landRev; birth = world.geo ? birthMap(world) : null; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
+  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: nextWorld.climate ? 1 : 0, eras: nextWorld.climate?.eras ? 1 : 0, peso: nextWorld.weight ? 1 : 0, copia: nextWorld.slips ? 1 : 0, flora: flora ? 1 : 0, tipos: nextWorld.floraVersion === 2 ? 1 : 0, mar: nextWorld.tide ? 1 : 0, ilhas: nextWorld.isles.length, chuva: nextWorld.rain ? 1 : 0, folego: nextWorld.breath ? 1 : 0, asas: nextWorld.wings ? 1 : 0, engana: nextWorld.taste ? 1 : 0, carapaca: nextWorld.armour ? 1 : 0, ataques: nextWorld.attacks ? 1 : 0, cerebro: nextWorld.minds ? 1 : 0, insetos: nextWorld.insects ? 1 : 0, sede: nextWorld.rivers ? 1 : 0, encontros: nextWorld.encounters ? 1 : 0, terra: nextWorld.geo ? 1 : 0, par: nextWorld.courtship ? 1 : 0 } });
   // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
   const due = Math.floor(world.tick / YEAR / 100) * 100;
   if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
@@ -128,7 +130,7 @@ const server = createServer(async (req, res) => {
 });
 
 // ---------- WebSocket ----------
-interface Client { ws: WebSocket; alive: boolean; follow: number; trees: number; rivers: number; tokens: number }
+interface Client { ws: WebSocket; alive: boolean; follow: number; trees: number; rivers: number; land: number; tokens: number }
 const clients = new Set<Client>();
 const wss = new WebSocketServer({ noServer: true, maxPayload: 8192 });
 server.on('upgrade', (req, socket, head) => {
@@ -144,20 +146,19 @@ const broadcast = (v: unknown) => { const s = JSON.stringify(v); for (const c of
 setInterval(() => { for (const c of clients) { if (!c.alive) { c.ws.terminate(); continue; } c.alive = false; c.ws.ping(); } }, 30_000).unref();
 
 function join_(ws: WebSocket): void {
-  const c: Client = { ws, alive: true, follow: 0, trees: -1, rivers: -1, tokens: 20 };
+  const c: Client = { ws, alive: true, follow: 0, trees: -1, rivers: -1, land: 0, tokens: 20 };
   clients.add(c);
   ws.on('pong', () => { c.alive = true; });
   ws.on('close', () => clients.delete(c));
   ws.on('error', () => clients.delete(c));
   ws.on('message', (raw) => { try { handle(c, JSON.parse(raw.toString())); } catch { /* mensagem inválida: ignora-se */ } });
-  send(c, hello());
+  send(c, hello()); c.land = ground.rev;
   send(c, status());
   if (match) send(c, match);
 }
 const hello = () => ({
     t: 'ola', ilha: islands.current, grain: GRAIN, isles: world.isles, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, breath: world.breath, wings: world.wings, taste: !!world.taste, armour: world.armour, attacks: world.attacks, minds: world.minds, insects: !!world.insects, rivers: world.rivers, encounters: !!world.encounters, courtship: !!world.courtship, climate: !!world.climate, eras: world.climate?.eras ?? null, rain: !!world.rain, flora: world.flora, tipos: world.flora && world.floraVersion === 2, sea: world.tide && world.sea, tide: world.tide && { top: world.tide.top, period: world.tide.period, split: world.tide.split }, inputs: [...INPUTS.map((n) => world.breath && n === 'bicho: brilho' ? 'cansaço' : n === 'acaso' && world.insects ? world.taste ? 'opinião' : 'enxame: opinião' : world.taste && n === 'acaso' ? 'planta: opinião' : world.rivers && n.startsWith('água ') ? n.replace('água', 'mar') : n), ...EXTRA.filter((e) => e.on(world)).map((e) => e.name)], outputs: OUTPUTS,
-    elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, /** de um lago manda-se a altura da água, para a página não pôr ondas do mar no fundo dele */ (v, i) => (world.now?.fresh[i] === 2 ? world.waters!.level[i]! + 0.01 : v) * 255)).toString('base64'),
-    fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
+    geography: !!world.geo, born: birth, ...ground.look(world).pack(),
   });
 // ---------- duelos ----------
 interface Side { id: number; name: string }
@@ -193,10 +194,11 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (name === islands.current) return;
     if (!islands.canOpen(name)) { send(c, { t: 'aviso', texto: name ? 'Já há ilhas a mais.' : 'Esse nome não serve. Usa letras ou números.' }); return; }
     if (match && !match.over) { send(c, { t: 'aviso', texto: 'Espera que o duelo acabe.' }); return; }
-    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true, sorts: m.tipos === true, tide: m.mar === true, rain: m.chuva === true, breath: m.folego === true, wings: m.asas === true, armour: m.carapaca === true, attacks: m.ataques === true, eras: m.eras === true, weight: m.peso === true, slips: m.copia === true, taste: m.engana === true, minds: m.cerebro === true, insects: m.insetos === true, rivers: m.sede === true, encounters: m.encontros === true, courtship: m.par === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
+    if (m.geografia === true && m.mar === true && !islands.list().some((i) => i.nome === name)) { send(c, { t: 'aviso', texto: 'A terra que muda não se junta com o mar que sobe e desce. Escolhe só um.' }); return; }
+    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true, sorts: m.tipos === true, tide: m.mar === true, rain: m.chuva === true, breath: m.folego === true, wings: m.asas === true, armour: m.carapaca === true, attacks: m.ataques === true, eras: m.eras === true, weight: m.peso === true, slips: m.copia === true, taste: m.engana === true, minds: m.cerebro === true, insects: m.insetos === true, rivers: m.sede === true, encounters: m.encontros === true, geography: m.geografia === true, courtship: m.par === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
     match = null; owed = 0;
     for (const o of clients) { o.follow = 0; o.trees = o.rivers = -1; }
-    broadcast(hello()); return;
+    broadcast(hello()); for (const o of clients) o.land = ground.rev; return;
   }
   if (m.t === 'velocidade' && SPEEDS.includes(m.v as number)) { speed = m.v as number; broadcast(status()); return; }
   const inside = Number.isFinite(m.x) && Number.isFinite(m.y) && +m.x! >= 0 && +m.x! < W && +m.y! >= 0 && +m.y! < H;
@@ -268,7 +270,7 @@ const timer = setInterval(() => {
     store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null),
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null), modos: waysOfLife(world.creatures),
     });
   }
   loops++;
@@ -278,10 +280,12 @@ const timer = setInterval(() => {
     const frame = encodeFrame(world), swarms = world.insects && loops % 6 === 0 ? JSON.stringify({ t: 'enxames', v: encodeSwarms(world) }) : null;
     // Quem se vira para outro ou se desvia dele. Mais depressa do que 4× não se conseguia ler.
     const glances = (world.encounters || world.courtship) && loops % 6 === 0 && speed <= 4 ? JSON.stringify({ t: 'olhares', v: encodeGlances(world) }) : null;
+    if (world.geo && landRev !== world.landRev) { landRev = world.landRev; ground.look(world); }
     for (const c of clients) {
       if (!ready(c)) continue;
+      if (world.geo && c.land !== ground.rev) { const v = ground.since(c.land); c.land = ground.rev; if (v.length) send(c, { t: 'terra', v }); }
       if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]), adn: world.flora ? world.trees.flatMap((t) => (t.genes ?? MEAN).map((v) => Math.round(v * 100))) : null, cores: world.taste ? world.trees.map((t) => t.tint ?? 0) : null }); }
-      if (world.rivers && c.rivers !== world.riversRev) { c.rivers = world.riversRev; send(c, { t: 'rios', rios: courses(world) }); }
+      if (world.rivers && c.rivers !== world.riversRev) { c.rivers = world.riversRev; send(c, { t: 'rios', rios: courses(world), leitos: oldBeds(world) }); }
       c.ws.send(frame);
       if (swarms) c.ws.send(swarms);
       if (glances) c.ws.send(glances);

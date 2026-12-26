@@ -18,15 +18,15 @@ const STEPS = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, 
 export function drain(elevation: Float32Array, sea = SEA, rain?: (tile: number) => number): Waters {
   const n = TW * TH, down = new Int32Array(n).fill(-1), flow = new Float32Array(n), fresh = new Uint8Array(n), level = Float32Array.from(elevation), seen = new Uint8Array(n), order: number[] = [];
   // Do mar para dentro, sempre pela casa mais baixa que ainda falta (Priority-Flood): quando se chega a uma, sabe-se por onde sai a água dela.
-  const heap: number[] = [], less = (a: number, b: number) => level[a]! < level[b]! || level[a] === level[b] && a < b;
-  const push = (v: number) => { let i = heap.push(v) - 1; while (i) { const p = i - 1 >> 1; if (!less(heap[i]!, heap[p]!)) break; [heap[i], heap[p]] = [heap[p]!, heap[i]!]; i = p; } };
-  const pop = () => { const top = heap[0]!, last = heap.pop()!; if (heap.length) { heap[0] = last; for (let i = 0; ;) { let k = 2 * i + 1; if (k >= heap.length) break; if (k + 1 < heap.length && less(heap[k + 1]!, heap[k]!)) k++; if (!less(heap[k]!, heap[i]!)) break; [heap[i], heap[k]] = [heap[k]!, heap[i]!]; i = k; } } return top; };
+  const heap = new Int32Array(n), less = (a: number, b: number) => level[a]! < level[b]! || level[a] === level[b] && a < b; let size = 0;
+  const push = (v: number) => { let i = size++; while (i) { const p = i - 1 >> 1; if (!less(v, heap[p]!)) break; heap[i] = heap[p]!; i = p; } heap[i] = v; };
+  const pop = () => { const top = heap[0]!, last = heap[--size]!; let i = 0; for (;;) { let k = 2 * i + 1; if (k >= size) break; if (k + 1 < size && less(heap[k + 1]!, heap[k]!)) k++; if (!less(heap[k]!, last)) break; heap[i] = heap[k]!; i = k; } heap[i] = last; return top; };
   // O mar é o que está abaixo do nível e chega à borda do mapa. Uma cova funda no meio da terra é doce.
   const salt = (i: number) => { if (!seen[i] && elevation[i]! <= sea) { seen[i] = 1; level[i] = sea; stack.push(i); } }, stack: number[] = [];
   for (let x = 0; x < TW; x++) { salt(x); salt((TH - 1) * TW + x); } for (let y = 0; y < TH; y++) { salt(y * TW); salt(y * TW + TW - 1); }
   while (stack.length) { const i = stack.pop()!; push(i); const x = i % TW, y = i / TW | 0; for (const [dx, dy] of STEPS) { const a = x + dx, b = y + dy; if (a >= 0 && b >= 0 && a < TW && b < TH) salt(b * TW + a); } }
   const ocean = seen.slice();
-  while (heap.length) {
+  while (size) {
     const i = pop(), x = i % TW, y = i / TW | 0; if (!ocean[i]) order.push(i);
     for (const [dx, dy] of STEPS) {
       const a = x + dx, b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || seen[j]) continue;

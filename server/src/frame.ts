@@ -5,7 +5,8 @@ import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
 import { BUG, familyOf, LEAST } from './engine/insects.ts';
 import { SPRING } from './engine/rivers.ts';
-import type { World } from './engine/world.ts';
+import { seasonOf } from './engine/geography.ts';
+import { World } from './engine/world.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
 export function courses(w: World): number[] {
@@ -13,6 +14,27 @@ export function courses(w: World): number[] {
   for (let i = 0; i < b.flow.length; i++) if (now.fresh[i] || b.down[i]! >= 0 && b.flow[i]! * FULLEST >= SPRING) out.push(i, b.down[i]!, Math.round(b.flow[i]!), now.fresh[i]!);
   return out;
 }
+
+/** Os leitos que a água largou, três números por casa: qual é, para onde corria (−1 num lago), e há quantas estações. Lido em web/src/water.ts. */
+export const oldBeds = (w: World): number[] => w.geo ? w.geo.beds.map((v, k) => k % 3 === 2 ? seasonOf(w.tick) - v : v) : [];
+
+const b64 = (b: Uint8Array): string => Buffer.from(b).toString('base64');
+/** A terra tal como a página a desenha: um byte de altura e um de fertilidade por casa. De um lago manda-se a altura da água, para a página não pôr ondas do mar no fundo dele. Lembra-se de quando mudou cada casa, para mandar só o que falta a cada um. */
+export class Ground {
+  elevation = new Uint8Array(0); fertility = new Uint8Array(0); rev = 0;
+  private at = new Uint32Array(0);
+  constructor(w: World) { this.look(w); }
+  look(w: World): this {
+    const { terrain: t, waters, now } = w, e = Uint8Array.from(t.elevation, (v, i) => (now?.fresh[i] === 2 ? waters!.level[i]! + 0.01 : v) * 255), f = Uint8Array.from(t.fertility, (v) => v * 255);
+    if (!this.at.length) this.at = new Uint32Array(e.length); else { this.rev++; for (let i = 0; i < e.length; i++) if (e[i] !== this.elevation[i] || f[i] !== this.fertility[i]) this.at[i] = this.rev; }
+    this.elevation = e; this.fertility = f; return this;
+  }
+  /** O que mudou depois desta volta, três números por casa: qual é, altura e fertilidade. */
+  since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.elevation[i]!, this.fertility[i]!); }); return out; }
+  pack(): { elevation: string; fertility: string } { return { elevation: b64(this.elevation), fertility: b64(this.fertility) }; }
+}
+/** A ilha no dia em que nasceu, para o mapa antigo. */
+export function birthMap(w: World): { elevation: string; fertility: string; rios: number[] } { const b = new World(w.seed, false); b.rain = w.rain; b.irrigate(); return { ...new Ground(b).pack(), rios: courses(b) }; }
 
 /** Um dia do filme: tick, número de bichos e 4 bytes por bicho (x, y, cor, tamanho). Lido em web/src/film.ts. */
 export function encodeFilm(w: World): Buffer {

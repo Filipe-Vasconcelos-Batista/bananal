@@ -1,4 +1,4 @@
-import { SEA, TH, TW } from './config.ts';
+import { SEA, SIZE, TH, TW } from './config.ts';
 import { Rng } from './rng.ts';
 import { drain, type Waters } from './rivers.ts';
 
@@ -19,15 +19,23 @@ export const SETTLE = 0.6;
 /** A que altura acima do mar pode crescer a terra largada na foz. */
 export const DELTA = 0.012;
 
-/** Uma estação de água a correr. Muda `elevation` e diz quanta terra se mexeu. */
+/** Casas de terra que têm de escorrer para uma foz para ela fazer terra nova. A que os regos trazem espalham-na as ondas pelo fundo. */
+export const FOZ = 40;
+/** Terra que o mar tira por estação a uma casa rodeada de mar por todos os lados, e a que fundura a deixa. */
+export const WAVE = 0.0024, SILT = 0.02;
+
+const STEPS = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]] as const;
+
+/** Uma estação de água a correr. Muda `elevation` e diz quanta terra se mexeu. `w` é por onde a água corre neste relevo. */
 export function erode(elevation: Float32Array, w: Waters = drain(elevation), sea = SEA): number {
-  const n = TW * TH, order: number[] = [], load = new Float64Array(n); let moved = 0;
-  for (let i = 0; i < n; i++) if (w.down[i]! >= 0) order.push(i);
-  // A água só aumenta a descer: por ordem dela, cada casa vem depois de todas as que escorrem para ela.
-  order.sort((a, b) => w.flow[a]! - w.flow[b]! || a - b);
+  const n = TW * TH, order: number[] = [], load = new Float64Array(n), wait = new Uint8Array(n); let moved = 0;
+  // Cada casa só entra na fila depois de todas as que escorrem para ela.
+  for (let i = 0; i < n; i++) if (w.down[i]! >= 0) wait[w.down[i]!]!++;
+  for (let i = 0; i < n; i++) if (w.down[i]! >= 0 && !wait[i]) order.push(i);
   const put = (i: number, q: number) => { const was = elevation[i]!; elevation[i] = was + q; return elevation[i]! - was; };
-  for (const i of order) {
-    const to = w.down[i]!, depth = w.level[i]! - elevation[i]!; let q = load[i]!;
+  for (let k = 0; k < order.length; k++) {
+    const i = order[k]!, to = w.down[i]!, depth = w.level[i]! - elevation[i]!; let q = load[i]!;
+    if (!--wait[to]! && w.down[to]! >= 0) order.push(to);
     if (depth > 0) q -= put(i, Math.min(depth, q * SETTLE));
     else {
       const fall = Math.max(0, elevation[i]! - Math.max(sea, elevation[to]!)), room = CARRY * Math.sqrt(w.flow[i]!) * fall;
@@ -36,14 +44,29 @@ export function erode(elevation: Float32Array, w: Waters = drain(elevation), sea
       else q -= put(i, Math.min((q - room) * DROP, fall / 2));
     }
     if (w.down[to]! >= 0) { load[to]! += q; continue; }
-    // A foz: enche a casa de mar e, quando já é terra, passa às vizinhas mais fundas.
+    // A foz: enche a casa de mar e, quando já não cabe, passa às vizinhas mais fundas.
+    const top = w.flow[i]! >= FOZ ? sea + DELTA : sea - SILT;
     for (let at = to, k = 0; q > 1e-9 && k < 12; k++) {
-      q -= put(at, Math.min(q, Math.max(0, sea + DELTA - elevation[at]!))); if (q <= 1e-9) break;
+      q -= put(at, Math.min(q, Math.max(0, top - elevation[at]!))); if (q <= 1e-9) break;
       const x = at % TW, y = at / TW | 0; let best = at;
-      for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) { const a = x + dx, b = y + dy, j = b * TW + a; if (a >= 0 && b >= 0 && a < TW && b < TH && elevation[j]! < elevation[best]!) best = j; }
+      for (const [dx, dy] of STEPS.slice(0, 4)) { const a = x + dx, b = y + dy, j = b * TW + a; if (a >= 0 && b >= 0 && a < TW && b < TH && elevation[j]! < elevation[best]!) best = j; }
       if (best === at) break; at = best;
     }
     if (q > 0) put(i, q);
+  }
+  return moved;
+}
+/** Uma estação de ondas. O mar gasta a costa, tanto mais quanto mais mar ela tem à volta, e larga essa terra no fundo ao lado, sem fazer ilha dela. */
+export function waves(elevation: Float32Array, w: Waters, sea = SEA): number {
+  const worn: [land: number, water: number, q: number][] = []; let moved = 0;
+  for (let i = 0; i < elevation.length; i++) {
+    if (w.down[i]! < 0) continue; const x = i % TW, y = i / TW | 0; let open = 0, low = -1;
+    for (const [dx, dy] of STEPS) { const a = x + dx, b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || w.down[j]! >= 0) continue; open++; if (low < 0 || elevation[j]! < elevation[low]!) low = j; }
+    if (open) worn.push([i, low, WAVE * (open / 8) ** 2]);
+  }
+  for (const [i, to, want] of worn) {
+    const q = Math.min(want, sea - SILT - elevation[to]!, elevation[i]!); if (q <= 0) continue;
+    const was = elevation[i]!; elevation[i] = was - q; elevation[to] = elevation[to]! + (was - elevation[i]!); moved += q;
   }
   return moved;
 }
@@ -54,10 +77,10 @@ export const LIFT = 0.006, SWELL = 0.12;
 export const AGE = 240;
 /** O fundo empurra. `root` é o relevo com que a ilha nasceu, que não muda, e `year` a idade dela. */
 export function heave(elevation: Float32Array, root: Float32Array, seed: number, year: number): void {
-  const rng = new Rng(seed ^ 0x2f6e2b1), waves = Array.from({ length: 3 }, () => ({ a: rng.range(-2.5, 2.5) / TW, b: rng.range(-2.5, 2.5) / TW, at: rng.next(), turn: rng.chance(0.5) ? 1 : -1 }));
+  const rng = new Rng(seed ^ 0x4e6f7a3d), span = () => rng.range(-2.5, 2.5) / TW * SIZE, swells = Array.from({ length: 3 }, () => ({ a: span(), b: span(), at: rng.next(), turn: rng.chance(0.5) ? 1 : -1 }));
   for (let i = 0; i < elevation.length; i++) {
     const x = i % TW, y = i / TW | 0, inland = Math.max(0, Math.min(1, (root[i]! - SEA) * 5)); let up = 0;
-    if (inland) for (const w of waves) up += Math.sin(6.2832 * (w.a * x + w.b * y + w.at + w.turn * year / AGE)) / waves.length;
+    if (inland) for (const w of swells) up += Math.sin(6.2832 * (w.a * x + w.b * y + w.at + w.turn * year / AGE)) / swells.length;
     elevation[i] = Math.max(0, Math.min(1, elevation[i]! + LIFT * (root[i]! + SWELL * inland * up - elevation[i]!)));
   }
 }

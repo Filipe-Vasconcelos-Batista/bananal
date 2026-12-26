@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, ref, watch } from 'vue';
 import { api, send } from '../net';
 interface Info { nome: string; quando: string; bichos: number; especies: number }
 const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>(), list = ref<Info[]>([]), now = ref(''), name = ref(''), failed = ref(false);
@@ -11,6 +11,7 @@ const RULES: [string, [string, string][]][] = [
     ['chuva', 'Um norte chuvoso e um sul seco'],
     ['mar', 'Um mar que sobe e desce'],
     ['sede', 'Rios e lagos, e sede'],
+    ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
   ]],
   ['As árvores', [
     ['flora', 'Bananeiras com ADN'],
@@ -30,6 +31,9 @@ const RULES: [string, [string, string][]][] = [
     ['par', 'Escolhem com quem têm crias'],
   ]],
 ], picked = ref<string[]>([]);
+/** A terra que muda traz os rios e a sede, e não se junta com o mar que sobe e desce. */
+const fixed = (key: string) => picked.value.includes('geografia') && (key === 'sede' || key === 'mar');
+watch(picked, (now, was) => { if (now.includes('geografia') && !was.includes('geografia')) picked.value = [...now.filter((k) => k !== 'mar' && k !== 'sede'), 'sede']; });
 onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });
 // Ao mudar de ilha a página recarrega sozinha, quando o servidor confirma.
 const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras }); box.value!.close(); };
@@ -41,7 +45,7 @@ const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras })
     <p v-if="failed">Não consegui ler a lista.</p>
     <ul><li v-for="i in list" :key="i.nome"><button :disabled="i.nome === now" @click="go(i.nome)"><b>{{ i.nome }}</b><span>{{ i.nome === now ? 'Estás aqui' : `${i.quando}, ${i.bichos} bichos` }}</span></button></li></ul>
     <form @submit.prevent="name.trim() && go(name, Object.fromEntries(picked.map((r) => [r, true])))"><label for="nova">Criar ou abrir pelo nome</label><p class="quiet">O nome é a semente: o mesmo nome dá sempre o mesmo ponto de partida.</p><div><input id="nova" v-model="name" maxlength="40" autocomplete="off" /><button class="solid">Ir</button></div><p class="new">Se for nova, pode ter:</p>
-      <div class="rules"><fieldset v-for="[title, rules] in RULES" :key="title"><legend>{{ title }}</legend><label v-for="[key, text] in rules" :key="key" class="check"><input v-model="picked" type="checkbox" :value="key" /> {{ text }}</label></fieldset></div></form>
+      <div class="rules"><fieldset v-for="[title, rules] in RULES" :key="title"><legend>{{ title }}</legend><label v-for="[key, text] in rules" :key="key" class="check"><input v-model="picked" type="checkbox" :value="key" :disabled="fixed(key)" /> {{ text }}</label></fieldset></div></form>
     <button class="plain" @click="box!.close()">Fechar</button>
   </dialog>
 </template>
