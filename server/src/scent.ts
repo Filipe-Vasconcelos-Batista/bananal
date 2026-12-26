@@ -1,6 +1,6 @@
 /**
  * O nariz diz a verdade? Uma linha de JSON por ilha e por ar. Uso: scent [semente] [ares, separados por vírgulas, cada um «lado:rajada:velocidade:duração»]
- * Anos 5 a 9. A cada meio dia, dos bichos com fome (menos de 0,6 da energia), quantos não veem comida nenhuma mas cheiram a que lhes serve, e se dar
+ * Anos 5 a 9, ou do ano a seguir ao que se disser no fim em diante. A cada meio dia, dos bichos com fome (menos de 0,6 da energia), quantos não veem comida nenhuma mas cheiram a que lhes serve, e se dar
  * um passo de 40 para o lado que cheira mais os deixa mais perto da árvore ou do morto de onde vem a maior parte desse cheiro.
  * Com «regra» no fim, a ilha já nasce com o cheiro novo, e nenhuma árvore tem perfume: é a prova de que o que se mediu de fora vale lá dentro.
  * A origem sabe-se ao certo: volta-se atrás no vento, pedaço a pedaço, até quem o deitou. Estes ares só se medem: nenhum bicho os sente.
@@ -12,10 +12,10 @@ import { G } from './engine/genome.ts';
 import { calm, carry, cols, rows, spot, whiffAt, type Drift } from './engine/perfume.ts';
 import { World, type Creature } from './engine/world.ts';
 
-const [seed = '1511', airs = '80:20:2.2:300,40:20:2.2:100,40:20:2.2:50,20:10:2.2:100,20:10:2.2:50,20:10:2.2:25', to = '9', rule = 'sem'] = process.argv.slice(2);
+const [seed = '1511', airs = '80:20:2.2:300,40:20:2.2:100,40:20:2.2:50,20:10:2.2:100,20:10:2.2:50,20:10:2.2:25', to = '9', rule = 'sem', start = '4'] = process.argv.slice(2);
 /** A partir de quanto cheiro conta como cheirar. */
 const FROM = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4];
-const PACE = 40, HUNGRY = 0.6, START = 4;
+const PACE = 40, HUNGRY = 0.6, START = +start;
 const w = new World(+seed, true, 2); w.climate = { force: 0.6, years: 0, told: false }; w.weight = w.slips = w.breath = w.breathMutates = true; w.hive(); w.irrigate(); w.deepen(); w.swallow(); w.gale(); w.level(); w.thrift(); w.alone = true; if (rule === 'regra') w.scented();
 
 interface Gone { at: number; src: number; fruit: number; meat: number }

@@ -2,14 +2,14 @@
 
 /** A partir de quanto perfume se vê o sinal. */
 export const SCENTED = 0.08;
-/** Quantos fios de cheiro se desenham por cima da copa: nenhum, ou de um a quatro. */
-export const threads = (perfume: number): number => perfume < SCENTED ? 0 : Math.min(4, 1 + Math.floor(perfume * 4));
+/** Quantos fios de cheiro se desenham por cima da copa: nenhum, ou de dois a cinco. */
+export const threads = (perfume: number): number => perfume < SCENTED ? 0 : Math.min(5, 2 + Math.floor(perfume * 4));
 /** Fios lilases que sobem da copa, tantos mais e mais compridos quanto mais ela cheira. `t` é o tempo em segundos, ou 0 se nada se deve mexer. */
 export function drawPerfume(g: CanvasRenderingContext2D, perfume: number, x: number, y: number, size: number, t: number): void {
-  const n = threads(perfume); if (!n) return; const long = size * (0.26 + 0.3 * perfume), base = y - size * 0.3; g.save(); g.lineCap = 'round';
-  for (const [w, c] of [[4.4, 'rgba(74,31,61,.75)'], [2.4, '#f3c8ff']] as const) {
+  const n = threads(perfume); if (!n) return; const long = size * (0.26 + 0.3 * perfume), base = y - size * 0.3; g.save(); g.lineCap = 'round'; g.globalAlpha = 0.95;
+  for (const [w, c] of [[2.8, 'rgba(74,31,61,.55)'], [1.5, '#ffe3ff']] as const) {
     g.lineWidth = w; g.strokeStyle = c;
-    for (let k = 0; k < n; k++) { const at = x + (k - (n - 1) / 2) * 8.5, s = Math.sin(t * 1.4 + k * 1.9) * 2 + 4.5; g.beginPath(); g.moveTo(at, base); g.bezierCurveTo(at + s, base - long * 0.35, at - s, base - long * 0.65, at + s * 0.4, base - long); g.stroke(); }
+    for (let k = 0; k < n; k++) { const u = k - (n - 1) / 2, s = Math.sin(t * 1.4 + k * 1.9) * 2 + 5, tall = long * (1 - 0.16 * Math.abs(u)); g.beginPath(); g.moveTo(x + u * 7, base); for (const [h, side] of [[0.33, 1], [0.66, -1], [1, 1]] as const) g.quadraticCurveTo(x + u * (7 + 3 * h) + side * s, base - tall * (h - 0.165), x + u * (7 + 3 * h), base - tall * h); g.stroke(); }
   }
   g.restore();
 }
