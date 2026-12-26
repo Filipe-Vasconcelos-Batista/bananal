@@ -1,0 +1,39 @@
+import { deflateRawSync, inflateRawSync } from 'node:zlib';
+import { TH, TILE, TW, YEAR } from './engine/config.ts';
+import { G } from './engine/genome.ts';
+import { tileAt } from './engine/terrain.ts';
+import type { World } from './engine/world.ts';
+import type { Store } from './store.ts';
+
+/**
+ * O atlas: uma folha por ano, com o relevo, as árvores e onde estava cada bicho. O filme mostra os bichos a passar; aqui a terra também muda, e
+ * pode voltar-se a qualquer ano com calma. Só guarda o que a ilha já sabe, e por isso não muda nada nela.
+ */
+export interface Sheet { tick: number; tw: number; th: number; sea: number; relief: Uint8Array; trees: number[]; /** casa, cor (0 a 255), dieta (0 a 255) e espécie de cada bicho */ who: [tile: number, hue: number, diet: number, species: number][] }
+const HEAD = 16, EACH = 8, byte = (v: number): number => Math.max(0, Math.min(255, Math.round(v * 255)));
+
+export function encodeSheet(w: World): Buffer {
+  const { elevation } = w.terrain, n = elevation.length, b = Buffer.alloc(HEAD + n + w.trees.length * 2 + w.creatures.length * EACH);
+  b.writeUInt8(1, 0); b.writeUInt8(byte(w.sea), 1); b.writeUInt16LE(TW, 2); b.writeUInt16LE(TH, 4); b.writeUInt32LE(w.tick, 6); b.writeUInt16LE(w.trees.length, 10); b.writeUInt16LE(w.creatures.length, 12);
+  let at = HEAD; for (let i = 0; i < n; i++) { const v = byte(elevation[i]!); b[at++] = elevation[i]! > w.sea ? Math.max(b[1]! + 1, v) : Math.min(b[1]!, v); }
+  for (const t of w.trees) at = b.writeUInt16LE(tileAt(t.x, t.y), at);
+  for (const c of w.creatures) { b.writeUInt16LE(tileAt(c.x, c.y), at); b.writeUInt8(byte(c.genome[G.hue]!), at + 2); b.writeUInt8(byte(c.genome[G.diet]!), at + 3); b.writeUInt32LE(w.species.get(c.species)?.recognised ? c.species : 0, at + 4); at += EACH; }
+  return deflateRawSync(b);
+}
+export function decodeSheet(body: Uint8Array): Sheet {
+  const b = inflateRawSync(body), tw = b.readUInt16LE(2), th = b.readUInt16LE(4), trees: number[] = [], who: Sheet['who'] = []; let at = HEAD + tw * th;
+  for (let k = b.readUInt16LE(10); k > 0; k--, at += 2) trees.push(b.readUInt16LE(at)); for (let k = b.readUInt16LE(12); k > 0; k--, at += EACH) who.push([b.readUInt16LE(at), b[at + 2]!, b[at + 3]!, b.readUInt32LE(at + 4)]);
+  return { tick: b.readUInt32LE(6), tw, th, sea: b[1]!, relief: b.subarray(HEAD, HEAD + tw * th), trees, who };
+}
+/** Uma folha como a página a lê, com o nome de quem lá vivia, dos mais para os menos, e o que se passou nesse ano. */
+export function sheet(store: Store, tick: number) {
+  const body = store.sheet(tick); if (!body) return null; const s = decodeSheet(body), n = new Map<number, number>(); for (const [, , , id] of s.who) if (id) n.set(id, (n.get(id) ?? 0) + 1);
+  const top = [...n].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 8), names = store.namesOf(top.map(([id]) => id));
+  return { ...s, tile: TILE, relief: Buffer.from(s.relief).toString('base64'), kinds: top.map(([id, count]) => ({ id, count, name: names.get(id) ?? 'sem nome', hue: s.who.find((x) => x[3] === id)![1] })), news: store.headlines(s.tick - YEAR, s.tick, 4) };
+}
+/** Por onde andou uma espécie: o meio dos seus bichos em cada folha onde havia pelo menos três. */
+export function trail(store: Store, id: number): [tick: number, x: number, y: number, n: number][] {
+  const out: [number, number, number, number][] = [];
+  for (const body of store.sheets()) { const s = decodeSheet(body), own = s.who.filter((x) => x[3] === id); if (own.length < 3) continue; let x = 0, y = 0; for (const [t] of own) { x += t % s.tw + 0.5; y += Math.floor(t / s.tw) + 0.5; } out.push([s.tick, +(x / own.length).toFixed(2), +(y / own.length).toFixed(2), own.length]); }
+  return out;
+}

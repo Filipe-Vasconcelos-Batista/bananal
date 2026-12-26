@@ -43,6 +43,7 @@ export class Store {
       CREATE INDEX IF NOT EXISTS species_peak ON species(peak);
       CREATE TABLE IF NOT EXISTS stats(tick INTEGER PRIMARY KEY, pop INTEGER, species INTEGER, carn INTEGER, swim INTEGER, food INTEGER, trees INTEGER, gen INTEGER);
       CREATE TABLE IF NOT EXISTS film(tick INTEGER PRIMARY KEY, body BLOB);
+      CREATE TABLE IF NOT EXISTS atlas(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS river(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS census(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
@@ -60,6 +61,7 @@ export class Store {
     this.db.prepare('DELETE FROM stats WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM film WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM atlas WHERE tick > ?').run(tick); this.mapped = this.charted().length > 0;
     this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
     this.db.prepare('UPDATE species SET died = NULL WHERE died > ?').run(tick);
@@ -131,6 +133,18 @@ export class Store {
       SELECT s.name, s.born, COUNT(*) n FROM up JOIN species s ON s.id = up.id WHERE NOT EXISTS (SELECT 1 FROM species p WHERE p.id = up.parent) GROUP BY up.id ORDER BY n DESC, up.id`).all(JSON.stringify(living)) as never;
   }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
+  /** Uma folha do atlas. Fica uma por ano; passados 300 anos, uma de cinco em cinco. A primeira nunca se apaga. */
+  chart(tick: number, body: Buffer): void {
+    this.db.prepare('INSERT OR REPLACE INTO atlas VALUES(?, ?)').run(tick, body);
+    this.db.prepare('DELETE FROM atlas WHERE tick < ? AND CAST(tick / ? AS INTEGER) % 5 != 0 AND tick > (SELECT MIN(tick) FROM atlas)').run(tick - 300 * YEAR, YEAR);
+  }
+  /** Se já há alguma folha: a primeira faz-se logo, sem esperar pelo fim do ano. */ mapped = false;
+  charted(): number[] { return (this.db.prepare('SELECT tick FROM atlas ORDER BY tick').all() as { tick: number }[]).map((r) => r.tick); }
+  sheet(tick: number): Uint8Array | null { return (this.db.prepare('SELECT body FROM atlas WHERE tick <= ? ORDER BY tick DESC LIMIT 1').get(tick) as { body: Uint8Array } | undefined)?.body ?? null; }
+  *sheets(): Iterable<Uint8Array> { for (const t of this.charted()) yield this.sheet(t)!; }
+  namesOf(ids: number[]): Map<number, string> { return new Map((this.db.prepare('SELECT id, name FROM species WHERE id IN (SELECT value FROM json_each(?))').all(JSON.stringify(ids)) as { id: number; name: string }[]).map((r) => [r.id, r.name])); }
+  /** O mais importante que se escreveu entre dois instantes. */
+  headlines(a: number, b: number, n: number): { tick: number; title: string }[] { return this.db.prepare('SELECT tick, title FROM (SELECT id, tick, title, weight FROM entries WHERE tick > ? AND tick <= ? AND weight >= 2 ORDER BY weight DESC, id DESC LIMIT ?) ORDER BY id').all(a, b, n) as never; }
   private filmCount = 0;
   film(tick: number, body: Buffer): void {
     this.db.prepare('INSERT OR REPLACE INTO film VALUES(?, ?)').run(tick, body);
