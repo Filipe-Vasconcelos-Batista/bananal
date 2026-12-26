@@ -2034,3 +2034,9 @@ O mato cobriu perto de um terço da terra e nunca ficou preso, nem todo fechado 
 Em cinco ilhas por braço (sementes 1771 a 1775), 25 anos cada, vi para que lado viram os que já mataram alguém, quando cheiram folha roída. Viraram para o lado certo 50,6% das vezes com o cheiro certo, e 51,3% com o cheiro a sair de outra árvore. A diferença foi de −0,7 pontos, com um erro-padrão de 0,8. São 0,89 erros-padrão, e o limite era 2,78. Só quatro dos cinco pares contam, porque numa ilha houve 380 casos e eram precisos 1000.
 
 Nas pontas da cadeia também não se viu nada: roeram-se 7,1 casas de folhas por árvore e por ano com o cheiro certo e 6,4 com o trocado, com diferenças enormes de ilha para ilha. O passo existe e ninguém mostrou tê-lo descoberto. As árvores começaram com meio gene, por isso não perguntei se ele aparece sozinho.
+
+## Com estrume, pasta-se mais tempo nos mesmos sítios?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-estrume.md) estão à parte. Comer uma planta passou a tirar alimento ao chão, e o estrume devolve-o onde cair. Em cinco ilhas por braço (sementes 1831 a 1835), 25 anos cada, vi se os sítios onde se come num ano são os mesmos cinco anos depois. A ligação foi 0,581 com o estrume a cair onde o bicho está, e 0,561 com ele a cair onde está outro. A diferença é de 0,020, com um erro-padrão de 0,030, e são 0,65 erros-padrão quando o limite era 2,78.
+
+A terra já tem sítios bons e maus, e isso pesa muito mais. O que se viu, só como descrição, foi o chão ficar mais igual quando cada um larga onde come: devolve-se perto do sítio de onde se tirou. O número de bichos foi o mesmo, 113 nos dois lados.
