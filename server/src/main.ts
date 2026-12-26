@@ -155,6 +155,8 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/atlas') return json(url.searchParams.has('quando') ? sheet(store, q('quando', 0, 2 ** 50)) : { folhas: store.charted(), agora: world.tick });
+    // As duas partes do filme do mundo saem como estão guardadas: quem as abre é a página, e a ilha não faz contas nenhumas.
+    if (url.pathname === '/api/atlas/folha' || url.pathname === '/api/filme/antes') { const body = url.pathname === '/api/filme/antes' ? store.early() : store.sheet(q('quando', 0, 2 ** 50)); if (!body) throw new Error('não existe'); res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body); return; }
     if (url.pathname === '/api/atlas/caminho') return json(trail(store, q('especie', 0, 2 ** 50)));
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
     if (url.pathname === '/api/faixas') return json(wanderings(store, world, q('anos', 0, 2 ** 30)));
@@ -178,7 +180,7 @@ const server = createServer(async (req, res) => {
       return json({ founder, now: alive.length ? founder?.map((_, i) => all.reduce((s, g) => s + g[i]!, 0) / alive.length) ?? null : null });
     }
     if (url.pathname === '/api/historico') return json(store.stats());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/descobertas' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/descobertas' || url.pathname === '/filme' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));

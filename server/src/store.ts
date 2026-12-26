@@ -179,6 +179,11 @@ export class Store {
     const rows = this.db.prepare('SELECT MAX(tick) tick, body FROM film GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, step) as { body: Uint8Array }[];
     return Buffer.concat(rows.map((r) => r.body));
   }
+  /** Os anos de que só há os pontos do filme, por ainda não haver atlas: a primeira imagem de cada ano, sem a terra. */
+  early(): Buffer {
+    const first = this.charted()[0]; if (first === undefined) return Buffer.alloc(0);
+    return Buffer.concat((this.db.prepare('SELECT body FROM film WHERE tick IN (SELECT MIN(tick) FROM film WHERE tick < ? GROUP BY CAST(tick / ? AS INTEGER)) ORDER BY tick').all(first, YEAR) as { body: Uint8Array }[]).map((r) => r.body));
+  }
   private riverCount = 0;
   flow(tick: number, flows: Flow[]): void {
     this.db.prepare('INSERT OR REPLACE INTO river VALUES(?, ?)').run(tick, JSON.stringify(flows));

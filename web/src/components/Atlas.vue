@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import { bytesOf, farthest, landShare, paintRelief, type Sheet, type Trail } from '../atlas';
-import { bodyColor } from '../draw';
+import { bodyColor, paintBeings } from '../draw';
 import { api } from '../net';
 import { yearOf } from '../river';
 const emit = defineEmits<{ close: []; species: [id: number] }>();
@@ -24,10 +24,7 @@ let ground: { key: string; cv: HTMLCanvasElement } | null = null;
 function draw() {
   const s = page.value, c = cv.value; if (!s || !c) return; c.width = s.tw * K; c.height = s.th * K; const g = c.getContext('2d')!;
   if (ground?.key !== `${s.tick}`) { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const q = k.getContext('2d')!, img = q.createImageData(c.width, c.height); paintRelief(img, relief.value, s.sea, s.tw, s.th, K); q.putImageData(img, 0, 0); ground = { key: `${s.tick}`, cv: k }; }
-  g.drawImage(ground.cv, 0, 0); const xy = (t: number) => [(t % s.tw + 0.5) * K, (Math.floor(t / s.tw) + 0.5) * K] as const;
-  g.fillStyle = 'rgba(28,84,48,.75)'; for (const t of s.trees) { const [x, y] = xy(t); g.beginPath(); g.moveTo(x, y - 4); g.lineTo(x + 3.2, y + 2.5); g.lineTo(x - 3.2, y + 2.5); g.fill(); }
-  g.lineWidth = 1; g.strokeStyle = 'rgba(20,26,66,.85)';
-  s.who.forEach(([t, hue, , id], i) => { const [x, y] = xy(t), far = chosen.value && chosen.value !== id, a = i * 2.4; g.globalAlpha = far ? 0.25 : 1; g.fillStyle = bodyColor(hue / 255); g.beginPath(); g.arc(x + Math.cos(a) * 1.6, y + Math.sin(a) * 1.6, 3.4, 0, 7); g.fill(); if (!far) g.stroke(); }); g.globalAlpha = 1;
+  g.drawImage(ground.cv, 0, 0); paintBeings(g, s, K, 3.4, chosen.value);
   const t = trail.value; if (t.length > 1) {
     g.lineJoin = 'round'; for (const [w, col] of [[6, 'rgba(20,26,66,.9)'], [3, '#fff']] as const) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); t.forEach(([, x, y], i) => i ? g.lineTo(x * K, y * K) : g.moveTo(x * K, y * K)); g.stroke(); }
     const now = t.filter(([k]) => k <= s.tick).at(-1); if (now) { g.fillStyle = '#ffd84d'; g.strokeStyle = 'rgba(20,26,66,.9)'; g.lineWidth = 2.5; g.beginPath(); g.arc(now[1] * K, now[2] * K, 8, 0, 7); g.fill(); g.stroke(); }
