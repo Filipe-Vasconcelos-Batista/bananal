@@ -47,7 +47,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' | 'hoard' | 'gut' | 'warm' | 'fur' | 'line' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' | 'hoard' | 'gut' | 'warm' | 'fur' | 'mane' | 'line' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -118,7 +118,7 @@ export class IslandMap {
     const { w, h } = this.hello, s = width / w, old = this.old; this.old = false;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
     g.drawImage(this.ground(), 0, 0, w, h); this.tides(g); this.grass(g, 1, { x: 0, y: 0 }, { x: w, y: h }); this.water(g, null); this.old = old; const f = live.volcano, all = { now: 0, zoom: 1, dark: 0, seen: () => true }; if (f?.hot.length) this.fire.ground(g, f, all, this.hello);
-    for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
+    for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0, shown: c.glow }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), t = this.stand(i), s = (d ? crownSize(d[2]!) : 54) * t.by * t.wide, b = 28 * fullness(d, live.cur?.tick) * t.by * t.fruit;
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, d, x, y, s);
@@ -337,8 +337,8 @@ export class IslandMap {
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       if (c.under) g.scale(0.8, 0.8);
       g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
-      if (hello.guise && !simple && !this.film && c.glow > 0.3) drawCrest(g, c.r, c.glow, `hsl(${Math.round(c.hue * 360)} 62% 42%)`);
-      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
+      if (hello.guise && !hello.display && !simple && !this.film && c.glow > 0.3) drawCrest(g, c.r, c.glow, `hsl(${Math.round(c.hue * 360)} 62% 42%)`);
+      drawCritter(g, { ...c, size: 0, shown: c.glow }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.seabirds && !this.film && z > 0.8 && c.aloft && live.fishing.has(c.id)) drawCatch(g, c.r, this.still ? 0.25 : (now / 600 + c.id * 0.37) % 1);

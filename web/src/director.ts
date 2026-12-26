@@ -3,6 +3,7 @@
  * e não sabe que horas são: recebe tudo em `step`. As legendas só dizem o que os dados dizem.
  */
 import { mainOf } from './attacks.ts';
+import { MANED } from './display.ts';
 import type { Bicho, Critter, Entry, Frame, Status } from './net';
 import { FAMILIES } from './swarms.ts';
 import { opinion } from './taste.ts';
@@ -31,7 +32,7 @@ const WEATHER: Record<string, string> = { seca: 'Seca', abundância: 'Fartura', 
 /** O que deixa de se ver depressa: ou se mostra logo, ou já não vale a pena. */
 const BRIEF = new Set(['natal', 'clima']);
 /** Entradas da crónica cujo `ref` é um bicho, ou uma espécie que se pode mostrar. As outras veem-se de longe. */
-const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá']);
+const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá']);
 /** As que se passam na ilha do vulcão, ou no mar onde ela há de estar. */
 const OF_VOLCANO = new Set(['erupção', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
 
@@ -47,7 +48,7 @@ const aged = (f: (s: string) => string) => ({ b }: Ctx) => b.age < DAY ? 'Nasceu
 /** O que está a fazer, com as palavras do painel do bicho. */
 export function doing(b: Bicho): string {
   const o = b.outputs, w = [b.sleep?.asleep ? 'dorme' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado'];
-  if (o[2]! > 0.3) w.push('morde'); if (o[4]! > 0.3) w.push(b.guise ? 'mostra-se' : 'brilha');
+  if (o[2]! > 0.3) w.push('morde'); if (o[4]! > 0.3) w.push(b.display ? b.genes[32]! > MANED ? 'eriça a juba' : 'brilha' : b.guise ? 'mostra-se' : 'brilha');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0]!;
 }
 

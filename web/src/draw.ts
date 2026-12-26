@@ -1,5 +1,6 @@
 import { parts, VIOLET } from './attacks';
 import { drawLegs } from './ashore';
+import { drawMane, MANED } from './display';
 import { drawEyes, drawShut } from './eyes';
 import { drawNeck, stretch } from './leaves';
 import type { Look } from './net';
@@ -146,6 +147,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   const wing = c.wings ?? 0, lid = tint ?? bodyColor(c.hue, 78);
   if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple); g.fillStyle = dark; }
   if ((c.dive ?? 0) > FINNED) { drawFins(g, c.dive!, r, wide, lid); g.fillStyle = dark; }
+  if ((c.mane ?? 0) > MANED) { drawMane(g, c.mane!, c.shown ?? 0, r, lid, dark, simple); g.fillStyle = dark; }
   const shell = c.shell ?? 0, teeth = c.teeth ?? 0;
   if (shell > CLAD) { drawSpikes(g, shell, r, long, wide, lid); g.fillStyle = dark; }
   const kit = c.kit && parts(c.kit), bites = c.diet > 0.4;

@@ -9,7 +9,8 @@ export function drawCrest(g: CanvasRenderingContext2D, r: number, shown: number,
   }
   g.closePath(); g.fill(); g.stroke();
 }
-export function hides({ seen, shown }: { seen: number; shown: number }): string {
-  if (shown > 0.3) return `Está a mostrar-se: a quem o vê parece ${Math.round(PUFF * shown * 100)}% maior do que é.`;
+/** Onde há jubas, quanto cresce à vista diz-se à parte (ver display.ts). */
+export function hides({ seen, shown }: { seen: number; shown: number }, maned = false): string {
+  if (shown > 0.3) return maned ? 'Está a mostrar-se, e assim não há disfarce que lhe valha.' : `Está a mostrar-se: a quem o vê parece ${Math.round(PUFF * shown * 100)}% maior do que é.`;
   return seen > 0.95 ? 'Vê-se à distância de sempre.' : seen > 0.7 ? 'Está quieto, e já custa um pouco a ver.' : `Está quieto e tem a cor do chão: só se vê a ${Math.round(seen * 100)}% da distância.`;
 }
