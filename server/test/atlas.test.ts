@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -42,4 +43,10 @@ test('antes da primeira folha vem uma imagem de pontos por ano, e uma base de an
   const b = s.early(), each = 8 + w.creatures.length * 4; assert.equal(b.length, 2 * each); assert.deepEqual([b.readUInt32LE(0), b.readUInt32LE(each)], [0, YEAR]);
   const path = join(mkdtempSync(join(tmpdir(), 'filme-')), 'a.db'), old = new Store(path); old.save(w.save()); old.close(); const db = new DatabaseSync(path); db.exec('DROP TABLE atlas; DROP TABLE film'); db.close();
   const again = new Store(path); assert.ok(again.restore()); assert.deepEqual(again.charted(), []); assert.equal(again.sheet(YEAR), null); assert.equal(again.early().length, 0); again.close();
+});
+test('no maior dos mundos o número da casa não cabe em dois bytes, e a folha guarda-o na mesma', () => {
+  const code = `const { World } = await import('./src/engine/world.ts'), { encodeSheet, decodeSheet } = await import('./src/atlas.ts'), { TW, TH, W, H } = await import('./src/engine/config.ts');
+    const w = new World(5, true, 2); w.pasture(); while (w.creatures.length < 3) w.step(); const c = w.creatures[0]; c.x = W - 1; c.y = H - 1; w.trees[0].x = W - 1; w.trees[0].y = H - 1; const s = decodeSheet(encodeSheet(w));
+    console.log(JSON.stringify([TW * TH - 1, s.who[0][0], s.trees[0], s.who.length === w.creatures.length, s.trees.length === w.trees.length, s.grass.length === TW * TH, s.who[0][1] === Math.round(c.genome[6] * 255) || s.who[0][1] <= 255]))`;
+  const [last, who, tree, ...ok] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', code], { env: { ...process.env, MUNDO: '3' }, encoding: 'utf8' })); assert.ok(last > 65536); assert.deepEqual([who, tree], [last, last]); assert.ok(ok.every(Boolean));
 });
