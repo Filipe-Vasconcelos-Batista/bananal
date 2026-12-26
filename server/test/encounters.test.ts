@@ -14,7 +14,7 @@ import { World, type Creature } from '../src/engine/world.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const print = (w: World) => JSON.stringify(w.save()), near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} e ${b}`);
-const MINE = EXTRA.map((e, k) => [e, k] as const).filter(([e]) => e.other), MASK = MINE.reduce((m, [, k]) => m | 1 << k, 0), [COMES, BITES, VIEW, NEW] = MINE.map((_, j) => NI + j) as [number, number, number, number];
+const MINE = EXTRA.map((e, k) => [e, k] as const).filter(([e]) => e.other && e.name !== 'bicho: carraças'), MASK = MINE.reduce((m, [, k]) => m | 1 << k, 0), [COMES, BITES, VIEW, NEW] = MINE.map((_, j) => NI + j) as [number, number, number, number];
 /** Peso de uma entrada no primeiro neurónio, e desse neurónio numa saída. */
 const input = (i: number) => i < NI ? NG + i : GENOME_LEN + i - NI, output = (o: (typeof OUTPUTS)[number], h = 0) => NG + NI * NH + OUTPUTS.indexOf(o) * (NH + 1) + h, BIAS = NH;
 /** Dois bichos parados, de frente um para o outro, numa ilha vazia. */
