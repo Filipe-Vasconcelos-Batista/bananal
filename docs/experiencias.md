@@ -1886,3 +1886,9 @@ A regra quase não chegou a contar. Os bichos só estavam quietos 5% do tempo, e
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-mares.md) estão à parte. Em cinco ilhas por braço (sementes 1661 a 1665), 10 anos cada, o gene das patas ficou 0,053 acima com marés, com um erro-padrão de 0,089.
 
 Quase toda a diferença vem de uma ilha em que, sem marés, a vida só pegou ao 12.º antepassado. Para perguntar isto bem, os dois braços deviam começar do mesmo antepassado já pegado.
+
+## Sentir o cansaço serve para escolher quando dormir?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-sono.md) estão à parte. Em cinco ilhas por braço (sementes 1681 a 1685), 25 anos cada, 80% dos sonos foram escolhidos por quem sentia o seu próprio cansaço, contra 95% por quem sentia o de outro. A diferença vai ao contrário do que se esperaria, mas são só 1,64 erros-padrão, e metade vem de uma ilha.
+
+O que mudou de certeza foi o tempo parados. Antes estavam quietos 2% a 7% do tempo. Com esta regra dormem perto de um quarto, porque o corpo os obriga, e não porque tenham aprendido a descansar.
