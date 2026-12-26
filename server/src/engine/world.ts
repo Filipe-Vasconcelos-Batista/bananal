@@ -153,8 +153,7 @@ export class World {
   tasted: ((c: Creature, ill: boolean) => void) | null = null;
   /** Os enxames, ou null se não os há. Escolhe-se quando a ilha nasce, com `hive`, e guarda-se com ela. */
   insects: Insects | null = null;
-  /** O que se sente em vez da opinião verdadeira sobre um enxame, e quem quer saber de cada dentada num deles. Para as experiências: não fazem parte do estado guardado. */
-  feelBug: ((c: Creature, family: number) => number) | null = null;
+  /** Quem mediu quer saber de cada dentada num enxame. */
   robbed: ((c: Creature, s: Swarm, eaten: number, sting: number) => void) | null = null;
   /** Quem mediu quer saber de cada alimento comido e de quanto deu. */
   ate: ((i: number, gain: number) => void) | null = null;
@@ -836,7 +835,7 @@ export class World {
     // Onde a fruta engana, sente-se em vez do acaso a opinião que se tem da fruta mais próxima. A cor em si não se sente: quem não aprendeu não a distingue.
     if (this.taste) { const v = ip < 0 || this.fk[ip] !== BANANA ? null : c.likes[this.ft[ip]! as Tint]; inp[21] = v === null ? 0 : this.feel ? this.feel(c, v) : v; }
     // Onde há insetos, o mesmo sentido traz a opinião sobre a cor do enxame, quando é ele o mais próximo, e nada nos outros casos.
-    if (ib >= 0) { const f = familyOf(swarms![ib]!.genes[BUG.colour]!); inp[21] = this.feelBug ? this.feelBug(c, f) : c.hunch[f]!; } else if (swarms && !this.taste) inp[21] = 0;
+    if (ib >= 0) { const f = familyOf(swarms![ib]!.genes[BUG.colour]!); inp[21] = c.hunch[f]!; } else if (swarms && !this.taste) inp[21] = 0;
   }
 
   // ---------- um instante ----------

@@ -61,10 +61,10 @@ export const swarmUpkeep = (s: Swarm): number => s.size * KEEP * (1 + STING_KEEP
 /** Flores abertas, de 0 a pouco mais de 1: quase nada no inverno, e poucas numa seca. */
 export const bloom = (growth: number): number => Math.max(0, Math.min(1.5, (growth - 0.6) / 0.75));
 
-/** O que tira uma dentada: operárias quase não alimentam, o mel alimenta muito. */
-export const CRUMB = 0.35, GULP = 1.5;
+/** O que tira uma dentada: o mel alimenta muito, e as operárias um pouco mais do que um corpo pequeno gasta a mordê-las, e menos do que gasta um grande. */
+export const CRUMB = 0.09, GULP = 1;
 /** O que custa uma picada do ferrão no máximo, a qualquer corpo. */
-export const STING = 1;
+export const STING = 0.3;
 /** Um enxame vê-se a metade da distância de um fruto. Sem isto tapava a fruta que cai à volta dele. */
 export const FAINT = 4;
 /** Raio de um enxame, para quem lhe quer morder. */
@@ -73,7 +73,7 @@ export const SPREAD = 8;
 /** A opinião de um bicho sobre cada família de cores, de −1 a 1. */
 export type Hunch = number[];
 /** Quanto conta cada dentada, e o ganho que já convence por inteiro. */
-export const LESSON = 0.06, FULL_GAIN = 0.75;
+export const LESSON = 0.06, FULL_GAIN = 0.25;
 /** Parte que se esquece por dia. */
 export const FADE = 0.2;
 export const felt = (net: number): number => Math.max(-1, Math.min(1, net / FULL_GAIN));

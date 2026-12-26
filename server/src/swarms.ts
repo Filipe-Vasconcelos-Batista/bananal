@@ -1,8 +1,7 @@
 /**
  * O que fazem os insetos a uma ilha? Uma linha de JSON por ilha. Uso: swarms [semente] [anos] [braço] [ficheiro da mesma semente com insetos]
- *   braço: «insetos»; «baralhado» (há insetos, mas quem vê um enxame sente a opinião que tem de outra família de cores, sorteada todos os
- *   dias: há sinal, com a mesma força, e não diz nada daquela cor); «fruta» (sem insetos, com mais bananas: as que chegam para os bichos
- *   comerem delas a mesma energia que na ilha gémea tiraram dos enxames, estação a estação, já descontadas as picadas); ou «sem».
+ *   braço: «insetos»; «fruta» (sem insetos, com mais bananas: as que chegam para os bichos comerem delas a mesma energia que na ilha gémea
+ *   tiraram dos enxames, estação a estação, já descontadas as picadas); ou «sem».
  * As medidas são da segunda metade dos anos.
  */
 import { readFileSync } from 'node:fs';
@@ -12,14 +11,10 @@ import { BUG, CRUMB, FAMILIES, familyOf, pollen, warnings, WARNS, type Swarm } f
 import { Rng } from './engine/rng.ts';
 import { wayOf, World } from './engine/world.ts';
 
-const [seed = '971', years = '40', arm = 'insetos', twin = ''] = process.argv.slice(2);
-if (!['insetos', 'baralhado', 'fruta', 'sem'].includes(arm)) throw new Error(`braço desconhecido: ${arm}`);
-const w = new World(+seed), end = +years * YEAR, LATE = end / 2, bugs = arm === 'insetos' || arm === 'baralhado';
+const [seed = '971', years = '25', arm = 'insetos', twin = ''] = process.argv.slice(2);
+if (!['insetos', 'fruta', 'sem'].includes(arm)) throw new Error(`braço desconhecido: ${arm}`);
+const w = new World(+seed), end = +years * YEAR, LATE = end / 2, bugs = arm === 'insetos';
 if (bugs) w.hive();
-/** Um número de 0 a 5 por bicho e por dia, sempre o mesmo: não gasta a sorte da ilha. */
-const turned = (id: number, day: number): number => { let n = Math.imul(id ^ Math.imul(day, 0x27d4eb2f) ^ 0x9e3779b9, 0x85ebca6b); n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d); return ((n ^ n >>> 13) >>> 0) % FAMILIES; };
-if (arm === 'baralhado') w.feelBug = (c, f) => c.hunch[(f + turned(c.id, Math.floor(w.tick / DAY))) % FAMILIES]!;
-
 const mean = (v: number[]) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 const SMALL = 0.3;
 /** De cada dia da segunda metade. */

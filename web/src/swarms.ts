@@ -35,7 +35,7 @@ export function drawSwarm(g: CanvasRenderingContext2D, s: Swarm, t: number, zoom
     if (s.sting > 0.05) { g.strokeStyle = INK; g.lineWidth = 0.55; g.beginPath(); for (const [x, y, a] of at) { const c = Math.cos(a), q = Math.sin(a); g.moveTo(x - c * 1.6, y - q * 1.6); g.lineTo(x - c * (2 + 3.4 * s.sting), y - q * (2 + 3.4 * s.sting)); } g.stroke(); }
     g.fillStyle = 'rgba(255,253,245,.8)'; g.beginPath(); for (const [x, y, a] of at) for (const w of [-1, 1]) { const px = x + Math.cos(a + w * 1.57) * 1.5, py = y + Math.sin(a + w * 1.57) * 1.5; g.moveTo(px + 1.1, py); g.arc(px, py, 1.1, 0, 7); } g.fill();
   }
-  g.fillStyle = `hsl(${Math.round(s.hue * 360)} 85% 56%)`; g.strokeStyle = INK; g.lineWidth = near ? 0.5 : dot * 0.5; g.beginPath();
+  g.fillStyle = `hsl(${Math.round(s.hue * 360)} 85% 56%)`; g.strokeStyle = INK; g.lineWidth = near ? 0.5 : dot * 0.3; g.beginPath();
   for (const [x, y, a] of at) if (near) { g.moveTo(x + Math.cos(a) * dot * 1.25, y + Math.sin(a) * dot * 1.25); g.ellipse(x, y, dot * 1.25, dot * 0.85, a, 0, 6.2832); } else { g.moveTo(x + dot, y); g.arc(x, y, dot, 0, 6.2832); }
   g.stroke(); g.fill();
 }
