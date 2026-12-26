@@ -380,7 +380,7 @@ export class IslandMap {
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (!this.film && hello.isles?.length) this.names(g, z, d);
-    if (hello.springs?.length && this.zoom > 0.3) this.wells(g, hello.springs, z, d);
+    if (hello.springs?.length && (this.zoom > 0.3 || this.tint === 'line')) this.wells(g, hello.springs, z, d);
     if (!this.film && fire?.name && this.zoom < 1.9) this.islet(g, fire, z, d);
   };
 }

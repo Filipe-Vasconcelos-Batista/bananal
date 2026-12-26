@@ -26,9 +26,10 @@ test('o verde só pega ao pé de água com algas, anda mais depressa onde é hú
   const w = quiet(1343), v = w.verdure!, e = w.terrain.elevation, damp = dampness(e, w.sea, w.now!.fresh); assert.ok(w.terrain.shallow.every((i) => e[i]! > w.sea || !damp[i])); assert.ok(w.terrain.land.every((i) => w.now!.fresh[i] || damp[i]! > 0));
   let news: WorldEvent[] = [], n = 0; while (!news.some((x) => x.type === 'primeiro verde') && n++ < 40) news = run(w, YEAR / 4); assert.ok(n < 40);
   const first = [...v.film.keys()].filter((i) => v.film[i]); assert.ok(first.length); assert.ok(first.some((i) => damp[i]! > 0.9));
-  // Seis nódoas iguais à beira de água, e seis longe dela.
-  const inner = (i: number) => [i, i - 1, i + 1, i - TW, i + TW], sorted = w.terrain.land.filter((i) => inner(i).every((j) => damp[j]! > 0)).sort((a, b) => damp[b]! - damp[a]!), grown = (all: number[]) => { let n = 0; for (const i of all) { v.film.fill(0); w.brine!.algae.fill(0); for (const j of inner(i)) v.film[j] = 0.5; run(w, YEAR); n += [...v.film].filter((x) => x > 0).length; } return n; };
-  const wet = grown([0, 1, 2, 3, 4, 5].map((k) => sorted[100 + k * 40]!)), dry = grown([0, 1, 2, 3, 4, 5].map((k) => sorted.at(-100 - k * 40)!)); assert.ok(wet > dry * 1.3, `${wet} ${dry}`); assert.ok(sum(v.soil) > 0); assert.equal(yielding(ROCKY / 2), 0);
+  // As mesmas nódoas, no mesmo sítio, com a terra toda húmida e depois com ela seca: à beira de água há menos terra ao lado, e isso enganava a conta.
+  const inner = (i: number) => [i, i - 1, i + 1, i - TW, i + TW], land = w.terrain.land.filter((i) => inner(i).every((j) => damp[j]! > 0)), had = v.rng;
+  const grown = (wet: number) => { const even = damp.map((x) => x && wet); w['dampNow'] = () => even; v.film.fill(0); v.rng = [...had]; for (const k of [1, 2, 3, 4, 5, 6]) for (const j of inner(land[k * 300]!)) v.film[j] = 0.5; for (let i = 0; i < YEAR; i++) { w.tick++; w['spreadGreen'](v); } return v.film.filter((x) => x > 0).length; };
+  const wet = grown(0.85), dry = grown(0.3); assert.ok(wet > dry * 1.5, `${wet} ${dry}`); assert.ok(sum(v.soil) > 0); assert.equal(yielding(ROCKY / 2), 0);
 });
 test('a primeira árvore vem do mar, perto da costa, e só pega em solo feito', () => {
   const w = quiet(77), v = w.verdure!; for (const i of w.terrain.land) { v.film[i] = 1; v.soil[i] = ROOTED - 0.05; } w['ripen'](v); v.film.fill(0); for (let i = 0; i < 600; i++) w['ripen'](v); assert.equal(w.trees.length, 0);

@@ -259,7 +259,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (species && from) cmd = { type: 'arrive', species, from, genome: m.genome };
   }
   if (!cmd) return;
-  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'plague' ? 'Aqui não pegou: não há bichos sãos por perto, ou já há doenças a mais na ilha.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : cmd.type === 'arrive' ? 'Não pôde entrar: o passaporte está estragado, a ilha está cheia ou o cérebro dele é grande demais para ela.' : 'Esse bicho já não está na ilha.' });
+  if (!world.apply(cmd)) send(c, { t: 'aviso', texto: cmd.type === 'tree' ? world.verdure ? 'Aqui não dá: é água, ainda não há solo, ou está demasiado perto de outra bananeira.' : 'Aqui não dá: é água ou está demasiado perto de outra bananeira.' : cmd.type === 'plague' ? 'Aqui não pegou: não há bichos sãos por perto, ou já há doenças a mais na ilha.' : cmd.type === 'revive' ? 'A ilha está cheia. Tenta mais tarde.' : cmd.type === 'arrive' ? 'Não pôde entrar: o passaporte está estragado, a ilha está cheia ou o cérebro dele é grande demais para ela.' : 'Esse bicho já não está na ilha.' });
   drain();
   // Guarda já: em pausa o relógio não anda e o gesto do visitante perdia-se numa falha.
   keep();

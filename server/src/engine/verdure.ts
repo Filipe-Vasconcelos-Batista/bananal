@@ -8,6 +8,8 @@ import { DAY, SEA, TH, TW, YEAR } from './config.ts';
  */
 /** A hipótese, a cada volta, de o verde pegar numa margem com algas ao lado, e de passar de uma casa para a do lado onde está tudo molhado. */
 export const LANDS = 0.00006, WALKS = 0.02;
+/** Anos em que só há vida no mar: até lá o verde não pega em margem nenhuma. */
+export const SEAFIRST = 2;
 /** Quanto tem de haver numa casa para passar às vizinhas, e com quanto começa. */
 export const GROWN = 0.4, SPORE = 0.02;
 /** Quanto cresce por volta, e a energia de uma casa inteira: menos de metade da das algas. */

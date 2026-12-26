@@ -37,7 +37,7 @@ import { UNLIKE, firstGenome, type Origin } from './origin.ts';
 import { APART as PAUSE, CROWD, LATER, type Dawn, type Hardship } from './dawn.ts';
 import { ASHORE_DAYS, BAND, coastOf, COPIES, FILM, HATCH, LEGGED, orchard, scrape, SHRUNK, SWIMMER, TOIL, treads, THIN, yields, type Basket, type Brine, type SavedBrine } from './brine.ts';
 import { AFAR, around, beside, BROOD, CREEPS, DAILY_RAFTS, FULL, garden, HATCHES, KNOWN, LIVES, makeSprings, meetings, RIPE as THICK, settled, SPECK, SPILLS, type SavedSprings, type Springs, type Well } from './springs.ts';
-import { byTheSea, dampness, GROWN as LUSH, LANDS, MAKES, PACE as MOSSES, ROOTED as EARTHY, SPORE, THIN as MOSS, WALKS, WASHED as DRIFTWOOD, yielding, type SavedVerdure, type Verdure } from './verdure.ts';
+import { byTheSea, dampness, GROWN as LUSH, LANDS, MAKES, PACE as MOSSES, ROOTED as EARTHY, SEAFIRST, SPORE, THIN as MOSS, WALKS, WASHED as DRIFTWOOD, yielding, type SavedVerdure, type Verdure } from './verdure.ts';
 import { Rng } from './rng.ts';
 import { breathe, gaitOf, MIDDLE, paceOf, type Gait } from './stamina.ts';
 import { basin, brackish, DRINK, driedUp, flowing, FORD, freshNow, HOT, LOSS, PARCH, PARCHED, RUN, STORE, STORE_KEEP, SUMMER, type Fresh } from './thirst.ts';
@@ -1013,11 +1013,11 @@ export class World {
   private dampNow(): Float32Array { const key = `${this.landRev} ${this.riversRev} ${this.sea}`; if (key !== this.dampKey) { this.dampKey = key; this.damp = dampness(this.terrain.elevation, this.sea, this.now?.fresh); } return this.damp; }
   /** Em cada instante cresce o verde de uma parte das casas, e passa às do lado. Onde já há erva fica-lhe pouco lugar. */
   private spreadGreen(v: Verdure): void {
-    const damp = this.dampNow(), { film } = v, algae = this.brine!.algae, lawn = this.grass?.lawn, force = this.climate?.force ?? 0, rng = new Rng(v.rng);
+    const damp = this.dampNow(), { film } = v, algae = this.brine!.algae, lawn = this.grass?.lawn, force = this.climate?.force ?? 0, ashore = this.tick >= SEAFIRST * YEAR, rng = new Rng(v.rng);
     for (let i = this.tick % SWEEP; i < film.length; i += SWEEP) {
       const wet = damp[i]!; if (!wet) { film[i] = 0; continue; } const lives = wet * vigour(i, this.rain, force, this.drift);
       if (film[i]) { const cap = Math.max(0.1, (0.4 + 0.6 * wet) * (1 - (lawn?.[i] ?? 0))); film[i] = Math.max(0.01, regrow(film[i]!, cap, MOSSES * this.growth * (0.3 + 0.7 * lives))); continue; }
-      const n = beside(film, i, LUSH), shore = !n && wet > 0.9 && beside(algae, i, THICK); if (!(n ? rng.chance(WALKS * n * lives) : shore && rng.chance(LANDS * shore))) continue;
+      const n = beside(film, i, LUSH), shore = !n && ashore && wet > 0.9 && beside(algae, i, THICK); if (!(n ? rng.chance(WALKS * n * lives) : shore && rng.chance(LANDS * shore))) continue;
       film[i] = SPORE; if (!v.told.green) { v.told.green = true; this.emit('primeiro verde', { onde: this.whereabouts(...this.middleOf(i)), ha: this.tick }); }
     }
     v.rng = rng.s;
