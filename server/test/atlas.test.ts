@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import { decodeSheet, encodeSheet, sheet, trail } from '../src/atlas.ts';
 import { TH, TW, YEAR } from '../src/engine/config.ts';
 import { encodeGenome, G, randomGenome } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
+import { encodeFilm } from '../src/frame.ts';
+import { week } from '../src/week.ts';
 import { Store } from '../src/store.ts';
 
 const lived = (): World => { const w = new World(5, true, 2); while (w.creatures.length < 8) { w.step(); w.events.length = 0; } return w; };
@@ -22,4 +28,18 @@ test('a página lê os nomes e as notícias, e o caminho de uma espécie segue-a
   s.track({ tick: 1, type: 'espécie', data: { id, pai: 0, nome: 'Andarilhos', nasceu: 1, genoma: encodeGenome(randomGenome(new Rng(1))) } });
   for (const y of [1, 2]) { w.tick = y * YEAR; own.forEach((c) => { c.x = 100 * y; c.y = 50; }); s.chart(w.tick, encodeSheet(w)); }
   const p = sheet(s, 2 * YEAR)!; assert.ok(p.kinds.some((k) => k.id === id && k.name === 'Andarilhos')); assert.ok(Array.isArray(p.news)); const t = trail(s, id); assert.equal(t.length, 2); assert.equal(t[1]![1] - t[0]![1], 5); assert.equal(t[0]![3], 6); assert.deepEqual(trail(s, 987654), []);
+});
+test('com a erva guardada, a folha diz quanta há em cada casa, e o mundo segue igual ao que ninguém filmou', () => {
+  const seen = week(new World(2, true, 2)), alone = week(new World(2, true, 2)); let frames = 0;
+  for (let i = 1; i <= 2400; i++) { seen.step(); alone.step(); if (i % 100 === 0) { decodeSheet(encodeSheet(seen)); encodeFilm(seen); frames++; } }
+  assert.equal(frames, 24); assert.equal(JSON.stringify(seen.save()), JSON.stringify(alone.save()));
+  const w = new World(5, true, 2); w.pasture(); for (let i = 0; i < 600; i++) w.step(); const s = decodeSheet(encodeSheet(w)); assert.ok(s.grass!.some((v) => v > 0)); s.grass!.forEach((v, i) => assert.equal(v, s.relief[i]! > s.sea ? Math.max(0, Math.min(7, Math.round(w.grass!.lawn[i]! * 7))) : 0));
+  const store = new Store(':memory:'); store.chart(YEAR, encodeSheet(w)); assert.ok(!('grass' in sheet(store, YEAR)!), 'o atlas da ilha não carrega o que não mostra');
+});
+test('antes da primeira folha vem uma imagem de pontos por ano, e uma base de antes do atlas abre na mesma', () => {
+  const s = new Store(':memory:'), w = lived(); assert.equal(s.early().length, 0);
+  for (let k = 0; k < 12; k++) { w.tick = k * YEAR / 4; s.film(w.tick, encodeFilm(w)); } assert.equal(s.early().length, 0, 'sem folha nenhuma não há filme'); s.chart(2 * YEAR, encodeSheet(w));
+  const b = s.early(), each = 8 + w.creatures.length * 4; assert.equal(b.length, 2 * each); assert.deepEqual([b.readUInt32LE(0), b.readUInt32LE(each)], [0, YEAR]);
+  const path = join(mkdtempSync(join(tmpdir(), 'filme-')), 'a.db'), old = new Store(path); old.save(w.save()); old.close(); const db = new DatabaseSync(path); db.exec('DROP TABLE atlas; DROP TABLE film'); db.close();
+  const again = new Store(path); assert.ok(again.restore()); assert.deepEqual(again.charted(), []); assert.equal(again.sheet(YEAR), null); assert.equal(again.early().length, 0); again.close();
 });

@@ -1,5 +1,6 @@
 import { parts, VIOLET } from './attacks';
 import { drawLegs } from './ashore';
+import type { Sheet } from './atlas';
 import { drawMane, MANED } from './display';
 import { drawEyes, drawShut } from './eyes';
 import { drawNeck, stretch } from './leaves';
@@ -198,4 +199,11 @@ export function drawPant(g: CanvasRenderingContext2D, x: number, y: number, a: n
   g.save(); g.translate(x, y); g.rotate(a); g.lineWidth = Math.max(0.7, r * 0.1); g.strokeStyle = `rgba(16,33,63,${0.75 * (1 - t)})`; g.fillStyle = `rgba(255,253,245,${0.95 * (1 - t * t)})`;
   for (const s of [-1, 1]) { g.beginPath(); g.arc(r * (1.5 + t * 0.55), s * r * (0.26 + t * 0.3), r * (0.14 + t * 0.2), 0, 7); g.fill(); g.stroke(); }
   g.restore();
+}
+/** As árvores e os bichos por cima da terra, com `k` pontos por casa e bichos de raio `r`. Com uma espécie escolhida, as outras ficam apagadas. */
+export function paintBeings(g: CanvasRenderingContext2D, s: Pick<Sheet, 'tw' | 'trees' | 'who'>, k: number, r: number, chosen = 0): void {
+  const xy = (t: number) => [(t % s.tw + 0.5) * k, (Math.floor(t / s.tw) + 0.5) * k] as const, z = r / 3.4;
+  g.fillStyle = 'rgba(28,84,48,.75)'; for (const t of s.trees) { const [x, y] = xy(t); g.beginPath(); g.moveTo(x, y - 4 * z); g.lineTo(x + 3.2 * z, y + 2.5 * z); g.lineTo(x - 3.2 * z, y + 2.5 * z); g.fill(); }
+  g.lineWidth = z; g.strokeStyle = 'rgba(20,26,66,.85)';
+  s.who.forEach(([t, hue, , id], i) => { const [x, y] = xy(t), far = chosen && chosen !== id, a = i * 2.4; g.globalAlpha = far ? 0.25 : 1; g.fillStyle = bodyColor(hue / 255); g.beginPath(); g.arc(x + Math.cos(a) * 1.6 * z, y + Math.sin(a) * 1.6 * z, r, 0, 7); g.fill(); if (!far) g.stroke(); }); g.globalAlpha = 1;
 }
