@@ -62,4 +62,6 @@ export const EXTRA: readonly Extra[] = [
   { name: 'barriga: cheia', on: (w) => w.stomach, feel: (_, c) => filled(c.belly) / c.holds },
   // A temperatura do próprio corpo: negativa com frio, positiva com calor. A meio de cada lado é onde começa a fazer mal.
   { name: 'o meu calor', on: (w) => w.warmth, feel: (_, c) => Math.max(-1, Math.min(1, c.temp / 2)) },
+  // Se o cheiro da comida que lhe serve está a subir ou a descer desde os últimos pensamentos. Não diz para que lado é.
+  { name: 'cheiro da comida: sobe ou desce', on: (w) => w.perfume, feel: (w) => w.whiffed[1] },
 ];

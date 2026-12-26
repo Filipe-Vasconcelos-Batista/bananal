@@ -55,6 +55,8 @@ const plots = computed<Plot[]>(() => {
       note: 'As árvores nascem todas com 50 e os pescoços com 0. Se as duas linhas subirem juntas, não prova que uma puxe pela outra: há poucas árvores e vivem anos, por isso o acaso mexe muito na delas.' },
     { title: 'Genes das bananeiras', top: 100, lines: [{ key: 'polpa', label: 'polpa', hint: 'pouca → muita' }, { key: 'casca', label: 'casca', hint: 'fina → grossa' }, { key: 'raiz', label: 'raiz', hint: 'curta → funda' }],
       note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
+    { title: 'Perfume das bananeiras', top: 100, lines: h?.perfume ? [{ key: 'perfume', label: 'perfume', hint: 'nenhum → todo' }] : [],
+      note: 'A média de todas as árvores, que começam sem nenhum. Uma subida pequena não prova que os bichos sigam o cheiro: quem começa em zero só pode mudar para cima.' },
     { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: 'leste', hint: 'metade quente' }] : [],
       note: 'A temperatura de que gostam, em média, as árvores de cada metade: 0 é o frio e 100 o calor. Linhas afastadas não querem dizer que haja dois tipos de árvore: pode haver de tudo entre elas.' },
   ];

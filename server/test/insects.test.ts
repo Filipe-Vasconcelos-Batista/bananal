@@ -61,7 +61,7 @@ test('o enxame sente-se no lugar da planta mais próxima, a metade da distância
   w.deceive(); c.likes = [0.4, 0.4]; c.hunch.fill(-0.9); assert.equal(look()[21], -0.9); w.nf = 0; w.addFood(BANANA, c.x + 40, c.y); assert.equal(look()[21], 0.4);
 });
 for (const [name, flora, more] of [['sozinha', false, () => {}], ['com todas as outras', 2, (w: World) => { w.care = w.careMutates = w.parasites = true; }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
-  const first = new World(11, true, flora, !!flora); if (flora) { first.climate = { force: 0.6, years: 0, told: false, eras: 20 }; first.rain = RAIN; first.warm(); first.weight = first.breath = first.breathMutates = first.wings = first.wingsMutate = first.armour = first.armourMutates = true; first.deceive(); } more(first);
+  const first = new World(11, true, flora, !!flora); if (flora) { first.climate = { force: 0.6, years: 0, told: false, eras: 20 }; first.rain = RAIN; first.warm(); first.scented(); first.weight = first.breath = first.breathMutates = first.wings = first.wingsMutate = first.armour = first.armourMutates = true; first.deceive(); } more(first);
   // Pára a meio de uma ronda, com enxames mordidos desde a última.
   const a = run(buzzing(first), 9007), b = World.load(JSON.parse(print(a))); more(b);
   assert.equal(print(b), print(a)); assert.ok(a.creatures.some((c) => c.hunch.some((v) => v !== 0)));

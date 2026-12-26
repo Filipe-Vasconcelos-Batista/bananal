@@ -1731,6 +1731,30 @@ O resto é só descrição:
 - **Ninguém passou a sair de noite para fugir ao calor.** No terço quente andou-se tanto de noite como de dia: 50%, nos dois braços.
 - Houve 128 habitantes onde os vizinhos aquecem e 139 onde não (−11, erro-padrão 12).
 
+## As árvores perfumam-se porque alguém responde?
+
+**Não sei, e nada mostra que alguém responda.** Ninguém seguia o cheiro da comida, e com razão: era uma nuvem de toda a parte. Primeiro fiz um ar que diz de onde o cheiro vem. Depois dei às árvores um gene para cheirarem mais, que se paga em fruta, e aos bichos um sentido que lhes diz se o cheiro da comida sobe ou desce. O [critério](experiencias/2026-12-26-perfume.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1521 a 1525), 25 anos cada. No controlo o ar, o gene e o custo são os mesmos, mas os sentidos que dizem para onde fica a fruta têm o sinal tirado à sorte.
+
+**O nariz já diz a verdade.** Quem tem fome, não vê comida e dá um passo para onde cheira mais fica mais perto da origem do cheiro em 82%, 81% e 79% das vezes (sementes 1511 a 1513, anos 5 a 9). A meta era 75%. E são 12%, 19% e 14% dos que têm fome, quando a meta era 10%.
+
+O perfume médio das árvores, de 0 a 100, nos anos 16 a 25:
+
+| | Verdade | Acaso | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Perfume** | 6,2 | 8,1 | −1,9 (1,0) |
+| Vão para onde cheira mais | 44,0% | 44,7% | −0,6 pontos (1,1) |
+| Polpa das mais perfumadas | 0,20 | 0,16 | +0,03 (0,04) |
+| Polpa das outras | 0,18 | 0,23 | −0,05 (0,02) |
+| Habitantes | 133 | 136 | −3 (18) |
+
+São 1,98 erros-padrão, e o limite era 2,78. A diferença até aponta para menos perfume, mas não chega para o dizer. O gene sobe nos dois braços porque começa em zero e só pode mudar para cima.
+
+O que se vê nos números, e que não estava na pergunta:
+
+- **Quem só cheira a comida não vai atrás dela.** Quarenta instantes depois, menos de metade está num sítio que cheire mais, e é igual para quem tem o nariz trocado. Sem resposta, o perfume só custa.
+- **O caso ficou raro.** Nos anos 16 a 25, só 3,6% dos que tinham fome cheiravam comida sem a ver, com a regra. Fui medir outra vez as três ilhas do primeiro passo, já depois de saber o resultado: nos anos 16 a 20 são 7%, 9% e 4%. O nariz continua a acertar (73% a 83%), mas já quase todos têm comida à vista. A meta dos 10% só se cumpre numa ilha nova.
+- **Duas em cada três árvores novas vieram do vento.** Em dez anos nasceram 241 de sementes leves e 109 de fruta comida. A quem deita as sementes ao vento, o perfume não serve de nada.
+
 ## Repetir
 
 ```sh
@@ -1804,6 +1828,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/nourishment.ts 1451 25 qualidade > ilhas/1451-qualidade.json # semente, anos; «igual» é o controlo, em que toda a comida enche o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/bellies.ts 1471 25 barriga > ilhas/1471-barriga.json # semente, anos; «igual» é o controlo, em que toda a comida enche e demora o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/huddle.ts 1491 25 calor > ilhas/1491-calor.json # semente, anos; «sozinhos» é o controlo, em que os vizinhos não aquecem ninguém, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/scent.ts 1511 40:20:2.2:100 9 regra > ilhas/1511.json # se o nariz diz a verdade: semente, ar a medir, último ano; sem «regra» os bichos não o sentem
+./dev.sh server node src/faro.ts 1521 25 verdade > ilhas/1521-verdade.json # semente, anos; «acaso» é o controlo, em que os sentidos da fruta dizem o lado à sorte, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
