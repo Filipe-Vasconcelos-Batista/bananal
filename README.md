@@ -25,7 +25,37 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com um oeste gelado e um leste quente, com eras quentes e geladas à vez, com um norte chuvoso e um sul seco, com bananeiras que evoluem, com bananeiras que também têm clima e época, com um mar que sobe e desce, com rios, lagos e sede, com terra que muda e leva os rios com ela, com bichos que se cansam a correr, com crias que nunca saem iguais a quem as gerou, com corpos grandes que pagam o seu peso, com fruta na copa das árvores e asas para lá chegar, com fruta de duas cores em que uma faz mal, com carapaças e dentes para as furar, com três maneiras de morder e três de resistir, com cérebros que crescem, com enxames de insetos, com erva que só sustenta quem é grande, com folhas que se comem, pescoços e árvores altas, com bichos que se lembram das cores de quem os mordeu, com bichos que escolhem com quem têm crias, com bichos que notam quem caça e em que quem ajuda come primeiro, com olhos de noite, com cardumes no mar fundo e bichos que mergulham, com raízes debaixo da terra e tocas onde os pequenos se escondem, ou com várias destas coisas, e fica assim para sempre. Só uma vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha nova pode nascer com uma ou várias destas regras, e fica assim para sempre:
+
+| | O que muda |
+|---|---|
+| **O lugar** | Um oeste gelado e um leste quente |
+| | Eras quentes e geladas, à vez |
+| | Um norte chuvoso e um sul seco |
+| | Um mar que sobe e desce |
+| | Rios, lagos e sede |
+| | Terra que muda, e leva os rios com ela |
+| | Cardumes no mar fundo, e bichos que mergulham |
+| **As plantas** | Bananeiras que evoluem |
+| | Bananeiras que também têm clima e época |
+| | Fruta de duas cores, em que uma faz mal |
+| | Enxames de insetos que polinizam, limpam e picam |
+| | Erva que só sustenta quem é grande |
+| | Folhas que se comem, pescoços e árvores altas |
+| | Raízes debaixo da terra, e tocas onde os pequenos se escondem |
+| **Os corpos** | Bichos que se cansam a correr |
+| | Crias que nunca saem iguais a quem as gerou |
+| | Corpos grandes que pagam o seu peso |
+| | Asas, e fruta que fica na copa das árvores |
+| | Carapaças, e dentes para as furar |
+| | Três maneiras de morder, e três de resistir |
+| | Olhos de noite, e luzes que se veem ao longe |
+| | Cérebros que crescem |
+| **Os outros** | Memória das cores de quem os mordeu |
+| | Escolher com quem têm crias |
+| | Notar quem caça, e quem ajuda come primeiro |
+
+A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios e a sede. Só uma ilha vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
