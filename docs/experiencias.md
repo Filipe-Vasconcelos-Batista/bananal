@@ -1466,10 +1466,28 @@ O resto é só descrição, nas mesmas ilhas e, quando não digo outra coisa, no
 - **A notícia** dos primeiros a deixar de ser como todos eram saiu nas cinco, entre os anos 3,9 e 8,4: em três por nadarem bem, uma delas também por serem grandes e comerem carne, numa só por serem grandes e noutra só pela carne.
 - **As famílias** contam-se por quem nasceu sem mãe, e quem vem numa jangada conta como mais uma, embora descenda de quem cá viveu.
 
+## Quem cheira fruta no vento vira-se contra ele?
+
+**Não sei, e nada aponta para o sim.** Agora há vento, que leva para longe o cheiro da fruta madura e da carne. Cada bicho sente quanto cheira e de que lado sopra. Uma borboleta da noite faz o resto: cheira, vira-se contra o vento e anda. O [critério](experiencias/2026-12-26-vento.md) e a previsão, que era «sim», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1331 a 1335), 25 anos cada. No controlo tudo é igual, mas cada um sente o vento de um lado errado.
+
+A medida é a parte dos bichos que viram para o lado de onde o vento sopra, entre os que cheiram bem a comida e o têm de lado, nos anos 16 a 25. Ao acaso dá 50%:
+
+| | Vento | Nariz trocado | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Fruta** (a pergunta) | 50,6% | 50,6% | **0,0 pontos (0,7)** |
+| Carne (só descrição) | 50,3% | 50,2% | +0,1 pontos (0,1) |
+
+Na carne houve mais de cem mil casos por ilha, e mesmo um efeito de meio ponto se teria visto. O nariz está lá, e ninguém o usa. Não sei porquê. Um palpite: há quase sempre comida à vista, e quem segue os olhos já come.
+
+Vi também uma coisa que não procurava, e que é um defeito da regra. **O vento quase não leva sementes.** Numa ilha com gente toda a fruta é comida, e as esquecidas que chegam a pegar são menos de uma em dez anos. Nas plantas a sério, quem usa o vento não espera que lhe esqueçam o fruto: faz sementes leves de propósito. É isso que falta às bananeiras.
+
+O resto é só descrição: 216 habitantes com vento e 206 com o nariz trocado (diferença 10, erro-padrão 14), 59 e 66 árvores (−7, erro-padrão 8), 3,5 e 3,4 modos de vida (+0,1, erro-padrão 0,6).
+
 ## Repetir
 
 ```sh
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
