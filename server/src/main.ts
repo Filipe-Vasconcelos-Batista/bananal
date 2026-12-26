@@ -35,11 +35,12 @@ const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
 let store!: Store, world!: World, pedigree!: Pedigree;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
 /** As regras só contam para uma ilha que nasce agora. Depois pertencem-lhe, e voltam com ela. */
-function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; sorts?: boolean; tide?: boolean; rain?: boolean; breath?: boolean; wings?: boolean; armour?: boolean; attacks?: boolean; eras?: boolean; weight?: boolean; taste?: boolean; minds?: boolean; insects?: boolean; rivers?: boolean } = {}): void {
+function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; sorts?: boolean; tide?: boolean; rain?: boolean; breath?: boolean; wings?: boolean; armour?: boolean; attacks?: boolean; eras?: boolean; weight?: boolean; slips?: boolean; taste?: boolean; minds?: boolean; insects?: boolean; rivers?: boolean } = {}): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
   const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), flora = FLORA || (saved ? !!saved.flora : !!rules.flora || !!rules.sorts), nextWorld = saved ? World.load(saved) : new World(hashSeed(name), true, flora && rules.sorts ? 2 : flora, !!rules.tide && SIZE === 1);
   if (!saved && rules.rain) nextWorld.rain = RAIN;
   if (!saved && rules.weight) nextWorld.weight = true;
+  if (!saved && rules.slips) nextWorld.slips = true;
   if (!saved && (rules.climate || rules.eras)) nextWorld.climate = { force: CLIMATE, years: 0, told: false, ...(rules.eras && { eras: ERAS }) };
   if (!saved && rules.breath) nextWorld.breath = nextWorld.breathMutates = true;
   if (!saved && rules.wings) nextWorld.wings = nextWorld.wingsMutate = true;
@@ -54,7 +55,7 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   nextWorld.flora = flora;
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
-  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: nextWorld.climate ? 1 : 0, eras: nextWorld.climate?.eras ? 1 : 0, peso: nextWorld.weight ? 1 : 0, flora: flora ? 1 : 0, tipos: nextWorld.floraVersion === 2 ? 1 : 0, mar: nextWorld.tide ? 1 : 0, ilhas: nextWorld.isles.length, chuva: nextWorld.rain ? 1 : 0, folego: nextWorld.breath ? 1 : 0, asas: nextWorld.wings ? 1 : 0, engana: nextWorld.taste ? 1 : 0, carapaca: nextWorld.armour ? 1 : 0, ataques: nextWorld.attacks ? 1 : 0, cerebro: nextWorld.minds ? 1 : 0, insetos: nextWorld.insects ? 1 : 0, sede: nextWorld.rivers ? 1 : 0 } });
+  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: nextWorld.climate ? 1 : 0, eras: nextWorld.climate?.eras ? 1 : 0, peso: nextWorld.weight ? 1 : 0, copia: nextWorld.slips ? 1 : 0, flora: flora ? 1 : 0, tipos: nextWorld.floraVersion === 2 ? 1 : 0, mar: nextWorld.tide ? 1 : 0, ilhas: nextWorld.isles.length, chuva: nextWorld.rain ? 1 : 0, folego: nextWorld.breath ? 1 : 0, asas: nextWorld.wings ? 1 : 0, engana: nextWorld.taste ? 1 : 0, carapaca: nextWorld.armour ? 1 : 0, ataques: nextWorld.attacks ? 1 : 0, cerebro: nextWorld.minds ? 1 : 0, insetos: nextWorld.insects ? 1 : 0, sede: nextWorld.rivers ? 1 : 0 } });
   // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
   const due = Math.floor(world.tick / YEAR / 100) * 100;
   if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
@@ -190,7 +191,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (name === islands.current) return;
     if (!islands.canOpen(name)) { send(c, { t: 'aviso', texto: name ? 'Já há ilhas a mais.' : 'Esse nome não serve. Usa letras ou números.' }); return; }
     if (match && !match.over) { send(c, { t: 'aviso', texto: 'Espera que o duelo acabe.' }); return; }
-    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true, sorts: m.tipos === true, tide: m.mar === true, rain: m.chuva === true, breath: m.folego === true, wings: m.asas === true, armour: m.carapaca === true, attacks: m.ataques === true, eras: m.eras === true, weight: m.peso === true, taste: m.engana === true, minds: m.cerebro === true, insects: m.insetos === true, rivers: m.sede === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
+    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true, sorts: m.tipos === true, tide: m.mar === true, rain: m.chuva === true, breath: m.folego === true, wings: m.asas === true, armour: m.carapaca === true, attacks: m.ataques === true, eras: m.eras === true, weight: m.peso === true, slips: m.copia === true, taste: m.engana === true, minds: m.cerebro === true, insects: m.insetos === true, rivers: m.sede === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
     match = null; owed = 0;
     for (const o of clients) { o.follow = 0; o.trees = o.rivers = -1; }
     broadcast(hello()); return;

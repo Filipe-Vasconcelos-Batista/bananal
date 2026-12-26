@@ -9,7 +9,7 @@ import {
   type Flora, type FloraVersion, type Sort,
 } from './flora.ts';
 import {
-  crossover, decodeGenome, distance, encodeGenome, fit, foreignGenome, G, grows, inherit, inheritCare, lastPiece, layered, mutate, mutateExtras, narrow, neuronsOf, NG, NI, NO, randomGenome, renumber, rewire, think, widen, type Genome,
+  crossover, decodeGenome, distance, encodeGenome, fit, foreignGenome, G, grows, inherit, inheritCare, lastPiece, layered, mutate, mutateExtras, narrow, neuronsOf, NG, NI, NO, randomGenome, renumber, rewire, SLIP, think, widen, type Genome,
 } from './genome.ts';
 import { BORN, NEURON_COST } from './mind.ts';
 import { colourName, epithet, newGenus, personName } from './names.ts';
@@ -111,7 +111,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com vários ataques. */ attacks?: Foes; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; slips?: true; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com vários ataques. */ attacks?: Foes; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'neurons' | 'mind' | 'wind' | 'down' | 'wing' | 'lift' | 'reach' | 'likes' | 'hunch' | 'shell' | 'teeth' | 'water' | 'flask' | 'kit' | 'dose' | 'held'> & { dose?: number; held?: number; genome: string; out: number[]; wind?: number; water?: number; down?: number; likes?: Likes; hunch?: Hunch })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[]; /** Onde a fruta engana, a cor de cada alimento. */ tint?: number[] };
@@ -233,6 +233,8 @@ export class World {
   fixedSteps: [body?: number | undefined, brain?: number | undefined] = [];
   /** O desvio da era em que se está. Só depende do instante: não se guarda. */
   private drift = 0;
+  /** Se nenhuma cópia é perfeita: por muito que o gene da mutação desça, as crias saem sempre um pouco diferentes. Escolhe-se quando a ilha nasce e guarda-se com ela. */
+  slips = false;
   /** Se um corpo grande paga o seu peso. Escolhe-se quando a ilha nasce, antes de haver bichos, e guarda-se com ela. */
   weight = false;
   /** Quanto o norte é mais chuvoso do que o sul, ou 0 se chove por igual. Escolhe-se quando a ilha nasce e guarda-se com ela. */
@@ -692,7 +694,10 @@ export class World {
   }
   /** Uma cria de `mother`. O cuidado, o fôlego, o aprender, as asas, a carapaça, os dentes, o cantil, os sentidos a mais, os ataques e os neurónios a mais ou a menos sorteiam-se com dados próprios, tirados do número da cria. */
   private child(mother: Genome, mate: Genome | null): Genome {
-    const g = mutate(mate ? crossover(mother, mate, this.rng) : mother, this.rng, ...this.fixedSteps);
+    const bud = mate ? crossover(mother, mate, this.rng) : mother, least = this.slips ? Math.max(SLIP, bud[G.mutation]!) : undefined;
+    const g = mutate(bud, this.rng, this.fixedSteps[0] ?? least, this.fixedSteps[1] ?? least);
+    // Daqui para baixo, a mãe só diz quanto se muda: os genes à parte também não se copiam na perfeição.
+    if (this.slips && mother[G.mutation]! < SLIP) { mother = mother.slice(); mother[G.mutation] = SLIP; }
     if (this.careMutates) inheritCare(g, mother, mate, new Rng(Math.imul(this.seed ^ 0x5bd1e995, 31) + this.nextId));
     if (this.breathMutates) inherit(G.breath, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x2c1b3c6d, 31) + this.nextId));
     if (this.wingsMutate) inherit(G.wings, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x71a4e02f, 31) + this.nextId));
@@ -1202,7 +1207,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.attacks && { attacks: copyFoes(this.foes) }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.slips && { slips: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.attacks && { attacks: copyFoes(this.foes) }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, neurons: _n, mind: _m, wing: _w, lift: _f, reach: _h, shell: _s, teeth: _t, flask: _k, water, kit: _i, dose, held, wind, down, likes, hunch, ...rest }) =>
         ({ ...rest, ...(this.breath && { wind }), ...(this.wings && { down }), ...(this.rivers && { water }), ...(this.taste && { likes: [...likes] as Likes }), ...(this.insects && { hunch: [...hunch] }), ...(this.attacks && { dose, held }), genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -1220,7 +1225,7 @@ export class World {
     w.flora = !!s.flora;
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
-    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.weight = !!s.weight; w.drift = driftAt(s.climate?.eras, s.tick);
+    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.weight = !!s.weight; w.slips = !!s.slips; w.drift = driftAt(s.climate?.eras, s.tick);
     w.breath = w.breathMutates = !!s.breath;
     w.wings = w.wingsMutate = !!s.wings; if (s.wings) w.flock = { ...s.wings }; w.taste = s.taste ? { ...s.taste, rng: [...s.taste.rng] } : null; w.learnMutates = !!s.taste; w.minds = w.mindsMutate = !!s.minds; w.nextPiece = s.minds ?? BORN + 1;
     w.armour = w.armourMutates = !!s.armour; if (s.armour) w.arms = { shell: { ...s.armour.shell }, teeth: { ...s.armour.teeth } };

@@ -73,15 +73,35 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 
 ## Os mundos grandes envelhecem?
 
-**Parece que sim, mas isto não é uma experiência: é o que está escrito nos arquivos de três mundos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. Conto as espécies com nome no balanço de cada ano.
+**Sim, todos os que têm idade para isso. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
 
-| Mundo | Máximo nos anos que vi | Ano 25 | Ano 50 | Ano 80 | Ano 100 |
-|---|---|---|---|---|---|
-| Clima e árvores com ADN | 25 | 25 | 13 | 5 | 4 |
-| O mesmo, com chuva | 16 | 10 | 9 | 3 | 3 |
-| O mesmo, com chuva, peso e asas | 58 | 40 | 23 | 7 | 9 |
+| Mundo | Anos 0 a 20 | Anos 80 a 100 | Anos 200 a 220 | Anos 300 a 320 |
+|---|---|---|---|---|
+| Clima e árvores com ADN | 23 espécies | 4, gene 3 | 3, gene 4 | 4, gene 4 |
+| O mesmo, com chuva | 15, gene 21 | 4, gene 5 | 3, gene 4 | 4, gene 5 |
+| O mesmo, com chuva, peso e asas | 40, gene 72 | 11, gene 7 | 9, gene 6 | |
+| Clima, peso e fruta que engana | 20, gene 59 | 12, gene 12 | | |
 
-Os três nascem cheios de espécies e perdem quase todas. O das asas foi de longe o mais rico enquanto novo e acabou só um pouco acima dos outros. São três mundos, um de cada, por isso não digo que alguma regra ajude. Mas chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar. O que falta saber é o que mantém um mundo variado ao fim de 80.
+Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, com 11 a 13 espécies entre os anos 80 e 180, mas depois voltou a descer. O mesmo se vê nas ilhas pequenas, que aos 700 anos andam por uma a três. Chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar.
+
+E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
+
+## É a mutação que falta aos mundos velhos?
+
+**Sim, e é o efeito mais forte que já medi aqui.** Peguei em cinco ilhas velhas, com 251 a 927 anos, e dei a cada uma dois futuros de 25 anos. Num não mexi em nada. No outro as crias passaram a sair tão diferentes dos pais como se o gene da mutação estivesse a meio da escala, e o gene deixou de mandar ([critério e previsão](experiencias/2026-12-26-variedade.md), escritos antes).
+
+| Espécies com nome e vivas, anos 11 a 25 | Igual | Com mais mutação |
+|---|---|---|
+| natal-2026 | 4,5 | 11,0 |
+| dois-mundos | 4,2 | 10,4 |
+| mares | 4,4 | 9,6 |
+| jardim | 1,1 | 4,5 |
+| eras | 4,3 | 8,6 |
+| Média | 3,7 | **8,8** |
+
+A diferença é de +5,1 espécies (erro-padrão 0,6), a **8,9 erros-padrão**, e o limite era 2,78. Eu previa também menos habitantes, e isso não se viu: −8 em 228 (24).
+
+@@
 
 ## Um inverno longo derruba os gigantes?
 

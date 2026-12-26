@@ -20,6 +20,7 @@ const RULES: [string, [string, string][]][] = [
   ]],
   ['Os corpos', [
     ['folego', 'Correr cansa'],
+    ['copia', 'Nenhuma cria é uma cópia perfeita'],
     ['peso', 'Um corpo grande gasta muito mais'],
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
