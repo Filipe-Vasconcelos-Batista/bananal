@@ -8,8 +8,9 @@ const BASE = ['clima', 'tipos', 'sede', 'vento', 'barriga', 'origem', 'corpo', '
 /** O que se pode escolher quando uma ilha nasce: o nome que o servidor conhece e o que se lê. */
 const RULES: [string, [string, string][]][] = [
   ['O lugar', [
+    ['equador', 'Um equador: quente a meio, frio a norte e a sul'],
     ['eras', 'Eras quentes e geladas, à vez'],
-    ['chuva', 'Um norte chuvoso e um sul seco'],
+    ['chuva', 'Um norte chuvoso e um sul seco ou, com equador, duas faixas secas'],
     ['mar', 'Um mar que sobe e desce'],
     ['fundo', 'Cardumes no mar fundo, e bichos que mergulham'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
@@ -46,7 +47,7 @@ const RULES: [string, [string, string][]][] = [
     ['bando', 'Notam quem caça, e quem ajuda come primeiro'],
     ['noite', 'Olhos de noite, e luzes que se veem ao longe'],
   ]],
-], picked = ref<string[]>([]);
+], picked = ref<string[]>([]), turn = ref(20);
 /** Com a vida a começar no mar e as crias a nascer pequenas, em quatro ensaios a vida não pegou em nenhum: não se escolhem juntas. O vulcão traz a terra que muda. Nenhum dos dois se junta com o mar que sobe e desce. */
 const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || picked.value.includes('vulcao') && key === 'geografia' || picked.value.includes('berco') && key === 'infancia' || picked.value.includes('celula') && key === 'berco';
 watch(picked, (now, was) => { if (now.includes('celula') && !now.includes('berco')) { picked.value = [...now, 'berco']; return; } if (now.includes('berco') && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if (now.includes('vulcao') && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });
@@ -60,9 +61,9 @@ const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras })
     <p>Só uma vive de cada vez. As outras ficam paradas no tempo até lá voltares.</p>
     <p v-if="failed">Não consegui ler a lista.</p>
     <ul><li v-for="i in list" :key="i.nome"><button :disabled="i.nome === now" @click="go(i.nome)"><b>{{ i.nome }}</b><span>{{ i.nome === now ? 'Estás aqui' : `${i.quando}, ${i.bichos} bichos` }}</span></button></li></ul>
-    <form @submit.prevent="name.trim() && go(name, Object.fromEntries([...BASE, ...picked].map((r) => [r, true])))"><label for="nova">Criar ou abrir pelo nome</label><p class="quiet">O nome é a semente: o mesmo nome dá sempre o mesmo ponto de partida.</p><div><input id="nova" v-model="name" maxlength="40" autocomplete="off" /><button class="solid">Ir</button></div><p class="new">Se for nova, pode ter:</p>
-      <p>Um mundo novo tem sempre um lado frio e outro quente, plantas que se adaptam, rios, sede e vento. Lá todos começam com o mesmo corpo pequeno, nenhuma cria sai igual, o corpo faz-se do que se come, correr cansa e um corpo grande custa mais. E o que se perder não volta de jangada. O resto escolhe-se:</p>
-      <div class="rules"><fieldset v-for="[title, rules] in RULES" :key="title"><legend>{{ title }}</legend><label v-for="[key, text] in rules" :key="key" class="check"><input v-model="picked" type="checkbox" :value="key" :disabled="fixed(key)" /> {{ text }}</label></fieldset></div></form>
+    <form @submit.prevent="name.trim() && go(name, { ...Object.fromEntries([...BASE, ...picked].map((r) => [r, true])), ...(picked.includes('eras') && { volta: turn }) })"><label for="nova">Criar ou abrir pelo nome</label><p class="quiet">O nome é a semente: o mesmo nome dá sempre o mesmo ponto de partida.</p><div><input id="nova" v-model="name" maxlength="40" autocomplete="off" /><button class="solid">Ir</button></div><p class="new">Se for nova, pode ter:</p>
+      <p>Um mundo novo tem sempre um lado frio e outro quente, a oeste e a leste se não escolheres um equador, plantas que se adaptam, rios, sede e vento. Lá todos começam com o mesmo corpo pequeno, nenhuma cria sai igual, o corpo faz-se do que se come, correr cansa e um corpo grande custa mais. E o que se perder não volta de jangada. O resto escolhe-se:</p>
+      <div class="rules"><fieldset v-for="[title, rules] in RULES" :key="title"><legend>{{ title }}</legend><label v-for="[key, text] in rules" :key="key" class="check"><input v-model="picked" type="checkbox" :value="key" :disabled="fixed(key)" /> {{ text }}</label><label v-if="title === 'O lugar' && picked.includes('eras')" class="check">O clima dá a volta em <select v-model.number="turn"><option v-for="n in [20, 60, 200]" :key="n" :value="n">{{ n }} anos</option></select></label></fieldset></div></form>
     <button class="plain" @click="box!.close()">Fechar</button>
   </dialog>
 </template>

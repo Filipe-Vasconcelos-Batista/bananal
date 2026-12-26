@@ -123,7 +123,7 @@ export class Night {
       const k = clamp(((i + 0.5) * step - m.e) / m.a / hello.w); s.fillStyle = `rgb(${west.map((a, j) => Math.round(255 + (a + (east[j]! - a) * k - 255) * soft)).join(' ')})`; s.fillRect(i * step, 0, step, H);
     }
     s.setTransform(m);
-    if (deep > 0.02 && -m.e / m.a < hello.w / 2) for (const [n, a] of this.aurora.entries()) {
+    if (deep > 0.02 && (hello.equator || -m.e / m.a < hello.w / 2)) for (const [n, a] of this.aurora.entries()) {
       // Cada cortina anda e respira por si, muito devagar.
       const t = this.still ? 0 : v.now / 1000; s.save(); s.translate(Math.sin(t / 7 + n * 2) * 22, 0); s.fillStyle = a.ink; s.globalAlpha = deep * (0.085 + 0.02 * Math.sin(t / 3 + n * 2.4)); for (const p of a.folds) s.fill(p); s.restore();
     }
@@ -168,9 +168,18 @@ export class Night {
       }
     });
   }
-  /** Cortinas de luz sobre o lado gelado, a afinar nas pontas: cada uma são duas manchas lisas, a estreita dentro da larga. */
+  /** Cortinas de luz sobre o lado gelado, ou sobre as duas pontas onde há equador, a afinar nas pontas: cada uma são duas manchas lisas, a estreita dentro da larga. */
   private traceAurora(): { ink: string; folds: Path2D[] }[] {
-    const { w, h } = this.hello;
+    const { w, h, equator } = this.hello;
+    if (equator) return ['#5dffc0', '#a996ff'].flatMap((ink, n) => [0, 1].map((south) => ({ ink, folds: [105, 42].map((wide) => {
+      const u = hash(31 + n + south * 5), path = new Path2D(), back: [number, number][] = [];
+      for (let i = 0; i <= 48; i++) {
+        const t = i / 48, x = w * (0.03 + 0.12 * n + (0.94 - 0.2 * n) * t), far = h * (0.05 + 0.13 * n) + Math.sin(t * 5 + u * 6) * 34 + Math.sin(t * 12 + u * 9) * 14, y = south ? h - far : far, r = wide * 0.6 * Math.sin(Math.PI * t) ** 0.7;
+        path.lineTo(x, y - r * 0.35); back.push([x, y + r]);
+      }
+      for (const [x, y] of back.reverse()) path.lineTo(x, y);
+      path.closePath(); return path;
+    }) })));
     return ['#5dffc0', '#a996ff', '#5dffc0'].map((ink, n) => ({ ink, folds: [105, 42].map((wide) => {
       const u = hash(31 + n), path = new Path2D(), back: [number, number][] = [];
       for (let i = 0; i <= 48; i++) {

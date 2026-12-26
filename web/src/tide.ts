@@ -42,3 +42,11 @@ export function parted(t: Hello['tide'], from: number, to: number): [from: numbe
   for (let c = Math.floor(from / cycle) * cycle; c + up < to; c += cycle) { const a = Math.max(from, c + up), b = Math.min(to, c + down); if (a < b) all.push([a, b]); }
   return all;
 }
+/** Calor de um sítio, de −1 a 1, e a que distância do equador faz um certo calor. As mesmas contas que o motor faz em server/src/engine/eras.ts. */
+export function heatAt(x: number, y: number, w: number, h: number, drift: number, equator?: number | null): number {
+  const place = equator ? 1 - 2 * Math.min(1, Math.abs(y / h * 2 - 1) / equator) : x / w * 2 - 1;
+  return drift ? Math.max(-1, Math.min(1, place + drift)) : place;
+}
+export function bandAt(heat: number, drift: number, equator: number): number {
+  const v = equator * (1 + drift - heat) / 2; return v <= 0 ? 0 : v > equator ? 1 : v;
+}
