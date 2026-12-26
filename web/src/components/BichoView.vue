@@ -13,6 +13,7 @@ import { smells } from '../marks';
 import { plunges } from '../shoals';
 import { reaches } from '../leaves';
 import { spent } from '../stamina';
+import { weighs } from '../whales';
 import { FAMILIES, familyColor, heard } from '../swarms';
 import { learned, TINTS } from '../taste';
 import BrainLab from './BrainLab.vue';
@@ -119,6 +120,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.water" class="facts">{{ water }}</p>
       <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
+      <p v-if="bicho.buoy && !state.lost && weighs(bicho.buoy)" class="facts">{{ weighs(bicho.buoy) }}</p>
       <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>
       <p v-if="bicho.leaves" class="facts">{{ reaches(bicho.leaves) }}</p>
       <p v-if="bicho.burrow" class="facts">{{ burrows(bicho.burrow) }}</p>

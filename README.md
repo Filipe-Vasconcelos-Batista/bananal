@@ -47,6 +47,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | **Os corpos** | Bichos que se cansam a correr |
 | | Crias que nunca saem iguais a quem as gerou |
 | | Corpos grandes que pagam o seu peso |
+| | Água que segura o peso dos grandes que nadam bem |
 | | Asas, e fruta que fica na copa das árvores |
 | | Carapaças, e dentes para as furar |
 | | Três maneiras de morder, e três de resistir |
@@ -70,6 +71,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ver quem caça em companhia**, nas ilhas em que isso conta: um círculo tracejado à volta de uma presa em perigo que vários mordem, com uma marca por cada um.
 - **Ver quem vê de noite**, nas ilhas em que há olhos de noite: têm a pupila grande e o olho cor de âmbar, e no escuro os olhos reluzem.
 - **Ver quem vai ao fundo**, nas ilhas em que lá há comida: os cardumes são riscos de prata no mar, e quem está em baixo vê-se mais pequeno e mais escuro, e deixa bolhas quando sobe.
+- **Ver os gigantes da água**, nas ilhas em que ela lhes segura o peso: deixam um rasto no mar, e um repuxo quando vêm à tona.
 - **Ver quem come das árvores**, nas ilhas em que se comem as folhas: a copa fica rala, a árvore mais alta vê-se maior e com uma sombra mais comprida, e os pescoços veem-se. Clica numa árvore para saberes a altura e as folhas que tem.
 - **Ver as tocas**, nas ilhas em que os bichos escavam: são buracos escuros com terra à volta, e de quem está lá dentro só se veem os olhos e o focinho.
 - **Ver os territórios**, nas ilhas em que os bichos deixam cheiro: o botão Territórios pinta cada sítio da cor que mais lá se cheira, com uma linha clara onde duas se encontram.
@@ -94,7 +96,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ler a Gazeta**: um jornal de uma página por década, com a história mais importante em manchete, a necrologia das espécies que acabaram e o tempo que fez. Imprime-se numa folha A4.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
-- **Ver o mapa das vidas**: um ponto por bicho vivo, posto pelo que come, pelo tamanho e por onde vive: em terra, à tona, no mar fundo ou no ar. Vê-se que maneiras de viver estão cheias e quais ainda não têm ninguém.
+- **Ver o mapa das vidas**: um ponto por bicho vivo, posto pelo que come, pelo tamanho e por onde vive: em terra, à tona, no mar fundo ou no ar. Vê-se que maneiras de viver estão cheias e quais ainda não têm ninguém. A ilha guarda o mapa uma vez por ano: uma barra leva aos anos que passaram, com um círculo por espécie, e um botão mostra os lugares a encher e a esvaziar. Conta a partir do primeiro ano que se guardou.
 - **Visitar o museu**: as espécies extintas como fósseis em camadas de rocha, as mais antigas em baixo. Escolhe um para ver como era em vida, quanto durou e se deixou descendentes. As recordistas estão em âmbar.
 - **Contar as invenções**: quantas vezes as asas, a vida de caçador ou o corpo gigante apareceram de novo na árvore da vida, cada uma por si, quem foi o primeiro e quais ainda têm herdeiros. Mostra também espécies vivas que chegaram à mesma maneira de viver por caminhos diferentes.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
@@ -191,6 +193,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Bichos de cores diferentes afastam-se quando se podem cheirar? | Não sei. Em cinco ilhas ficaram um pouco mais separados do que quando cheiram outro sítio qualquer, mas a diferença não se distingue do acaso |
 | Um mundo com muitas espécies tem muitas maneiras de viver? | Nem sempre. Um dos mundos mais velhos tinha perto de trinta espécies com nome, e quase todas cabiam em cinco dos 27 lugares do mapa das vidas. É só uma descrição, de um dia |
 | Alguém fica a viver numa ilha que não existia? | Numa de cinco, e só durante dois anos. Nas cinco chegou alguém e nasceram lá crias, em quatro delas em menos de um ano, mas fora a que ficou povoada nunca se juntaram mais de sete |
+| Se a água segurar o peso dos grandes, aparecem gigantes no mar? | Não sei. Apareceram em três ilhas de cinco, e em nenhuma sem a regra, mas são poucos e a diferença não passa o critério |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -213,6 +216,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado. Em dez ilhas, durante 30 anos, não vi que as eras o evitassem.
 
 **O peso** (só nas ilhas que nascem com ele). Um corpo que cresce ganha força com a grossura, mas peso com o volume: é por isso que um elefante não salta. Sem esta regra, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno e ainda é um pouco mais rápido, e houve um mundo que se encheu de gigantes. Com ela, quem passa do tamanho médio paga como na natureza e fica mais lento. Do meio para baixo não muda nada.
+
+**A água segura o peso** (só nas ilhas que nascem com ela, que trazem sempre a regra do peso). A regra do peso cobrava a um gigante o mesmo no mar e em terra. Na natureza os maiores animais vivem na água, porque ela os segura, e uma baleia que dá à costa morre do seu próprio peso. Aqui, na água doce ou salgada, quem nada bem não paga o extra de ser grande nem perde a velocidade que ele tira, e quem nada assim-assim só se livra de parte. Com o resto do corpo a meio, o maior nadador gasta parado 0,055 por instante na água e 0,099 em terra. Um do meio gasta 0,044: na água um grande nunca gasta menos do que um médio. A correr quanto pode vai mais depressa do que ia, e isso também se paga. Não há gene novo nenhum, e o ar debaixo de água continua a não depender do tamanho. No mapa, os gigantes que nadam deixam um rasto no mar, e um repuxo quando vêm à tona. Em cinco ilhas, durante 25 anos, apareceram gigantes a nadar em três, e em nenhuma das mesmas ilhas sem a regra. Mas eram poucos e muito desiguais, e pelo critério que fixei antes não sei se é da regra. Sem ela, a ilha vive exatamente a mesma história.
 
 **A chuva** (só nas ilhas que nascem com ela). A norte chove muito, a sul quase nada. Uma árvore na ponta norte dá 1,6 vezes a fruta de sempre, e na ponta sul 0,4. A sul a fruta também vem em aguaceiros, quase toda num dia em cada três, e ter raízes fundas rende mais. O clima corre de oeste para leste e a chuva de norte para sul, por isso as duas regras juntas dão quatro cantos diferentes: frio e molhado, quente e molhado, frio e seco, quente e seco. A chuva não acrescenta comida: se as árvores estivessem espalhadas por igual, a ilha daria a mesma fruta. Em dez ilhas, ao fim de 20 anos, as árvores do sul tinham raízes mais fundas do que as do norte. Se os bichos dos dois lados também se tornam diferentes, não sei.
 

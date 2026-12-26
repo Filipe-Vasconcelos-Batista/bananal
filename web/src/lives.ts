@@ -1,6 +1,4 @@
-/** O mapa das vidas: em que lugar do mapa cai cada bicho, onde se põe o ponto dele e o que se diz por cima. Não desenha nada. */
-import type { Critter } from './net';
-
+/** O mapa das vidas: em que lugar do mapa cai cada bicho, onde se põe o ponto dele, o que se diz por cima e como era nos anos que passaram. Não desenha nada. */
 /** Os quatro meios, pela ordem em que se desenham, de cima para baixo. */
 export const AIR = 0, LAND = 1, TOP = 2, DEEP = 3;
 /**
@@ -8,7 +6,7 @@ export const AIR = 0, LAND = 1, TOP = 2, DEEP = 3;
  * No ar: quem tem asas que cheguem para levantar o seu corpo, a mesma conta de `liftOf` em server/src/engine/wings.ts.
  * No mar fundo: quem nada bem e tem o gene do mergulho a partir de 0,3, que dá para passar em baixo um quinto do tempo.
  * À tona: os outros que nadam bem, acima de 0,6, como em todo o jogo. Em terra: o resto.
- * A dieta e o tamanho cortam-se em três, como os modos de vida do painel Números.
+ * A dieta e o tamanho cortam-se em três, como os modos de vida do painel Números. O servidor corta pelos mesmos sítios (server/src/census.ts).
  */
 export const CUTS = { lift: 1, takeoff: 0.7, dive: 0.3, swim: 0.6, diet: [0.35, 0.6], size: [1 / 3, 2 / 3] } as const;
 /** Com menos do que isto, um lugar pode ser só gente de passagem. */
@@ -23,9 +21,9 @@ export const DIETS = ['fruta e plantas', 'de tudo', 'carne'], SIZES = ['pequenos
 
 /** Só os meios em que esta ilha deixa viver. */
 export const bandsOf = (h: { wings?: boolean; deep?: boolean } | null): Band[] => BANDS.filter((b) => (b.id !== AIR || h?.wings) && (b.id !== DEEP || h?.deep));
-type Body = Pick<Critter, 'r' | 'diet' | 'aqua' | 'wings' | 'dive'>;
+interface Body { r: number; diet: number; aqua: number; wings?: number; dive?: number }
 /** O tamanho não vem no fotograma, mas o raio sim: vai de 4 a 14. */
-export const sizeOf = (c: Pick<Critter, 'r'>): number => Math.max(0, Math.min(1, (c.r - 4) / 10));
+export const sizeOf = (c: { r: number }): number => Math.max(0, Math.min(1, (c.r - 4) / 10));
 export const bandOf = (c: Body): number => (c.wings ?? 0) * 9 / c.r / CUTS.takeoff >= CUTS.lift ? AIR : c.aqua > CUTS.swim ? (c.dive ?? 0) >= CUTS.dive ? DEEP : TOP : LAND;
 const third = (v: number, [a, b]: readonly [number, number]) => v > b ? 2 : v > a ? 1 : 0;
 /** Um dos nove lugares de cada meio: dieta em três, tamanho em três. */
@@ -38,11 +36,12 @@ export function census(all: Iterable<Body>, bands: Band[]): Map<number, number[]
   return out;
 }
 
-/** A frase por cima do mapa: quantos lugares têm gente, qual é o mais cheio e onde não há ninguém. */
-export function tell(n: Map<number, number[]>): string {
+/** A frase por cima do mapa: quantos lugares têm gente, qual é o mais cheio e onde não há ninguém. Com um ano, fala do que já passou. */
+export function tell(n: Map<number, number[]>, year?: number): string {
+  const past = year !== undefined, had = past ? 'tinham' : 'têm', one = past ? 'tinha' : 'tem', are = past ? 'havia' : 'há';
   const bands = BANDS.filter((b) => n.has(b.id)), all = bands.flatMap((b) => n.get(b.id)!.map((k, i) => ({ b, i, k })));
   const lived = all.filter((p) => p.k), firm = all.filter((p) => p.k >= FEW).length, best = [...all].sort((a, b) => b.k - a.k)[0];
-  if (!best?.k) return 'Agora não vive cá ninguém.';
+  if (!best?.k) return past ? `No ano ${year} não vivia cá ninguém.` : 'Agora não vive cá ninguém.';
   const eats = (d: number) => `a comer ${DIETS[d]}`, people = (k: number) => k === 1 ? '1 bicho' : `${k} bichos`;
   // Primeiro o que está vazio por inteiro, depois o que falta aos pedaços.
   const none: string[] = [], parts: string[] = [], bits: string[] = [];
@@ -51,9 +50,14 @@ export function tell(n: Map<number, number[]>): string {
     for (let d = 0; d < 3; d++) { const row = v.slice(d * 3, d * 3 + 3); if (!row.some(Boolean)) parts.push(`ninguém ${eats(d)} ${b.at}`); else row.forEach((k, s) => { if (!k) bits.push(`${SIZES[s]} ${eats(d)} ${b.at}`); }); }
   }
   const holes = [...none, ...parts, ...bits], some = holes.slice(0, 2);
-  return `Dos ${all.length} lugares deste mapa, ${lived.length === all.length ? 'todos têm' : lived.length === 1 ? 'só um tem' : `${lived.length} têm`} habitantes, ${firm === lived.length ? 'e nenhum tem menos de doze' : firm === 0 ? 'mas nenhum chega aos doze' : firm === 1 ? 'mas só um tem doze ou mais' : `mas só ${firm} têm doze ou mais`}. `
-    + `O mais cheio é o dos ${SIZES[best.i % 3]} que comem ${DIETS[Math.floor(best.i / 3)]} ${best.b.at}, com ${people(best.k)}.`
-    + (some.length ? ` ${holes.length > some.length ? 'Por exemplo, não' : 'Não'} há ${some.join(', nem ')}.` : '');
+  return `${past ? `No ano ${year}, dos` : 'Dos'} ${all.length} lugares deste mapa, ${lived.length === all.length ? `todos ${had}` : lived.length === 1 ? `só um ${one}` : `${lived.length} ${had}`} habitantes, ${firm === lived.length ? `e nenhum ${one} menos de doze` : firm === 0 ? `mas nenhum ${past ? 'chegava' : 'chega'} aos doze` : firm === 1 ? `mas só um ${one} doze ou mais` : `mas só ${firm} ${had} doze ou mais`}. `
+    + `O mais cheio ${past ? 'era' : 'é'} o dos ${SIZES[best.i % 3]} que ${past ? 'comiam' : 'comem'} ${DIETS[Math.floor(best.i / 3)]} ${best.b.at}, com ${people(best.k)}.`
+    + (some.length ? ` ${holes.length > some.length ? 'Por exemplo, não' : 'Não'} ${are} ${some.join(', nem ')}.` : '');
+}
+
+/** A mesma coisa em poucas palavras, para se ler enquanto os anos passam. */
+export function glance(n: Map<number, number[]>, year: number): string {
+  const all = [...n.values()].flat(); return `Ano ${year}: ${all.filter(Boolean).length} dos ${all.length} lugares com habitantes, ${all.filter((k) => k >= FEW).length} com doze ou mais.`;
 }
 
 export interface Dot { x: number; y: number }
@@ -90,7 +94,7 @@ export function scatter(all: readonly (Body & { id: number })[], w: number, h: n
   return out;
 }
 
-export interface Tag { id: number; name: string; /** canto de cima, à esquerda */ x: number; y: number; w: number; /** o meio da sua gente */ to: Dot }
+export interface Tag { id: number; name: string; /** canto de cima, à esquerda */ x: number; y: number; w: number; /** o meio da sua gente */ to: Dot; /** nos anos que passaram, de que lado do círculo está */ side?: number }
 export const TAG_H = 18;
 /** Escreve os nomes das maiores espécies perto da sua gente: tapam poucos pontos, nunca se tapam uns aos outros nem tapam um «ninguém», e só entram num lugar vazio se não couberem noutro lado. */
 export function tags(groups: { id: number; name: string; dots: Dot[] }[], every: readonly Dot[], empty: readonly Box[], w: number, h: number, old: readonly Tag[] = []): Tag[] {
@@ -109,6 +113,53 @@ export function tags(groups: { id: number; name: string; dots: Dot[] }[], every:
     if (was) test(was.x, was.y, -8);
     for (let y = 2; y + TAG_H <= h - 2; y += 7) for (let x = 2; x + W <= w - 2; x += 12) test(x, y, 0);
     if (best) out.push(best);
+  }
+  return out;
+}
+
+/** O que o servidor guardou uma vez por ano: quantos em cada um dos 36 lugares, e cada espécie com nome: [espécie, quantos, dieta e tamanho médios em centésimos, meio]. */
+export type Kin = [id: number, count: number, diet: number, size: number, medium: number];
+export interface Memory { ticks: number[]; places: number[][]; kin: Kin[][]; species: { id: number; name: string; hue: number }[] }
+/** Os 36 lugares de um ano, arrumados como os de hoje. */
+export const placesIn = (all: readonly number[], bands: Band[]): Map<number, number[]> => new Map(bands.map((b) => [b.id, all.slice(b.id * 9, b.id * 9 + 9)]));
+/** Os bichos de agora contados como o servidor conta os de cada ano, para o último passo do filme chegar mesmo a hoje. */
+export function kinOf(all: Iterable<Body & { species: number }>, named: (id: number) => boolean): Kin[] {
+  const of = new Map<number, { n: number; diet: number; size: number; media: number[] }>();
+  for (const c of all) { if (!named(c.species)) continue; let k = of.get(c.species); if (!k) of.set(c.species, k = { n: 0, diet: 0, size: 0, media: [0, 0, 0, 0] }); k.n++; k.diet += c.diet; k.size += sizeOf(c); k.media[bandOf(c)]!++; }
+  return [...of].map(([id, k]): Kin => [id, k.n, k.diet / k.n * 100, k.size / k.n * 100, k.media.indexOf(Math.max(...k.media))]);
+}
+
+export interface Circle { id: number; band: number; n: number; diet: number; size: number; /** 1 se lá está, menos se vai a entrar ou a sair */ alpha: number }
+/** As espécies num instante entre dois anos. Quem está nos dois desliza e cresce ou encolhe; quem falta num, ou mudou de meio, aparece e apaga-se devagar. */
+export function between(a: readonly Kin[], b: readonly Kin[], f: number): Circle[] {
+  const next = new Map(b.map((k) => [k[0], k])), out: Circle[] = [], mix = (x: number, y: number) => x + (y - x) * f;
+  const put = (k: Kin, alpha: number) => { if (alpha > 0) out.push({ id: k[0], band: k[4], n: k[1], diet: k[2] / 100, size: k[3] / 100, alpha }); };
+  for (const k of a) {
+    const o = next.get(k[0]); if (!o || o[4] !== k[4]) { put(k, 1 - f); continue; }
+    out.push({ id: k[0], band: k[4], n: mix(k[1], o[1]), diet: mix(k[2], o[2]) / 100, size: mix(k[3], o[3]) / 100, alpha: 1 }); next.delete(k[0]);
+  }
+  for (const k of next.values()) put(k, f);
+  return out;
+}
+/** O raio de um círculo de um só bicho. A área é que diz quantos são, e a escala é a mesma em todos os anos: o maior de sempre não passa da altura de um lugar. */
+export const unit = (most: number, w: number, h: number): number => Math.min(h / 3, w / 5) / Math.sqrt(Math.max(FEW * 4, most));
+export interface Disc extends Circle { x: number; y: number; r: number }
+/** Cada espécie no meio da sua gente, sem sair do painel. Os maiores vêm primeiro, para os pequenos se verem por cima. */
+export function discs(all: readonly Circle[], w: number, h: number, u: number): Disc[] {
+  return all.map((c) => { const r = Math.max(2.5, u * Math.sqrt(c.n)), m = r + 1; return { ...c, r, x: Math.max(m, Math.min(w - m, c.diet * w)), y: Math.max(m, Math.min(h - m, (1 - c.size) * h)) }; }).sort((a, b) => b.r - a.r || a.id - b.id);
+}
+/** O que está escrito no chão de cada lugar: «ninguém» ao meio, ou quantos havia, no canto de cima. */
+export const written = (n: readonly number[], w: number, h: number): Box[] => n.map((k, i) => { const b = boxOf(i, w, h); return k ? { x: b.x + b.w - 30, y: b.y, w: 30, h: 16 } : { x: b.x + b.w / 2 - 28, y: b.y + b.h / 2 - 8, w: 56, h: 16 }; });
+/** O nome vai agarrado ao seu círculo: por baixo, por cima, de um lado, do outro ou ao meio, onde tapar menos círculos e menos do que está escrito no chão, e não muda de sítio por pouco. Quem não cabe, ou só cabia em cima de muita coisa, fica sem nome; a primeira tem-no sempre. */
+export function captions(all: readonly (Disc & { name: string })[], every: readonly Disc[], w: number, h: number, ground: readonly Box[], old: readonly Tag[] = []): Tag[] {
+  const out: Tag[] = [];
+  for (const c of all) {
+    const W = Math.ceil(c.name.length * 6.7) + 20, along = Math.max(2, Math.min(w - W - 2, c.x - W / 2)), mid = c.y - TAG_H / 2, was = old.find((t) => t.id === c.id)?.side;
+    const at: Dot[] = [{ x: along, y: c.y + c.r + 1 }, { x: along, y: c.y - c.r - TAG_H - 1 }, { x: c.x + c.r + 3, y: mid }, { x: c.x - c.r - W - 3, y: mid }, { x: along, y: mid }];
+    const over = ({ x, y }: Dot, b: Box, m: number) => x < b.x + b.w + m && x + W + m > b.x && y < b.y + b.h + m / 2 && y + TAG_H + m / 2 > b.y;
+    const fits = [0, 1, 2, 3, 4].filter((s) => { const p = at[s]!; return p.x >= 2 && p.x + W <= w - 2 && p.y >= 2 && p.y + TAG_H <= h - 2 && !out.some((t) => over(p, { ...t, h: TAG_H }, 4)); });
+    const cost = (s: number) => { const p = at[s]!; return ground.filter((b) => over(p, b, 0)).length * 1.5 + every.filter((o) => o.id !== c.id && over(p, { x: o.x - o.r, y: o.y - o.r, w: o.r * 2, h: o.r * 2 }, 0)).length + (s === 4 ? 0.8 : s * 0.1) - (s === was ? 1.2 : 0); };
+    const side = fits.length ? fits.reduce((a, b) => cost(b) < cost(a) ? b : a) : -1; if (side >= 0 && (!out.length || cost(side) < 2.5)) out.push({ id: c.id, name: c.name, ...at[side]!, w: W, to: { x: c.x, y: c.y }, side });
   }
   return out;
 }

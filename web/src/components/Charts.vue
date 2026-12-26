@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { shown, when, YEAR, type Key, type Line } from '../chart';
+import { bandsOf } from '../lives';
 import { api, state, type Stat } from '../net';
 import { parted } from '../tide';
 import Chart from './Chart.vue';
@@ -27,6 +28,7 @@ const plots = computed<Plot[]>(() => {
     one('swim', 'Bons nadadores', 'Bichos com corpo para nadar. Não diz quantos estão agora na água.'),
     one('species', 'Espécies', 'As que têm nome na crónica. Uma descida pode ser só haver menos bichos, e não menos variedade entre eles.'),
     one('modos', 'Modos de vida', 'Maneiras de viver com pelo menos doze bichos, juntando o que comem, se nadam bem e o tamanho. Há 18 possíveis. Duas espécies que vivem da mesma maneira contam como uma.'),
+    one('lugares', 'Lugares habitados, por ano', `Lugares do mapa das vidas com pelo menos doze bichos, contados no primeiro dia de cada ano. Há ${bandsOf(h).length * 9} nesta ilha. Uma descida não diz que se perdeu gente: podem ter-se juntado todos nos mesmos.`),
     one('muta', 'Quanto mudam as crias', 'A média do gene que diz quanto uma cria sai diferente da mãe, de 0 a 100. Mesmo a zero muda um pouco. Costuma nascer menos variedade quando desce, mas uma descida não diz porquê. Onde nenhuma cria é uma cópia perfeita, abaixo de 50 conta como 50.', 100),
     one('neuronios', 'Neurónios', 'Quantos tem cada bicho no meio do cérebro, em média. Os primeiros têm 4 e cabem até 24. Uma subida não prova que pensem melhor: uma cópia pode ficar só porque perdê-la faz mal.'),
     one('trees', 'Bananeiras', 'Árvores de pé. Não diz quanta fruta há: isso também depende da estação e do tempo que faz.'),

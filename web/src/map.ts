@@ -19,6 +19,7 @@ import { drawSting, drawSwarm, Hives } from './swarms';
 import { BUNCH } from './taste';
 import { Rivers } from './water';
 import { Eruption, extent, rock } from './volcano';
+import { drawWake, Spouts, whale } from './whales';
 import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -68,7 +69,7 @@ export class IslandMap {
   private hives = new Hives();
   private glances = new Glances();
   private hunts = new Hunts();
-  private schools = new Hives(); private bubbles = new Bubbles();
+  private schools = new Hives(); private bubbles = new Bubbles(); private spouts = new Spouts(); private heights = new Uint8Array(0); private relief = '';
   private rivers = new Rivers(); private fire: Eruption;
   private meadow = new Meadow(); private kingdoms = new Realms();
   private hello: Hello;
@@ -163,6 +164,18 @@ export class IslandMap {
     for (let y = 0; y < cv.height; y += 100, yield) g.putImageData(img, 0, 0, 0, y, cv.width, 100);
     if (!past) this.fx.surf = surf;
     return cv;
+  }
+  private atSea(x: number, y: number): boolean {
+    const { elevation, tw, th, tile } = this.hello; if (this.relief !== elevation) this.heights = bytes(this.relief = elevation);
+    return this.heights[Math.min(th - 1, Math.floor(y / tile)) * tw + Math.min(tw - 1, Math.floor(x / tile))]! / 255 <= (state.status?.sea ?? this.hello.sea ?? SEA);
+  }
+  /** O rasto dos gigantes que nadam no mar, por baixo de todos os bichos. Só de quem se mexeu desde o último fotograma. */
+  private wakes(g: CanvasRenderingContext2D, cur: Frame, prev: Frame | null, at: (c: Critter) => { x: number; y: number; a: number }, seen: (x: number, y: number) => boolean): void {
+    for (const c of cur.critters.values()) {
+      const was = whale(c) && !c.under && !(this.highlight && c.species !== this.highlight) && prev?.critters.get(c.id); if (!was || Math.hypot(c.x - was.x, c.y - was.y) < 0.4 || !this.atSea(c.x, c.y)) continue;
+      const p = at(c); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); g.rotate(p.a); drawWake(g, c.r, this.zoom); g.restore();
+    }
+    g.globalAlpha = 1;
   }
   /** De que cor é cada ponto do chão. */
   private painter(season: number, sea0: number, drift: number, from: Relief): (x: number, y: number, data: Uint8ClampedArray, o: number) => void {
@@ -283,6 +296,7 @@ export class IslandMap {
     }
     // Bichos
     const simple = z < 0.9;
+    if (hello.buoy && !this.film) this.wakes(g, cur, prev, at, seen);
     const critter = (c: Critter) => {
       const p = at(c); if (!seen(p.x, p.y)) return;
       const dim = this.highlight && c.species !== this.highlight;
@@ -311,6 +325,7 @@ export class IslandMap {
       const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
     }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
+    if (hello.buoy && hello.deep && !this.film && !this.still) { this.spouts.look(cur.critters, now); this.spouts.draw(g, now, (id) => { const c = cur.critters.get(id), p = c && at(c); return p && seen(p.x, p.y) ? { x: p.x, y: p.y, r: c.r } : null; }); }
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto
     g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;
