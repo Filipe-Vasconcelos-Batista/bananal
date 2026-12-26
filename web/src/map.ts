@@ -3,6 +3,7 @@ import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColo
 import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
 import { Glances } from './glances';
+import { Hunts } from './hunts';
 import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
 import { live, state, type Critter, type Frame, type Hello } from './net';
@@ -56,6 +57,7 @@ export class IslandMap {
   private night: Night;
   private hives = new Hives();
   private glances = new Glances();
+  private hunts = new Hunts();
   private rivers = new Rivers();
   private hello: Hello;
 
@@ -286,6 +288,7 @@ export class IslandMap {
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (!this.film) this.fx.top(g);
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
+    if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (!this.film && hello.isles?.length) this.names(g, z, d);
   };
 }

@@ -10,11 +10,12 @@ export interface SpeciesRow { id: number; parent: number; name: string; born: nu
 export interface StatRow extends Sides { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** gene da mutação, em média, em centésimos */ muta: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null; /** neurónios de cada bicho, em média, com uma casa decimal; vazio onde o cérebro não cresce */ neuronios: number | null;
   /** Enxames que vivem das flores e dos restos, e o ferrão e o mel médios, em centésimos; vazios sem insetos. */ flores?: number | null; restos?: number | null; ferrao?: number | null; mel?: number | null;
   /** Percentagem das mortes por dentada que coube a cada ataque no último ano completo; vazias onde só há um. */ agarrar?: number | null; apertar?: number | null; veneno?: number | null;
+  /** Percentagem das mortes por dentada do último ano completo em que morderam pelo menos dois; vazia onde não se caça em companhia. */ juntos?: number | null;
   /** Modos de vida com gente que chegue (ver ways.ts). */ modos?: number | null }
 
 export const STAT_EVERY = DAY / 2;
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'juntos'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */

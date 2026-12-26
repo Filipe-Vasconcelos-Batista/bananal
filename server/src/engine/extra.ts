@@ -22,4 +22,7 @@ export const EXTRA: readonly Extra[] = [
   { name: 'bicho: anda a morder', on: (w) => !!w.encounters, other: true, feel: (w, _, o) => o ? Math.max(0, 1 - (w.tick - o.struck) / FIERCE) : 0 },
   { name: 'bicho: opinião', on: (w) => !!w.encounters, other: true, feel: (w, c, o) => o ? w.regard ? w.regard(c, hue(o)) : c.memory.views[hue(o)]! : 0 },
   { name: 'bicho: cor nova', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? 1 - c.memory.known[hue(o)]! : 0 },
+  // Alguém da minha cor está a morder outro bicho, que não eu.
+  { name: 'caçada: perto', on: (w) => !!w.company, feel: (w) => w.call[0] },
+  { name: 'caçada: lado', on: (w) => !!w.company, feel: (w) => w.call[1] },
 ];

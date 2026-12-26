@@ -34,6 +34,7 @@ const plots = computed<Plot[]>(() => {
       note: 'Médias dos genes de todos os enxames. Uma subida do ferrão não prova que os bichos os deixem em paz: com poucos enxames, o acaso mexe muito.' },
     { title: 'De que morrem as presas', top: 100, lines: [{ key: 'agarrar', label: 'agarradas' }, { key: 'apertar', label: 'apertadas' }, { key: 'veneno', label: 'veneno' }],
       note: 'Em cada 100 mortes por dentada, quantas couberam a cada ataque no último ano completo. Só muda uma vez por ano. Uma linha que sobe não diz se há mais caçadores desses ou se os outros caçam pior.' },
+    one('juntos', 'Presas mordidas por vários', 'Em cada 100 mortes por dentada, as que tiveram pelo menos dois bichos a morder nos últimos dois segundos do último ano completo. Só muda uma vez por ano. Uma subida não prova que cacem em bando: com mais bichos juntos, também calha mais vezes.', 100),
     { title: 'Genes das bananeiras', top: 100, lines: [{ key: 'polpa', label: 'polpa', hint: 'pouca → muita' }, { key: 'casca', label: 'casca', hint: 'fina → grossa' }, { key: 'raiz', label: 'raiz', hint: 'curta → funda' }],
       note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
     { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: 'leste', hint: 'metade quente' }] : [],
