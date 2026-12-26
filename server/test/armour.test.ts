@@ -68,7 +68,7 @@ test('genomas de antes destes genes entram com eles a 0 e o cérebro no sítio',
   for (const k of [G.shell, G.teeth]) { const a = g.slice(); a[k] = 0.3; assert.deepEqual(decodeGenome(encodeGenome(a)), a); const rng = new Rng(5); for (let i = 0; i < 300; i++) { const c = g.slice(); inherit(k, c, g, a, rng); assert.ok(c[k]! >= 0 && c[k]! <= 1); } }
 });
 test('a regra guarda-se com a ilha, e guardar ou observar a meio não muda o futuro, sozinha ou com as outras', () => {
-  const all = (w: World) => { armed(w); w.climate = { force: CLIMATE, years: 0, told: false, eras: ERAS }; w.rain = RAIN; w.warm(); w.scented(); w.weight = true; w.breath = w.breathMutates = w.wings = w.wingsMutate = true; return w; };
+  const all = (w: World) => { armed(w); w.climate = { force: CLIMATE, years: 0, told: false, eras: ERAS }; w.rain = RAIN; w.warm(); w.scented(); w.blend(); w.weight = true; w.breath = w.breathMutates = w.wings = w.wingsMutate = true; return w; };
   for (const make of [() => armed(new World(11)), () => all(new World(13, true, 2, true))]) {
     const a = make(); run(a, 3000);
     a.creatures.forEach((c, i) => { c.genome[G.shell] = i % 3 / 2; c.genome[G.teeth] = i % 2; a['derive'](c); }); a.arms.shell.days = 4; run(a, SEASON - 50);
