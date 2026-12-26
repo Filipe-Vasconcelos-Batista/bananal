@@ -195,6 +195,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Um mundo com muitas espécies tem muitas maneiras de viver? | Nem sempre. Um dos mundos mais velhos tinha perto de trinta espécies com nome, e quase todas cabiam em cinco dos 27 lugares do mapa das vidas. É só uma descrição, de um dia |
 | Alguém fica a viver numa ilha que não existia? | Numa de cinco, e só durante dois anos. Nas cinco chegou alguém e nasceram lá crias, em quatro delas em menos de um ano, mas fora a que ficou povoada nunca se juntaram mais de sete |
 | Se a água segurar o peso dos grandes, aparecem gigantes no mar? | Não sei. Apareceram em três ilhas de cinco, e em nenhuma sem a regra, mas são poucos e a diferença não passa o critério |
+| Se todos começarem com o mesmo corpo, há no fim tantos modos de vida? | Há mais, por pouco: 4,5 em vez de 3,9 nos anos 16 a 25. A diferença passa o critério à justa, e não sei porquê. Demoram é mais a aparecer |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 

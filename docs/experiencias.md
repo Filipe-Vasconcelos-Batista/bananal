@@ -1376,6 +1376,41 @@ São 1,22 erros-padrão, e o limite é 2,78. Era o que eu previa.
 
 **O que correu mal.** A medida não servia bem para uma coisa que aparece de vez em quando: com duas ilhas a zero nos dois braços, a média tem um erro quase do seu tamanho. Contar em quantas ilhas aparecem gigantes teria sido uma pergunta melhor, mas pensei nisso depois de ver, e por isso não conta. Precisava de sementes novas e de mais ilhas.
 
+## Se todos começarem com o mesmo corpo, há no fim tantos modos de vida?
+
+**Há mais, por pouco.** Os primeiros bichos do Bananal nasciam com o corpo tirado à sorte, e havia quem nadasse bem logo no primeiro dia sem que ninguém o tivesse inventado. Com a regra, quem nasce do nada tem sempre o mesmo corpo: pequeno, lento, a ver pouco, a comer plantas e sem saber nadar. O cérebro continua ao acaso. As regras, o [critério](experiencias/2026-12-26-origem.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1311 a 1315), 25 anos cada, com clima, peso, cópia imperfeita e bananeiras com clima e época. O controlo é a mesma ilha com o corpo à sorte.
+
+A medida é quantos modos de vida há, em média, nos anos 16 a 25 (três dietas, nadar bem ou não, três tamanhos, com pelo menos doze bichos em cada):
+
+| Semente | Todos iguais | À sorte | Diferença |
+|---|---|---|---|
+| 1311 | 5,54 | 4,71 | +0,83 |
+| 1312 | 4,32 | 3,62 | +0,70 |
+| 1313 | 5,46 | 4,43 | +1,02 |
+| 1314 | 3,72 | 3,77 | −0,04 |
+| 1315 | 3,54 | 3,21 | +0,33 |
+| Média (erro-padrão) | 4,52 | 3,95 | **+0,57 (0,19)** |
+
+São 3,00 erros-padrão, e o limite é 2,78: passa à justa, e com cinco ilhas. Eu previa «não sei». Na afinação, com outras três sementes e só oito anos, a diferença era quase nenhuma (+0,08). Também não sei porque é que há mais: nada do que medi ao lado o explica.
+
+O resto é só descrição, nas mesmas ilhas e, quando não digo outra coisa, nos mesmos anos:
+
+| | Todos iguais | À sorte | Diferença (erro-padrão) |
+|---|---|---|---|
+| Primeiro ano com 2 modos de vida | 0,75 | 0,08 | |
+| Primeiro ano com 3 modos de vida | 3,5 | 0,1 | |
+| Habitantes | 245 | 241 | +5 (27) |
+| Espécies com nome | 9,7 | 9,3 | +0,4 (0,6) |
+| Nadam bem | 56% | 57% | −1 ponto (7) |
+| Grandes | 27% | 35% | −8 pontos (5) |
+| Comem sobretudo carne | 14% | 12% | +2 pontos (4) |
+| Bichos sem mãe de que descendem os vivos | 1,7 | 1,7 | 0,0 (0,4) |
+
+- **O que a regra tira é o avanço, não o destino.** À sorte há três modos de vida nos primeiros dias, porque já nascem feitos. Com todos iguais demoram entre 1,7 e 5,2 anos. No fim nada bem a mesma parte dos bichos.
+- **Nadar inventa-se.** Eu esperava menos nadadores, porque um gene a meio já atrapalha em terra. No fim do primeiro ano não havia um único bom nadador nas cinco ilhas com a regra, e no fim houve muitos em todas.
+- **A notícia** dos primeiros a deixar de ser como todos eram saiu nas cinco, entre os anos 3,9 e 8,4: em três por nadarem bem, uma delas também por serem grandes e comerem carne, numa só por serem grandes e noutra só pela carne.
+- **As famílias** contam-se por quem nasceu sem mãe, e quem vem numa jangada conta como mais uma, embora descenda de quem cá viveu.
+
 ## Repetir
 
 ```sh
