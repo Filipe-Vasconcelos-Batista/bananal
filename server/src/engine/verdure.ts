@@ -1,4 +1,4 @@
-import { DAY, SEA, TH, TILE, TW, YEAR } from './config.ts';
+import { DAY, SEA, TH, TW, YEAR } from './config.ts';
 
 /**
  * A terra nua. No princípio não há em terra árvore, erva nem raiz: só rocha e areia. Um verde rasteiro pega nas margens molhadas, ao pé de água que já
@@ -40,4 +40,3 @@ export const yielding = (soil: number): number => soil < ROCKY ? 0 : soil;
 export function byTheSea(elevation: Float32Array, i: number, sea = SEA): boolean {
   const x = i % TW, y = Math.floor(i / TW); for (let b = Math.max(0, y - STRAND); b <= Math.min(TH - 1, y + STRAND); b++) for (let a = Math.max(0, x - STRAND); a <= Math.min(TW - 1, x + STRAND); a++) if (elevation[b * TW + a]! <= sea) return true; return false;
 }
-export const spot = (i: number): [number, number] => [(i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE];
