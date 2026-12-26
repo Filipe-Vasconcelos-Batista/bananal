@@ -1755,9 +1755,24 @@ O que se vê nos números, e que não estava na pergunta:
 - **O caso ficou raro.** Nos anos 16 a 25, só 3,6% dos que tinham fome cheiravam comida sem a ver, com a regra. Fui medir outra vez as três ilhas do primeiro passo, já depois de saber o resultado: nos anos 16 a 20 são 7%, 9% e 4%. O nariz continua a acertar (73% a 83%), mas já quase todos têm comida à vista. A meta dos 10% só se cumpre numa ilha nova.
 - **Duas em cada três árvores novas vieram do vento.** Em dez anos nasceram 241 de sementes leves e 109 de fruta comida. A quem deita as sementes ao vento, o perfume não serve de nada.
 
+## Vários começos acabam numa só família?
+
+**Não sei. Em 40 anos ficaram cerca de duas famílias em cada mundo.** Com as fontes, a vida começa em quatro sítios do mar baixo, cada um com o seu antepassado, e com a terra nua. O [plano e a previsão](experiencias/2026-12-26-fontes.md) ficaram escritos antes. É só uma descrição, sem controlo: cinco mundos de quatro ilhas (sementes 1621 a 1625), 40 anos, cada um corrido duas vezes com as mesmas fontes e os mesmos primeiros antepassados, mas com outra sorte.
+
+| Linhas vivas, em média | Ano 10 | Ano 20 | Ano 40 | Só uma ao ano 40 |
+|---|---|---|---|---|
+| Primeira corrida | 3,2 | 3,2 | 2,2 | 2 de 5 |
+| Segunda corrida | 3,6 | 2,6 | 2,0 | 1 de 5 |
+| Previsão | 2,5 | 2 | 1,5 | 3 ou mais de 5 |
+
+As linhas duraram mais do que eu previa. A mesma ganhou as duas vezes em 2 de 5 sementes. À sorte, entre quatro, seriam 1,25 em média, e com cinco sementes não se distingue. Nas outras três, o mesmo começo acabou com outra família à frente.
+
+A linha é só a das mães. Uma que acabou pode ter deixado sangue nas outras, pelos pais, e isso não medi. Também não sei se, com mais anos, fica sempre uma só.
+
 ## Repetir
 
 ```sh
+MUNDO=2 node server/src/cradles.ts 1621 40 0 > ilhas/1621-0.json # num contentor; semente, anos, sorte: 0 é a do mundo, e outro número dá as mesmas fontes com outra sorte
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo

@@ -225,6 +225,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Com frio, os bichos juntam-se? | Não sei. A medida saltou muito de ilha para ilha, e o frio matou só quatro em cada mil dos que morreram. O calor matou oito vezes mais |
 | As árvores perfumam-se porque alguém responde? | Não sei. O perfume subiu pouco e o mesmo nos dois braços, e nada mostra que os bichos sigam o cheiro. Duas em cada três árvores novas vieram do vento, que não cheira nada |
 | Se todos começarem com o mesmo corpo, há no fim tantos modos de vida? | Há mais, por pouco: 4,5 em vez de 3,9 nos anos 16 a 25. A diferença passa o critério à justa, e não sei porquê. Demoram é mais a aparecer |
+| Se a vida começar em quatro sítios, acaba numa só família? | Não sei. Ao fim de 40 anos restavam em média duas das quatro linhas, e só uma em três mundos de dez. Com o mesmo começo e outra sorte, ganhou a mesma família em duas sementes de cinco. É só uma descrição |
 | Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso? | É a seleção, com folga: nos anos 16 a 25 o gene das patas vai em 0,80, e em 0,18 nas ilhas onde não servem para nada. Primeiro saem de rastos, e só depois inventam as patas |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
