@@ -11,6 +11,7 @@ import { Hunts } from './hunts';
 import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
 import { live, state, type Critter, type Frame, type Hello } from './net';
+import { Bubbles, drawShoal } from './shoals';
 import { spentOnMap } from './stamina';
 import { drawSting, drawSwarm, Hives } from './swarms';
 import { BUNCH } from './taste';
@@ -35,7 +36,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'attack' | 'night' | 'neck' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'attack' | 'night' | 'neck' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -62,6 +63,7 @@ export class IslandMap {
   private hives = new Hives();
   private glances = new Glances();
   private hunts = new Hunts();
+  private schools = new Hives(); private bubbles = new Bubbles();
   private rivers = new Rivers();
   private meadow = new Meadow();
   private hello: Hello;
@@ -249,6 +251,9 @@ export class IslandMap {
     if (!this.film) this.night.under(g, now, cur.tick);
     if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 
+    if (hello.deep && !this.film) {
+      const t = this.still ? 0 : now / 1000; for (const s of live.shoals) { const p = this.schools.place(live.shoals, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); }
+    }
     // Comida. A que está na copa desenha-se no fim, por cima das folhas.
     const high: number[] = [];
     for (let i = 0; i < cur.nf; i++) {
@@ -269,7 +274,8 @@ export class IslandMap {
       }
       g.save(); g.translate(p.x, p.y);
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
-      g.rotate(p.a); g.globalAlpha = dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
+      if (c.under) g.scale(0.8, 0.8);
+      g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
       drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if (hello.grass && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
@@ -280,7 +286,9 @@ export class IslandMap {
       g.restore();
       if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
     };
-    for (const c of cur.critters.values()) if (!c.aloft) critter(c);
+    if (hello.deep) for (const c of cur.critters.values()) if (c.under) critter(c);
+    for (const c of cur.critters.values()) if (!c.aloft && !c.under) critter(c);
+    if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto
     g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;

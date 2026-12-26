@@ -35,4 +35,7 @@ export const EXTRA: readonly Extra[] = [
   // Alguém da minha cor está a morder outro bicho, que não eu.
   { name: 'caçada: perto', on: (w) => !!w.company, feel: (w) => w.call[0] },
   { name: 'caçada: lado', on: (w) => !!w.company, feel: (w) => w.call[1] },
+  // O cardume com comida a que se chega, mais próximo, para qualquer lado: no mar sente-se à volta, e não só à frente.
+  { name: 'cardume: perto', on: (w) => !!w.depths, feel: (w) => w.glint[0] },
+  { name: 'cardume: lado', on: (w) => !!w.depths, feel: (w) => w.glint[1] },
 ];

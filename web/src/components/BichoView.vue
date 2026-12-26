@@ -8,6 +8,7 @@ import { sees } from '../eyes';
 import { courts, said } from '../glances';
 import { feeds } from '../grass';
 import { helped } from '../hunts';
+import { plunges } from '../shoals';
 import { reaches } from '../leaves';
 import { spent } from '../stamina';
 import { FAMILIES, familyColor, heard } from '../swarms';
@@ -18,7 +19,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck }; });
 /** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
 const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
@@ -35,7 +36,8 @@ const doing = computed(() => {
   w.push(b.flight?.aloft ? 'voa' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (b.water?.drinking && b.water.left < 0.99) w.push('bebe');
-  if (b.grass?.eating) w.push('pasta'); if (b.leaves?.eating) w.push('come folhas');
+  if (b.grass?.eating) w.push('pasta');
+  if (b.depths?.under) w.push('mergulha'); if (b.leaves?.eating) w.push('come folhas');
   if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
@@ -80,6 +82,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div><dt>Energia</dt><dd><i :style="{ width: pct(bicho.energy) }" /></dd></div><div><dt>Saúde</dt><dd><i :style="{ width: pct(Math.max(0, bicho.health)) }" /></dd></div>
         <div v-if="bicho.breath"><dt>Fôlego</dt><dd><i :style="{ width: pct(bicho.breath.left) }" /></dd></div>
         <div v-if="bicho.water"><dt>Água</dt><dd><i :style="{ width: pct(bicho.water.left) }" /></dd></div>
+        <div v-if="bicho.depths && bicho.depths.dive >= 0.005"><dt>Ar</dt><dd><i :style="{ width: pct(bicho.depths.air) }" /></dd></div>
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}{{ helped(bicho.kills, bicho.company?.shared) }}.</p>
@@ -112,6 +115,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.water" class="facts">{{ water }}</p>
       <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
+      <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>
       <p v-if="bicho.leaves" class="facts">{{ reaches(bicho.leaves) }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>

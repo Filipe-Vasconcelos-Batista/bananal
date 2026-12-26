@@ -107,9 +107,45 @@ O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com
 | Peso, sede e insetos | 150 | 5,6 | 15 |
 | Quase tudo junto | 72 | 4,2 | 22 |
 
-O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Não se pode concluir que seja das regras: um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
+O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Mas um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
+
+**Não é só por terem mais bichos.** Para o ver, sorteei em cada mundo 200 bichos, quatrocentas vezes, e contei os modos de vida só entre esses. Fica toda a gente com o mesmo tamanho:
+
+| Mundo | Idade | Modos de vida em 200 bichos |
+|---|---|---|
+| Peso, terra que muda, sede e crias nunca iguais | 91 anos | **6,0** |
+| Peso, erva, três maneiras de morder e escolha de par | 33 | **5,9** |
+| Peso, insetos e três maneiras de morder | 120 | **5,1** |
+| Peso, erva, insetos, três maneiras de morder e caça em companhia | 21 | **5,0** |
+| Peso, sede e insetos | 176 | **4,9** |
+| Quase tudo junto | 98 | 4,4 |
+| Chuva, peso e asas | 441 | 4,3 |
+| Clima e chuva | 346 | 3,6 |
+| Clima, peso e fruta que engana | 164 | 3,0 |
+| Clima e árvores com ADN | 421 | 2,0 |
+| Cinco ilhas sozinhas | 251 a 1227 | 2,0 a 3,0 |
+
+Os quatro primeiros mundos grandes, com poucas regras, têm tantos modos de vida como as ilhas sozinhas, ou pouco mais, à exceção do das asas. Por isso não chega ser grande. Também não é só serem novos: o das asas e o do clima têm quase a mesma idade, e o da fruta que engana é mais novo do que o dos rios. O que parece contar é haver mais do que fazer na vida.
+
+É uma fotografia e não uma experiência. Há um mundo de cada, as regras vêm às molhadas, e não sei qual delas pesa mais. Mas encaixa na suspeita da secção seguinte: a estas ilhas faltavam lugares.
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
+
+## As espécies de um mundo são parentes?
+
+**Sim, quase todas. Muitas vezes descendem todas de um só bicho.** Quem nasce sem pais funda sempre uma espécie sua, e uma cria só pode ficar na espécie da mãe, numa vizinha dela ou numa nova. Por isso dá para subir de mãe em mãe, desde cada espécie viva até ao princípio. É a leitura dos arquivos na madrugada de 26 de dezembro, e não uma experiência:
+
+| Mundo | Ano | Espécies vivas | Bichos de que descendem | Espécies na linha de cada uma, em média |
+|---|---|---|---|---|
+| Quase tudo junto | 108 | 33 | **1** | 39 |
+| Peso, sede e insetos | 189 | 14 | **1** | 28 |
+| Peso, insetos e três maneiras de morder | 130 | 12 | **1** | 29 |
+| Peso, terra que muda, sede e crias nunca iguais | 105 | 29 | 2 | 61 |
+| Chuva, peso e asas | 461 | 10 | 2 | 88 |
+| Peso, erva, três maneiras de morder e escolha de par | 45 | 38 | 3 | 12 |
+| Peso, erva, insetos, três maneiras de morder e caça em companhia | 29 | 41 | 3 | 9 |
+
+Todos os antepassados são do primeiro ano, quando centenas de bichos ao acaso tentaram a sorte. Os mundos mais velhos têm menos famílias do que os mais novos, como se espera: uma linha que acaba não volta. No mundo com quase tudo, as 33 espécies vivas vêm todas de um *Orovagus paciens* do primeiro ano. Só se contam as espécies que chegaram a ter nome, e só a linha das mães: com os pais, o parentesco é ainda maior.
 
 ## É a mutação que falta aos mundos velhos?
 
@@ -1076,6 +1112,44 @@ A diferença é de +1,1 pontos (erro-padrão 0,6), a **2,0 erros-padrão**, e o 
 
 O que isto **não** mostra: que os bichos não repartam o dia. Com cinco ilhas só se veria uma diferença de um ponto e meio ou mais. Também não separa os olhos, o brilho e o descanso, que vieram juntos, nem diz se o brilho passou a querer dizer alguma coisa.
 
+## O fundo do mar dá mais maneiras de viver?
+
+**Não sei.** Perto de um terço do mapa é mar fundo e não tinha nada para comer. Pus lá cardumes, e um gene que começa a 0 e deixa mergulhar até aos que andam em baixo. As regras, o [critério](experiencias/2026-12-26-fundo.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1161 a 1165), 25 anos cada. O controlo é a mesma ilha com o mar fundo vazio e, em troca, algas a mais no mar baixo: as que chegam para tirarem delas a mesma energia.
+
+Modos de vida com pelo menos doze bichos, em média dos anos 16 a 25:
+
+| Semente | Fundo | Algas | Diferença |
+|---|---|---|---|
+| 1161 | 2,40 | 4,27 | −1,87 |
+| 1162 | 3,82 | 3,77 | +0,05 |
+| 1163 | 4,35 | 3,59 | +0,76 |
+| 1164 | 2,07 | 3,61 | −1,54 |
+| 1165 | 4,19 | 3,37 | +0,81 |
+| Média (erro-padrão) | 3,36 | 3,72 | **−0,36 (0,57)** |
+
+São 0,63 erros-padrão, e o limite é 2,78. Era o que eu previa.
+
+**O lugar encheu-se.** Previ que viria do fundo pelo menos 3% da energia em todas as ilhas, e veio de 7,5% a 12,3%, em média 10,1%. Vivem sobretudo dele 16% dos bichos. Na erva, em quatro ilhas de cinco quase ninguém pastou. O resto é só descrição, nas mesmas ilhas e nos mesmos anos:
+
+| | Fundo | Algas | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gene do mergulho, entre todos | 0,27 | 0,07 | +0,20 (0,03) |
+| Gene do mergulho, entre quem nada bem | 0,32 | 0,07 | +0,25 (0,07) |
+| Nadam bem | 60,9% | 52,8% | +8,1 pontos (14,6) |
+| Caçadores (dieta acima de 0,45) | 59,1% | 29,7% | +29,4 pontos (14,5) |
+| Tamanho (gene, de 0 a 1) | 0,64 | 0,34 | +0,30 (0,17) |
+| Habitantes | 287 | 299 | −12 (42) |
+| Espécies com nome | 7,5 | 8,7 | −1,3 (3,0) |
+| Mortes por dentada, por ano | 1740 | 1548 | +192 (353) |
+
+- **Mergulham, mas a meio gás.** O gene ficou longe do máximo em todas as ilhas: de 0,14 a 0,48 entre todos. Nada aqui diz porquê.
+- **Os cardumes andam quase sempre comidos.** À superfície havia em média 26 de energia em 120, e em baixo 106 em 240.
+- **Com cardumes havia mais corpos de caçador**, mas a diferença não se distingue do acaso, e não era a pergunta. A dieta não conta para comer dos cardumes, e conta para as algas: pode ser só isso.
+
+**O que correu mal.** A afinação era para ser uma volta e foram três, e a primeira corrente empurrava os cardumes todos para os cantos do mapa. Na página, onde comiam muito não se via cardume nenhum: agora veem-se sempre uns riscos.
+
+O que isto **não** mostra: que o fundo não faça diferença. Com ilhas tão diferentes entre si, só uma diferença de 1,6 modos de vida passava o limite. E a medida não distingue quem mergulha de quem só nada, se o corpo for igual, e é aí que uma maneira nova de viver podia estar escondida.
+
 ## As árvores crescem porque as comem?
 
 **Não sei.** Dei folhas às bananeiras: comida pobre, que volta a crescer devagar, e que a árvore precisa para dar fruta. Dei-lhes também uma altura, que passa da mãe para a filha e custa fruta, e aos bichos um pescoço, que começa a 0 e custa energia e dentadas piores. Se as árvores crescem para fugir às bocas, têm de ficar mais altas onde perder as folhas lhes custa. As regras, o [critério](experiencias/2026-12-26-folhas.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1181 a 1185), 25 anos cada. No controlo as folhas alimentam o mesmo e acabam da mesma maneira, mas uma árvore despida dá a mesma fruta.
@@ -1116,6 +1190,8 @@ O que isto **não** mostra: que as árvores não respondam. Com cinco ilhas só 
 ## Repetir
 
 ```sh
+node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
+MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
@@ -1161,6 +1237,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/together.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/owls.ts evolui 1141 25 noite > ilhas/1141-noite.json # semente, anos; «neutro» é o controlo
 ./dev.sh server node src/owls.ts junta ilhas     # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/abyss.ts 1161 25 fundo > ilhas/1161-fundo.json # semente, anos; «sem» é a ilha de sempre
+./dev.sh server node src/abyss.ts 1161 25 algas ilhas/1161-fundo.json > ilhas/1161-algas.json # o controlo, com a mesma energia em algas: precisa do ficheiro anterior
+./dev.sh server node src/abyss.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/giraffes.ts evolui 1181 25 folhas > ilhas/1181-folhas.json # semente, anos; «graca» é o controlo, em que a árvore não paga, e «sem» a ilha sem folhas
 ./dev.sh server node src/giraffes.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma

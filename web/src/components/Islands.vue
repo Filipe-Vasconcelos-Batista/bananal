@@ -11,6 +11,7 @@ const RULES: [string, [string, string][]][] = [
     ['chuva', 'Um norte chuvoso e um sul seco'],
     ['mar', 'Um mar que sobe e desce'],
     ['sede', 'Rios e lagos, e sede'],
+    ['fundo', 'Cardumes no mar fundo, e bichos que mergulham'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
   ]],
   ['As plantas', [
