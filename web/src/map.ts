@@ -1,6 +1,7 @@
 import { attackColor } from './attacks';
+import { drawHole, drawPeek, peepers } from './burrows';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
-import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
+import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
 import { drawGleam } from './eyes';
 import { Glances } from './glances';
@@ -35,7 +36,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'attack' | 'night' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -245,6 +246,7 @@ export class IslandMap {
     if (hello.deep && !this.film) {
       const t = this.still ? 0 : now / 1000; for (const s of live.shoals) { const p = this.schools.place(live.shoals, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); }
     }
+    if (hello.burrows && !this.film) for (const h of live.holes) { if (!seen(h.x, h.y)) continue; g.save(); g.translate(h.x, h.y); drawHole(g, h, this.zoom); g.restore(); }
     // Comida. A que está na copa desenha-se no fim, por cima das folhas.
     const high: number[] = [];
     for (let i = 0; i < cur.nf; i++) {
@@ -277,7 +279,12 @@ export class IslandMap {
       if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
     };
     if (hello.deep) for (const c of cur.critters.values()) if (c.under) critter(c);
-    for (const c of cur.critters.values()) if (!c.aloft && !c.under) critter(c);
+    for (const c of cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c);
+    // De quem está numa toca só se vê o focinho.
+    if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
+      if (!seen(x, y)) continue; g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
+      const big = Math.max(1, 0.75 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
+    }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto
@@ -304,7 +311,7 @@ export class IslandMap {
     if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
-    if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z); }
+    if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z); }
     if (!this.film) this.fx.top(g);
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import { drawCritter, drawFood } from '../draw';
+import { bodyColor, drawCritter, drawFood } from '../draw';
 import { drawSign } from '../glances';
 import { drawHunt } from '../hunts';
 import { state, type Look } from '../net';
+import { drawHole, drawPeek } from '../burrows';
 import { drawShoal } from '../shoals';
 const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>();
 const food = (kind: number, ripe = 1) => (g: CanvasRenderingContext2D) => { g.scale(2, 2); drawFood(g, kind, 0, kind === 1 ? 0 : 1, ripe); };
@@ -20,6 +21,7 @@ const SIGNS = computed<Sign[]>(() => [
   ...(state.hello?.company ? [['Mordido por vários', 'Uma marca por cada um dos que o mordem.', (g) => { g.scale(0.75, 0.75); body({ hue: 0.3 })(g); drawHunt(g, { r: 12, n: 3 }, 1.2, 1, [2.6, 0.2]); }, '#86bb58']] as Sign[] : []),
   ...(state.hello?.nights ? [['Olhos grandes, cor de âmbar', 'Vê melhor de noite, e pior de dia.', body({ night: 1, hue: 0.6 }), '#86bb58']] as Sign[] : []),
   ...(state.hello?.deep ? [['Cardume', 'Riscos claros à superfície, escuros em baixo.', (g) => { g.scale(0.5, 0.5); drawShoal(g, { id: 3, x: 0, y: 0, top: 1, low: 1 }, 1, 1); g.globalAlpha = 1; }, '#1576a6'], ['Com barbatanas', 'Mergulha. Quanto maiores, mais tempo.', body({ aqua: 0.9, hue: 0.62, dive: 0.7 }), '#1576a6']] as Sign[] : []),
+  ...(state.hello?.burrows ? [['Toca', 'Só se veem os olhos e o focinho de quem lá está.', (g) => { g.save(); g.scale(1.25, 1.25); drawHole(g, { id: 2, x: 0, y: 0, n: 1 }, 1); drawPeek(g, 9, bodyColor(0.08)); g.restore(); }, '#86bb58'], ['Com mãos em pá', 'Escava. Quanto maiores as garras, melhor.', body({ dig: 0.8, hue: 0.75 }), '#86bb58']] as Sign[] : []),
 ]);
 const paint = (el: unknown, i: number) => { const c = el as HTMLCanvasElement | null; if (!c || c.width === 112) return; c.width = 112; c.height = 88; const g = c.getContext('2d')!, s = SIGNS.value[i]!; g.scale(2, 2); g.fillStyle = s[3]; g.fillRect(0, 0, 56, 44); g.translate(28, 22); s[2](g); };
 onMounted(() => box.value!.showModal());
@@ -48,6 +50,7 @@ onMounted(() => box.value!.showModal());
     <p v-if="state.hello?.company">Nesta ilha cada bicho nota quando alguém da sua cor, à vista, anda a morder outro: sente se está perto e para que lado. Quem mordeu um bicho nos seus últimos dois segundos tem cinco segundos para comer a carne antes dos outros, e depois é de quem a apanhar. Não há bandos nem chefes, e ninguém ganha nada só por serem dois. Quando vários mordem a mesma presa, e ela já perdeu metade da saúde, aparece um círculo tracejado à sua volta, com uma marca por cada um. Mostram-se só alguns, e nenhum acima de 4×.</p>
     <p v-if="state.hello?.nights">Nesta ilha há olhos de noite. As crias podem nascer a ver melhor no escuro, e em troca veem pior ao sol: ao fim de um dia vai dar ao mesmo. A pupila cresce, o olho fica cor de âmbar e de noite reluz no mapa. Quem está parado enquanto vê mal descansa, e gasta menos. Quem brilha alumia um pouco à sua volta, mas de noite vê-se até ao dobro da distância, e tanto o vê uma presa como um caçador.</p>
     <p v-if="state.hello?.deep">Nesta ilha há comida no mar fundo: cardumes que a corrente leva devagar, e que voltam a crescer onde os comeram. São poucos, e é preciso dar com eles. Quem nada bem apanha os que andam à superfície. Os de baixo são só para quem mergulha: leva algum ar consigo, e quando se acaba tem de vir à tona. No mapa, quem está em baixo vê-se mais pequeno e mais escuro, e deixa umas bolhas quando sobe. Em baixo só lhe morde quem também mergulhou. Um corpo feito para mergulhar gasta um pouco mais e anda pior em terra.</p>
+    <p v-if="state.hello?.burrows">Nesta ilha há raízes debaixo da terra, e em troca as bananeiras dão um pouco menos de fruta. Só as come quem nasce com garras para escavar, que tornam o corpo mais lento em terra. Escava quem as tem e está parado de boca fechada. Onde se cava muito fica uma toca, que não é de ninguém. Nela cabem até quatro, e só dos pequenos: entra quem ficar parado em cima. Lá dentro os grandes não o veem nem lhe mordem, e um inverno rigoroso não custa mais. Em troca vê-se pouco cá para fora e não se come fruta. Um caçador pequeno também lá cabe. Uma cria que nasce numa toca começa lá dentro, e uma toca vazia durante dois dias desaba.</p>
     <p v-if="state.hello?.tipos">A mancha por baixo da copa é o clima de que a árvore gosta: azul para o frio, vermelho para o calor, nenhuma para o meio-termo. A flor na borda é a época em que dá mais fruta e lê-se como um relógio: em cima começa a primavera, à direita o verão, em baixo o outono e à esquerda o inverno. Nessa altura os cachos ficam maiores.</p>
     <p v-if="state.hello?.tide">Nesta ilha o mar sobe e desce, devagar: uma volta inteira demora {{ state.hello.tide.period }} anos. As bananeiras que ficam debaixo de água morrem.</p>
     <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>

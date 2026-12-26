@@ -38,4 +38,7 @@ export const EXTRA: readonly Extra[] = [
   // O cardume com comida a que se chega, mais próximo, para qualquer lado: no mar sente-se à volta, e não só à frente.
   { name: 'cardume: perto', on: (w) => !!w.depths, feel: (w) => w.glint[0] },
   { name: 'cardume: lado', on: (w) => !!w.depths, feel: (w) => w.glint[1] },
+  // A toca mais próxima, para qualquer lado, caiba-se lá ou não: conhece-se o sítio, e não só o que se tem à frente.
+  { name: 'toca: perto', on: (w) => !!w.burrows, feel: (w) => w.mouth[0] },
+  { name: 'toca: lado', on: (w) => !!w.burrows, feel: (w) => w.mouth[1] },
 ];

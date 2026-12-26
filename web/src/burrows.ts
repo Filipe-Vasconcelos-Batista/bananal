@@ -1,0 +1,41 @@
+/** As tocas: como chegam, como se desenham, quem espreita lá de dentro, e o que a ficha diz de quem escava. */
+import { drawEyes } from './eyes';
+import type { Critter } from './net';
+
+/** Números por toca, na ordem em que o servidor os manda. */
+export const HOLE = 4;
+export interface Hole { id: number; x: number; y: number; /** quantos lá estão */ n: number }
+export function readHoles(v: readonly number[]): Hole[] {
+  const out: Hole[] = []; for (let i = 0; i + HOLE <= v.length; i += HOLE) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, n: v[i + 3]! }); return out;
+}
+/** Uma toca na origem: um montinho de terra remexida e a boca escura. Ao longe cresce um pouco, para não se perder. */
+export function drawHole(g: CanvasRenderingContext2D, h: Hole, zoom: number): void {
+  const k = Math.max(1, 0.75 / zoom); g.save(); g.scale(k, k); g.rotate(h.id * 2.4 % 1 - 0.5);
+  g.fillStyle = '#9a6b3f'; g.beginPath(); g.ellipse(0, 0, 15, 12, 0, 0, 7); for (let i = 0; i < 5; i++) { const a = h.id + i * 1.3, x = Math.cos(a) * 14, y = Math.sin(a) * 11.5; g.moveTo(x + 3, y); g.arc(x, y, 3, 0, 7); } g.fill();
+  g.fillStyle = '#c39560'; g.beginPath(); g.ellipse(-1, -1.5, 12.5, 9.5, 0, 0, 7); g.fill();
+  g.fillStyle = '#2a1a14'; g.beginPath(); g.ellipse(0, 0, 9.5, 7, 0, 0, 7); g.fill(); g.restore();
+}
+/** Lugares à boca da toca, para quatro caberem sem se taparem. */
+const SPOTS = [[0, 0], [-4, -2.5], [4, 2.5], [4, -3]] as const;
+/** Onde espreita cada um dos que estão em tocas: na mais próxima, cada um no seu lugar. */
+export function peepers(all: Iterable<Critter>, holes: readonly Hole[]): { c: Critter; x: number; y: number }[] {
+  const full = new Map<number, number>(), out: { c: Critter; x: number; y: number }[] = [];
+  for (const c of all) {
+    if (!c.denned) continue; let at: Hole | null = null, best = 30 * 30; for (const h of holes) { const d = (h.x - c.x) ** 2 + (h.y - c.y) ** 2; if (d < best) { best = d; at = h; } }
+    if (!at) { out.push({ c, x: c.x, y: c.y }); continue; } const n = full.get(at.id) ?? 0, [x, y] = SPOTS[n % SPOTS.length]!; full.set(at.id, n + 1); out.push({ c, x: at.x + x, y: at.y + y });
+  }
+  return out;
+}
+/** Só o focinho e os olhos de quem está lá dentro. */
+export function drawPeek(g: CanvasRenderingContext2D, r: number, colour: string, night = 0): void {
+  const k = Math.min(5, r * 0.75); g.fillStyle = colour; g.beginPath(); g.arc(k * 0.25, 0, k * 0.85, 0, 7); g.fill(); drawEyes(g, night, k);
+}
+
+export interface Digger { claws: number; inside: boolean; /** quantos mais lá estão */ others: number; digging: boolean; fits: boolean; /** parte do que comeu na vida que veio das raízes */ share: number | null }
+/** O que as garras lhe dão, de que vive e se cabe numa toca, em palavras. */
+export function burrows(o: Digger): string {
+  const claws = o.claws < 0.005 ? 'Não tem garras para escavar.' : o.claws < 0.15 ? 'As garras ainda mal servem para escavar.' : `As garras desenterram ${Math.round(o.claws * 100)}% do que podiam as maiores, e em terra tiram-lhe ${Math.round(o.claws * 30)}% da velocidade.`;
+  const food = o.share === null || o.claws < 0.005 && !o.share ? '' : o.share < 0.005 ? ' Do que já comeu, quase nada veio das raízes.' : ` Do que já comeu, ${Math.round(o.share * 100)}% da energia veio das raízes.`;
+  const home = o.inside ? ` Está numa toca${o.others > 0 ? ` com ${o.others === 1 ? 'mais um' : `mais ${o.others}`}` : ', sozinho'}: quem for grande não o vê nem lhe chega, mas ele também vê pouco cá para fora.` : o.fits ? ' É pequeno que chegue para entrar numa toca.' : ' É grande de mais para entrar numa toca.';
+  return claws + food + home;
+}

@@ -111,6 +111,18 @@ function drawFins(g: CanvasRenderingContext2D, dive: number, r: number, wide: nu
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(r * 0.42, s * y); g.quadraticCurveTo(r * 0.3, s * (y + n * 0.75), -n * 0.75, s * (y + n)); g.quadraticCurveTo(-n * 0.3, s * (y + n * 0.35), -r * 0.28, s * y); g.closePath(); g.fill(); g.stroke(); }
   g.restore();
 }
+/** Gene de escavar a partir do qual se veem as garras. */
+const SPADED = 0.06;
+/** As mãos de quem escava: uma pá de cada lado do focinho, virada para fora, com três unhas claras. Desenham-se antes do corpo, por cima das patas de sempre. */
+function drawSpades(g: CanvasRenderingContext2D, dig: number, r: number, wide: number, dark: string): void {
+  const n = r * (0.24 + 0.24 * dig), nail = r * (0.12 + 0.42 * dig); g.save(); g.lineJoin = 'round'; g.lineWidth *= 0.8;
+  for (const s of [-1, 1]) {
+    g.save(); g.translate(r * 0.5, s * r * wide * 0.88); g.rotate(s * 0.75);
+    g.fillStyle = '#fffdf5'; for (const y of [-0.62, 0, 0.62]) { g.beginPath(); g.moveTo(n * 0.5, (y - 0.3) * n); g.lineTo(n + nail, y * n * 1.25); g.lineTo(n * 0.5, (y + 0.3) * n); g.closePath(); g.fill(); g.stroke(); }
+    g.fillStyle = dark; g.beginPath(); g.ellipse(0, 0, n * 1.15, n, 0, 0, 7); g.fill(); g.stroke(); g.restore();
+  }
+  g.restore();
+}
 /** Sombra no chão de quem está no ar, afastada do corpo tanto quanto ele está alto. */
 export function drawShadow(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, wing: number): void {
   g.save(); g.translate(x + r * 0.9, y + r * 1.5); g.rotate(a); g.fillStyle = 'rgba(16,33,63,.28)';
@@ -147,6 +159,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
       g.beginPath(); g.ellipse(r * p + Math.sin(wag * 1.4 + p * 4 + s) * r * 0.16, s * r * 0.86, r * 0.24, r * 0.17, 0, 0, 7); g.fill();
     }
   }
+  if ((c.dig ?? 0) > SPADED) { drawSpades(g, c.dig!, r, wide, dark); g.fillStyle = dark; }
   // Focinho dos carnívoros
   if (c.diet > 0.4) {
     g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();

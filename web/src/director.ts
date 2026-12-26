@@ -81,6 +81,8 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'dentes', ok: ({ b }) => (b.armour?.teeth ?? 0) > 0.3, say: [() => 'Tem dentes que desfazem parte de uma carapaça.', () => 'Os dentes servem-lhe para furar carapaças. Para a fruta, só atrapalham.'] },
   { key: 'sede', ok: (c) => slow(c) && !!c.b.water && c.b.water.left < (c.held ? 0.35 : 0.2), say: [({ b }) => `Tem sede: só lhe resta ${pct(b.water!.left)} da água.`, () => 'Precisa de água doce, e a do mar não lhe serve.'] },
   { key: 'fundo', ok: (c) => slow(c) && !!c.b.depths?.under, say: [() => 'Mergulhou.', () => 'Está debaixo de água. Há de vir à tona respirar.'] },
+  { key: 'toca', ok: (c) => slow(c) && !!c.b.burrow?.inside, say: [() => 'Está dentro de uma toca. Só se lhe veem os olhos.', ({ b }) => b.burrow!.others > 0 ? 'Não está sozinho nesta toca.' : 'Tem a toca só para si.'] },
+  { key: 'raízes', ok: ({ b }) => (b.burrow?.share ?? 0) > 0.5, say: [({ b }) => `Vive sobretudo de raízes: ${pct(b.burrow!.share!)} do que já comeu.`, () => 'Mais de metade do que comeu até hoje estava debaixo da terra.'] },
   { key: 'pasto', ok: ({ b }) => (b.grass?.share ?? 0) > 0.5, say: [({ b }) => `Vive sobretudo de erva: ${pct(b.grass!.share!)} do que já comeu.`, () => 'Mais de metade do que comeu até hoje foi erva.'] },
   { key: 'ataque', ok: ({ b }) => !!b.attacks && b.genes[4]! > 0.45 && mainOf(b.attacks.mouth) > 0, say: [({ b }) => mainOf(b.attacks!.mouth) === 2 ? 'Caça com veneno: morde e espera.' : 'Caça a apertar: prende a presa e não a larga.'] },
   { key: 'água', ok: (c) => slow(c) && !!c.me && !c.me.aloft && c.s.wet(c.me.x, c.me.y), say: [() => 'Está na água.', () => 'Está dentro de água.'] },
