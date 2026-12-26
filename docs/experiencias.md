@@ -1956,6 +1956,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/bluff.ts 1711 25 vista > ilhas/1711-vista.json # semente, anos; «invisivel» é o controlo, em que a juba custa o mesmo e ninguém a vê, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/ambushers.ts 1721 15 morde > ilhas/1721-morde.json # semente, anos; «inofensiva» é o controlo, em que de dentro da toca se morde sem magoar, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/savours.ts 1751 25 sabores > ilhas/1751-sabores.json # semente, anos; «trocados» é o controlo, em que cada fruta vale como se tivesse o sabor de outra árvore, «sem» a ilha sem a regra, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
@@ -2000,3 +2001,9 @@ Nos dois braços os primeiros nasceram já com meia juba, para haver o que ver. 
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-emboscada.md) estão à parte. Em cinco ilhas por braço (sementes 1721 a 1725), 15 anos cada, com os primeiros cinco iguais nos dois, quem estava numa toca passou 39% do tempo de boca aberta onde a dentada de lá fazia mal, e 31% onde não fazia. A diferença foi de 0,076, com um erro-padrão de 0,035, e são 2,15 erros-padrão quando o limite era 2,78.
 
 Quem andava cá fora também abriu mais a boca, e até mais. Por isso, mesmo que haja efeito, pode ser só morderem mais em todo o lado, e não esperarem escondidos.
+
+## Com sabores, árvores e bichos dividem-se em grupos que combinam?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-sabores.md) estão à parte. Em cinco ilhas por braço (sementes 1751 a 1755), 25 anos cada, mediu-se quanto o sabor da fruta comida corresponde ao paladar de quem a come, para lá do que daria trocar as frutas do dia entre os bichos: 0 é nada, 1 é o máximo. Deu 0,129 com a regra e −0,010 onde cada fruta valia como se tivesse o sabor de outra árvore. A diferença foi de 0,139, com um erro-padrão de 0,068, e são 2,04 erros-padrão quando o limite era 2,78.
+
+Em quatro ilhas foi para cima, mas entre 0,044 e 0,388, e numa ficou no zero. Em duas a crónica viu duas espécies a comerem cada uma a sua fruta. A regra não deu nem tirou comida: a fruta rendeu 1,0003 vezes o que renderia sem ela.

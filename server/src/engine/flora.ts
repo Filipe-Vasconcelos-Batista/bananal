@@ -15,15 +15,18 @@ import type { Rng } from './rng.ts';
  *
  * E as que nascem com a regra do cheiro (ver perfume.ts) têm mais um, no fim, que começa a zero em todas:
  * - perfume: até onde cheira a fruta madura. Paga-se em fruta.
+ *
+ * As que nascem com a regra dos sabores (ver flavours.ts) têm ainda outro, a seguir ao lugar do perfume, haja-o ou não:
+ * - sabor: a que sabe a fruta. Dá a volta, como a cor. Não se paga: um sabor não é melhor do que outro.
  */
-export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume'] as const;
-export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6 } as const;
+export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor'] as const;
+export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7 } as const;
 /** A versão pertence à ilha e guarda-se com ela: diz quantos genes tem cada árvore e cada fruto. */
 export type FloraVersion = 1 | 2;
 /** Genes da primeira versão. */
 export const NF = 4;
 export const genesOf = (version: FloraVersion): number => version === 2 ? 6 : NF;
-const ROUND = new Set<number>([F.hue, F.epoch]);
+const ROUND = new Set<number>([F.hue, F.epoch, F.flavour]);
 export type Flora = readonly number[];
 /** Genes de uma árvore de antes de haver ADN. */
 export const MEAN: Flora = [0.5, 0.5, 0.5, 0.5];
@@ -52,9 +55,10 @@ export const STEP = 0.08, HUE_STEP = 0.03;
 /** Três casas chegam, e o que se guarda fica pequeno. */
 const neat = (v: number): number => Math.round(v * 1000) / 1000;
 export const wildFlora = (rng: Rng, genes = NF): Flora => Array.from({ length: genes }, (_, i) => ROUND.has(i) ? neat(rng.next()) % 1 : neat(rng.next()));
-/** Cada gene muda metade das vezes: as árvores têm poucas gerações para se adaptarem. */
-export function mutateFlora(g: Flora, rng: Rng): Flora {
+/** Cada gene muda metade das vezes: as árvores têm poucas gerações para se adaptarem. O gene `asleep` só guarda lugar, e fica como está. */
+export function mutateFlora(g: Flora, rng: Rng, asleep = -1): Flora {
   return g.map((v, i) => {
+    if (i === asleep) return v;
     if (!rng.chance(0.5)) return v;
     const n = v + rng.gauss() * (ROUND.has(i) ? HUE_STEP : STEP);
     return ROUND.has(i) ? neat(n - Math.floor(n)) % 1 : neat(Math.max(0, Math.min(1, n)));
