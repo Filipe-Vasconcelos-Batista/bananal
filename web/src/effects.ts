@@ -252,10 +252,12 @@ export class Effects {
     this.rain += (want.rain - this.rain) * ease; this.snow += (want.snow - this.snow) * ease;
     // As gotas ficam presas à ilha quando o mapa se arrasta.
     const c = this.camera; c.ox += (v.x - c.x) * v.zoom; c.oy += (v.y - c.y) * v.zoom; c.x = v.x; c.y = v.y;
-    if (this.rain < 0.03 && this.snow < 0.03) return;
+    const wind = this.still ? undefined : state.status?.wind;
+    if (this.rain < 0.03 && this.snow < 0.03 && !wind) return;
     const d = v.dpr, w = g.canvas.width / d + 40, h = g.canvas.height / d + 40, area = w * h, t = this.still ? 0 : v.now / 1000;
     const px = (i: number, vx: number) => mod(hash(i * 2) * w + vx * t - c.ox, w) - 20, py = (i: number, vy: number) => mod(hash(i * 2 + 1) * h + vy * t - c.oy, h) - 20;
     g.save(); g.setTransform(d, 0, 0, d, 0, 0); g.lineCap = 'round';
+    if (wind) this.drawWind(g, wind, area, w, h, v.now / 1000);
     if (this.rain >= 0.03) {
       g.fillStyle = INK; g.globalAlpha = 0.13 * this.rain; g.fillRect(0, 0, w, h);
       g.strokeStyle = '#e4f3f8'; g.globalAlpha = 0.6; g.lineWidth = 1.4; g.beginPath();
@@ -284,6 +286,17 @@ export class Effects {
       }
     }
     g.restore();
+  }
+
+  /** Riscos compridos e claros que correm com o vento, cada um a aparecer e a sumir-se. Onde sopra mais há mais e correm mais. */
+  private drawWind(g: CanvasRenderingContext2D, [angle, force]: [number, number], area: number, w: number, h: number, t: number): void {
+    const c = this.camera, cos = Math.cos(angle), sin = Math.sin(angle); g.strokeStyle = '#ffffff'; g.lineWidth = 1.3;
+    for (let i = Math.min(60, Math.floor(area / 26000 * force)); i > 0; i--) {
+      const u = t * (0.16 + 0.1 * hash(i + 40)) + hash(i + 80), n = Math.floor(u), k = u - n, run = (120 + 160 * force) * (k - 0.5), l = (26 + 34 * hash(i + 120)) * (0.5 + force);
+      const x = mod(hash(i * 2 + n * 977) * w - c.ox, w) - 20 + cos * run, y = mod(hash(i * 2 + 1 + n * 977) * h - c.oy, h) - 20 + sin * run, bow = 5 * Math.sin(i + t);
+      g.globalAlpha = 0.34 * Math.sin(Math.PI * k); g.beginPath(); g.moveTo(x - cos * l, y - sin * l); g.quadraticCurveTo(x - sin * bow, y + cos * bow, x + cos * l, y + sin * l); g.stroke();
+    }
+    g.globalAlpha = 1;
   }
 
   // ---------- rebentação ----------

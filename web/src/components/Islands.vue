@@ -23,6 +23,7 @@ const RULES: [string, [string, string][]][] = [
     ['erva', 'Erva, que só sustenta quem é grande'],
     ['folhas', 'Folhas que se comem, pescoços e árvores altas (com ADN)'],
     ['barriga', 'As sementes viajam na barriga de quem come a fruta'],
+    ['vento', 'O vento, que leva sementes e traz cheiros de longe'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
   ]],
   ['Os corpos', [
