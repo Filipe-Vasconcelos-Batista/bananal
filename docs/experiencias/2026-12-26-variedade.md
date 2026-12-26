@@ -26,3 +26,14 @@ Sim, mas com menos habitantes: um cérebro trocado sabe comer pior.
 ## Afinação
 
 Nenhuma. Uma corrida de um ano, réplica 98 na natal-2026, só para ver se o programa funciona.
+
+## Segunda volta: dura, e serve para alguma coisa?
+
+Escrito às 02:41 do mesmo dia, depois de ver a primeira resposta (sim: 8,8 espécies contra 3,7, a 8,9 erros-padrão) e antes de correr isto.
+
+As mesmas cinco ilhas e os mesmos dois braços, com outra sorte (réplica 2) e 100 anos em vez de 25. Contam os anos 76 a 100, com o mesmo limite de 2,78 erros-padrão em cada pergunta:
+
+1. **Dura?** As espécies com nome e vivas, como antes.
+2. **Vivem de maneiras diferentes?** Reparto os bichos por dieta (até 0,35, até 0,6 e acima), por nadarem ou não (acima de 0,6) e por tamanho (em três partes iguais). São 18 modos de vida possíveis. Conto os que têm pelo menos doze bichos, seja qual for a espécie. Assim, uma espécie só com outro nome não conta.
+
+**Previsão:** dura. Quanto aos modos de vida, também sim, mas com uma diferença bem menor do que nas espécies.
