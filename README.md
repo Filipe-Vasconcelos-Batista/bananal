@@ -43,6 +43,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | | Enxames de insetos que polinizam, limpam e picam |
 | | Erva que só sustenta quem é grande |
 | | Folhas que se comem, pescoços e árvores altas |
+| | Sementes que viajam na barriga de quem come a fruta |
 | | Raízes debaixo da terra, e tocas onde os pequenos se escondem |
 | **Os corpos** | Bichos que se cansam a correr |
 | | Crias que nunca saem iguais a quem as gerou |
