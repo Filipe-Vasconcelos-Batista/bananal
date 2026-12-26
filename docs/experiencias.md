@@ -1782,6 +1782,31 @@ O que se vê nos números, e que não estava na pergunta:
 - **O caso ficou raro.** Nos anos 16 a 25, só 3,6% dos que tinham fome cheiravam comida sem a ver, com a regra. Fui medir outra vez as três ilhas do primeiro passo, já depois de saber o resultado: nos anos 16 a 20 são 7%, 9% e 4%. O nariz continua a acertar (73% a 83%), mas já quase todos têm comida à vista. A meta dos 10% só se cumpre numa ilha nova.
 - **Duas em cada três árvores novas vieram do vento.** Em dez anos nasceram 241 de sementes leves e 109 de fruta comida. A quem deita as sementes ao vento, o perfume não serve de nada.
 
+## Quando as faixas de calor se mexem, os bichos vão atrás?
+
+**Não sei, e se vão, é pouco.** Num mundo com equador faz calor a meio do mapa e frio nas pontas, e com as eras as faixas andam para as pontas e voltam, em 20 anos. O [critério](experiencias/2026-12-26-equador.md) e a previsão, que era «sim, mas quase nada», ficaram escritos antes de validar. Foram cinco ilhas por caso (sementes 1641 a 1645), 40 anos cada. No controlo há as mesmas eras e em média o mesmo calor em terra, mas ele vai de oeste para leste, como sempre.
+
+A medida é o declive: quanto muda a distância média dos bichos ao equador por cada passo que a faixa amena dá, dos anos 6 a 40. Segui-la por inteiro é 1, não lhe ligar é 0:
+
+| Semente | Com equador | No controlo | Diferença |
+|---|---|---|---|
+| 1641 | 0,047 | −0,019 | 0,066 |
+| 1642 | 0,062 | −0,044 | 0,106 |
+| 1643 | 0,053 | −0,073 | 0,126 |
+| 1644 | −0,034 | 0,000 | −0,034 |
+| 1645 | −0,020 | −0,029 | 0,009 |
+| **Média (erro-padrão)** | 0,022 | −0,033 | **+0,055 (0,030)** |
+
+São 1,83 erros-padrão, e o limite era 2,78. A previsão acertou perto do tamanho, 0,04, e falhou na resposta: as três ilhas da afinação foram muito parecidas umas com as outras, e estas não. Mesmo tomada à letra, a diferença é um vigésimo do caminho que a faixa faz.
+
+O resto é só descrição:
+
+- **Quase nenhuma família mudou de sítio de um auge ao seguinte.** Nas cinco ilhas com equador contaram-se quatro mudanças grandes de mais para serem acaso, em três ilhas, e nem todas para o lado da faixa. Só uma deu notícia no diário. No controlo não se contam, porque lá não há faixas.
+- Morreram de calor cerca de 8300 bichos por ilha com equador e 8100 no controlo, e de frio 660 e 470. De ilha para ilha varia muito mais do que isso.
+- Houve 236 habitantes com equador e 226 no controlo.
+
+**O que isto não mostra.** São ilhas sozinhas e pequenas, com o clima a dar a volta em 20 anos. Num mundo de várias ilhas, ou com uma volta mais lenta, pode ser diferente, e não experimentei.
+
 ## Repetir
 
 ```sh
@@ -1817,6 +1842,7 @@ MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já gua
 ./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
 ./dev.sh server node src/brake.ts ilha.db 2 100 presa # o corpo e o cérebro mudam sempre como se o gene valesse 0,5; compara-se com «igual»
 ./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
+./dev.sh server node src/belts.ts 1641 40 equador >> faixas.txt # semente, anos; «lado» é o controlo, com o calor de oeste para leste, e o ficheiro em vez da semente junta tudo
 ./dev.sh server node src/bulk.ts 911 30 peso   # semente, anos; «leve» é o controlo
 DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inverno 2 0.15 # cópia de um mundo guardado, réplica, anos, braço, estações, comida que resta; «acaso» e «nada» são os outros braços
 ./dev.sh server node src/wet.ts 821 20 chuva    # semente, anos; «igual» é o controlo
