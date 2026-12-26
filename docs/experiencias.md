@@ -73,7 +73,7 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 
 ## Os mundos grandes envelhecem?
 
-**Sim, todos os que têm idade para isso. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
+**Os primeiros, sim, todos. Os mais novos, talvez não. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
 
 | Mundo | Anos 0 a 20 | Anos 80 a 100 | Anos 200 a 220 | Anos 300 a 320 |
 |---|---|---|---|---|
@@ -83,6 +83,18 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 | Clima, peso e fruta que engana | 20, gene 59 | 12, gene 12 | | |
 
 Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, com 11 a 13 espécies entre os anos 80 e 180, mas depois voltou a descer. O mesmo se vê nas ilhas pequenas, que aos 700 anos andam por uma a três. Chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar.
+
+**Os mundos mais novos têm mais regras, e nem todos descem.** Fui ver os arquivos deles na madrugada de 26 de dezembro. São as mesmas médias por 20 anos, só das espécies com nome. O último valor de cada linha ainda é de um período por acabar.
+
+| Mundo | 0 a 20 | 20 a 40 | 40 a 60 | 60 a 80 | 80 a 100 | 100 a 120 | 120 a 140 |
+|---|---|---|---|---|---|---|---|
+| Chuva, peso e asas (o da tabela de cima) | 40 | 38 | 22 | 18 | 11 | 12 | 13 |
+| Peso, sede e insetos | 15 | 9 | 14 | 14 | 15 | 16 | 14 |
+| Peso, insetos e três maneiras de morder | 33 | 29 | 32 | 27 | 23 | | |
+| Peso, terra que muda, sede e crias nunca iguais | 33 | 35 | 43 | | | | |
+| Quase tudo junto | 16 | 23 | 26 | | | | |
+
+O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com que começou. O das três maneiras de morder desce devagar. Os dois últimos ainda sobem, mas são novos de mais para se saber. É um mundo de cada, com várias regras diferentes ao mesmo tempo: não diz qual delas ajuda, nem se foi sorte.
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
