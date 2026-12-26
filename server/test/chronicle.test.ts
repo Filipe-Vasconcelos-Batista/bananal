@@ -113,3 +113,8 @@ test('o retrato de uma espécie diz o que ela tem de seu e o que mudou', () => {
   assert.match(say({ antes: encodeGenome(was), verde: 1 }), /São miúdos e vivem de plantas\. Têm pescoço comprido e olhos de noite\. Comparados com eles, são mais pequenos\.$/);
   assert.match(say({ genoma: encodeGenome(was), antes: encodeGenome(was) }), /São miúdos e vivem de fruta\.$/);
 });
+
+test('num mundo de várias ilhas, a do vulcão continua a ser uma ilha', () => {
+  const said = (type: string, data: Record<string, string | number>) => narrate({ type, tick: YEAR, data: { ilha: 'Lume', nome: 'Rita', especie: 'Aa bb', ha: YEAR * 2, ...data } } as WorldEvent, true)!.text;
+  assert.match(said('primeira cria', { id: 1, mae: 'Eva' }), /na ilha nova/); assert.match(said('primeira planta', { como: 'mar' }), /A ilha tem 2 anos/); assert.match(said('primeiro pé', { id: 1, como: 'nadar', ha: 1 }), /A ilha ainda/);
+});

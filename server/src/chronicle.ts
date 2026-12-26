@@ -46,7 +46,7 @@ function portrait(d: WorldEvent['data']): string {
 /** Num mundo de várias ilhas, o que se diz «da ilha» é do mundo todo. */
 export const worldly = (t: string): string => t.replace(/(?<!\p{L})(A|a|na|da|numa|de) ilha(?!\p{L})/gu, (_, w: string) => `${{ A: 'O', a: 'o', na: 'no', da: 'do', numa: 'num', de: 'de' }[w]} mundo`).replace('O mundo está menos variada', 'O mundo está menos variado');
 /** Aqui a ilha é mesmo uma delas, com nome. */
-const PLACED = new Set(['travessia', 'chegada', 'princípio']);
+const PLACED = new Set(['travessia', 'chegada', 'princípio', 'erupção', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria', 'espécie de lá']);
 
 export function narrate(e: WorldEvent, big = SIZE > 1): Entry | null {
   const n = tell(e); return n && big && !PLACED.has(e.type) ? { ...n, title: worldly(n.title), text: worldly(n.text) } : n;
