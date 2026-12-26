@@ -3,6 +3,7 @@ import { DAY, SEASON, SEASONS, SIZE, YEAR } from './engine/config.ts';
 import { F } from './engine/flora.ts';
 import { decodeGenome, G, type Genome } from './engine/genome.ts';
 import type { WorldEvent } from './engine/world.ts';
+import { NEWCOMERS } from './newcomers.ts';
 
 /** As seis cores que os bichos distinguem, pela ordem de `familyOf`. As mesmas da página. */
 const COLOURS = ['vermelhos', 'amarelos', 'verdes', 'turquesa', 'azuis', 'rosa'];
@@ -195,6 +196,7 @@ function tell(e: WorldEvent): Entry | null {
     case 'limpadores': return entry(`${d.nome} vivem de limpar os outros`, `De tudo o que já comeram, ${d.parte}% foram carraças tiradas a bichos maiores do que eles. São ${d.total}, há cerca de um ano que é assim, e são os primeiros a fazê-lo. Quem é limpo gasta menos, e ninguém lhes disse que se ajudassem.`, 3, +d.id!);
     case 'despensa': return entry(`${d.nome} guardam comida para o inverno`, `De tudo o que comeram neste inverno, ${d.parte}% foi fruta que eles próprios tinham enterrado. São ${d.total}, e são a primeira espécie a fazê-lo. Quando a ilha nasceu, comia-se o que houvesse no dia.`, 3, +d.id!);
     case 'sem terra': return entry(`Os ${COLOURS[+d.cor!]} ficaram sem terra`, `Já não há sítio nenhum que cheire sobretudo a eles, e chegaram a ter ${d.tinha}% da terra. ${+d.vivos! ? `Ainda ${+d.vivos! === 1 ? 'vive um' : `vivem ${d.vivos}`} dessa cor, mas onde ${+d.vivos! === 1 ? 'anda' : 'andam'} cheira mais a outros.` : 'Bichos dessa cor também já não há.'}`, 2);
+    case 'regra nova': { const n = NEWCOMERS[String(d.qual)]!; return entry(n.title, `${n.text} Quando isto chegou viviam ${d.vivos}. Fui eu que o juntei, com o mundo já a andar: não foi a vida que o inventou.`, 3); }
     case 'dificuldade': {
       const [title, text] = ({
         estomago: ['A barriga passou a ter fim', 'Até aqui comia-se sem parar. Agora o que se come tem de caber na barriga e demora a digerir. A carne ocupa pouco, a verdura ocupa muito.'],

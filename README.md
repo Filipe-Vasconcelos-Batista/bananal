@@ -23,6 +23,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `PORTA` | `8765` | Porta local |
 | `PRESSA` | `0` | `1` deixa a simulação ocupar um processador quase inteiro. Serve, com `VELOCIDADE=64`, para um mundo envelhecer depressa |
 | `PARASITAS` | `0` | `1` liga os parasitas, uma experiência que mexe no equilíbrio (ver abaixo) |
+| `JUNTAR` | vazio | Regras novas para um mundo que já vive, uma vez cada: `nome da ilha:sabores,emboscada`. A crónica diz o dia em que chegaram. As ilhas das experiências nunca mudam de regras; isto é para um mundo feito para durar |
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 

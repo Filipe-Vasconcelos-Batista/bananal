@@ -1,0 +1,23 @@
+/**
+ * Regras que chegam a um mundo que já vive. As ilhas nascem com as suas e não as mudam, para se poderem comparar. Um mundo feito para durar é outra coisa:
+ * recebe cada regra nova quando ela fica pronta, uma vez, e a crónica diz o dia em que chegou. Pede-se ao arrancar, com JUNTAR=«nome da ilha:regra,regra».
+ */
+import type { World } from './engine/world.ts';
+
+interface Newcomer { has: (w: World) => boolean; join: (w: World) => void; title: string; text: string }
+export const NEWCOMERS: Readonly<Record<string, Newcomer>> = {
+  sabores: { has: (w) => !!w.flavours, join: (w) => w.savour(), title: 'A fruta ganhou sabores', text: 'Até aqui uma banana valia o mesmo para todos. Agora cada árvore tem um sabor e cada bicho um paladar, e da fruta do seu paladar tira-se mais. Os parentes começam parecidos.' },
+  emboscada: { has: (w) => !!w.ambush, join: (w) => w.lurk(), title: 'Já se pode atacar de dentro da toca', text: 'Até aqui quem estava numa toca não mordia ninguém cá fora. Agora pode, e fica à vista quando o faz.' },
+  juba: { has: (w) => !!w.display, join: (w) => w.flaunt(), title: 'Já se pode parecer maior', text: 'Há um gene novo, a juba, que começa a zero em todos. Quem a tiver pode eriçá-la e parecer maior do que é.' },
+};
+/** O que falta juntar a esta ilha, pela ordem pedida. Um nome que não existe é um engano de quem pediu, e diz-se logo. */
+export function asked(order: string | undefined, name: string): string[] {
+  const at = (order ?? '').indexOf(':'); if (at < 0 || order!.slice(0, at).trim() !== name) return [];
+  const list = order!.slice(at + 1).split(',').map((r) => r.trim()).filter(Boolean); for (const r of list) if (!Object.hasOwn(NEWCOMERS, r)) throw new Error(`regra desconhecida em JUNTAR: ${r}`); return list;
+}
+/** Junta as que a ilha ainda não tem, e deixa uma notícia por cada uma. Diz quais juntou. */
+export function welcome(w: World, rules: readonly string[]): string[] {
+  const fresh = rules.filter((r) => !NEWCOMERS[r]!.has(w));
+  for (const r of fresh) { NEWCOMERS[r]!.join(w); w.events.push({ tick: w.tick, type: 'regra nova', data: { qual: r, vivos: w.creatures.length } }); }
+  return fresh;
+}
