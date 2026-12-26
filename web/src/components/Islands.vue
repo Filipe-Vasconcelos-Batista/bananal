@@ -27,6 +27,7 @@ const RULES: [string, [string, string][]][] = [
     ['luz', 'Árvores que tapam o sol umas às outras, e noites que gelam a fruta'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
     ['perfume', 'Fruta perfumada, e um cheiro que diz de onde vem'],
+    ['sabores', 'Fruta de vários sabores, e bichos com paladar: rende mais a quem combina com ela'],
     ['despensa', 'Fruta que se enterra para depois, e que às vezes dá uma árvore'],
   ]],
   ['Os corpos', [
