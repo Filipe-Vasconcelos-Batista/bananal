@@ -94,7 +94,7 @@ export const DISCOVERIES: readonly Discovery[] = [
     seen: 'Repeti 8 anos do mesmo mundo com cinco sortes diferentes, com dentadas a sério e com dentadas que não ferem. Sem elas houve sempre mais gente: 1016 bichos em média, em vez de 862. A fome ficou com quase todos os que os dentes deixaram escapar.',
     unknown: 'Que tenham sido só eles a reduzir este mundo a metade, por volta do ano 135. Nessa altura também houve secas.', source: 'São os caçadores que mantêm o mundo pequeno?' },
   { key: 'dura', theme: 'comer', question: 'São os caçadores que não deixam as espécies durar?', answer: 'Sim',
-    number: ['9 em cada 100, em vez de 2', 'espécies ainda viviam cinco anos depois de terem nome, quando as dentadas não feriam'],
+    number: ['9,4% em vez de 2,0%', 'das espécies ainda viviam cinco anos depois de terem nome, quando as dentadas não feriam'],
     seen: 'No Lume nascem tantas espécies como dantes, mas quase nenhuma dura. Repeti 12 anos desse mundo, cinco vezes com dentadas e cinco sem elas ferirem. Nasceram as mesmas espécies nos dois casos, mas sem dentadas duraram mais, e foi assim das cinco vezes.',
     unknown: 'Como é que a caça as encurta: se morrem todos, ou se mudam tanto que ganham outro nome. E foi só num mundo.', source: 'São os caçadores que encurtam a vida das espécies?' },
   { key: 'jangada', theme: 'comer', question: 'São os caçadores que não deixam ficar quem chega de jangada?', answer: 'Sim',
