@@ -1684,6 +1684,28 @@ O resto é só descrição:
 - As mortes por predação foram 15% e 7% (+8 pontos, erro-padrão 4), e os modos de vida 2,3 e 2,9 (−0,5, erro-padrão 0,4).
 - Os corpos ficaram maiores nas cinco ilhas: gene do tamanho 0,33 e 0,24 (+0,10, erro-padrão 0,02). Não era a pergunta, e entre dezanove medidas alguma havia de se destacar. Não sei porquê.
 
+## Com frio, os bichos juntam-se?
+
+**Não sei.** Com a regra do frio e do calor, quem está fora do ameno perde saúde e pode morrer, e no frio cada vizinho a menos de 36 unidades aquece um pouco. O [critério](experiencias/2026-12-26-calor.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1491 a 1495), 25 anos cada. No controlo é tudo igual, mas os vizinhos não aquecem ninguém.
+
+A medida é quantos vizinhos tem cada bicho do terço frio nas noites de inverno, a dividir por quantos tem lá nos dias de verão, nos anos 16 a 25:
+
+| | Vizinhos aquecem | Não aquecem | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Inverno a dividir por verão** (a pergunta) | 1,02 | 1,04 | **−0,02 (0,36)** |
+
+Semente a semente foi 0,83, 1,30, 1,23, 0,75 e 0,99 contra 0,79, 0,44, 1,99, 1,67 e 0,30. A vida pegou nas dez ilhas.
+
+**O que correu mal.** A medida salta demasiado: no controlo foi de 0,3 a 2,0. Com cinco ilhas, só uma diferença de um vizinho inteiro contra outro se teria visto. E o frio apertou pouco: matou 0,4% dos que morreram, contra 3,2% do calor. Na afinação já se via, mas as duas rondas tinham acabado. Com isto não se pode dizer que não aprendem a juntar-se, só que esta experiência não o mostrava.
+
+O resto é só descrição:
+
+- **Sofrem mais do que morrem.** Nas noites de inverno, 23% dos que estavam no terço frio andavam a perder saúde com o frio. Nos dias de verão, 57% dos do terço quente andavam a perdê-la com o calor. Quase todos acabaram por morrer de outra coisa, sobretudo de fome e de sede.
+- Contados por cada par possível, para não mudar só por haver mais ou menos bichos, os vizinhos deram uma razão de 1,10 com a regra e 0,97 no controlo (+0,13, erro-padrão 0,13).
+- **O pelo apareceu.** O gene começa a zero em todos. Onde os vizinhos aquecem chegou em média a 0,20 no terço frio e 0,17 no quente, e foi maior do lado frio nas cinco ilhas. No controlo ficou em 0,09 e 0,08, e foi maior do lado frio só em três. A diferença entre os lados é pequena, e um gene que começa a zero só pode subir: parte disto é acaso. O gene do tamanho foi 0,27 no frio e 0,25 no quente, e no controlo 0,29 e 0,27.
+- **Ninguém passou a sair de noite para fugir ao calor.** No terço quente andou-se tanto de noite como de dia: 50%, nos dois braços.
+- Houve 128 habitantes onde os vizinhos aquecem e 139 onde não (−11, erro-padrão 12).
+
 ## Repetir
 
 ```sh
@@ -1755,6 +1777,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/landfall.ts 1351 25 patas > ilhas/1351-patas.json # semente, anos; «dormentes» é o controlo, em que as patas se veem mas não fazem nada, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/nourishment.ts 1451 25 qualidade > ilhas/1451-qualidade.json # semente, anos; «igual» é o controlo, em que toda a comida enche o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/huddle.ts 1491 25 calor > ilhas/1491-calor.json # semente, anos; «sozinhos» é o controlo, em que os vizinhos não aquecem ninguém, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos

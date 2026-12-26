@@ -24,7 +24,7 @@ export const TRAITS: readonly Trait[] = [
   half('gigante', (g) => g[G.size]!, 2 / 3),
   // Um terço da escala ainda é um pequeno vulgar. Aqui vale o que a crónica chama miúdo, abaixo de um quarto, e perde-se com o dobro do tamanho.
   { key: 'minúsculo', of: (g) => -g[G.size]!, from: -0.25, under: -0.25 / HALF, on: () => true },
-  gift('pescoço', G.neck, (w) => !!w.leaves), gift('noite', G.night, (w) => !!w.nights), gift('escavar', G.dig, (w) => !!w.burrows), gift('guardar', G.hoard, (w) => !!w.larder), gift('veneno', G.venom, (w) => w.attacks), gift('carapaça', G.shell, (w) => w.armour), gift('patas', G.legs, (w) => !!w.brine),
+  gift('pescoço', G.neck, (w) => !!w.leaves), gift('noite', G.night, (w) => !!w.nights), gift('escavar', G.dig, (w) => !!w.burrows), gift('guardar', G.hoard, (w) => !!w.larder), gift('pelo', G.fur, (w) => w.warmth), gift('veneno', G.venom, (w) => w.attacks), gift('carapaça', G.shell, (w) => w.armour), gift('patas', G.legs, (w) => !!w.brine),
 ];
 
 export type Named = Omit<SpeciesRow, 'genome'>;

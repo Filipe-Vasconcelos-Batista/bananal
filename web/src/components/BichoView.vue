@@ -7,6 +7,7 @@ import { burrows } from '../burrows';
 import { infested } from '../cleaning';
 import { keeps } from '../larder';
 import { builds } from '../quality';
+import { feels } from '../warmth';
 import { bicho, follow, send, state } from '../net';
 import { sees } from '../eyes';
 import { courts, said } from '../glances';
@@ -99,6 +100,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}{{ helped(bicho.kills, bicho.company?.shared) }}.</p>
       <p v-if="bicho.stuff && !state.lost" class="facts">{{ builds(bicho.stuff) }}</p>
+      <p v-if="bicho.warmth && !state.lost" class="facts">{{ feels(bicho.warmth) }}</p>
       <p v-if="bicho.childhood" class="facts">{{ grows(bicho.childhood) }}</p>
       <p v-if="bicho.ill && !state.lost" class="facts"><strong>Está doente.</strong> Tem um parasita que prefere a cor {{ bicho.ill.colour }} e lhe rouba energia. Se aguentar, sara em cerca de {{ days(bicho.ill.left) }}.</p>
       <p v-else-if="bicho.immune && !state.lost" class="facts">Já venceu um parasita da cor {{ bicho.immune.colour }}. Resiste a outros parecidos durante mais {{ days(bicho.immune.left) }}.</p>

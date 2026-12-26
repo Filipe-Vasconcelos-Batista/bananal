@@ -19,6 +19,9 @@ export function drawFood(g: CanvasRenderingContext2D, kind: number, x: number, y
 /** Escala de uma só cor, clara para pouco e escura para muito; lê-se bem sobre o verde e o azul do mapa. */
 const LOW = [255, 246, 214], HIGH = [140, 8, 48];
 export const scaleColor = (v: number): string => `rgb(${LOW.map((a, i) => Math.round(a + (HIGH[i]! - a) * Math.max(0, Math.min(1, v)))).join(' ')})`;
+/** Para a temperatura, que tem um meio: azul com frio, claro no ameno, vermelho com calor. */
+const COLD = [38, 92, 190], MILD = [250, 243, 226], HOT = [196, 32, 38];
+export const heatColor = (v: number): string => { const k = Math.max(-1, Math.min(1, v * 2 - 1)), to = k < 0 ? COLD : HOT; return `rgb(${MILD.map((a, i) => Math.round(a + (to[i]! - a) * Math.abs(k))).join(' ')})`; };
 
 /**
  * Uma asa de cada lado, do tamanho do gene, com três penas e duas cores: a do corpo e uma mais clara. `spread` diz quanto estão abertas;

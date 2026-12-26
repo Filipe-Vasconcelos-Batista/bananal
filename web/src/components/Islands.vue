@@ -36,6 +36,7 @@ const RULES: [string, [string, string][]][] = [
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
     ['limpeza', 'Carraças, e quem as tira aos outros'],
     ['qualidade', 'Nem toda a comida serve para fazer crias: a fruta traz pouco'],
+    ['calor', 'Frio e calor que matam, noites frias, abrigos e pelo'],
     ['par', 'Escolhem com quem têm crias'],
     ['bando', 'Notam quem caça, e quem ajuda come primeiro'],
     ['noite', 'Olhos de noite, e luzes que se veem ao longe'],

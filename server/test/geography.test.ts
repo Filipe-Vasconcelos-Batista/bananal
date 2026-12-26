@@ -23,7 +23,7 @@ test('sem a regra não há nada dela, e com o mar que se mexe é recusada', () =
 test('o relevo e o mapa guardam-se sem perder nada', () => {
   const w = ages(live(new World(12, false)), 3), e = w.terrain.elevation, m = chart(w.waters!); assert.deepEqual(unpackRelief(packRelief(e)), e); assert.deepEqual(unpackChart(packChart(m), m.length), m); assert.ok(new Set(m).size === 4);
 });
-for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true; w.deceive(); w.hive(); }]] as const) test(`guardar ou observar a meio não muda o futuro, nem no meio de uma estação de geologia: ${name}`, () => {
+for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.warm(); w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true; w.deceive(); w.hive(); }]] as const) test(`guardar ou observar a meio não muda o futuro, nem no meio de uma estação de geologia: ${name}`, () => {
   const first = new World(11, true, name === 'sozinha' ? false : 2); more(first); const a = run(live(first), 2 * SEASON - 1), twins: World[] = [], told: string[][] = [[]];
   assert.ok(a.creatures.length > 20); const root = a.geo!.root.slice();
   for (let i = 0; i < SEASON + 300; i++) {

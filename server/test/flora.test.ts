@@ -85,7 +85,7 @@ test('a crónica só fala das bananeiras quando mudaram muito, e uma vez', () =>
   const [e] = look(); assert.match(narrate(e!)!.text, /casca mais grossa do que há 6 anos\. .* de 30 para 70/); assert.equal(look().length, 0);
 });
 test('com todas as regras ligadas, guardar a meio também não muda o futuro', () => {
-  const a = new World(5, true, 2, true); a.climate = { force: 0.6, years: 0, told: false }; run(a, 9000);
+  const a = new World(5, true, 2, true); a.climate = { force: 0.6, years: 0, told: false }; a.warm(); run(a, 9000);
   const b = World.load(JSON.parse(print(a)));
   assert.equal(b.flora, true); assert.equal(print(b), print(a)); assert.equal(print(run(b, 3000)), print(run(a, 3000)));
 });

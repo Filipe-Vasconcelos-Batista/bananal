@@ -86,7 +86,7 @@ test('sem a regra, a ilha não tem nada dela', () => {
   const start = (cerebro: number) => narrate({ tick: 0, type: 'princípio', data: { clima: 0, flora: 0, mar: 0, cerebro } })!.text; assert.match(start(1), /quatro neurónios/); assert.doesNotMatch(start(0), /neurónios/);
 });
 for (const [name, flora, more] of [['sozinha', false, () => {}], ['com todas as outras', 2, (w: World) => { w.care = w.careMutates = w.parasites = true; }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
-  const first = new World(11, true, flora); if (flora) { first.climate = { force: 0.6, years: 0, told: false }; first.rain = RAIN; first.weight = true; first.breath = first.breathMutates = first.wings = first.wingsMutate = first.armour = first.armourMutates = true; first.deceive(); } more(first);
+  const first = new World(11, true, flora); if (flora) { first.climate = { force: 0.6, years: 0, told: false }; first.rain = RAIN; first.warm(); first.weight = true; first.breath = first.breathMutates = first.wings = first.wingsMutate = first.armour = first.armourMutates = true; first.deceive(); } more(first);
   const a = run(growing(first), 15000), b = World.load(JSON.parse(print(a))); more(b); assert.ok(b.minds && b.mindsMutate); assert.equal(b.nextPiece, a.nextPiece); assert.ok(a.nextPiece > BORN + 1);
   assert.ok(new Set(a.creatures.map((c) => c.neurons)).size > 1); assert.deepEqual(b.creatures.map((c) => c.neurons), a.creatures.map((c) => c.neurons));
   const told: string[][] = [[], []];
