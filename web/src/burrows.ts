@@ -33,7 +33,7 @@ export function drawPeek(g: CanvasRenderingContext2D, r: number, colour: string,
 
 /** Terra que salta da boca da toca quando alguém ataca de lá, virada para onde ele se atirou. `t` vai de 0 a 1 e recomeça. */
 export function drawBurst(g: CanvasRenderingContext2D, a: number, t: number): void {
-  g.save(); g.rotate(a); g.fillStyle = '#9a6b3f'; g.globalAlpha *= 1 - t * 0.8;
+  g.save(); g.rotate(a); g.fillStyle = '#7a5230'; g.globalAlpha *= 1 - t * 0.8;
   for (let i = 0; i < 9; i++) { const b = (i - 4) * 0.27, d = 10 + (12 + i * 5 % 9) * t; g.beginPath(); g.arc(Math.cos(b) * d, Math.sin(b) * d - Math.sin(t * Math.PI) * 3, 2.6 - (i % 3) * 0.6, 0, 7); g.fill(); }
   g.restore();
 }
