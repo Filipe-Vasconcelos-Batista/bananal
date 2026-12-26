@@ -1466,6 +1466,75 @@ O resto é só descrição, nas mesmas ilhas e, quando não digo outra coisa, no
 - **A notícia** dos primeiros a deixar de ser como todos eram saiu nas cinco, entre os anos 3,9 e 8,4: em três por nadarem bem, uma delas também por serem grandes e comerem carne, numa só por serem grandes e noutra só pela carne.
 - **As famílias** contam-se por quem nasceu sem mãe, e quem vem numa jangada conta como mais uma, embora descenda de quem cá viveu.
 
+## Quem cheira fruta no vento vira-se contra ele?
+
+**Não sei, e nada aponta para o sim.** Agora há vento, que leva para longe o cheiro da fruta madura e da carne. Cada bicho sente quanto cheira e de que lado sopra. Uma borboleta da noite faz o resto: cheira, vira-se contra o vento e anda. O [critério](experiencias/2026-12-26-vento.md) e a previsão, que era «sim», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1331 a 1335), 25 anos cada. No controlo tudo é igual, mas cada um sente o vento de um lado errado.
+
+A medida é a parte dos bichos que viram para o lado de onde o vento sopra, entre os que cheiram bem a comida e o têm de lado, nos anos 16 a 25. Ao acaso dá 50%:
+
+| | Vento | Nariz trocado | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Fruta** (a pergunta) | 50,6% | 50,6% | **0,0 pontos (0,7)** |
+| Carne (só descrição) | 50,3% | 50,2% | +0,1 pontos (0,1) |
+
+Na carne houve mais de cem mil casos por ilha, e mesmo um efeito de meio ponto se teria visto. O nariz está lá, e ninguém o usa. Não sei porquê. Um palpite: há quase sempre comida à vista, e quem segue os olhos já come.
+
+Vi também uma coisa que não procurava, e que é um defeito da regra. **O vento quase não leva sementes.** Numa ilha com gente toda a fruta é comida, e as esquecidas que chegam a pegar são menos de uma em dez anos. Nas plantas a sério, quem usa o vento não espera que lhe esqueçam o fruto: faz sementes leves de propósito. É isso que falta às bananeiras.
+
+O resto é só descrição: 216 habitantes com vento e 206 com o nariz trocado (diferença 10, erro-padrão 14), 59 e 66 árvores (−7, erro-padrão 8), 3,5 e 3,4 modos de vida (+0,1, erro-padrão 0,6).
+
+## Aprender com o que acontece compensa?
+
+**Não, da maneira que experimentei. Quem aprende muito quase desaparece.** O cérebro com que um bicho nasce não muda. Por cima dele pus ligações novas, que ficam mais fortes quando ele come e mais fracas quando se magoa: uma versão muito simples do que se julga que a dopamina faz. Um gene, que começa a zero, diz quanto se muda de cada vez. As regras, o [critério](experiencias/2026-12-26-licoes.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1371 a 1375), 25 anos cada. No controlo, metade das vezes o prémio valia por dor.
+
+| Anos 16 a 25 | Prémio certo | Baralhado | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene médio** (a pergunta) | 0,008 | 0,007 | **+0,00081 (0,00028)** |
+| Viram contra o vento ao cheirar fruta | 50,3% | 50,4% | −0,1 pontos (0,4) |
+| Habitantes | 168 | 142 | +27 (18) |
+
+Pelo critério isto é um «sim», a 2,91 erros-padrão com o limite em 2,78. **Não o aceito.** Nos dois braços o gene ficou colado ao zero, onde só chegam as mutações acabadas de aparecer. A pergunta estava mal feita: perguntei se havia mais gene de um lado do que do outro, e não se havia algum.
+
+Por isso, já depois de ver os números e sem critério escrito, pus aprendizes e não aprendizes a competir na mesma ilha. Metade dos bichos, tirados à sorte, recebe o gene, que deixa de mudar. Meio ano depois conta-se que parte da ilha tem o gene, em cinco cópias de duas ilhas. Se não fizesse diferença, seria metade:
+
+| O que se aprende | Gene | Parte que fica |
+|---|---|---|
+| Nada: só se paga o gene | 0,5 | **47%** |
+| Tudo, a regra que validei | 0,05 | 5% |
+| | 0,3 | 2% |
+| Tudo, a descontar o que o bicho faz sempre | 0,05 | 24% |
+| | 0,3 | 2% |
+| Só o que dizem os cheiros do vento, e só para virar | 0,05 | 44% |
+| | 0,3 | 8% |
+| | 1 | 2% |
+| O mesmo, com um limite dez vezes mais baixo | 0,5 | 41% |
+| Tudo, com esse limite | 0,5 | 9% |
+
+O custo do gene não explica nada: quem o paga sem aprender fica quase com metade. O mal vem do que se aprende, e quanto mais se aprende pior. A minha leitura, que não testei, é que é **superstição**. Um bicho come e reforça tudo o que estava a sentir e a fazer nessa altura, e quase nada disso teve a ver com a comida. O cérebro que herdou já sabia comer, e a lição estraga-o.
+
+Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava muito. Lá havia uma coisa só para aprender, que mudava depressa demais para a família a saber. Parece-me que a diferença está aí: vale a pena aprender o que os pais não podiam ter ensinado.
+
+A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
+
+## Com sementes leves, as árvores dividem-se em duas maneiras de viver?
+
+**Não se dividem: vão quase todas para um lado.** Uma árvore de fruto pequeno passou a poder deitar ao vento uma parte dos frutos, já em semente leve e sem polpa. O [critério](experiencias/2026-12-26-leves.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1381 a 1385), 25 anos cada. No controlo nenhuma árvore deita sementes ao vento.
+
+| Anos 16 a 25 | Com sementes leves | Sem | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Árvores com polpa no meio** (a pergunta) | 9,5% | 26,3% | **−16,8 pontos (2,8)** |
+| Fruto pequeno | 83,8% | 33,6% | +50,2 pontos (7,5) |
+| Fruto grande | 6,7% | 40,1% | −33,4 pontos (6,4) |
+| Árvores novas de sementes comidas, em dez anos | 74 | 203 | −128 (23) |
+| Árvores novas pelo vento, em dez anos | 268 | 0 | |
+| Árvores | 183 | 116 | +68 (13) |
+| Habitantes | 139 | 138 | +1 (28) |
+| Modos de vida | 2,6 | 2,5 | +0,1 (0,4) |
+
+A diferença decisiva está a 6 erros-padrão, com o limite em 2,78, e repete-se nas cinco ilhas. Mas o critério pedia pelo menos 20% de árvores de cada lado para se falar em duas maneiras de viver, e de fruto grande restam 6,7%.
+
+É o efeito mais forte que vi neste projeto, e o primeiro em que as plantas mudam por causa de um caminho novo, e não só do clima. A força dele depende de números que escolhi: que parte dos frutos vira semente leve, e quantas pegam. Com sementes que pegassem menos, talvez os dois caminhos coubessem na mesma ilha. Não experimentei. Também não experimentei ilhas sem bichos, por isso não sei quanto disto se deve a eles.
+
 ## Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso?
 
 **É a seleção, com folga.** Na Terra toda a vida descende de um só antepassado, e ele vivia na água. Com esta regra a terra do Bananal nasce vazia. Há um antepassado no mar baixo, sessenta cópias dele a rapar algas, e um gene de patas que começa a zero em todos. Sem patas anda-se em terra a um quinto do passo e gasta-se mais 60%. As regras, o [critério](experiencias/2026-12-26-berco.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1351 a 1355), 25 anos cada, com clima, peso, cópia imperfeita e bananeiras com clima e época. O controlo é a mesma ilha com as patas dormentes: o gene muda e vê-se, mas todos andam em terra como se não o tivessem.
@@ -1508,6 +1577,9 @@ O resto é só descrição, sem veredicto, nas mesmas ilhas e nos mesmos anos:
 
 ```sh
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos

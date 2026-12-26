@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { AH, AIRY, airAt, AW, blow, sniffed, stillAir, windAt } from '../src/engine/breeze.ts';
+import { AH, AIRY, airAt, airborne, AW, blow, sniffed, stillAir, windAt } from '../src/engine/breeze.ts';
 import { BANANA, SEA, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { randomGenome } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
@@ -35,4 +35,9 @@ test('sem a regra não fica rasto; com ela o ar cheira, e guardar a meio não mu
   assert.ok(sum(w.air!.fruit) > 0); assert.ok(w.air!.fruit.length === Math.ceil(w.terrain.elevation.length / (AIRY / TILE) ** 2) || AW * AH === w.air!.fruit.length);
   const b = World.load(JSON.parse(JSON.stringify(w.save()))); b.sown = { ...w.sown }; assert.deepEqual(b.save(), w.save());
   for (let i = 0; i < SEASON; i++) { w.step(); b.step(); assert.deepEqual(b.events, w.events); w.events.length = b.events.length = 0; } assert.deepEqual(b.save(), w.save());
+});
+test('só as árvores de fruto pequeno deitam sementes ao vento, e essas nascem com os genes da mãe e sem ninguém as comer', () => {
+  assert.equal(airborne(0.5), 0); assert.equal(airborne(1), 0); assert.ok(airborne(0) > airborne(0.2) && airborne(0.2) > 0);
+  const grow = (pulp: number, heavy: boolean) => { const w = new World(3, true, 2); w.gale(); w.spontaneous = false; w.heavy = heavy; w.creatures.length = 0; w.trees = w.trees.slice(0, 20); for (const t of w.trees) { t.genes = [pulp, 0.5, 0.5, 0.5, 0.5, 0.5]; t.dies = 1e9; } for (let i = 0; i < SEASON; i++) { w.step(); w.events.length = 0; } return w; };
+  const light = grow(0, false); assert.ok(light.sown.blown > 0, `${light.sown.blown}`); assert.ok(light.trees.at(-1)!.genes![0]! < 0.5); assert.equal(grow(0.6, false).sown.blown, 0); assert.equal(grow(0, true).sown.blown, 0);
 });

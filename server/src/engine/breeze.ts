@@ -19,6 +19,14 @@ export const FRUITY = 0.02, MEATY = 0.05, HALF = 0.6;
 export const FLIGHT = 420;
 /** A parte dos frutos esquecidos cuja semente chega a levantar voo. A maior parte cai no mar, em areia ou à sombra de outra árvore. */
 export const SETS = 0.04;
+/**
+ * Sementes leves. Uma árvore de fruto pequeno deita ao vento uma parte dos frutos que daria, já sem polpa: ninguém os come, e ninguém os leva a não ser o
+ * vento. Com a polpa a meio ou acima, nenhum; com a polpa a zero, esta parte. É uma escolha entre pagar a quem leve a semente e não pagar a ninguém.
+ */
+export const AIRBORNE = 0.8;
+export const airborne = (pulp: number): number => AIRBORNE * Math.max(0, 1 - 2 * pulp);
+/** A parte das sementes leves que pega em terra boa. São muitas e trazem poucas reservas. */
+export const TAKES = 0.02;
 
 export interface Wind { angle: number; force: number }
 /** O rumo para onde sopra e a força, de 0,25 a 1. Há um rumo dominante, que a estação e os dias desviam. */
@@ -28,7 +36,7 @@ export function windAt(seed: number, tick: number): Wind {
   return { angle, force: 0.625 + 0.25 * Math.sin(2 * Math.PI * tick / (SEASON * 0.23) + d) + 0.125 * Math.sin(2 * Math.PI * tick / (DAY * 0.45) + a) };
 }
 /** Os dois cheiros que andam no ar, um número por pedaço. */
-export interface Air { fruit: Float32Array; meat: Float32Array }
+export interface Air { fruit: Float32Array; meat: Float32Array; /** o cheiro de quem come carne; falta nos mundos com vento de antes de haver */ hunt?: Float32Array }
 export const stillAir = (): Air => ({ fruit: new Float32Array(AW * AH), meat: new Float32Array(AW * AH) });
 export const airAt = (x: number, y: number): number => Math.min(AH - 1, Math.max(0, Math.floor(y / AIRY))) * AW + Math.min(AW - 1, Math.max(0, Math.floor(x / AIRY)));
 /** O ar anda um passo: o que está em cada pedaço é o que lá chegou de onde sopra o vento, um pouco mais fraco. Fora do mapa não cheira a nada. */
@@ -40,4 +48,6 @@ export function blow(f: Float32Array, wind: Wind): Float32Array {
 }
 /** O que cada comida deita ao ar por passo: a fruta verde quase não cheira, a madura sim, e a carne mais. */
 export const reek = (kind: number, ripeness: number): number => GUST * (kind === MEAT ? MEATY : kind === BANANA ? FRUITY * Math.min(1.5, ripeness) ** 2 : 0);
+/** O cheiro que deixa no ar, por passo, quem come carne: nada quem vive de plantas, e tanto mais quanto maior o corpo. */
+export const musk = (diet: number, r: number): number => GUST * 0.012 * Math.max(0, 2 * diet - 0.8) * (r / 9) ** 2;
 export const sniffed = (v: number): number => v / (v + HALF);

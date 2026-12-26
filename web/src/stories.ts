@@ -1,0 +1,80 @@
+/**
+ * As histórias do historiador. A crónica conta tudo o que acontece; aqui só está o que alguém achou bonito, escolhido à mão depois de ver muitos mundos.
+ * Tudo é verdade: os nomes, os anos e os números vêm dos mundos, e cada história diz o que eu esperava, se o tinha dito antes de ver, e no fim o que não se sabe. Não se escrevem histórias novas sozinhas.
+ */
+export type Point = [year: number, value: number, name: string];
+export interface Lines { kind: 'linhas'; title: string; low: string; high: string; top: number; series: { name: string; colour: string; points: Point[]; /** onde fica o nome em relação ao fim da linha */ above: boolean }[] }
+/** Quantas vezes cada coisa foi inventada, e de quantas ainda há herdeiros. */
+export interface Tries { kind: 'tentativas'; title: string; rows: [what: string, times: number, living: number][] }
+export interface Moments { kind: 'momentos'; title: string; list: [year: number, what: string][] }
+export interface Pair { kind: 'par'; title: string; sides: [value: string, what: string][] }
+export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair)[]; /** só o que ficou dito antes de se saber */ expected?: string; unknown: string }
+
+const BLUE = '#0b5cad', RED = '#d7263d';
+const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
+export const STORIES: Story[] = [
+  {
+    key: 'terra', title: 'Os que voltaram para terra', lead: 'Aprenderam a nadar, encheram o mar, e os netos desaprenderam.', where: 'Ilha «eterna», anos 1 a 48',
+    body: [
+      'Nesta ilha todos começaram iguais: pequenos, lentos e sem saber nadar. Durante vinte anos foram uns noventa bichos, a morrer de fome e de sede.',
+      'No ano 22 apareceu uma família de nadadores, os Carivagus audax. O mar estava cheio de comida e não tinha ninguém. Dez anos depois eram quase três vezes mais bichos na ilha, e nove em cada dez nadavam bem.',
+      'Foi então que a terra ficou vazia. A fruta caía e não havia quem a comesse. Um ramo da família voltou, e como quem nada muito bem anda pior em terra, foi perdendo o jeito de cria em cria. O outro ramo ficou no mar, encolheu quase até ao mínimo e aprendeu a mergulhar atrás dos cardumes.',
+      'Os que hoje andam em terra e os que hoje mergulham no mar são primos. A avó de todos nadava.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'Quanto nadava cada espécie, de mãe para filha', low: 'não nada', high: 'nada o melhor possível', top: 1, series: [
+        { name: 'Os que voltaram', colour: RED, above: false, points: [[21.6, 0.78, 'Carivagus audax'], [23.7, 0.98, 'Carivagus minor'], [25, 0.85, 'Carivagus litoralis'], [25.4, 0.77, 'Naniphila algivorus'], [27.5, 0.8, 'Naniphila errans'], [28.1, 0.66, 'Naniphila antiquus'], [32.5, 0.64, 'Naniphila insularis'], [34.8, 0.46, 'Guarinax mirabilis'], [37.2, 0.47, 'Guarinax serenus'], [38.4, 0.58, 'Guarinax curiosus'], [40.8, 0.45, 'Guaricola hibernus'], [42.4, 0.35, 'Rimosaurus mirabilis'], [43, 0.41, 'Rimosaurus hibernus']] },
+        { name: 'Os que ficaram no mar', colour: BLUE, above: true, points: [[21.6, 0.78, 'Carivagus audax'], [23.5, 0.94, 'Carivagus insularis'], [24.6, 0.96, 'Lumiria hibernus'], [25.4, 1, 'Lumiria natans'], [26.7, 1, 'Lumiria novus'], [29.3, 0.96, 'Tropivagus velox'], [32.6, 1, 'Tropivagus fortunatus'], [34.5, 1, 'Tropivagus natans'], [36.4, 0.95, 'Tropivagus algivorus'], [38.1, 1, 'Tropivagus obscurus'], [39.1, 1, 'Tropivagus hibernus'], [41.1, 1, 'Melomys algivorus'], [44.2, 1, 'Melomys minimus']] },
+      ] },
+      { kind: 'linhas', title: 'Bichos na ilha, em média por ano', low: '0', high: '350', top: 350, series: [
+        { name: 'Todos', colour: '#10213f', above: true, points: crowd.map(([y, all]): Point => [y, all, '']) },
+        { name: 'Nadam bem', colour: BLUE, above: false, points: crowd.map(([y, , swim]): Point => [y, swim, '']) },
+      ] },
+    ],
+    expected: 'Quando vi o mar cheio de bocas de carnívoro e quase ninguém para caçar, disse que iam passar fome. Foram antes aumentando. Contei então o que comiam durante um ano: cardumes, algas e mortos. De tudo o que comeram, pouco mais de um por cento veio de presas mortas por alguém. Nunca tinham sido caçadores.',
+    unknown: 'É uma ilha só, e o acaso também desenha histórias bonitas. Que a terra vazia os tenha chamado é a minha leitura: vejo que uma coisa veio depois da outra, e não provei que foi por causa dela.',
+  },
+  {
+    key: 'lume', title: 'A primeira a chegar a Lume', lead: 'Uma ilha nasceu do mar. Rosalina pôs-lhe os pés antes de ela ter um dia.', where: 'Mundo do vulcão, anos 9 a 30',
+    body: [
+      'Longe da costa, no fundo do mar, dormia um vulcão. Quando acordou fez uma ilha nova, e a crónica chamou-lhe Lume. Não tinha uma planta nem nada que se comesse.',
+      'Rosalina, uma Moravagus natans, chegou a nado nesse mesmo dia. Não sabia que a ilha existia, nem soube que foi a primeira. Meses depois nasceu lá Jacinto, o primeiro natural de Lume. A primeira árvore só veio dois anos mais tarde, de um fruto que o mar deixou na praia.',
+      'Durante quase vinte anos o vulcão esteve calado. Quando voltou a acordar, já lá vivia gente.',
+    ],
+    figures: [{ kind: 'momentos', title: 'A vida de Lume até agora', list: [[9, 'Nasce a ilha. Rosalina chega a nado no mesmo dia. A lava mata um bicho.'], [10, 'Nasce Jacinto, filho de Clementina, que veio de fora.'], [12, 'O mar traz um fruto, e dele nasce a primeira árvore.'], [29, 'O vulcão acorda outra vez, ao fim de 19,7 anos. A lava mata 18 bichos.']] }],
+    expected: 'Que alguém chegasse a nado antes de haver uma árvore, e assim foi. Também contava com que uma em cada cinco destas ilhas ficasse povoada, ou nenhuma.',
+    unknown: 'Nas ilhas de ensaio, só uma em cada cinco destas ilhas novas chegou a ter gente que lá ficasse. Os outros passaram, comeram e foram-se embora.',
+  },
+  {
+    key: 'carne', title: 'Inventar é fácil, durar é que não', lead: 'Num só mundo, comer carne foi inventado 49 vezes. Nenhuma ficou.', where: 'Mundo «tudo», 209 anos',
+    body: [
+      'Quarenta e nove vezes, uma espécie que comia plantas deu origem a outra que vivia de carne. Quarenta e nove vezes, essa linha acabou.',
+      'Não foi só a carne. Voar apareceu onze vezes, e no fim não havia quem voasse. Ser gigante, vinte e oito. O mundo não se cansava de ter as mesmas ideias, e esquecia-as sempre.',
+      'Eu andava a dar aos mundos cada vez mais coisas para inventar. Esta contagem mostrou-me que o difícil não era isso.',
+    ],
+    figures: [{ kind: 'tentativas', title: 'Cada ponto é uma vez que se inventou. Os cheios ainda têm herdeiros.', rows: [['Viver de carne', 49, 0], ['Ser gigante', 28, 0], ['Voar', 11, 0], ['Nadar bem', 12, 1], ['Veneno', 63, 2]] }],
+    unknown: 'O número depende de onde se põe a linha entre ter uma coisa e não a ter. E as que se perderam podem ter durado bastante: aqui só se vê se chegaram a hoje.',
+  },
+  {
+    key: 'sementes', title: 'As árvores que deixaram de pagar', lead: 'Podiam dar fruta a quem lhes levasse as sementes, ou deixá-las ao vento.', where: 'Dez ilhas, 25 anos cada',
+    body: [
+      'Uma árvore não anda. Para os filhos irem longe, ou paga a viagem com polpa, a quem coma o fruto e leve a semente na barriga, ou faz sementes leves e não paga a ninguém.',
+      'Nas ilhas só havia o primeiro caminho. Abri o segundo e fiquei a ver. As árvores não pensam, nem decidem nada: as que por acaso davam frutos mais pequenos passaram a ter mais filhas, e as filhas saíam a elas.',
+      'Em vinte e cinco anos, meia dúzia de gerações de árvores, a floresta quase toda mudou de lado. Aconteceu nas cinco ilhas em que se podia, e em nenhuma das outras.',
+    ],
+    figures: [{ kind: 'par', title: 'Árvores de fruto pequeno, nos últimos dez anos', sides: [['84%', 'onde as sementes podiam ir ao vento'], ['34%', 'onde não podiam']] }],
+    expected: 'Mais árvores de fruto pequeno, mas não tantas: em meia dúzia de gerações, achava que nem se ia notar o vazio entre os dois caminhos. Notou-se logo.',
+    unknown: 'Se é bom para a ilha. Há mais árvores do que dantes e o mesmo número de bichos. E fui eu que escolhi quantas sementes leves pegam: com menos, talvez os dois caminhos vivessem lado a lado.',
+  },
+  {
+    key: 'nariz', title: 'O nariz que ninguém usou', lead: 'Demos-lhes o vento e o cheiro da fruta. Não fizeram caso.', where: 'Dez ilhas, 25 anos cada',
+    body: [
+      'Uma borboleta da noite encontra outra a centenas de metros com um truque simples: cheira, vira-se contra o vento e voa. Dei aos bichos o cheiro e o lado de onde ele vinha. O truque, tinham de o descobrir.',
+      'Para saber se o descobriam, fiz ilhas iguais em que o nariz lhes mentia sobre o lado do vento.',
+      'Ao fim de 25 anos, viravam para o lado certo tantas vezes como quem era enganado. Metade. É o que dá uma moeda ao ar.',
+    ],
+    figures: [{ kind: 'par', title: 'Viraram para o lado de onde vinha o cheiro da fruta', sides: [['50,6%', 'com o nariz a dizer a verdade'], ['50,6%', 'com o nariz a mentir']] }],
+    expected: 'Que o descobrissem, mas pouco: um a três pontos melhor do que os enganados. Não foi nem um.',
+    unknown: 'Porquê. O meu palpite é que há quase sempre comida à vista, e quem tem olhos não precisa de nariz.',
+  },
+];
