@@ -13,10 +13,9 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 1. **A forma do corpo.** Uma silhueta que evolui: comprida ou redonda, mais larga à frente ou atrás, mais ou menos flexível. Cada uma com ganho e preço: o fino nada bem e entra em tocas, mas arrefece; o redondo guarda calor.
 2. **A fruta venenosa.** Custa fruta à árvore e afasta quem lhe estraga a semente. Quem resiste fica com ela só para si, a cor pode avisar ou mentir, e quem guarda o veneno no corpo fica perigoso para quem o caça.
 3. **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
-4. **O estrume.** Fica no chão, alimenta-o, traz parasitas a quem come ali e cheira ao que o bicho comeu.
-5. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só quando houver quem ouça.
-6. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
-7. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
+4. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só quando houver quem ouça.
+5. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
+6. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
 
 ## Que nunca chegaram a ser feitas
 

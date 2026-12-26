@@ -23,6 +23,7 @@ const RULES: [string, [string, string][]][] = [
     ['engana', 'Fruta que engana: duas cores, e uma faz mal'],
     ['insetos', 'Enxames que polinizam, limpam e picam'],
     ['erva', 'Erva, que só sustenta quem é grande'],
+    ['estrume', 'Estrume: comer gasta o chão, e os dejetos devolvem-lhe alimento'],
     ['mato', 'Mato, que tapa a vista e que os bichos abrem ao passar'],
     ['folhas', 'Folhas que se comem, pescoços e árvores altas'],
     ['socorro', 'Árvores que podem largar cheiro quando lhes roem as folhas (com folhas)'],
