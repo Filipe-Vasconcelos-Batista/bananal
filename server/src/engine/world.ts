@@ -1326,10 +1326,12 @@ export class World {
       home.recognised = true;
       this.emit('espécie', {
         id: home.id, nome: home.name, pai: home.root, paiNome: this.species.get(home.root)?.name ?? null, nasceu: home.born,
-        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder), ...(home.root && this.species.has(home.root) && { antes: encodeGenome(this.species.get(home.root)!.founder) }), ...((this.grass || this.leaves) && { verde: 1 }), ...(home.raft && { mar: 1 }), ...(this.brine && !home.raft && !home.foreign && { berco: 1 }),
+        dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder), ...(home.root && this.species.has(home.root) && { antes: encodeGenome(this.species.get(home.root)!.founder) }), ...((this.grass || this.leaves) && { verde: 1 }), ...(home.raft && { mar: 1 }), ...(this.brine && !home.raft && !home.foreign && { berco: 1 }), ...(this.brine && this.fruity(home.id) && { fruta: 1 }),
       });
     }
   }
+  /** Nadar bem já não diz de que se vive: vê-se do que comeu até agora a maior parte deles. */
+  private fruity(id: number): boolean { let all = 0, n = 0; for (const c of this.creatures) if (c.species === id && c.basket[1] > 0) { all++; if (orchard(c.basket)) n++; } return n * 2 > all; }
   private found(c: Creature): void { c.house = c.id; this.houses.set(c.id, { born: c.born, species: this.species.get(c.species)!.name }); }
   /** Quando todos descendem do mesmo antepassado, ele é a Eva da ilha. A contagem recomeça nos vivos de agora. */
   private lookForEve(): void {

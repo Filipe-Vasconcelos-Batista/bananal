@@ -58,6 +58,7 @@ test('as três notícias saem uma vez cada, e só quando duram', () => {
 test('a crónica conta-o, e nenhum texto fica por preencher', () => {
   const says = (type: string, data: WorldEvent['data']) => { const n = narrate({ tick: 9, type, data })!; assert.doesNotMatch(n.title + n.text, /undefined|NaN|null/); return n.text; }, who = { id: 1, nome: 'Musa prima', total: 20, em: 15 };
   assert.match(says('terra firme', { ...who, patas: 50 }), /Já têm patas/); assert.match(says('terra firme', { ...who, patas: 8 }), /cotos/); assert.match(says('terra firme', { ...who, patas: 0 }), /nem patas/); assert.match(says('das árvores', { id: 1, nome: 'Musa prima', comem: 9, total: 12 }), /9 em 12/); assert.match(says('de volta ao mar', { ...who, patas: 10, antes: 60 }), /de 60 para 10/);
+  const kind = { ...who, paiNome: null, pai: 0, dieta: 0.1, agua: 0.9, tamanho: 0.2 }; assert.match(says('espécie', kind), /pastam algas/); assert.match(says('espécie', { ...kind, fruta: 1 }), /vivem do que as árvores dão/);
   const start = says('princípio', { origem: 1, berco: 1 }); assert.match(start, /começa no mar/); assert.doesNotMatch(start, /sem saber nadar|para que serve a boca/); assert.match(says('já diferentes', { id: 1, nome: 'Musa', vivos: 20, nada: 0, grande: 1, carne: 0, mar: 1 }), /viviam no mar/);
 });
 test('quem chega de uma ilha sem a regra traz as patas que aqui fazem falta, se for de terra', () => {

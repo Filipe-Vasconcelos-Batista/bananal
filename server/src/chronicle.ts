@@ -40,7 +40,7 @@ function shift(now: Genome, was: Genome): string {
 function portrait(d: WorldEvent['data']): string {
   const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!, g = d.genoma ? decodeGenome(String(d.genoma)) : null;
   const body = size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
-  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
+  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? d.fruta ? 'nadam bem, mas vivem do que as árvores dão' : 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
   const own = g ? GIFTS.filter(([k, from]) => g[k]! >= from).sort((a, b) => g[b[0]]! - b[1] - g[a[0]]! + a[1]).slice(0, 2).map(([, , w]) => w) : [];
   return `São ${body} e ${food}.${own.length ? ` Têm ${own.join(' e ')}.` : ''}${g && d.antes && d.paiNome ? shift(g, decodeGenome(String(d.antes))) : ''}`;
 }

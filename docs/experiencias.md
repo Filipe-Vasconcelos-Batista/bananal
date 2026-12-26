@@ -1466,6 +1466,44 @@ O resto é só descrição, nas mesmas ilhas e, quando não digo outra coisa, no
 - **A notícia** dos primeiros a deixar de ser como todos eram saiu nas cinco, entre os anos 3,9 e 8,4: em três por nadarem bem, uma delas também por serem grandes e comerem carne, numa só por serem grandes e noutra só pela carne.
 - **As famílias** contam-se por quem nasceu sem mãe, e quem vem numa jangada conta como mais uma, embora descenda de quem cá viveu.
 
+## Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso?
+
+**É a seleção, com folga.** Na Terra toda a vida descende de um só antepassado, e ele vivia na água. Com esta regra a terra do Bananal nasce vazia. Há um antepassado no mar baixo, sessenta cópias dele a rapar algas, e um gene de patas que começa a zero em todos. Sem patas anda-se em terra a um quinto do passo e gasta-se mais 60%. As regras, o [critério](experiencias/2026-12-26-berco.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1351 a 1355), 25 anos cada, com clima, peso, cópia imperfeita e bananeiras com clima e época. O controlo é a mesma ilha com as patas dormentes: o gene muda e vê-se, mas todos andam em terra como se não o tivessem.
+
+A medida é a média do gene das patas em todos os vivos (de 0 a 1), nos anos 16 a 25:
+
+| Semente | Patas | Dormentes | Diferença |
+|---|---|---|---|
+| 1351 | 0,80 | 0,19 | +0,61 |
+| 1352 | 0,93 | 0,28 | +0,64 |
+| 1353 | 0,61 | 0,12 | +0,49 |
+| 1354 | 0,76 | 0,15 | +0,61 |
+| 1355 | 0,90 | 0,18 | +0,72 |
+| Média (erro-padrão) | 0,80 | 0,18 | **+0,61 (0,04)** |
+
+São 16,7 erros-padrão, e o limite é 2,78. Era o que eu previa, e não é uma grande surpresa: fui eu que fiz as patas úteis em terra e pus lá a fruta. O que não escrevi em lado nenhum foi que alguém tivesse de sair do mar. O acaso sozinho também sobe o gene, porque ele não pode descer de zero, e por isso é que se compara com as ilhas dormentes.
+
+O resto é só descrição, sem veredicto, nas mesmas ilhas e nos mesmos anos:
+
+| | Patas | Dormentes | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gene das patas em quem está em terra | 0,90 | 0,19 | +0,71 (0,03) |
+| Gene das patas em quem está na água | 0,69 | 0,18 | +0,50 (0,07) |
+| Parte dos bichos que está em terra | 53% | 63% | −10 pontos (1,5) |
+| Jeito para nadar (gene, de 0 a 1) | 0,75 | 0,56 | +0,18 (0,02) |
+| Habitantes | 309 | 486 | −177 (36) |
+| Espécies com nome | 12,0 | 17,8 | −5,8 (1,5) |
+| Espécies que vivem em terra | 2,3 | 5,3 | −3,0 (0,6) |
+| Modos de vida | 5,1 | 5,6 | −0,6 (0,3) |
+
+- **Primeiro sai-se do mar, e só depois se inventam as patas.** A primeira espécie a viver em terra apareceu entre os anos 1 e 4,8, nos dois braços, com o gene das patas ainda perto de zero. Vai de rastos até à fruta da praia. A primeira a viver sobretudo das árvores veio entre os anos 1,9 e 8,3.
+- **As ilhas com patas têm menos gente**, menos espécies e uma parte menor dos bichos em terra. Não esperava nada disto e não sei porque é. Não medi quem morre de quê, e qualquer explicação seria inventada agora.
+- **Voltar ao mar é raro.** Aconteceu numa das cinco ilhas, a 1353, com três espécies, a primeira no ano 11,8. Só conto quem descende de gente de terra com patas e já as perdeu em metade. Nas ilhas dormentes quase ninguém chega a ter patas que se percam, por isso o zero de lá não quer dizer nada.
+- **A vida nem sempre pega à primeira.** Foi preciso entre um e oito antepassados, e numa das ilhas só pegou no ano 4. Até lá a ilha está quase deserta.
+- **As duas ilhas de cada par não são iguais em tudo.** Partem da mesma semente, mas em três dos cinco pares pegaram antepassados diferentes. É mais uma fonte de acaso, e está contada no erro-padrão.
+
+**O que correu mal.** Ao escrever os testes, já depois de afinar, vi que algumas casas da borda, dadas como mar baixo, estavam em seco e tinham algas. Corrigi antes de validar e disse-o no critério, mas a afinação foi feita com esse erro.
+
 ## Repetir
 
 ```sh
@@ -1527,6 +1565,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
 ./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/firsts.ts 1311 25 iguais > ilhas/1311-iguais.json # semente, anos; «sorte» é o corpo ao acaso, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/landfall.ts 1351 25 patas > ilhas/1351-patas.json # semente, anos; «dormentes» é o controlo, em que as patas se veem mas não fazem nada, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
