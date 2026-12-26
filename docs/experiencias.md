@@ -940,6 +940,42 @@ A diferença é de +0,4 espécies (erro-padrão 1,4), a 0,25 erros-padrão, e o 
 
 O que isto **não** mostra: que a escolha não separe espécies. Com uma exigência de 8 em 100 quase não houve escolha para pôr à prova, e com cinco ilhas só se veria uma diferença de umas quatro espécies. A regra também faz duas coisas ao mesmo tempo, porque deixa escolher e abre a porta entre espécies parecidas, e não as separei. Se a porta aberta tirar espécies e a escolha as der, aqui não se notava.
 
+## Caçam juntos mais do que calhava?
+
+**Não sei.** Um bicho não sabia que havia outro a morder, nem onde, e quem chegava primeiro comia tudo. Dei-lhes dois sentidos: se alguém da mesma cor, à vista, anda a morder outro bicho, sentem se está perto e para que lado. E quem mordeu o morto nos seus últimos dois segundos tem cinco segundos para comer antes dos outros. As regras, o [critério](experiencias/2026-12-26-bando.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1121 a 1125), 25 anos cada. No controlo tudo é igual, mas o lado é falso: o companheiro parece estar noutro sítio, tirado à sorte dentro do que se vê.
+
+Das mortes por dentada dos anos 16 a 25, a parte em que pelo menos dois morderam a presa nos últimos dois segundos dela:
+
+| Semente | Lado certo | Lado falso | Diferença |
+|---|---|---|---|
+| 1121 | 43,1% | 42,6% | +0,4 |
+| 1122 | 50,2% | 48,5% | +1,6 |
+| 1123 | 57,1% | 29,1% | +27,9 |
+| 1124 | fora | fora | |
+| 1125 | 39,5% | 36,2% | +3,3 |
+| Média (erro-padrão) | 47,5% | 39,1% | **+8,3 pontos (6,6)** |
+
+São 1,27 erros-padrão. Na 1124 o lado certo só teve 74 mortes por dentada em dez anos, menos do que as 100 que o critério pedia, e por isso ficou de fora com o seu par. Com quatro pares o limite é 3,18. Era o que eu previa. As quatro diferenças são para cima, mas quase tudo vem de uma só ilha, e nas outras três vai de 0,4 a 3,3 pontos.
+
+**O que se viu.** Só descrição, nas cinco ilhas e nos mesmos anos:
+
+| | Lado certo | Lado falso | Diferença (erro-padrão) |
+|---|---|---|---|
+| Presa ao pé de quem a mordeu, em companhia | 0,96 | 0,93 | +0,03 (0,01) |
+| Presa ao pé de quem a mordeu, um só | 0,96 | 0,86 | +0,09 (0,03) |
+| Mortes por dentada, por ano | 747 | 1177 | −429 (330) |
+| Caçadores | 38 | 65 | −27 (25) |
+| Habitantes | 189 | 221 | −33 (48) |
+| Modos de vida | 2,8 | 3,7 | −0,9 (0,8) |
+| Espécies com nome | 6,0 | 6,9 | −0,9 (2,4) |
+
+- **Já se matava em companhia sem regra nenhuma.** Na afinação, em três ilhas de sempre, foram 34%, 48% e 54% das mortes. O mal de várias dentadas soma-se, e quem anda aos montes acaba por morder o mesmo. Isso não é um bando.
+- **Não apareceu o caçador pequeno de presas grandes.** O número é o comprimento da presa a dividir pelo de quem a mordeu: em média são quase iguais, e as presas de vários não são maiores do que as de um só. Uma presa uma vez e meia mais comprida do que todos os que a morderam caiu pelo menos uma vez em oito das dez ilhas, depois do primeiro ano. É a notícia que a crónica dá.
+
+**O que correu mal.** Uma ilha quase sem caça gastou um par. E quando pus a marca no mapa apareciam mais de cem de uma vez, porque muitos bichos se mordiscam sem consequência. Passou a mostrar-se só quando a presa já perdeu metade da saúde. Isto não mexe na ilha.
+
+O que isto **não** mostra: que a companhia não sirva de nada. Os dois braços sabem que há alguém a morder por perto, e os dois têm a regra da carne: só se pôs à prova saber para onde ir. E um lado falso não é neutro, porque leva quem o segue para o sítio errado. Também não medi se há quem só apareça para dar uma dentada no fim e comer: a regra deixa, e nada o trava. Com quatro ilhas tão diferentes entre si, só uma diferença de uns 21 pontos passava o limite.
+
 ## Repetir
 
 ```sh
@@ -981,6 +1017,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/course.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/suitors.ts evolui 1081 25 escolhe > ilhas/1081-escolhe.json # semente, anos; «neutro» é o controlo
 ./dev.sh server node src/suitors.ts junta ilhas  # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/together.ts evolui 1121 25 certo > ilhas/1121-certo.json # semente, anos; «torto» é o controlo, com o lado falso, e «sem» a ilha de sempre
+./dev.sh server node src/together.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

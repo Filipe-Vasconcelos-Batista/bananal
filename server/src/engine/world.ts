@@ -37,7 +37,7 @@ import {
 import { makeTide, seaAt, shore, type Tide } from './tide.ts';
 import { CHEW, CLAD, CLAD_DAYS, has, HEAVY, noArms, pierce, SHELL_KEEP, TEETH_KEEP, type Arms } from './armour.ts';
 import { COIL, copyFoes, CRUSH, DOSE, HOLD, KIT, kitGenes, kitKeep, kitOf, lets, LOOSEN, NEST_OF, noFoes, PLAIN, SPREADS, TRACE, VENOM_DAYS, venomous, type Foes, type Kit } from './attacks.ts';
-import { BITING, copyCompany, FIRST, GIANT, lately, noCompany, noteBite, SHOWN, type Bites, type Company, type Hunt } from './company.ts';
+import { BITING, copyCompany, FIRST, GIANT, lately, noCompany, noteBite, PERIL, SHOWN, type Bites, type Company, type Hunt } from './company.ts';
 import { CHOICE, doubt, impression, LIMIT, parted, PATIENCE, type Couple, type Court } from './courtship.ts';
 import { AIR, AIR_BITE, CROWN, FLOCK, FLOCK_DAYS, FUEL, GROUNDED, HANG, heightAt, HOP, KEEP, liftOf, PUSH, reachOf, SEEN, SOAKED, type Flock } from './wings.ts';
 
@@ -391,10 +391,10 @@ export class World {
     if (!mate) return;
     const d = Math.sqrt(best) + 1e-6, side = ((mate.y - c.y) * cos - (mate.x - c.x) * sin) / d; this.call[0] = 1 - d / range; this.call[1] = this.misled ? this.misled(c, mate, side) : side;
   }
-  /** Toma nota de uma dentada de `c` em `o`. Quando são vários a morder, a caçada passa a ver-se. */
+  /** Toma nota de uma dentada de `c` em `o`. Quando são vários a morder e a presa está em perigo, a caçada passa a ver-se. */
   private join(c: Creature, o: Creature): void {
     c.prey = o.id; c.bit = this.tick; noteBite(o.bites, c.id, this.tick);
-    if (o.bites.length > 1) this.hunts.set(o.id, { id: o.id, x: o.x, y: o.y, r: o.r, tick: this.tick, who: o.bites.map((b) => b[0]) });
+    if (o.bites.length > 1 && o.health < PERIL) this.hunts.set(o.id, { id: o.id, x: o.x, y: o.y, r: o.r, tick: this.tick, who: o.bites.map((b) => b[0]) });
   }
   /** Se este pedaço de carne ainda é de outros: de quem mordeu o morto nos últimos momentos dele. Um enxame é o bicho 0. */
   private claimed(i: number, id: number): boolean { return !!this.fd[i] && this.company!.claims.some((x) => x[0] === this.fd[i] && !x[2].includes(id)); }

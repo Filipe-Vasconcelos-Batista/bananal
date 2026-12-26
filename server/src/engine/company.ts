@@ -29,5 +29,5 @@ export const copyCompany = (c: Company): Company => ({ claims: c.claims.map(([d,
 export const sharedPart = (c: Company | null): number | null => { const v = c?.last, n = v ? v[0] + v[1] : 0; return n ? Math.round(v![1] / n * 100) : null; };
 /** Uma caçada de vários que se vê agora, só para mostrar: a presa, onde está ou onde caiu, e quem a morde. */
 export interface Hunt { id: number; x: number; y: number; r: number; tick: number; who: number[] }
-/** Quanto tempo uma caçada fica à vista depois da última dentada. */
-export const SHOWN = 45;
+/** Quanto tempo uma caçada fica à vista depois da última dentada, e a saúde abaixo da qual a presa corre mesmo perigo: muitos mordiscam-se sem consequência, e isso não se mostra. */
+export const SHOWN = 45, PERIL = 0.5;
