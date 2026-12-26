@@ -20,7 +20,7 @@ export interface Attacks { genes: number[]; mouth: number[]; lets: number[]; upk
 export function fights(a: Attacks): string {
   const how = a.mouth.map((v, i) => [v, ['a agarrar', 'a apertar', 'no veneno'][i]!] as const).filter(([v]) => v >= 0.02);
   const mouth = how.length === 1 ? `Morde só ${how[0]![1].replace('no veneno', 'com veneno')}.` : `Reparte a dentada: ${list(how.map(([v, t]) => `${pct(v)} ${t}`))}.`;
-  const safe = a.lets.map((v, i) => [v, ['de quem agarra', 'de quem aperta', 'do veneno'][i]!, ['A pele grossa', 'O corpo escorregadio', 'O antídoto'][i]!] as const).filter(([v]) => v < 0.98);
+  const safe = a.lets.map((v, i) => [v, ['da dentada de quem agarra', 'da de quem aperta', 'do veneno'][i]!, ['A pele grossa', 'O corpo escorregadio', 'O antídoto'][i]!] as const).filter(([v]) => v < 0.98);
   const body = safe.length ? safe.map(([v, t, n]) => `${n} trava ${pct(1 - v)} ${t}.`).join(' ') : 'Não resiste a nenhum ataque.';
   const now = `${a.held > 0.2 ? ' Neste momento está preso por quem o aperta.' : ''}${a.poisoned > 0.02 ? ' Tem veneno no corpo.' : ''}`;
   return `${mouth} ${body}${a.upkeep > 0.005 ? ` Com isto gasta mais ${pct(a.upkeep)} parado.` : ''}${now}`;

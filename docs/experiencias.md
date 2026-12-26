@@ -720,6 +720,36 @@ Era o que eu previa. As ilhas são tão diferentes umas das outras que, com cinc
 
 O que isto **não** mostra: que os insetos não façam diferença. O plano tinha quatro braços e mais ilhas, e foi encurtado antes de validar. Não testei se aprender as cores serve de alguma coisa, nem mais de 25 anos.
 
+## Três ataques e três resistências
+
+**Não sei se a pergunta continua a mudar.** A carapaça era uma só defesa, boa contra tudo, e quase acabou com a caça. Aqui há três maneiras de morder (agarrar, apertar, veneno) e uma resistência para cada uma, que não serve contra as outras. Se toda a gente resistir a uma, devia passar a compensar outra. As regras, o [critério](experiencias/2026-12-26-ataques.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1021 a 1025), 25 anos cada. No controlo os genes mudam mas não fazem nada.
+
+Em cada ano medi que parte da boca dos caçadores vai para cada ataque. «Ida e volta» é tudo o que essa mistura andou do ano 6 ao 25, menos a distância entre o princípio e o fim. Um ataque que vence de uma vez e fica dá 0.
+
+| | Com a regra | Controlo | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Ida e volta (4 pares) | 0,79 | 1,10 | −0,31 (0,30) | −1,0: não sei |
+
+Era o que eu previa. O limite era 2,78 erros-padrão. Uma ilha nunca teve caçadores com a regra ligada, e o critério manda deixá-la de fora com o seu par. Com quatro pares o limite certo seria até mais alto, 3,18, mas aqui não faz diferença.
+
+**O que se viu.** Só descrição, nos anos 6 a 25:
+
+| | Com a regra | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Mortes por dentada, por ano | 423 | 818 | −395 (410) |
+| Caçadores | 35 | 48 | −13 (24) |
+| Espécies com nome | 7,4 | 7,8 | −0,5 (1,5) |
+| Tempo em que os três modos de vida convivem | 62% | 66% | −4 pontos (26) |
+| Vezes em que outro ataque passou para a frente | 0,6 | 0,4 | 0,2 (0,8) |
+
+- **Uma ilha fez o que eu esperava.** Na 1021 a pele grossa subiu de 2% até passar de metade do corpo. A partir do ano 15 o veneno subiu também, e do ano 20 em diante matou mais do que as garras. Mas não voltou atrás: foi uma mudança, e não uma roda. É uma ilha, e não prova que uma coisa tenha puxado pela outra.
+- **Na 1025 trocou-se três vezes de ataque**, mas nessa altura havia poucos caçadores e quase não se matava ninguém. Com tão poucos, o acaso faz o mesmo.
+- **A caça.** Com a regra houve metade das mortes por dentada (52%). A média diz pouco: em três das cinco ilhas com a regra quase não se caçou (75, 28 e 63 mortes por ano), e no controlo também houve uma assim (11) e outras duas fracas (189 e 291). Não digo que a regra não faça mal à caça. Digo que não o consigo ver com cinco ilhas.
+
+**O que correu mal.** Na primeira volta da afinação, apertar quase não matava: o mal dependia duas vezes do gene, e um pouco dele não servia de nada. Era um vale escondido, dos que eu queria evitar, e foi corrigido antes de validar. A segunda volta ficou nos 53% das mortes por dentada, pouco acima da metade que me tinha imposto, com duas ilhas de três quase sem caça. Não afinei mais. E a medida gasta-se em ilhas sem caça: com meia dúzia de caçadores, a mistura anda ao acaso.
+
+O que isto **não** mostra: que a roda não exista. Vinte e cinco anos podem ser pouco, porque os genes partem do zero e só a meio da história há defesas a sério. Também não mostra o que faria um cérebro que sentisse a que é que a presa resiste: aqui ninguém o sente, e morde-se às cegas.
+
 ## Repetir
 
 ```sh
@@ -756,6 +786,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
 ./dev.sh server node src/race-table.ts ilhas     # junta uma pasta com tudo isto e responde às perguntas
+./dev.sh server node src/turnover.ts evolui 1021 25 ligado > ilhas/1021-ligado.json # semente, anos; «neutro» é o controlo
+./dev.sh server node src/turnover.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/swarms.ts 981 25 insetos > ilhas/981-insetos.json # semente, anos
 ./dev.sh server node src/swarms.ts 981 25 fruta ilhas/981-insetos.json > ilhas/981-fruta.json # a mesma comida em fruta: precisa do ficheiro anterior; «sem» é a ilha de sempre
 ./dev.sh server node src/swarms-table.ts ilhas/98*.json # junta tudo e responde à pergunta

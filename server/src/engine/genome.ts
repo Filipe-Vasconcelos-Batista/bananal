@@ -231,12 +231,12 @@ export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut
  * Os últimos genes que estão no valor com que todos nascem não se escrevem, como antes de existirem: sem essas regras, o que se
  * guarda é igual, letra a letra. O cuidado escreve-se sempre, porque já se escrevia.
  * Um cérebro que cresce escreve-se de outra maneira, que diz a versão e quantos genes do corpo tem: `n1.` com o número de genes do corpo e os números todos.
+ * Também aí se calam os últimos, mas só os que vieram depois dos dentes: os outros já se escreviam.
  */
 export function encodeGenome(g: Genome): string {
-  if (grows(g)) return `n1.${NG}:${Buffer.from(g.buffer, g.byteOffset, g.byteLength).toString('base64')}`;
-  let body = NG; while (body > G.breath && g[body - 1] === LATER[body - 1 - OLD]![1]) body--;
+  const least = grows(g) ? G.teeth + 1 : G.breath; let body = NG; while (body > least && g[body - 1] === LATER[body - 1 - OLD]![1]) body--;
   const v = body < NG ? Float32Array.from([...g.subarray(0, body), ...g.subarray(NG)]) : g;
-  return Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64');
+  return `${grows(g) ? `n1.${body}:` : ''}${Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64')}`;
 }
 /** Também lê genomas de antes de um ou mais dos genes que vieram depois: os que faltam entram com o valor com que todos nascem. */
 export function decodeGenome(s: string): Genome {

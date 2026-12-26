@@ -68,12 +68,14 @@ test('um cérebro de sempre passa a poder crescer e volta atrás, sem mudar o qu
   const v = renumber(twice(twice(small, 0, 900), 4, 901), (() => { let n = 20; return () => n++; })()); assert.deepEqual(pieces(v), [1, 2, 3, 4, 20, 21]); assert.equal(v[HEAD + 5 * UNIT + 1], 20);
 });
 test('escreve-se com a versão, e os genomas de sempre leem-se e escrevem-se como dantes', () => {
-  const g = twice(randomGenome(new Rng(9), true), 1, 500), s = encodeGenome(g); assert.ok(s.startsWith(`n1.${NG}:`)); assert.deepEqual(decodeGenome(s), g); assert.deepEqual(foreignGenome(s), g);
+  const g = twice(randomGenome(new Rng(9), true), 1, 500), s = encodeGenome(g), WRITTEN = G.teeth + 1; assert.ok(s.startsWith(`n1.${WRITTEN}:`)); assert.deepEqual(decodeGenome(s), g); assert.deepEqual(foreignGenome(s), g);
+  // Os genes que vieram depois dos dentes só se escrevem quando já mudaram.
+  const later = g.slice(); later[NG - 1] = 0.3; assert.ok(encodeGenome(later).startsWith(`n1.${NG}:`)); assert.deepEqual(decodeGenome(encodeGenome(later)), later);
   const old = randomGenome(new Rng(9)); assert.doesNotMatch(encodeGenome(old), /:/); assert.deepEqual(decodeGenome(encodeGenome(old)), old);
   // De um Bananal com menos genes no corpo.
   const less = Float32Array.from([...g.subarray(0, G.wings), ...g.subarray(NG)]); assert.deepEqual(decodeGenome(`n1.${G.wings}:${Buffer.from(less.buffer).toString('base64')}`), g);
   const spoil = (f: (v: Genome) => void) => { const v = g.slice(); f(v); return encodeGenome(v); };
-  for (const bad of [s.slice(0, -8), s.replace(`${NG}`, `${NG + 1}`), `n1.${NG}:`, spoil((v) => { v[HEAD] = 2; }), spoil((v) => { v[HEAD] = 1.5; }), spoil((v) => { v[HEAD + 1] = 7; }), spoil((v) => { v[HEAD] = NaN; }), spoil((v) => { v[HEAD + 9] = 5; }), spoil((v) => { v[0] = 2; })]) assert.equal(foreignGenome(bad), null);
+  for (const bad of [s.slice(0, -8), s.replace(`n1.${WRITTEN}`, `n1.${WRITTEN + 1}`), s.replace(`n1.${WRITTEN}`, `n1.${NG + 1}`), `n1.${NG}:`, spoil((v) => { v[HEAD] = 2; }), spoil((v) => { v[HEAD] = 1.5; }), spoil((v) => { v[HEAD + 1] = 7; }), spoil((v) => { v[HEAD] = NaN; }), spoil((v) => { v[HEAD + 9] = 5; }), spoil((v) => { v[0] = 2; })]) assert.equal(foreignGenome(bad), null);
 });
 test('cada neurónio custa o mesmo por instante, e só onde o cérebro cresce', () => {
   const spent = (g: Genome, rule: boolean) => { const w = new World(3, false); w.spontaneous = false; w.minds = rule; const v = g.slice(); v.fill(0, NG, HEAD); for (let i = HEAD; i < v.length; i++) if ((i - HEAD) % UNIT >= OUT) v[i] = 0; const c = w.spawn(v, 1000, 700, null, 1000), e = c.energy; run(w, 1); return e - c.energy; };

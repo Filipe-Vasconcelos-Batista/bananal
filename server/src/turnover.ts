@@ -51,7 +51,8 @@ function report(dir: string): void {
   const all = readdirSync(dir).filter((x) => x.endsWith('.json')).map((x) => JSON.parse(readFileSync(`${dir}/${x}`, 'utf8')) as Isle), seeds = [...new Set(all.map((e) => e.seed))].sort(), of = (s: number, a: string) => all.find((e) => e.seed === s && e.arm === a)!;
   const say = (name: string, v: (e: Isle) => number, d = 3, verdict = false) => {
     const on = seeds.map((s) => v(of(s, 'ligado'))), off = seeds.map((s) => v(of(s, 'neutro'))), x = on.map((a, i) => a - off[i]!).filter(Number.isFinite), m = mean(x), se = Math.sqrt(x.reduce((s, y) => s + (y - m) ** 2, 0) / (x.length - 1) / x.length), z = m / se;
-    console.log(`${name}${x.length < seeds.length ? ` (só ${x.length} pares)` : ''}: ${f(mean(on), d)} e ${f(mean(off), d)}, diferença ${f(m, d)} (ep ${f(se, d)}), ${f(z, 2)} ep${verdict ? ` → ${z > SURE ? 'SIM' : z < -SURE ? 'AO CONTRÁRIO' : 'não sei'}` : ''}   [${on.map((a) => f(a, d)).join(' ')}] [${off.map((a) => f(a, d)).join(' ')}]`);
+    const both = (v: number[]) => mean(v.filter((_, i) => Number.isFinite(on[i]! - off[i]!)));
+    console.log(`${name}${x.length < seeds.length ? ` (só ${x.length} pares)` : ''}: ${f(both(on), d)} e ${f(both(off), d)}, diferença ${f(m, d)} (ep ${f(se, d)}), ${f(z, 2)} ep${verdict ? ` → ${z > SURE ? 'SIM' : z < -SURE ? 'AO CONTRÁRIO' : 'não sei'}` : ''}   [${on.map((a) => f(a, d)).join(' ')}] [${off.map((a) => f(a, d)).join(' ')}]`);
   };
   const late = (k: (a: Year) => number) => (e: Isle) => mean(e.anos.slice(FROM - 1).map(k));
   console.log(`Sementes ${seeds.join(' ')}; anos ${FROM} a ${all[0]!.anos.length}; ligado e neutro\n`);
