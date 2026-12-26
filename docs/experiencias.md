@@ -1516,6 +1516,26 @@ Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava mui
 
 A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
 
+## Quando se nasce pequeno e se cresce com o que se come, dá-se mais a cada cria?
+
+**Não sei.** Uma cria nascia com o corpo todo. Com esta regra nasce pequena, cresce com o que recebe e só tem crias quando é adulta, por isso dar-lhe mais ao nascer passa a poupar-lhe tempo. O [critério](experiencias/2026-12-26-infancia.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1431 a 1435), 25 anos cada, com as regras de um mundo novo e com o cuidado ligado.
+
+| Anos 16 a 25 | Crescem | Nascem feitos | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene do que se dá a cada cria** (a pergunta) | 0,57 | 0,44 | **+0,13 (0,06)** |
+| Energia que cada cria recebe ao nascer | 47 | 39 | +8 (4) |
+| Gene do cuidado | 0,19 | 0,19 | 0,00 (0,06) |
+| Mortes de quem ainda não podia ter crias | 65% | 19% | +47 pontos (3) |
+| Habitantes | 151 | 139 | +12 (21) |
+| Gene do tamanho | 0,39 | 0,40 | −0,01 (0,04) |
+| Modos de vida | 2,0 | 2,6 | −0,6 (0,3) |
+
+A diferença é de 2,14 erros-padrão, e o limite eram 2,78. Foi positiva em quatro ilhas e um pouco negativa na outra (+0,19, +0,20, +0,03, +0,30 e −0,05), e do tamanho que eu esperava. Pode haver um efeito, mas cinco ilhas não chegam para o dizer.
+
+O resto da tabela é só descrição. O que mais muda é quem morre: quase duas em cada três mortes são de quem ainda não chegou a adulto. Quem lá chega demora em média dia e meio, e não meio. O cuidado ficou igual nos dois braços e os corpos não encolheram, embora um corpo pequeno se faça mais depressa. Em duas das cinco ilhas com a regra a vida demorou quatro anos a passar dos sessenta bichos, que é o número até onde a ilha vai deitando bichos novos.
+
+Juntar esta regra à da vida que começa no mar é arriscado. Vi quatro ilhas com as duas (sementes 1441 a 1444), sem critério escrito antes, e ao fim de seis anos a vida ainda não se tinha aguentado em nenhuma. Sem crescer, nas mesmas quatro, só numa parecia ter pegado.
+
 ## Se um corpo não deixar carne vinda do nada, caça-se mais?
 
 **Não sei.** Um corpo deixava sempre a mesma carne, tivesse o bicho comido muito ou nada, e uma cria que morria à fome no primeiro dia valia mais morta do que a mãe gastou a fazê-la. Com a regra nova, a carne faz-se do que se come. O [critério](experiencias/2026-12-26-corpo.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1421 a 1425), 25 anos cada, com as regras de um mundo novo.
@@ -1589,6 +1609,39 @@ O resto é só descrição, sem veredicto, nas mesmas ilhas e nos mesmos anos:
 
 **O que correu mal.** Ao escrever os testes, já depois de afinar, vi que algumas casas da borda, dadas como mar baixo, estavam em seco e tinham algas. Corrigi antes de validar e disse-o no critério, mas a afinação foi feita com esse erro.
 
+## Se quem voa pescar no mar e o vento o levar, há mais quem voe?
+
+**Não sei, e quase ninguém foi pescar.** Na natureza são as aves do mar que voam por cima da água, lá pescam e dão com ilhas novas. Aqui, quem voava passava por cima dos cardumes sem tirar nada, e o vento não lhe mexia. Com a regra nova apanha de raspão um pouco do que anda à superfície, e o vento empurra-o. O [critério](experiencias/2026-12-26-aves.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1441 a 1445), 25 anos cada. No outro braço há as mesmas asas, os mesmos cardumes e o mesmo vento, mas quem voa não pesca nem é empurrado.
+
+A medida é a parte dos vivos que pode voar, nos anos 16 a 25:
+
+| Semente | Mar | Terra | Diferença (pontos) |
+|---|---|---|---|
+| 1441 | 4,9% | 1,8% | +3,1 |
+| 1442 | 8,3% | 3,0% | +5,3 |
+| 1443 | 6,0% | 9,2% | −3,3 |
+| 1444 | 1,3% | 1,7% | −0,4 |
+| 1445 | 8,9% | 5,1% | +3,9 |
+| Média (erro-padrão) | 5,9% | 4,2% | **+1,7 (1,6)** |
+
+São 1,10 erros-padrão, e o limite é 2,78. O resto é só descrição:
+
+| Anos 16 a 25 | Mar | Terra | Diferença (erro-padrão) |
+|---|---|---|---|
+| Comida pescada a voar | 0,03% | 0 | |
+| Comida que veio dos cardumes, a nadar ou a voar | 0,9% | 2,1% | −1,2 pontos (0,5) |
+| Bichos no ar | 2,9% | 2,2% | +0,7 pontos (1,0) |
+| Bichos no ar por cima do mar fundo | 0,12% | 0,09% | +0,03 pontos (0,07) |
+| Gene das asas | 0,40 | 0,43 | −0,04 (0,03) |
+| Habitantes | 120 | 120 | 0 (5) |
+| Espécies com nome | 4,1 | 3,9 | +0,2 (0,4) |
+
+- **A comida está lá e ninguém a vai buscar.** De cada cem bichos no ar, uns quatro estavam por cima do mar fundo, com a regra ou sem ela. Mesmo na ilha em que se pescou mais, veio daí 0,07% da comida. Por isso, a diferença que há entre os braços dificilmente vem do peixe. O empurrão do vento também muda a história de cada ilha, e não o separei da pesca.
+- **Não me parece ser por falta de sentido.** Todos já sentem o cardume mais próximo e o lado dele, voem ou não, à distância da vista. Mas quem vive no meio da terra não tem nenhum à vista, e quem quase nunca passa por lá não pode aprender o que isso quer dizer. É um palpite, que não testei.
+- **Em nenhuma das dez ilhas apareceu a notícia de uma espécie que voa**, nem a de uma que viva do mar.
+
+O que isto **não** mostra: que pescar a voar não sirva a quem viva na costa. Mostra que, em 25 anos e numa ilha só, não se chegou a essa maneira de viver. Com ilhas tão diferentes entre si, só uma diferença de uns quatro pontos passava o limite.
+
 ## A evolução quer guardar comida?
 
 **Não sei, e nada aponta para o sim.** Agora pode enterrar-se fruta. Quem tem o gene e já comeu bem enterra a fruta madura em que toca, lembra-se de onde está a mais próxima das suas, e os outros só dão com ela por acaso. O [critério](experiencias/2026-12-26-despensa.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1401 a 1405), 25 anos cada. No controlo tudo é igual e custa o mesmo, mas quem enterra esquece-se logo: não sente onde está o que é seu, nem o encontra melhor do que os outros.
@@ -1637,7 +1690,9 @@ O resto é só descrição:
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/gulls.ts 1441 25 mar > ilhas/1441-mar.json # num contentor; semente, anos; «terra» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/carrion.ts 1421 25 feitos > ilhas/1421-feitos.json # num contentor; semente, anos; «dados» é o outro braço, e uma pasta em vez da semente junta tudo
+./dev.sh server node src/growing.ts 1431 25 crescem > ilhas/1431-crescem.json # semente, anos; «feitos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/hoarders.ts 1401 25 lembra > ilhas/1401-lembra.json # num contentor; semente, anos; «esquece» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor

@@ -11,9 +11,10 @@ import { bicho, follow, send, state } from '../net';
 import { sees } from '../eyes';
 import { courts, said } from '../glances';
 import { feeds } from '../grass';
+import { grows } from '../growth';
 import { helped } from '../hunts';
 import { smells } from '../marks';
-import { plunges } from '../shoals';
+import { gulls, plunges } from '../shoals';
 import { reaches } from '../leaves';
 import { spent } from '../stamina';
 import { strays } from '../first';
@@ -98,6 +99,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}{{ helped(bicho.kills, bicho.company?.shared) }}.</p>
       <p v-if="bicho.stuff && !state.lost" class="facts">{{ builds(bicho.stuff) }}</p>
+      <p v-if="bicho.childhood" class="facts">{{ grows(bicho.childhood) }}</p>
       <p v-if="bicho.ill && !state.lost" class="facts"><strong>Está doente.</strong> Tem um parasita que prefere a cor {{ bicho.ill.colour }} e lhe rouba energia. Se aguentar, sara em cerca de {{ days(bicho.ill.left) }}.</p>
       <p v-else-if="bicho.immune && !state.lost" class="facts">Já venceu um parasita da cor {{ bicho.immune.colour }}. Resiste a outros parecidos durante mais {{ days(bicho.immune.left) }}.</p>
       <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="savePassport(bicho)">Guardar passaporte</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
@@ -133,6 +135,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.nose && !state.lost && Math.max(bicho.nose.fruit, bicho.nose.meat) > 0.15" class="facts">O vento traz-lhe cheiro a {{ bicho.nose.fruit <= 0.15 ? 'carne' : bicho.nose.meat <= 0.15 ? 'fruta madura' : 'fruta madura e a carne' }}.</p>
       <p v-if="bicho.seeds && !state.lost" class="facts">Leva {{ bicho.seeds === 1 ? 'uma semente' : `${['', '', 'duas', 'três', 'quatro'][bicho.seeds]} sementes` }} na barriga. {{ bicho.seeds === 1 ? 'Vai' : 'Vão' }} cair onde calhar.</p>
       <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>
+      <p v-if="bicho.seabird && !state.lost && gulls(bicho.seabird)" class="facts">{{ gulls(bicho.seabird) }}</p>
       <p v-if="bicho.leaves" class="facts">{{ reaches(bicho.leaves) }}</p>
       <p v-if="bicho.burrow" class="facts">{{ burrows(bicho.burrow) }}</p>
       <p v-if="bicho.scent && !state.lost" class="facts"><i v-if="!bicho.scent.wet && bicho.scent.top !== null" class="swatch" :style="{ background: familyColor(bicho.scent.top) }" />{{ smells(bicho.scent) }}</p>

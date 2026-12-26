@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { HOLD } from '../../server/src/engine/depths.ts';
 import { SHOAL as SENT } from '../../server/src/frame.ts';
 import type { Critter } from '../src/net.ts';
-import { Bubbles, drawShoal, plunges, readShoals, SHOAL } from '../src/shoals.ts';
+import { Bubbles, drawCatch, drawShoal, gulls, plunges, readShoals, SHOAL } from '../src/shoals.ts';
 
 /** Uma tela que só conta quantas vezes se chama cada coisa. */
 const canvas = () => { const n: Record<string, number> = {}; return { n, g: new Proxy({}, { get: (_, k) => () => { n[k as string] = (n[k as string] ?? 0) + 1; }, set: () => true }) as CanvasRenderingContext2D }; };
@@ -18,4 +18,9 @@ test('há bolhas quando alguém vem à tona, e só nessa altura', () => {
 });
 test('a ficha diz de que vive e quanto tempo aguenta', () => {
   assert.match(plunges({ share: null, dive: 0, under: false, air: 1 }), /Ainda não comeu nada\. Não mergulha/); assert.match(plunges({ share: 0.4, dive: 1, under: true, air: 0.5 }), new RegExp(`40% .*água ${Math.round(HOLD / 30)} segundos.*terra`)); assert.match(plunges({ share: 0.4, dive: 0.05, under: false, air: 1 }), /menos de um segundo/); assert.match(plunges({ share: 0, dive: 0.11, under: false, air: 1 }), /quase nada.* 1 segundo,/);
+});
+test('quem pesca a voar leva um peixe na boca, e a ficha diz quanto já apanhou', () => {
+  const { n, g } = canvas(); drawCatch(g, 9, 0.3); assert.ok(n.ellipse === 1 && n.fill === 1);
+  assert.equal(gulls({ flies: false, share: 0, fishing: false }), ''); assert.equal(gulls({ flies: false, share: null, fishing: false }), ''); assert.match(gulls({ flies: true, share: null, fishing: false }), /^Pode apanhar.*quase não/);
+  assert.equal(gulls({ flies: true, share: 0.4, fishing: true }), 'Anda a pescar sem pousar. Apanhou no mar, a voar, 40% do que já comeu.'); assert.match(gulls({ flies: false, share: 0.2, fishing: false }), /^Apanhou.*20%/);
 });

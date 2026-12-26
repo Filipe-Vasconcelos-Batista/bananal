@@ -47,3 +47,16 @@ export function plunges(o: Diver): string {
   const secs = 280 * o.dive / 30, long = secs < 0.95 ? 'menos de um segundo' : `${secs.toFixed(0)} ${Math.round(secs) === 1 ? 'segundo' : 'segundos'}`;
   return `${o.share === null ? 'Ainda não comeu nada.' : o.share < 0.005 ? 'Do que já comeu, quase nada veio do mar fundo.' : `Do que já comeu, ${Math.round(o.share * 100)}% da energia veio do mar fundo.`} ${o.dive < 0.005 ? 'Não mergulha: dos cardumes só apanha o que anda à superfície.' : `Aguenta debaixo de água ${long}, e depois tem de vir à tona.${o.dive >= 0.1 ? ' Em terra anda mais devagar do que quem não mergulha.' : ''}`}`;
 }
+
+/** Um peixinho de prata na boca de quem pesca a voar, a abanar a cauda. O bicho está na origem, virado para a direita. `t` vai de 0 a 1 e volta ao princípio. */
+export function drawCatch(g: CanvasRenderingContext2D, r: number, t: number): void {
+  const x = r * 1.35, l = r * 0.42, tail = Math.sin(t * 2 * Math.PI) * r * 0.12; g.fillStyle = '#eef7fb'; g.strokeStyle = '#2f6f92'; g.lineWidth = Math.max(0.5, r * 0.07);
+  g.beginPath(); g.ellipse(x, 0, r * 0.17, l, 0, 0, 7); g.moveTo(x, l * 0.85); g.lineTo(x - r * 0.18 + tail, l * 1.45); g.lineTo(x + r * 0.18 + tail, l * 1.45); g.closePath(); g.fill(); g.stroke();
+}
+
+export interface Seabird { flies: boolean; /** parte do que comeu na vida que apanhou no mar a voar */ share: number | null; fishing: boolean }
+/** O que a ficha diz de quem pesca a voar. Nada de quem não voa nem apanhou nada. */
+export function gulls(o: Seabird): string {
+  const part = o.share ?? 0; if (!o.flies && !part) return '';
+  return `${o.fishing ? 'Anda a pescar sem pousar. ' : ''}${part < 0.005 ? 'Pode apanhar peixe miúdo a voar, mas ainda quase não o fez.' : `Apanhou no mar, a voar, ${Math.round(part * 100)}% do que já comeu.`}`;
+}

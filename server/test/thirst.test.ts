@@ -4,7 +4,7 @@ import { think as thinkWeb } from '../../web/src/brain.ts';
 import { narrate } from '../src/chronicle.ts';
 import { duel } from '../src/duel.ts';
 import { BODY, courses, encodeFrame } from '../src/frame.ts';
-import { DAY, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
+import { DAY, SEA, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { EXTRA } from '../src/engine/extra.ts';
 import { blankInputs, crossover, decodeGenome, distance, encodeGenome, extrasOf, fit, foreignGenome, G, GENOME_LEN, grows, HEAD, layered, moreOf, mutate, mutateExtras, narrow, neuronsOf, NG, NH, NI, NO, randomGenome, renumber, rewire, think, UNIT, widen, type Genome } from '../src/engine/genome.ts';
 import { BORN, SLOTS } from '../src/engine/mind.ts';
@@ -117,4 +117,9 @@ test('no mar gasta menos água quem está feito para ele', () => {
 test('a lista de sentidos lê-se como se escreveu, também quando são mais do que cabia na soma de antes', () => {
   const plain = randomGenome(new Rng(5), true); for (const m of [1, 5, 2 ** 22, 2 ** 23 - 1, 2 ** 23, 2 ** 23 + 1, 2 ** 24 - 1, 2 ** 24, 2 ** 26 + 12345, 2 ** 29 - 1]) { const g = fit(plain, m); assert.equal(extrasOf(g), m); assert.equal(neuronsOf(g), neuronsOf(plain)); same(fit(g, 0), plain); }
   assert.equal(fit(plain, 5).at(-1), 2 ** 23 + 5);
+});
+test('onde se bebe do mar, quem está feito para ele enche a reserva, quem nada a meio não bebe nada, e isso guarda-se com a ilha', () => {
+  const at = (aqua: number, salty: boolean) => { const w = wet(new World(3)); w.spontaneous = false; w.salty = salty; const i = w.terrain.shallow.find((t) => !w.now!.bank[t] && w.terrain.elevation[t]! < SEA - 0.02)!, g = new Float32Array(GENOME_LEN); g[G.size] = 0.5; g[G.aqua] = aqua; const c = w.spawn(g, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, null, 1000); c.water = 0.1; run(w, 200); return { w, water: c.water }; };
+  assert.ok(at(1, false).water <= 0.1); assert.equal(at(1, true).water, 1); assert.ok(Math.abs(at(0.75, true).water - 0.5) < 0.01); assert.ok(at(0.5, true).water < 0.1); assert.equal(at(0.5, true).water, at(0.5, false).water);
+  const { w } = at(1, true); assert.equal(World.load(JSON.parse(JSON.stringify(w.save()))).salty, true); assert.ok(!('salty' in at(1, false).w.save()));
 });

@@ -25,7 +25,7 @@ import { gazette } from './gazette.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
-import { birthMap, courses, encodeFilm, encodeFrame, encodeGlances, encodeHoles, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, nightStats, oldBeds, swarmStats } from './frame.ts';
+import { birthMap, courses, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHoles, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, nightStats, oldBeds, swarmStats } from './frame.ts';
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
@@ -45,7 +45,7 @@ const islands = new Islands(DATA, slug(env.ILHA ?? '') || 'natal-2026');
 let store!: Store, world!: World, pedigree!: Pedigree, ground!: Ground, lawn!: Lawn, birth: ReturnType<typeof birthMap> | null = null, landRev = 0;
 let speed = SPEEDS.includes(Number(env.VELOCIDADE)) ? Number(env.VELOCIDADE) : 4;
 /** As regras só contam para uma ilha que nasce agora. Depois pertencem-lhe, e voltam com ela. */
-function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; sorts?: boolean; tide?: boolean; rain?: boolean; breath?: boolean; wings?: boolean; armour?: boolean; attacks?: boolean; eras?: boolean; weight?: boolean; buoy?: boolean; seeds?: boolean; wind?: boolean; slips?: boolean; taste?: boolean; minds?: boolean; insects?: boolean; rivers?: boolean; encounters?: boolean; geography?: boolean; courtship?: boolean; grass?: boolean; company?: boolean; nights?: boolean; deep?: boolean; leaves?: boolean; burrows?: boolean; marks?: boolean; volcano?: boolean; cleaning?: boolean; origin?: boolean; flesh?: boolean; quality?: boolean; alone?: boolean; sea?: boolean; larder?: boolean } = {}): void {
+function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; sorts?: boolean; tide?: boolean; rain?: boolean; breath?: boolean; wings?: boolean; armour?: boolean; attacks?: boolean; eras?: boolean; weight?: boolean; buoy?: boolean; seeds?: boolean; wind?: boolean; slips?: boolean; taste?: boolean; minds?: boolean; insects?: boolean; rivers?: boolean; encounters?: boolean; geography?: boolean; courtship?: boolean; grass?: boolean; company?: boolean; nights?: boolean; deep?: boolean; leaves?: boolean; burrows?: boolean; marks?: boolean; volcano?: boolean; cleaning?: boolean; origin?: boolean; flesh?: boolean; quality?: boolean; childhood?: boolean; alone?: boolean; seabirds?: boolean; sea?: boolean; larder?: boolean } = {}): void {
   // Abre a nova antes de largar a antiga: se falhar, a que está aberta continua.
   const next = new Store(join(DATA, `${name}.db`)), saved = next.restore(), flora = FLORA || (saved ? !!saved.flora : !!rules.flora || !!rules.sorts || !!rules.leaves), nextWorld = saved ? World.load(saved) : new World(hashSeed(name), true, flora && rules.sorts ? 2 : flora, !!rules.tide && SIZE === 1);
   if (!saved && rules.rain) nextWorld.rain = RAIN;
@@ -62,7 +62,7 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   if (!saved && rules.attacks) nextWorld.attacks = nextWorld.attacksMutate = true;
   if (!saved && rules.minds) nextWorld.minds = nextWorld.mindsMutate = true;
   if (!saved && rules.insects) nextWorld.hive();
-  if (!saved && rules.rivers) nextWorld.irrigate();
+  if (!saved && rules.rivers) { nextWorld.irrigate(); nextWorld.salty = true; }
   if (!saved && rules.encounters) nextWorld.acquaint();
   if (!saved && rules.geography) nextWorld.mould();
   if (!saved && rules.courtship) nextWorld.choose();
@@ -78,15 +78,17 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   if (!saved && rules.origin) nextWorld.level();
   if (!saved && rules.flesh) nextWorld.thrift();
   if (!saved && rules.quality) nextWorld.nourish();
+  if (!saved && rules.childhood) nextWorld.rear();
   if (!saved && rules.alone) nextWorld.alone = true;
   if (!saved && rules.sea) nextWorld.spring();
+  if (!saved && rules.seabirds) nextWorld.skim();
   if (!saved && rules.larder) nextWorld.hoard();
   nextWorld.parasites = env.PARASITAS === '1';
   nextWorld.care = nextWorld.careMutates = CARE;
   nextWorld.flora = flora;
   if (store) { keep(); store.close(); }
   store = next; world = nextWorld; ground = new Ground(world); lawn = new Lawn(world); landRev = world.landRev; birth = world.geo ? birthMap(world) : null; pedigree = new Pedigree(world, saved ? store.pedigree() : []); islands.open(name);
-  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: nextWorld.climate ? 1 : 0, eras: nextWorld.climate?.eras ? 1 : 0, peso: nextWorld.weight ? 1 : 0, boia: nextWorld.buoy ? 1 : 0, barriga: nextWorld.seeds ? 1 : 0, vento: nextWorld.air ? 1 : 0, copia: nextWorld.slips ? 1 : 0, flora: flora ? 1 : 0, tipos: nextWorld.floraVersion === 2 ? 1 : 0, mar: nextWorld.tide ? 1 : 0, ilhas: nextWorld.isles.length, chuva: nextWorld.rain ? 1 : 0, folego: nextWorld.breath ? 1 : 0, asas: nextWorld.wings ? 1 : 0, engana: nextWorld.taste ? 1 : 0, carapaca: nextWorld.armour ? 1 : 0, ataques: nextWorld.attacks ? 1 : 0, cerebro: nextWorld.minds ? 1 : 0, insetos: nextWorld.insects ? 1 : 0, sede: nextWorld.rivers ? 1 : 0, encontros: nextWorld.encounters ? 1 : 0, terra: nextWorld.geo ? 1 : 0, par: nextWorld.courtship ? 1 : 0, erva: nextWorld.grass ? 1 : 0, bando: nextWorld.company ? 1 : 0, noite: nextWorld.nights ? 1 : 0, fundo: nextWorld.depths ? 1 : 0, folhas: nextWorld.leaves ? 1 : 0, tocas: nextWorld.burrows ? 1 : 0, cheiro: nextWorld.marks ? 1 : 0, vulcao: nextWorld.volcano ? 1 : 0, limpeza: nextWorld.cleaning ? 1 : 0, origem: nextWorld.origin ? 1 : 0, corpo: nextWorld.flesh ? 1 : 0, qualidade: nextWorld.quality ? 1 : 0, sozinha: nextWorld.alone ? 1 : 0, berco: nextWorld.brine ? 1 : 0, despensa: nextWorld.larder ? 1 : 0 } });
+  if (!saved) world.events.push({ tick: 0, type: 'princípio', data: { clima: nextWorld.climate ? 1 : 0, eras: nextWorld.climate?.eras ? 1 : 0, peso: nextWorld.weight ? 1 : 0, boia: nextWorld.buoy ? 1 : 0, barriga: nextWorld.seeds ? 1 : 0, vento: nextWorld.air ? 1 : 0, copia: nextWorld.slips ? 1 : 0, flora: flora ? 1 : 0, tipos: nextWorld.floraVersion === 2 ? 1 : 0, mar: nextWorld.tide ? 1 : 0, ilhas: nextWorld.isles.length, chuva: nextWorld.rain ? 1 : 0, folego: nextWorld.breath ? 1 : 0, asas: nextWorld.wings ? 1 : 0, engana: nextWorld.taste ? 1 : 0, carapaca: nextWorld.armour ? 1 : 0, ataques: nextWorld.attacks ? 1 : 0, cerebro: nextWorld.minds ? 1 : 0, insetos: nextWorld.insects ? 1 : 0, sede: nextWorld.rivers ? 1 : 0, salgada: nextWorld.salty ? 1 : 0, encontros: nextWorld.encounters ? 1 : 0, terra: nextWorld.geo ? 1 : 0, par: nextWorld.courtship ? 1 : 0, erva: nextWorld.grass ? 1 : 0, bando: nextWorld.company ? 1 : 0, noite: nextWorld.nights ? 1 : 0, fundo: nextWorld.depths ? 1 : 0, folhas: nextWorld.leaves ? 1 : 0, tocas: nextWorld.burrows ? 1 : 0, cheiro: nextWorld.marks ? 1 : 0, vulcao: nextWorld.volcano ? 1 : 0, limpeza: nextWorld.cleaning ? 1 : 0, origem: nextWorld.origin ? 1 : 0, corpo: nextWorld.flesh ? 1 : 0, qualidade: nextWorld.quality ? 1 : 0, infancia: nextWorld.childhood ? 1 : 0, sozinha: nextWorld.alone ? 1 : 0, avesmar: nextWorld.seabirds ? 1 : 0, berco: nextWorld.brine ? 1 : 0, despensa: nextWorld.larder ? 1 : 0 } });
   // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
   const due = Math.floor(world.tick / YEAR / 100) * 100;
   if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
@@ -188,7 +190,7 @@ function join_(ws: WebSocket): void {
 }
 const hello = () => ({
     t: 'ola', ilha: islands.current, grain: GRAIN, isles: world.isles, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, breath: world.breath, wings: world.wings, taste: !!world.taste, armour: world.armour, attacks: world.attacks, minds: world.minds, insects: !!world.insects, rivers: world.rivers, encounters: !!world.encounters, courtship: !!world.courtship, company: !!world.company, nights: !!world.nights, deep: !!world.depths, buoy: !!world.buoy, seeds: !!world.seeds, wind: !!world.air, leaves: !!world.leaves, burrows: !!world.burrows, marks: !!world.marks, cleaning: !!world.cleaning, larder: !!world.larder, climate: !!world.climate, eras: world.climate?.eras ?? null, rain: !!world.rain, flora: world.flora, tipos: world.flora && world.floraVersion === 2, sea: world.tide && world.sea, tide: world.tide && { top: world.tide.top, period: world.tide.period, split: world.tide.split }, inputs: [...INPUTS.map((n) => world.breath && n === 'bicho: brilho' ? 'cansaço' : n === 'acaso' && world.insects ? world.taste ? 'opinião' : 'enxame: opinião' : world.taste && n === 'acaso' ? 'planta: opinião' : world.rivers && n.startsWith('água ') ? n.replace('água', 'mar') : n), ...EXTRA.filter((e) => e.on(world)).map((e) => e.name)], outputs: OUTPUTS,
-    geography: !!world.geo, born: birth, volcano: encodeVolcano(world), origin: world.origin && (world.brine ? SWIMMER : FIRST), brine: !!world.brine, flesh: world.flesh, quality: world.quality, grass: !!world.grass, prado: world.grass || world.brine ? lawn.look(world).pack() : null, ...ground.look(world).pack(),
+    geography: !!world.geo, born: birth, volcano: encodeVolcano(world), origin: world.origin && (world.brine ? SWIMMER : FIRST), brine: !!world.brine, flesh: world.flesh, quality: world.quality, seabirds: !!world.seabirds, childhood: world.childhood, salty: world.salty, grass: !!world.grass, prado: world.grass || world.brine ? lawn.look(world).pack() : null, ...ground.look(world).pack(),
   });
 // ---------- duelos ----------
 interface Side { id: number; name: string }
@@ -225,7 +227,7 @@ function handle(c: Client, m: Record<string, unknown>): void {
     if (!islands.canOpen(name)) { send(c, { t: 'aviso', texto: name ? 'Já há ilhas a mais.' : 'Esse nome não serve. Usa letras ou números.' }); return; }
     if (match && !match.over) { send(c, { t: 'aviso', texto: 'Espera que o duelo acabe.' }); return; }
     if ((m.geografia === true || m.vulcao === true) && m.mar === true && !islands.list().some((i) => i.nome === name)) { send(c, { t: 'aviso', texto: `${m.vulcao === true ? 'O vulcão' : 'A terra que muda'} não se junta com o mar que sobe e desce. Escolhe só um.` }); return; }
-    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true, sorts: m.tipos === true, tide: m.mar === true, rain: m.chuva === true, breath: m.folego === true, wings: m.asas === true, armour: m.carapaca === true, attacks: m.ataques === true, eras: m.eras === true, weight: m.peso === true, buoy: m.boia === true, seeds: m.barriga === true, wind: m.vento === true, slips: m.copia === true, taste: m.engana === true, minds: m.cerebro === true, insects: m.insetos === true, rivers: m.sede === true, encounters: m.encontros === true, geography: m.geografia === true, courtship: m.par === true, grass: m.erva === true, company: m.bando === true, nights: m.noite === true, deep: m.fundo === true, leaves: m.folhas === true, burrows: m.tocas === true, marks: m.cheiro === true, volcano: m.vulcao === true, cleaning: m.limpeza === true, origin: m.origem === true, flesh: m.corpo === true, quality: m.qualidade === true, alone: m.sozinha === true, sea: m.berco === true, larder: m.despensa === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
+    try { openIsland(name, { climate: m.clima === true, flora: m.flora === true, sorts: m.tipos === true, tide: m.mar === true, rain: m.chuva === true, breath: m.folego === true, wings: m.asas === true, armour: m.carapaca === true, attacks: m.ataques === true, eras: m.eras === true, weight: m.peso === true, buoy: m.boia === true, seeds: m.barriga === true, wind: m.vento === true, slips: m.copia === true, taste: m.engana === true, minds: m.cerebro === true, insects: m.insetos === true, rivers: m.sede === true, encounters: m.encontros === true, geography: m.geografia === true, courtship: m.par === true, grass: m.erva === true, company: m.bando === true, nights: m.noite === true, deep: m.fundo === true, leaves: m.folhas === true, burrows: m.tocas === true, marks: m.cheiro === true, volcano: m.vulcao === true, cleaning: m.limpeza === true, origin: m.origem === true, flesh: m.corpo === true, quality: m.qualidade === true, childhood: m.infancia === true, alone: m.sozinha === true, seabirds: m.avesmar === true, sea: m.berco === true, larder: m.despensa === true }); } catch (e) { console.error('Error ao abrir a ilha:', e); send(c, { t: 'aviso', texto: 'Não consegui abrir essa ilha.' }); return; }
     match = null; owed = 0;
     for (const o of clients) { o.follow = 0; o.trees = o.rivers = -1; }
     broadcast(hello()); for (const o of clients) { o.land = ground.rev; o.lawn = lawn.rev; } return;
@@ -315,7 +317,7 @@ const timer = setInterval(() => {
     const busy = (world.grass || world.brine) && loops % 6 === 0 ? (lawn.look(world), grazing(world)) : null;
     const hunts = world.company && loops % 6 === 0 && speed <= 4 ? JSON.stringify({ t: 'caçadas', v: encodeHunts(world) }) : null;
     // Os cardumes andam ainda mais devagar do que os enxames.
-    const shoals = world.depths && loops % 6 === 0 ? JSON.stringify({ t: 'cardumes', v: encodeShoals(world) }) : null;
+    const shoals = world.depths && loops % 6 === 0 ? JSON.stringify({ t: 'cardumes', v: encodeShoals(world), ...(world.seabirds && { quem: encodeFishing(world) }) }) : null;
     const leaves = world.leaves && loops % 6 === 0 ? JSON.stringify({ t: 'folhas', ...encodeLeaves(world) }) : null;
     const holes = world.burrows && loops % 6 === 0 ? JSON.stringify({ t: 'tocas', v: encodeHoles(world) }) : null;
     const mounds = world.larder && loops % 12 === 0 ? JSON.stringify({ t: 'montes', v: encodeMounds(world) }) : null;
