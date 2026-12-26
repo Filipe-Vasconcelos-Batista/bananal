@@ -88,7 +88,7 @@ export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
 export const BODY = 35;
-/** Onde começam, dentro deles, os genes dos ataques, e onde estão o dos olhos de noite e o do mergulho e o do pescoço. */
+/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho e do pescoço. */
 export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1;
 /** Fotograma binário: cabeçalho de 12 bytes, 34 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
