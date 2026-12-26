@@ -20,6 +20,7 @@ const [file, which, tries, years, first] = [process.argv[2]!, process.argv[3] ??
 const seasonal = file.endsWith('@pomares'), rules = seasonal ? (w: World) => { groves(w); } : undefined, MEMORY = ['memória 1', 'memória 2'].map((x) => (INPUTS as readonly string[]).indexOf(x));
 const w = file.endsWith('.db') ? World.load(new Store(file).restore()!) : new World(parseInt(file)), island = w.seed;
 rules?.(w);
+if (w.minds) throw new Error('nesta ilha os cérebros crescem, e este programa só conhece os de dez neurónios');
 if (!file.endsWith('.db')) while (w.tick < 10 * YEAR) { w.step(); w.events.length = 0; }
 // O valor médio de cada neurónio de cada bicho, ao longo de um dia em que a ilha continua a viver.
 const seen = new Map<number, { g: Genome; sum: Float64Array; kept: number[]; n: number }>(), inp = new Float64Array(NI), out = new Float32Array(NO), hid = new Float32Array(NH);

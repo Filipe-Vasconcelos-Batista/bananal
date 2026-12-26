@@ -660,6 +660,48 @@ Dois avisos quanto a essa corrida. A prova mostra que os dois lados melhoram um 
 
 O que isto **não** mostra: que uma corrida destas não possa acontecer. Outros preços, dentes que servissem para mais alguma coisa, ou um mundo grande, onde os caçadores não perdessem o jeito em todo o lado ao mesmo tempo, podiam dar outra história.
 
+## A evolução quer um cérebro maior, quando o pode ter?
+
+**Não sei. Os neurónios a mais não ficaram em maior número do que ao acaso, nem onde há mais em que pensar. Mas os que ficam são usados, e fazem coisas novas.** Todos os cérebros têm dez neurónios, e numa ilha velha [só seis faziam falta](#usam-os-dez-neurónios-que-têm). Nestas ilhas nascem com quatro, e de longe a longe uma cria traz a cópia de um ou perde outro. Cada um gasta 1% do que um corpo médio gasta parado. Dez ilhas por braço (sementes 961 a 970), 20 anos, em dois mundos: um simples, e um em que a fruta engana e é preciso aprender qual é a boa. As regras e o [critério](experiencias/2026-12-25-neuronios.md) ficaram escritos antes.
+
+**A evolução quer mais?** Neurónios por bicho, em média, nos últimos dez anos. No controlo mudo os que vêm a mais herdam-se e custam o mesmo, mas ninguém os ouve.
+
+| | A crescer | Mudo | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Mundo simples | 4,84 | 4,37 | +0,48 (0,43) | 1,1 |
+| Fruta que engana | 4,49 | 4,93 | −0,44 (0,40) | −1,1 |
+
+Eram precisos 2,3. **Não sei**, nos dois. O acaso, sozinho, também põe e tira neurónios, e um que não serve custa pouco. Com dez ilhas, uma diferença maior do que um neurónio e meio, para cima ou para baixo, é pouco provável.
+
+**E só onde há em que pensar?** A diferença na fruta que engana ficou 0,92 (0,67) abaixo da do mundo simples, quando eu perguntava se ficava acima. São 1,4 erros-padrão: **não sei**, e nada aponta para o sim.
+
+**Os neurónios a mais servem?** No fim, em seis cópias de cada ilha, metade dos bichos e as suas crias deixam de ouvir os neurónios que não vêm dos quatro primeiros, e continuam a pagá-los. Meio ano depois contam-se os descendentes de quem ouve o cérebro todo. Se não servissem, seriam metade.
+
+| Aos outros | Mundo simples (erro-padrão) | Fruta que engana (erro-padrão) |
+|---|---|---|
+| Calam-se os neurónios a mais | **79,4%** (4,1) | **84,5%** (4,5) |
+| Cada um devolve a força àquele de que foi copiado | **67,1%** (5,1) | **63,7%** (1,7) |
+| Verificação: ilhas mudas, as duas metades iguais | 51,1% (1,3) | 48,4% (1,9) |
+
+**Sim**, nos dois mundos e das duas maneiras, por mais de 3 erros-padrão. A primeira linha, sozinha, dizia pouco: o original fica a meia força quando se divide, e sem a cópia pensa mal. Na segunda essa força volta para ele, e uma cópia igual ao original não faria falta nenhuma. Faz falta porque os dois já não são iguais.
+
+**Como pode ser sim aqui e não sei em cima?** São perguntas diferentes. Uma máquina com cinco peças avaria se lhe tirarem uma, e isso não prova que precisasse de cinco: outra podia fazer o mesmo com quatro. O que se viu é que o cérebro se reparte pelas peças que tem. Não se viu que ter mais peças dê mais descendentes.
+
+**Faz mal à ilha?** Contra as ilhas de sempre, com dez neurónios de graça, dos anos 3 a 20:
+
+| | A crescer | De sempre | Diferença (erro-padrão) | Pior caso a 95% |
+|---|---|---|---|---|
+| Mundo simples: os três modos de vida convivem | 63,2% | 45,9% | +17,3 pontos (9,2) | +0,5 |
+| Mundo simples: habitantes | 254 | 230 | +23 (14) | −3 |
+| Fruta que engana: os três convivem | 40,6% | 42,1% | −1,5 pontos (12,0) | −23 |
+| Fruta que engana: habitantes | 306 | 295 | +11 (30) | −44 |
+
+No mundo simples, **não faz mal que se note**. Na fruta que engana, **não sei**: as ilhas variam demais entre si.
+
+**O que correu mal.** Na afinação os neurónios inúteis não desapareciam, e pensei que o custo fosse pequeno demais. Experimentei 3% em vez de 1%, com a regra para escolher decidida antes. Não serviu: em seis ilhas ficaram ainda mais inúteis, por acaso, e voltei a 1%. A meio da validação a sessão reiniciou, e as quatro ilhas que estavam a correr repetiram-se do princípio.
+
+O que isto **não** mostra: que um cérebro maior nunca compense. Vinte anos são umas 150 gerações, e nos dois mundos o número ainda ia a subir devagar no fim, também no controlo mudo da fruta que engana. Só experimentei um tipo de problema difícil, e esse talvez se resolva com poucos neurónios: basta ligar a opinião sobre a fruta à vontade de andar para ela.
+
 ## Insetos: comida que pica e poliniza
 
 **Não vi que façam uma ilha mais variada, nem menos.** Juntei enxames que polinizam as bananeiras, alimentam quem os apanha e picam quem lhes morde. A ideia era abrir lugar a bichos pequenos e a mais espécies. Para não confundir os insetos com a comida que trazem, comparei cada ilha com outra igual, sem insetos, em que caíram bananas a mais: as que chegaram para os bichos comerem delas a mesma energia, estação a estação. As regras, o [critério](experiencias/2026-12-26-insetos.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 981 a 985), 25 anos cada, e conta a segunda metade. O limite era 2,78 erros-padrão.
@@ -709,6 +751,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/breath.ts 671 30 ligado # semente, anos; «meio» e «desligado» são os outros braços
 ./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
 ./dev.sh server node src/learning.ts 841 20 certo 6 0.5 # semente, anos, braço, provas, anos de cada uma; «baralhado», «mudo» e «sem» são os outros braços
+./dev.sh server node src/minds.ts 961 20 cresce simples 6 0.5 # semente, anos, braço («mudo» e «fixo» são os outros), mundo (simples ou engana), provas, anos de cada uma
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

@@ -26,7 +26,7 @@ function key(e: KeyboardEvent) { const by = e.key === 'ArrowLeft' ? -1 : e.key =
     <figcaption>{{ title }}</figcaption>
     <ul v-if="lines.length > 1"><li v-for="l in lines" :key="l.key" :class="l.key"><svg viewBox="0 0 24 8" aria-hidden="true"><path d="M0 4H24" class="line" /></svg><span>{{ l.label }}<small v-if="l.hint">{{ l.hint }}</small></span><strong>{{ shown(at[l.key]) }}</strong></li></ul>
     <div class="frame">
-      <svg :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" role="img" tabindex="0" :aria-label="`${title}, ${when(at.tick)}: ${lines.map((l) => `${lines.length > 1 ? `${l.label} ` : ''}${shown(at[l.key], 'sem medida')}`).join(', ')}. Escala de 0 a ${max}.`" @pointermove="move" @pointerleave="emit('hover', null)" @keydown="key" @blur="emit('hover', null)">
+      <svg :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="none" role="img" tabindex="0" :aria-label="`${title}, ${when(at.tick)}: ${lines.map((l) => `${lines.length > 1 ? `${l.label} ` : ''}${shown(at[l.key], 'sem medida')}`).join(', ')}. Escala de 0 a ${shown(max)}.`" @pointermove="move" @pointerleave="emit('hover', null)" @keydown="key" @blur="emit('hover', null)">
         <g v-for="b in bands" :key="b[0]" class="band"><rect :x="x(b[0])" y="0" :width="x(b[1]) - x(b[0])" :height="H - 2" /><line v-for="t in b" :key="t" :x1="x(t)" :x2="x(t)" y1="0" :y2="H - 2" /></g>
         <line x1="0" :x2="W" :y1="H - 2" :y2="H - 2" class="axis" /><line x1="0" :x2="W" :y1="height(max, max)" :y2="height(max, max)" class="grid" /><line x1="0" :x2="W" :y1="height(max / 2, max)" :y2="height(max / 2, max)" class="grid" />
         <path v-for="l in drawn" :key="l.key" :d="l.d" class="line" :class="l.key" />
@@ -37,7 +37,7 @@ function key(e: KeyboardEvent) { const by = e.key === 'ArrowLeft' ? -1 : e.key =
         <template v-else><svg :viewBox="`0 0 10 ${H}`" aria-hidden="true"><path v-for="l in drawn" :key="l.key" :d="`M0 ${l.end}L9 ${l.name}`" /></svg><span v-for="l in drawn" :key="l.key" :style="{ top: `${l.name}px` }">{{ l.label }}</span></template>
       </div>
     </div>
-    <div class="scale"><span>{{ when(rows[0]!.tick) }}</span><b v-if="hover !== null">{{ when(at.tick) }}</b><span v-else>de 0 a {{ max }}</span><span>{{ when(rows.at(-1)!.tick) }}</span></div>
+    <div class="scale"><span>{{ when(rows[0]!.tick) }}</span><b v-if="hover !== null">{{ when(at.tick) }}</b><span v-else>de 0 a {{ shown(max) }}</span><span>{{ when(rows.at(-1)!.tick) }}</span></div>
     <p class="quiet">{{ note }}<template v-if="since"> Mede-se desde o ano {{ since }}.</template></p>
   </figure>
 </template>

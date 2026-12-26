@@ -7,9 +7,10 @@ const LATER = 11, BORN = [0.5, 0, 0, 0, 0];
 export function savePassport(b: Bicho): void {
   // Os últimos que estão como nasceram não se escrevem, para que um Bananal de antes de esses genes existirem o saiba ler.
   let n = b.genes.length; while (n > LATER && b.genes[n - 1] === BORN[n - 1 - LATER]) n--;
+  // Um cérebro que cresce já vem escrito do servidor.
   const genes = b.genes.slice(0, n), bytes = new Uint8Array(Float32Array.from([...genes, ...b.weights]).buffer);
   let s = ''; for (const v of bytes) s += String.fromCharCode(v);
-  const file = new Blob([JSON.stringify({ tipo: KIND, versao: 1, nome: b.name, especie: b.species, geracao: b.gen, ilha: state.hello?.ilha, genoma: btoa(s) }, null, 1)], { type: 'application/json' });
+  const file = new Blob([JSON.stringify({ tipo: KIND, versao: 1, nome: b.name, especie: b.species, geracao: b.gen, ilha: state.hello?.ilha, genoma: b.code ?? btoa(s) }, null, 1)], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = `${b.name}-${b.species}.bicho.json`.replace(/\s+/g, '-').toLowerCase(); a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
