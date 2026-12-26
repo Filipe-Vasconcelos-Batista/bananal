@@ -2,7 +2,7 @@ import { notify, send, state, type Bicho } from './net';
 
 const KIND = 'bananal-passaporte';
 /** Os genes que vieram depois, a partir do fôlego, e o valor com que todos nascem. */
-const LATER = 11, BORN = [0.5, 0, 0, 0, 0];
+const LATER = 11, BORN = [0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0];
 /** Guarda o bicho num ficheiro pequeno, com o genoma completo. */
 export function savePassport(b: Bicho): void {
   // Os últimos que estão como nasceram não se escrevem, para que um Bananal de antes de esses genes existirem o saiba ler.

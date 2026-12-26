@@ -1,3 +1,4 @@
+import { attackColor } from './attacks';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
@@ -25,7 +26,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'attack' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   vision: { range: number; fov: number } | null = null;
@@ -211,7 +212,7 @@ export class IslandMap {
       g.save(); g.translate(p.x, p.y);
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       g.rotate(p.a); g.globalAlpha = dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
-      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
+      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if (FESTIVE && c.named) {
         const r = c.r; g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(r * 0.25, -r * 0.62); g.lineTo(r * 0.25, r * 0.62); g.lineTo(-r * 1.05, r * 0.25); g.closePath(); g.fill();
         g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();

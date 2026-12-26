@@ -22,6 +22,7 @@ const RULES: [string, [string, string][]][] = [
     ['peso', 'Um corpo grande gasta muito mais'],
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
+    ['ataques', 'Três maneiras de morder, e três de resistir'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
   ]],
 ], picked = ref<string[]>([]);

@@ -1,3 +1,4 @@
+import { parts, VIOLET } from './attacks';
 import type { Look } from './net';
 import { FRUIT } from './taste';
 
@@ -68,6 +69,39 @@ function drawTeeth(g: CanvasRenderingContext2D, teeth: number, r: number, long: 
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(root, s * (at + thick)); g.quadraticCurveTo(tip, s * (at + thick * 0.9), tip, s * (at - r * (open ? 0.08 : 0.24))); g.quadraticCurveTo(tip - r * 0.22, s * (at - thick * 0.6), root, s * (at - thick)); g.closePath(); g.fill(); g.stroke(); }
   g.restore();
 }
+/** Parte de um ataque ou de uma resistência a partir da qual se vê. */
+const SEEN = 0.08;
+/** Quem aperta tem a cauda comprida, em laço, com anéis. Desenha-se antes do corpo. */
+function drawCoil(g: CanvasRenderingContext2D, squeeze: number, r: number, long: number, wag: number, light: string): void {
+  const x = -r * long * 0.7, n = r * (0.7 + 1.5 * squeeze), sway = Math.sin(wag) * r * 0.12, thick = r * (0.22 + 0.2 * squeeze);
+  g.save(); g.lineCap = 'round';
+  const loop = () => { g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x - n, -n * 0.85 + sway, x - n * 1.25, n * 0.7 + sway, x - n * 0.45, n * 0.55 + sway); g.stroke(); };
+  g.lineWidth = thick + r * 0.24; g.strokeStyle = '#10213f'; loop(); g.lineWidth = thick; g.strokeStyle = light; loop();
+  g.setLineDash([r * 0.12, r * 0.34]); g.lineCap = 'butt'; g.strokeStyle = '#10213f'; loop(); g.restore();
+}
+/** Garras claras de quem agarra, à frente das patas. */
+function drawClaws(g: CanvasRenderingContext2D, grip: number, r: number): void {
+  g.save(); g.lineJoin = 'round'; g.fillStyle = '#fffdf5'; g.lineWidth *= 0.8; const n = r * (0.25 + 0.45 * grip);
+  for (const s of [-1, 1]) for (const [x, y] of [[0.42, 0.98], [0.78, 0.76]] as const) { g.beginPath(); g.moveTo(r * (x - 0.13), s * r * y); g.quadraticCurveTo(r * x + n * 0.5, s * (r * y + n * 0.75), r * x + n, s * r * (y - 0.06)); g.quadraticCurveTo(r * x + n * 0.4, s * (r * y + n * 0.2), r * (x + 0.05), s * r * (y - 0.16)); g.closePath(); g.fill(); g.stroke(); }
+  g.restore();
+}
+/** Duas presas finas com uma gota roxa na ponta. */
+function drawFangs(g: CanvasRenderingContext2D, venom: number, r: number, long: number): void {
+  const tip = r * (long + 0.3 + 0.3 * venom), drop = r * (0.12 + 0.17 * venom); g.save(); g.lineCap = 'round';
+  for (const s of [-1, 1]) {
+    g.beginPath(); g.moveTo(r * long * 0.85, s * r * 0.34); g.lineTo(tip, s * r * 0.3); g.lineWidth = r * 0.26; g.strokeStyle = '#10213f'; g.stroke(); g.lineWidth = r * 0.12; g.strokeStyle = '#fffdf5'; g.stroke();
+    g.beginPath(); g.arc(tip + drop * 0.6, s * r * 0.3, drop, 0, 7); g.fillStyle = VIOLET; g.fill(); g.lineWidth = Math.max(0.6, r * 0.08); g.strokeStyle = '#10213f'; g.stroke();
+  }
+  g.restore();
+}
+/** As resistências, por cima do corpo: uma borda castanha é pele grossa, dois brilhos são um corpo escorregadio, e a coleira roxa é o antídoto. */
+function drawGuards(g: CanvasRenderingContext2D, [skin, slip, antidote]: readonly number[], r: number, long: number, wide: number): void {
+  g.save();
+  if (skin! > SEEN) { const w = r * (0.1 + 0.26 * skin!); g.lineWidth = w; g.strokeStyle = '#8a5a34'; g.beginPath(); g.ellipse(0, 0, r * long - w * 0.55, r * wide - w * 0.55, 0, 0, 7); g.stroke(); }
+  if (antidote! > SEEN) { const w = r * (0.12 + 0.24 * antidote!), y = r * wide * 0.93; g.lineCap = 'butt'; for (const [k, c] of [[w + r * 0.14, '#fffdf5'], [w, VIOLET]] as const) { g.lineWidth = k; g.strokeStyle = c; g.beginPath(); g.moveTo(r * 0.2, -y); g.quadraticCurveTo(r * 0.4, 0, r * 0.2, y); g.stroke(); } }
+  if (slip! > SEEN) { g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; for (const [y, a, b, k] of [[-0.45, -0.7, 0.05, 1], [-0.14, -0.62, -0.3, 0.7]] as const) { g.lineWidth = r * (0.08 + 0.16 * slip!) * k; g.beginPath(); g.moveTo(r * a, r * y * 0.8); g.quadraticCurveTo(r * (a + b) / 2, r * (y - 0.14), r * b, r * y); g.stroke(); } }
+  g.restore();
+}
 /** Sombra no chão de quem está no ar, afastada do corpo tanto quanto ele está alto. */
 export function drawShadow(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, wing: number): void {
   g.save(); g.translate(x + r * 0.9, y + r * 1.5); g.rotate(a); g.fillStyle = 'rgba(16,33,63,.28)';
@@ -87,6 +121,9 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple); g.fillStyle = dark; }
   const shell = c.shell ?? 0, teeth = c.teeth ?? 0;
   if (shell > CLAD) { drawSpikes(g, shell, r, long, wide, lid); g.fillStyle = dark; }
+  const kit = c.kit && parts(c.kit), bites = c.diet > 0.4;
+  if (kit && kit.mouth[1] > SEEN) { drawCoil(g, kit.mouth[1], r, long, wag, lid); g.fillStyle = dark; }
+  if (kit && bites && kit.mouth[0] > SEEN) { drawClaws(g, kit.mouth[0], r); g.fillStyle = dark; }
   // Cauda: leque nos nadadores, ponta nos terrestres
   g.beginPath();
   g.moveTo(-r * long * 0.75, 0);
@@ -104,6 +141,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (c.diet > 0.4) {
     g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();
   }
+  if (kit && kit.mouth[2] > SEEN) drawFangs(g, kit.mouth[2], r, long + (bites ? 0.2 : 0));
   if (teeth > CLAD) drawTeeth(g, teeth, r, long, biting);
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.fillStyle = fill; g.fill();
   if (!simple && !tint) {
@@ -113,6 +151,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
     g.restore();
   }
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.stroke();
+  if (kit) drawGuards(g, kit.body, r, long, wide);
   if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple);
   if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
   for (const s of [-1, 1]) {

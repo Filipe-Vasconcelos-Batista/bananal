@@ -3,11 +3,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, squeeze: 16, venom: 17, skin: 18, slip: 19, antidote: 20 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça e os dentes vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, os ataques e as resistências vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -19,6 +19,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.learn, 0],
   [G.shell, 0],
   [G.teeth, 0],
+  [G.squeeze, 0], [G.venom, 0], [G.skin, 0], [G.slip, 0], [G.antidote, 0],
 ];
 
 export const INPUTS = [

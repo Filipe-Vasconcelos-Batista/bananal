@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { fights } from '../attacks';
 import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
@@ -12,7 +13,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NI = 22, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0 }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, kit: bicho.value!.attacks?.genes }; });
 const yi = (i: number) => 9 + i * 14.2, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
 const gap = computed(() => Math.min(30, 270 / Math.max(1, bicho.value!.hidden.length - 1))), yh = (h: number) => 159 + (h - (bicho.value!.hidden.length - 1) / 2) * gap.value;
@@ -91,6 +92,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <template v-if="bicho.insects"><h2>O que aprendeu dos enxames</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.insects.hunch[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.insects.hunch[i]!) / 2), width: pct(Math.abs(bicho.insects.hunch[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ heard(bicho.insects.hunch) }}</p></template>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
+      <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>
   </section>
 </template>

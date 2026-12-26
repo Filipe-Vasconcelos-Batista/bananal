@@ -1,8 +1,9 @@
 import { reactive, shallowRef } from 'vue';
+import type { Attacks } from './attacks';
 import { readSwarms, type Swarm } from './swarms';
 
-export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se há asas, e fruta presa na copa */ wings?: boolean; /** se há fruta de duas cores e uma faz mal */ taste?: boolean; /** se há carapaças, e dentes para elas */ armour?: boolean; /** se o cérebro cresce e encolhe */ minds?: boolean; /** se há enxames */ insects?: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar, se o faz */ eras?: number | null; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
-export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number; /** gene das asas, nas ilhas que as têm */ wings?: number; /** genes da carapaça e dos dentes, nas ilhas que os têm */ shell?: number; teeth?: number }
+export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se há asas, e fruta presa na copa */ wings?: boolean; /** se há fruta de duas cores e uma faz mal */ taste?: boolean; /** se há carapaças, e dentes para elas */ armour?: boolean; /** se há várias maneiras de morder e de resistir */ attacks?: boolean; /** se o cérebro cresce e encolhe */ minds?: boolean; /** se há enxames */ insects?: boolean; /** se tem um oeste frio e um leste quente */ climate: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar, se o faz */ eras?: number | null; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number; /** gene das asas, nas ilhas que as têm */ wings?: number; /** genes da carapaça e dos dentes, nas ilhas que os têm */ shell?: number; teeth?: number; /** genes de apertar, do veneno, da pele, de escorregar e do antídoto, nas ilhas com vários ataques */ kit?: number[] }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; /** nível do mar, nas ilhas em que se mexe */ sea?: number; species: LiveSpecies[]; speciesTotal: number }
 export interface Entry { id: number; tick: number; date: string; type: string; title: string; text: string; weight: number; ref: number | null }
@@ -19,6 +20,8 @@ export interface Bicho {
   taste: { likes: number[]; good: number } | null;
   /** Carapaça e dentes: parte da dentada que passa, de quem não tem dentes e de quem os tem no máximo; parte da velocidade e da fruta que lhe restam; e o que somam ao gasto. Nada nas outras ilhas. */
   armour?: { shell: number; teeth: number; lets: [number, number]; pace: number; chews: number; upkeep: number } | null;
+  /** Como morde e a que resiste; nada nas ilhas em que só há uma dentada. */
+  attacks?: Attacks | null;
   /** O genoma já escrito para o passaporte, nas ilhas em que o cérebro cresce. */
   code?: string | null;
   /** O que aprendeu de cada família de cores dos enxames, de −1 a 1; nada nas ilhas sem insetos. */
@@ -29,8 +32,9 @@ export interface Bicho {
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; count: number; look: Look }
 export interface Stat { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** gene da mutação, em média */ muta: number | null; polpa: number | null; casca: number | null; raiz: number | null; /** neurónios por bicho, em média; vazio onde o cérebro não cresce */ neuronios: number | null;
   /** nas ilhas com clima ou com mar; vazias se não os têm, ou se faltavam bichos ou árvores para medir */ lados: number | null; pedacos: number | null; tamOeste: number | null; tamLeste: number | null; climaOeste: number | null; climaLeste: number | null;
-  /** enxames que vivem das flores e dos restos, e o ferrão e o mel médios; vazios sem insetos */ flores: number | null; restos: number | null; ferrao: number | null; mel: number | null }
-export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number; /** gene do fôlego, e o que lhe resta */ breath: number; wind: number; /** gene das asas, e se está no ar */ wings?: number; aloft?: boolean; /** gene de aprender */ learn: number; /** genes da carapaça e dos dentes */ shell?: number; teeth?: number }
+  /** enxames que vivem das flores e dos restos, e o ferrão e o mel médios; vazios sem insetos */ flores: number | null; restos: number | null; ferrao: number | null; mel: number | null;
+  /** percentagem das mortes por dentada que coube a cada ataque no último ano completo; vazias onde só há um */ agarrar: number | null; apertar: number | null; veneno: number | null }
+export interface Critter { id: number; x: number; y: number; a: number; r: number; hue: number; pattern: number; diet: number; aqua: number; energy: number; biting: boolean; hurt: boolean; named: boolean; /** 1 se tem um parasita */ ill: number; glow: number; species: number; care: number; /** gene do fôlego, e o que lhe resta */ breath: number; wind: number; /** gene das asas, e se está no ar */ wings?: number; aloft?: boolean; /** gene de aprender */ learn: number; /** genes da carapaça e dos dentes */ shell?: number; teeth?: number; /** genes dos ataques e das resistências, como em Look */ kit?: number[] }
 export interface Frame { at: number; tick: number; critters: Map<number, Critter>; /** quatro números por alimento: x, y, tipo e maturação de 0 a 2, ou, se está presa na copa, a altura com sinal menos */ food: Float32Array; nf: number; /** com flora, polpa de cada banana: 1 a 63, ou 0 se não for banana */ pulp?: Uint8Array; /** 1 se a banana é vermelha */ red?: Uint8Array }
 
 export interface Duel { a: { id: number; name: string }; b: { id: number; name: string }; rounds: { n: [number, number]; done: number }[]; over: boolean; failed: boolean }
@@ -46,13 +50,13 @@ function decode(buf: ArrayBuffer): Frame {
   const grain = state.hello?.grain ?? 20;
   const v = new DataView(buf), n = v.getUint16(8, true), nf = v.getUint16(10, true), critters = new Map<number, Critter>();
   let o = 12;
-  for (let i = 0; i < n; i++, o += 27) {
+  for (let i = 0; i < n; i++, o += 32) {
     const f = v.getUint8(o + 15), id = v.getUint32(o, true);
     critters.set(id, {
       id, x: v.getUint16(o + 4, true) / grain, y: v.getUint16(o + 6, true) / grain, a: v.getUint8(o + 8) / 255 * Math.PI * 2, r: v.getUint8(o + 9) / 10,
       hue: v.getUint8(o + 10) / 255, pattern: v.getUint8(o + 11) / 255, diet: v.getUint8(o + 12) / 255, aqua: v.getUint8(o + 13) / 255,
       energy: v.getUint8(o + 14) / 255, biting: !!(f & 1), hurt: !!(f & 2), named: !!(f & 4), ill: f >> 3 & 1, glow: (f >> 4) / 15, species: v.getUint32(o + 16, true), care: v.getUint8(o + 20) / 255, breath: v.getUint8(o + 21) / 255, wind: v.getUint8(o + 22) / 255,
-      wings: (v.getUint8(o + 24) & 127) / 127, aloft: v.getUint8(o + 24) > 127, learn: v.getUint8(o + 23) / 255, shell: v.getUint8(o + 25) / 255, teeth: v.getUint8(o + 26) / 255,
+      wings: (v.getUint8(o + 24) & 127) / 127, aloft: v.getUint8(o + 24) > 127, learn: v.getUint8(o + 23) / 255, shell: v.getUint8(o + 25) / 255, teeth: v.getUint8(o + 26) / 255, ...(state.hello?.attacks && { kit: [27, 28, 29, 30, 31].map((k) => v.getUint8(o + k) / 255) }),
     });
   }
   const food = new Float32Array(nf * 4), pulp = new Uint8Array(nf), red = new Uint8Array(nf);
