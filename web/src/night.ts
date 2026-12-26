@@ -96,7 +96,7 @@ export class Night {
     this.then = v.now; this.lit = new Map();
     for (const c of v.cur.critters.values()) {
       const was = old.get(c.id) ?? c.glow, glow = was + (c.glow - was) * k; if (glow > 0.01) this.lit.set(c.id, glow);
-      if (!night && glow < 0.08) continue; const p = v.at(c); if (!v.seen(p.x, p.y)) continue;
+      if (c.denned || !night && glow < 0.08) continue; const p = v.at(c); if (!v.seen(p.x, p.y)) continue;
       const aside = v.highlight && c.species !== v.highlight;
       if (deep > 0.02 && !aside) bodies.push(p.x, p.y, Math.max(c.r * 0.76, Math.min(c.r * 1.1, small)));
       if (glow >= 0.08) lights.push([c, p.x, p.y, Math.max(c.r * 4.4, far), glow * (aside ? 0.15 : 1)]);

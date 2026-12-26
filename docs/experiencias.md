@@ -1150,6 +1150,42 @@ São 0,63 erros-padrão, e o limite é 2,78. Era o que eu previa.
 
 O que isto **não** mostra: que o fundo não faça diferença. Com ilhas tão diferentes entre si, só uma diferença de 1,6 modos de vida passava o limite. E a medida não distingue quem mergulha de quem só nada, se o corpo for igual, e é aí que uma maneira nova de viver podia estar escondida.
 
+## Um abrigo deixa os pequenos viver entre caçadores?
+
+**Não sei.** Dei à ilha raízes debaixo da terra, um gene de escavar que começa a 0, e tocas: ficam onde se cavou bastante, escondem quem for pequeno e guardam-no das dentadas dos grandes. As regras, o [critério](experiencias/2026-12-26-tocas.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1201 a 1205), 25 anos cada. O controlo é a mesma ilha, com as mesmas raízes, garras e tocas, mas uma toca é só um buraco no chão: não esconde nem protege, e também não custa nada lá estar.
+
+Parte de bichos pequenos (gene do tamanho abaixo de um terço) entre todos, em média dos anos 16 a 25:
+
+| Semente | Abrigo | Controlo | Diferença |
+|---|---|---|---|
+| 1201 | 0,0% | 38,1% | −38,1 |
+| 1202 | 0,2% | 0,0% | +0,2 |
+| 1203 | 59,6% | 41,3% | +18,3 |
+| 1204 | 51,6% | 53,9% | −2,3 |
+| 1205 | 76,7% | 99,8% | −23,0 |
+| Média (erro-padrão) | 37,6% | 46,6% | **−9,0 pontos (9,8)** |
+
+São 0,92 erros-padrão, e o limite é 2,78. Previ o «não sei», mas errei o lado: contava com mais pequenos onde há abrigo, e em média houve menos.
+
+**Quase ninguém usou o abrigo.** É o que mais limita esta resposta: em média estava numa toca 1,1% dos bichos a cada momento, e 1,7% dormiam lá. Em duas ilhas não entrou praticamente ninguém. Por isso, isto não diz que um abrigo não serve aos pequenos. Diz que este, tão pouco usado, não mudou a ilha o bastante para se ver. O resto é só descrição, nas mesmas ilhas e nos mesmos anos:
+
+| | Abrigo | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Maneiras de viver | 3,03 | 2,93 | +0,10 (0,31) |
+| Habitantes | 170 | 197 | −26 (12) |
+| Espécies com nome | 5,5 | 5,9 | −0,4 (1,0) |
+| Gene de escavar | 0,17 | 0,20 | −0,035 (0,022) |
+| Mortes por dentada, por ano | 606 | 723 | −117 (283) |
+| Energia que veio das raízes | 4,2% | 4,5% | −0,3 pontos (1,1) |
+| Dormem numa toca | 1,7% | 8,8% | −7,1 pontos (5,3) |
+| Tocas | 26 | 33 | −7 (9) |
+
+- **As garras pegaram, mas pouco.** O gene saiu do 0 nas dez ilhas e ficou entre 0,12 e 0,26.
+- **As tocas vazias desabam.** Com abrigo tinham em média 0,16 anos, pouco mais de meia estação. No controlo, onde lá estar não custa nada, 0,75.
+- **Numa ilha só de grandes ninguém cabe.** Na 1202 o tamanho médio passou de 0,8 nos dois braços, e quase não houve tocas.
+
+Não experimentei tornar as tocas mais fáceis de usar depois de ver isto.
+
 ## Repetir
 
 ```sh
@@ -1203,6 +1239,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/abyss.ts 1161 25 fundo > ilhas/1161-fundo.json # semente, anos; «sem» é a ilha de sempre
 ./dev.sh server node src/abyss.ts 1161 25 algas ilhas/1161-fundo.json > ilhas/1161-algas.json # o controlo, com a mesma energia em algas: precisa do ficheiro anterior
 ./dev.sh server node src/abyss.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/warren.ts 1201 25 abrigo > ilhas/1201-abrigo.json # semente, anos; «marca» é o controlo, onde uma toca é só um buraco no chão, e «sem» a ilha de sempre
+./dev.sh server node src/warren.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

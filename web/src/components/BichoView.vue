@@ -33,7 +33,7 @@ const links = computed(() => {
 });
 const doing = computed(() => {
   const b = bicho.value!, o = b.outputs, w: string[] = [];
-  w.push(b.flight?.aloft ? 'voa' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
+  w.push(b.flight?.aloft ? 'voa' : b.burrow?.inside && o[0]! > 0.1 ? 'trepa para sair' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (b.water?.drinking && b.water.left < 0.99) w.push('bebe');
   if (b.grass?.eating) w.push('pasta');

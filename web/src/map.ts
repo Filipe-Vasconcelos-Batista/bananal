@@ -283,7 +283,7 @@ export class IslandMap {
     // De quem está numa toca só se vê o focinho.
     if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
       if (!seen(x, y)) continue; g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
-      const big = Math.max(1, 0.75 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
+      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
     }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
     g.globalAlpha = 1;
