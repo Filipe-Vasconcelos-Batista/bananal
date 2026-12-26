@@ -6,6 +6,7 @@ import { readPassport, savePassport } from '../passport';
 import { burrows } from '../burrows';
 import { infested } from '../cleaning';
 import { keeps } from '../larder';
+import { builds } from '../quality';
 import { bicho, follow, send, state } from '../net';
 import { sees } from '../eyes';
 import { courts, said } from '../glances';
@@ -93,9 +94,11 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div v-if="bicho.breath"><dt>Fôlego</dt><dd><i :style="{ width: pct(bicho.breath.left) }" /></dd></div>
         <div v-if="bicho.water"><dt>Água</dt><dd><i :style="{ width: pct(bicho.water.left) }" /></dd></div>
         <div v-if="bicho.depths && bicho.depths.dive >= 0.005"><dt>Ar</dt><dd><i :style="{ width: pct(bicho.depths.air) }" /></dd></div>
+        <div v-if="bicho.stuff"><dt>Para crias</dt><dd><i :style="{ width: pct(Math.min(1, bicho.stuff.full)) }" /></dd></div>
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}{{ helped(bicho.kills, bicho.company?.shared) }}.</p>
+      <p v-if="bicho.stuff && !state.lost" class="facts">{{ builds(bicho.stuff) }}</p>
       <p v-if="bicho.childhood" class="facts">{{ grows(bicho.childhood) }}</p>
       <p v-if="bicho.ill && !state.lost" class="facts"><strong>Está doente.</strong> Tem um parasita que prefere a cor {{ bicho.ill.colour }} e lhe rouba energia. Se aguentar, sara em cerca de {{ days(bicho.ill.left) }}.</p>
       <p v-else-if="bicho.immune && !state.lost" class="facts">Já venceu um parasita da cor {{ bicho.immune.colour }}. Resiste a outros parecidos durante mais {{ days(bicho.immune.left) }}.</p>
