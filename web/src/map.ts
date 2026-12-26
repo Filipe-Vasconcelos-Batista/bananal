@@ -1,3 +1,4 @@
+import { creeping, herbText, paintHerb, patch } from './herb.ts';
 import { Shore } from './ebb';
 import { drawCrest } from './guise';
 import { attackColor } from './attacks';
@@ -122,7 +123,7 @@ export class IslandMap {
     g.drawImage(this.ground(), 0, 0, w, h); this.tides(g); this.grass(g, 1, { x: 0, y: 0 }, { x: w, y: h }); this.water(g, null); this.old = old; const f = live.volcano, all = { now: 0, zoom: 1, dark: 0, seen: () => true }; if (f?.hot.length) this.fire.ground(g, f, all, this.hello);
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0, shown: c.glow }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
-      const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), t = this.stand(i), s = (d ? crownSize(d[2]!) : 54) * t.by * t.wide, b = 28 * fullness(d, live.cur?.tick) * t.by * t.fruit;
+      const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i); if (d && this.herb(g, i, d, x, y)) continue; const t = this.stand(i), s = (d ? crownSize(d[2]!) : 54) * t.by * t.wide, b = 28 * fullness(d, live.cur?.tick) * t.by * t.fruit;
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, d, x, y, s);
       g.drawImage(d ? this.crown(d[3]!, t.left, t.thick) : this.palms[this.red(i)]!, x - s / 2, y - s / 2, s, s);
       if (d) g.drawImage(bunches(d[0]!, d[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
@@ -222,6 +223,12 @@ export class IslandMap {
   /** 1 se a árvore que está em `live.trees[i]` dá fruta vermelha. */
   private red(i: number): 0 | 1 { return live.treeTints?.[i / 2] ? 1 : 0; }
   /** Copa com a cor do gene, sem os cachos, que se desenham à parte. Oito cores chegam para ver famílias. */
+  private herbs: (HTMLCanvasElement | undefined)[] = [];
+  /** Uma planta rasteira, se esta o é, já desenhada. */
+  private herb(g: CanvasRenderingContext2D, i: number, dna: number[], x: number, y: number): boolean {
+    const t = this.stand(i); if (!creeping(t.tall, this.hello.pioneer)) return false; const k = Math.floor(dna[3]! * 8) % 8, s = patch(t.tall, t.wide);
+    g.drawImage(this.herbs[t.left * 8 + k] ??= paintHerb(leafColors(k / 8), t.left), x - s / 2, y - s / 2, s, s); if (t.sun && t.sun.fruit > 0.05) g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - s / 5, y - s / 5, s / 2.5, s / 2.5); return true;
+  }
   private crown(hue: number, left = STEPS, thick = MIDDLING): HTMLCanvasElement { const k = Math.floor(hue * 8) % 8, j = (thick * (STEPS + 1) + left) * 8 + k; return this.crowns[j] ??= this.paintPalm(leafColors(k / 8), 0, left, frondsOf(thick)); }
   /** Onde as árvores têm altura: qual é a da que está em `live.trees[i]`, o tamanho do desenho, quantas folhas lhe restam, e onde disputam a luz a copa e os cachos. */
   private stand(i: number): { tall: number | null; by: number; left: number; wide: number; thick: number; fruit: number; sun: Sunlit | null } {
@@ -232,7 +239,7 @@ export class IslandMap {
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
       const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
-      const shape = t.tall === null ? '' : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
+      const shape = t.tall === null ? '' : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
       return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', dna?.[7] === undefined ? '' : tasting(dna[7])].filter(Boolean).join(' ');
     }
     return null;
@@ -372,7 +379,7 @@ export class IslandMap {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
       const dna = this.dna(i);
       if (!dna) { this.fx.palm(g, this.palms[this.red(i)]!, x, y, now, this.season, z); continue; }
-      const t = this.stand(i), s = crownSize(dna[2]!) * t.by * t.wide, b = 28 * fullness(dna, cur.tick) * t.by * t.fruit;
+      if (this.herb(g, i, dna, x, y)) continue; const t = this.stand(i), s = crownSize(dna[2]!) * t.by * t.wide, b = 28 * fullness(dna, cur.tick) * t.by * t.fruit;
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, dna, x, y, s);
       this.fx.palm(g, this.crown(dna[3]!, t.left, t.thick), x, y, now, this.season, z, s);
       g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
