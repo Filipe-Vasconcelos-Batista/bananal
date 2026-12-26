@@ -28,6 +28,7 @@ const RULES: [string, [string, string][]][] = [
     ['infancia', 'Crescer: nasce-se pequeno e cresce-se com o que se come'],
     ['boia', 'A água segura o peso dos grandes, que só o pagam em terra'],
     ['asas', 'Asas, e fruta que fica na copa'],
+    ['avesmar', 'Quem voa pesca no mar, e o vento leva-o (com asas e cardumes)'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
     ['ataques', 'Três maneiras de morder, e três de resistir'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
