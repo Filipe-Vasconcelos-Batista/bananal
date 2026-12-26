@@ -41,7 +41,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -121,9 +121,9 @@ export class IslandMap {
     }
     g.restore();
   }
-  /** A erva de agora: no filme e no mapa antigo não se sabe como estava. */
+  /** A erva e as algas de agora: no filme e no mapa antigo não se sabe como estava. */
   private grass(g: CanvasRenderingContext2D, zoom: number, a: { x: number; y: number }, b: { x: number; y: number }): void {
-    if (this.hello.grass && !this.film && !this.old) this.meadow.draw(g, this.hello.tw, this.hello.th, this.season, state.status?.weather === 'seca', zoom, a, b);
+    if ((this.hello.grass || this.hello.brine) && !this.film && !this.old) this.meadow.draw(g, this.hello.tw, this.hello.th, this.season, state.status?.weather === 'seca', zoom, a, b);
   }
   /** Rios e lagos por cima do chão. No filme mostram-se os de agora, a não ser que o mar tenha outra altura. */
   private water(g: CanvasRenderingContext2D, now: number | null): void {
@@ -309,7 +309,7 @@ export class IslandMap {
       if (c.under) g.scale(0.8, 0.8);
       g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
       drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
-      if (hello.grass && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
+      if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.cleaning && !this.film && this.zoom > 1.4) drawTicks(g, c.mites ?? 0, c.r, c.id);
       if (hello.cleaning && !this.film && z > 0.8 && c.picking) drawShine(g, c.r, this.still ? 0.5 : (now / 700 + c.id * 0.37) % 1);

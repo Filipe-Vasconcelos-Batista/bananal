@@ -27,6 +27,7 @@ const RULES: [string, [string, string][]][] = [
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
   ]],
   ['Os corpos', [
+    ['berco', 'A vida começa no mar, com um só antepassado, e sair dele tem de ser inventado (com o corpo igual para todos)'],
     ['origem', 'Todos começam com o mesmo corpo, pequeno e simples'],
     ['folego', 'Correr cansa'],
     ['copia', 'Nenhuma cria é uma cópia perfeita'],
@@ -45,8 +46,8 @@ const RULES: [string, [string, string][]][] = [
   ]],
 ], picked = ref<string[]>([]);
 /** O vulcão traz a terra que muda, e ela os rios e a sede. Nenhum dos dois se junta com o mar que sobe e desce. */
-const fixed = (key: string) => picked.value.includes('geografia') && (key === 'sede' || key === 'mar') || picked.value.includes('vulcao') && key === 'geografia';
-watch(picked, (now, was) => { if (now.includes('vulcao') && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = [...now.filter((k) => k !== 'mar' && k !== 'sede'), 'sede']; });
+const fixed = (key: string) => picked.value.includes('geografia') && (key === 'sede' || key === 'mar') || picked.value.includes('vulcao') && key === 'geografia' || picked.value.includes('berco') && key === 'origem';
+watch(picked, (now, was) => { if (now.includes('berco') && !now.includes('origem')) { picked.value = [...now, 'origem']; return; } if (now.includes('vulcao') && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = [...now.filter((k) => k !== 'mar' && k !== 'sede'), 'sede']; });
 onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });
 // Ao mudar de ilha a página recarrega sozinha, quando o servidor confirma.
 const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras }); box.value!.close(); };

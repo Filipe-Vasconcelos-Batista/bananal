@@ -38,14 +38,14 @@ export class Ground {
   since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.elevation[i]!, this.fertility[i]!); }); return out; }
   pack(): { elevation: string; fertility: string } { return { elevation: b64(this.elevation), fertility: b64(this.fertility) }; }
 }
-/** A erva tal como a página a desenha: de cada casa, a altura e o que lhe falta para estar cheia, de 0 a 7. Só muda quando a diferença é clara, para não piscar, e lembra-se de quando mudou, como `Ground`. Lido em web/src/grass.ts. */
+/** A erva tal como a página a desenha: de cada casa, a altura e o que lhe falta para estar cheia, de 0 a 7. Só muda quando a diferença é clara, para não piscar, e lembra-se de quando mudou, como `Ground`. No mar baixo são algas, onde a vida começa lá: somam 64, e só têm altura. Lido em web/src/grass.ts. */
 export class Lawn {
   rev = 0; private v = new Uint8Array(0); private at = new Uint32Array(0);
   constructor(w: World) { this.look(w); }
   look(w: World): this {
-    if (!w.grass) return this; const cap = w.lawnCaps(), { lawn } = w.grass, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
+    if (!w.grass && !w.brine) return this; const sea = w.brine && w.shoalNow(), algae = w.brine?.algae, cap = w.grass ? w.lawnCaps() : new Float32Array(w.terrain.elevation.length), lawn = w.grass?.lawn ?? cap, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
     this.rev++; const step = (old: number, now: number) => !first && Math.abs(now - old) < 0.7 ? old : Math.round(now);
-    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = cap[i] ? step(old >> 3, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
     return this;
   }
   /** O que mudou depois desta volta, dois números por casa: qual é, e a altura e a falta juntas. */
@@ -53,8 +53,8 @@ export class Lawn {
   /** Tudo, uma letra por casa. */
   pack(): string { return Buffer.from(this.v.map((v) => v + 48)).toString('latin1'); }
 }
-/** Quem está a pastar. */
-export const grazing = (w: World): number[] => w.grass ? w.creatures.filter((c) => c.grazed >= 0 && w.tick - c.grazed < 3 && c.out[0]! < 0.5 && c.menu[0] > 1).map((c) => c.id) : [];
+/** Quem está a pastar, erva ou algas. */
+export const grazing = (w: World): number[] => w.grass || w.brine ? w.creatures.filter((c) => c.out[0]! < 0.5 && (c.grazed >= 0 && w.tick - c.grazed < 3 && c.menu[0] > 1 || c.scraped >= 0 && w.tick - c.scraped < 3)).map((c) => c.id) : [];
 /** Para o painel Números: em cada cem partes do que se comeu no último ano completo, as que vieram da erva, e quanto do prado está de pé. */
 export function grassStats(w: World): { pasto: number | null; erva: number | null } {
   if (!w.grass) return { pasto: null, erva: null }; const share = shareOf(w.grass.last), cap = w.lawnCaps(); let a = 0, b = 0; cap.forEach((v, i) => { a += w.grass!.lawn[i]!; b += v; });
@@ -89,9 +89,9 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 37;
-/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar e as carraças. */
-export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1;
+export const BODY = 38;
+/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar, as carraças e as patas. */
+export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, LEGS_AT = MITES_AT + 1;
 /** Fotograma binário: cabeçalho de 12 bytes, `BODY` bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -112,6 +112,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + NECK_AT] = w.leaves ? byte(g[G.neck]! * 255) : 0;
     b[o + DIG_AT] = w.burrows ? byte(g[G.dig]! * 127) | (c.den ? 128 : 0) : 0;
     b[o + MITES_AT] = w.cleaning ? byte(c.mites * 127) | (c.picking >= 0 && w.tick - c.picking < 10 ? 128 : 0) : 0;
+    b[o + LEGS_AT] = w.brine ? byte(g[G.legs]! * 255) : 0;
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {

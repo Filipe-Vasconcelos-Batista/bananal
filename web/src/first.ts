@@ -7,7 +7,7 @@ const radius = (size: number) => 4 + 10 * size;
 export function strays(genes: readonly number[], first: readonly number[]): string {
   const times = radius(genes[SIZE]!) / radius(first[SIZE]!), more = (k: number) => genes[k]! - first[k]! >= MORE, diet = genes[DIET]!, aqua = genes[AQUA]!;
   const says = [
-    ...(aqua > 0.6 ? ['nada bem'] : more(AQUA) ? ['já nada alguma coisa'] : []), ...(diet > 0.6 ? ['come sobretudo carne'] : diet > 0.35 ? ['come de tudo um pouco'] : []),
+    ...(first[AQUA]! > 0.6 ? aqua > 0.6 ? [] : ['já nada pior'] : aqua > 0.6 ? ['nada bem'] : more(AQUA) ? ['já nada alguma coisa'] : []), ...(diet > 0.6 ? ['come sobretudo carne'] : diet > 0.35 ? ['come de tudo um pouco'] : []),
     ...(more(SPEED) ? ['tem melhores pernas'] : []), ...(more(VISION) ? ['vê mais longe'] : []),
   ].slice(0, 3), rest = says.length > 1 ? `${says.slice(0, -1).join(', ')} e ${says.at(-1)}` : says[0] ?? '';
   if (times < TIMES && times > 1 / TIMES) return rest ? `Tem o tamanho dos primeiros bichos da ilha, mas ${rest}.` : 'Ainda é quase igual aos primeiros bichos da ilha.';

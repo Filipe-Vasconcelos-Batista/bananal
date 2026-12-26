@@ -1,4 +1,5 @@
 import { parts, VIOLET } from './attacks';
+import { drawLegs } from './ashore';
 import { drawEyes } from './eyes';
 import { drawNeck, stretch } from './leaves';
 import type { Look } from './net';
@@ -154,7 +155,8 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (c.aqua > 0.5) { g.lineTo(-tail, t - r * 0.62); g.lineTo(-tail * 0.88, t); g.lineTo(-tail, t + r * 0.62); }
   else { g.lineTo(-r * 0.7, -r * 0.35); g.lineTo(-tail, t); g.lineTo(-r * 0.7, r * 0.35); }
   g.closePath(); g.fill();
-  if (!simple && c.aqua <= 0.5) {
+  if (c.legs !== undefined) { if (!simple) drawLegs(g, c.legs, r, wide, wag, dark); }
+  else if (!simple && c.aqua <= 0.5) {
     // Patas
     for (const s of [-1, 1]) for (const p of [-0.42, 0.38]) {
       g.beginPath(); g.ellipse(r * p + Math.sin(wag * 1.4 + p * 4 + s) * r * 0.16, s * r * 0.86, r * 0.24, r * 0.17, 0, 0, 7); g.fill();
