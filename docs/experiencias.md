@@ -1446,7 +1446,7 @@ A medida é quantos modos de vida há, em média, nos anos 16 a 25 (três dietas
 | 1315 | 3,54 | 3,21 | +0,33 |
 | Média (erro-padrão) | 4,52 | 3,95 | **+0,57 (0,19)** |
 
-São 3,00 erros-padrão, e o limite é 2,78: passa à justa, e com cinco ilhas. Eu previa «não sei». Na afinação, com outras três sementes e só oito anos, a diferença era quase nenhuma (+0,08). Também não sei porque é que há mais: nada do que medi ao lado o explica.
+São 3,00 erros-padrão, e o limite é 2,78: passa à justa, e com cinco ilhas. Eu previa «não sei». Na afinação, com outras três sementes e só oito anos, a diferença era quase nenhuma (+0,08). Também não sei porque é que há mais: nada do que medi ao lado o explica. E convém desconfiar: já fiz mais de vinte perguntas com esta régua, e uma régua que erra uma vez em vinte há de dar um «sim» por acaso de vez em quando. Só acredito quando o vir outra vez com outras sementes.
 
 O resto é só descrição, nas mesmas ilhas e, quando não digo outra coisa, nos mesmos anos:
 
