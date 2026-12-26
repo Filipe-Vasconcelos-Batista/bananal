@@ -15,11 +15,12 @@ export interface StatRow extends Sides { tick: number; pop: number; species: num
   /** Em cada cem bichos, os que num dia do último ano completo dormiram numa toca, em média; vazia onde não as há. */ tocas?: number | null;
   /** Modos de vida com gente que chegue (ver ways.ts). */ modos?: number | null;
   /** Percentagem da energia do último ano completo que veio da erva, e do prado que está de pé; vazias onde não a há. */ pasto?: number | null; erva?: number | null;
-  /** Percentagem do que se comeu no último ano completo que foi comido de noite, e média do gene dos olhos de noite; vazias onde não os há. */ noite?: number | null; olhos?: number | null }
+  /** Percentagem do que se comeu no último ano completo que foi comido de noite, e média do gene dos olhos de noite; vazias onde não os há. */ noite?: number | null; olhos?: number | null;
+  /** Altura média das árvores e pescoço médio dos bichos, em centésimos; vazios onde não se comem as folhas. */ altura?: number | null; pescoco?: number | null }
 
 export const STAT_EVERY = DAY / 2;
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'tocas'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */
@@ -114,6 +115,11 @@ export class Store {
   /** Quantas entradas deste tipo falam disto desde então. */
   told(type: string, word: string, since: number): number { return (this.db.prepare('SELECT COUNT(*) n FROM entries WHERE type = ? AND tick > ? AND instr(text, ?) > 0').get(type, since, word) as { n: number }).n; }
   lastOf(type: string): number | null { return (this.db.prepare('SELECT MAX(tick) t FROM entries WHERE type = ?').get(type) as { t: number | null }).t; }
+  /** De que espécies do princípio descendem estas, pela linha das mães, e quantas vêm de cada uma. Uma espécie sem antepassados foi fundada por um só bicho. */
+  roots(living: number[]): { name: string; born: number; n: number }[] {
+    return this.db.prepare(`WITH RECURSIVE up(id, parent) AS (SELECT id, parent FROM species WHERE id IN (SELECT value FROM json_each(?)) UNION ALL SELECT s.id, s.parent FROM up JOIN species s ON s.id = up.parent)
+      SELECT s.name, s.born, COUNT(*) n FROM up JOIN species s ON s.id = up.id WHERE NOT EXISTS (SELECT 1 FROM species p WHERE p.id = up.parent) GROUP BY up.id ORDER BY n DESC, up.id`).all(JSON.stringify(living)) as never;
+  }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
   private filmCount = 0;
   film(tick: number, body: Buffer): void {

@@ -16,9 +16,11 @@ const things = reactive<Record<Key, { on: boolean; x: number; y: number; label: 
 });
 const energy = ref(0.4), night = ref(false), wet = ref(props.b.genes[5]! > 0.5), red = ref(false), brain = ref(props.b.weights);
 watch(() => props.b.id, () => { brain.value = props.b.weights; });
+/** Até onde vê ao meio-dia ou à meia-noite: os olhos de noite trocam uma coisa pela outra. */
+const reach = (dark: boolean) => props.b.sight * (dark ? props.b.night?.midnight ?? 0.45 : props.b.night?.noon ?? 1);
 const clamp = (v: number, a: number, z: number) => Math.max(a, Math.min(z, v));
 const run = computed(() => {
-  const w = brain.value, g = props.b.genes, light = night.value ? 0 : 1, range = props.b.sight * (0.45 + 0.55 * light), cosFov = Math.cos(props.b.fov), inp = new Float64Array(props.b.inputs.length), thirst = state.hello?.inputs.indexOf('sede') ?? -1, hid = new Float64Array(props.b.hidden.length), out = new Float32Array(NO), path = [[0, 0]];
+  const w = brain.value, g = props.b.genes, light = night.value ? 0 : 1, range = reach(night.value), cosFov = Math.cos(props.b.fov), inp = new Float64Array(props.b.inputs.length), thirst = state.hello?.inputs.indexOf('sede') ?? -1, hid = new Float64Array(props.b.hidden.length), out = new Float32Array(NO), path = [[0, 0]];
   let x = 0, y = 0, a = 0, v = 0, wind = 1, bites = 0, ate: Key | null = null, saw = false;
   const put = (o: number, t: { x: number; y: number; on: boolean }) => { if (!t.on) return false; const dx = t.x - x, dy = t.y - y, d = Math.hypot(dx, dy) + 1e-6, c = Math.cos(a), s = Math.sin(a); if (d > range || (dx * c + dy * s) / d < cosFov && d > 20) return false; inp[o] = 1 - d / range; inp[o + 1] = (dy * c - dx * s) / d; inp[o + 2] = (dx * c + dy * s) / d; return true; };
   for (let t = 0; t < 300; t++) {
@@ -48,13 +50,13 @@ const verdict = computed(() => {
 function draw() {
   const c = cv.value; if (!c) return; const g = c.getContext('2d')!; c.width = W * 2; c.height = H * 2; g.scale(2, 2);
   g.fillStyle = wet.value ? (night.value ? '#1c4a6b' : '#5cb8cf') : night.value ? '#3d6157' : '#86bb58'; g.fillRect(0, 0, W, H); g.translate(W / 2, H / 2); g.scale(S, S);
-  const range = props.b.sight * (night.value ? 0.45 : 1); g.fillStyle = 'rgba(255,253,245,.22)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, range, -props.b.fov, props.b.fov); g.fill();
+  const range = reach(night.value); g.fillStyle = 'rgba(255,253,245,.22)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, range, -props.b.fov, props.b.fov); g.fill();
   const r = run.value; g.strokeStyle = '#10213f'; g.lineWidth = 2.5; g.setLineDash([2, 6]); g.lineCap = 'round'; g.beginPath(); r.path.forEach(([x, y], i) => i ? g.lineTo(x!, y!) : g.moveTo(x!, y!)); g.stroke(); g.setLineDash([]);
   if (things.fruta.on && wet.value) { g.fillStyle = '#0d5a52'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(things.fruta.x + s * 4, things.fruta.y, 4, 11, -s * 0.5, 0, 7); g.fill(); } }
   else if (things.fruta.on) { g.strokeStyle = FRUIT[red.value ? 1 : 0][1]; g.lineWidth = 6; g.beginPath(); g.arc(things.fruta.x, things.fruta.y - 5, 10, 0.35, 2.5); g.stroke(); }
   if (things.carne.on) { g.fillStyle = '#c9403a'; g.beginPath(); g.arc(things.carne.x, things.carne.y, 8, 0, 7); g.fill(); g.fillStyle = '#ffe9df'; g.beginPath(); g.arc(things.carne.x - 2, things.carne.y - 2, 3, 0, 7); g.fill(); }
   if (things.outro.on) { g.save(); g.translate(things.outro.x, things.outro.y); g.rotate(Math.PI); drawCritter(g, { hue: 0.02, size: 1, diet: 0.8, aqua: 0, pattern: 0.9 }, 16, 0.5); g.restore(); }
-  const q = props.b.genes, look = { size: q[0]!, diet: q[4]!, aqua: q[5]!, hue: q[8]!, pattern: q[9]!, wings: props.b.flight ? q[12]! : 0, shell: props.b.armour?.shell ?? 0, teeth: props.b.armour?.teeth ?? 0, dive: props.b.depths?.dive ?? 0, dig: props.b.burrow?.claws ?? 0, kit: props.b.attacks?.genes, night: props.b.night?.gene };
+  const q = props.b.genes, look = { size: q[0]!, diet: q[4]!, aqua: q[5]!, hue: q[8]!, pattern: q[9]!, wings: props.b.flight ? q[12]! : 0, shell: props.b.armour?.shell ?? 0, teeth: props.b.armour?.teeth ?? 0, dive: props.b.depths?.dive ?? 0, dig: props.b.burrow?.claws ?? 0, kit: props.b.attacks?.genes, night: props.b.night?.gene, neck: props.b.leaves?.neck };
   g.save(); g.globalAlpha = 0.4; g.translate(r.x, r.y); g.rotate(r.a); drawCritter(g, look, props.b.r * 1.2, 0.5); g.restore(); drawCritter(g, look, props.b.r * 1.2, 0.5);
 }
 onMounted(draw); watch([run, night, wet, red], draw, { flush: 'post' });

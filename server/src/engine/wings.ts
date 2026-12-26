@@ -25,7 +25,7 @@ export const liftOf = (wing: number, r: number): number => wing * 9 / r / TAKEOF
  * da ave, com um corpo pequeno e asas. Um salto parte da altura do corpo, por isso somam-se.
  */
 export const STRETCH = 0.5;
-export const reachOf = (size: number, lift: number): number => STRETCH * size + lift;
+export const reachOf = (size: number, lift: number, /** só onde há folhas (ver leaves.ts) */ neck = 0): number => STRETCH * (size + neck) + lift;
 /** Só se voa a andar com mais força do que esta e com mais do que esta parte da energia. */
 export const PUSH = 0.5, FUEL = 0.15;
 /** Instantes que se passa no chão depois de lá apanhar comida. */

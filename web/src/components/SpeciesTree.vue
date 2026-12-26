@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { api, send, state, type SpeciesRow } from '../net';
+import { origin, type Root } from '../origin';
 import Change from './Change.vue';
 import Duel from './Duel.vue';
 import Lineage from './Lineage.vue';
 import Sticker from './Sticker.vue';
 const YEAR = 14400, props = defineProps<{ selected: number }>();
 const emit = defineEmits<{ select: [id: number] }>();
-const rows = ref<SpeciesRow[]>([]), total = ref(0); let timer = 0;
-const load = async () => { try { const r = await api<{ total: number; rows: SpeciesRow[] }>(`especies?escolhida=${props.selected}`); rows.value = r.rows; total.value = r.total; } catch { /* tenta outra vez a seguir */ } };
+const rows = ref<SpeciesRow[]>([]), total = ref(0), roots = ref<Root[]>([]); let timer = 0;
+const load = async () => { try { const r = await api<{ total: number; rows: SpeciesRow[]; roots?: Root[] }>(`especies?escolhida=${props.selected}`); rows.value = r.rows; total.value = r.total; roots.value = r.roots ?? []; } catch { /* tenta outra vez a seguir */ } };
 onMounted(() => { void load(); timer = window.setInterval(load, 5000); }); onUnmounted(() => clearInterval(timer));
 watch(() => props.selected, (id) => { if (id && !rows.value.some((r) => r.id === id)) void load(); });
 const now = computed(() => state.status?.tick ?? 0);
@@ -49,6 +50,7 @@ const pick = (r: SpeciesRow) => emit('select', props.selected === r.id ? 0 : r.i
     <Duel :rows="rows" :selected="selected" />
     <h2>Árvore da vida</h2>
     <p class="quiet">{{ total }} espécies reconhecidas até hoje. O tempo corre para a direita; as linhas que chegam ao fim ainda vivem.</p>
+    <p v-if="origin(roots)" class="quiet">{{ origin(roots) }}</p>
     <svg v-if="tree.length" :viewBox="`0 0 ${LW} ${tree.length * ROW + 8}`" class="tree">
       <g v-for="n in tree" :key="n.r.id" :class="{ on: selected === n.r.id, dead: n.r.died !== null }" role="button" tabindex="0" :aria-label="n.r.name" @click="pick(n.r)" @keydown.enter="pick(n.r)">
         <rect x="0" :y="n.y - 13" :width="LW" :height="ROW" class="hit" />

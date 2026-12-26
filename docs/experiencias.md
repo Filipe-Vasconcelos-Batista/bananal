@@ -1150,6 +1150,43 @@ São 0,63 erros-padrão, e o limite é 2,78. Era o que eu previa.
 
 O que isto **não** mostra: que o fundo não faça diferença. Com ilhas tão diferentes entre si, só uma diferença de 1,6 modos de vida passava o limite. E a medida não distingue quem mergulha de quem só nada, se o corpo for igual, e é aí que uma maneira nova de viver podia estar escondida.
 
+## As árvores crescem porque as comem?
+
+**Não sei.** Dei folhas às bananeiras: comida pobre, que volta a crescer devagar, e que a árvore precisa para dar fruta. Dei-lhes também uma altura, que passa da mãe para a filha e custa fruta, e aos bichos um pescoço, que começa a 0 e custa energia e dentadas piores. Se as árvores crescem para fugir às bocas, têm de ficar mais altas onde perder as folhas lhes custa. As regras, o [critério](experiencias/2026-12-26-folhas.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1181 a 1185), 25 anos cada. No controlo as folhas alimentam o mesmo e acabam da mesma maneira, mas uma árvore despida dá a mesma fruta.
+
+| Altura média das árvores, de 0 a 1, anos 16 a 25 | Com a regra | Controlo |
+|---|---|---|
+| 1181 | 0,497 | 0,442 |
+| 1182 | 0,458 | 0,477 |
+| 1183 | 0,487 | 0,469 |
+| 1184 | 0,452 | 0,503 |
+| 1185 | 0,535 | 0,424 |
+| Média | 0,486 | 0,463 |
+
+A diferença é de +0,023 (erro-padrão 0,028), a **0,8 erros-padrão**, e o limite era 2,78. Em três ilhas foi para um lado e em duas para o outro.
+
+**O que se viu.** Só descrição, nos mesmos anos:
+
+| | Com a regra | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Pescoço médio, de 0 a 1 | 0,14 | 0,08 | +0,06 (0,05) |
+| Energia que veio das folhas | 6,7% | 6,6% | +0,1 pontos (2,7) |
+| Folhas que há nas copas | 89% | 80% | +8 pontos (7) |
+| Modos de vida com gente | 3,3 | 3,2 | +0,1 (0,3) |
+| Habitantes | 211 | 199 | +11 (12) |
+| Espécies com nome | 7,2 | 5,0 | +2,2 (1,3) |
+| Caçadores | 33 | 62 | −28 (33) |
+
+- **As folhas foram um petisco.** Nenhuma ilha teve uma espécie com nome a viver sobretudo delas, e a crónica nunca deu essa notícia.
+- **As alturas andaram ao acaso.** Todas começaram em 0,50. No fim iam de 0,44 a 0,60 com a regra e de 0,39 a 0,45 no controlo.
+- **O pescoço cresceu a sério numa só ilha**, a 1181, até 0,43 no ano 14, e voltou a descer até 0,17.
+
+**Uma explicação possível, que não pus à prova.** As copas estavam quase sempre cheias, e uma árvore de que pouco se come não tem de que fugir. Além disso as árvores vivem anos e são pouco mais de uma centena: em 25 anos têm poucas gerações, e o acaso mexe muito em tão poucas. Nos últimos anos comia-se mais, por isso uma história mais longa podia dar outra resposta.
+
+**O que correu mal.** A afinação era para ser uma volta curta e foram duas. Na primeira, menos de 1% da comida vinha das folhas e a pergunta não fazia sentido. Passaram a arrancar-se mais depressa e a ser mais fáceis de alcançar, e as árvores a dar menos fruta. Nas ilhas de afinação havia 18% mais habitantes do que sem a regra.
+
+O que isto **não** mostra: que as árvores não respondam. Com cinco ilhas só se veria uma diferença de uns 0,08. Também não diz nada sobre uma ilha com erva ao mesmo tempo, que não experimentei.
+
 ## Um abrigo deixa os pequenos viver entre caçadores?
 
 **Não sei.** Dei à ilha raízes debaixo da terra, um gene de escavar que começa a 0, e tocas: ficam onde se cavou bastante, escondem quem for pequeno e guardam-no das dentadas dos grandes. As regras, o [critério](experiencias/2026-12-26-tocas.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1201 a 1205), 25 anos cada. O controlo é a mesma ilha, com as mesmas raízes, garras e tocas, mas uma toca é só um buraco no chão: não esconde nem protege, e também não custa nada lá estar.
@@ -1239,6 +1276,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/abyss.ts 1161 25 fundo > ilhas/1161-fundo.json # semente, anos; «sem» é a ilha de sempre
 ./dev.sh server node src/abyss.ts 1161 25 algas ilhas/1161-fundo.json > ilhas/1161-algas.json # o controlo, com a mesma energia em algas: precisa do ficheiro anterior
 ./dev.sh server node src/abyss.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/giraffes.ts evolui 1181 25 folhas > ilhas/1181-folhas.json # semente, anos; «graca» é o controlo, em que a árvore não paga, e «sem» a ilha sem folhas
+./dev.sh server node src/giraffes.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/warren.ts 1201 25 abrigo > ilhas/1201-abrigo.json # semente, anos; «marca» é o controlo, onde uma toca é só um buraco no chão, e «sem» a ilha de sempre
 ./dev.sh server node src/warren.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma

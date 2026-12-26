@@ -65,6 +65,8 @@ test('listar espécies devolve antepassados mas não tudo', () => {
   const ids = s.species([500], 3, 5).map((r) => r.id);
   for (const id of [3, 490, 495, 500]) assert.ok(ids.includes(id));
   assert.ok(ids.length < 20); assert.equal(s.speciesTotal(), 500);
+  // 491 a 500 descendem todas da 490; a 7 está sozinha.
+  assert.deepEqual(s.roots([500, 495, 7]).map((r) => [r.name, r.n]), [['E 490', 2], ['E 7', 1]]); assert.deepEqual(s.roots([]), []);
 });
 test('a pesquisa trata % e _ como letras', () => {
   const s = new Store(':memory:'), e = { tick: 1, type: 'x', weight: 1 as const, ref: null };

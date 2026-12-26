@@ -20,6 +20,7 @@ const RULES: [string, [string, string][]][] = [
     ['engana', 'Fruta que engana: duas cores, e uma faz mal'],
     ['insetos', 'Enxames que polinizam, limpam e picam'],
     ['erva', 'Erva, que só sustenta quem é grande'],
+    ['folhas', 'Folhas que se comem, pescoços e árvores altas (com ADN)'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
   ]],
   ['Os corpos', [
