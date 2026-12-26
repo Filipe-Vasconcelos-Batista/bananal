@@ -118,3 +118,7 @@ test('num mundo de várias ilhas, a do vulcão continua a ser uma ilha', () => {
   const said = (type: string, data: Record<string, string | number>) => narrate({ type, tick: YEAR, data: { ilha: 'Lume', nome: 'Rita', especie: 'Aa bb', ha: YEAR * 2, ...data } } as WorldEvent, true)!.text;
   assert.match(said('primeira cria', { id: 1, mae: 'Eva' }), /na ilha nova/); assert.match(said('primeira planta', { como: 'mar' }), /A ilha tem 2 anos/); assert.match(said('primeiro pé', { id: 1, como: 'nadar', ha: 1 }), /A ilha ainda/);
 });
+test('de quem nunca saiu do mar não se diz que voltou', () => {
+  const say = (berco: object) => narrate({ type: 'mar adentro', tick: 0, data: { id: 1, nome: 'Musa rubra', vivem: 8, total: 10, mergulho: 50, ...berco } })!.title;
+  assert.equal(say({}), 'Voltaram ao mar'); assert.doesNotMatch(say({ berco: 1 }), /Voltaram/);
+});

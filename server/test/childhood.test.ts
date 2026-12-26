@@ -7,7 +7,7 @@ import { G } from '../src/engine/genome.ts';
 import { firstGenome } from '../src/engine/origin.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World, type Creature } from '../src/engine/world.ts';
-import { encodeFrame, STAGE_AT } from '../src/frame.ts';
+import { BODY, encodeFrame, STAGE_AT } from '../src/frame.ts';
 
 type Inner = { fed(c: Creature, gain: number): void };
 const go = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } };
@@ -46,7 +46,7 @@ test('a ilha guarda-se a meio do crescimento, e nem guardar nem observar muda o 
   const w = new World(7); w.weight = true; w.rear(); go(w, SEASON + 7); assert.ok(w.flesh && w.creatures.some((c) => c.stage < STAGES) && w.creatures.some((c) => c.stage === STAGES));
   const b = World.load(JSON.parse(JSON.stringify(w.save()))); assert.equal(b.childhood, true); assert.deepEqual(b.save(), w.save()); assert.deepEqual(b.creatures.map((c) => [c.stage, c.r, c.vmax, c.upkeep]), w.creatures.map((c) => [c.stage, c.r, c.vmax, c.upkeep]));
   for (let i = 0; i < 2 * DAY; i++) { go(w, 1); go(b, 1); if (i % 200 === 0) for (const c of b.creatures) b.inspect(c.id); } assert.deepEqual(b.save(), w.save());
-  const c = w.creatures.find((x) => x.stage < STAGES)!, i = w.creatures.indexOf(c), f = encodeFrame(w); assert.equal(f[12 + i * 39 + STAGE_AT], Math.round(c.stage / STAGES * 255)); assert.equal(w.inspect(c.id)!.childhood!.length, c.stage / STAGES);
+  const c = w.creatures.find((x) => x.stage < STAGES)!, i = w.creatures.indexOf(c), f = encodeFrame(w); assert.equal(f[12 + i * BODY + STAGE_AT], Math.round(c.stage / STAGES * 255)); assert.equal(w.inspect(c.id)!.childhood!.length, c.stage / STAGES);
 });
 test('sem a regra não há rasto dela', () => {
   const w = new World(7); w.thrift(); go(w, 3000); const s = w.save(); assert.ok(!('childhood' in s) && s.creatures.every((c) => !('stage' in c) && !('size' in c))); assert.ok(w.creatures.every((c) => c.stage === STAGES && c.size === c.genome[G.size] && w.inspect(c.id)!.childhood === null));

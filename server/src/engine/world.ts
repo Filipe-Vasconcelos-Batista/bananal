@@ -966,7 +966,7 @@ export class World {
     for (const [id, m] of n) { const s = this.species.get(id)!; if (s.recognised && m >= POD && m * 2 > s.count && m > k) { best = s; k = m; } }
     d.days = Math.max(0, d.days + (best ? 1 : -1)); if (!best || d.days < POD_DAYS) return;
     const all = this.creatures.filter((c) => c.species === best!.id);
-    d.told = true; this.emit('mar adentro', { id: best.id, nome: best.name, vivem: k, total: best.count, mergulho: Math.round(all.reduce((a, c) => a + c.genome[G.dive]!, 0) / all.length * 100) });
+    d.told = true; this.emit('mar adentro', { id: best.id, nome: best.name, vivem: k, total: best.count, mergulho: Math.round(all.reduce((a, c) => a + c.genome[G.dive]!, 0) / all.length * 100), ...(this.brine && { berco: 1 }) });
   }
   /** Uma vez por dia. A primeira espécie que vive sobretudo de erva é notícia uma só vez, e só se durar um ano. A que vive de folhas também. */
   private lookForHerd(g: { days: number; told: boolean }, leafy = false): void {
