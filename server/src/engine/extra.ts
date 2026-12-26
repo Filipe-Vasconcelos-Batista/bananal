@@ -44,6 +44,9 @@ export const EXTRA: readonly Extra[] = [
   // Quanto cheira aqui, ao chão: aos da minha cor, contando comigo, e a todas as outras juntas.
   { name: 'cheiro: meus', on: (w) => !!w.marks, feel: (w) => w.whiff[0] },
   { name: 'cheiro: outros', on: (w) => !!w.marks, feel: (w) => w.whiff[1] },
+  // A comichão das que tenho, e as que se veem no vizinho.
+  { name: 'carraças: minhas', on: (w) => !!w.cleaning, feel: (w, c) => w.itch(c) },
+  { name: 'bicho: carraças', on: (w) => !!w.cleaning, other: true, feel: (_, _c, o) => o ? o.mites : 0 },
   // O que o vento traz de longe, e o lado de onde ele sopra, tanto mais forte quanto mais cheira.
   { name: 'no vento: fruta', on: (w) => !!w.air, feel: (w) => w.waftage[0] },
   { name: 'no vento: fruta, lado', on: (w) => !!w.air, feel: (w) => w.waftage[1] },

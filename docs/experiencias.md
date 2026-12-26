@@ -1330,6 +1330,43 @@ Não experimentei um cheiro com direção depois de ver isto.
 
 A regra custa pouco: com 460 bichos são 0,012 milésimos de segundo por instante, 1,8% do tempo da ilha, e 9 KB em 687 na ilha guardada, antes de comprimir.
 
+## Os grandes poupam quem os limpa?
+
+**Não sei.** Os bichos passaram a juntar carraças, que lhes custam energia. Quem for bem mais pequeno, estiver encostado e tiver a boca entreaberta come-as: ganha um bocado, e o outro fica sem elas. Ninguém é obrigado a nada: o grande pode morder quem o limpa, e o pequeno pode morder em vez de limpar. As regras, o [critério](experiencias/2026-12-26-limpeza.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1291 a 1295), 25 anos cada. No controlo quem limpa come na mesma, mas o corpo limpo continua a pagar as carraças que lhe tiraram: ser limpo não serve de nada.
+
+A medida é o que um grande que come carne poupa a quem o limpou nos últimos dois segundos, comparado com os outros pequenos encostados a ele. Com 0 morde todos por igual, com 1 nunca morde quem o limpa. Anos 16 a 25:
+
+| Semente | Limpeza | Controlo | Diferença |
+|---|---|---|---|
+| 1291 | sem instantes | — | fica de fora |
+| 1292 | poucos instantes | poucos instantes | fica de fora |
+| 1293 | 0,440 | 0,551 | −0,110 |
+| 1294 | 0,622 | 0,480 | +0,142 |
+| 1295 | 0,130 | 0,562 | −0,432 |
+| Média (erro-padrão) | 0,397 | 0,531 | **−0,134 (0,166)** |
+
+São 0,80 erros-padrão, e o limite com três pares é 4,30. Era o que eu previa, e também receava que faltassem instantes: faltaram em duas ilhas de cinco.
+
+**Quem limpa leva menos dentadas, mas não por limpar.** Nas três ilhas que contam, os grandes morderam em 10% dos instantes de quem os limpava e em 19% dos outros. No controlo, onde ser limpo não serve de nada, foi o mesmo: 15% e 34%. Quem limpa já lá está, de frente e de boca entreaberta, e isso chega para ser diferente dos outros.
+
+O resto é só descrição, nos cinco pares:
+
+| | Limpeza | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Habitantes | 192 | 167 | +24 (19) |
+| Espécies com nome | 6,4 | 5,4 | +1,0 (1,8) |
+| Maneiras de viver | 3,25 | 2,97 | +0,28 (0,43) |
+| Raio médio dos corpos | 7,2 | 8,1 | −0,9 (2,9) |
+| Carraças em cada um, de 0 a 1 | 0,35 | 0,35 | 0,00 (0,02) |
+
+- **Quase ninguém come carraças.** Foram 0,01% do que se comeu, e 0,02% no controlo. Nos primeiros anos chegou a 0,3%. Nenhuma espécie viveu disso, e a notícia que a crónica tinha guardada para esse dia nunca saiu.
+- **Limpar não livrou ninguém.** A carga média é a mesma nos dois braços: elas voltam muito mais depressa do que alguém as tira.
+- **Quem limpa também morde.** Nas três ilhas que contam, por cada dez instantes a limpar houve uns seis a morder o mesmo grande logo a seguir. No controlo, uns sete.
+- **Limpa-se sobretudo entre cores diferentes**: nessas três ilhas, 69% do que se tirou, e 74% no controlo.
+- **Os corpos ficaram pequenos em metade das ilhas.** Em cinco das dez o raio médio acabou em 5 ou menos, quando começou entre 8 e 10. Sem grandes não há quem limpar. Pode ser por causa das carraças, mas não corri ilhas sem elas, e por isso não sei.
+
+Não mexi em nada depois de ver isto.
+
 ## Alguém fica a viver numa ilha que não existia?
 
 **Numa de cinco.** Num mundo antigo os lugares já têm dono. Agora uma ilha pode ter um vulcão no mar, que de vez em quando faz terra nova, nua e vazia. Ninguém é posto lá e nenhum bicho sabe que ela existe. As regras, o [critério](experiencias/2026-12-26-vulcao.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas (sementes 1251 a 1255), 40 anos cada, com o vulcão e com asas. Não há controlo, porque sem vulcão não há ilha nova, e por isso também não há prova estatística: é uma contagem.
@@ -1491,6 +1528,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/firsts.ts 1311 25 iguais > ilhas/1311-iguais.json # semente, anos; «sorte» é o corpo ao acaso, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
+./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
