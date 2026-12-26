@@ -41,4 +41,7 @@ export const EXTRA: readonly Extra[] = [
   // A toca mais próxima, para qualquer lado, caiba-se lá ou não: conhece-se o sítio, e não só o que se tem à frente.
   { name: 'toca: perto', on: (w) => !!w.burrows, feel: (w) => w.mouth[0] },
   { name: 'toca: lado', on: (w) => !!w.burrows, feel: (w) => w.mouth[1] },
+  // Quanto cheira aqui, ao chão: aos da minha cor, contando comigo, e a todas as outras juntas.
+  { name: 'cheiro: meus', on: (w) => !!w.marks, feel: (w) => w.whiff[0] },
+  { name: 'cheiro: outros', on: (w) => !!w.marks, feel: (w) => w.whiff[1] },
 ];
