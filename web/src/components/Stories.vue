@@ -47,6 +47,7 @@ const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${s.points[0]![1]}
             <ol v-else-if="f.kind === 'momentos'" class="moments"><li v-for="[y, what] in f.list" :key="what"><b>Ano {{ y }}</b><span>{{ what }}</span></li></ol>
             <div v-else class="two"><p v-for="[v, what] in f.sides" :key="what"><b>{{ v }}</b>{{ what }}</p></div>
           </figure>
+          <p v-if="s.expected" class="unknown"><b>O que eu esperava.</b> {{ s.expected }}</p>
           <p class="unknown"><b>O que não sei.</b> {{ s.unknown }}</p>
         </article>
       </div>
