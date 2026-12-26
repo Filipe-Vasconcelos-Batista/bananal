@@ -1436,6 +1436,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/warren.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
 ./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/firsts.ts 1311 25 iguais > ilhas/1311-iguais.json # semente, anos; «sorte» é o corpo ao acaso, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
