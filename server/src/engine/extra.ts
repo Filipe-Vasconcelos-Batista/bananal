@@ -52,6 +52,4 @@ export const EXTRA: readonly Extra[] = [
   { name: 'no vento: fruta, lado', on: (w) => !!w.air, feel: (w) => w.waftage[1] },
   { name: 'no vento: carne', on: (w) => !!w.air, feel: (w) => w.waftage[2] },
   { name: 'no vento: carne, lado', on: (w) => !!w.air, feel: (w) => w.waftage[3] },
-  { name: 'no vento: caçadores', on: (w) => !!w.air?.hunt, feel: (w) => w.waftage[4] },
-  { name: 'no vento: caçadores, lado', on: (w) => !!w.air?.hunt, feel: (w) => w.waftage[5] },
 ];
