@@ -76,6 +76,8 @@ export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
 export const BODY = 33;
+/** Onde começam, dentro desses, os genes da boca e o do mergulho. */
+export const KIT_AT = 27, DIVE_AT = 32;
 /** Fotograma binário: cabeçalho de 12 bytes, 33 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -90,8 +92,8 @@ export function encodeFrame(w: World): Buffer {
     b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255); b[o + 23] = byte(g[G.learn]! * 255);
     b[o + 24] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
     b[o + 25] = w.armour ? byte(g[G.shell]! * 255) : 0; b[o + 26] = w.armour ? byte(g[G.teeth]! * 255) : 0;
-    KIT.forEach((k, i) => { b[o + 27 + i] = w.attacks ? byte(g[k]! * 255) : 0; });
-    b[o + 32] = w.depths ? byte(g[G.dive]! * 127) | (c.under ? 128 : 0) : 0;
+    KIT.forEach((k, i) => { b[o + KIT_AT + i] = w.attacks ? byte(g[k]! * 255) : 0; });
+    b[o + DIVE_AT] = w.depths ? byte(g[G.dive]! * 127) | (c.under ? 128 : 0) : 0;
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {

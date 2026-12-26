@@ -8,7 +8,7 @@ import { decodeGenome, encodeGenome, G, GENOME_LEN, NG, NH, NI, OUTPUTS, randomG
 import { RAIN } from '../src/engine/rain.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World, type Creature } from '../src/engine/world.ts';
-import { BODY, encodeFrame, encodeShoals, SHOAL } from '../src/frame.ts';
+import { DIVE_AT, encodeFrame, encodeShoals, SHOAL } from '../src/frame.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const print = (w: World) => JSON.stringify(w.save()), near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} e ${b}`);
@@ -67,7 +67,7 @@ for (const [name, tide] of [['com todas as outras e o mar a mexer', true], ['com
   assert.equal(print(b), print(a)); assert.deepEqual(told[1], told[0]);
 });
 test('a página recebe o gene e quem está em baixo, e a primeira espécie do fundo é notícia uma só vez', () => {
-  const { w, put } = pond(), first = put({ dive: 0.5 }); first.under = true; const f = encodeFrame(w); assert.equal(f[12 + BODY - 1], 128 | 64); assert.equal(encodeShoals(w).length, SHOAL);
+  const { w, put } = pond(), first = put({ dive: 0.5 }); first.under = true; const f = encodeFrame(w); assert.equal(f[12 + DIVE_AT], 128 | 64); assert.equal(encodeShoals(w).length, SHOAL);
   for (let i = 1; i < POD; i++) w.spawn(first.genome, first.x, first.y, first, 100); w.events.length = 0; for (const c of w.creatures) c.haul = [30, 40]; assert.ok(!seafarer([5, 5]) && !seafarer([30, 80]));
   const news = () => w.events.filter((e) => e.type === 'mar adentro'); for (let d = 1; d < POD_DAYS; d++) w['lookForPod'](w.depths!); assert.equal(news().length, 0); w['lookForPod'](w.depths!); assert.equal(news().length, 1); assert.ok(w.depths!.told); assert.match(narrate(news()[0]!)!.text, /mar fundo: 12 em 12.*mergulham/);
 });

@@ -27,8 +27,6 @@ export const HOLD = 280, CYCLE = 400;
 export const KEEP = 0.15, CLUMSY = 0.35;
 /** Notícia: uma espécie com pelo menos tantos bichos, a maior parte a viver sobretudo do fundo, vista durante estes dias. */
 export const POD = 12, POD_DAYS = 12;
-/** Gene com que se vê que um corpo mergulha. */
-export const DIVES = 0.1;
 
 export interface Shoal { id: number; x: number; y: number; /** para onde vai */ a: number; top: number; low: number }
 /** Energia que veio dos cardumes, e a que veio de tudo. */

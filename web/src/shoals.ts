@@ -10,6 +10,8 @@ export function readShoals(v: readonly number[]): Shoal[] {
 }
 /** Riscos que se desenham em cada camada, e até onde se espalham. */
 const STROKES = 14, SPREAD = 54;
+/** Nunca se acabam de todo: por mais que comam, veem-se sempre uns poucos. */
+const strokes = (part: number) => Math.max(4, Math.round(STROKES * Math.sqrt(part)));
 /** Um cardume na origem: riscos de prata que cintilam à superfície e outros, mais escuros, por baixo. Há menos onde comeram. `t` é o relógio, em segundos. */
 export function drawShoal(g: CanvasRenderingContext2D, s: Shoal, t: number, zoom: number): void {
   const turn = s.id * 1.7 + Math.sin(t * 0.12 + s.id) * 0.5, long = Math.max(3.4, 3 / zoom); g.lineCap = 'round';
@@ -18,7 +20,7 @@ export function drawShoal(g: CanvasRenderingContext2D, s: Shoal, t: number, zoom
     // Metade cintila de cada vez: dois traçados bastam, em vez de um por risco.
     for (const half of [0, 1]) {
       g.globalAlpha = (off ? 0.5 : 0.62) + (off ? 0 : 0.28 * Math.sin(t * 1.1 + s.id + half * Math.PI)); g.beginPath();
-      for (let i = half; i < Math.round(STROKES * part); i += 2) { const a = i * 2.4 + s.id + off, d = SPREAD * Math.sqrt((i + 0.5) / STROKES), h = turn + Math.sin(i * 1.9 + t * 0.5) * 0.35, x = Math.cos(a) * d + Math.sin(t * 0.4 + i) * 2, y = Math.sin(a) * d + off, u = Math.cos(h) * long, v = Math.sin(h) * long; g.moveTo(x - u, y - v); g.lineTo(x + u, y + v); }
+      for (let i = half; i < strokes(part); i += 2) { const a = i * 2.4 + s.id + off, d = SPREAD * Math.sqrt((i + 0.5) / STROKES), h = turn + Math.sin(i * 1.9 + t * 0.5) * 0.35, x = Math.cos(a) * d + Math.sin(t * 0.4 + i) * 2, y = Math.sin(a) * d + off, u = Math.cos(h) * long, v = Math.sin(h) * long; g.moveTo(x - u, y - v); g.lineTo(x + u, y + v); }
       g.stroke();
     }
   }

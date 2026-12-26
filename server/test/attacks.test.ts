@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
-import { BODY, encodeFrame } from '../src/frame.ts';
+import { encodeFrame, KIT_AT } from '../src/frame.ts';
 import { KIT, kitKeep, kitOf, killShares, lets, PLAIN, RESIST, VENOM_DAYS } from '../src/engine/attacks.ts';
 import { SEASON, YEAR } from '../src/engine/config.ts';
 import { decodeGenome, distance, encodeGenome, G, GENOME_LEN, NG, NH, NI, randomGenome } from '../src/engine/genome.ts';
@@ -72,7 +72,7 @@ test('guardar ou observar a meio não muda o futuro, sozinha ou com as outras re
   }
 });
 test('a página recebe os cinco genes só onde há a regra, e a primeira espécie venenosa é notícia uma vez', () => {
-  const w = empty(), c = put(w, 0, { diet: 0.8, venom: 0.8, skin: 0.4 }), at = 12 + BODY - KIT.length, bytes = () => [...encodeFrame(w).subarray(at, at + KIT.length)];
+  const w = empty(), c = put(w, 0, { diet: 0.8, venom: 0.8, skin: 0.4 }), at = 12 + KIT_AT, bytes = () => [...encodeFrame(w).subarray(at, at + KIT.length)];
   assert.deepEqual(bytes(), [0, 204, 102, 0, 0]); const a = w.inspect(c.id)!.attacks!; near(a.mouth[2], 0.8); near(a.lets[0]!, 1 - RESIST * 0.4); near(w.portrait(c.species).kit![1]!, 0.8);
   const kid = w.spawn(c.genome.slice(), c.x, c.y, c, 1000); assert.deepEqual(new Pedigree(w).family(w, kid.id)!.ancestors[0]!.look.kit, [0, 0.8, 0.4, 0, 0]);
   for (let i = 0; i < 13; i++) w.spawn(c.genome.slice(), c.x, c.y, c, 1000); w.events.length = 0;

@@ -487,13 +487,13 @@ export class World {
   }
   private spot(c: Creature, range: number, cos: number, sin: number, d: Depths): void {
     let best = range * range, at: Shoal | null = null; this.glint[0] = this.glint[1] = 0;
-    for (const s of d.shoals) { const dx = s.x - c.x, dy = s.y - c.y, far = dx * dx + dy * dy; if (far < best && (s.top >= WORTH || c.dive > 0 && s.low >= WORTH)) { best = far; at = s; } }
+    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > range || dx < -range) continue; const dy = s.y - c.y, far = dx * dx + dy * dy; if (far < best && (s.top >= WORTH || c.dive > 0 && s.low >= WORTH)) { best = far; at = s; } }
     if (at) { const far = Math.sqrt(best) + 1e-6; this.glint[0] = 1 - far / range; this.glint[1] = ((at.y - c.y) * cos - (at.x - c.x) * sin) / far; }
   }
   /** Come do cardume que tem por baixo, se estiver a nadar no fundo, e desce quando tem ar. Em baixo também apanha o que passa à superfície, por isso mergulhar um pouco nunca é pior do que nada. */
   private forage(c: Creature, d: Depths, swims: boolean, swim: number): void {
     let at: Shoal | null = null, best = SCHOOL * SCHOOL;
-    if (swims && c.energy < c.emax * 0.97 && this.isDeep(c.x, c.y)) for (const s of d.shoals) { const far = (s.x - c.x) ** 2 + (s.y - c.y) ** 2; if (far < best) { best = far; at = s; } }
+    if (swims && c.energy < c.emax * 0.97 && this.isDeep(c.x, c.y)) for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > SCHOOL || dx < -SCHOOL) continue; const far = dx * dx + (s.y - c.y) ** 2; if (far < best) { best = far; at = s; } }
     c.under = !!at && c.dive > 0 && (c.under ? c.lung > 0 : c.lung >= 1 && at.low >= WORTH); c.lung = airAfter(c.lung, c.dive, c.under); if (!at) return;
     const top = swim * sip(c.r, at.top), low = c.under ? swim * sip(c.r, at.low) : 0, gain = Math.min(c.emax - c.energy, top + low), part = gain / (top + low || 1);
     at.top -= top * part; at.low -= low * part; c.energy += gain; c.haul[0] += gain; d.year[0] += gain; this.fed(c, gain); this.netted?.(c, gain);

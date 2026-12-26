@@ -1025,6 +1025,44 @@ São 1,27 erros-padrão. Na 1124 o lado certo só teve 74 mortes por dentada em 
 
 O que isto **não** mostra: que a companhia não sirva de nada. Os dois braços sabem que há alguém a morder por perto, e os dois têm a regra da carne: só se pôs à prova saber para onde ir. E um lado falso não é neutro, porque leva quem o segue para o sítio errado. Também não medi se há quem só apareça para dar uma dentada no fim e comer: a regra deixa, e nada o trava. Com quatro ilhas tão diferentes entre si, só uma diferença de uns 21 pontos passava o limite.
 
+## O fundo do mar dá mais maneiras de viver?
+
+**Não sei.** Perto de um terço do mapa é mar fundo e não tinha nada para comer. Pus lá cardumes, e um gene que começa a 0 e deixa mergulhar até aos que andam em baixo. As regras, o [critério](experiencias/2026-12-26-fundo.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1161 a 1165), 25 anos cada. O controlo é a mesma ilha com o mar fundo vazio e, em troca, algas a mais no mar baixo: as que chegam para tirarem delas a mesma energia.
+
+Modos de vida com pelo menos doze bichos, em média dos anos 16 a 25:
+
+| Semente | Fundo | Algas | Diferença |
+|---|---|---|---|
+| 1161 | 2,40 | 4,27 | −1,87 |
+| 1162 | 3,82 | 3,77 | +0,05 |
+| 1163 | 4,35 | 3,59 | +0,76 |
+| 1164 | 2,07 | 3,61 | −1,54 |
+| 1165 | 4,19 | 3,37 | +0,81 |
+| Média (erro-padrão) | 3,36 | 3,72 | **−0,36 (0,57)** |
+
+São 0,63 erros-padrão, e o limite é 2,78. Era o que eu previa.
+
+**O lugar encheu-se.** Previ que viria do fundo pelo menos 3% da energia em todas as ilhas, e veio de 7,5% a 12,3%, em média 10,1%. Vivem sobretudo dele 16% dos bichos. Na erva, em quatro ilhas de cinco quase ninguém pastou. O resto é só descrição, nas mesmas ilhas e nos mesmos anos:
+
+| | Fundo | Algas | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gene do mergulho, entre todos | 0,27 | 0,07 | +0,20 (0,03) |
+| Gene do mergulho, entre quem nada bem | 0,32 | 0,07 | +0,25 (0,07) |
+| Nadam bem | 60,9% | 52,8% | +8,1 pontos (14,6) |
+| Caçadores (dieta acima de 0,45) | 59,1% | 29,7% | +29,4 pontos (14,5) |
+| Tamanho (gene, de 0 a 1) | 0,64 | 0,34 | +0,30 (0,17) |
+| Habitantes | 287 | 299 | −12 (42) |
+| Espécies com nome | 7,5 | 8,7 | −1,3 (3,0) |
+| Mortes por dentada, por ano | 1740 | 1548 | +192 (353) |
+
+- **Mergulham, mas a meio gás.** O gene ficou longe do máximo em todas as ilhas: de 0,14 a 0,48 entre todos. Nada aqui diz porquê.
+- **Os cardumes andam quase sempre comidos.** À superfície havia em média 26 de energia em 120, e em baixo 106 em 240.
+- **Com cardumes havia mais corpos de caçador**, mas a diferença não se distingue do acaso, e não era a pergunta. A dieta não conta para comer dos cardumes, e conta para as algas: pode ser só isso.
+
+**O que correu mal.** A afinação era para ser uma volta e foram três, e a primeira corrente empurrava os cardumes todos para os cantos do mapa. Na página, onde comiam muito não se via cardume nenhum: agora veem-se sempre uns riscos.
+
+O que isto **não** mostra: que o fundo não faça diferença. Com ilhas tão diferentes entre si, só uma diferença de 1,6 modos de vida passava o limite. E a medida não distingue quem mergulha de quem só nada, se o corpo for igual, e é aí que uma maneira nova de viver podia estar escondida.
+
 ## Repetir
 
 ```sh
@@ -1071,6 +1109,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/together.ts evolui 1121 25 certo > ilhas/1121-certo.json # semente, anos; «torto» é o controlo, com o lado falso, e «sem» a ilha de sempre
 ./dev.sh server node src/together.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/abyss.ts 1161 25 fundo > ilhas/1161-fundo.json # semente, anos; «sem» é a ilha de sempre
+./dev.sh server node src/abyss.ts 1161 25 algas ilhas/1161-fundo.json > ilhas/1161-algas.json # o controlo, com a mesma energia em algas: precisa do ficheiro anterior
+./dev.sh server node src/abyss.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
