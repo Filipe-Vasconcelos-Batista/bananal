@@ -2035,7 +2035,7 @@ export class World {
   private slumber(c: Creature, s: Sleep): boolean {
     s.year[3]++;
     if (c.asleep) { c.tired -= 1 / ASLEEP; if (c.tired <= RESTED) { c.tired = Math.max(0, c.tired); c.asleep = false; } else s.year[2]++; return c.asleep; }
-    c.tired = Math.min(1, c.tired + tires(c.out[0]!, c.neurons)); const fell = c.tired >= 1; if (!fell && (c.tired < DROWSY || c.out[0]! > 0.05 || this.tick === c.born || this.wings && this.aloft(c))) return false;
+    c.tired = Math.min(1, c.tired + tires(c.out[0]!, c.neurons)); const fell = c.tired >= 1; if (!fell && (c.tired < DROWSY || c.out[0]! > 0.05 || this.wings && this.aloft(c))) return false;
     c.asleep = true; s.year[fell ? 1 : 0]++; return true;
   }
   private live(c: Creature): void {

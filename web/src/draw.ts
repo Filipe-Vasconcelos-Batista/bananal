@@ -1,6 +1,6 @@
 import { parts, VIOLET } from './attacks';
 import { drawLegs } from './ashore';
-import { drawEyes } from './eyes';
+import { drawEyes, drawShut } from './eyes';
 import { drawNeck, stretch } from './leaves';
 import type { Look } from './net';
 import { FRUIT } from './taste';
@@ -188,7 +188,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple);
   if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
   if (neck) drawNeck(g, c.neck!, r, long, wag, fill, dark, simple);
-  ahead(() => drawEyes(g, c.night ?? 0, r));
+  ahead(() => c.asleep ? drawShut(g, r, dark) : drawEyes(g, c.night ?? 0, r));
 }
 
 /** Duas baforadas a sair do focinho de quem está esfalfado. `t` vai de 0 a 1 e recomeça. */

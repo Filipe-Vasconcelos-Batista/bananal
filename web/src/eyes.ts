@@ -4,6 +4,15 @@ const OWL = 0.05;
 const INK = '#10213f', AMBER = [255, 206, 46] as const;
 
 /** Os dois olhos, com o bicho virado para a direita. Com o gene, a pupila cresce até quase encher o olho e o branco passa a âmbar. */
+/** Quem dorme tem as pálpebras fechadas. */
+export function drawShut(g: CanvasRenderingContext2D, r: number, lid: string): void {
+  g.lineCap = 'round'; for (const s of [-1, 1]) { g.fillStyle = lid; g.beginPath(); g.arc(r * 0.58, s * r * 0.4, r * 0.27, 0, 7); g.fill(); g.strokeStyle = INK; g.lineWidth = r * 0.09; g.beginPath(); g.arc(r * 0.5, s * r * 0.4, r * 0.24, -1, 1); g.stroke(); }
+}
+/** Dois zês a subir. `t` vai de 0 a 1 e recomeça. O mapa já está rodado com o bicho: aqui escrevem-se direitos. */
+export function drawZ(g: CanvasRenderingContext2D, x: number, y: number, r: number, t: number): void {
+  g.lineJoin = g.lineCap = 'round'; for (const k of [0, 0.5]) { const p = (t + k) % 1, z = r * (0.22 + 0.24 * p), a = x + r * (0.7 + p * 0.7), b = y - r * (0.7 + p * 1.5); g.globalAlpha = Math.sin(p * Math.PI);
+    for (const [w, c] of [[0.34, INK], [0.14, '#fffdf5']] as const) { g.lineWidth = r * w; g.strokeStyle = c; g.beginPath(); g.moveTo(a - z, b - z); g.lineTo(a + z, b - z); g.lineTo(a - z, b + z); g.lineTo(a + z, b + z); g.stroke(); } } g.globalAlpha = 1;
+}
 export function drawEyes(g: CanvasRenderingContext2D, night: number, r: number): void {
   const n = night > OWL ? night : 0, iris = n ? `rgb(${AMBER.map((v) => Math.round(255 + (v - 255) * Math.min(1, 0.35 + n)))})` : '#fff', big = r * (0.27 + 0.13 * n), pupil = r * (0.14 + 0.12 * n);
   for (const s of [-1, 1]) {

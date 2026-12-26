@@ -7,7 +7,7 @@ import { drawHole, drawPeek, peepers } from './burrows';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, heatColor, scaleColor } from './draw';
 import { Effects } from './effects';
-import { drawGleam } from './eyes';
+import { drawZ, drawGleam } from './eyes';
 import { Glances } from './glances';
 import { drawMunch, Meadow } from './grass';
 import { lawn } from './lawn';
@@ -339,6 +339,7 @@ export class IslandMap {
         g.fillStyle = '#fff'; g.fillRect(r * 0.16, -r * 0.68, r * 0.26, r * 1.36); g.beginPath(); g.arc(-r * 1.05, r * 0.25, r * 0.24, 0, 7); g.fill();
       }
       g.restore();
+      if (c.asleep && z > 1 && !dim && !this.film) drawZ(g, p.x, p.y, c.r, this.still ? 0.4 : (now / 2600 + c.id * 0.37) % 1);
       if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
     };
     if (hello.deep) for (const c of cur.critters.values()) if (c.under) critter(c);

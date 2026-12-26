@@ -45,7 +45,7 @@ const links = computed(() => {
 });
 const doing = computed(() => {
   const b = bicho.value!, o = b.outputs, w: string[] = [];
-  w.push(b.flight?.aloft ? 'voa' : b.burrow?.inside && o[0]! > 0.1 ? 'trepa para sair' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
+  w.push(b.sleep?.asleep ? 'dorme' : b.flight?.aloft ? 'voa' : b.burrow?.inside && o[0]! > 0.1 ? 'trepa para sair' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (b.water?.drinking && b.water.left < 0.99) w.push('bebe');
   if (b.grass?.eating) w.push('pasta'); if (b.sea?.eating) w.push('rapa algas');
@@ -98,6 +98,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div v-if="bicho.water"><dt>Água</dt><dd><i :style="{ width: pct(bicho.water.left) }" /></dd></div>
         <div v-if="bicho.depths && bicho.depths.dive >= 0.005"><dt>Ar</dt><dd><i :style="{ width: pct(bicho.depths.air) }" /></dd></div>
         <div v-if="bicho.stuff"><dt>Para crias</dt><dd><i :style="{ width: pct(Math.min(1, bicho.stuff.full)) }" /></dd></div>
+        <div v-if="bicho.sleep"><dt>Cansaço</dt><dd><i :style="{ width: pct(bicho.sleep.tired) }" /></dd></div>
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}{{ helped(bicho.kills, bicho.company?.shared) }}.</p>
