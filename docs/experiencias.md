@@ -160,7 +160,7 @@ Isto é uma descrição, não uma experiência: um mundo de cada, num só dia, e
 
 **A regra do peso não chega para impedir um mundo de gigantes.** Os dois mundos que nasceram sem ela têm 99% e 100% de bichos grandes. Mas o «engana», que a tem, também chegou aos 100%, e oito em cada dez vivem lá de carne. Dos outros com a regra, nenhum passa dos 38%.
 
-**No mundo das asas a terra ficou vazia.** Ao fim de 489 anos, nove em cada dez têm asas que os levantam.
+**No mundo das asas a terra ficou vazia.** Ao fim de 489 anos, nove em cada dez têm asas que os levantam. Há também aves de rapina, que ninguém escreveu: 157 dos 694 habitantes têm asas que os levantam e vivem sobretudo de carne. São maiores do que os outros que voam (tamanho 0,70 em vez de 0,54), nadam bem, e tinham feito 367 mortes, mais de duas por cabeça. No instante da contagem, 46 estavam no ar.
 
 O que isto **não** mostra: que alguma regra tenha causado o que se vê ao lado dela, nem que seria assim noutro dia ou noutro mundo com as mesmas regras.
 
