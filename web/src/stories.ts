@@ -77,6 +77,20 @@ export const STORIES: Story[] = [
     unknown: 'Nas ilhas de ensaio, só uma em cada cinco destas ilhas novas chegou a ter gente que lá ficasse. Os outros passaram, comeram e foram-se embora.',
   },
   {
+    key: 'cacadores', title: 'O tempo dos caçadores', lead: 'Durante trinta anos, morrer nos dentes de alguém foi mais comum do que morrer de fome. O mundo encolheu para menos de metade, e depois voltou a encher.', where: 'Mundo do vulcão, anos 100 a 200',
+    body: [
+      'No ano 100, naquele mundo, morria-se sobretudo de fome. No ano 116, em cada cem mortes, só dez eram de caça. Depois os dentes foram ganhando terreno, primeiro devagar.',
+      'Na primavera do ano 133 apareceram os Paralopus ferox, de tamanho médio, bons de fôlego e a preferir carne. No ano seguinte saíram deles seis espécies novas. Uma delas deu Lopo, que morreu no verão de 136 com 35 presas. Até hoje, ninguém fez mais ali.',
+      'Nesse outono a espécie de Lopo acabou, e na primavera já não havia nenhum Paralopus. Mas tinham deixado descendentes com outros nomes, e esses continuaram a caçar. No ano 146, em cada cem mortes, 65 foram de caça. De mais de mil habitantes sobravam uns quinhentos, e das quase cinquenta espécies ficaram menos de vinte.',
+      'Ninguém interveio. Por volta do ano 164 o mundo começou a encher outra vez, e no ano 200 havia mais de novecentos bichos e umas trinta espécies. Os caçadores não desapareceram: a caça ainda leva entre um terço e quase metade de quem morre. Mas a fome voltou a levar outro tanto.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'Em cada cem mortes, quantas foram de caça', low: '0', high: '70', top: 70, series: [{ name: 'caça', colour: RED, above: true, points: [[101, 12, ''], [104, 7, ''], [107, 11, ''], [110, 18, ''], [113, 12, ''], [116, 10, ''], [119, 15, ''], [122, 19, ''], [125, 16, ''], [128, 21, ''], [131, 36, ''], [134, 36, ''], [137, 43, ''], [140, 42, ''], [143, 60, ''], [146, 65, ''], [149, 58, ''], [152, 54, ''], [155, 51, ''], [158, 46, ''], [161, 55, ''], [164, 47, ''], [167, 43, ''], [170, 41, ''], [173, 19, ''], [176, 41, ''], [179, 37, ''], [182, 41, ''], [185, 41, ''], [188, 33, ''], [191, 41, ''], [194, 36, ''], [197, 43, ''], [200, 33, '']] }] },
+      { kind: 'linhas', title: 'Bichos no mundo, em média por ano', low: '0', high: '1400', top: 1400, series: [{ name: 'bichos', colour: BLUE, above: true, points: [[104, 1304, ''], [108, 1190, ''], [112, 1228, ''], [116, 1113, ''], [120, 1242, ''], [124, 1053, ''], [128, 1040, ''], [132, 1306, ''], [136, 946, ''], [140, 601, ''], [144, 543, ''], [148, 514, ''], [152, 478, ''], [156, 544, ''], [160, 497, ''], [164, 658, ''], [168, 815, ''], [172, 726, ''], [176, 805, ''], [180, 869, ''], [184, 870, ''], [188, 792, ''], [192, 827, ''], [196, 790, ''], [200, 928, '']] }] },
+    ],
+    unknown: 'Se foram os caçadores que esvaziaram o mundo. As duas coisas vieram juntas, mas a caça já subia antes dos Paralopus, e o mundo pode ter encolhido por outra razão. Também não sei porque é que passou. É um mundo só.',
+  },
+  {
     key: 'carne', title: 'Inventar é fácil, durar é que não', lead: 'Num só mundo, comer carne foi inventado 49 vezes. Nenhuma ficou.', where: 'Mundo «tudo», 209 anos',
     body: [
       'Quarenta e nove vezes, uma espécie que comia plantas deu origem a outra que vivia de carne. Quarenta e nove vezes, essa linha acabou.',
