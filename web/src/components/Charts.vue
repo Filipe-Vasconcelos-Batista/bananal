@@ -16,15 +16,15 @@ interface Plot { title: string; lines: Line[]; top?: number; /** o que se vê e 
 const one = (key: Key, title: string, note: string, top?: number): Plot => ({ title, lines: [{ key, label: title }], note, top });
 /** Só os gráficos do que esta ilha tem, e só depois de haver medidas que cheguem para uma linha. */
 const plots = computed<Plot[]>(() => {
-  const h = state.hello, cold = !!h?.climate, sea = !!h?.tide && h.tide.split !== null, all: Plot[] = [
+  const h = state.hello, cold = !!h?.climate, belt = !!h?.equator, sea = !!h?.tide && h.tide.split !== null, all: Plot[] = [
     one('pop', 'Habitantes', 'Todos os bichos vivos. Uma subida não diz porquê: tanto pode ser mais comida como menos caçadores.'),
     { title: 'O verde a espalhar-se', top: 100, lines: [...(h?.springs?.length ? [{ key: 'algas', label: 'mar', hint: 'mar baixo com algas' } as const] : []), ...(h?.naked ? [{ key: 'verde', label: 'terra', hint: 'terra com verde' } as const] : [])],
       note: 'Em cada 100 casas de mar baixo, as que já têm algas, e em cada 100 de terra, as que já têm verde. Conta se lá chegou, e não se há muito.' },
     { title: 'Na ilha nova', lines: [{ key: 'novos', label: 'todos', hint: 'os que lá estão' }, { key: 'nativos', label: 'de lá', hint: 'os que lá nasceram' }],
       note: 'Quantos bichos estão na ilha que o vulcão fez, e quantos deles nasceram lá. Uma linha acima de zero não quer dizer que lá vivam: alguns só lá vão comer e voltam. Uma descida pode ser da lava, do mar que gasta a ilha ou da falta de comida.' },
-    { title: 'Quanto os separa viver em lados opostos', top: 100, lines: [...(cold ? [{ key: 'lados', label: 'metades', hint: 'oeste e leste' } as const] : []), ...(sea ? [{ key: 'pedacos', label: 'pedaços', hint: 'as terras que o mar separa' } as const] : [])],
+    { title: 'Quanto os separa viver em lados opostos', top: 100, lines: [...(cold ? [{ key: 'lados', label: 'metades', hint: belt ? 'pontas e equador' : 'oeste e leste' } as const] : []), ...(sea ? [{ key: 'pedacos', label: 'pedaços', hint: 'as terras que o mar separa' } as const] : [])],
       note: `Em cada 100 partes da diferença genética entre bichos de terra, as que só existem por viverem em lados opostos. Não prova que cada lado se adaptou${sea ? ', nem que a causa seja o mar' : ''}: o acaso também afasta quem não se cruza. Em branco, faltavam bichos de um lado.` },
-    { title: 'Tamanho dos bichos de terra', top: 100, lines: cold ? [{ key: 'tamOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'tamLeste', label: 'leste', hint: 'metade quente' }] : [],
+    { title: 'Tamanho dos bichos de terra', top: 100, lines: cold ? [{ key: 'tamOeste', label: belt ? 'pontas' : 'oeste', hint: 'metade gelada' }, { key: 'tamLeste', label: belt ? 'equador' : 'leste', hint: 'metade quente' }] : [],
       note: 'A média de cada metade da ilha. No frio um corpo grande sai mais barato, mas uma diferença aqui não prova que foi do clima: às vezes a sorte faz o mesmo.' },
     one('skill', 'Sabem ir buscar comida (%)', 'Com comida à vista, quantos chegam lá. Cérebros ao acaso: cerca de 10. Não diz se são espertos no resto.', 100),
     one('carn', 'Comem carne', 'Bichos com corpo para comer carne. Não diz quantos caçam: alguns vivem do que os outros deixam.'),
@@ -62,7 +62,7 @@ const plots = computed<Plot[]>(() => {
       note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
     { title: 'Perfume das bananeiras', top: 100, lines: h?.perfume ? [{ key: 'perfume', label: 'perfume', hint: 'nenhum → todo' }] : [],
       note: 'A média de todas as árvores, que começam sem nenhum. Uma subida pequena não prova que os bichos sigam o cheiro: quem começa em zero só pode mudar para cima.' },
-    { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: 'leste', hint: 'metade quente' }] : [],
+    { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: belt ? 'pontas' : 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: belt ? 'equador' : 'leste', hint: 'metade quente' }] : [],
       note: 'A temperatura de que gostam, em média, as árvores de cada metade: 0 é o frio e 100 o calor. Linhas afastadas não querem dizer que haja dois tipos de árvore: pode haver de tudo entre elas.' },
   ];
   return all.filter((p) => rows.value.filter((r) => p.lines.some((l) => r[l.key] !== null)).length >= 3);

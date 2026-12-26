@@ -87,7 +87,7 @@ test('genomas de antes das asas entram com elas a 0 e o cérebro no sítio', () 
   const rng = new Rng(5); for (let i = 0; i < 500; i++) { const k = g.slice(); inherit(G.wings, k, g, b, rng); assert.ok(k[G.wings]! >= 0 && k[G.wings]! <= 1); }
 });
 test('a regra guarda-se com a ilha, e guardar ou observar a meio não muda o futuro, sozinha ou com as outras', () => {
-  const all = (w: World) => { winged(w); w.climate = { force: CLIMATE, years: 0, told: false, eras: ERAS }; w.rain = RAIN; w.warm(); w.scented(); w.blend(); w.swash(); w.tuck(); w.breath = w.breathMutates = true; return w; };
+  const all = (w: World) => { winged(w); w.climate = { force: CLIMATE, years: 0, told: false, eras: ERAS }; w.tropics(); w.rain = RAIN; w.warm(); w.scented(); w.blend(); w.swash(); w.tuck(); w.breath = w.breathMutates = true; return w; };
   for (const [make, warm] of [[() => winged(new World(11)), 0], [() => all(new World(13, true, 2, true)), 1]] as const) {
     const a = make(); run(a, 3000);
     // Dá asas a metade, para haver quem voe.

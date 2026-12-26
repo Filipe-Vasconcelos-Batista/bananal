@@ -4,6 +4,7 @@ import { lived, type Census } from './census.ts';
 import type { Entry } from './chronicle.ts';
 import { DAY, YEAR } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
+import { strideOf as stretchOf, type Range } from './ranges.ts';
 import { strideOf, type Flow } from './river.ts';
 import type { Sides } from './sides.ts';
 
@@ -46,6 +47,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS film(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS atlas(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS river(tick INTEGER PRIMARY KEY, body TEXT);
+      CREATE TABLE IF NOT EXISTS ranges(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS census(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
@@ -64,6 +66,7 @@ export class Store {
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM atlas WHERE tick > ?').run(tick); this.mapped = this.charted().length > 0;
     this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM ranges WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
     this.db.prepare('UPDATE species SET died = NULL WHERE died > ?').run(tick);
     if (!row) return null;
@@ -176,6 +179,21 @@ export class Store {
     const start = Math.max(a, from), stride = strideOf(b - start, points), phase = stride > DAY ? YEAR : DAY;
     const rows = this.db.prepare('SELECT MIN(tick) tick, body FROM river WHERE tick >= ? AND tick % ? = 0 GROUP BY CAST(tick / ? AS INTEGER) UNION SELECT tick, body FROM river WHERE tick = (SELECT MAX(tick) FROM river WHERE tick % ? = 0) ORDER BY tick').all(start, phase, stride, phase) as { tick: number; body: string }[];
     return { since: a, rows: rows.map((r) => ({ tick: r.tick, flows: JSON.parse(r.body) as Flow[] })) };
+  }
+  /** Por onde anda cada espécie, uma vez por estação. Ao fim de 200 anos fica uma medida por ano, ao fim de 2000 uma de quatro em quatro. A primeira nunca se apaga. */
+  roam(tick: number, ranges: Range[]): void {
+    this.db.prepare('INSERT OR REPLACE INTO ranges VALUES(?, ?)').run(tick, JSON.stringify(ranges));
+    if (tick / YEAR % 20 === 0) for (const [age, keep] of [[200, 1], [2000, 4]] as const) {
+      this.db.prepare('DELETE FROM ranges WHERE tick < ? AND tick % ? != 0 AND tick > (SELECT MIN(tick) FROM ranges)').run(tick - age * YEAR, keep * YEAR);
+    }
+  }
+  /** As medidas desde `from`, em cerca de `points` no máximo, com a mais recente incluída. */
+  ranges(from: number, points: number): { since: number | null; rows: { tick: number; ranges: Range[] }[] } {
+    const { a, b } = this.db.prepare('SELECT MIN(tick) a, MAX(tick) b FROM ranges').get() as { a: number | null; b: number };
+    if (a === null) return { since: null, rows: [] };
+    const start = Math.max(a, from), stride = stretchOf(b - start, points);
+    const rows = this.db.prepare('SELECT tick, body FROM ranges WHERE tick >= ? AND (tick % ? = 0 OR tick = ? OR tick = ?) ORDER BY tick').all(start, stride, a, b) as { tick: number; body: string }[];
+    return { since: a, rows: rows.map((r) => ({ tick: r.tick, ranges: JSON.parse(r.body) as Range[] })) };
   }
   /** Uma vez por ano, sempre no primeiro instante da primavera. Ao fim de 1000 anos fica um em cada três, como no rio, e o primeiro nunca se apaga. */
   remember(tick: number, c: Census): void {

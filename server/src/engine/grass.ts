@@ -46,9 +46,9 @@ export function caps(elevation: Float32Array, fertility: Float32Array, sea: numb
   for (const t of trees) { const thick = t.crown === undefined ? 1 : catches(t.crown), i = Math.floor(t.y / TILE) * TW + Math.floor(t.x / TILE); for (const [k, by] of [[i, 1], [i - 1, 0.5], [i + 1, 0.5], [i - TW, 0.5], [i + TW, 0.5]] as const) if (cap[k]) cap[k]! *= 1 - SHADE * by * thick; }
   return cap;
 }
-/** Quanto pesa o sítio no ritmo: mais a norte onde a chuva é de lá, menos nas pontas geladas e nas ressequidas. */
-export const vigour = (i: number, rain: number, force: number, drift: number): number =>
-  (rain ? 1 + rain * (1 - 2 * drought((Math.floor(i / TW) + 0.5) * TILE)) : 1) * (force ? 1 - HARSH * force * Math.abs(heatAt((i % TW + 0.5) * TILE, drift)) : 1);
+/** Quanto pesa o sítio no ritmo: mais onde chove mais, menos nas pontas geladas e nas ressequidas. */
+export const vigour = (i: number, rain: number, force: number, drift: number, equator?: number): number =>
+  (rain ? 1 + rain * (1 - 2 * drought((Math.floor(i / TW) + 0.5) * TILE, equator)) : 1) * (force ? 1 - HARSH * force * Math.abs(heatAt((i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, drift, equator)) : 1);
 /** Uma casa que tem `v` e pode ter `cap`, uma volta depois. */
 export const regrow = (v: number, cap: number, pace: number): number => Math.max(0, v + pace * (v + ROOTS) * (1 - v / cap));
 /** O que um corpo arranca e a energia que tira disso. `slow` é a parte do tempo de cabeça baixa. */

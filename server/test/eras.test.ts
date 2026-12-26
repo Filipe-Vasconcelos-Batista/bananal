@@ -12,7 +12,7 @@ test('o clima vai e volta, muda por degraus e nunca passa dos extremos', () => {
   assert.equal(driftAt(undefined, 99999), 0); assert.equal(driftAt(ERAS, 0), 0);
   assert.ok(Math.abs(driftAt(ERAS, ERAS / 4 * YEAR) - 1) < 1e-9); assert.ok(Math.abs(driftAt(ERAS, ERAS * 0.75 * YEAR) + 1) < 1e-9);
   assert.equal(driftAt(ERAS, 5 * SEASON), driftAt(ERAS, 6 * SEASON - 1));
-  assert.equal(heatAt(W / 4, 0), -0.5); assert.equal(heatAt(W, 1), 1); assert.equal(heatAt(0, 1), 0); assert.equal(heatAt(0, -1), -1);
+  assert.equal(heatAt(W / 4, 9, 0), -0.5); assert.equal(heatAt(W, 9, 1), 1); assert.equal(heatAt(0, 9, 1), 0); assert.equal(heatAt(0, 9, -1), -1);
 });
 test('cada volta tem uma era quente e uma gelada', () => {
   const seen: string[] = []; for (let t = 1; t <= 2 * ERAS * YEAR; t++) { const d = dawn(ERAS, t); if (d) seen.push(d); }

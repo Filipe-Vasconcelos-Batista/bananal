@@ -10,7 +10,7 @@ import type { Rng } from './rng.ts';
  * - cor: não faz nada. Mostra parentescos, e quanto muda diz quanto pode o acaso.
  *
  * As ilhas com a segunda versão da flora têm mais dois genes, em que ninguém pode ser bom em tudo:
- * - clima: a temperatura para que a árvore é feita, de 0 (o oeste gelado) a 1 (o leste quente). Sem lado frio e lado quente, não faz nada.
+ * - clima: a temperatura para que a árvore é feita, de 0 (o maior frio) a 1 (o maior calor). Numa ilha toda igual não faz nada.
  * - época: a altura do ano em que dá fruta, de 0 (o princípio da primavera) a 1 (o fim do inverno). Dá a volta, como a cor.
  *
  * E as que nascem com a regra do cheiro (ver perfume.ts) têm mais um, no fim, que começa a zero em todas:
@@ -87,14 +87,14 @@ const SWING = 0.4 / 0.95, SUMMER = 0.375;
 export const inSeason = (epoch: number, phase: number): number =>
   Math.exp(EPOCH_FOCUS * Math.cos((phase - epoch) * 2 * Math.PI)) / FLAT / (1 + SWING * LEAN * Math.cos((epoch - SUMMER) * 2 * Math.PI));
 
-type Rooted = { x: number; genes?: Flora };
+type Rooted = { x: number; y: number; genes?: Flora };
 /**
  * Por quanto se multiplica a fruta de todas para que o gene do clima não crie nem gaste comida: as árvores repartem o que a ilha dá,
  * e o que uma mal posta deixa de dar, dão-no as outras. `base` é o que cada uma daria sem o gene.
  */
-export function share(trees: readonly Rooted[], base: (t: number) => number, warmth: (x: number) => number): number {
+export function share(trees: readonly Rooted[], base: (t: number) => number, warmth: (t: Rooted) => number): number {
   let all = 0, fit = 0;
-  for (let i = 0; i < trees.length; i++) { const b = base(i); all += b; fit += b * suits(trees[i]!.genes![F.clime]!, warmth(trees[i]!.x)); }
+  for (let i = 0; i < trees.length; i++) { const b = base(i); all += b; fit += b * suits(trees[i]!.genes![F.clime]!, warmth(trees[i]!)); }
   return fit > 0 ? all / fit : 1;
 }
 export const phaseOf = (tick: number): number => tick % YEAR / YEAR;

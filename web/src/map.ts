@@ -27,7 +27,7 @@ import { Rivers } from './water';
 import { Eruption, extent, rock } from './volcano';
 import { drawWake, Spouts, whale } from './whales';
 import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
-import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
+import { Coast, driftAt, finish, heatAt, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -192,7 +192,7 @@ export class IslandMap {
   }
   /** De que cor é cada ponto do chão. */
   private painter(season: number, sea0: number, drift: number, from: Relief): (x: number, y: number, data: Uint8ClampedArray, o: number) => void {
-    const { tw, th, w, h, tile } = this.hello, raw = bytes(from.fertility), naked = !!this.hello.naked, e = bytes(from.elevation), f = naked ? raw.map(richOf) : raw, cover = naked ? raw.map(coverOf) : raw, up = sea0 - SEA;
+    const { tw, th, w, h, tile, equator } = this.hello, raw = bytes(from.fertility), naked = !!this.hello.naked, e = bytes(from.elevation), f = naked ? raw.map(richOf) : raw, cover = naked ? raw.map(coverOf) : raw, up = sea0 - SEA;
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
     const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE), fire = from === this.hello ? live.volcano : null, wide = fire ? extent(fire, tile) : 0;
     const sample = (a: Uint8Array, x: number, y: number) => {
@@ -202,13 +202,13 @@ export class IslandMap {
     return (x, y, data, o) => {
       const v = sample(e, x * S, y * S) - up;
       // Manchas lisas, como numa impressão a poucas tintas
-      const lush = this.hello.rain ? 1.5 - 1.15 * y * S / h : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
+      const heat = heatAt(x * S, y * S, w, h, 0, equator), lush = this.hello.rain ? 1.5 - 1.15 * (equator ? 1 - Math.abs(heat) : y * S / h) : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
       let c: readonly number[] = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
       const green = !wet && naked ? sample(cover, x * S, y * S) : 1;
       if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
       if (this.hello.climate) {
-        // De uma ponta à outra em degraus, com as margens a seguir o relevo.
-        const k = x * S / w * 2 - 1 + drift + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
+        // Do sítio mais frio ao mais quente em degraus, com as margens a seguir o relevo.
+        const k = heat + drift + (v - 0.45) * 0.5 + Math.sin((equator ? x : y) * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
         const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
       }
       data[o] = c[0]!; data[o + 1] = c[1]!; data[o + 2] = c[2]!; data[o + 3] = 255;
