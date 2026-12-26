@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MEAT, SEASON } from '../src/engine/config.ts';
+import { DAY, MEAT, SEASON, YEAR } from '../src/engine/config.ts';
 import { BUILDS, bodyOf, whole } from '../src/engine/flesh.ts';
-import { G } from '../src/engine/genome.ts';
+import { encodeGenome, G } from '../src/engine/genome.ts';
 import { firstGenome } from '../src/engine/origin.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
@@ -24,4 +24,8 @@ test('a conta soma o que cada um comeu, guarda-se com a ilha e não muda o futur
   assert.ok(w.creatures.length > 0 && w.creatures.every((c) => c.grown! >= 0) && w.creatures.some((c) => c.eaten > 0 && c.grown! > c.emax));
   const b = World.load(JSON.parse(JSON.stringify(w.save()))); assert.equal(b.flesh, true); assert.deepEqual(b.save(), w.save()); go(w, SEASON); go(b, SEASON); assert.deepEqual(b.save(), w.save());
   const plain = new World(7); go(plain, 3000); const s = plain.save(); assert.ok(!('flesh' in s) && s.creatures.every((c) => !('grown' in c)));
+});
+test('sozinha: onde ninguém volta do mar, um modo de vida perdido não regressa, e isso guarda-se com a ilha', () => {
+  const come = (alone: boolean) => { const w = new World(5); w.alone = alone; for (let i = 0; i < 200 && !w.creatures.length; i++) w.step(); const g = firstGenome(new Rng(2)); w.ways = [{ genome: encodeGenome(g), seen: -3 * YEAR }, null, null]; let n = 0; for (let i = 0; i < 2 * DAY; i++) { w.step(); n += w.events.filter((e) => e.type === 'jangada').length; w.events.length = 0; } return [n, w] as const; };
+  assert.equal(come(false)[0], 1); const [n, w] = come(true); assert.equal(n, 0); assert.equal(World.load(JSON.parse(JSON.stringify(w.save()))).alone, true); assert.ok(!('alone' in come(false)[1].save()));
 });

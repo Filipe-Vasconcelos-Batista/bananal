@@ -1516,6 +1516,22 @@ Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava mui
 
 A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
 
+## Se um corpo não deixar carne vinda do nada, caça-se mais?
+
+**Não sei.** Um corpo deixava sempre a mesma carne, tivesse o bicho comido muito ou nada, e uma cria que morria à fome no primeiro dia valia mais morta do que a mãe gastou a fazê-la. Com a regra nova, a carne faz-se do que se come. O [critério](experiencias/2026-12-26-corpo.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1421 a 1425), 25 anos cada, com as regras de um mundo novo.
+
+| Anos 16 a 25 | Corpos feitos | Corpos dados | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Mortes por predação** (a pergunta) | 10% | 23% | **−13 pontos (11)** |
+| Do que se apanha do chão, parte que é carne | 8% | 20% | −12 pontos (2) |
+| Bichos que vivem sobretudo de carne | 0% | 6% | −6 pontos (4) |
+| Habitantes | 151 | 130 | +20 (13) |
+| Modos de vida | 2,4 | 2,4 | 0,0 (0,4) |
+
+A diferença na caça é de 1,18 erros-padrão, longe do limite de 2,78, e vem quase toda de duas ilhas em que se caçava muito sem a regra. O resto da tabela é só descrição. Em nenhuma das cinco ilhas com a regra ficou, em média, quem viva sobretudo de carne; sem ela houve em três das cinco mais de 1%. Pode ser que parte da vida de caçador se fizesse à custa da carne que vinha do nada. Era preciso outra experiência para o dizer.
+
+A regra fica em todas as ilhas que se criam na página, porque corrige uma conta errada, e não por este resultado.
+
 ## Com sementes leves, as árvores dividem-se em duas maneiras de viver?
 
 **Não se dividem: vão quase todas para um lado.** Uma árvore de fruto pequeno passou a poder deitar ao vento uma parte dos frutos, já em semente leve e sem polpa. O [critério](experiencias/2026-12-26-leves.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1381 a 1385), 25 anos cada. No controlo nenhuma árvore deita sementes ao vento.
@@ -1579,6 +1595,7 @@ O resto é só descrição, sem veredicto, nas mesmas ilhas e nos mesmos anos:
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/carrion.ts 1421 25 feitos > ilhas/1421-feitos.json # num contentor; semente, anos; «dados» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
