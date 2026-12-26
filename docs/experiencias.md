@@ -1279,6 +1279,41 @@ Não experimentei um cheiro com direção depois de ver isto.
 
 A regra custa pouco: com 460 bichos são 0,012 milésimos de segundo por instante, 1,8% do tempo da ilha, e 9 KB em 687 na ilha guardada, antes de comprimir.
 
+## Se a água segurar o peso dos grandes, aparecem gigantes no mar?
+
+**Não sei.** Num mundo com mais de 900 nadadores não havia ninguém grande no mar fundo. A regra do peso cobrava a um gigante o mesmo na água e em terra, e na natureza a água segura-o. Agora quem nada bem não paga lá o extra de ser grande. As regras, o [critério](experiencias/2026-12-26-baleia.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1271 a 1275), 25 anos cada, com clima, peso, mar fundo, cópia imperfeita e três maneiras de morder. O controlo é a mesma ilha sem a regra.
+
+A medida é a parte dos bons nadadores (gene acima de 0,6) que são gigantes (gene do tamanho acima de dois terços), nos anos 16 a 25:
+
+| Semente | Com a regra | Sem ela | Diferença |
+|---|---|---|---|
+| 1271 | 1,7% | 0,0% | +1,7 pontos |
+| 1272 | 0,0% | 0,0% | 0,0 |
+| 1273 | 0,0% | 0,0% | 0,0 |
+| 1274 | 0,3% | 0,0% | +0,3 |
+| 1275 | 10,9% | 0,0% | +10,9 |
+| Média (erro-padrão) | 2,6% | 0,0% | **+2,6 (2,1)** |
+
+São 1,22 erros-padrão, e o limite é 2,78. Era o que eu previa.
+
+**Mas onde os houve, foi com a regra.** Nestes dez anos não houve um único gigante a nadar bem em nenhuma das cinco ilhas de controlo. Com a regra apareceram em três. Na 1275 chegaram a 38 entre os anos 16 e 18, a crónica deu a notícia das primeiras baleias no ano 15, e no ano 25 restavam dois. Nas outras duas só apareceram nos últimos cinco anos, e não sei se ficavam. Na afinação foi ao contrário: os poucos que houve estavam numa ilha de controlo. O resto é só descrição, nas mesmas ilhas e nos mesmos anos:
+
+| | Com a regra | Sem ela | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gigantes que nadam bem | 5,1 | 0,0 | +5,1 (4,2) |
+| Gigantes em terra | 0,0 | 5,4 | −5,4 (5,0) |
+| Nadadores | 205 | 198 | +6 (9) |
+| Tamanho dos nadadores (gene, de 0 a 1) | 0,13 | 0,08 | +0,04 (0,03) |
+| Gene do mergulho, entre quem nada bem | 0,31 | 0,40 | −0,10 (0,06) |
+| Habitantes | 300 | 304 | −4 (13) |
+| Espécies com nome | 12,8 | 11,0 | +1,7 (0,8) |
+| Modos de vida | 4,4 | 4,5 | −0,0 (0,5) |
+
+- **Os nadadores são quase todos minúsculos**, com e sem a regra. Os grandes já tiram mais de um cardume do que gastam a mais, mas uma alga alimenta o mesmo a todos, e um corpo pequeno gasta menos. Pode ser por isso, mas não o medi.
+- **Os gigantes em terra** do controlo vieram quase todos de uma só ilha, e a diferença não quer dizer nada.
+
+**O que correu mal.** A medida não servia bem para uma coisa que aparece de vez em quando: com duas ilhas a zero nos dois braços, a média tem um erro quase do seu tamanho. Contar em quantas ilhas aparecem gigantes teria sido uma pergunta melhor, mas pensei nisso depois de ver, e por isso não conta. Precisava de sementes novas e de mais ilhas.
+
 ## Repetir
 
 ```sh
@@ -1338,6 +1373,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/warren.ts 1201 25 abrigo > ilhas/1201-abrigo.json # semente, anos; «marca» é o controlo, onde uma toca é só um buraco no chão, e «sem» a ilha de sempre
 ./dev.sh server node src/warren.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
+./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)

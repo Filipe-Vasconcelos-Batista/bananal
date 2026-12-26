@@ -46,6 +46,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | **Os corpos** | Bichos que se cansam a correr |
 | | Crias que nunca saem iguais a quem as gerou |
 | | Corpos grandes que pagam o seu peso |
+| | Água que segura o peso dos grandes que nadam bem |
 | | Asas, e fruta que fica na copa das árvores |
 | | Carapaças, e dentes para as furar |
 | | Três maneiras de morder, e três de resistir |
@@ -69,6 +70,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ver quem caça em companhia**, nas ilhas em que isso conta: um círculo tracejado à volta de uma presa em perigo que vários mordem, com uma marca por cada um.
 - **Ver quem vê de noite**, nas ilhas em que há olhos de noite: têm a pupila grande e o olho cor de âmbar, e no escuro os olhos reluzem.
 - **Ver quem vai ao fundo**, nas ilhas em que lá há comida: os cardumes são riscos de prata no mar, e quem está em baixo vê-se mais pequeno e mais escuro, e deixa bolhas quando sobe.
+- **Ver os gigantes da água**, nas ilhas em que ela lhes segura o peso: deixam um rasto no mar, e um repuxo quando vêm à tona.
 - **Ver quem come das árvores**, nas ilhas em que se comem as folhas: a copa fica rala, a árvore mais alta vê-se maior e com uma sombra mais comprida, e os pescoços veem-se. Clica numa árvore para saberes a altura e as folhas que tem.
 - **Ver as tocas**, nas ilhas em que os bichos escavam: são buracos escuros com terra à volta, e de quem está lá dentro só se veem os olhos e o focinho.
 - **Ver os territórios**, nas ilhas em que os bichos deixam cheiro: o botão Territórios pinta cada sítio da cor que mais lá se cheira, com uma linha clara onde duas se encontram.
@@ -185,6 +187,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | As árvores crescem porque as comem? | Não sei. Em cinco ilhas ficaram com uma altura média de 0,49, em vez de 0,46, e a diferença não se distingue do acaso |
 | Um abrigo deixa os pequenos viver entre caçadores? | Não sei. Os bichos escavaram tocas, mas quase ninguém as usou, e a diferença para tocas que não escondem ninguém não se distingue do acaso |
 | Bichos de cores diferentes afastam-se quando se podem cheirar? | Não sei. Em cinco ilhas ficaram um pouco mais separados do que quando cheiram outro sítio qualquer, mas a diferença não se distingue do acaso |
+| Se a água segurar o peso dos grandes, aparecem gigantes no mar? | Não sei. Apareceram em três ilhas de cinco, e em nenhuma sem a regra, mas são poucos e a diferença não passa o critério |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -207,6 +210,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **As eras** (só nas ilhas que nascem com elas). Juntam-se ao clima: a ilha inteira aquece e arrefece devagar, numa volta de 20 anos. No auge do calor a ponta gelada fica temperada, e no auge do frio é a ponta quente. O corpo e a árvore que hoje dão certo num sítio deixam de dar daqui a uns anos. Fi-las porque as ilhas velhas vão mudando cada vez menos, e quis saber se é por viverem num mundo parado. Em dez ilhas, durante 30 anos, não vi que as eras o evitassem.
 
 **O peso** (só nas ilhas que nascem com ele). Um corpo que cresce ganha força com a grossura, mas peso com o volume: é por isso que um elefante não salta. Sem esta regra, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno e ainda é um pouco mais rápido, e houve um mundo que se encheu de gigantes. Com ela, quem passa do tamanho médio paga como na natureza e fica mais lento. Do meio para baixo não muda nada.
+
+**A água segura o peso** (só nas ilhas que nascem com ela, que trazem sempre a regra do peso). A regra do peso cobrava a um gigante o mesmo no mar e em terra. Na natureza os maiores animais vivem na água, porque ela os segura, e uma baleia que dá à costa morre do seu próprio peso. Aqui, na água doce ou salgada, quem nada bem não paga o extra de ser grande nem perde a velocidade que ele tira, e quem nada assim-assim só se livra de parte. Com o resto do corpo a meio, o maior nadador gasta parado 0,055 por instante na água e 0,099 em terra. Um do meio gasta 0,044: na água um grande nunca gasta menos do que um médio. A correr quanto pode vai mais depressa do que ia, e isso também se paga. Não há gene novo nenhum, e o ar debaixo de água continua a não depender do tamanho. No mapa, os gigantes que nadam deixam um rasto no mar, e um repuxo quando vêm à tona. Em cinco ilhas, durante 25 anos, apareceram gigantes a nadar em três, e em nenhuma das mesmas ilhas sem a regra. Mas eram poucos e muito desiguais, e pelo critério que fixei antes não sei se é da regra. Sem ela, a ilha vive exatamente a mesma história.
 
 **A chuva** (só nas ilhas que nascem com ela). A norte chove muito, a sul quase nada. Uma árvore na ponta norte dá 1,6 vezes a fruta de sempre, e na ponta sul 0,4. A sul a fruta também vem em aguaceiros, quase toda num dia em cada três, e ter raízes fundas rende mais. O clima corre de oeste para leste e a chuva de norte para sul, por isso as duas regras juntas dão quatro cantos diferentes: frio e molhado, quente e molhado, frio e seco, quente e seco. A chuva não acrescenta comida: se as árvores estivessem espalhadas por igual, a ilha daria a mesma fruta. Em dez ilhas, ao fim de 20 anos, as árvores do sul tinham raízes mais fundas do que as do norte. Se os bichos dos dois lados também se tornam diferentes, não sei.
 
