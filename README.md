@@ -82,6 +82,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ver as tocas**, nas ilhas em que os bichos escavam: são buracos escuros com terra à volta, e de quem está lá dentro só se veem os olhos e o focinho.
 - **Ver os territórios**, nas ilhas em que os bichos deixam cheiro: o botão Territórios pinta cada sítio da cor que mais lá se cheira, com uma linha clara onde duas se encontram.
 - **Ver quem limpa quem**, nas ilhas em que há carraças: são pontos escuros nas costas de quem tem muitas, com um brilho onde alguém as está a comer. O mapa também se pinta por elas.
+- **Ler as histórias**: uma página escolhida à mão, com o que mais me tocou em todos os mundos. A crónica conta tudo o que acontece, e aqui está só o que é bonito, com os nomes, os anos e os números verdadeiros. Cada história acaba a dizer o que não se sabe.
 - **Ver nascer uma ilha**, nas que têm um vulcão: lava, uma coluna de fumo e clarão de noite durante uns dias, e depois um cone preto a que o verde vai chegando. A crónica conta uma vez quem lá pôs os pés primeiro e como veio, a primeira árvore, a primeira cria e a primeira espécie de lá.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento. Onde a terra muda, o chão do filme é o de agora.

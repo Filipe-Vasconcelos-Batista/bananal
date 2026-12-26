@@ -1483,10 +1483,30 @@ Vi também uma coisa que não procurava, e que é um defeito da regra. **O vento
 
 O resto é só descrição: 216 habitantes com vento e 206 com o nariz trocado (diferença 10, erro-padrão 14), 59 e 66 árvores (−7, erro-padrão 8), 3,5 e 3,4 modos de vida (+0,1, erro-padrão 0,6).
 
+## Com sementes leves, as árvores dividem-se em duas maneiras de viver?
+
+**Não se dividem: vão quase todas para um lado.** Uma árvore de fruto pequeno passou a poder deitar ao vento uma parte dos frutos, já em semente leve e sem polpa. O [critério](experiencias/2026-12-26-leves.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1381 a 1385), 25 anos cada. No controlo nenhuma árvore deita sementes ao vento.
+
+| Anos 16 a 25 | Com sementes leves | Sem | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Árvores com polpa no meio** (a pergunta) | 9,5% | 26,3% | **−16,8 pontos (2,8)** |
+| Fruto pequeno | 83,8% | 33,6% | +50,2 pontos (7,5) |
+| Fruto grande | 6,7% | 40,1% | −33,4 pontos (6,4) |
+| Árvores novas de sementes comidas, em dez anos | 74 | 203 | −128 (23) |
+| Árvores novas pelo vento, em dez anos | 268 | 0 | |
+| Árvores | 183 | 116 | +68 (13) |
+| Habitantes | 139 | 138 | +1 (28) |
+| Modos de vida | 2,6 | 2,5 | +0,1 (0,4) |
+
+A diferença decisiva está a 6 erros-padrão, com o limite em 2,78, e repete-se nas cinco ilhas. Mas o critério pedia pelo menos 20% de árvores de cada lado para se falar em duas maneiras de viver, e de fruto grande restam 6,7%.
+
+É o efeito mais forte que vi neste projeto, e o primeiro em que as plantas mudam por causa de um caminho novo, e não só do clima. A força dele depende de números que escolhi: que parte dos frutos vira semente leve, e quantas pegam. Com sementes que pegassem menos, talvez os dois caminhos coubessem na mesma ilha. Não experimentei. Também não experimentei ilhas sem bichos, por isso não sei quanto disto se deve a eles.
+
 ## Repetir
 
 ```sh
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
