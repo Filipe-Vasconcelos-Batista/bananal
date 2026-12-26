@@ -33,7 +33,7 @@ const run = computed(() => {
     }
     // Onde correr cansa, começa com o fôlego cheio.
     const force = Math.max(0, out[0]!), pace = breath ? paceOf(breath, wind) : 1; if (breath) wind = breathe(wind, force, breath.lasts);
-    a += out[1]! * 0.16; const wing = props.b.flight ? g[12]! : 0, m = (props.b.flight && props.b.flight.lift >= 1 && force > 0.5 && energy.value > 0.15 ? 1 : wet.value ? 0.25 + 0.75 * g[5]! * (1 - 0.5 * wing) : 1 - 0.55 * g[5]!) * (props.b.armour?.pace ?? 1); v += (force * props.b.vmax * m * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v; path.push([x, y]);
+    a += out[1]! * 0.16; const wing = props.b.flight ? g[12]! : 0, m = (props.b.flight && props.b.flight.lift >= 1 && force > 0.5 && energy.value > 0.15 ? 1 : wet.value ? 0.25 + 0.75 * g[5]! * (1 - 0.5 * wing) : 1 - 0.55 * g[5]!) * (props.b.armour?.pace ?? 1); v += (force * props.b.vmax * (wet.value ? props.b.buoy?.pace ?? 1 : 1) * m * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v; path.push([x, y]);
     if (out[2]! > 0.3) bites++;
     for (const k of ['fruta', 'carne'] as const) if (things[k].on && Math.hypot(things[k].x - x, things[k].y - y) < props.b.r + 5) ate = k;
     if (ate) break;
