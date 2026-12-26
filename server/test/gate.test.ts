@@ -21,7 +21,9 @@ test('o porteiro mostra os mundos, não deixa mandar neles, e só abre a quem en
   try {
     const home = `http://127.0.0.1:${base}`, there = `http://127.0.0.1:${base + 1}`;
     const [w] = await (await fetch(`${home}/api/casa`)).json() as any[]; assert.deepEqual([w.nome, w.porta, w.vivo.bichos, w.balanco.title], ['A', base + 1, 9, 'Balanço']);
-    assert.equal(await (await fetch(home)).text(), 'casa'); assert.equal((await fetch(`${home}/..%2f..%2fetc/passwd`)).status, 404);
+    assert.equal(await (await fetch(home)).text(), 'casa'); 
+    const page = await fetch(`${home}/descobertas`); assert.equal(page.status, 200); assert.match(page.headers.get('content-type')!, /text\/html/); assert.equal(await page.text(), 'casa'); for (const method of ['POST', 'PUT', 'DELETE']) assert.equal((await fetch(`${home}/descobertas`, { method })).status, 405, method); assert.equal((await fetch(`${home}/descobertas/x`)).status, 404);
+    assert.equal((await fetch(`${home}/..%2f..%2fetc/passwd`)).status, 404);
     assert.match(await (await fetch(there)).text(), /casa\.js/); assert.equal((await fetch(there, { method: 'POST' })).status, 405); assert.deepEqual([...hosts], ['localhost']);
     const status = await new Promise((ok) => get(home, { headers: { host: 'outro.exemplo' } }, (r) => { r.resume(); ok(r.statusCode); })); assert.equal(status, 403);
     const eye = new WebSocket(`ws://127.0.0.1:${base + 1}/ao-vivo`, { headers: { origin: there } }); assert.equal(String((await once(eye, 'message'))[0]), '{"t":"ola"}');
