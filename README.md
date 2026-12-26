@@ -44,6 +44,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | | Erva que só sustenta quem é grande |
 | | Folhas que se comem, pescoços e árvores altas |
 | | Sementes que viajam na barriga de quem come a fruta |
+| | Vento, que leva sementes e traz cheiros de longe |
 | | Raízes debaixo da terra, e tocas onde os pequenos se escondem |
 | **Os corpos** | Bichos que se cansam a correr |
 | | Crias que nunca saem iguais a quem as gerou |
@@ -261,6 +262,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O vulcão** (só nas ilhas que nascem com ele, e traz sempre a terra que muda). Há uma boca no fundo do mar, longe de qualquer costa. Acorda entre os anos 6 e 12, por três a seis dias, e volta a acordar 10 a 20 anos depois. A terra à volta sobe um pouco de cada vez, e a ilha vai crescendo de erupção em erupção, no máximo até perto de um vigésimo da terra que já havia, enquanto o mar a gasta. A lava mata quem estiver nas casas por onde passa e queima o que lá houver; as outras ficam como estavam. A rocha não dá nada durante um ano, e ao fim de cinco é a melhor terra que há. Quando a erupção acaba a boca abate e a chuva enche a cratera, que é a única água doce dali. Ninguém é posto lá e nenhum bicho sabe que a ilha existe: chega quem voar, nadar ou for pelos baixios. As sementes vão na barriga de quem as comeu. Como quase nenhum bicho leva uma semente tão longe, o mar traz um fruto por ano, em média, mas só enquanto lá não houver nenhuma árvore.
 
 **As sementes na barriga** (só nas ilhas que nascem com elas). Sem esta regra, a semente de uma banana comida cai logo ali à volta. Com ela, fica na barriga de quem comeu, entre um quarto de dia e dia e meio, até quatro de cada vez, e cai onde o bicho estiver nessa altura, ou onde morrer. Pega mais facilmente do que uma semente esquecida no chão, por causa do estrume, e perde-se no mar. Em três ilhas de ensaio, durante seis anos, metade caiu a menos de 130 a 170 unidades de onde foi comida, uma em cada dez passou das 345 a 443, e a que foi mais longe andou 1141, quase metade da largura da ilha. O número de árvores e de bichos não mudou de forma que se veja em três ilhas. A ideia é que comer e semear passem a ser a mesma viagem: quem atravessa o mar leva a floresta consigo.
+
+**O vento** (só nas ilhas que nascem com ele). Tem um rumo dominante, que as estações e os dias desviam, e sopra sempre alguma coisa. Rumo e força são uma conta com a semente da ilha e a data, por isso não há nada para guardar nem dado para lançar. Leva o cheiro da fruta madura e da carne, que se espalha e enfraquece pelo caminho. Cada bicho sente quanto cheira cada um dos dois e de que lado sopra o vento, que é de onde o cheiro vem. Ir contra o vento atrás da comida não está escrito em lado nenhum: ou o cérebro o descobre, ou não. O vento leva também as sementes esquecidas no chão, até 420 unidades, tanto mais longe quanto menor for o fruto. As que caem no mar perdem-se. Assim a fruta pequena ganha uma vantagem que não tinha, e a grande continua a ser a que melhor alimenta quem a come.
 
 ![De noite, uma ilha preta no meio do mar com lava a descer da cratera, faúlhas e uma coluna de fumo que o vento leva](docs/vulcao.png)
 
