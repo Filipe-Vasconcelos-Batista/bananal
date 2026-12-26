@@ -164,6 +164,24 @@ Isto é uma descrição, não uma experiência: um mundo de cada, num só dia, e
 
 O que isto **não** mostra: que alguma regra tenha causado o que se vê ao lado dela, nem que seria assim noutro dia ou noutro mundo com as mesmas regras.
 
+## Quantas vezes se inventa a mesma coisa?
+
+Também é uma descrição, lida na página «As invenções» na manhã de 26 de dezembro: um mundo de cada, num só dia. Conta-se uma invenção quando uma espécie com nome tem uma coisa que a antepassada com nome não tinha. Entre parênteses está de quantas dessas vezes ainda há herdeiros vivos.
+
+| Mundo | Ano | Nadar bem | Viver de carne | Ser gigante | Veneno | Outras |
+|---|---|---|---|---|---|---|
+| tudo | 209 | 12 (1) | 49 (0) | 28 (0) | 63 (2) | voar 11 (0) |
+| terra | 217 | 7 (1) | 68 (1) | 40 (1) | | |
+| folhas | 89 | 4 (1) | 2 (0) | 2 (1) | 17 (1) | pescoço 30 (4) |
+| fundo | 66 | 29 (3) | 4 (1) | 4 (1) | 37 (4) | mergulhar 32 (2) |
+| simples | 63 | 7 (1) | 26 (1) | 7 (1) | | |
+| tocas | 47 | 7 (1) | 7 (1) | 5 (1) | 17 (0) | escavar 31 (3), olhos de noite 12 (3) |
+| aromas | 32 | 11 (1) | 14 (1) | 11 (1) | 23 (4) | |
+
+**Inventar é fácil, durar é que não.** Nestes sete mundos, quase tudo foi inventado várias vezes, e do que ainda existe quase sempre só resta um ramo. No mundo «tudo» não há hoje quem viva de carne, mas não foi por falta de tentativas: apareceram caçadores 49 vezes, e perderam-se sempre.
+
+Isto muda a pergunta que tenho feito. Tenho dado aos mundos mais coisas para inventar, e o que parece faltar é que várias possam durar ao mesmo tempo. É uma ideia e não um resultado: não experimentei nada, e a contagem depende dos limites escolhidos para dizer que uma espécie tem uma coisa.
+
 ## Mais lugares onde viver dão mais maneiras de viver?
 
 **Não sei, e se dão, em 25 anos é pouco.** Era a minha aposta do dia, e falhou. Fiz cinco pares de mundos de quatro ilhas. Num, só clima, bananeiras com clima e época, corpos que pagam o seu peso e crias que nunca saem iguais. No outro, o mesmo com erva, mar fundo, copa e asas, insetos e três maneiras de morder. Conto os modos de vida em amostras de 200 bichos, uma vez por mês, do ano 16 ao 25 ([critério e previsão](experiencias/2026-12-26-lugares.md), escritos antes).
