@@ -131,6 +131,22 @@ Os quatro primeiros mundos grandes, com poucas regras, têm tantos modos de vida
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
+## As espécies de um mundo são parentes?
+
+**Sim, quase todas. Muitas vezes descendem todas de um só bicho.** Quem nasce sem pais funda sempre uma espécie sua, e uma cria só pode ficar na espécie da mãe, numa vizinha dela ou numa nova. Por isso dá para subir de mãe em mãe, desde cada espécie viva até ao princípio. É a leitura dos arquivos na madrugada de 26 de dezembro, e não uma experiência:
+
+| Mundo | Ano | Espécies vivas | Bichos de que descendem | Espécies na linha de cada uma, em média |
+|---|---|---|---|---|
+| Quase tudo junto | 108 | 33 | **1** | 39 |
+| Peso, sede e insetos | 189 | 14 | **1** | 28 |
+| Peso, insetos e três maneiras de morder | 130 | 12 | **1** | 29 |
+| Peso, terra que muda, sede e crias nunca iguais | 105 | 29 | 2 | 61 |
+| Chuva, peso e asas | 461 | 10 | 2 | 88 |
+| Peso, erva, três maneiras de morder e escolha de par | 45 | 38 | 3 | 12 |
+| Peso, erva, insetos, três maneiras de morder e caça em companhia | 29 | 41 | 3 | 9 |
+
+Todos os antepassados são do primeiro ano, quando centenas de bichos ao acaso tentaram a sorte. Os mundos mais velhos têm menos famílias do que os mais novos, como se espera: uma linha que acaba não volta. No mundo com quase tudo, as 33 espécies vivas vêm todas de um *Orovagus paciens* do primeiro ano. Só se contam as espécies que chegaram a ter nome, e só a linha das mães: com os pais, o parentesco é ainda maior.
+
 ## É a mutação que falta aos mundos velhos?
 
 **Aos 25 anos dá mais espécies, e muitas. Aos 100, não sei. E não se vê que dê mais maneiras de viver.**
@@ -1099,6 +1115,7 @@ O que isto **não** mostra: que os bichos não repartam o dia. Com cinco ilhas s
 ## Repetir
 
 ```sh
+node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
