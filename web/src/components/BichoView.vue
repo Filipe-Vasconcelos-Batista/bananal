@@ -9,6 +9,7 @@ import { sees } from '../eyes';
 import { courts, said } from '../glances';
 import { feeds } from '../grass';
 import { helped } from '../hunts';
+import { smells } from '../marks';
 import { plunges } from '../shoals';
 import { reaches } from '../leaves';
 import { spent } from '../stamina';
@@ -120,6 +121,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>
       <p v-if="bicho.leaves" class="facts">{{ reaches(bicho.leaves) }}</p>
       <p v-if="bicho.burrow" class="facts">{{ burrows(bicho.burrow) }}</p>
+      <p v-if="bicho.scent && !state.lost" class="facts"><i v-if="!bicho.scent.wet && bicho.scent.top !== null" class="swatch" :style="{ background: familyColor(bicho.scent.top) }" />{{ smells(bicho.scent) }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>
   </section>

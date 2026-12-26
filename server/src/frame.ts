@@ -3,12 +3,13 @@ import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
-import { BUG, familyOf, LEAST } from './engine/insects.ts';
+import { BUG, FAMILIES, familyOf, LEAST } from './engine/insects.ts';
 import { SPRING } from './engine/rivers.ts';
 import { seasonOf } from './engine/geography.ts';
 import { shareOf } from './engine/grass.ts';
 import { darkShare } from './engine/night.ts';
 import { LOW, TOP } from './engine/depths.ts';
+import { felt } from './engine/marks.ts';
 import { World } from './engine/world.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
@@ -134,6 +135,10 @@ export const encodeShoals = (w: World): number[] => (w.depths?.shoals ?? []).fla
 export const HOLE = 4;
 /** As tocas: número, x, y, e quantos lá estão. Lido em web/src/burrows.ts. */
 export const encodeHoles = (w: World): number[] => (w.burrows?.holes ?? []).flatMap((h) => [h.id, h.x, h.y, h.n]);
+/** O cheiro: seis letras por pedaço de terra, uma por cor, de `0` (nada) a 63 passos acima, ou seis espaços onde só há água. Lido em web/src/marks.ts. */
+export function encodeMarks(w: World): string {
+  if (!w.marks) return ''; const dry = w.dryLand(), { scent } = w.marks; let out = ''; for (let k = 0; k < scent.length; k++) out += dry[Math.floor(k / FAMILIES)] ? String.fromCharCode(48 + Math.round(felt(scent[k]!) * 63)) : ' '; return out;
+}
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;
 /** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Onde se escolhe o par, à frente destes: 5 teve uma cria com o outro, 6 recusou-o. Lido em web/src/glances.ts. */

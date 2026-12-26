@@ -1,3 +1,4 @@
+import { Rng } from '../src/engine/rng.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { join } from 'node:path';
 import { narrate, worldly } from '../src/chronicle.ts';
 import { YEAR } from '../src/engine/config.ts';
 import { leaderIn } from '../src/gazette.ts';
-import { encodeGenome } from '../src/engine/genome.ts';
+import { encodeGenome, G, randomGenome } from '../src/engine/genome.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
 import { Store } from '../src/store.ts';
 
@@ -103,4 +104,12 @@ test('o balanço não fala de causas de morte que não houve', () => {
   const year = (fome: number, predacao: number, velhice: number) => [0, 1, 2].map((k) => narrate({ tick: (k + 1) * YEAR, type: 'ano', data: { ano: k + 1, nasceram: 9, vivos: 50, especies: 2, fome, predacao, velhice, arvores: 5 } })!.text).join(' ');
   assert.match(year(20, 80, 0), /Em cada cem mortes, 20 foram de fome e 80 de caça\./); assert.match(year(70, 20, 10), /70 foram de fome, 20 de caça e 10 de velhice\./);
   assert.match(year(50, 0, 0), /Quase todas as mortes foram de fome\./); assert.doesNotMatch(year(999, 1, 0), /\b0 de|100 foram/);
+});
+
+test('o retrato de uma espécie diz o que ela tem de seu e o que mudou', () => {
+  const was = randomGenome(new Rng(3)); for (const g of [G.wings, G.neck, G.night, G.dig, G.dive, G.venom, G.shell, G.squeeze]) was[g] = 0;
+  const now = was.slice(); now[G.neck] = 0.9; now[G.night] = 0.6; now[G.size] = 0.2; was[G.size] = 0.6;
+  const say = (more: Record<string, string | number>) => narrate({ type: 'espécie', tick: YEAR, data: { id: 2, nome: 'Bb cc', pai: 1, paiNome: 'Aa bb', nasceu: 0, dieta: 0.1, agua: 0, tamanho: 0.2, genoma: encodeGenome(now), ...more } })!.text;
+  assert.match(say({ antes: encodeGenome(was), verde: 1 }), /São miúdos e vivem de plantas\. Têm pescoço comprido e olhos de noite\. Comparados com eles, são mais pequenos\.$/);
+  assert.match(say({ genoma: encodeGenome(was), antes: encodeGenome(was) }), /São miúdos e vivem de fruta\.$/);
 });

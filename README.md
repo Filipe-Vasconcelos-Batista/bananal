@@ -54,6 +54,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | **Os outros** | Memória das cores de quem os mordeu |
 | | Escolher com quem têm crias |
 | | Notar quem caça, e quem ajuda come primeiro |
+| | Um cheiro que cada um deixa na terra, e que os outros sentem |
 
 A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios e a sede. Só uma ilha vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
@@ -70,6 +71,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ver quem vai ao fundo**, nas ilhas em que lá há comida: os cardumes são riscos de prata no mar, e quem está em baixo vê-se mais pequeno e mais escuro, e deixa bolhas quando sobe.
 - **Ver quem come das árvores**, nas ilhas em que se comem as folhas: a copa fica rala, a árvore mais alta vê-se maior e com uma sombra mais comprida, e os pescoços veem-se. Clica numa árvore para saberes a altura e as folhas que tem.
 - **Ver as tocas**, nas ilhas em que os bichos escavam: são buracos escuros com terra à volta, e de quem está lá dentro só se veem os olhos e o focinho.
+- **Ver os territórios**, nas ilhas em que os bichos deixam cheiro: o botão Territórios pinta cada sítio da cor que mais lá se cheira, com uma linha clara onde duas se encontram.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento. Onde a terra muda, o chão do filme é o de agora.
 - **Comparar com o mapa antigo**: nas ilhas em que a terra muda, um botão mostra-a como era no dia em que a ilha nasceu.
@@ -183,6 +185,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Se houver comida no fundo do mar, há mais maneiras de viver? | Não sei. O fundo encheu-se nas cinco ilhas e um em cada seis bichos vive sobretudo dele, mas a diferença para a mesma energia em algas não se distingue do acaso |
 | As árvores crescem porque as comem? | Não sei. Em cinco ilhas ficaram com uma altura média de 0,49, em vez de 0,46, e a diferença não se distingue do acaso |
 | Um abrigo deixa os pequenos viver entre caçadores? | Não sei. Os bichos escavaram tocas, mas quase ninguém as usou, e a diferença para tocas que não escondem ninguém não se distingue do acaso |
+| Bichos de cores diferentes afastam-se quando se podem cheirar? | Não sei. Em cinco ilhas ficaram um pouco mais separados do que quando cheiram outro sítio qualquer, mas a diferença não se distingue do acaso |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -194,7 +197,7 @@ server/src/          cronista, base de dados, servidor, laboratório e experiên
 web/src/             interface em Vue 3 e mapa em canvas
 ```
 
-**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais dezoito à parte, para o cuidado com as crias, para o fôlego, para as asas, para aprender, para a carapaça, para os dentes, para a água que leva, para duas maneiras de morder, para três de resistir, dois para escolher com quem se tem crias, um para ver de noite, um para mergulhar, um para o pescoço e um para escavar, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Numa das regras o número de neurónios também evolui, noutras seis há mais entradas: quatro, quatro, duas, duas, duas e duas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
+**O bicho.** 10 genes de corpo (tamanho, velocidade, visão, dieta, natação…), mais dezoito à parte, para o cuidado com as crias, para o fôlego, para as asas, para aprender, para a carapaça, para os dentes, para a água que leva, para duas maneiras de morder, para três de resistir, dois para escolher com quem se tem crias, um para ver de noite, um para mergulhar, um para o pescoço e um para escavar, que só têm efeito nas ilhas com essas regras, e 297 pesos de uma rede com 22 entradas, 10 neurónios e 7 saídas. Numa das regras o número de neurónios também evolui, noutras sete há mais entradas: quatro, quatro, duas, duas, duas, duas e duas. Duas saídas voltam a entrar no instante seguinte e servem de memória. Nenhum gene é grátis: ver longe, ser grande e correr gastam energia.
 
 **A ilha.** Quatro estações, dia e noite. De noite, a luz à volta de um bicho é a que ele próprio acende, na sua cor. A banana verde alimenta pouco e a madura muito, por isso esperar pode compensar. No mar baixo há algas, para quem souber nadar. Quem come fruta espalha as sementes para longe da árvore-mãe.
 
@@ -259,6 +262,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O fundo do mar** (só nas ilhas que nascem com ele). Nas outras ilhas o mar fundo é perto de um terço do mapa e não tem nada para comer. Aqui andam lá cardumes, uns 25 por ilha, que a corrente leva devagar e que voltam a crescer onde os comeram, no inverno como no verão. Quem nada bem apanha os que vêm à superfície. Em baixo há o dobro, para quem mergulha: um gene que começa a 0 em todos e diz quanto ar se leva. Com o gene a meio passa-se pouco mais de um terço do tempo em baixo, e no máximo pouco mais de dois terços. Ninguém decide mergulhar: desce quem tem ar, tem fome e está por cima de um cardume. Em baixo só morde quem também mergulhou. Um corpo assim gasta mais e anda pior em terra. Os cardumes servem tanto a quem come plantas como a quem come carne, e os bichos sentem se há algum à distância da vista e para que lado. São comida a mais: nada se cortou em terra. Em cinco ilhas experimentadas veio do fundo 10% da energia que comeram. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **As tocas** (só nas ilhas que nascem com elas). Debaixo da terra há raízes, poucas na areia e nenhumas na água, que crescem tanto no inverno como no verão. Não vêm a mais: as árvores dão menos 15% de fruta. Come-as quem tem garras de escavar, um gene que começa a 0 em todos, e que no máximo tira 30% da velocidade em terra, porque uma mão em forma de pá corre mal. Ninguém decide escavar: escava quem as tem e está parado de boca fechada. Onde se cavou bastante fica uma toca, que não é de ninguém. Entra quem ficar parado em cima dela, se for pequeno que chegue e houver lugar, e cabem quatro. Lá dentro os grandes não o veem nem lhe chegam, e o inverno rigoroso não custa mais, mas quase não se vê cá para fora, não se come fruta e demora-se a sair. Quem lá nasce começa lá dentro. Uma toca vazia dois dias desaba, e uma que se encha de água também. Há no máximo sessenta por ilha, e os bichos sentem a mais próxima. A crónica conta quando uma já leva três anos sempre usada. Em cinco ilhas experimentadas veio das raízes 4% da energia, e poucos bichos usaram as tocas: a cada momento estava lá 1%. Sem esta regra, a ilha vive exatamente a mesma história.
+
+**O cheiro** (só nas ilhas que nascem com ele). Cada bicho deixa o seu cheiro no chão por onde anda, e um corpo grande deixa mais. Guarda-se uma quantidade por cor, das seis que os bichos distinguem, e por pedaço de terra de quatro casas por quatro. Ao fim de um dia normal resta pouco mais de um terço, e ao fim de dois um sétimo. Metade do que se perde leva-o a chuva, por isso dura mais numa seca. Na água não fica nenhum, quem voa não o deixa, e quem está numa toca deixa-o à boca dela. São só dois sentidos: quanto cheira aqui aos da minha cor, contando comigo, e quanto cheira a todas as outras. Não há territórios escritos em lado nenhum, nem prémio ou castigo por entrar na terra alheia: o que cada um faz com isso é com o cérebro. A crónica conta quando uma cor que já teve um décimo da terra fica sem nenhuma, e em cada balanço que parte da terra cheira sobretudo a uma só. Na ilha guardada são mais 9 KB, antes de comprimir. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **As espécies.** Quando uma cria se afasta demasiado do fundador da sua espécie, funda outra. O cronista só lhe dá importância quando chega a 12 membros vivos.
 

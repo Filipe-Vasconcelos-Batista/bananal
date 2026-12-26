@@ -32,6 +32,7 @@ const RULES: [string, [string, string][]][] = [
     ['ataques', 'Três maneiras de morder, e três de resistir'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
     ['encontros', 'Memória das cores de quem os mordeu'],
+    ['cheiro', 'Cada um deixa o seu cheiro na terra'],
     ['par', 'Escolhem com quem têm crias'],
     ['bando', 'Notam quem caça, e quem ajuda come primeiro'],
     ['noite', 'Olhos de noite, e luzes que se veem ao longe'],

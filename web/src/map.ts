@@ -11,6 +11,7 @@ import { drawBrowse, drawTall, fronds, grownTo, STEPS, tree } from './leaves';
 import { Hunts } from './hunts';
 import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
+import { Realms } from './marks';
 import { live, state, type Critter, type Frame, type Hello } from './net';
 import { Bubbles, drawShoal } from './shoals';
 import { spentOnMap } from './stamina';
@@ -42,6 +43,8 @@ export class IslandMap {
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
   old = false;
+  /** Mostra de que cor é cada pedaço de terra, pelo cheiro que lá ficou. */
+  realms = false;
   vision: { range: number; fov: number } | null = null;
   /** Quem conduz a câmara no documentário, chamado antes de cada imagem. */
   pilot: ((now: number, at: (c: Critter) => { x: number; y: number }) => void) | null = null;
@@ -66,7 +69,7 @@ export class IslandMap {
   private hunts = new Hunts();
   private schools = new Hives(); private bubbles = new Bubbles();
   private rivers = new Rivers();
-  private meadow = new Meadow();
+  private meadow = new Meadow(); private kingdoms = new Realms();
   private hello: Hello;
 
   constructor(canvas: HTMLCanvasElement, hello: Hello) {
@@ -245,7 +248,9 @@ export class IslandMap {
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
     if (this.old || !this.coast.busy && !this.patch || !this.shown || this.film) this.shown = this.film || this.old ? land : this.fx.land(land, this.season, soil.rev);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
-    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b); this.water(g, now);
+    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b);
+    if (this.realms && live.marks && !this.film && !this.old) this.kingdoms.draw(g, live.marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still);
+    this.water(g, now);
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
