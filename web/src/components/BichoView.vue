@@ -6,6 +6,7 @@ import { readPassport, savePassport } from '../passport';
 import { burrows } from '../burrows';
 import { infested } from '../cleaning';
 import { keeps } from '../larder';
+import { hides } from '../guise';
 import { builds } from '../quality';
 import { carries } from '../stomach';
 import { feels } from '../warmth';
@@ -50,7 +51,7 @@ const doing = computed(() => {
   if (b.grass?.eating) w.push('pasta'); if (b.sea?.eating) w.push('rapa algas');
   if (b.depths?.under) w.push('mergulha'); if (b.leaves?.eating) w.push('come folhas');
   if (b.burrow?.digging) w.push('escava'); if (b.burrow?.inside) w.push('está numa toca'); if (b.larder?.busy) w.push('enterra um fruto');
-  if (b.cleaning?.picking && o[2]! <= 0.3) w.push('limpa outro'); if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
+  if (b.cleaning?.picking && o[2]! <= 0.3) w.push('limpa outro'); if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push(b.guise ? 'mostra-se' : 'brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
 });
@@ -126,6 +127,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <p class="facts">{{ learned(bicho.taste.likes) }} Neste momento a boa é a {{ TINTS[bicho.taste.good] }}.{{ bicho.genes[13] ? '' : ' Não tem o gene de aprender.' }}</p></template>
       <template v-if="bicho.insects"><h2>O que aprendeu dos enxames</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.insects.hunch[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.insects.hunch[i]!) / 2), width: pct(Math.abs(bicho.insects.hunch[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ heard(bicho.insects.hunch) }}</p></template>
+      <p v-if="bicho.guise" class="facts">{{ hides(bicho.guise) }}</p>
       <template v-if="bicho.encounters"><h2>O que pensa dos outros</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.encounters.views[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.encounters.views[i]!) / 2), width: pct(Math.abs(bicho.encounters.views[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ said(bicho.encounters) }}</p></template>
       <p v-if="bicho.courtship" class="facts"><i class="swatch" :style="{ background: `hsl(${bicho.courtship.fancy * 360} 85% 56%)` }" />{{ courts(bicho.courtship) }}</p>

@@ -1,3 +1,4 @@
+import { drawCrest } from './guise';
 import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
 import { drawMound } from './larder';
@@ -319,6 +320,7 @@ export class IslandMap {
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       if (c.under) g.scale(0.8, 0.8);
       g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
+      if (hello.guise && !simple && !this.film && c.glow > 0.3) drawCrest(g, c.r, c.glow, `hsl(${Math.round(c.hue * 360)} 62% 42%)`);
       drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);

@@ -51,7 +51,7 @@ export interface Bicho {
   /** O que aprendeu de cada família de cores dos enxames, de −1 a 1; nada nas ilhas sem insetos. */
   insects?: { hunch: number[] } | null;
   /** O que aprendeu de cada família de cores dos outros bichos; nada nas ilhas sem encontros. */
-  encounters?: Memory | null;
+  encounters?: Memory | null; /** onde há disfarces: a que parte da distância se vê, e quanto se mostra, de 0 a 1 */ guise?: { seen: number; shown: number } | null;
   /** A cor de que gosta e quanto escolhe; nada nas ilhas em que ninguém escolhe. */
   courtship?: Suitor | null;
   /** Quantas das suas presas teve ajuda para matar; nada nas ilhas em que cada um caça por si. */

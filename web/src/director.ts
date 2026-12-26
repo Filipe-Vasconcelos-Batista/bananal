@@ -47,7 +47,7 @@ const aged = (f: (s: string) => string) => ({ b }: Ctx) => b.age < DAY ? 'Nasceu
 /** O que está a fazer, com as palavras do painel do bicho. */
 export function doing(b: Bicho): string {
   const o = b.outputs, w = [o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado'];
-  if (o[2]! > 0.3) w.push('morde'); if (o[4]! > 0.3) w.push('brilha');
+  if (o[2]! > 0.3) w.push('morde'); if (o[4]! > 0.3) w.push(b.guise ? 'mostra-se' : 'brilha');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0]!;
 }
 
