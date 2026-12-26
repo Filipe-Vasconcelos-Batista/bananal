@@ -1832,6 +1832,12 @@ O resto é só descrição:
 
 **O que isto não mostra.** São cinco sortes do mesmo mundo, e não cinco mundos. A caça desceu sozinha na maior parte das voltas com dentadas, de umas 43 em cada cem mortes para perto de 10 em três delas, por isso mediu-se o que faz uma caça média, e não a do ano 146, quando chegou a 65. Os caçadores conseguem encolher um mundo. Que tenham sido só eles a parti-lo a meio no ano 135 continua por saber: nessa altura também houve secas.
 
+## São os caçadores que encurtam a vida das espécies?
+
+**Sim, neste mundo.** O [critério, a previsão e os números](experiencias/2026-12-26-dura.md) estão à parte. No mundo do vulcão nascem tantas espécies como dantes, mas desde o ano 130 quase nenhuma dura. Em cinco voltas de 12 anos a partir da mesma cópia, ainda viviam cinco anos depois de terem nome 2,0% das espécies com dentadas e 9,4% sem elas, com 22 erros-padrão. Receberam nome tantas de um lado como do outro.
+
+São cinco sortes do mesmo mundo, e não cinco mundos. E uma espécie também acaba quando os filhos mudam tanto que já têm outro nome: esta conta não separa isso de morrerem todos.
+
 ## Se o clima pesar mais, os bichos vão atrás dele?
 
 **Não sei, e se vão, continua a ser pouco.** Nos mundos com equador os bichos quase não seguiam as faixas de calor, e numa conversa apareceu a explicação de que o clima não pesava que chegasse. Repetiram-se as cinco ilhas com equador, com o frio e o calor a tirarem três vezes mais saúde. O [critério](experiencias/2026-12-26-clima-pesado.md) ficou escrito antes de correr. O declive diz quanto da viagem da faixa os bichos fazem: 1 é segui-la por inteiro.
