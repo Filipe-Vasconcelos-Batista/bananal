@@ -1880,3 +1880,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-disfarce.md) estão à parte. Em cinco ilhas por braço (sementes 1651 a 1655), 25 anos cada, a cor dos bichos pareceu-se com a do seu chão mais 0,007 do que onde as cores estavam trocadas, com um erro-padrão de 0,021.
 
 A regra quase não chegou a contar. Os bichos só estavam quietos 5% do tempo, e viam-se a 99,8% da distância de sempre. Parar custa refeições, e nestas ilhas poucos morrem caçados. Falta-lhes uma razão para parar.
+
+## As marés apressam a saída do mar?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-mares.md) estão à parte. Em cinco ilhas por braço (sementes 1661 a 1665), 10 anos cada, o gene das patas ficou 0,053 acima com marés, com um erro-padrão de 0,089.
+
+Quase toda a diferença vem de uma ilha em que, sem marés, a vida só pegou ao 12.º antepassado. Para perguntar isto bem, os dois braços deviam começar do mesmo antepassado já pegado.
