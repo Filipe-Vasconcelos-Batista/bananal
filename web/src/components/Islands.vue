@@ -30,6 +30,7 @@ const RULES: [string, [string, string][]][] = [
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
     ['encontros', 'Memória das cores de quem os mordeu'],
     ['par', 'Escolhem com quem têm crias'],
+    ['bando', 'Notam quem caça, e quem ajuda come primeiro'],
     ['noite', 'Olhos de noite, e luzes que se veem ao longe'],
   ]],
 ], picked = ref<string[]>([]);

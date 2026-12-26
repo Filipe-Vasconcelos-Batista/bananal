@@ -32,4 +32,7 @@ export const EXTRA: readonly Extra[] = [
   { name: 'erva: aqui', on: (w) => !!w.grass, feel: (w, c) => w.grass!.lawn[tileAt(c.x, c.y)]! },
   // De que lado há mais, à frente: positivo é o lado para onde vira a saída `virar` quando é positiva.
   { name: 'erva: lado', on: (w) => !!w.grass, feel: (w, c) => greener(w.grass!.lawn, c) },
+  // Alguém da minha cor está a morder outro bicho, que não eu.
+  { name: 'caçada: perto', on: (w) => !!w.company, feel: (w) => w.call[0] },
+  { name: 'caçada: lado', on: (w) => !!w.company, feel: (w) => w.call[1] },
 ];

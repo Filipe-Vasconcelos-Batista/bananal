@@ -73,7 +73,7 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 
 ## Os mundos grandes envelhecem?
 
-**Sim, todos os que têm idade para isso. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
+**Os primeiros, sim, todos. Os mais novos, talvez não. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
 
 | Mundo | Anos 0 a 20 | Anos 80 a 100 | Anos 200 a 220 | Anos 300 a 320 |
 |---|---|---|---|---|
@@ -83,6 +83,31 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 | Clima, peso e fruta que engana | 20, gene 59 | 12, gene 12 | | |
 
 Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, com 11 a 13 espécies entre os anos 80 e 180, mas depois voltou a descer. O mesmo se vê nas ilhas pequenas, que aos 700 anos andam por uma a três. Chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar.
+
+**Os mundos mais novos têm mais regras, e nem todos descem.** Fui ver os arquivos deles na madrugada de 26 de dezembro. São as mesmas médias por 20 anos, só das espécies com nome. O último valor de cada linha ainda é de um período por acabar.
+
+| Mundo | 0 a 20 | 20 a 40 | 40 a 60 | 60 a 80 | 80 a 100 | 100 a 120 | 120 a 140 |
+|---|---|---|---|---|---|---|---|
+| Chuva, peso e asas (o da tabela de cima) | 40 | 38 | 22 | 18 | 11 | 12 | 13 |
+| Peso, sede e insetos | 15 | 9 | 14 | 14 | 15 | 16 | 14 |
+| Peso, insetos e três maneiras de morder | 33 | 29 | 32 | 27 | 23 | | |
+| Peso, terra que muda, sede e crias nunca iguais | 33 | 35 | 43 | | | | |
+| Quase tudo junto | 16 | 23 | 26 | | | | |
+
+O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com que começou. O das três maneiras de morder desce devagar. Os dois últimos ainda sobem, mas são novos de mais para se saber. É um mundo de cada, com várias regras diferentes ao mesmo tempo: não diz qual delas ajuda, nem se foi sorte.
+
+**E perder nomes não é o mesmo que perder vidas.** Contei os modos de vida com pelo menos doze bichos (explicados na secção seguinte), em média, nos últimos dois anos de cada mundo de quatro ilhas:
+
+| Mundo | Idade | Modos de vida | Espécies |
+|---|---|---|---|
+| Peso, terra que muda, sede e crias nunca iguais | 63 anos | 9,5 | 43 |
+| Peso, insetos e três maneiras de morder | 97 | 8,0 | 20 |
+| Chuva, peso e asas | 400 | 6,6 | 10 |
+| Peso, erva, três maneiras de morder e escolha de par | 10 | 6,2 | 40 |
+| Peso, sede e insetos | 150 | 5,6 | 15 |
+| Quase tudo junto | 72 | 4,2 | 22 |
+
+O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Não se pode concluir que seja das regras: um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
@@ -977,6 +1002,42 @@ Uma explicação possível, que não testei: quando os corpos pequenos ganham no
 
 O que isto **não** mostra: que um lugar novo não dê maneiras novas de viver. Para isso era preciso que alguém o ocupasse, e só aconteceu numa ilha. E a medida não distingue quem pasta de quem come fruta com o mesmo corpo.
 
+## Caçam juntos mais do que calhava?
+
+**Não sei.** Um bicho não sabia que havia outro a morder, nem onde, e quem chegava primeiro comia tudo. Dei-lhes dois sentidos: se alguém da mesma cor, à vista, anda a morder outro bicho, sentem se está perto e para que lado. E quem mordeu o morto nos seus últimos dois segundos tem cinco segundos para comer antes dos outros. As regras, o [critério](experiencias/2026-12-26-bando.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1121 a 1125), 25 anos cada. No controlo tudo é igual, mas o lado é falso: o companheiro parece estar noutro sítio, tirado à sorte dentro do que se vê.
+
+Das mortes por dentada dos anos 16 a 25, a parte em que pelo menos dois morderam a presa nos últimos dois segundos dela:
+
+| Semente | Lado certo | Lado falso | Diferença |
+|---|---|---|---|
+| 1121 | 43,1% | 42,6% | +0,4 |
+| 1122 | 50,2% | 48,5% | +1,6 |
+| 1123 | 57,1% | 29,1% | +27,9 |
+| 1124 | fora | fora | |
+| 1125 | 39,5% | 36,2% | +3,3 |
+| Média (erro-padrão) | 47,5% | 39,1% | **+8,3 pontos (6,6)** |
+
+São 1,27 erros-padrão. Na 1124 o lado certo só teve 74 mortes por dentada em dez anos, menos do que as 100 que o critério pedia, e por isso ficou de fora com o seu par. Com quatro pares o limite é 3,18. Era o que eu previa. As quatro diferenças são para cima, mas quase tudo vem de uma só ilha, e nas outras três vai de 0,4 a 3,3 pontos.
+
+**O que se viu.** Só descrição, nas cinco ilhas e nos mesmos anos:
+
+| | Lado certo | Lado falso | Diferença (erro-padrão) |
+|---|---|---|---|
+| Presa ao pé de quem a mordeu, em companhia | 0,96 | 0,93 | +0,03 (0,01) |
+| Presa ao pé de quem a mordeu, um só | 0,96 | 0,86 | +0,09 (0,03) |
+| Mortes por dentada, por ano | 747 | 1177 | −429 (330) |
+| Caçadores | 38 | 65 | −27 (25) |
+| Habitantes | 189 | 221 | −33 (48) |
+| Modos de vida | 2,8 | 3,7 | −0,9 (0,8) |
+| Espécies com nome | 6,0 | 6,9 | −0,9 (2,4) |
+
+- **Já se matava em companhia sem regra nenhuma.** Na afinação, em três ilhas de sempre, foram 34%, 48% e 54% das mortes. O mal de várias dentadas soma-se, e quem anda aos montes acaba por morder o mesmo. Isso não é um bando.
+- **Não apareceu o caçador pequeno de presas grandes.** O número é o comprimento da presa a dividir pelo de quem a mordeu: em média são quase iguais, e as presas de vários não são maiores do que as de um só. Uma presa uma vez e meia mais comprida do que todos os que a morderam caiu pelo menos uma vez em oito das dez ilhas, depois do primeiro ano. É a notícia que a crónica dá.
+
+**O que correu mal.** Uma ilha quase sem caça gastou um par. E quando pus a marca no mapa apareciam mais de cem de uma vez, porque muitos bichos se mordiscam sem consequência. Passou a mostrar-se só quando a presa já perdeu metade da saúde. Isto não mexe na ilha.
+
+O que isto **não** mostra: que a companhia não sirva de nada. Os dois braços sabem que há alguém a morder por perto, e os dois têm a regra da carne: só se pôs à prova saber para onde ir. E um lado falso não é neutro, porque leva quem o segue para o sítio errado. Também não medi se há quem só apareça para dar uma dentada no fim e comer: a regra deixa, e nada o trava. Com quatro ilhas tão diferentes entre si, só uma diferença de uns 21 pontos passava o limite.
+
 ## Repartem o dia entre si?
 
 **Não sei.** De noite toda a gente via pior, e por igual. Dei-lhes um gene que troca vista de dia por vista de noite, sem ganho nem perda ao fim de 24 horas, e um corpo que gasta menos quando está parado e a ver mal. Quem brilha passou a ver-se de mais longe no escuro. Se uns ficarem com a noite e outros com o dia, a parte das refeições feitas de noite tem de variar mais de bicho para bicho. As regras, o [critério](experiencias/2026-12-26-noite.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1141 a 1145), 25 anos cada. No controlo o gene muda mas nada disto faz efeito.
@@ -1059,6 +1120,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/meadow.ts 1101 25 erva > ilhas/1101-erva.json # semente, anos; «sem» é a ilha de sempre
 ./dev.sh server node src/meadow.ts 1101 25 fruta ilhas/1101-erva.json > ilhas/1101-fruta.json # o controlo, com a mesma energia em fruta: precisa do ficheiro anterior
 ./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/together.ts evolui 1121 25 certo > ilhas/1121-certo.json # semente, anos; «torto» é o controlo, com o lado falso, e «sem» a ilha de sempre
+./dev.sh server node src/together.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/owls.ts evolui 1141 25 noite > ilhas/1141-noite.json # semente, anos; «neutro» é o controlo
 ./dev.sh server node src/owls.ts junta ilhas     # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma

@@ -124,6 +124,12 @@ export function encodeGlances(w: World): number[] {
   const pairs = w.courtship ? w.creatures.filter((c) => c.court && w.tick - c.court.tick < 45).sort((a, b) => b.court!.tick - a.court!.tick || a.id - b.id).flatMap((c) => [c.id, c.court!.id, c.court!.ok ? 5 : 6]) : [];
   return !w.encounters ? pairs : pairs.concat(w.swayed().sort((a, b) => Math.abs(b.toward) - Math.abs(a.toward) || a.c.id - b.c.id).flatMap(({ c, o, toward }) => { const f = familyOf(o.genome[G.hue]!); return [c.id, o.id, toward < 0 ? c.memory.views[f]! < -0.1 ? 1 : 2 : c.memory.known[f]! < 0.5 ? 3 : 4]; }));
 }
+/** Números por caçada em `encodeHunts`. */
+export const HUNT = 7;
+/** As caçadas de vários que se veem agora: a presa, onde está ou onde caiu, o seu raio, quantos a mordem, e os dois que se juntaram por último. Lido em web/src/hunts.ts. */
+export function encodeHunts(w: World): number[] {
+  return [...w.hunts.values()].flatMap((h) => [h.id, Math.round(h.x), Math.round(h.y), Math.round(h.r * 10) / 10, h.who.length, ...h.who.slice(-2)]);
+}
 /** As medidas dos enxames para o painel Números. */
 export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null } {
   const v = w.insects?.swarms, mean = (gene: number) => v?.length ? Math.round(v.reduce((a, s) => a + s.genes[gene]!, 0) / v.length * 100) : null, restos = v ? v.filter((s) => s.genes[BUG.diet] >= 0.5).length : null;

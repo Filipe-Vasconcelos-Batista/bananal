@@ -6,6 +6,7 @@ import { drawGleam } from './eyes';
 import { Glances } from './glances';
 import { drawMunch, Meadow } from './grass';
 import { lawn } from './lawn';
+import { Hunts } from './hunts';
 import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
 import { live, state, type Critter, type Frame, type Hello } from './net';
@@ -59,6 +60,7 @@ export class IslandMap {
   private night: Night;
   private hives = new Hives();
   private glances = new Glances();
+  private hunts = new Hunts();
   private rivers = new Rivers();
   private meadow = new Meadow();
   private hello: Hello;
@@ -297,6 +299,7 @@ export class IslandMap {
     if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z); }
     if (!this.film) this.fx.top(g);
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
+    if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (!this.film && hello.isles?.length) this.names(g, z, d);
   };
 }
