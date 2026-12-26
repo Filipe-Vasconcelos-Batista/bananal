@@ -195,6 +195,14 @@ export function rewire(g: Genome, rng: Rng, mint: () => number, share = true): G
   if (luck < 1 - LOSE || n < 2) return g;
   const c = new Float32Array(g.length - U); c.set(g.subarray(0, o)); c.set(g.subarray(o + U), o); return c;
 }
+/** Onde está o que cada saída faz por si, sem que se sinta nada. */
+const habitAt = (g: Genome, k: number): number => grows(g) ? NG + k : NG + NI * NH + k * (NH + 1) + NH;
+/** O mesmo corpo sem ligações nenhumas: não sente, não anda e não escolhe. Fica só o hábito de se dividir. Os neurónios e os sentidos continuam lá, calados. */
+export function unwired(g: Genome): Genome {
+  const v = g.slice(), x = moreOf(g), U = unitOf(g), end = g.length - (x ? 1 : 0), big = grows(g);
+  for (let i = NG; i < end; i++) if (!big || i < HEAD || (i - HEAD) % U > 1) v[i] = 0;
+  v[habitAt(v, 3)] = 1; return v;
+}
 /** Um cérebro de sempre passa a poder crescer, e pensa o mesmo. */
 export function widen(g: Genome): Genome {
   const v = new Float32Array(HEAD + NH * UNIT); v.set(g.subarray(0, NG));

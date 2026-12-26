@@ -26,6 +26,8 @@ const RULES: [string, [string, string][]][] = [
   ]],
   ['Os corpos', [
     ['berco', 'A vida começa no mar, com um só antepassado, e sair dele tem de ser inventado'],
+    ['poucos', 'A barriga, a temperatura e a qualidade da comida só chegam quando já houver muita vida, uma de cada vez'],
+    ['celula', 'Esse antepassado nasce sem cérebro: come o que lhe toca e divide-se, mais nada'],
     ['infancia', 'Crescer: nasce-se pequeno e cresce-se com o que se come'],
     ['boia', 'A água segura o peso dos grandes, que só o pagam em terra'],
     ['asas', 'Asas, e fruta que fica na copa'],
@@ -45,8 +47,8 @@ const RULES: [string, [string, string][]][] = [
   ]],
 ], picked = ref<string[]>([]);
 /** Com a vida a começar no mar e as crias a nascer pequenas, em quatro ensaios a vida não pegou em nenhum: não se escolhem juntas. O vulcão traz a terra que muda. Nenhum dos dois se junta com o mar que sobe e desce. */
-const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || picked.value.includes('vulcao') && key === 'geografia' || picked.value.includes('berco') && key === 'infancia';
-watch(picked, (now, was) => { if (now.includes('berco') && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if (now.includes('vulcao') && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });
+const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || picked.value.includes('vulcao') && key === 'geografia' || picked.value.includes('berco') && key === 'infancia' || picked.value.includes('celula') && key === 'berco';
+watch(picked, (now, was) => { if (now.includes('celula') && !now.includes('berco')) { picked.value = [...now, 'berco']; return; } if (now.includes('berco') && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if (now.includes('vulcao') && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });
 onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });
 // Ao mudar de ilha a página recarrega sozinha, quando o servidor confirma.
 const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras }); box.value!.close(); };

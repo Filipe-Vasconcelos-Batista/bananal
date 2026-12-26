@@ -42,6 +42,8 @@ export interface Brine {
   /** O antepassado de agora, a espécie das suas cópias, quantas ainda faltam nascer, e quantos já houve. */
   eve: Genome | null; kin: number; left: number; tries: number;
   algae: Float32Array;
+  /** Só nas ilhas em que o antepassado nasce sem cérebro. */
+  bare?: true;
   /** Notícias já dadas, e há quantos dias se vê uma espécie de terra que vive das árvores. */
   told: { land: boolean; fruit: boolean; back: boolean }; days: number;
 }
