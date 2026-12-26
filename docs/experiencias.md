@@ -702,6 +702,42 @@ No mundo simples, **não faz mal que se note**. Na fruta que engana, **não sei*
 
 O que isto **não** mostra: que um cérebro maior nunca compense. Vinte anos são umas 150 gerações, e nos dois mundos o número ainda ia a subir devagar no fim, também no controlo mudo da fruta que engana. Só experimentei um tipo de problema difícil, e esse talvez se resolva com poucos neurónios: basta ligar a opinião sobre a fruta à vontade de andar para ela.
 
+## A sede junta espécies diferentes?
+
+Cada bicho parecia viver no seu canto. A um rio têm de ir todos, os que comem e os que são comidos, e pensei que a sede os juntasse. Dei à ilha rios e lagos, a cada bicho uma reserva de água, e ao cérebro quatro sentidos novos: a sede, e a água doce mais próxima. Comparei-a com a mesma terra e os mesmos rios sem sede. Critério em [2026-12-26-sede.md](experiencias/2026-12-26-sede.md), escrito antes de correr: cinco sementes (1001 a 1005), 25 anos, limite de 2,78 erros-padrão.
+
+**De quem é o vizinho mais próximo que um bicho vê?** Nos últimos cinco anos:
+
+| Semente | De outra espécie, com sede | Só com rios | Diferença |
+|---|---|---|---|
+| 1001 | 20,7% | 54,2% | −33,5 pontos |
+| 1002 | 13,2% | 44,3% | −31,2 pontos |
+| 1003 | 1,1% | 30,2% | −29,1 pontos |
+| 1004 | 15,7% | 33,5% | −17,8 pontos |
+| 1005 | 57,7% | 21,8% | +35,9 pontos |
+| Média | 21,7% | 36,8% | −15,1 pontos (13,0) |
+
+**Não sei.** A diferença é de 1,2 erros-padrão. Em quatro ilhas foi ao contrário do que eu queria, e na quinta foi muito a favor.
+
+**Só para descrever**, sem tirar conclusões:
+
+| | Com sede | Só com rios | Diferença (erro-padrão) |
+|---|---|---|---|
+| Tempo à beira de água doce | 18,6% | 11,0% | +7,6 pontos (0,9) |
+| Vezes em que vê alguém | 66,8% | 77,4% | −10,6 pontos (2,8) |
+| De outra espécie, se se misturassem ao acaso | 33,8% | 73,6% | −39,9 pontos (15,5) |
+| Habitantes | 172 | 243 | −72 (15) |
+| Espécies com nome | 3,7 | 7,1 | −3,4 (1,4) |
+| Tempo com caçadores | 27,6% | 53,0% | −25,5 pontos (26,0) |
+| Tempo com nadadores | 0% | 75,8% | −75,8 pontos (8,1) |
+| Tempo com terrestres | 100% | 93,3% | +6,7 pontos (6,7) |
+
+A sede leva-os à água, isso vê-se. Mas houve menos bichos e, em três das cinco ilhas, muito menos espécies. Com menos espécies há menos outras para encontrar, e a terceira linha mostra quanto. De sede foram entre 34% e 43% das mortes.
+
+**O que correu mal.** Na afinação, em três ilhas e 12 anos, a sede quase não custava habitantes: 221 contra 225 na ilha de sempre. Tinha por limite perder 25%. Na validação perderam-se 29% contra as ilhas só com rios, e não corri a ilha de sempre para comparar. Os nadadores, que na afinação ainda se aguentavam numa ilha, não chegaram a 15 em dia nenhum que contasse. Não mudei os valores depois de ver isto.
+
+O que isto **não** mostra: que a sede separe as espécies, nem que uma sede mais leve fizesse o mesmo. Cinco ilhas são poucas para uma medida que varia tanto de umas para as outras. Também não medi se quem se encontra na água faz alguma coisa por causa disso.
+
 ## Repetir
 
 ```sh
@@ -734,6 +770,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/flight.ts 891 20 asas  # semente, anos; «neutro» e «sem» são os outros braços
 ./dev.sh server node src/learning.ts 841 20 certo 6 0.5 # semente, anos, braço, provas, anos de cada uma; «baralhado», «mudo» e «sem» são os outros braços
 ./dev.sh server node src/minds.ts 961 20 cresce simples 6 0.5 # semente, anos, braço («mudo» e «fixo» são os outros), mundo (simples ou engana), provas, anos de cada uma
+./dev.sh server node src/waterhole.ts 1001 25 sede > ilhas/1001-sede.json # semente, anos; «rios» é o controlo, sem sede, e «sem» a ilha sem rios
+./dev.sh server node src/waterhole.ts ilhas      # junta uma pasta com tudo isto e compara
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
