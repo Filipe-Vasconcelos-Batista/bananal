@@ -115,7 +115,7 @@ const seen = computed(() => {
   if (past.value) { const k = kinAt(step.value).find((s) => s[0] === a.id); if (!k) return null; const kind = placeOf({ r: 4 + k[3] / 10, diet: k[2] / 100, aqua: 0 });
     return { id: a.id, named: true, name: nameOf(a.id) ?? '', n: k[1] === 1 ? '1 bicho' : `${Math.round(k[1])} bichos`, hue: hue(a.id), eats: `No ano ${year.value} ${k[1] === 1 ? 'comia' : 'comiam'} ${DIETS[Math.floor(kind / 3)]}. Tamanho médio: ${Math.round(k[3])} em 100.`, where: `Viviam sobretudo ${BANDS[k[4]]!.at}.` }; }
   const all = panels.value.flatMap((p) => p.list.filter((c) => c.species === a.id)); if (!all.length) return null;
-  const mean = (f: (c: Critter) => number) => all.reduce((s, c) => s + f(c), 0) / all.length, r = mean((c) => c.r), diet = mean((c) => c.diet), kind = placeOf({ r, diet, aqua: 0 });
+  const mean = (f: (c: Critter) => number) => all.reduce((s, c) => s + f(c), 0) / all.length, r = mean((c) => c.r / (c.stage || 1)), diet = mean((c) => c.diet), kind = placeOf({ r, diet, aqua: 0 });
   const where = panels.value.map((p) => ({ at: p.band.at, n: p.list.filter((c) => c.species === a.id).length })).filter((p) => p.n).sort((x, y) => y.n - x.n);
   return { id: a.id, named: names.value.has(a.id), name: names.value.get(a.id) ?? 'Ainda sem nome', n: all.length === 1 ? '1 bicho' : `${all.length} bichos`, hue: hueOf(all), eats: `${all.length === 1 ? 'Come' : 'Comem'} ${DIETS[Math.floor(kind / 3)]}. Tamanho: ${Math.round(sizeOf({ r }) * 100)} em 100.`, where: where.length === 1 ? `${all.length === 1 ? 'Vive' : 'Vivem todos'} ${where[0]!.at}.` : `${where.map((p) => `${p.n} ${p.at}`).join(', ')}.` };
 });

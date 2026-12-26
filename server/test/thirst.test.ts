@@ -4,7 +4,7 @@ import { think as thinkWeb } from '../../web/src/brain.ts';
 import { narrate } from '../src/chronicle.ts';
 import { duel } from '../src/duel.ts';
 import { BODY, courses, encodeFrame } from '../src/frame.ts';
-import { DAY, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
+import { DAY, SEA, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { EXTRA } from '../src/engine/extra.ts';
 import { blankInputs, crossover, decodeGenome, distance, encodeGenome, extrasOf, fit, foreignGenome, G, GENOME_LEN, grows, HEAD, layered, moreOf, mutate, mutateExtras, narrow, neuronsOf, NG, NH, NI, NO, randomGenome, renumber, rewire, think, UNIT, widen, type Genome } from '../src/engine/genome.ts';
 import { BORN, SLOTS } from '../src/engine/mind.ts';
