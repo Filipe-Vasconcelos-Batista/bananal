@@ -21,6 +21,7 @@ import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
 import { birthMap, courses, encodeFilm, encodeFrame, encodeGlances, encodeHoles, encodeMarks, encodeHunts, encodeShoals, encodeLeaves, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, nightStats, oldBeds, swarmStats } from './frame.ts';
+import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
 import { measure, river } from './river.ts';
@@ -115,6 +116,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
     if (url.pathname === '/api/museu') return json(museum(store, world));
+    if (url.pathname === '/api/invencoes') return json(inventions(store, world));
     if (url.pathname === '/api/gazeta') return json({ ilha: islands.current, ...gazette(store, world, q('decada', 0, 2 ** 30)) });
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));

@@ -168,6 +168,8 @@ export class Store {
   }
   /** Todas as espécies com nome, sem os genomas, que são quase todo o peso da tabela. */
   lineages(): Omit<SpeciesRow, 'genome'>[] { return this.db.prepare('SELECT id, parent, name, born, recognised, died, peak FROM species ORDER BY id').all() as never; }
+  /** Os genomas das que receberam nome a partir deste instante, com ele incluído. */
+  founders(since: number): { id: number; recognised: number; genome: string }[] { return this.db.prepare('SELECT id, recognised, genome FROM species WHERE recognised >= ?').all(since) as never; }
   speciesById(id: number): SpeciesRow | undefined { return this.db.prepare('SELECT * FROM species WHERE id = ?').get(id) as never; }
   /** Histórico reduzido a cerca de `points` amostras, espaçadas no tempo, com a mais recente incluída. */
   stats(points = 400): StatRow[] {

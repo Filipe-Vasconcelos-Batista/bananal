@@ -96,6 +96,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
 - **Ver o mapa das vidas**: um ponto por bicho vivo, posto pelo que come, pelo tamanho e por onde vive: em terra, à tona, no mar fundo ou no ar. Vê-se que maneiras de viver estão cheias e quais ainda não têm ninguém.
 - **Visitar o museu**: as espécies extintas como fósseis em camadas de rocha, as mais antigas em baixo. Escolhe um para ver como era em vida, quanto durou e se deixou descendentes. As recordistas estão em âmbar.
+- **Contar as invenções**: quantas vezes as asas, a vida de caçador ou o corpo gigante apareceram de novo na árvore da vida, cada uma por si, quem foi o primeiro e quais ainda têm herdeiros. Mostra também espécies vivas que chegaram à mesma maneira de viver por caminhos diferentes.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
 - **Ver o que mudou numa espécie**: cada característica do fundador ao lado da média dos vivos.

@@ -20,7 +20,7 @@ const years = (ticks: number): string => {
 const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
 
 /** O que uma espécie tem de seu, além do tamanho e do que come, e a partir de quanto se diz. São genes que só existem onde há a regra deles. */
-const GIFTS: readonly (readonly [gene: number, from: number, words: string])[] = [
+export const GIFTS: readonly (readonly [gene: number, from: number, words: string])[] = [
   [G.wings, 0.5, 'asas'], [G.dive, 0.4, 'fôlego para mergulhar'], [G.neck, 0.35, 'pescoço comprido'], [G.dig, 0.4, 'garras de escavar'],
   [G.night, 0.5, 'olhos de noite'], [G.venom, 0.4, 'veneno'], [G.shell, 0.45, 'carapaça'], [G.squeeze, 0.5, 'força para apertar'],
 ];

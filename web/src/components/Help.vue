@@ -60,6 +60,7 @@ onMounted(() => box.value!.showModal());
     <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
     <p>O botão Vidas mostra quem vive de quê: um ponto por bicho, pelo que come, pelo tamanho e por onde vive. Os lugares vazios são vidas que ainda ninguém inventou.</p>
     <p>O botão Museu guarda os fósseis das espécies que já se extinguiram, as mais antigas em baixo.</p>
+    <p>O botão Invenções conta quantas vezes cada coisa apareceu de novo: voar, nadar bem, viver de carne. Mostra também as espécies que chegaram à mesma vida por caminhos diferentes.</p>
     <p>O botão Documentário deixa a câmara escolher sozinha o que vale a pena ver.</p>
     <p><b>Teclas:</b> espaço pausa, Esc deixa de seguir.</p>
     <button class="solid" @click="box!.close()">Percebi</button>
