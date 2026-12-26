@@ -20,6 +20,7 @@ const RULES: [string, [string, string][]][] = [
     ['insetos', 'Enxames que polinizam, limpam e picam'],
     ['erva', 'Erva, que só sustenta quem é grande'],
     ['folhas', 'Folhas que se comem, pescoços e árvores altas'],
+    ['luz', 'Árvores que tapam o sol umas às outras, e noites que gelam a fruta'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
     ['perfume', 'Fruta perfumada, e um cheiro que diz de onde vem'],
     ['despensa', 'Fruta que se enterra para depois, e que às vezes dá uma árvore'],

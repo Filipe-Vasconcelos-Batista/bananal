@@ -1731,6 +1731,33 @@ O resto é só descrição:
 - **Ninguém passou a sair de noite para fugir ao calor.** No terço quente andou-se tanto de noite como de dia: 50%, nos dois braços.
 - Houve 128 habitantes onde os vizinhos aquecem e 139 onde não (−11, erro-padrão 12).
 
+## As árvores crescem porque as vizinhas lhes fazem sombra?
+
+**Sim.** Onde uma árvore alta tapa o sol às vizinhas, as árvores ficaram mais altas do que onde a mesma sombra cai ao acaso. O [critério](experiencias/2026-12-26-luz.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1551 a 1555), 25 anos cada. No controlo os gastos são os mesmos e há a mesma sombra, mas a que devia cair em cada árvore cai noutra.
+
+A medida é a altura média das árvores vivas, de 0 a 1, nos anos 16 a 25. Nascem todas a 0,5:
+
+| | Sombra das vizinhas | Sombra ao acaso | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Altura** (a pergunta) | 0,55 | 0,44 | **+0,11 (0,03)**, 3,7 erros-padrão |
+
+Semente a semente foi 0,60, 0,49, 0,52, 0,62 e 0,52 contra 0,40, 0,45, 0,46, 0,47 e 0,44: mais altas nas cinco. No controlo o tronco só custa, e encolheu em todas. Com a sombra das vizinhas passou do meio em quatro das cinco. **Perto de metade da diferença é crescer, e o resto é não encolher.**
+
+**O que correu mal.**
+
+- **A segunda ronda de afinação não tinha mostrado nada:** −0,001 em três ilhas de 10 anos. A primeira, com outra regra para as sementes leves, dera 0,056. Dez anos parecem ser pouco para se ver, porque uma árvore vive de três a nove.
+- **A conta da fruta falhou duas vezes.** Primeiro a regra dava 69% da de sempre. Acertei-a, mas depois mudei a parte que vai para as sementes leves e não voltei a medir. Só depois de validar vi que nos primeiros dois anos há 18% de fruta a mais (oito ilhas, já sem a que gelou). Os dois braços têm a mesma conta, por isso a resposta não muda, mas com menos fruta a ilha teria menos gente.
+- Uma ilha do controlo ficou nos 77 habitantes, abaixo dos 80 que tinha pedido. O critério deixava passar uma.
+
+O resto é só descrição:
+
+- **As árvores quase sem fruta são muitas, e a sombra das vizinhas não as explica.** Foram 23% com a regra e 32% no controlo (−9 pontos, erro-padrão 4). No primeiro ano eram cerca de 5%. Quase sete em cada dez árvores novas nasceram de sementes que o vento levou, nos dois braços.
+- **A fruta caiu para perto de metade da do primeiro ano**, nos dois braços: a luz vai para troncos, copas e sementes leves.
+- **Do lado frio a casca não é mais grossa:** com a regra foi 0,41 no terço frio e 0,58 no quente, ao contrário do que eu esperava. No controlo, 0,44 e 0,44. O gelo estragou menos de 2% dos frutos, e pesa pouco.
+- Quem come sobretudo fruta tem quase o mesmo tamanho dos dois lados: 0,42 no frio e 0,39 no quente com a regra, 0,39 e 0,35 no controlo.
+- As copas ficaram um pouco mais densas nos dois braços: 0,56 e 0,59.
+- Houve 147 habitantes com a regra e 121 no controlo (+25, erro-padrão 7). Não era a pergunta, e não sei porquê. No controlo há mais árvores a quem a luz não chega para dar fruta nenhuma, 11% contra 6%, e pode ser isso.
+
 ## As árvores perfumam-se porque alguém responde?
 
 **Não sei, e nada mostra que alguém responda.** Ninguém seguia o cheiro da comida, e com razão: era uma nuvem de toda a parte. Primeiro fiz um ar que diz de onde o cheiro vem. Depois dei às árvores um gene para cheirarem mais, que se paga em fruta, e aos bichos um sentido que lhes diz se o cheiro da comida sobe ou desce. O [critério](experiencias/2026-12-26-perfume.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1521 a 1525), 25 anos cada. No controlo o ar, o gene e o custo são os mesmos, mas os sentidos que dizem para onde fica a fruta têm o sinal tirado à sorte.
@@ -1828,6 +1855,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/nourishment.ts 1451 25 qualidade > ilhas/1451-qualidade.json # semente, anos; «igual» é o controlo, em que toda a comida enche o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/bellies.ts 1471 25 barriga > ilhas/1471-barriga.json # semente, anos; «igual» é o controlo, em que toda a comida enche e demora o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/huddle.ts 1491 25 calor > ilhas/1491-calor.json # semente, anos; «sozinhos» é o controlo, em que os vizinhos não aquecem ninguém, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/copse.ts 1551 25 luz > ilhas/1551-luz.json # semente, anos; «acaso» é o controlo, em que a sombra cai numa árvore qualquer, «sem» a ilha sem a regra, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/scent.ts 1511 40:20:2.2:100 9 regra > ilhas/1511.json # se o nariz diz a verdade: semente, ar a medir, último ano; sem «regra» os bichos não o sentem
 ./dev.sh server node src/faro.ts 1521 25 verdade > ilhas/1521-verdade.json # semente, anos; «acaso» é o controlo, em que os sentidos da fruta dizem o lado à sorte, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre

@@ -1,5 +1,6 @@
 import { SEA, TILE, TW } from './config.ts';
 import { heatAt } from './eras.ts';
+import { catches } from './light.ts';
 import { drought } from './rain.ts';
 
 /**
@@ -40,9 +41,9 @@ export const shareOf = (m: Menu | null): number | null => m && m[1] > 0 ? m[0] /
 export const grazer = (m: Menu): boolean => m[1] >= TASTED && m[0] * 2 > m[1];
 
 /** O mais que cada casa pode ter: nada na água, na areia ou num rio, e menos à sombra. Sem fertilidade nenhuma é rocha nova. */
-export function caps(elevation: Float32Array, fertility: Float32Array, sea: number, fresh: Uint8Array | undefined, trees: readonly { x: number; y: number }[]): Float32Array {
+export function caps(elevation: Float32Array, fertility: Float32Array, sea: number, fresh: Uint8Array | undefined, trees: readonly { x: number; y: number; /** só onde se disputa a luz */ crown?: number }[]): Float32Array {
   const cap = new Float32Array(elevation.length); for (let i = 0; i < cap.length; i++) if (elevation[i]! > sea + SAND - SEA && !fresh?.[i] && fertility[i]) cap[i] = Math.min(1, 0.15 + fertility[i]!);
-  for (const t of trees) { const i = Math.floor(t.y / TILE) * TW + Math.floor(t.x / TILE); for (const [k, by] of [[i, 1], [i - 1, 0.5], [i + 1, 0.5], [i - TW, 0.5], [i + TW, 0.5]] as const) if (cap[k]) cap[k]! *= 1 - SHADE * by; }
+  for (const t of trees) { const thick = t.crown === undefined ? 1 : catches(t.crown), i = Math.floor(t.y / TILE) * TW + Math.floor(t.x / TILE); for (const [k, by] of [[i, 1], [i - 1, 0.5], [i + 1, 0.5], [i - TW, 0.5], [i + TW, 0.5]] as const) if (cap[k]) cap[k]! *= 1 - SHADE * by * thick; }
   return cap;
 }
 /** Quanto pesa o sítio no ritmo: mais a norte onde a chuva é de lá, menos nas pontas geladas e nas ressequidas. */
