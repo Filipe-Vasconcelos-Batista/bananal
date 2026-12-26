@@ -6,7 +6,7 @@ import type { World } from './engine/world.ts';
 import type { Store } from './store.ts';
 
 export interface Heirs { /** nomes de algumas das espécies vivas que dela descendem */ names: string[]; /** quantas espécies vivas com nome */ living: number; /** quantas vivas ainda sem nome */ unnamed: number; /** quantas com nome, já extintas */ gone: number }
-export interface Fossil { id: number; name: string; born: number; died: number; peak: number; /** a espécie com nome de que descendia */ from: string; look: { size: number; diet: number; aqua: number; hue: number; pattern: number; wings: number; shell: number; teeth: number; kit?: number[]; night?: number; neck?: number }; heirs: Heirs }
+export interface Fossil { id: number; name: string; born: number; died: number; peak: number; /** a espécie com nome de que descendia */ from: string; look: { size: number; diet: number; aqua: number; hue: number; pattern: number; wings: number; shell: number; teeth: number; kit?: number[]; night?: number; neck?: number; dive?: number }; heirs: Heirs }
 export interface Layer { /** primeiro e último ano */ from: number; to: number; fossils: Fossil[]; /** quantas ficaram por mostrar */ hidden: number }
 export interface Museum { now: number; living: number; total: number; period: number; /** a que durou mais e a mais numerosa, 0 se não há */ longest: number; largest: number; /** da mais antiga para a mais recente */ layers: Layer[] }
 
@@ -22,7 +22,7 @@ export function portrait(store: Store, id: number): Fossil['look'] {
   let look = looks.get(id);
   if (!look) {
     const g = decodeGenome(store.speciesById(id)!.genome), v = (k: number) => Math.round((g[k] ?? 0) * 1000) / 1000;
-    looks.set(id, look = { size: v(G.size), diet: v(G.diet), aqua: v(G.aqua), hue: v(G.hue), pattern: v(G.pattern), wings: v(G.wings), shell: v(G.shell), teeth: v(G.teeth) });
+    looks.set(id, look = { size: v(G.size), diet: v(G.diet), aqua: v(G.aqua), hue: v(G.hue), pattern: v(G.pattern), wings: v(G.wings), shell: v(G.shell), teeth: v(G.teeth), ...(kitGenes(g).some((x) => x > 0) && { kit: kitGenes(g) }), ...(v(G.night) && { night: v(G.night) }), ...(v(G.neck) && { neck: v(G.neck) }), ...(v(G.dive) && { dive: v(G.dive) }) });
   }
   return look;
 }
@@ -58,7 +58,7 @@ export function museum(store: Store, w: World, most = 500): Museum {
   const layers = beds.map((bed, i): Layer => {
     const kept = bed.length > quota ? [...bed].sort((a, b) => rank(a) === rank(b) ? a.id - b.id : rank(b) - rank(a)).slice(0, quota) : bed;
     return { from: i * period + 1, to: (i + 1) * period, hidden: bed.length - kept.length, fossils: kept.sort((a, b) => a.died - b.died || a.id - b.id).map((r) => ({
-       id: r.id, name: r.name, born: r.born, died: r.died, peak: r.peak, from: by.get(r.parent)?.name ?? '', look: { ...portrait(store, r.id), ...(w.attacks && { kit: kitGenes(decodeGenome(store.speciesById(r.id)!.genome)) }), ...(w.nights && { night: decodeGenome(store.speciesById(r.id)!.genome)[G.night]! }), ...(w.leaves && { neck: decodeGenome(store.speciesById(r.id)!.genome)[G.neck]! }) }, heirs: heirs.get(r.id) ?? { names: [], living: 0, unnamed: 0, gone: 0 },
+       id: r.id, name: r.name, born: r.born, died: r.died, peak: r.peak, from: by.get(r.parent)?.name ?? '', look: portrait(store, r.id), heirs: heirs.get(r.id) ?? { names: [], living: 0, unnamed: 0, gone: 0 },
     })) };
   });
   return { now: w.tick, living: [...w.species.values()].filter((s) => s.recognised).length, total: dead.length, period, longest, largest, layers };
