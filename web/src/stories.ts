@@ -14,6 +14,18 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'guardar', title: 'Os que guardavam fruta', lead: 'Eram dos bichos mais pequenos do mundo. Foram os primeiros a poupar para o inverno e os primeiros a viver em terra. Não deixaram ninguém.', where: 'Mundo «alvorada», anos 7 a 21',
+    body: [
+      'Na Alvorada a vida começou no mar, e a terra ficou anos à espera. Havia fruta no chão e quase ninguém para a comer.',
+      'Os Carinella hibernus eram miúdos e nadavam bem. Em vez de patas tinham uns cotos. No fim do inverno do ano 8 contei 37, e reparei que uma parte do que tinham comido, 15%, era fruta que eles próprios tinham enterrado. Nunca ninguém o tinha feito ali.',
+      'No outono seguinte a maior parte vivia em terra, e já o fazia há cerca de um ano. Também nisso foram os primeiros. Andavam quase de rastos.',
+      'No ano 11 morreu o último. Duraram menos de quatro anos, nunca passaram de 54, e nenhuma espécie nasceu deles.',
+      'No ano 16 apareceu outra espécie com o hábito de guardar comida, vinda de um ramo diferente da família. Também acabou, cinco anos depois. Mas essa deixou uma filha, os Cavendiphila serenus, que nasceram com o mesmo hábito.',
+    ],
+    figures: [{ kind: 'momentos', title: 'Duas vezes a mesma ideia', list: [[7, 'Nasce o primeiro dos Carinella hibernus.'], [9, 'Primeiro dia da primavera: comeram no inverno o que tinham enterrado.'], [9, 'Outono: 13 em 21 andam em terra.'], [11, 'Morre o último.'], [16, 'Outro ramo da família começa a guardar comida.'], [19, 'Nascem os Cavendiphila serenus, que também guardam.'], [21, 'Acaba o segundo ramo. Fica a filha.']] }],
+    unknown: 'Se guardar fruta e viver em terra tinham que ver uma coisa com a outra. A fruta caía em terra, e enterrá-la obrigava a lá ir, mas isso sou eu a pensar. Também não sei do que morreu a espécie. E é um mundo só.',
+  },
+  {
     key: 'praia', title: 'Da praia ao céu', lead: 'Os primeiros que saíram do mar andavam quase de rastos. Cinquenta anos depois, foram netos deles os primeiros a voar.', where: 'Mundo «genesis», anos 1 a 97',
     body: [
       'Este mundo começou com um só modo de vida: bichos pequenos no mar baixo, sem patas e sem asas, a rapar algas. Em terra a fruta caía e não havia quem a comesse.',
