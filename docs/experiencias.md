@@ -1854,6 +1854,12 @@ O resto é só descrição:
 
 **O que isto não mostra.** Mesmo tomado à letra, os bichos fazem um décimo do caminho ou menos. Falta experimentar outra explicação: que não saibam para onde ir. E são ilhas pequenas, onde o fresco e o quente estão perto e o clima dá a volta em 20 anos.
 
+## Se souberem para que lado está o ameno, vão atrás do clima?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-rumo.md) estão à parte. Deu-se a cada bicho um aviso de que lado estava o tempo de que gostava, e compararam-se cinco ilhas dessas com cinco em que cada um recebia o aviso de outro bicho. Da primeira vez (sementes 1731 a 1735) passou o limite à justa: o declive subiu 0,040, com 2,77 a 2,79 erros-padrão conforme o arredondamento, para um limite de 2,78. Repetiu-se tudo com sementes novas (1741 a 1745), e a diferença desapareceu: -0,004, com um erro-padrão de 0,022.
+
+Com esta são três experiências sobre a mesma pergunta, e nenhuma mostrou os bichos a seguir o clima.
+
 ## Vários começos acabam numa só família?
 
 **Não sei. Em 40 anos ficaram cerca de duas famílias em cada mundo.** Com as fontes, a vida começa em quatro sítios do mar baixo, cada um com o seu antepassado, e com a terra nua. O [plano e a previsão](experiencias/2026-12-26-fontes.md) ficaram escritos antes. É só uma descrição, sem controlo: cinco mundos de quatro ilhas (sementes 1621 a 1625), 40 anos, cada um corrido duas vezes com as mesmas fontes e os mesmos primeiros antepassados, mas com outra sorte.
