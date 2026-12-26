@@ -116,9 +116,9 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 41;
+export const BODY = 42;
 /** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar, as carraças, as patas, e que parte do comprimento de adulto já tem e o gene de guardar. */
-export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, GUT_AT = 19, LEGS_AT = MITES_AT + 1, STAGE_AT = LEGS_AT + 1, HOARD_AT = STAGE_AT + 1, /** o cansaço, e no bit de cima se está a dormir */ SLEEP_AT = HOARD_AT + 1;
+export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, GUT_AT = 19, LEGS_AT = MITES_AT + 1, STAGE_AT = LEGS_AT + 1, HOARD_AT = STAGE_AT + 1, /** o cansaço, e no bit de cima se está a dormir */ SLEEP_AT = HOARD_AT + 1, /** o gene da juba; quanto está eriçada diz-se onde sempre se disse o brilho */ MANE_AT = SLEEP_AT + 1;
 /** Fotograma binário: cabeçalho de 12 bytes, `BODY` bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -142,6 +142,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + MITES_AT] = w.cleaning ? byte(c.mites * 127) | (c.picking >= 0 && w.tick - c.picking < 10 ? 128 : 0) : 0;
     b[o + LEGS_AT] = w.brine ? byte(g[G.legs]! * 255) : 0; b[o + STAGE_AT] = byte(c.stage / STAGES * 255);
     b[o + SLEEP_AT] = w.sleep ? byte(c.tired * 127) | (c.asleep ? 128 : 0) : 0;
+    b[o + MANE_AT] = w.display ? byte(g[G.mane]! * 255) : 0;
     b[o + HOARD_AT] = w.larder ? byte(g[G.hoard]! * 255) : 0;
     o += BODY;
   }
