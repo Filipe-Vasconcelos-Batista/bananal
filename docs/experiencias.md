@@ -1827,7 +1827,7 @@ São 4,99 erros-padrão, e o limite era 2,78. Sem dentadas o mundo leva mais 18%
 O resto é só descrição:
 
 - **A fome fica com quase todos os que os dentes deixam escapar.** Com dentadas morriam 2340 por ano de caça. Sem elas, morreram mais 1940 de fome e mais 260 de sede.
-- **Há menos árvores sem caçadores**, 494 em vez de 579 em média, e assim foi nas cinco voltas. Pode ser por haver mais bocas, e não foi experimentado.
+- **Há menos árvores sem caçadores**, 474 em vez de 559 em média, e assim foi nas cinco voltas (numa delas por muito pouco). Pode ser por haver mais bocas, e não foi experimentado.
 - **Tirar os caçadores não empobreceu o mundo**: contaram-se 33 espécies em vez de 29.
 
 **O que isto não mostra.** São cinco sortes do mesmo mundo, e não cinco mundos. A caça desceu sozinha na maior parte das voltas com dentadas, de umas 43 em cada cem mortes para perto de 10 em três delas, por isso mediu-se o que faz uma caça média, e não a do ano 146, quando chegou a 65. Os caçadores conseguem encolher um mundo. Que tenham sido só eles a parti-lo a meio no ano 135 continua por saber: nessa altura também houve secas.
