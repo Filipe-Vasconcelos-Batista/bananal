@@ -6,19 +6,19 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **O mato.** Tapa a vista e não o cheiro. Limpam-no os dentes, o peso dos grandes e a sombra das árvores.
+- **A primeira planta.** Uma só, rasteira, sem tronco nem fruto, em vez de uma bananeira já feita que o mar traz.
 - **A árvore que pede ajuda.** Uma folha roída pode largar um cheiro, e quem caça pode segui-lo.
+- **O barulho.** Quem se mexe faz-se ouvir, tanto mais quanto mais pesado e mais depressa for. Ouve-se no mato e às escuras. Falta arranjar lugar no cérebro para mais um sentido.
 
 ## As próximas, por ordem
 
-1. **O barulho.** Quem se mexe faz-se ouvir, tanto mais quanto mais pesado e mais depressa for. Ouve-se no mato e às escuras. Falta arranjar lugar no cérebro para mais um sentido.
-2. **A forma do corpo.** Uma silhueta que evolui: comprida ou redonda, mais larga à frente ou atrás, mais ou menos flexível. Cada uma com ganho e preço: o fino nada bem e entra em tocas, mas arrefece; o redondo guarda calor.
-3. **A fruta venenosa.** Custa fruta à árvore e afasta quem lhe estraga a semente. Quem resiste fica com ela só para si, a cor pode avisar ou mentir, e quem guarda o veneno no corpo fica perigoso para quem o caça.
-4. **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
-5. **O estrume.** Fica no chão, alimenta-o, traz parasitas a quem come ali e cheira ao que o bicho comeu.
-6. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só quando houver quem ouça.
-7. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
-8. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
+1. **A forma do corpo.** Uma silhueta que evolui: comprida ou redonda, mais larga à frente ou atrás, mais ou menos flexível. Cada uma com ganho e preço: o fino nada bem e entra em tocas, mas arrefece; o redondo guarda calor.
+2. **A fruta venenosa.** Custa fruta à árvore e afasta quem lhe estraga a semente. Quem resiste fica com ela só para si, a cor pode avisar ou mentir, e quem guarda o veneno no corpo fica perigoso para quem o caça.
+3. **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
+4. **O estrume.** Fica no chão, alimenta-o, traz parasitas a quem come ali e cheira ao que o bicho comeu.
+5. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só quando houver quem ouça.
+6. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
+7. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
 
 ## Que nunca chegaram a ser feitas
 

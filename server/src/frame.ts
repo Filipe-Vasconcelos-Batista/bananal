@@ -70,6 +70,18 @@ export class Lawn {
   /** Tudo, uma letra por casa. */
   pack(): string { return Buffer.from(this.v.map((v) => v + 48)).toString('latin1'); }
 }
+/** O mato tal como a página o desenha, de 0 a 7 por casa. Lembra-se de quando mudou, como `Lawn`. Lido em web/src/brush.ts. */
+export class Woods {
+  rev = 0; private v = new Uint8Array(0); private at = new Uint32Array(0);
+  constructor(w: World) { this.look(w); }
+  look(w: World): this {
+    if (!w.brush) return this; const { wood } = w.brush, first = !this.v.length; if (first) { this.v = new Uint8Array(wood.length); this.at = new Uint32Array(wood.length); } this.rev++;
+    for (let i = 0; i < wood.length; i++) { const old = this.v[i]!, now = wood[i]! * 7, v = wood[i]! < 0.03 ? 0 : !first && Math.abs(now - old) < 0.7 ? old : Math.max(1, Math.round(now)); if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    return this;
+  }
+  since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.v[i]!); }); return out; }
+  pack(): string { return Buffer.from(this.v.map((v) => v + 48)).toString('latin1'); }
+}
 /** Quem está a pastar, erva ou algas. */
 export const grazing = (w: World): number[] => w.grass || w.brine ? w.creatures.filter((c) => c.out[0]! < 0.5 && (c.grazed >= 0 && w.tick - c.grazed < 3 && c.menu[0] > 1 || c.scraped >= 0 && w.tick - c.scraped < 3)).map((c) => c.id) : [];
 /** Para o painel Números: em cada cem partes do que se comeu no último ano completo, as que vieram da erva, e quanto do prado está de pé. */
