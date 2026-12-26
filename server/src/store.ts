@@ -114,6 +114,11 @@ export class Store {
   /** Quantas entradas deste tipo falam disto desde então. */
   told(type: string, word: string, since: number): number { return (this.db.prepare('SELECT COUNT(*) n FROM entries WHERE type = ? AND tick > ? AND instr(text, ?) > 0').get(type, since, word) as { n: number }).n; }
   lastOf(type: string): number | null { return (this.db.prepare('SELECT MAX(tick) t FROM entries WHERE type = ?').get(type) as { t: number | null }).t; }
+  /** De que espécies do princípio descendem estas, pela linha das mães, e quantas vêm de cada uma. Uma espécie sem antepassados foi fundada por um só bicho. */
+  roots(living: number[]): { name: string; born: number; n: number }[] {
+    return this.db.prepare(`WITH RECURSIVE up(id, parent) AS (SELECT id, parent FROM species WHERE id IN (SELECT value FROM json_each(?)) UNION ALL SELECT s.id, s.parent FROM up JOIN species s ON s.id = up.parent)
+      SELECT s.name, s.born, COUNT(*) n FROM up JOIN species s ON s.id = up.id WHERE NOT EXISTS (SELECT 1 FROM species p WHERE p.id = up.parent) GROUP BY up.id ORDER BY n DESC, up.id`).all(JSON.stringify(living)) as never;
+  }
   speciesTotal(): number { return (this.db.prepare('SELECT COUNT(*) n FROM species').get() as { n: number }).n; }
   private filmCount = 0;
   film(tick: number, body: Buffer): void {

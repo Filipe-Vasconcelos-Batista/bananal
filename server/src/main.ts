@@ -103,7 +103,7 @@ const server = createServer(async (req, res) => {
         const live = world.species.get(s.id), g = decodeGenome(genome);
         return { ...s, count: live?.count ?? 0, peak: live?.peak ?? s.peak, look: { size: g[G.size], diet: g[G.diet], aqua: g[G.aqua], hue: g[G.hue], pattern: g[G.pattern], wings: g[G.wings], shell: g[G.shell], teeth: g[G.teeth], dive: g[G.dive], ...(world.attacks && { kit: kitGenes(g) }), ...(world.nights && { night: g[G.night] }), ...(world.leaves && { neck: g[G.neck] }) } };
       });
-      return json({ total: store.speciesTotal(), rows });
+      return json({ total: store.speciesTotal(), rows, roots: store.roots(living) });
     }
     if (url.pathname === '/api/familia') { pedigree.watch(world); return json(pedigree.family(world, q('id', 0, 2 ** 50))); }
     if (url.pathname === '/api/notaveis') return json(world.notables());
