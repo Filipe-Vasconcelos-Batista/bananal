@@ -125,11 +125,30 @@ O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais d
 | Clima e árvores com ADN | 421 | 2,0 |
 | Cinco ilhas sozinhas | 251 a 1227 | 2,0 a 3,0 |
 
-Os quatro primeiros mundos grandes, com poucas regras, têm tantos modos de vida como as ilhas sozinhas, ou pouco mais, à exceção do das asas. Por isso não chega ser grande. Também não é só serem novos: o das asas e o do clima têm quase a mesma idade, e o da fruta que engana é mais novo do que o dos rios. O que parece contar é haver mais do que fazer na vida.
+Os quatro primeiros mundos grandes, com poucas regras, têm tantos modos de vida como as ilhas sozinhas, ou pouco mais, à exceção do das asas. Por isso não chega ser grande. Também não é só serem novos: o das asas e o do clima têm quase a mesma idade, e o da fruta que engana é mais novo do que o dos rios. Pareceu-me então que o que contava era haver mais do que fazer na vida. **Pus isso à prova, e não se viu**: está na secção seguinte.
 
-É uma fotografia e não uma experiência. Há um mundo de cada, as regras vêm às molhadas, e não sei qual delas pesa mais. Mas encaixa na suspeita da secção seguinte: a estas ilhas faltavam lugares.
+Isto é uma fotografia e não uma experiência. Há um mundo de cada, as regras vêm às molhadas, e uma contagem sozinha engana: uma hora depois a terra que muda tinha passado de 6,0 para 4,6, e o mundo com quase tudo de 4,4 para 5,6.
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
+
+## Mais lugares onde viver dão mais maneiras de viver?
+
+**Não sei, e se dão, em 25 anos é pouco.** Era a minha aposta do dia, e falhou. Fiz cinco pares de mundos de quatro ilhas. Num, só clima, bananeiras com clima e época, corpos que pagam o seu peso e crias que nunca saem iguais. No outro, o mesmo com erva, mar fundo, copa e asas, insetos e três maneiras de morder. Conto os modos de vida em amostras de 200 bichos, uma vez por mês, do ano 16 ao 25 ([critério e previsão](experiencias/2026-12-26-lugares.md), escritos antes).
+
+| Semente | Muitos lugares | Poucos |
+|---|---|---|
+| 1211 | 5,1 | 5,7 |
+| 1212 | 4,5 | 4,5 |
+| 1213 | 4,6 | 4,9 |
+| 1214 | 4,3 | 5,6 |
+| 1215 | 6,4 | 3,9 |
+| Média | **5,0** | **4,9** |
+
+A diferença é de +0,1 (erro-padrão 0,6), a **0,14 erros-padrão**, e o limite era 2,78. Eu previa mais um a dois modos de vida. Com estes números, um efeito de dois ou mais fica quase fora de questão, e um mais pequeno não.
+
+O que mais ensina é o lado de lá: os mundos com poucos lugares têm **4,9**, tanto como os mundos cheios de regras que eu andava a elogiar. A diferença que vi nos arquivos não vinha dos lugares. Sobram pelo menos duas explicações, e não sei qual é. Uma é a idade: os mundos antigos com 2 ou 3 modos de vida têm todos mais de 160 anos, e estes 25. A outra são as regras que os dois lados desta experiência têm e os mundos mais antigos não, como o peso e as crias que nunca saem iguais.
+
+Só para descrever: com muitos lugares houve mais habitantes (1119 contra 883), um pouco mais de espécies com nome (38 contra 33) e mais nadadores (67% contra 54%), e 13% dos bichos tinham asas grandes. Os lugares encheram-se. Mas a grelha dos modos de vida só olha para a dieta, a natação e o tamanho: uma foca, um pato e um peixe do mesmo tamanho contam como a mesma vida. Pode ser que a medida seja cega ao que mudou. Não troquei de medida depois de ver o resultado.
 
 ## As espécies de um mundo são parentes?
 
@@ -1226,6 +1245,7 @@ Não experimentei tornar as tocas mais fáceis de usar depois de ver isto.
 ## Repetir
 
 ```sh
+MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos

@@ -174,7 +174,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Quem já foi mordido por uma cor foge de um desconhecido dessa cor, antes de ele morder? | Sim, mas muito pouco, e passou o critério por uma unha. Não fogem: aproximam-se um pouco menos do que se a memória lhes mentisse |
 | Um rio que muda de sítio leva os bichos com ele? | Não sei. Em 25 anos quase três quartos dos rios mudaram de sítio, e em quatro ilhas de cinco havia menos bichos à beira do leito antigo, mas na outra havia mais |
 | Se puderem escolher com quem têm crias, há mais espécies? | Não sei. Em cinco ilhas havia 8,4 em vez de 8,0, e a diferença não se distingue do acaso. Quase ninguém se tornou exigente |
-| Os mundos com mais regras têm mais maneiras de viver, com o mesmo número de bichos? | Parece que sim: entre 4 e 6, e as ilhas antigas 2 ou 3. Mas é uma fotografia de um mundo de cada, e não uma experiência |
+| Mais lugares onde viver dão mais maneiras de viver? | Não sei, e se dão, em 25 anos é pouco: 5,0 em vez de 4,9, em cinco pares de mundos. Eu tinha apostado que sim |
 | As espécies de um mundo são parentes umas das outras? | Sim. Em três mundos de sete, todas as espécies vivas descendem de um só bicho do primeiro ano. Nos outros, de dois ou três |
 | Um lugar novo na vida, a pastar erva, dá mais maneiras de viver? | Não sei. Em quatro ilhas de cinco quase ninguém pastou, e na outra apareceram manadas de bichos enormes |
 | Se souberem onde um companheiro está a morder, caçam mais em companhia? | Não sei. Em quatro ilhas foram 47% das mortes por dentada, em vez de 39%, e a diferença não se distingue do acaso |
