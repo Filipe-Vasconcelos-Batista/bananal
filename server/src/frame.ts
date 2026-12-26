@@ -1,4 +1,5 @@
 import { BANANA, H, SIZE, TILE, W } from './engine/config.ts';
+import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
 import { FULLEST } from './engine/thirst.ts';
@@ -80,7 +81,7 @@ export function encodeFilm(w: World): Buffer {
   b.writeUInt32LE(w.tick >>> 0, 0); b.writeUInt32LE(w.creatures.length, 4);
   w.creatures.forEach((c, i) => {
     const o = 8 + i * 4;
-    b[o] = Math.min(255, c.x / W * 256); b[o + 1] = Math.min(255, c.y / H * 256); b[o + 2] = c.genome[G.hue]! * 255; b[o + 3] = c.genome[G.size]! * 127 + (c.genome[G.aqua]! > 0.5 ? 128 : 0);
+    b[o] = Math.min(255, c.x / W * 256); b[o + 1] = Math.min(255, c.y / H * 256); b[o + 2] = c.genome[G.hue]! * 255; b[o + 3] = c.size * 127 + (c.genome[G.aqua]! > 0.5 ? 128 : 0);
   });
   return b;
 }
@@ -89,9 +90,9 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 38;
-/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar, as carraças e as patas. */
-export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, LEGS_AT = MITES_AT + 1;
+export const BODY = 39;
+/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar, as carraças, as patas, e que parte do comprimento de adulto já tem. */
+export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, LEGS_AT = MITES_AT + 1, STAGE_AT = LEGS_AT + 1;
 /** Fotograma binário: cabeçalho de 12 bytes, `BODY` bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -112,7 +113,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + NECK_AT] = w.leaves ? byte(g[G.neck]! * 255) : 0;
     b[o + DIG_AT] = w.burrows ? byte(g[G.dig]! * 127) | (c.den ? 128 : 0) : 0;
     b[o + MITES_AT] = w.cleaning ? byte(c.mites * 127) | (c.picking >= 0 && w.tick - c.picking < 10 ? 128 : 0) : 0;
-    b[o + LEGS_AT] = w.brine ? byte(g[G.legs]! * 255) : 0;
+    b[o + LEGS_AT] = w.brine ? byte(g[G.legs]! * 255) : 0; b[o + STAGE_AT] = byte(c.stage / STAGES * 255);
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {
