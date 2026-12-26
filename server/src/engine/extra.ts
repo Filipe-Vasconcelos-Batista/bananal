@@ -60,4 +60,6 @@ export const EXTRA: readonly Extra[] = [
   { name: 'despensa: lado', on: (w) => !!w.larder, feel: (w) => w.cache[1] },
   // Quão cheia tem a barriga. Sem isto ninguém podia aprender a parar.
   { name: 'barriga: cheia', on: (w) => w.stomach, feel: (_, c) => filled(c.belly) / c.holds },
+  // Se o cheiro da comida que lhe serve está a subir ou a descer desde os últimos pensamentos. Não diz para que lado é.
+  { name: 'cheiro da comida: sobe ou desce', on: (w) => w.perfume, feel: (w) => w.whiffed[1] },
 ];
