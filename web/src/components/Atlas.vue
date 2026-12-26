@@ -18,7 +18,8 @@ async function turn() { if (!playing.value) return; if (at.value >= ticks.value.
 function play() { playing.value = !playing.value; clearTimeout(timer); if (playing.value) { if (at.value >= ticks.value.length - 1) at.value = 0; timer = window.setTimeout(turn, 260); } }
 async function pick(id: number) { if (chosen.value === id) { chosen.value = 0; trail.value = []; return; } chosen.value = id; trail.value = []; try { const t = await api<Trail>(`atlas/caminho?especie=${id}`); if (chosen.value === id) trail.value = t; } catch { failed.value = true; } }
 const land = computed(() => page.value ? Math.round(landShare(relief.value, page.value.sea) * 100) : 0);
-const own = computed(() => trail.value.length > 1 ? `Do ano ${yearOf(trail.value[0]![0])} ao ano ${yearOf(trail.value.at(-1)![0])}, o meio dos seus bichos chegou a afastar-se ${Math.round(farthest(trail.value))} casas do sítio onde começou.` : chosen.value ? 'Ainda só há uma folha com ela.' : '');
+const far = computed(() => Math.round(farthest(trail.value)));
+const own = computed(() => trail.value.length > 1 ? `Do ano ${yearOf(trail.value[0]![0])} ao ano ${yearOf(trail.value.at(-1)![0])}, o meio dos seus bichos chegou a afastar-se ${far.value === 1 ? 'uma casa' : `${far.value} casas`} do sítio onde começou.` : chosen.value ? 'Ainda só há uma folha com ela.' : '');
 let ground: { key: string; cv: HTMLCanvasElement } | null = null;
 function draw() {
   const s = page.value, c = cv.value; if (!s || !c) return; c.width = s.tw * K; c.height = s.th * K; const g = c.getContext('2d')!;
@@ -65,7 +66,7 @@ header { display: flex; justify-content: space-between; align-items: center; gap
 .time { display: flex; gap: 16px; align-items: center; margin: 14px 0; } .time label { flex: 1; display: flex; gap: 14px; align-items: center; } .time label span { font-weight: 700; min-width: 5.5em; font-variant-numeric: tabular-nums; } .time input { flex: 1; min-width: 0; }
 .open { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; align-items: start; } canvas { width: 100%; height: auto; border-radius: 8px; display: block; }
 h3 { margin: 16px 0 6px; font-size: 1rem; } .sum { margin: 0; } ul { list-style: none; padding: 0; margin: 0; }
-li button { display: flex; width: 100%; align-items: center; gap: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 6px 8px; border-radius: 6px; cursor: pointer; } li button:hover { background: rgb(20 26 66 / .08); } li button[aria-pressed=true] { background: var(--ink); color: var(--white); } li span { margin-left: auto; font-variant-numeric: tabular-nums; } i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
+li button { display: flex; width: 100%; align-items: center; gap: 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 6px 8px; border-radius: 6px; cursor: pointer; } li button:hover { background: rgb(20 26 66 / .08); } li button[aria-pressed=true] { background: #ffe08a; color: var(--ink); font-weight: 700; } li span { margin-left: auto; font-variant-numeric: tabular-nums; } i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
 .news li { padding: 3px 0; } .quiet { font-size: .9rem; }
 @media (max-width: 760px) { .open { grid-template-columns: minmax(0, 1fr); } .time { flex-wrap: wrap; } .time label { flex-basis: 100%; } }
 </style>
