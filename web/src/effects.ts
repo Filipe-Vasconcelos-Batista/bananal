@@ -71,10 +71,10 @@ export class Effects {
 
   // ---------- terreno e copas: pintam-se uma vez e guardam-se ----------
   /** Terreno com as cores da seca ou do frio rigoroso; nos outros dias devolve o que recebeu. */
-  land(base: HTMLCanvasElement, season: number): HTMLCanvasElement {
+  land(base: HTMLCanvasElement, season: number, rev = 0): HTMLCanvasElement {
     const w = state.status?.weather;
     if (w !== 'seca' && w !== 'rigor') return base;
-    const key = `${season}${w}`;
+    const key = `${season}${w}${rev}`;
     if (this.dressed?.key !== key || this.dressed.from !== base) this.dressed = { key, from: base, to: this.dress(base, w) };
     return this.dressed.to;
   }

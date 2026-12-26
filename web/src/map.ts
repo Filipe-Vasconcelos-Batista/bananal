@@ -3,6 +3,7 @@ import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColo
 import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
 import { Night } from './night';
+import { bytes, land as soil, stale, type Relief } from './land';
 import { live, state, type Critter, type Frame, type Hello } from './net';
 import { spentOnMap } from './stamina';
 import { drawSting, drawSwarm, Hives } from './swarms';
@@ -20,7 +21,8 @@ const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
 const FROST = ['#e6eef0', '#f7fbfc', '#e4eff3', '#cfe1e8', '#b4d0da'], DUST = ['#f5d08a', '#efc474', '#dfab5b', '#cb9548', '#b07f3e'], ICE = '#cfe8f0';
 /** De 24 de dezembro aos Reis, a ilha enfeita-se. */
 const FESTIVE = (() => { const d = new Date(), m = d.getMonth(), n = d.getDate(); return (m === 11 && n >= 24) || (m === 0 && n <= 6); })();
-const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+/** Unidades do mundo por ponto do chão pintado. */
+const S = 1.5;
 
 export class IslandMap {
   zoom = 1; x = 0; y = 0;
@@ -30,11 +32,15 @@ export class IslandMap {
   tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'attack' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
+  /** Mostra só a terra, como era no dia em que a ilha nasceu. */
+  old = false;
   vision: { range: number; fov: number } | null = null;
   /** Quem conduz a câmara no documentário, chamado antes de cada imagem. */
   pilot: ((now: number, at: (c: Critter) => { x: number; y: number }) => void) | null = null;
   private g: CanvasRenderingContext2D;
   private lands: (HTMLCanvasElement | undefined)[] = [];
+  /** Onde a terra muda: até que volta está pintada cada estação, o que se está a pintar, e a terra de quando a ilha nasceu. */
+  private revs: number[] = []; private patch: Painting<void> | null = null; private births: (HTMLCanvasElement | undefined)[] = [];
   private coast = new Coast<HTMLCanvasElement>();
   private shown: HTMLCanvasElement | null = null;
   season = 0;
@@ -85,9 +91,9 @@ export class IslandMap {
 
   /** Desenha a ilha inteira, neste instante e à luz do dia, num retângulo de outra tela. */
   paintWhole(g: CanvasRenderingContext2D, x: number, y: number, width: number): void {
-    const { w, h } = this.hello, s = width / w;
+    const { w, h } = this.hello, s = width / w, old = this.old; this.old = false;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-    g.drawImage(this.ground(), 0, 0, w, h); this.water(g, null);
+    g.drawImage(this.ground(), 0, 0, w, h); this.water(g, null); this.old = old;
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54, b = 28 * fullness(d, live.cur?.tick);
@@ -98,26 +104,56 @@ export class IslandMap {
     g.restore();
   }
   /** Rios e lagos por cima do chão. No filme mostram-se os de agora, a não ser que o mar tenha outra altura. */
-  private water(g: CanvasRenderingContext2D, now: number | null): void { const { tw, tile, tide } = this.hello; if (live.rivers && !(this.film && tide)) this.rivers.draw(g, live.rivers, tw, tile, LAND_BANDS[this.season]![0]!, this.still ? null : now, this.zoom); }
+  private water(g: CanvasRenderingContext2D, now: number | null): void {
+    const { tw, tile, tide, born } = this.hello; if (this.old && born) { this.rivers.draw(g, born.rios, tw, tile, LAND_BANDS[this.season]![0]!, null, this.zoom); return; }
+    if (live.beds.length) this.rivers.beds(g, live.beds, tw, tile); if (live.rivers && !(this.film && tide)) this.rivers.draw(g, live.rivers, tw, tile, LAND_BANDS[this.season]![0]!, this.still ? null : now, this.zoom);
+  }
   /** O chão desta estação. Com o mar a mexer-se, pinta-se a costa nova aos bocados. */
   private ground(): HTMLCanvasElement {
-    const { sea: first, tide, eras } = this.hello, season = this.season;
+    const { sea: first, tide, eras, geography, born } = this.hello, season = this.season;
+    if (this.old && born) return this.births[season] ??= finish(this.paintLand(season, SEA, 0, born));
+    if (geography && !eras) return this.mended(season);
     if ((first === null || !tide) && !eras) return this.lands[season] ??= finish(this.paintLand(season));
     const drift = driftAt(eras, this.film?.tick ?? live.cur?.tick ?? 0), sea = first === null || !tide ? SEA : this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
-    return this.coast.at(`${season} ${sea} ${drift}`, () => this.paintLand(season, sea, drift), !!this.film);
+    return this.coast.at(`${season} ${sea} ${drift} ${soil.rev}`, () => this.paintLand(season, sea, drift), !!this.film);
   }
-  private *paintLand(season: number, sea0 = SEA, drift = 0): Painting<HTMLCanvasElement> {
-    const { tw, th, w, h, tile } = this.hello, e = bytes(this.hello.elevation), f = bytes(this.hello.fertility), S = 1.5;
-    const up = sea0 - SEA, surf = this.hello.tide || !this.fx.surf.length ? yield* this.fx.traceSurf(up) : this.fx.surf;
+  /** O chão de uma ilha em que a terra muda: pintam-se outra vez, aos bocados e no mesmo sítio, só as casas que mudaram. */
+  private mended(season: number): HTMLCanvasElement {
+    const cv = this.lands[season]; if (!cv) { this.revs[season] = soil.rev; return this.lands[season] = finish(this.paintLand(season)); }
+    if (!this.patch && this.revs[season] !== soil.rev) this.patch = this.mend(cv, season, this.revs[season]!);
+    if (this.patch) for (const until = performance.now() + 5; performance.now() < until;) if (this.patch.next().done) { this.patch = null; break; }
+    return cv;
+  }
+  private *mend(cv: HTMLCanvasElement, season: number, since: number): Painting<void> {
+    const { tw, th, tile } = this.hello, now = soil.rev, g = cv.getContext('2d')!, paint = this.painter(season, SEA, 0, this.hello), px = (k: number, max: number) => Math.max(0, Math.min(max, Math.ceil((k + 0.5) * tile / S)));
+    for (const [row, from, to] of stale(since, tw, th)) {
+      const x0 = px(from, cv.width), x1 = px(to, cv.width), y0 = px(row, cv.height), y1 = px(row + 1, cv.height); if (x1 <= x0 || y1 <= y0) continue;
+      const img = g.createImageData(x1 - x0, y1 - y0); for (let y = y0, o = 0; y < y1; y++) for (let x = x0; x < x1; x++, o += 4) paint(x, y, img.data, o);
+      g.putImageData(img, x0, y0); yield;
+    }
+    this.fx.surf = yield* this.fx.traceSurf(0); this.revs[season] = now;
+  }
+  private *paintLand(season: number, sea0 = SEA, drift = 0, from: Relief = this.hello): Painting<HTMLCanvasElement> {
+    const { w, h } = this.hello, past = from !== this.hello;
+    const surf = !past && (this.hello.tide || this.hello.geography || !this.fx.surf.length) ? yield* this.fx.traceSurf(sea0 - SEA) : this.fx.surf;
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
-    const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height); yield;
+    const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height), paint = this.painter(season, sea0, drift, from); yield;
+    for (let y = 0, o = 0; y < cv.height; y++, yield) for (let x = 0; x < cv.width; x++, o += 4) paint(x, y, img.data, o);
+    // Passar tudo de uma vez para a tela demora: vai às tiras.
+    for (let y = 0; y < cv.height; y += 100, yield) g.putImageData(img, 0, 0, 0, y, cv.width, 100);
+    if (!past) this.fx.surf = surf;
+    return cv;
+  }
+  /** De que cor é cada ponto do chão. */
+  private painter(season: number, sea0: number, drift: number, from: Relief): (x: number, y: number, data: Uint8ClampedArray, o: number) => void {
+    const { tw, th, w, h, tile } = this.hello, e = bytes(from.elevation), f = bytes(from.fertility), up = sea0 - SEA;
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
     const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE);
     const sample = (a: Uint8Array, x: number, y: number) => {
       const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
       return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
     };
-    for (let y = 0, o = 0; y < cv.height; y++, yield) for (let x = 0; x < cv.width; x++, o += 4) {
+    return (x, y, data, o) => {
       const v = sample(e, x * S, y * S) - up;
       // Manchas lisas, como numa impressão a poucas tintas
       const lush = this.hello.rain ? 1.5 - 1.15 * y * S / h : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
@@ -127,12 +163,8 @@ export class IslandMap {
         const k = x * S / w * 2 - 1 + drift + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
         const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
       }
-      img.data[o] = c[0]!; img.data[o + 1] = c[1]!; img.data[o + 2] = c[2]!; img.data[o + 3] = 255;
-    }
-    // Passar tudo de uma vez para a tela demora: vai às tiras.
-    for (let y = 0; y < cv.height; y += 100, yield) g.putImageData(img, 0, 0, 0, y, cv.width, 100);
-    this.fx.surf = surf;
-    return cv;
+      data[o] = c[0]!; data[o + 1] = c[1]!; data[o + 2] = c[2]!; data[o + 3] = 255;
+    };
   }
   /** Os genes da árvore que está em `live.trees[i]`, entre 0 e 1, ou nada se a ilha não tem flora. */
   private dna(i: number): number[] | null { const a = live.treeGenes, n = a ? a.length / live.trees.length : 0; return a && a.slice(i * n, (i + 2) * n).map((v) => v / 100); }
@@ -187,8 +219,9 @@ export class IslandMap {
     g.imageSmoothingEnabled = true;
     const land = this.ground();
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
-    if (!this.coast.busy || !this.shown || this.film) this.shown = this.film ? land : this.fx.land(land, this.season);
+    if (this.old || !this.coast.busy && !this.patch || !this.shown || this.film) this.shown = this.film || this.old ? land : this.fx.land(land, this.season, soil.rev);
     g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.water(g, now);
+    if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
