@@ -23,6 +23,10 @@ export function heatAt(x: number, y: number, drift: number, equator?: number): n
   const place = equator ? 1 - 2 * Math.min(1, latitude(y) / equator) : x / W * 2 - 1;
   return drift ? Math.max(-1, Math.min(1, place + drift)) : place;
 }
+/** A altura a partir da qual começa a fazer mais frio, e quanto arrefece até ao cimo mais alto. Só nas ilhas com esta regra (ver `summits`). */
+export const FOOT = 0.6, LAPSE = 2.5;
+/** O que a altura tira ao calor de um sítio. */
+export const thinner = (elevation: number): number => elevation > FOOT ? (elevation - FOOT) * LAPSE : 0;
 /** A que distância do equador faz este calor, com este desvio: 0 se nem no meio faz tanto, 1 se faz pelo menos isso até às pontas. */
 export function bandAt(heat: number, drift: number, equator: number): number {
   const v = equator * (1 + drift - heat) / 2; return v <= 0 ? 0 : v > equator ? 1 : v;

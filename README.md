@@ -37,6 +37,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo n
 | | Rios, lagos e sede |
 | | Terra que muda, e leva os rios com ela |
 | | Serras que nascem, e um mar que sobe e desce com os séculos |
+| | Mais frio quanto mais alto |
 | | Marés duas vezes por dia |
 | | Um vulcão no mar, que faz uma ilha nova e vazia |
 | | Cardumes no mar fundo, e bichos que mergulham |
@@ -333,6 +334,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **A terra que muda** (só nas ilhas que nascem com ela, e traz sempre os rios e a sede). Nas outras ilhas o relevo vem da semente e fica igual para sempre. Aqui, uma vez por estação, a água escava onde corre depressa e larga areia onde abranda, as ondas gastam a costa, e o fundo empurra o chão devagar para cima, numa onda que demora 240 anos a passar. Depois contam-se outra vez os rios, os lagos, a costa e o que a terra dá. Os rios mudam de sítio, uns lagos enchem-se, outros nascem, e às vezes a areia fecha uma baía. A área da ilha fica quase igual: em quatro ilhas cresceu entre 4% e 6% em 200 anos. A bananeira que fica debaixo de água morre, e os bichos que lá estejam ficam simplesmente dentro de água. No mapa, onde a água deixou de passar fica uma fita de areia, ou uma mancha de lama onde havia um lago, que se apaga em dez anos. Se um rio que muda de sítio leva os bichos com ele, não sei. Não se junta com o mar que sobe e desce, porque a ilha dele é escolhida por um relevo que não pode mudar: o servidor recusa as duas juntas. Aqui o relevo guarda-se com a ilha, sem arredondar. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **Serras e séculos de mar** (só nas ilhas que nascem com esta regra, que traz sempre a terra que muda). O mar sobe e desce num ciclo de trezentos anos, e começa em cima. Num mundo de ensaio, só com a geologia a correr, a terra passou de 30% para 60% do mapa em século e meio, juntou-se num continente, e depois voltou a partir-se. Foi por isso que se fez: populações que se separam e voltam a encontrar-se são uma das maneiras de nascerem espécies. Por baixo quem se mexe é a terra e não o mar, porque para quem lá vive é a mesma coisa e assim os rios, a costa e a erosão continuam a contar a altura a partir da água. As serras nascem em linha, crescem durante noventa anos e a água gasta-as nos duzentos e cinquenta seguintes.
+
+**O frio dos cimos** (só nas ilhas que nascem com esta regra). Quanto mais alta é a terra, mais frio faz, e uma serra a meio do calor pode ter o cimo gelado. Os bichos, as árvores e a geada sentem-no; a erva não, por enquanto. Como a altura se conta a partir da água, quando o mar desce o mundo fica com mais terra fria. Se as serras chegam a guardar espécies de frio longe das pontas do mapa, ainda não perguntei.
 
 **As marés** (só nas ilhas que nascem com esta regra). Duas vezes por dia a água sobe e desce um pouco, e cerca de uma casa em cada vinte ora é praia, ora é fundo. Só conta para quem lá anda: as árvores e os rios seguem o mar médio. Se ajudam a sair do mar, não sei: em cinco ilhas a diferença nas patas foi mais pequena do que a sorte de o primeiro antepassado pegar ([contas](docs/experiencias/2026-12-26-mares.md)).
 

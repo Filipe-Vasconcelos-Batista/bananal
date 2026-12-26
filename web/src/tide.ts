@@ -47,6 +47,8 @@ export function heatAt(x: number, y: number, w: number, h: number, drift: number
   const place = equator ? 1 - 2 * Math.min(1, Math.abs(y / h * 2 - 1) / equator) : x / w * 2 - 1;
   return drift ? Math.max(-1, Math.min(1, place + drift)) : place;
 }
+/** O que a altura tira ao calor, onde os cimos são frios: a mesma conta do servidor. */
+export const thinner = (elevation: number): number => elevation > 0.6 ? (elevation - 0.6) * 2.5 : 0;
 export function bandAt(heat: number, drift: number, equator: number): number {
   const v = equator * (1 + drift - heat) / 2; return v <= 0 ? 0 : v > equator ? 1 : v;
 }

@@ -15,6 +15,7 @@ const RULES: [string, [string, string][]][] = [
     ['fundo', 'Cardumes no mar fundo, e bichos que mergulham'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
     ['serras', 'Serras que nascem, e um mar que sobe e desce com os séculos (com terra que muda)'],
+    ['cumes', 'Mais frio quanto mais alto, com neve nos cimos'],
     ['mares', 'Marés duas vezes por dia, e uma praia que fica a seco'],
     ['vulcao', 'Um vulcão no mar, que faz uma ilha nova (com terra que muda)'],
   ]],

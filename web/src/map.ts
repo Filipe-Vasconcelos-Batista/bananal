@@ -27,7 +27,7 @@ import { Rivers } from './water';
 import { Eruption, extent, rock } from './volcano';
 import { drawWake, Spouts, whale } from './whales';
 import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
-import { Coast, driftAt, finish, heatAt, SEA, seaAt, type Painting } from './tide';
+import { Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -208,7 +208,7 @@ export class IslandMap {
       if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
       if (this.hello.climate) {
         // Do sítio mais frio ao mais quente em degraus, com as margens a seguir o relevo.
-        const k = heat + drift + (v - 0.45) * 0.5 + Math.sin((equator ? x : y) * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
+        const k = heat + drift - (this.hello.peaks && !wet ? thinner(v) : 0) + (v - 0.45) * 0.5 + Math.sin((equator ? x : y) * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
         const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
       }
       data[o] = c[0]!; data[o + 1] = c[1]!; data[o + 2] = c[2]!; data[o + 3] = 255;
