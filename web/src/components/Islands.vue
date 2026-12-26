@@ -27,6 +27,7 @@ const RULES: [string, [string, string][]][] = [
     ['ataques', 'Três maneiras de morder, e três de resistir'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
     ['encontros', 'Memória das cores de quem os mordeu'],
+    ['par', 'Escolhem com quem têm crias'],
   ]],
 ], picked = ref<string[]>([]);
 onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });

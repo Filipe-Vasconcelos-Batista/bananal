@@ -4,7 +4,7 @@ import { fights } from '../attacks';
 import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
-import { said } from '../glances';
+import { courts, said } from '../glances';
 import { spent } from '../stamina';
 import { FAMILIES, familyColor, heard } from '../swarms';
 import { learned, TINTS } from '../taste';
@@ -102,6 +102,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <p class="facts">{{ heard(bicho.insects.hunch) }}</p></template>
       <template v-if="bicho.encounters"><h2>O que pensa dos outros</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.encounters.views[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.encounters.views[i]!) / 2), width: pct(Math.abs(bicho.encounters.views[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ said(bicho.encounters) }}</p></template>
+      <p v-if="bicho.courtship" class="facts"><i class="swatch" :style="{ background: `hsl(${bicho.courtship.fancy * 360} 85% 56%)` }" />{{ courts(bicho.courtship) }}</p>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
       <p v-if="bicho.water" class="facts">{{ water }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
