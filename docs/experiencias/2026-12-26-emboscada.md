@@ -43,15 +43,45 @@ Só para descrever: a boca aberta de quem anda cá fora, quantos se escondem, ca
 
 Sementes 1791 a 1797, que não entram na validação. Foi mais do que uma volta, e nenhuma mudou a regra, só a experiência:
 
-1. 25 anos, os dois braços separados desde o princípio. Serviu para ver que não se podia contar com caçadores. Num dos braços só havia nove em média, e com mais do que isso só 1% a 4% do seu tempo era escondido.
+1. 25 anos, os dois braços separados desde o princípio. Serviu para ver que não se podia contar com caçadores. Num dos braços só havia nove em média, e nos outros dois, com trinta e setenta, só 2% a 4% do tempo deles era escondido.
 2. Os primeiros bichos com corpos ao acaso, e os braços com o mesmo passado. Quase não havia tocas.
-3. Outra vez todos com o mesmo corpo no princípio. Havia tocas, mas numa ilha não havia caçadores. Foi aqui que a pergunta mudou.
+3. Outra vez todos com o mesmo corpo no princípio. Havia tocas, mas na única ilha que correu até ao fim quase não havia caçadores. Foi aqui que a pergunta mudou.
 4. A pergunta nova. As garras foram-se perdendo, e numa ilha as tocas desapareceram. Passaram a ficar fixas.
 5. Com as garras fixas havia tocas, mas ao fim de dez anos os corpos já eram grandes de mais para lá caberem. Encurtou-se a experiência de 25 para 15 anos.
 6. Duas ilhas (1796 e 1797) com tudo como fica. Havia entre 1,4 e 17,5 escondidos a cada instante. A diferença da pergunta foi −0,010 e −0,021.
 
-Quatro destas voltas pararam-se a meio, quando já se via que não serviam.
+As cinco primeiras voltas pararam-se a meio, quando já se via que não serviam.
 
 ## Previsão
 
 «Não sei». Em dez anos contam-se umas centenas de ataques de surpresa por ilha e poucas dezenas de mortes, contra milhares de mortes à fome. É pouco para a evolução escolher por aí. E a carne cai cá fora, onde quem a ganhou é o último a chegar.
+
+## O que deu
+
+**Não sei.** Onde a dentada da toca faz mal, os escondidos estiveram de boca aberta 39% do tempo, em vez de 31%. A diferença é de 0,076, com um erro-padrão de 0,035, ou seja 2,15 erros-padrão, e o limite era 2,78. Em quatro ilhas foi para cima e numa para baixo. Os cinco pares contaram.
+
+| Semente | morde | inofensiva | diferença |
+| --- | --- | --- | --- |
+| 1721 | 0,547 | 0,432 | 0,115 |
+| 1722 | 0,287 | 0,203 | 0,084 |
+| 1723 | 0,338 | 0,217 | 0,121 |
+| 1724 | 0,370 | 0,433 | −0,063 |
+| 1725 | 0,392 | 0,268 | 0,124 |
+| Média | 0,387 | 0,311 | 0,076 |
+
+Eu esperava «não sei», mas por uma diferença mais pequena do que esta.
+
+| Anos 6 a 15, média de cinco ilhas | morde | inofensiva | diferença, em erros-padrão |
+| --- | --- | --- | --- |
+| Boca aberta de quem anda cá fora | 49% | 38% | 3,50 |
+| Escondidos a cada instante | 8,7 | 6,0 | 1,98 |
+| Caçadores | 14,5 | 7,9 | 0,80 |
+| Habitantes | 147 | 146 | 0,10 |
+| Ataques de surpresa, em dez anos | 1058 | 559 | 2,07 |
+| Mortes dadas da toca, em dez anos | 70 | 0 | 3,43 |
+
+A primeira linha pede cuidado. Quem anda cá fora também abriu mais a boca, e até mais do que quem estava escondido. Mesmo que a pergunta tivesse passado o limite, isto não mostrava que aprendem a esperar na toca: podia ser só que passam a morder mais em todo o lado. A linha não estava na pergunta, e foi uma entre muitas que o guião compara, por isso também não é uma resposta. Quem repetir isto deve perguntar pela diferença entre estar dentro e estar fora.
+
+A notícia da primeira emboscada que matou saiu em três das cinco ilhas, entre o sexto e o décimo segundo ano. Nas outras duas morreu gente às mãos de quem estava numa toca, mas nunca de maneira que se pudesse dizer que foi mesmo a emboscada.
+
+Aqui todos tinham garras, e fixas. Nas ilhas a sério elas começam a 0 e há menos tocas, por isso as emboscadas hão de ser mais raras. Quanto, não se mediu.

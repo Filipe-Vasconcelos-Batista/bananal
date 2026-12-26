@@ -1887,6 +1887,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/bluff.ts 1711 25 vista > ilhas/1711-vista.json # semente, anos; «invisivel» é o controlo, em que a juba custa o mesmo e ninguém a vê, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/ambushers.ts 1721 15 morde > ilhas/1721-morde.json # semente, anos; «inofensiva» é o controlo, em que de dentro da toca se morde sem magoar, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
@@ -1925,3 +1926,9 @@ O que mudou de certeza foi o tempo parados. Antes estavam quietos 2% a 7% do tem
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-mostrar.md) estão à parte. Em cinco ilhas por braço (sementes 1711 a 1715), 25 anos cada, compararam-se jubas que se veem com jubas que custam o mesmo e ninguém vê. Perante quem estava eriçado, os outros recuaram mais 0,0095 da sua velocidade máxima quando a juba se via, com um erro-padrão de 0,0087.
 
 Nos dois braços os primeiros nasceram já com meia juba, para haver o que ver. Se a juba aparece sozinha, a começar do zero, ficou por medir.
+
+## Quem está escondido espera de boca aberta quando pode atacar da toca?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-emboscada.md) estão à parte. Em cinco ilhas por braço (sementes 1721 a 1725), 15 anos cada, com os primeiros cinco iguais nos dois, quem estava numa toca passou 39% do tempo de boca aberta onde a dentada de lá fazia mal, e 31% onde não fazia. A diferença foi de 0,076, com um erro-padrão de 0,035, e são 2,15 erros-padrão quando o limite era 2,78.
+
+Quem andava cá fora também abriu mais a boca, e até mais. Por isso, mesmo que haja efeito, pode ser só morderem mais em todo o lado, e não esperarem escondidos.
