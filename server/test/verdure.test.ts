@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { lawn as page, readLawn } from '../../web/src/lawn.ts';
 import { narrate } from '../src/chronicle.ts';
 import { AREA, BANANA, DAY, MIN_TREES, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { G, randomGenome } from '../src/engine/genome.ts';
@@ -9,6 +10,7 @@ import { Rng } from '../src/engine/rng.ts';
 import { tileAt } from '../src/engine/terrain.ts';
 import { byTheSea, dampness, ROCKY, ROOTED, yielding } from '../src/engine/verdure.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
+import { encodeLines, encodeSprings, Ground, Lawn, lineStats } from '../src/frame.ts';
 
 const run = (w: World, n: number) => { const all: WorldEvent[] = []; for (let i = 0; i < n; i++) { w.step(); all.push(...w.events); w.events.length = 0; } return all; };
 const at = (t: number): [number, number] => [(t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE];
@@ -24,9 +26,9 @@ test('o verde só pega ao pé de água com algas, anda mais depressa onde é hú
   const w = quiet(1343), v = w.verdure!, e = w.terrain.elevation, damp = dampness(e, w.sea, w.now!.fresh); assert.ok(w.terrain.shallow.every((i) => e[i]! > w.sea || !damp[i])); assert.ok(w.terrain.land.every((i) => w.now!.fresh[i] || damp[i]! > 0));
   let news: WorldEvent[] = [], n = 0; while (!news.some((x) => x.type === 'primeiro verde') && n++ < 40) news = run(w, YEAR / 4); assert.ok(n < 40);
   const first = [...v.film.keys()].filter((i) => v.film[i]); assert.ok(first.length); assert.ok(first.some((i) => damp[i]! > 0.9));
-  // Duas nódoas iguais, uma à beira de água e outra longe dela.
-  const inner = (i: number) => [i, i - 1, i + 1, i - TW, i + TW], sorted = w.terrain.land.filter((i) => inner(i).every((j) => damp[j]! > 0)).sort((a, b) => damp[b]! - damp[a]!), grown = (i: number) => { v.film.fill(0); w.brine!.algae.fill(0); for (const j of inner(i)) v.film[j] = 0.5; run(w, YEAR); return [...v.film].filter((x) => x > 0).length; };
-  const wet = grown(sorted[100]!), dry = grown(sorted.at(-100)!); assert.ok(wet > dry * 1.3, `${wet} ${dry}`); assert.ok(sum(v.soil) > 0); assert.equal(yielding(ROCKY / 2), 0);
+  // Seis nódoas iguais à beira de água, e seis longe dela.
+  const inner = (i: number) => [i, i - 1, i + 1, i - TW, i + TW], sorted = w.terrain.land.filter((i) => inner(i).every((j) => damp[j]! > 0)).sort((a, b) => damp[b]! - damp[a]!), grown = (all: number[]) => { let n = 0; for (const i of all) { v.film.fill(0); w.brine!.algae.fill(0); for (const j of inner(i)) v.film[j] = 0.5; run(w, YEAR); n += [...v.film].filter((x) => x > 0).length; } return n; };
+  const wet = grown([0, 1, 2, 3, 4, 5].map((k) => sorted[100 + k * 40]!)), dry = grown([0, 1, 2, 3, 4, 5].map((k) => sorted.at(-100 - k * 40)!)); assert.ok(wet > dry * 1.3, `${wet} ${dry}`); assert.ok(sum(v.soil) > 0); assert.equal(yielding(ROCKY / 2), 0);
 });
 test('a primeira árvore vem do mar, perto da costa, e só pega em solo feito', () => {
   const w = quiet(77), v = w.verdure!; for (const i of w.terrain.land) { v.film[i] = 1; v.soil[i] = ROOTED - 0.05; } w['ripen'](v); v.film.fill(0); for (let i = 0; i < 600; i++) w['ripen'](v); assert.equal(w.trees.length, 0);
@@ -50,3 +52,9 @@ for (const [name, tide] of [['com o mar a mexer', true], ['com a terra a mudar',
   assert.deepEqual(b.save(), w.save()); assert.ok(b.tick > 2 * DAY);
 });
 test('sem a regra não fica rasto', () => { const w = new World(6); w.spring(); w.well(); run(w, 200); assert.ok(!('verdure' in w.save())); assert.ok(w.trees.length > 50); });
+test('a página recebe o verde, a cobertura e as linhas, e olhar para eles não muda nada', () => {
+  const w = quiet(1343), g = new Ground(w), l = new Lawn(w), i = w.terrain.land[500]!; w.verdure!.film[i] = 1; w.spontaneous = true; run(w, 400); w.verdure!.film[i] = 1; const had = JSON.stringify(w.save()); g.look(w); l.look(w);
+  const f = Buffer.from(g.pack().fertility, 'base64'); readLawn(l.pack()); assert.equal(f[i]! & 7, 4); const bare = w.terrain.land.find((k) => !w.verdure!.film[k] && !w.verdure!.soil[k])!; assert.equal(f[bare]! & 7, 0); assert.deepEqual([page.sea[i], page.tall[i]], [2, 7]); assert.deepEqual([page.sea[bare], page.tall[bare]], [0, 0]);
+  const s = lineStats(w), lines = encodeLines(w); assert.equal(lines.length, w.creatures.length * 2); assert.ok(w.creatures.length); assert.ok(lines.every((k, n) => n % 2 === 0 || k >= 1 && k <= w.springs!.wells.length)); assert.ok(Math.abs([1, 2, 3, 4].reduce((a, k) => a + s[`linha${k}`]!, 0) - 100) <= 3); assert.ok(s.algas! > 0); assert.equal(typeof s.verde, 'number');
+  assert.equal(encodeSprings(w).length, w.springs!.wells.length); assert.equal(JSON.stringify(w.save()), had); assert.deepEqual([lineStats(new World(6)), encodeLines(new World(6)), encodeSprings(new World(6))], [{}, [], []]);
+});

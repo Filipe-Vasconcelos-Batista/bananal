@@ -1,4 +1,4 @@
-import { AREA, DAY, H, SEA, TH, TILE, TW, W, YEAR } from './config.ts';
+import { AREA, H, SEA, TH, TILE, TW, W, YEAR } from './config.ts';
 import type { Genome } from './genome.ts';
 import { isleAt, type Isle } from './isles.ts';
 import { Rng } from './rng.ts';
@@ -21,9 +21,9 @@ export const TRYING = 6, FULL = 150 * AREA;
 /** O raio das algas no princípio, em casas. */
 export const GARDEN = 9;
 /** A hipótese de uma casa ganhar as primeiras algas a cada volta, por cada vizinha que já as tenha crescidas, e quantas tem de ter essa vizinha. */
-export const CREEPS = 0.035, RIPE = 0.35;
+export const CREEPS = 0.08, RIPE = 0.12;
 /** Com quantas algas começa uma casa. */
-export const SPECK = 0.02;
+export const SPECK = 0.05;
 /** Pedaços de alga que a corrente leva para longe, por ilha e por dia, e até onde, em casas. É assim que passam o mar fundo e chegam aos lagos. */
 export const RAFTS = 0.5, AFAR = 45;
 /** Algas soltas que cada fonte deita à volta dela, por instante: a água quente alimenta. */
@@ -80,4 +80,4 @@ export const pairOf = (a: number, b: number): number => Math.min(a, b) * 100 + M
 export const settled = (f: Springs, tick: number): boolean => tick - f.since >= TRYING * YEAR;
 /** Em cada cem bichos, os que descendem de cada fonte. */
 export function shares(f: Springs, all: readonly { well: number }[]): number[] { const n = f.wells.map(() => 0); for (const c of all) if (c.well) n[c.well - 1]!++; return n.map((v) => all.length ? Math.round(v / all.length * 100) : 0); }
-export const DAILY_RAFTS = RAFTS * AREA, HOUR = DAY / 24;
+export const DAILY_RAFTS = RAFTS * AREA;

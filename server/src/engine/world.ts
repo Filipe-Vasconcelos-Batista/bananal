@@ -1008,6 +1008,8 @@ export class World {
     }
     v.rng = rng.s;
   }
+  /** O que cada casa renderia com o solo todo. */
+  get bounty(): Float32Array { return this.verdure ? this.rich : this.terrain.fertility; }
   private dampNow(): Float32Array { const key = `${this.landRev} ${this.riversRev} ${this.sea}`; if (key !== this.dampKey) { this.dampKey = key; this.damp = dampness(this.terrain.elevation, this.sea, this.now?.fresh); } return this.damp; }
   /** Em cada instante cresce o verde de uma parte das casas, e passa às do lado. Onde já há erva fica-lhe pouco lugar. */
   private spreadGreen(v: Verdure): void {
@@ -2468,6 +2470,7 @@ export class World {
       /** Quanto cheira, de 0 a 1, a fruta e a carne que o vento lhe traz. */ nose: this.air ? this.perfume ? { fruit: smelt(whiffAt(this.air.fruit, SCENT, c.x, c.y)), meat: smelt(whiffAt(this.air.meat, SCENT, c.x, c.y)), /** se o cheiro da comida que lhe serve está a subir ou a descer, de −1 a 1 */ rising: rising(foodSmell(whiffAt(this.air.fruit, SCENT, c.x, c.y), whiffAt(this.air.meat, SCENT, c.x, c.y), c.genome[G.diet]!), c.aroma) } : { fruit: sniffed(this.air.fruit[airAt(c.x, c.y)]!), meat: sniffed(this.air.meat[airAt(c.x, c.y)]!) } : null,
       /** Quantas sementes leva na barriga. */ seeds: this.seeds ? this.seeds.filter((s) => s.by === c.id).length : null,
       /** Patas, a parte do que comeu na vida que veio das árvores, se está na água, se anda a rapar algas, e a parte do passo que lhe fica em terra e na água por causa delas. */
+      /** De que fonte descende, ou nada se veio de fora; só onde as há. */ well: this.springs ? c.well ? this.springs.wells[c.well - 1]!.name : '' : null,
       sea: this.brine ? { legs: c.genome[G.legs]!, share: c.basket[1] > 0 ? c.basket[0] / c.basket[1] : null, wet: this.bathing(c), eating: c.scraped >= 0 && this.tick - c.scraped < 3, pace: [treads(c.legs, false), treads(c.legs, true)] } : null,
       /** Quanto do comprimento de adulto já tem, de 0 a 1, e quanto já recebeu do que precisa para lá chegar. */ childhood: this.childhood ? { length: c.stage / GROWN, fed: Math.min(1, bodyOf(c.genome[G.size]!, c.grown!) / whole(c.genome[G.size]!)) } : null,
       buoy: this.buoy && this.weight && c.size > 0.5 ? this.afloat(c) : null,

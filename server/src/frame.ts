@@ -1,4 +1,4 @@
-import { BANANA, H, SIZE, TILE, W } from './engine/config.ts';
+import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
@@ -12,7 +12,8 @@ import { darkShare } from './engine/night.ts';
 import { LOW, TOP } from './engine/depths.ts';
 import { felt } from './engine/marks.ts';
 import { COOLS } from './engine/volcano.ts';
-import { World } from './engine/world.ts';
+import { World, type Creature } from './engine/world.ts';
+import { shares } from './engine/springs.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
 export function courses(w: World): number[] {
@@ -31,7 +32,7 @@ export class Ground {
   private at = new Uint32Array(0);
   constructor(w: World) { this.look(w); }
   look(w: World): this {
-    const { terrain: t, waters, now } = w, e = Uint8Array.from(t.elevation, (v, i) => (now?.fresh[i] === 2 ? waters!.level[i]! + 0.01 : v) * 255), f = Uint8Array.from(t.fertility, (v) => v * 255);
+    const { terrain: t, waters, now } = w, e = Uint8Array.from(t.elevation, (v, i) => (now?.fresh[i] === 2 ? waters!.level[i]! + 0.01 : v) * 255), f = w.verdure ? clad(w, this.fertility) : Uint8Array.from(t.fertility, (v) => v * 255);
     if (!this.at.length) this.at = new Uint32Array(e.length); else { this.rev++; for (let i = 0; i < e.length; i++) if (e[i] !== this.elevation[i] || f[i] !== this.fertility[i]) this.at[i] = this.rev; }
     this.elevation = e; this.fertility = f; return this;
   }
@@ -39,14 +40,28 @@ export class Ground {
   since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.elevation[i]!, this.fertility[i]!); }); return out; }
   pack(): { elevation: string; fertility: string } { return { elevation: b64(this.elevation), fertility: b64(this.fertility) }; }
 }
-/** A erva tal como a página a desenha: de cada casa, a altura e o que lhe falta para estar cheia, de 0 a 7. Só muda quando a diferença é clara, para não piscar, e lembra-se de quando mudou, como `Ground`. No mar baixo são algas, onde a vida começa lá: somam 64, e só têm altura. Lido em web/src/grass.ts. */
+/** Onde a terra começou nua, o byte da fertilidade leva duas coisas: nos cinco bits de cima o que a terra renderia com o solo todo, e nos três de baixo quanto do chão está coberto, de 0 a 7. Só muda quando a diferença é clara. Lido em web/src/springs.ts. */
+export function clad(w: World, old: Uint8Array): Uint8Array<ArrayBuffer> {
+  const { film, soil } = w.verdure!, rich = w.bounty; return Uint8Array.from(rich, (v, i) => { const now = Math.min(1, film[i]! * 0.55 + soil[i]! * 0.9) * 7, was = old.length ? old[i]! & 7 : -9; return Math.round(v * 31) << 3 | (Math.abs(now - was) < 0.8 ? was : Math.round(now)); });
+}
+
+/** As fontes: o meio de cada uma. Os nomes vão à parte. Lido em web/src/springs.ts. */
+export const encodeSprings = (w: World): { x: number; y: number; name: string }[] => (w.springs?.wells ?? []).map((s) => ({ x: (s.at % TW + 0.5) * TILE, y: (Math.floor(s.at / TW) + 0.5) * TILE, name: s.name }));
+/** De que fonte descende cada bicho, dois números por bicho: qual é, e a fonte, a contar de 1, ou 0 se veio de fora. Nos fotogramas já não há lugar. */
+export const encodeLines = (w: World): number[] => w.springs ? w.creatures.flatMap((c: Creature) => [c.id, c.well]) : [];
+/** Para o painel Números: a parte de cada linha, do mar com algas e da terra com verde, em centésimos. */
+export function lineStats(w: World): Record<string, number | null> {
+  const out: Record<string, number | null> = {}, part = (v: Float32Array, on: readonly number[]) => { let n = 0; for (const i of on) if (v[i]! > 0) n++; return on.length ? Math.round(n / on.length * 100) : 0; };
+  if (w.springs) { shares(w.springs, w.creatures).forEach((v, k) => { out[`linha${k + 1}`] = w.creatures.length ? v : null; }); out.algas = part(w.brine!.algae, w.terrain.shallow); } if (w.verdure) out.verde = part(w.verdure.film, w.terrain.land); return out;
+}
+/** A erva tal como a página a desenha: de cada casa, a altura e o que lhe falta para estar cheia, de 0 a 7. Só muda quando a diferença é clara, para não piscar, e lembra-se de quando mudou, como `Ground`. No mar baixo são algas, onde a vida começa lá: somam 64, e só têm altura. O verde rasteiro de uma terra que começou nua soma 128, onde a erva ainda não o tapa. Lido em web/src/grass.ts. */
 export class Lawn {
   rev = 0; private v = new Uint8Array(0); private at = new Uint32Array(0);
   constructor(w: World) { this.look(w); }
   look(w: World): this {
-    if (!w.grass && !w.brine) return this; const sea = w.brine && w.shoalNow(), algae = w.brine?.algae, cap = w.grass ? w.lawnCaps() : new Float32Array(w.terrain.elevation.length), lawn = w.grass?.lawn ?? cap, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
+    if (!w.grass && !w.brine) return this; const sea = w.brine && w.shoalNow(), algae = w.brine?.algae, cap = w.grass ? w.lawnCaps() : new Float32Array(w.terrain.elevation.length), lawn = w.grass?.lawn ?? cap, film = w.verdure?.film, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
     this.rev++; const step = (old: number, now: number) => !first && Math.abs(now - old) < 0.7 ? old : Math.round(now);
-    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : film?.[i] && !(lawn[i]! > 0.1) ? 128 | step(old >> 3 & 7, film[i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
     return this;
   }
   /** O que mudou depois desta volta, dois números por casa: qual é, e a altura e a falta juntas. */
@@ -73,7 +88,7 @@ export function leafStats(w: World): { altura: number | null; pescoco: number | 
   const mean = (v: number[]) => w.leaves && v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) : null; return { altura: mean(w.trees.map((t) => t.tall ?? 0)), pescoco: mean(w.creatures.map((c) => c.genome[G.neck]!)) };
 }
 /** A ilha no dia em que nasceu, para o mapa antigo. */
-export function birthMap(w: World): { elevation: string; fertility: string; rios: number[] } { const b = new World(w.seed, false); b.rain = w.rain; b.irrigate(); return { ...new Ground(b).pack(), rios: courses(b) }; }
+export function birthMap(w: World): { elevation: string; fertility: string; rios: number[] } { const b = new World(w.seed, false); b.rain = w.rain; b.irrigate(); if (w.verdure) { b.spring(); b.well(); b.strip(); b.events.length = 0; } return { ...new Ground(b).pack(), rios: courses(b) }; }
 
 /** Um dia do filme: tick, número de bichos e 4 bytes por bicho (x, y, cor, tamanho). Lido em web/src/film.ts. */
 export function encodeFilm(w: World): Buffer {

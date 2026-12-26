@@ -26,7 +26,7 @@ import { gazette } from './gazette.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
-import { birthMap, courses, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, nightStats, oldBeds, swarmStats } from './frame.ts';
+import { birthMap, courses, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeLines, encodeSprings, lineStats, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, nightStats, oldBeds, swarmStats } from './frame.ts';
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
@@ -200,7 +200,7 @@ function join_(ws: WebSocket): void {
 }
 const hello = () => ({
     t: 'ola', ilha: islands.current, grain: GRAIN, isles: world.isles, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, breath: world.breath, wings: world.wings, taste: !!world.taste, armour: world.armour, attacks: world.attacks, minds: world.minds, insects: !!world.insects, rivers: world.rivers, encounters: !!world.encounters, courtship: !!world.courtship, company: !!world.company, nights: !!world.nights, deep: !!world.depths, buoy: !!world.buoy, seeds: !!world.seeds, wind: !!world.air, leaves: !!world.leaves, burrows: !!world.burrows, marks: !!world.marks, cleaning: !!world.cleaning, larder: !!world.larder, climate: !!world.climate, eras: world.climate?.eras ?? null, rain: !!world.rain, flora: world.flora, tipos: world.flora && world.floraVersion === 2, sea: world.tide && world.sea, tide: world.tide && { top: world.tide.top, period: world.tide.period, split: world.tide.split }, inputs: [...INPUTS.map((n) => world.breath && n === 'bicho: brilho' ? 'cansaço' : n === 'acaso' && world.insects ? world.taste ? 'opinião' : 'enxame: opinião' : world.taste && n === 'acaso' ? 'planta: opinião' : world.rivers && n.startsWith('água ') ? n.replace('água', 'mar') : n), ...EXTRA.filter((e) => e.on(world)).map((e) => e.name)], outputs: OUTPUTS,
-    geography: !!world.geo, born: birth, volcano: encodeVolcano(world), origin: world.origin && (world.brine ? SWIMMER : FIRST), brine: !!world.brine, bare: !!world.brine?.bare, flesh: world.flesh, quality: world.quality, stomach: world.stomach, warmth: world.warmth, perfume: world.perfume, seabirds: !!world.seabirds, childhood: world.childhood, salty: world.salty, grass: !!world.grass, prado: world.grass || world.brine ? lawn.look(world).pack() : null, ...ground.look(world).pack(),
+    geography: !!world.geo, born: birth, volcano: encodeVolcano(world), origin: world.origin && (world.brine ? SWIMMER : FIRST), brine: !!world.brine, springs: encodeSprings(world), naked: !!world.verdure, bare: !!world.brine?.bare, flesh: world.flesh, quality: world.quality, stomach: world.stomach, warmth: world.warmth, perfume: world.perfume, seabirds: !!world.seabirds, childhood: world.childhood, salty: world.salty, grass: !!world.grass, prado: world.grass || world.brine ? lawn.look(world).pack() : null, ...ground.look(world).pack(),
   });
 // ---------- duelos ----------
 interface Side { id: number; name: string }
@@ -313,7 +313,7 @@ const timer = setInterval(() => {
     store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null), juntos: sharedPart(world.company), fundo: world.depths?.last ? Math.round((partOf(world.depths.last) ?? 0) * 100) : null, tocas: world.burrows?.last ? Math.round((shareIn(world.burrows.last.slept) ?? 0) * 100) : null, territorios: world.singleScent(), novos: world.settlers()?.here ?? null, nativos: world.settlers()?.born ?? null, ...cleaningStats(world.cleaning), ...larderStats(world.larder), perfume: world.perfume && world.trees.length ? Math.round(world.trees.reduce((s, t) => s + t.genes![F.perfume]!, 0) / world.trees.length * 100) : null, modos: waysOfLife(world.creatures), lugares: store.livedLast(), ...grassStats(world), ...nightStats(world), ...leafStats(world),
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null), juntos: sharedPart(world.company), fundo: world.depths?.last ? Math.round((partOf(world.depths.last) ?? 0) * 100) : null, tocas: world.burrows?.last ? Math.round((shareIn(world.burrows.last.slept) ?? 0) * 100) : null, territorios: world.singleScent(), novos: world.settlers()?.here ?? null, nativos: world.settlers()?.born ?? null, ...cleaningStats(world.cleaning), ...larderStats(world.larder), perfume: world.perfume && world.trees.length ? Math.round(world.trees.reduce((s, t) => s + t.genes![F.perfume]!, 0) / world.trees.length * 100) : null, modos: waysOfLife(world.creatures), lugares: store.livedLast(), ...lineStats(world), ...grassStats(world), ...nightStats(world), ...leafStats(world),
     });
   }
   loops++;
@@ -333,16 +333,18 @@ const timer = setInterval(() => {
     const mounds = world.larder && loops % 12 === 0 ? JSON.stringify({ t: 'montes', v: encodeMounds(world) }) : null;
     // A temperatura de cada corpo muda devagar, e nos fotogramas já não há lugar para ela.
     const heat = world.warmth && loops % 6 === 0 ? JSON.stringify({ t: 'calores', v: encodeHeat(world) }) : null;
+    // De que fonte descende cada um não muda, mas há sempre quem acabe de nascer.
+    const lines = world.springs && loops % 6 === 0 ? JSON.stringify({ t: 'linhas', v: encodeLines(world) }) : null;
     // O cheiro muda ainda mais devagar: um mapa inteiro de dois em dois segundos.
     const marks = world.marks && loops % 48 === 0 ? JSON.stringify({ t: 'cheiros', v: encodeMarks(world) }) : null;
     // O vulcão só fala quando há mudança: a dormir, uma vez por estação.
     const fire = world.volcano && loops % 6 === 0 ? JSON.stringify({ t: 'vulcao', v: encodeVolcano(world) }) : null;
     // Chegou mais uma dificuldade: a página tem de a conhecer.
     if (waiting !== (world.dawn?.next.length ?? 0)) { waiting = world.dawn?.next.length ?? 0; broadcast(hello()); }
-    if (world.geo && landRev !== world.landRev) { landRev = world.landRev; ground.look(world); }
+    if (world.geo && landRev !== world.landRev || world.verdure && loops % 48 === 0) { landRev = world.landRev; ground.look(world); }
     for (const c of clients) {
       if (!ready(c)) continue;
-      if (world.geo && c.land !== ground.rev) { const v = ground.since(c.land); c.land = ground.rev; if (v.length) send(c, { t: 'terra', v }); }
+      if ((world.geo || world.verdure) && c.land !== ground.rev) { const v = ground.since(c.land); c.land = ground.rev; if (v.length) send(c, { t: 'terra', v }); }
       if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]), adn: world.flora ? world.trees.flatMap((t) => (t.genes ?? MEAN).map((v) => Math.round(v * 100))) : null, cores: world.taste ? world.trees.map((t) => t.tint ?? 0) : null, altos: world.leaves ? world.trees.map((t) => Math.round(t.tall! * 100)) : null, folhas: world.leaves ? encodeLeaves(world).v : null }); }
       if (world.rivers && c.rivers !== world.riversRev) { c.rivers = world.riversRev; send(c, { t: 'rios', rios: courses(world), leitos: oldBeds(world) }); }
       c.ws.send(frame);
@@ -355,6 +357,7 @@ const timer = setInterval(() => {
       if (holes) c.ws.send(holes);
       if (mounds) c.ws.send(mounds);
       if (heat) c.ws.send(heat);
+      if (lines) c.ws.send(lines);
       if (marks) c.ws.send(marks);
       if (fire && fire !== c.fire) { c.fire = fire; c.ws.send(fire); }
       if (loops % 6 === 0) sendFollowed(c);

@@ -5,6 +5,7 @@ import { bandsOf } from '../lives';
 import { api, state, type Stat } from '../net';
 import { parted } from '../tide';
 import Chart from './Chart.vue';
+import Shares from './Shares.vue';
 const rows = ref<Stat[]>([]), hover = ref<number | null>(null), failed = ref(false);
 let timer = 0;
 const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r; failed.value = false; } catch { failed.value = true; } };
@@ -17,6 +18,8 @@ const one = (key: Key, title: string, note: string, top?: number): Plot => ({ ti
 const plots = computed<Plot[]>(() => {
   const h = state.hello, cold = !!h?.climate, sea = !!h?.tide && h.tide.split !== null, all: Plot[] = [
     one('pop', 'Habitantes', 'Todos os bichos vivos. Uma subida não diz porquê: tanto pode ser mais comida como menos caçadores.'),
+    { title: 'O verde a espalhar-se', top: 100, lines: [...(h?.springs?.length ? [{ key: 'algas', label: 'mar', hint: 'mar baixo com algas' } as const] : []), ...(h?.naked ? [{ key: 'verde', label: 'terra', hint: 'terra com verde' } as const] : [])],
+      note: 'Em cada 100 casas de mar baixo, as que já têm algas, e em cada 100 de terra, as que já têm verde. Conta se lá chegou, e não se há muito.' },
     { title: 'Na ilha nova', lines: [{ key: 'novos', label: 'todos', hint: 'os que lá estão' }, { key: 'nativos', label: 'de lá', hint: 'os que lá nasceram' }],
       note: 'Quantos bichos estão na ilha que o vulcão fez, e quantos deles nasceram lá. Uma linha acima de zero não quer dizer que lá vivam: alguns só lá vão comer e voltam. Uma descida pode ser da lava, do mar que gasta a ilha ou da falta de comida.' },
     { title: 'Quanto os separa viver em lados opostos', top: 100, lines: [...(cold ? [{ key: 'lados', label: 'metades', hint: 'oeste e leste' } as const] : []), ...(sea ? [{ key: 'pedacos', label: 'pedaços', hint: 'as terras que o mar separa' } as const] : [])],
@@ -70,7 +73,7 @@ const last = computed(() => {
   const b = bands.value.at(-1); if (!b) return ''; const year = (t: number) => Math.floor(t / YEAR) + 1, now = cut(rows.value.at(-1)!.tick);
   return now ? `Está partida desde o ano ${year(b[0])}.` : `${bands.value.length > 1 ? 'A última vez foi' : 'Foi'} do ano ${year(b[0])} ao ${year(b[1])}.`;
 });
-const columns = computed(() => plots.value.flatMap((p) => p.lines.map((l) => ({ key: l.key, name: p.lines.length > 1 ? `${p.title}: ${l.label}` : p.title }))));
+const columns = computed(() => (state.hello?.springs ?? []).map((s, i) => ({ key: `linha${i + 1}` as Key, name: `Descendem da ${s.name}` })).concat(plots.value.flatMap((p) => p.lines.map((l) => ({ key: l.key, name: p.lines.length > 1 ? `${p.title}: ${l.label}` : p.title })))));
 </script>
 <template>
   <section aria-label="Números da ilha">
@@ -80,6 +83,7 @@ const columns = computed(() => plots.value.flatMap((p) => p.lines.map((l) => ({ 
       <p class="quiet">{{ hover === null ? 'Agora, ' : '' }}{{ when(at!.tick) }}{{ cut(at!.tick) ? ', com a terra partida' : '' }}</p>
       <p v-if="bands.length" class="band-key"><svg viewBox="0 0 28 20" aria-hidden="true" class="band"><rect x="1" width="26" height="20" /><line x1="1" x2="1" y2="20" /><line x1="27" x2="27" y2="20" /></svg><span>As faixas claras são os anos em que o mar teve a terra partida em duas. {{ last }}</span></p>
       <p v-else-if="state.hello?.tide && state.hello.tide.split !== null" class="quiet">Nestes anos o mar ainda não partiu a terra.</p>
+      <Shares v-if="state.hello?.springs?.length && rows.filter((r) => r.linha1 !== null).length >= 3" :rows="rows" :springs="state.hello.springs" :hover="hover" @hover="hover = $event" />
       <Chart v-for="p in plots" :key="p.title" v-bind="p" :rows="rows" :hover="hover" :bands="bands" @hover="hover = $event" />
       <details><summary>Ver em tabela</summary>
         <div class="scroll"><table><thead><tr><th>Quando</th><th v-if="bands.length">Terra partida</th><th v-for="c in columns" :key="c.key">{{ c.name }}</th></tr></thead>
