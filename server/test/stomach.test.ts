@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ALGA, BANANA, MEAT, RIPE_AT, SEASON } from '../src/engine/config.ts';
 import { EXTRA } from '../src/engine/extra.ts';
-import { decodeGenome, encodeGenome, G, randomGenome } from '../src/engine/genome.ts';
+import { decodeGenome, encodeGenome, G, MOST, randomGenome } from '../src/engine/genome.ts';
 import { bodyOf } from '../src/engine/flesh.ts';
 import { GREENS, PROTEIN, SUGAR } from '../src/engine/quality.ts';
 import { Rng } from '../src/engine/rng.ts';
@@ -51,7 +51,7 @@ test('a matéria para crias chega com a digestão, e não à boca', () => {
   const { w, c, in_ } = alone(); w.nourish(); w.addFood(MEAT, c.x, c.y, 20); in_.eat(c, 0, false); assert.equal(c.stuff, 0); in_.digest(c); assert.ok(c.stuff > 0);
 });
 test('sente-se quão cheia está a barriga, e só onde ela existe', () => {
-  assert.ok(EXTRA.length <= 31); const { w, c } = alone(), feel = EXTRA.find((e) => e.name === 'barriga: cheia')!; assert.equal(feel.feel(w, c, null), 0); c.belly.room[0] = c.holds; assert.equal(feel.feel(w, c, null), 1); assert.equal(feel.on(new World(3, false)), false);
+  assert.ok(EXTRA.length <= MOST); const { w, c } = alone(), feel = EXTRA.find((e) => e.name === 'barriga: cheia')!; assert.equal(feel.feel(w, c, null), 0); c.belly.room[0] = c.holds; assert.equal(feel.feel(w, c, null), 1); assert.equal(feel.on(new World(3, false)), false);
 });
 test('o gene começa a zero em todos e não se escreve enquanto lá estiver', () => {
   const g = randomGenome(new Rng(2)); assert.equal(g[G.gut], 0); const short = encodeGenome(g).length; g[G.gut] = 0.25; assert.ok(encodeGenome(g).length > short); assert.deepEqual(decodeGenome(encodeGenome(g)), g);

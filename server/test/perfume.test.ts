@@ -4,7 +4,7 @@ import { reek } from '../src/engine/breeze.ts';
 import { BANANA, MEAT, RIPE_AT, SEASON } from '../src/engine/config.ts';
 import { EXTRA } from '../src/engine/extra.ts';
 import { F, genesOf, PERFUME_COST, yieldOf } from '../src/engine/flora.ts';
-import { G, randomGenome } from '../src/engine/genome.ts';
+import { G, MOST, randomGenome } from '../src/engine/genome.ts';
 import { calm, carry, cols, FAINTEST, rising, SCENT, smelt, spot, strength, STRONGEST, whiffAt } from '../src/engine/perfume.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World } from '../src/engine/world.ts';
@@ -39,7 +39,7 @@ test('a fruta perfumada cheira mais, e a carne cheira como sempre', () => {
   assert.ok(Math.abs(smell(0) - reek(BANANA, 1)) < 1e-6); assert.ok(Math.abs(smell(1) / smell(0) - STRONGEST) < 1e-4); assert.equal(smell(1, MEAT), smell(0, MEAT));
 });
 test('sente-se se o cheiro sobe ou desce, e à sorte quem tem o nariz trocado', () => {
-  assert.equal(EXTRA.at(-1)!.name, 'cheiro da comida: sobe ou desce'); assert.ok(EXTRA.length <= 31); assert.equal(EXTRA.at(-1)!.on(new World(3, false)), false);
+  assert.equal(EXTRA[30]!.name, 'cheiro da comida: sobe ou desce'); assert.ok(EXTRA.length <= MOST); assert.equal(EXTRA[30]!.on(new World(3, false)), false);
   assert.equal(rising(1, -1), 0); assert.equal(rising(FAINTEST / 2, 0), 0); assert.equal(rising(1, 1), 0); assert.ok(rising(1.1, 1) > 0 && rising(1.1, 1) < 1); assert.equal(rising(2, 1), 1); assert.equal(rising(1, 2), -1);
   const feel = (mazed: boolean) => { const w = island(5, mazed), g = randomGenome(new Rng(1)); g[G.diet] = 0; const c = w.spawn(g, 1000, 700, null, 50); w.air!.fruit.fill(1); c.aroma = 0.5; return Array.from({ length: 60 }, () => { w.tick++; w['scentOnWind'](c, w.air!); return [w.whiffed[1], w.waftage[1]] as const; }); };
   assert.ok(feel(false).every(([up]) => up === 1)); const ups = feel(true).filter(([up]) => up > 0).length; assert.ok(ups > 15 && ups < 45, `${ups}`);

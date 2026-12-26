@@ -11,6 +11,7 @@ import type { Creature, World } from './world.ts';
  *
  * Para acrescentar um basta uma linha no fim da lista. `on` diz em que ilhas existe e `feel` o que se sente, à volta de −1 a 1; `o` é o bicho
  * mais próximo que se vê, ou null. Quem liga a regra em world.ts chama `wake` a seguir. A ordem faz parte do formato guardado: nunca se muda nem se tira nenhum.
+ * Cabem 53 (`MOST`, em genome.ts). Os primeiros 31 escrevem-se como sempre se escreveram.
  */
 export interface Extra { name: string; on: (w: World) => boolean; feel: (w: World, c: Creature, o: Creature | null) => number; /** se fala do vizinho */ other?: true }
 /** De que lado há mais erva, a dois passos daqui. O seno e o cosseno só se fazem uma vez: isto corre para todos, a toda a hora. */
@@ -64,4 +65,8 @@ export const EXTRA: readonly Extra[] = [
   { name: 'o meu calor', on: (w) => w.warmth, feel: (_, c) => Math.max(-1, Math.min(1, c.temp / 2)) },
   // Se o cheiro da comida que lhe serve está a subir ou a descer desde os últimos pensamentos. Não diz para que lado é.
   { name: 'cheiro da comida: sobe ou desce', on: (w) => w.perfume, feel: (w) => w.whiffed[1] },
+  // Quanto barulho dos outros há, e de onde vem. Não diz de quem é. Com muito barulho próprio ouve-se pouco.
+  { name: 'barulho: quanto', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[0] },
+  { name: 'barulho: lado', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[1] },
+  { name: 'barulho: frente', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[2] },
 ];

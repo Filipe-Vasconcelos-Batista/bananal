@@ -32,14 +32,14 @@ test('nunca se confunde um cérebro de sempre com um que cresce, tenha os sentid
 });
 for (const [name, big] of kinds) test(`sentidos a mais, num cérebro ${name}: entram sem mudar o que se pensa, e tudo o resto os leva`, () => {
   const rng = new Rng(5), plain = randomGenome(rng, big), quiet = fit(plain, ALL), a = fit(plain, ALL, rng), b = fit(randomGenome(rng, big), ALL, rng), n = neuronsOf(plain);
-  assert.equal(extrasOf(quiet), ALL); assert.equal(grows(quiet), big); assert.equal(neuronsOf(a), n); assert.equal(a.length, plain.length + n * EXTRA.length + 1); same(plain, quiet); assert.deepEqual(fit(a, 0), plain); assert.equal(fit(a, ALL), a);
+  assert.equal(extrasOf(quiet), ALL); assert.equal(grows(quiet), big); assert.equal(neuronsOf(a), n); assert.equal(a.length, plain.length + n * EXTRA.length + 2); same(plain, quiet); assert.deepEqual(fit(a, 0), plain); assert.equal(fit(a, ALL), a);
   // Tirar um sentido tira só esse.
   const inp = senses(a, rng), less = fit(a, ALL - 1), short = blankInputs(less); short.set(inp.subarray(0, NI)); short.set(inp.subarray(NI + 1), NI); inp[NI] = 0; acts(a, inp).forEach((v, k) => near(v, acts(less, short)[k]!));
   assert.ok(acts(a, senses(a, new Rng(1))).some((v, k) => Math.abs(v - acts(plain, senses(a, new Rng(1)))[k]!) > 0.01));
   // Escrever e ler, e recusar o que não se conhece.
   assert.deepEqual(decodeGenome(encodeGenome(a)), a); assert.deepEqual(foreignGenome(encodeGenome(a)), a);
   const spoil = (f: (v: Genome) => void) => { const v = a.slice(); f(v); return encodeGenome(v); }, last = a.length - 1;
-  for (const bad of [spoil((v) => { v[last]! *= 2; }), spoil((v) => { v[last] = less.at(-1)!; }), spoil((v) => { v[last] = NaN; }), spoil((v) => { v[last - 1] = 5; })]) assert.equal(foreignGenome(bad), null);
+  for (const bad of [spoil((v) => { v[last]! *= 2; }), spoil((v) => { v[last - 1] = less.at(-2)!; }), spoil((v) => { v[last] = NaN; }), spoil((v) => { v[last - 1] = 5; }), spoil((v) => { v[last - 2] = 5; })]) assert.equal(foreignGenome(bad), null);
   // Cruzar: cada neurónio traz os seus sentidos, de um pai só.
   const at = (g: Genome, h: number) => big ? HEAD + h * (UNIT + EXTRA.length) + UNIT : GENOME_LEN + h * EXTRA.length, first = (h: number) => big ? HEAD + h * (UNIT + EXTRA.length) + 2 : NG + h * NI; let mine = 0;
   for (let k = 0; k < 200; k++) { const c = crossover(a, b, rng); assert.equal(c.length, a.length); assert.equal(extrasOf(c), ALL); for (let h = 0; h < n; h++) { const o = big ? c[first(h) - 2]! - 1 : h, from = c[first(h)] === a[first(o)] ? a : b; if (from === a) mine++; assert.deepEqual(c.slice(at(c, h), at(c, h) + EXTRA.length), from.slice(at(from, o), at(from, o) + EXTRA.length)); } }
@@ -98,7 +98,7 @@ test('no verão os rios levam menos, os lagos ficam, e com a chuva o sul seca pr
   const south = (r: number) => { const v = new World(6); v.rain = r; v.irrigate(); let n = 0; v.now!.fresh.forEach((f, i) => { if (f === 1 && Math.floor(i / TW) > 40) n++; }); return n; }; assert.ok(south(RAIN) < south(0));
   assert.match(narrate({ tick: 0, type: 'rios secos', data: { parte: 62 } })!.text, /62%/); assert.match(narrate({ tick: YEAR, type: 'ano', data: { ano: 1, total: 5, nasceram: 3, fome: 1, velhice: 0, predacao: 0, sede: 4, espontaneos: 0, dominante: null, dominantes: 0, especies: 1, arvores: 50 } })!.text, /De sede morreram 4/);
 });
-for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.tropics(); w.rain = RAIN; w.warm(); w.scented(); w.blend(); w.swash(); w.tuck(); w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.minds = w.mindsMutate = true; w.deceive(); }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
+for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.tropics(); w.rain = RAIN; w.warm(); w.scented(); w.hark(); w.blend(); w.swash(); w.tuck(); w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.minds = w.mindsMutate = true; w.deceive(); }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
   const other = name !== 'sozinha', first = new World(11, true, other ? 2 : false, other); more(first); const a = run(wet(first), 5 * SEASON + DAY), b = World.load(JSON.parse(print(a))); assert.ok(b.rivers && b.flaskMutates); assert.equal(b.extras, other ? a.extras : WET); assert.equal(b.extras & WET, WET); assert.ok(a.creatures.length > 20);
   assert.deepEqual(b.now, a.now); assert.ok(a.creatures.some((c) => c.water < 1)); const told: string[][] = [[], []];
   for (let i = 0; i < SEASON + 2 * DAY; i++) { a.step(); b.step(); [a, b].forEach((w, k) => { for (const e of w.events) told[k]!.push(JSON.stringify(e)); w.events.length = 0; }); if (i % 50 === 0) { for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); encodeFrame(b); courses(b); skill(b.creatures); } }

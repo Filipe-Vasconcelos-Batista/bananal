@@ -48,6 +48,7 @@ const RULES: [string, [string, string][]][] = [
     ['sono', 'É preciso dormir: quem está acordado cansa-se, e quem dorme não vê quem chega'],
     ['disfarce', 'Quem está quieto e tem a cor do chão vê-se mal, e quem se mostra parece maior'],
     ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
+    ['barulho', 'Barulho: quem se mexe ouve-se, também no mato e às escuras'],
     ['emboscada', 'Emboscadas: quem está escondido numa toca pode morder quem passa (com tocas)'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
     ['limpeza', 'Carraças, e quem as tira aos outros'],
