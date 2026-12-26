@@ -69,6 +69,8 @@ function drawTeeth(g: CanvasRenderingContext2D, teeth: number, r: number, long: 
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(root, s * (at + thick)); g.quadraticCurveTo(tip, s * (at + thick * 0.9), tip, s * (at - r * (open ? 0.08 : 0.24))); g.quadraticCurveTo(tip - r * 0.22, s * (at - thick * 0.6), root, s * (at - thick)); g.closePath(); g.fill(); g.stroke(); }
   g.restore();
 }
+/** Gene do mergulho a partir do qual se veem as barbatanas. */
+const FINNED = 0.06;
 /** Parte de um ataque ou de uma resistência a partir da qual se vê. */
 const SEEN = 0.08;
 /** Quem aperta tem a cauda comprida, em laço, com anéis. Desenha-se antes do corpo. */
@@ -102,6 +104,12 @@ function drawGuards(g: CanvasRenderingContext2D, [skin, slip, antidote]: readonl
   if (slip! > SEEN) { g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; for (const [y, a, b, k] of [[-0.45, -0.7, 0.05, 1], [-0.14, -0.62, -0.3, 0.7]] as const) { g.lineWidth = r * (0.08 + 0.16 * slip!) * k; g.beginPath(); g.moveTo(r * a, r * y * 0.8); g.quadraticCurveTo(r * (a + b) / 2, r * (y - 0.14), r * b, r * y); g.stroke(); } }
   g.restore();
 }
+/** Barbatanas de quem mergulha, uma de cada lado, viradas para trás e tão compridas como o gene. Desenham-se antes do corpo. */
+function drawFins(g: CanvasRenderingContext2D, dive: number, r: number, wide: number, light: string): void {
+  const n = r * (0.55 + 1.15 * dive), y = r * wide * 0.72; g.save(); g.lineJoin = 'round'; g.fillStyle = light;
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(r * 0.42, s * y); g.quadraticCurveTo(r * 0.3, s * (y + n * 0.75), -n * 0.75, s * (y + n)); g.quadraticCurveTo(-n * 0.3, s * (y + n * 0.35), -r * 0.28, s * y); g.closePath(); g.fill(); g.stroke(); }
+  g.restore();
+}
 /** Sombra no chão de quem está no ar, afastada do corpo tanto quanto ele está alto. */
 export function drawShadow(g: CanvasRenderingContext2D, x: number, y: number, a: number, r: number, wing: number): void {
   g.save(); g.translate(x + r * 0.9, y + r * 1.5); g.rotate(a); g.fillStyle = 'rgba(16,33,63,.28)';
@@ -119,6 +127,7 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   g.lineWidth = Math.max(0.8, r * 0.13); g.strokeStyle = '#10213f'; g.fillStyle = dark;
   const wing = c.wings ?? 0, lid = tint ?? bodyColor(c.hue, 78);
   if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple); g.fillStyle = dark; }
+  if ((c.dive ?? 0) > FINNED) { drawFins(g, c.dive!, r, wide, lid); g.fillStyle = dark; }
   const shell = c.shell ?? 0, teeth = c.teeth ?? 0;
   if (shell > CLAD) { drawSpikes(g, shell, r, long, wide, lid); g.fillStyle = dark; }
   const kit = c.kit && parts(c.kit), bites = c.diet > 0.4;

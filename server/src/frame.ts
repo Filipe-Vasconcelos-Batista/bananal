@@ -7,6 +7,7 @@ import { BUG, familyOf, LEAST } from './engine/insects.ts';
 import { SPRING } from './engine/rivers.ts';
 import { seasonOf } from './engine/geography.ts';
 import { shareOf } from './engine/grass.ts';
+import { LOW, TOP } from './engine/depths.ts';
 import { World } from './engine/world.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
@@ -74,8 +75,8 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 32;
-/** Fotograma binário: cabeçalho de 12 bytes, 32 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
+export const BODY = 33;
+/** Fotograma binário: cabeçalho de 12 bytes, 33 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
@@ -90,6 +91,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + 24] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
     b[o + 25] = w.armour ? byte(g[G.shell]! * 255) : 0; b[o + 26] = w.armour ? byte(g[G.teeth]! * 255) : 0;
     KIT.forEach((k, i) => { b[o + 27 + i] = w.attacks ? byte(g[k]! * 255) : 0; });
+    b[o + 32] = w.depths ? byte(g[G.dive]! * 127) | (c.under ? 128 : 0) : 0;
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {
@@ -107,6 +109,10 @@ export function encodeSwarms(w: World): number[] {
   for (const s of w.insects.swarms) if (s.size >= LEAST) out.push(s.id, n(s.x), n(s.y), n(s.size), n(s.honey), n(s.genes[BUG.colour] * 255), n(s.genes[BUG.sting] * 100), n(s.genes[BUG.diet] * 100), s.hit && w.tick - s.hit.tick < 40 && s.genes[BUG.sting] > 0.05 ? s.hit.id : 0);
   return out;
 }
+/** Números por cardume em `encodeShoals`. */
+export const SHOAL = 5;
+/** Os cardumes: número, x, y, e quanto há à superfície e em baixo, em centésimos. Lido em web/src/shoals.ts. */
+export const encodeShoals = (w: World): number[] => (w.depths?.shoals ?? []).flatMap((s) => [s.id, Math.round(s.x), Math.round(s.y), Math.round(s.top / TOP * 100), Math.round(s.low / LOW * 100)]);
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;
 /** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Onde se escolhe o par, à frente destes: 5 teve uma cria com o outro, 6 recusou-o. Lido em web/src/glances.ts. */

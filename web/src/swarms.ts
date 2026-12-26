@@ -50,8 +50,8 @@ export function drawSting(g: CanvasRenderingContext2D, x: number, y: number, r: 
 }
 /** Onde se desenha cada enxame: segue o que o servidor diz, sem saltos. */
 export class Hives {
-  private at = new Map<number, { x: number; y: number; seen: number }>(); private rev: readonly Swarm[] | null = null; private n = 0;
-  place(all: readonly Swarm[], s: Swarm): { x: number; y: number } {
+  private at = new Map<number, { x: number; y: number; seen: number }>(); private rev: unknown = null; private n = 0;
+  place(all: readonly { id: number }[], s: { id: number; x: number; y: number }): { x: number; y: number } {
     if (this.rev !== all) { this.rev = all; this.n++; for (const [id, p] of this.at) if (p.seen < this.n - 1) this.at.delete(id); }
     let p = this.at.get(s.id); if (!p) this.at.set(s.id, p = { x: s.x, y: s.y, seen: 0 });
     p.seen = this.n; p.x += (s.x - p.x) * 0.06; p.y += (s.y - p.y) * 0.06; return p;
