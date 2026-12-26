@@ -34,6 +34,16 @@ O botão **Glossário** abre uma página que explica o que é uma espécie e o q
 
 O botão **Descobertas** abre uma página com as perguntas que já se fizeram aos mundos, em palavras de todos os dias: a resposta (sim, não, ao contrário ou não sei), o que se fez, o número que mais conta e o que isso não mostra. Pode filtrar-se por resposta, e também se abre no telemóvel, pela primeira porta do porteiro. Os textos vivem em [web/src/discoveries.ts](web/src/discoveries.ts), cada um com o nome da secção do [caderno](docs/experiencias.md) de onde vem. Uma experiência nova leva lá uma entrada, e um teste confirma que os algarismos são os do caderno.
 
+### Os mundos lado a lado
+
+O botão **Comparar os mundos**, na página de entrada do porteiro, abre `/lado-a-lado`. Existe por causa da pergunta central do projeto: qual dos mundos continua a inventar coisas que ficam? Contar as espécies que nascem não chega. No Lume nascem hoje tantas por década como dantes, mas desde o ano 130 quase nenhuma dura, e isso não se via em página nenhuma. Aqui, cada mundo tem um gráfico por décadas com as espécies que receberam nome e, dessas, as que duraram 5 anos ou mais. Por baixo vai uma frase feita só com esses números, e uma tabela com os mesmos números, a média de bichos e a média de espécies vivas.
+
+- **Durar conta desde que a espécie recebe nome.** Uma espécie acaba quando morrem todos, ou quando os descendentes mudaram tanto que já têm outro nome.
+- **O fim da série não engana.** Uma espécie com nome há menos de 5 anos ainda não pode ter durado 5. Essas aparecem à parte, por saber, e as frases só usam décadas acabadas em que já se sabe de todas. A década que vai a meio diz que vai a meio.
+- **Uma só régua.** A altura vale o mesmo em todos os gráficos, e os anos contam-se desde o princípio de cada mundo. O mais velho tem quase mil anos e esmagaria os outros: por isso a largura é a idade do segundo mais velho, e a história do mais velho continua em linhas por baixo, como um texto.
+
+As contas são da ilha (`/api/decadas`), que as faz na base de dados sem ler os genomas: menos de 20 milésimos de segundo no mundo com mais espécies. O porteiro junta os mundos em `/api/lado-a-lado`, pergunta no máximo uma vez por minuto, e se um mundo estiver em baixo mostra os outros. A página só existe na primeira porta, e só lê.
+
 ### O filme do mundo
 
 A ligação **Filme do mundo** abre `/filme`, uma página só de ver, pensada primeiro para o telemóvel: a terra, a erva, as árvores e os bichos, de dez em dez anos ou em todas as imagens que há, com um botão para ver e parar e uma barra de anos. Por baixo diz o que mudou de uma imagem para a outra. Esse texto só subtrai números das duas (bichos, espécies com nome, árvores, terra e erva) e nunca diz porquê, porque as imagens não o sabem. Pelo porteiro chega-se lá a partir da ficha de cada mundo.
@@ -42,7 +52,7 @@ O filme não guarda nada de novo à parte. As imagens são as folhas do atlas, q
 
 ### Ver de outros aparelhos da casa
 
-Os mundos só respondem ao computador onde correm. Para os ver num telemóvel há um porteiro (`node src/gate.ts`, em [server/src/gate.ts](server/src/gate.ts)), que fala com eles por dentro. A primeira porta mostra todos os mundos, um resumo de cada um, as descobertas e as histórias. Cada porta seguinte mostra um mundo ao vivo. Quem entra por ali pode ver tudo, seguir um bicho e dar-lhe nome, e mais nada: a velocidade, as bananas, as doenças e as ilhas novas são travadas no porteiro, e não só escondidas na página. `MUNDOS` diz que mundos há (`[{"nome":"…","sobre":"…","url":"http://…:8000"}]`), `PORTA` a primeira porta e `NOMES` os endereços por que se pode entrar. Não tem palavra-passe, por isso é só para uma rede de confiança.
+Os mundos só respondem ao computador onde correm. Para os ver num telemóvel há um porteiro (`node src/gate.ts`, em [server/src/gate.ts](server/src/gate.ts)), que fala com eles por dentro. A primeira porta mostra todos os mundos, um resumo de cada um, a comparação entre eles, as descobertas e as histórias. Cada porta seguinte mostra um mundo ao vivo. Quem entra por ali pode ver tudo, seguir um bicho e dar-lhe nome, e mais nada: a velocidade, as bananas, as doenças e as ilhas novas são travadas no porteiro, e não só escondidas na página. `MUNDOS` diz que mundos há (`[{"nome":"…","sobre":"…","url":"http://…:8000"}]`), `PORTA` a primeira porta e `NOMES` os endereços por que se pode entrar. Não tem palavra-passe, por isso é só para uma rede de confiança.
 
 Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo novo feito na página tem sempre o essencial: um lado frio e outro quente, plantas que se adaptam, rios, sede e vento, sementes que viajam na barriga, o mesmo corpo pequeno para todos no princípio, corpos que se fazem do que se come, crias que nunca saem iguais, corpos grandes que pagam o seu peso e cansaço a correr. Sem isto não há vida que evolua, ou não há mundo que lhe resista. As experiências podem desligar uma de cada vez, porque é assim que se vê para que serve. As outras regras da tabela escolhem-se, e uma ilha fica com as suas para sempre:
 

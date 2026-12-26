@@ -28,6 +28,7 @@ onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmoun
         </template>
         <p v-else class="now">Este mundo não responde agora.</p>
       </article>
+      <div class="beside"><h3>Lado a lado</h3><p>Em qual destes mundos continuam a nascer espécies que ficam? Todos, década a década, na mesma régua.</p><p class="ways"><a class="solid" href="/lado-a-lado">Comparar os mundos</a></p></div>
     </section>
     <section id="descobertas" class="found" aria-labelledby="t-descobertas"><h2 id="t-descobertas">As descobertas</h2><p>{{ DISCOVERIES.length }} perguntas que fiz a estes mundos, e o que respondi a cada uma. Muitas vezes foi «não sei».</p>
       <ul><li v-for="a in ANSWERS" :key="a"><b>{{ found[a] }}</b> {{ a }}</li></ul>
@@ -43,6 +44,7 @@ onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmoun
 main.home { overflow: visible; max-width: 720px; margin: 0 auto; padding: 8px 20px 64px; } main.home :focus-visible { outline-color: var(--ink); } .home h2 { font: 400 1.6rem/1.15 'Bowlby One', sans-serif; margin: 32px 0 10px; }
 .world { padding: 22px 0; border-bottom: 2px solid var(--ink); } .world h3 { font-size: 1.45rem; } .world h4 { font-size: 1rem; } .now { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 10px; font-variant-numeric: tabular-nums; } .now b { flex: 1 1 100%; } .ways { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; } .ways a { margin: 0; padding: 11px 18px; text-decoration: none; }
 .world .note { background: var(--pale); border-radius: 8px; padding: 12px 16px; } .world li { padding: 10px 0; border-top: 1px solid var(--line); } .world time { display: block; font-size: .875rem; color: var(--soft); } .world summary { padding: 8px 0; } .world details { margin-top: 8px; } .world ol { margin-top: 4px; }
+.beside { padding-top: 22px; } .beside h3 { font-size: 1.45rem; }
 .found ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 28px; margin-top: 12px; } @media (min-width: 520px) { .found ul { display: flex; } } .found b { font: 400 1.35rem/1 'Bowlby One', sans-serif; margin-right: 3px; font-variant-numeric: tabular-nums; } .found { padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
 .tale { margin: 0; border-bottom: 1px solid var(--line); } .tale > summary { padding: 14px 0; } .tale > summary span { display: block; font-size: .875rem; color: var(--soft); font-weight: 400; } .home .stories article { padding: 10px 0 24px; border: 0; }
 </style>

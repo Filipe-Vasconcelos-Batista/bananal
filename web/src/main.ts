@@ -7,6 +7,7 @@ import Descobertas from './Descobertas.vue';
 import Filme from './Filme.vue';
 import Gazeta from './Gazeta.vue';
 import Glossario from './Glossario.vue';
+import LadoALado from './LadoALado.vue';
 import Livro from './Livro.vue';
 import './style.css';
-createApp(location.pathname === '/casa' ? Casa : location.pathname === '/livro' ? Livro : location.pathname === '/glossario' ? Glossario : location.pathname === '/gazeta' ? Gazeta : location.pathname === '/descobertas' ? Descobertas : location.pathname === '/filme' ? Filme : App).mount('#app');
+createApp(location.pathname === '/casa' ? Casa : location.pathname === '/livro' ? Livro : location.pathname === '/glossario' ? Glossario : location.pathname === '/gazeta' ? Gazeta : location.pathname === '/descobertas' ? Descobertas : location.pathname === '/lado-a-lado' ? LadoALado : location.pathname === '/filme' ? Filme : App).mount('#app');

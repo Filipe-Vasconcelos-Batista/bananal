@@ -89,3 +89,16 @@ test('o fotograma tem o tamanho anunciado e diz quem está doente', () => {
   w.creatures.forEach((_, i) => assert.equal(f[12 + i * BODY + 15]! & 8, i === 2 ? 8 : 0));
   assert.equal(f.length, 12 + f.readUInt16LE(8) * BODY + f.readUInt16LE(10) * 6);
 });
+test('as décadas dizem quantas espécies nasceram, quantas ficaram, e quais ainda não se podem julgar', () => {
+  const s = new Store(':memory:'); assert.equal(s.decades(), null);
+  const stat = (year: number, pop: number, species: number) => s.stat({ tick: year * YEAR, pop, species, carn: 0, swim: 0, food: 0, trees: 0, gen: 0, skill: 50, muta: null, polpa: null, casca: null, raiz: null, neuronios: null, ...UNMEASURED });
+  let id = 0; const kind = (named: number, died?: number, born = named) => { s.track({ tick: named * YEAR, type: 'espécie', data: { id: ++id, pai: 0, nome: `E ${id}`, nasceu: born * YEAR, genoma: '' } }); if (died !== undefined) s.track({ tick: died * YEAR, type: 'extinção', data: { id, pico: 9 } }); };
+  for (const [y, p, e] of [[1, 100, 2], [9, 201, 3], [10, 50, 4], [33, 10, 1]] as const) stat(y, p, e);
+  kind(0, 5); // cinco anos certos já é durar
+  kind(2, 6.9, 0); // desde que nasceu são quase sete, mas desde que tem nome não chega a cinco
+  kind(9.9, 30); kind(10, 12); kind(28); // com nome há cinco anos certos, e viva
+  kind(28.5); kind(31); kind(31, 32); // cedo demais, mesmo para a que já morreu
+  assert.deepEqual(s.decades(), { agora: 33 * YEAR, decadas: [
+    { de: 0, nomes: 3, duraram: 2, cedo: 0, bichos: 151, especies: 2.5 }, { de: 10, nomes: 1, duraram: 0, cedo: 0, bichos: 50, especies: 4 },
+    { de: 20, nomes: 2, duraram: 1, cedo: 1, bichos: null, especies: null }, { de: 30, nomes: 2, duraram: 0, cedo: 2, bichos: null, especies: null }] });
+});

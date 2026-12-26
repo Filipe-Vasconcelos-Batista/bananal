@@ -8,13 +8,14 @@ import { readFile } from 'node:fs/promises';
 import { createServer, get, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { WebSocket, WebSocketServer } from 'ws';
+import type { Decades } from './store.ts';
 
 export interface Place { nome: string; sobre: string; url: string }
 interface Entry { type: string; date: string; title: string; text: string }
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'";
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
 /** As páginas da primeira porta. São todas o mesmo ficheiro, que escolhe o que mostrar pelo caminho. */
-const PAGES = new Set(['/casa', '/descobertas']);
+const PAGES = new Set(['/casa', '/descobertas', '/lado-a-lado']);
 /** Quantos aparelhos podem ver ao vivo ao mesmo tempo. Cada mundo aceita vinte, e sobram alguns para este computador. */
 const CROWD = 12;
 /** O que se tira da página de um mundo para quem só vê, e o caminho de volta. */
@@ -50,6 +51,12 @@ export function openGate(places: Place[], first: number, names: string[], web: s
       return { ...base, vivo: i ? { quando: i.quando, bichos: i.bichos, especies: i.especies } : null, balanco: note(some.find((e) => e.type === 'ano')), seculo: note(big.find((e) => e.type === 'século')), novas: big.filter((e, i) => !DULL.has(e.type) && big.findIndex((o) => o.type === e.type) === i).slice(0, 6).map(note) };
     } catch { return { ...base, vivo: null, balanco: null, seculo: null, novas: [] }; }
   })));
+  // As décadas mudam devagar, e cada mundo lê as espécies todas para as contar: por mais aparelhos que peçam, pergunta-se uma vez por minuto. Se algum mundo faltou, volta-se a tentar mais cedo.
+  let side = { until: 0, body: Promise.resolve('[]') };
+  const compare = async (): Promise<string> => {
+    const all = await Promise.all(places.map(async (p, k) => ({ nome: p.nome, porta: first + 1 + k, decadas: await ask<Decades | null>(p, 'decadas').catch(() => null) })));
+    side.until = Date.now() + (all.every((w) => w.decadas) ? 60_000 : 10_000); return JSON.stringify(all);
+  };
   const start = (port: number, answer: (req: IncomingMessage, res: ServerResponse, url: URL) => Promise<void>) => createServer(async (req, res) => {
     res.setHeader('x-content-type-options', 'nosniff'); res.setHeader('content-security-policy', CSP); res.setHeader('referrer-policy', 'no-referrer');
     greet(req);
@@ -59,6 +66,7 @@ export function openGate(places: Place[], first: number, names: string[], web: s
   const out = [start(first, async (_req, res, url) => {
     if (url.pathname === '/') { res.writeHead(302, { location: '/casa' }); res.end(); return; }
     if (url.pathname === '/api/casa') { if (Date.now() - last.at > 15_000) last = { at: Date.now(), body: summary() }; const body = await last.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
+    if (url.pathname === '/api/lado-a-lado') { if (Date.now() > side.until) side = { until: Date.now() + 60_000, body: compare() }; const body = await side.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
     const path = PAGES.has(url.pathname) ? '/index.html' : normalize(decodeURIComponent(url.pathname)); let body: Buffer;
     try { if (path.includes('..') || path.includes('\0')) throw new Error(); body = await readFile(join(web, path)); } catch { res.writeHead(404); res.end('não existe'); return; }
     res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream', 'cache-control': path.startsWith('/assets/') ? 'max-age=31536000, immutable' : 'no-cache' }); res.end(body);

@@ -29,6 +29,12 @@ export interface StatRow extends Sides { tick: number; pop: number; species: num
   /** Altura e densidade da copa médias das árvores, em centésimos, e percentagem da luz que apanham que acaba em fruta; vazias onde não a disputam. */ tronco?: number | null; densa?: number | null; emFruta?: number | null }
 
 export const STAT_EVERY = DAY / 2;
+const DECADE = 10 * YEAR;
+/** Quanto tempo uma espécie tem de aguentar, desde que recebe nome, para se dizer que durou. */
+const LASTING = 5 * YEAR;
+/** `de` é a idade do mundo, em anos, quando a década começa. `cedo` são as que têm nome há menos de cinco anos, e ainda não se sabe se duram; estão também em `nomes`. */
+export interface Decade { de: number; nomes: number; duraram: number; cedo: number; bichos: number | null; especies: number | null }
+export interface Decades { agora: number; decadas: Decade[] }
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
 const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados', 'tronco', 'densa', 'emFruta', 'perfume', 'linha1', 'linha2', 'linha3', 'linha4', 'linha5', 'linha6', 'linha7', 'linha8', 'linha9', 'algas', 'verde'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
@@ -246,6 +252,17 @@ export class Store {
   }
   /** Todas as espécies com nome, sem os genomas, que são quase todo o peso da tabela. */
   lineages(): Omit<SpeciesRow, 'genome'>[] { return this.db.prepare('SELECT id, parent, name, born, recognised, died, peak FROM species ORDER BY id').all() as never; }
+  /**
+   * O mundo década a década: quantas espécies receberam nome, quantas dessas duraram, e quantos bichos e espécies havia em média.
+   * As que têm nome há menos de `LASTING` contam à parte: ainda não tiveram tempo de durar. As contas fazem-se todas na base, que assim não lê os genomas.
+   */
+  decades(): Decades | null {
+    const now = (this.db.prepare('SELECT MAX(tick) t FROM stats').get() as { t: number | null }).t; if (now === null) return null;
+    const list: Decade[] = Array.from({ length: Math.ceil(now / DECADE) }, (_, i) => ({ de: i * 10, nomes: 0, duraram: 0, cedo: 0, bichos: null, especies: null }));
+    for (const r of this.db.prepare('SELECT CAST(recognised / ? AS INTEGER) d, COUNT(*) n, SUM(COALESCE(died, ?) - recognised >= ?) k, SUM(recognised > ?) c FROM species GROUP BY 1').all(DECADE, now, LASTING, now - LASTING) as { d: number; n: number; k: number; c: number }[]) if (list[r.d]) Object.assign(list[r.d]!, { nomes: r.n, duraram: r.k, cedo: r.c });
+    for (const r of this.db.prepare('SELECT CAST(tick / ? AS INTEGER) d, AVG(pop) p, AVG(species) e FROM stats WHERE tick < ? GROUP BY 1').all(DECADE, now) as { d: number; p: number; e: number }[]) if (list[r.d]) Object.assign(list[r.d]!, { bichos: Math.round(r.p), especies: Number(r.e.toFixed(1)) });
+    return { agora: now, decadas: list };
+  }
   /** Os genomas das que receberam nome a partir deste instante, com ele incluído. */
   founders(since: number): { id: number; recognised: number; genome: string }[] { return this.db.prepare('SELECT id, recognised, genome FROM species WHERE recognised >= ?').all(since) as never; }
   speciesById(id: number): SpeciesRow | undefined { return this.db.prepare('SELECT * FROM species WHERE id = ?').get(id) as never; }
