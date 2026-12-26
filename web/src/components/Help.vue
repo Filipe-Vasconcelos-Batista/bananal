@@ -32,7 +32,8 @@ const SIGNS = computed<Sign[]>(() => [
   ...(state.hello?.cleaning ? [['Pontos escuros nas costas', 'Está cheio de carraças.', (g) => { body({ hue: 0.12 })(g); drawTicks(g, 1, 12, 2); }, '#86bb58'], ['Estrela à frente da boca', 'Está a comer as carraças de outro.', (g) => { g.save(); g.translate(-8, 0); body({ hue: 0.55 })(g); drawShine(g, 12, 0.5); g.restore(); }, '#86bb58']] as Sign[] : []),
 ]);
 const paint = (el: unknown, i: number) => { const c = el as HTMLCanvasElement | null; if (!c || c.width === 112) return; c.width = 112; c.height = 88; const g = c.getContext('2d')!, s = SIGNS.value[i]!; g.scale(2, 2); g.fillStyle = s[3]; g.fillRect(0, 0, 56, 44); g.translate(28, 22); s[2](g); };
-onMounted(() => box.value!.showModal());
+// O foco vai para o único botão, que está no fundo: sem isto, num ecrã pequeno a ajuda abria já no fim do texto.
+onMounted(() => { box.value!.showModal(); box.value!.scrollTop = 0; });
 </script>
 <template>
   <dialog ref="box" class="help" aria-labelledby="ajuda" @close="emit('close')" @click.self="box!.close()">
