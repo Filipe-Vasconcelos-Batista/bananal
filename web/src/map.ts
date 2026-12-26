@@ -26,6 +26,7 @@ import { BUNCH } from './taste';
 import { Rivers } from './water';
 import { Eruption, extent, rock } from './volcano';
 import { drawWake, Spouts, whale } from './whales';
+import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
 import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -46,7 +47,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' | 'hoard' | 'gut' | 'warm' | 'fur' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' | 'hoard' | 'gut' | 'warm' | 'fur' | 'line' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -145,7 +146,7 @@ export class IslandMap {
   private ground(): HTMLCanvasElement {
     const { sea: first, tide, eras, geography, born } = this.hello, season = this.season;
     if (this.old && born) return this.births[season] ??= finish(this.paintLand(season, SEA, 0, born));
-    if (geography && !eras) return this.mended(season);
+    if ((geography || this.hello.naked) && !tide && !eras) return this.mended(season);
     if ((first === null || !tide) && !eras) return this.lands[season] ??= finish(this.paintLand(season));
     const drift = driftAt(eras, this.film?.tick ?? live.cur?.tick ?? 0), sea = first === null || !tide ? SEA : this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
     return this.coast.at(`${season} ${sea} ${drift} ${soil.rev}`, () => this.paintLand(season, sea, drift), !!this.film);
@@ -168,7 +169,7 @@ export class IslandMap {
   }
   private *paintLand(season: number, sea0 = SEA, drift = 0, from: Relief = this.hello): Painting<HTMLCanvasElement> {
     const { w, h } = this.hello, past = from !== this.hello;
-    const surf = !past && (this.hello.tide || this.hello.geography || !this.fx.surf.length) ? yield* this.fx.traceSurf(sea0 - SEA) : this.fx.surf;
+    const surf = !past && (this.hello.tide || this.hello.geography || this.hello.naked || !this.fx.surf.length) ? yield* this.fx.traceSurf(sea0 - SEA) : this.fx.surf;
     const cv = document.createElement('canvas'); cv.width = w / S; cv.height = h / S;
     const g = cv.getContext('2d')!, img = g.createImageData(cv.width, cv.height), paint = this.painter(season, sea0, drift, from); yield;
     for (let y = 0, o = 0; y < cv.height; y++, yield) for (let x = 0; x < cv.width; x++, o += 4) paint(x, y, img.data, o);
@@ -191,7 +192,7 @@ export class IslandMap {
   }
   /** De que cor é cada ponto do chão. */
   private painter(season: number, sea0: number, drift: number, from: Relief): (x: number, y: number, data: Uint8ClampedArray, o: number) => void {
-    const { tw, th, w, h, tile } = this.hello, e = bytes(from.elevation), f = bytes(from.fertility), up = sea0 - SEA;
+    const { tw, th, w, h, tile } = this.hello, raw = bytes(from.fertility), naked = !!this.hello.naked, e = bytes(from.elevation), f = naked ? raw.map(richOf) : raw, cover = naked ? raw.map(coverOf) : raw, up = sea0 - SEA;
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
     const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE), fire = from === this.hello ? live.volcano : null, wide = fire ? extent(fire, tile) : 0;
     const sample = (a: Uint8Array, x: number, y: number) => {
@@ -203,7 +204,8 @@ export class IslandMap {
       // Manchas lisas, como numa impressão a poucas tintas
       const lush = this.hello.rain ? 1.5 - 1.15 * y * S / h : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
       let c: readonly number[] = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
-      if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, sample(f, x * S, y * S), !band, season === 3);
+      const green = !wet && naked ? sample(cover, x * S, y * S) : 1;
+      if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
       if (this.hello.climate) {
         // De uma ponta à outra em degraus, com as margens a seguir o relevo.
         const k = x * S / w * 2 - 1 + drift + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
@@ -260,6 +262,12 @@ export class IslandMap {
     g.restore();
   }
 
+  /** O nome de cada fonte, por baixo dela. */
+  private wells(g: CanvasRenderingContext2D, all: readonly { x: number; y: number; name: string }[], z: number, d: number): void {
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = `600 ${13 * d}px 'Bricolage Grotesque Variable', sans-serif`; g.lineWidth = 4 * d; g.strokeStyle = '#10213f'; g.fillStyle = '#fff3d6';
+    for (const p of all) { const x = (p.x - this.x) * z + this.canvas.width / 2, y = (p.y - this.y) * z + this.canvas.height / 2 + (18 + 14 * Math.max(0.42, this.zoom)) * d; g.strokeText(p.name, x, y); g.fillText(p.name, x, y); } g.restore();
+  }
+
   /** O nome da ilha que o vulcão fez, por baixo dela. */
   private islet(g: CanvasRenderingContext2D, f: { x: number; y: number; reach: number; name: string }, z: number, d: number): void {
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.font = `400 ${13 * d}px 'Bowlby One', sans-serif`; g.lineWidth = 4 * d; g.strokeStyle = '#10213f'; g.fillStyle = '#fffdf5';
@@ -299,6 +307,8 @@ export class IslandMap {
 
     const fire = live.volcano, sight = { now, zoom: this.zoom, dark: this.night.dark, seen }, burns = !this.film && this.fire.look(fire, now); if (burns) this.fire.ground(g, fire!, sight, hello);
 
+    // As fontes veem-se de longe: ao afastar, não encolhem abaixo de um certo tamanho.
+    if (hello.springs?.length) hello.springs.forEach((p, k) => { if (!seen(p.x, p.y)) return; const big = Math.max(1, 0.42 / this.zoom); g.save(); g.translate(p.x, p.y); g.scale(big, big); drawSpring(g, k, this.still ? 0 : now / 1000); g.restore(); });
     if (hello.deep && !this.film) {
       const t = this.still ? 0 : now / 1000; for (const s of live.shoals) { const p = this.schools.place(live.shoals, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); }
     }
@@ -328,7 +338,7 @@ export class IslandMap {
       if (c.under) g.scale(0.8, 0.8);
       g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
       if (hello.guise && !simple && !this.film && c.glow > 0.3) drawCrest(g, c.r, c.glow, `hsl(${Math.round(c.hue * 360)} 62% 42%)`);
-      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
+      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.seabirds && !this.film && z > 0.8 && c.aloft && live.fishing.has(c.id)) drawCatch(g, c.r, this.still ? 0.25 : (now / 600 + c.id * 0.37) % 1);
@@ -347,7 +357,7 @@ export class IslandMap {
     // De quem está numa toca só se vê o focinho.
     if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
       if (!seen(x, y)) continue; g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
-      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
+      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
     }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
     if (hello.buoy && hello.deep && !this.film && !this.still) { this.spouts.look(cur.critters, now); this.spouts.draw(g, now, (id) => { const c = cur.critters.get(id), p = c && at(c); return p && seen(p.x, p.y) ? { x: p.x, y: p.y, r: c.r } : null; }); }
@@ -384,6 +394,7 @@ export class IslandMap {
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (!this.film && hello.isles?.length) this.names(g, z, d);
+    if (hello.springs?.length && (this.zoom > 0.3 || this.tint === 'line')) this.wells(g, hello.springs, z, d);
     if (!this.film && fire?.name && this.zoom < 1.9) this.islet(g, fire, z, d);
   };
 }

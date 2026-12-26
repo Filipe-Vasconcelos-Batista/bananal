@@ -1,0 +1,44 @@
+import { DAY, SEA, TH, TW, YEAR } from './config.ts';
+
+/**
+ * A terra nua. No princípio não há em terra árvore, erva nem raiz: só rocha e areia. Um verde rasteiro pega nas margens molhadas, ao pé de água que já
+ * tenha algas, e avança casa a casa, mais depressa onde há humidade. É pouca comida, mas é alguma, e chega antes de tudo o resto.
+ *
+ * Onde o verde vive muito tempo faz-se solo, e só no solo pegam a erva, as raízes e as árvores. As primeiras sementes traz-nas o mar, de longe em longe.
+ */
+/** A hipótese, a cada volta, de o verde pegar numa margem com algas ao lado, e de passar de uma casa para a do lado onde está tudo molhado. */
+export const LANDS = 0.00006, WALKS = 0.02;
+/** Anos em que só há vida no mar: até lá o verde não pega em margem nenhuma. */
+export const SEAFIRST = 2;
+/** Quanto tem de haver numa casa para passar às vizinhas, e com quanto começa. */
+export const GROWN = 0.4, SPORE = 0.02;
+/** Quanto cresce por volta, e a energia de uma casa inteira: menos de metade da das algas. */
+export const PACE = 0.03, THIN = 6;
+/** A distância à água, em casas, a que a humidade cai para um terço, e a que resta longe dela. */
+export const REACH = 7, DRIEST = 0.12;
+/** A parte do que falta ao solo que se faz por dia, com o verde cheio. Com o solo por fazer abaixo de `ROCKY` ainda é rocha, e a partir de `ROOTED` já pega uma árvore. */
+export const MAKES = 0.006, ROCKY = 0.12, ROOTED = 0.3;
+/** Sementes que o mar traz, por ilha e por dia, enquanto houver poucas árvores: a maior parte cai onde não pega. */
+export const WASHED = 1.5 * DAY / YEAR;
+/** A que distância do mar elas caem, em casas. */
+export const STRAND = 3;
+
+export interface Verdure { /** o verde e o solo de cada casa, de 0 a 1 */ film: Float32Array; soil: Float32Array; /** o dado é só desta regra */ rng: [number, number, number, number]; /** o que já foi notícia */ told: { green: boolean; tree: boolean; half: boolean } }
+export type SavedVerdure = Omit<Verdure, 'film' | 'soil'> & { film: string; soil: string };
+
+/** A humidade de cada casa de terra: conta a distância à água, doce ou salgada. */
+export function dampness(elevation: Float32Array, sea: number, fresh: Uint8Array | undefined): Float32Array {
+  const far = new Uint8Array(elevation.length).fill(255), line: number[] = [], out = new Float32Array(elevation.length); for (let i = 0; i < far.length; i++) if (elevation[i]! <= sea || fresh?.[i]) { far[i] = 0; line.push(i); }
+  for (let n = 0; n < line.length; n++) {
+    const i = line[n]!, x = i % TW, d = far[i]! + 1; if (d > 60) break;
+    for (const j of [x > 0 ? i - 1 : -1, x < TW - 1 ? i + 1 : -1, i - TW, i + TW]) if (j >= 0 && j < far.length && far[j]! > d) { far[j] = d; line.push(j); }
+  }
+  for (let i = 0; i < out.length; i++) if (far[i]) out[i] = DRIEST + (1 - DRIEST) * Math.exp(-(far[i]! - 1) / REACH);
+  return out;
+}
+/** O que o solo deixa render à terra: nada enquanto é rocha. */
+export const yielding = (soil: number): number => soil < ROCKY ? 0 : soil;
+/** Se há mar a menos de `STRAND` casas. */
+export function byTheSea(elevation: Float32Array, i: number, sea = SEA): boolean {
+  const x = i % TW, y = Math.floor(i / TW); for (let b = Math.max(0, y - STRAND); b <= Math.min(TH - 1, y + STRAND); b++) for (let a = Math.max(0, x - STRAND); a <= Math.min(TW - 1, x + STRAND); a++) if (elevation[b * TW + a]! <= sea) return true; return false;
+}
