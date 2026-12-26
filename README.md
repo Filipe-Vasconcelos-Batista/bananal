@@ -54,6 +54,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | **Os outros** | Memória das cores de quem os mordeu |
 | | Escolher com quem têm crias |
 | | Notar quem caça, e quem ajuda come primeiro |
+| | Um cheiro que cada um deixa na terra, e que os outros sentem |
 
 A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios e a sede. Só uma ilha vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
