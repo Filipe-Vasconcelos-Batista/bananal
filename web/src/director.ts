@@ -6,14 +6,15 @@ import { mainOf } from './attacks.ts';
 import type { Bicho, Critter, Entry, Frame, Status } from './net';
 import { FAMILIES } from './swarms.ts';
 import { opinion } from './taste.ts';
+import type { Fire } from './volcano.ts';
 
 export interface Card { id: number; name: string; species: string; why: string }
 /** O que se sabe da ilha neste instante. `now` é o relógio de quem vê, em milissegundos. */
 export interface Scene {
   now: number; frame: Frame; status: Status; bicho: Bicho | null; /** o bicho seguido já não existe */ lost: boolean;
-  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean;
+  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null;
 }
-export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'bicho';
+export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho';
 export interface Shot {
   n: number; kind: Kind; key: string; /** bicho a filmar, ou 0 */ id: number; prey: number; species: number; entry: Entry | null; why: string;
   x: number; y: number; /** raio da ilha a mostrar, em unidades do mapa */ span: number;
@@ -30,7 +31,9 @@ const WEATHER: Record<string, string> = { seca: 'Seca', abundância: 'Fartura', 
 /** O que deixa de se ver depressa: ou se mostra logo, ou já não vale a pena. */
 const BRIEF = new Set(['natal', 'clima']);
 /** Entradas da crónica cujo `ref` é um bicho, ou uma espécie que se pode mostrar. As outras veem-se de longe. */
-const OF_BICHO = new Set(['natal', 'batismo']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso']);
+const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá']);
+/** As que se passam na ilha do vulcão, ou no mar onde ela há de estar. */
+const OF_VOLCANO = new Set(['erupção', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
 
 // ---------- palavras ----------
 const num = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -81,6 +84,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'dentes', ok: ({ b }) => (b.armour?.teeth ?? 0) > 0.3, say: [() => 'Tem dentes que desfazem parte de uma carapaça.', () => 'Os dentes servem-lhe para furar carapaças. Para a fruta, só atrapalham.'] },
   { key: 'sede', ok: (c) => slow(c) && !!c.b.water && c.b.water.left < (c.held ? 0.35 : 0.2), say: [({ b }) => `Tem sede: só lhe resta ${pct(b.water!.left)} da água.`, () => 'Precisa de água doce, e a do mar não lhe serve.'] },
   { key: 'fundo', ok: (c) => slow(c) && !!c.b.depths?.under, say: [() => 'Mergulhou.', () => 'Está debaixo de água. Há de vir à tona respirar.'] },
+  { key: 'boia', ok: (c) => slow(c) && !!c.b.buoy && c.b.buoy.water < 0.85 * c.b.buoy.land, say: [({ b }) => b.buoy!.wet ? 'É enorme, mas a água segura-lhe o peso.' : 'É enorme, e em terra paga o peso todo.', ({ b }) => b.buoy!.wet ? 'Em terra, um corpo destes gastava mais.' : 'Na água, um corpo destes gastava menos.'] },
   { key: 'toca', ok: (c) => slow(c) && !!c.b.burrow?.inside, say: [() => 'Está dentro de uma toca. Só se lhe veem os olhos.', ({ b }) => b.burrow!.others > 0 ? 'Não está sozinho nesta toca.' : 'Tem a toca só para si.'] },
   { key: 'cheiro', ok: (c) => slow(c) && !!c.b.scent && !c.b.scent.wet && c.b.scent.top !== null && c.b.scent.top !== c.b.scent.mine && c.b.scent.share > 0.6, say: [() => 'Aqui cheira a bichos de outra cor.', () => 'Anda por terra que cheira a outros.'] },
   { key: 'raízes', ok: ({ b }) => (b.burrow?.share ?? 0) > 0.5, say: [({ b }) => `Vive sobretudo de raízes: ${pct(b.burrow!.share!)} do que já comeu.`, () => 'Mais de metade do que comeu até hoje estava debaixo da terra.'] },
@@ -136,6 +140,10 @@ const GROVE: Topic<Scene>[] = [
   { key: 'fruta', ok: (s) => !s.taste, say: FRUIT.map((r) => () => r) },
   { key: 'engano', ok: (s) => !!s.taste, say: ['Uma das duas cores de banana faz mal a quem a come. De tempos a tempos, trocam.', 'À nascença, nenhum bicho distingue a banana amarela da vermelha.', 'O que um bicho aprende sobre a fruta não passa para as crias.'].map((r) => () => r) },
 ];
+const FIRE: Topic<Scene>[] = [
+  { key: 'lava', ok: ({ volcano: v }) => !!v?.on, say: ['O vulcão está a deitar lava. Quem estiver no caminho dela morre.', 'A terra sobe um pouco de cada vez, enquanto durar a erupção.'].map((r) => () => r) },
+  { key: 'ilha-nova', ok: ({ volcano: v }) => !!v && !v.on && !!v.name, say: ['Esta ilha não existia quando tudo começou. Fê-la um vulcão.', 'Ninguém foi posto aqui: só cá chega quem voa, quem nada ou quem vem pelos baixios.', 'O mar vai gastando esta ilha, até o vulcão acordar outra vez.'].map((r) => () => r) },
+];
 const TREES: Topic<Scene> = { key: 'restam', say: [({ status: t }) => `Há ${num(t.trees)} bananeiras de pé.`] };
 const count = (f: Frame, kind: number) => { let n = 0; for (let i = 0; i < f.nf; i++) if (f.food[i * 4 + 2] === kind && f.food[i * 4 + 3]! >= 0) n++; return n; };
 const SKY: Record<string, string[]> = {
@@ -154,7 +162,7 @@ export function crowd(points: { x: number; y: number }[], cell = 260): { x: numb
 }
 
 /** Quanto interessa cada tipo de plano, antes de descontar os que se viram há pouco. */
-const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, bananal: 1.8, paisagem: 1.8, bicho: 1.6 };
+const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6 };
 const REST = 7, MEMORY = 12;
 
 export class Director {
@@ -240,10 +248,11 @@ export class Director {
 
     t.species.slice(0, 8).forEach((x, i) => { const c = crowd(list.filter((o) => o.species === x.id)); if (c) add({ kind: 'espécie', key: `s${x.id}`, species: x.id, x: c.x, y: c.y, span: 190 }, i ? 0.75 : 1); });
     for (const { e } of this.news) {
-      const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: 1200, y: 750, span: 640, hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
+      const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: 1200, y: 750, span: 640, ...(s.volcano && OF_VOLCANO.has(e.type) ? { x: s.volcano.x, y: s.volcano.y, span: 330 } : {}), hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
       const c = e.ref && OF_BICHO.has(e.type) ? f.critters.get(e.ref) : undefined, g = e.ref && OF_SPECIES.has(e.type) ? crowd(list.filter((x) => x.species === e.ref)) : null;
       if (c) body('crónica', c, k * (wild ? 2.5 : 1), { entry: e, hold: o.hold! }); else add(g ? { ...o, species: e.ref!, x: g.x, y: g.y, span: 190 } : o, k);
     }
+    const v = s.volcano; if (v && (v.on || v.name)) add({ kind: 'vulcão', key: 'vulcão', x: v.x, y: v.y, span: 260 }, v.on ? 2 : 1);
     if (WEATHER[t.weather] && !fast) add({ kind: 'tempo', key: `t-${t.weather}`, why: t.weather, x: 800 + r() * 800, y: 550 + r() * 400, span: 420 });
     // A 4× uma noite dura três segundos: só se filma a noite quando ela dura um plano inteiro.
     if (t.speed <= 1 && t.light < 0.35 && (!t.speed || f.tick % DAY > DAY * 0.8 || f.tick % DAY < 60)) {
@@ -303,6 +312,7 @@ export class Director {
     } else if (t.kind === 'noite') {
       say([{ key: 'brilho', ok: () => this.scene.status.light < 0.5, say: [() => 'É noite, e alguns destes bichos brilham.', () => 'É noite. Estes trazem luz própria.'] }, lines('escuro', ['De noite, todos veem menos.', 'Brilhar gasta energia.']), LAND[0]!], cur); show('Noite', this.date(st));
     } else if (t.kind === 'bananal') { say(GROVE, cur); show('Bananal', this.date(st)); }
+    else if (t.kind === 'vulcão') { say(FIRE, cur); show(s.volcano?.name || 'O vulcão', this.date(st)); }
     else { say(LAND, cur); show(st.speed > 16 ? `Ano ${Math.floor(st.tick / YEAR) + 1}` : st.date.split(',')[0]!, st.speed > 16 ? '' : this.date(st)); }
   }
   /** Com o tempo a correr, o dia muda depressa demais para se ler. */

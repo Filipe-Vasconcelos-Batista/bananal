@@ -1312,6 +1312,70 @@ Não experimentei um cheiro com direção depois de ver isto.
 
 A regra custa pouco: com 460 bichos são 0,012 milésimos de segundo por instante, 1,8% do tempo da ilha, e 9 KB em 687 na ilha guardada, antes de comprimir.
 
+## Alguém fica a viver numa ilha que não existia?
+
+**Numa de cinco.** Num mundo antigo os lugares já têm dono. Agora uma ilha pode ter um vulcão no mar, que de vez em quando faz terra nova, nua e vazia. Ninguém é posto lá e nenhum bicho sabe que ela existe. As regras, o [critério](experiencias/2026-12-26-vulcao.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas (sementes 1251 a 1255), 40 anos cada, com o vulcão e com asas. Não há controlo, porque sem vulcão não há ilha nova, e por isso também não há prova estatística: é uma contagem.
+
+Uma ilha nova está povoada se, no fim de algum ano, viverem lá pelo menos doze bichos que lá nasceram.
+
+| Semente | Terra | Primeiro bicho | Primeira cria | Primeira planta | Espécie de lá | Mais nascidos lá, no fim de um ano | Povoada |
+|---|---|---|---|---|---|---|---|
+| 1251 | ano 8,1 | 1,2 anos depois, a voar | 4,1 | 3,1 | 20,4 | 4 | não |
+| 1252 | ano 8,6 | 0,2, pelos baixios | 0,2 | 4,0 | 27,6 | 2 | não |
+| 1253 | ano 11,5 | 0,1, a nado | 0,1 | 3,5 | nenhuma | 7 | não |
+| 1254 | ano 10,6 | no próprio dia, a nado | 0,1 | 4,4 | 8,7 | 4 | não |
+| 1255 | ano 11,6 | 0,2, a nado | 0,7 | 5,0 | 22,5 | 14 | **ano 36** |
+
+Os tempos das outras colunas são anos desde que a ilha apareceu. A previsão era uma ou nenhuma, com crias nas cinco, e acertou. Também dizia que o primeiro bicho chegava antes da primeira árvore, e chegou nas cinco.
+
+O que se viu a seguir é só descrição:
+
+- **Chegar é fácil, ficar é que não.** O mar baixo à volta da ilha nova tem algas, e quem pasta algas dá com ela sem querer. A rocha não dá nada durante um ano, e depois vive quase toda a gente do que dá uma árvore ou duas.
+- **A que ficou povoada foi a que teve mais árvores.** Em 1255 passaram de duas para sete no ano 31 e chegaram a dez, e os bichos vieram ao mesmo tempo. Durou pouco: 12 no ano 36, 14 no 37, e dois no fim do ano 40. Em 1253 houve oito árvores e nunca passaram de sete bichos nascidos lá, por isso árvores não chegam para o explicar.
+- **O mar traz sempre a primeira árvore.** Nas cinco ilhas nenhuma semente lá chegou primeiro na barriga de um bicho. Sem o fruto que dá à costa, talvez nunca houvesse nenhuma.
+- **Doze é muito para uma ilha destas.** As cinco tinham no fim entre 60 e 171 bichos ao todo, e a terra nova é no máximo um vigésimo da outra. Nada impedia que uma ilha tão rica tivesse mais gente por casa, mas o normal era ter dois ou três.
+- **A lava mata mais do que eu contava.** Entre nada e 59 bichos por erupção, 235 ao todo em treze erupções, porque a água à volta da boca é onde andam os que comem algas.
+- **Se ficam diferentes, não sei.** No fim do ano 40 viviam lá sete dos que lá nasceram, nas cinco ilhas juntas, e com um, nenhum, um, três e dois não se compara nada. Previ que nadassem muito melhor do que os outros. Em três ilhas assim foi (perto de 0,98, em vez de 0,45, 0,71 e 0,48), e na que ficou povoada não: 0,06 em vez de 0,15.
+
+Na afinação (sementes 1241 a 1243) nenhuma ficou povoada. Fiz as erupções maiores, a rocha mais depressa fértil e o fruto do mar mais frequente, uma só vez, e não voltei a experimentar antes de validar. A resposta é desta versão da regra: com outra fartura seria outra. Se os descendentes dos primeiros a chegar se tornam diferentes dos que ficaram continua por perguntar, e para isso é preciso que fiquem.
+
+Com o vulcão a dormir não se nota diferença no tempo de cada instante. Numa erupção há 18 a 36 instantes em que a terra sobe e se refazem os rios e a costa, e cada um custa cerca de cinco milésimos de segundo: em média menos de um décimo a mais do tempo da ilha, durante uns dias. Na ilha guardada são 1,5 KB em 840, antes de comprimir.
+
+## Se a água segurar o peso dos grandes, aparecem gigantes no mar?
+
+**Não sei.** Num mundo com mais de 900 nadadores não havia ninguém grande no mar fundo. A regra do peso cobrava a um gigante o mesmo na água e em terra, e na natureza a água segura-o. Agora quem nada bem não paga lá o extra de ser grande. As regras, o [critério](experiencias/2026-12-26-baleia.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1271 a 1275), 25 anos cada, com clima, peso, mar fundo, cópia imperfeita e três maneiras de morder. O controlo é a mesma ilha sem a regra.
+
+A medida é a parte dos bons nadadores (gene acima de 0,6) que são gigantes (gene do tamanho acima de dois terços), nos anos 16 a 25:
+
+| Semente | Com a regra | Sem ela | Diferença |
+|---|---|---|---|
+| 1271 | 1,7% | 0,0% | +1,7 pontos |
+| 1272 | 0,0% | 0,0% | 0,0 |
+| 1273 | 0,0% | 0,0% | 0,0 |
+| 1274 | 0,3% | 0,0% | +0,3 |
+| 1275 | 10,9% | 0,0% | +10,9 |
+| Média (erro-padrão) | 2,6% | 0,0% | **+2,6 (2,1)** |
+
+São 1,22 erros-padrão, e o limite é 2,78. Era o que eu previa.
+
+**Mas onde os houve, foi com a regra.** Nestes dez anos não houve um único gigante a nadar bem em nenhuma das cinco ilhas de controlo. Com a regra apareceram em três. Na 1275 chegaram a 38 entre os anos 16 e 18, a crónica deu a notícia das primeiras baleias no ano 15, e no ano 25 restavam dois. Nas outras duas só apareceram nos últimos cinco anos, e não sei se ficavam. Na afinação foi ao contrário: os poucos que houve estavam numa ilha de controlo. O resto é só descrição, nas mesmas ilhas e nos mesmos anos:
+
+| | Com a regra | Sem ela | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gigantes que nadam bem | 5,1 | 0,0 | +5,1 (4,2) |
+| Gigantes em terra | 0,0 | 5,4 | −5,4 (5,0) |
+| Nadadores | 205 | 198 | +6 (9) |
+| Tamanho dos nadadores (gene, de 0 a 1) | 0,13 | 0,08 | +0,04 (0,03) |
+| Gene do mergulho, entre quem nada bem | 0,31 | 0,40 | −0,10 (0,06) |
+| Habitantes | 300 | 304 | −4 (13) |
+| Espécies com nome | 12,8 | 11,0 | +1,7 (0,8) |
+| Modos de vida | 4,4 | 4,5 | −0,0 (0,5) |
+
+- **Os nadadores são quase todos minúsculos**, com e sem a regra. Os grandes já tiram mais de um cardume do que gastam a mais, mas uma alga alimenta o mesmo a todos, e um corpo pequeno gasta menos. Pode ser por isso, mas não o medi.
+- **Os gigantes em terra** do controlo vieram quase todos de uma só ilha, e a diferença não quer dizer nada.
+
+**O que correu mal.** A medida não servia bem para uma coisa que aparece de vez em quando: com duas ilhas a zero nos dois braços, a média tem um erro quase do seu tamanho. Contar em quantas ilhas aparecem gigantes teria sido uma pergunta melhor, mas pensei nisso depois de ver, e por isso não conta. Precisava de sementes novas e de mais ilhas.
+
 ## Repetir
 
 ```sh
@@ -1371,7 +1435,10 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/warren.ts 1201 25 abrigo > ilhas/1201-abrigo.json # semente, anos; «marca» é o controlo, onde uma toca é só um buraco no chão, e «sem» a ilha de sempre
 ./dev.sh server node src/warren.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
+./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
+./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

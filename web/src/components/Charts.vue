@@ -17,6 +17,8 @@ const one = (key: Key, title: string, note: string, top?: number): Plot => ({ ti
 const plots = computed<Plot[]>(() => {
   const h = state.hello, cold = !!h?.climate, sea = !!h?.tide && h.tide.split !== null, all: Plot[] = [
     one('pop', 'Habitantes', 'Todos os bichos vivos. Uma subida não diz porquê: tanto pode ser mais comida como menos caçadores.'),
+    { title: 'Na ilha nova', lines: [{ key: 'novos', label: 'todos', hint: 'os que lá estão' }, { key: 'nativos', label: 'de lá', hint: 'os que lá nasceram' }],
+      note: 'Quantos bichos estão na ilha que o vulcão fez, e quantos deles nasceram lá. Uma linha acima de zero não quer dizer que lá vivam: alguns só lá vão comer e voltam. Uma descida pode ser da lava, do mar que gasta a ilha ou da falta de comida.' },
     { title: 'Quanto os separa viver em lados opostos', top: 100, lines: [...(cold ? [{ key: 'lados', label: 'metades', hint: 'oeste e leste' } as const] : []), ...(sea ? [{ key: 'pedacos', label: 'pedaços', hint: 'as terras que o mar separa' } as const] : [])],
       note: `Em cada 100 partes da diferença genética entre bichos de terra, as que só existem por viverem em lados opostos. Não prova que cada lado se adaptou${sea ? ', nem que a causa seja o mar' : ''}: o acaso também afasta quem não se cruza. Em branco, faltavam bichos de um lado.` },
     { title: 'Tamanho dos bichos de terra', top: 100, lines: cold ? [{ key: 'tamOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'tamLeste', label: 'leste', hint: 'metade quente' }] : [],
