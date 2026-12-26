@@ -1,9 +1,18 @@
 import { BANANA, H, SIZE, W } from './engine/config.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
+import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
 import { BUG, LEAST } from './engine/insects.ts';
+import { SPRING } from './engine/rivers.ts';
 import type { World } from './engine/world.ts';
+
+/** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
+export function courses(w: World): number[] {
+  const b = w.waters, now = w.now, out: number[] = []; if (!b || !now) return out;
+  for (let i = 0; i < b.flow.length; i++) if (now.fresh[i] || b.down[i]! >= 0 && b.flow[i]! * FULLEST >= SPRING) out.push(i, b.down[i]!, Math.round(b.flow[i]!), now.fresh[i]!);
+  return out;
+}
 
 /** Um dia do filme: tick, número de bichos e 4 bytes por bicho (x, y, cor, tamanho). Lido em web/src/film.ts. */
 export function encodeFilm(w: World): Buffer {

@@ -1,13 +1,14 @@
+import { EXTRA } from './extra.ts';
 import { BORN, DUPLICATE, LOSE, SLOTS } from './mind.ts';
 import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, squeeze: 16, venom: 17, skin: 18, slip: 19, antidote: 20 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, os ataques e as resistências vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques e as resistências vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -19,6 +20,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.learn, 0],
   [G.shell, 0],
   [G.teeth, 0],
+  [G.flask, 0],
   [G.squeeze, 0], [G.venom, 0], [G.skin, 0], [G.slip, 0], [G.antidote, 0],
 ];
 
@@ -38,18 +40,42 @@ export const GENOME_LEN = NG + NW;
 /**
  * Genoma: NG genes do corpo seguidos de NW pesos do cérebro. Onde o cérebro cresce tem outro tamanho: NG genes, um viés por saída e, por
  * cada neurónio, o número de origem, o daquele de que foi copiado (0 se de nenhum), os pesos de entrada e os de saída.
+ *
+ * Nas ilhas com sentidos a mais (ver extra.ts), o último número diz quais são, um bit por cada um, somado a `MARK` para não se confundir com um
+ * peso. Os pesos deles vêm antes: no fim, neurónio a neurónio, nos cérebros de sempre, e a seguir às saídas de cada neurónio nos que crescem.
  */
 export type Genome = Float32Array;
 
 export const HEAD = NG + NO, UNIT = 2 + NI + NO, OUT = 2 + NI;
 /** O último número que se escreve sem erro num genoma. */
 const LAST = 2 ** 24 - 1;
-export const grows = (g: Genome): boolean => g.length !== GENOME_LEN;
-export const neuronsOf = (g: Genome): number => grows(g) ? (g.length - HEAD) / UNIT : NH;
+const MARK = 2 ** 23, bits = (m: number): number => { let n = 0; for (; m; m &= m - 1) n++; return n; };
+/** Que sentidos a mais tem este genoma, um bit por cada um de `EXTRA`, e quantos são. */
+export const extrasOf = (g: Genome): number => { const v = g[g.length - 1]!; return v >= MARK ? v - MARK : 0; };
+export const moreOf = (g: Genome): number => bits(extrasOf(g));
+export const grows = (g: Genome): boolean => { const x = moreOf(g); return g.length !== GENOME_LEN + (x && x * NH + 1); };
+/** Quantos números ocupa cada neurónio de um cérebro que cresce. */
+const unitOf = (g: Genome): number => UNIT + moreOf(g);
+export const neuronsOf = (g: Genome): number => grows(g) ? Math.floor((g.length - HEAD) / unitOf(g)) : NH;
+/** Onde está o peso do sentido a mais `j` no neurónio `h`, com `x` desses sentidos. */
+const extraAt = (growing: boolean, x: number, h: number, j: number): number => growing ? HEAD + h * (UNIT + x) + UNIT + j : GENOME_LEN + h * x + j;
 /** Onde começa o neurónio com este número, ou −1. */
-const find = (g: Genome, origin: number): number => { for (let o = HEAD; o < g.length; o += UNIT) if (g[o] === origin) return o; return -1; };
-/** Os números de origem não são pesos: não mudam ao acaso. */
-const isMark = (i: number): boolean => i >= HEAD && (i - HEAD) % UNIT < 2;
+const find = (g: Genome, origin: number): number => { for (let o = HEAD, U = unitOf(g); o + U <= g.length; o += U) if (g[o] === origin) return o; return -1; };
+/** O mesmo genoma com outros sentidos a mais. Os que faltam entram sem peso nenhum, e pensa-se o mesmo, ou com pesos ao acaso, se vier um dado. */
+export function fit(g: Genome, extras: number, rng?: Rng): Genome {
+  const had = extrasOf(g); if (had === extras) return g;
+  const big = grows(g), n = neuronsOf(g), x = bits(had), y = bits(extras), U = UNIT + x, V = UNIT + y, v = new Float32Array((big ? HEAD + n * V : GENOME_LEN + n * y) + (y ? 1 : 0));
+  v.set(g.subarray(0, big ? HEAD : GENOME_LEN)); if (big) for (let h = 0; h < n; h++) v.set(g.subarray(HEAD + h * U, HEAD + h * U + UNIT), HEAD + h * V);
+  for (let h = 0; h < n; h++) for (let k = 0, j = 0; extras >> k; k++) if (extras >> k & 1) v[extraAt(big, y, h, j++)] = had >> k & 1 ? g[extraAt(big, x, h, bits(had & (1 << k) - 1))]! : rng ? rng.gauss() * 0.8 : 0;
+  if (y) v[v.length - 1] = MARK + extras;
+  return v;
+}
+/** Dá a `to`, que tem os mesmos neurónios noutro formato, os sentidos a mais de `from`. */
+function carry(from: Genome, to: Genome): Genome {
+  const x = moreOf(from); if (!x) return to;
+  const v = fit(to, extrasOf(from)), a = grows(from), b = grows(v); for (let h = 0; h < neuronsOf(from); h++) for (let j = 0; j < x; j++) v[extraAt(b, x, h, j)] = from[extraAt(a, x, h, j)]!;
+  return v;
+}
 
 /** Com `growing`, um cérebro que pode crescer. */
 export function randomGenome(rng: Rng, growing = false): Genome {
@@ -74,32 +100,42 @@ export function inherit(gene: number, child: Genome, mother: Genome, mate: Genom
 }
 export const inheritCare = (child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void => inherit(G.care, child, mother, mate, rng);
 
+const brainStep = (m: number) => ({ pw: 0.02 + 0.1 * m, sigma: 0.12 + 0.35 * m });
+const nudge = (w: number, sigma: number, rng: Rng): number => Math.max(-4, Math.min(4, rng.chance(0.03) ? rng.gauss() : w + rng.gauss() * sigma));
 /** `body` e `brain` dizem quanto muda cada parte: os dois são o gene da mutação, a não ser numa experiência que os separe. */
 export function mutate(parent: Genome, rng: Rng, body = parent[G.mutation]!, m = parent[G.mutation]!): Genome {
   const g = parent.slice();
-  const pw = 0.02 + 0.1 * m, sigma = 0.12 + 0.35 * m, marked = grows(g);
+  const { pw, sigma } = brainStep(m), marked = grows(g), U = unitOf(g), end = marked ? g.length : GENOME_LEN;
   for (let i = 0; i < OLD; i++) {
     if (!rng.chance(BODY_CHANCE)) continue;
     const v = g[i]! + rng.gauss() * bodyStep(body);
     g[i] = i === G.hue ? v - Math.floor(v) : Math.max(0, Math.min(1, v));
   }
-  for (let i = NG; i < g.length; i++) {
-    if (marked && isMark(i) || !rng.chance(pw)) continue;
-    const v = rng.chance(0.03) ? rng.gauss() : g[i]! + rng.gauss() * sigma;
-    g[i] = Math.max(-4, Math.min(4, v));
+  for (let i = NG; i < end; i++) {
+    // Os números de origem não são pesos: não mudam ao acaso. Os sentidos a mais mudam à parte.
+    if (marked && i >= HEAD) { const p = (i - HEAD) % U; if (p < 2 || p >= UNIT) continue; }
+    if (rng.chance(pw)) g[i] = nudge(g[i]!, sigma, rng);
   }
   return g;
 }
+/** Os pesos dos sentidos a mais mudam como os outros, com um dado à parte, para não mexerem no acaso de mais nada. Muda `g`. */
+export function mutateExtras(g: Genome, rng: Rng, m = g[G.mutation]!): Genome {
+  const { pw, sigma } = brainStep(m), big = grows(g), x = moreOf(g), n = neuronsOf(g);
+  for (let h = 0; h < n; h++) for (let j = 0; j < x; j++) if (rng.chance(pw)) { const i = extraAt(big, x, h, j); g[i] = nudge(g[i]!, sigma, rng); }
+  return g;
+}
 
-/** Cruza neurónio a neurónio, para não partir circuitos que funcionam juntos. */
+/** Cruza neurónio a neurónio, para não partir circuitos que funcionam juntos. Os dois pais têm os mesmos sentidos, porque são da mesma ilha. */
 export function crossover(a: Genome, b: Genome, rng: Rng): Genome {
   const g = a.slice();
   for (let i = 0; i < OLD; i++) if (rng.chance(0.5)) g[i] = b[i]!;
   if (grows(a)) return crossMinds(g, b, rng);
+  const x = moreOf(a);
   for (let h = 0; h < NH; h++) if (rng.chance(0.5)) {
     const o = NG + h * NI;
     for (let i = 0; i < NI; i++) g[o + i] = b[o + i]!;
     for (let k = 0; k < NO; k++) { const w = NG + NH * NI + k * (NH + 1) + h; g[w] = b[w]!; }
+    for (let j = 0; j < x; j++) { const w = extraAt(false, x, h, j); g[w] = b[w]!; }
   }
   return g;
 }
@@ -112,36 +148,42 @@ function crossMinds(a: Genome, b: Genome, rng: Rng): Genome {
     const here = find(own, from); if (here >= 0) return s * here;
     const there = find(other, from); return there >= 0 ? -s * there : p;
   };
-  const theirs = new Map<number, boolean>(), kept: Genome[] = [];
-  for (const [g, s] of [[a, 1], [b, -1]] as const) for (let o = HEAD; o < g.length; o += UNIT) {
+  const theirs = new Map<number, boolean>(), kept: Genome[] = [], U = unitOf(a), extras = extrasOf(a);
+  for (const [g, s] of [[a, 1], [b, -1]] as const) for (let o = HEAD; o + U <= g.length; o += U) {
     let root = s * o; for (let n = next(root); n !== root; n = next(root)) root = n;
     if (!theirs.has(root)) theirs.set(root, rng.chance(0.5));
-    if (theirs.get(root) === s < 0 && kept.length < SLOTS) kept.push(g.subarray(o, o + UNIT));
+    if (theirs.get(root) === s < 0 && kept.length < SLOTS) kept.push(g.subarray(o, o + U));
   }
   if (!kept.length) return a;
-  const g = new Float32Array(HEAD + kept.length * UNIT); g.set(a.subarray(0, HEAD)); kept.forEach((k, h) => g.set(k, HEAD + h * UNIT));
+  const g = new Float32Array(HEAD + kept.length * U + (extras ? 1 : 0)); g.set(a.subarray(0, HEAD)); kept.forEach((k, h) => g.set(k, HEAD + h * U)); if (extras) g[g.length - 1] = MARK + extras;
   return g;
 }
 /** De longe a longe, um neurónio a mais ou a menos. `mint` dá um número por estrear. Só numa experiência a cópia não divide a força com o original. */
 export function rewire(g: Genome, rng: Rng, mint: () => number, share = true): Genome {
-  const n = neuronsOf(g), luck = rng.next(), o = HEAD + rng.int(n) * UNIT;
+  const n = neuronsOf(g), U = unitOf(g), luck = rng.next(), o = HEAD + rng.int(n) * U;
   if (luck < DUPLICATE && n < SLOTS) {
-    const c = new Float32Array(g.length + UNIT), at = g.length; c.set(g); c.set(g.subarray(o, o + UNIT), at); c[at] = mint(); c[at + 1] = g[o]!;
+    const c = new Float32Array(g.length + U), at = HEAD + n * U; c.set(g); c.set(g.subarray(at), at + U); c.set(g.subarray(o, o + U), at); c[at] = mint(); c[at + 1] = g[o]!;
     if (share) for (let k = OUT; k < UNIT; k++) { c[o + k]! /= 2; c[at + k]! /= 2; }
     return c;
   }
   if (luck < 1 - LOSE || n < 2) return g;
-  const c = new Float32Array(g.length - UNIT); c.set(g.subarray(0, o)); c.set(g.subarray(o + UNIT), o); return c;
+  const c = new Float32Array(g.length - U); c.set(g.subarray(0, o)); c.set(g.subarray(o + U), o); return c;
 }
 /** Um cérebro de sempre passa a poder crescer, e pensa o mesmo. */
 export function widen(g: Genome): Genome {
   const v = new Float32Array(HEAD + NH * UNIT); v.set(g.subarray(0, NG));
   for (let h = 0; h < NH; h++) { const o = HEAD + h * UNIT; v[o] = h + 1; v.set(g.subarray(NG + h * NI, NG + (h + 1) * NI), o + 2); for (let k = 0; k < NO; k++) v[o + OUT + k] = g[NG + NI * NH + k * (NH + 1) + h]!; }
   for (let k = 0; k < NO; k++) v[NG + k] = g[NG + NI * NH + k * (NH + 1) + NH]!;
-  return v;
+  return carry(g, v);
 }
-/** Os pesos pela ordem dos cérebros de sempre, para `n` neurónios: é assim que a página os lê. Os que faltarem ficam a zero. */
+/** Os pesos pela ordem dos cérebros de sempre, para `n` neurónios: é assim que a página os lê. Os que faltarem ficam a zero. Os dos sentidos a mais vêm a seguir às entradas de cada neurónio. */
 export function layered(g: Genome, n = neuronsOf(g)): Float32Array {
+  const x = moreOf(g);
+  if (x) {
+    const plain = layered(fit(g, 0), n), big = grows(g), I = NI + x, v = new Float32Array(plain.length + n * x); v.set(plain.subarray(n * NI), n * I);
+    for (let h = 0; h < n; h++) { v.set(plain.subarray(h * NI, (h + 1) * NI), h * I); if (h < neuronsOf(g)) for (let j = 0; j < x; j++) v[h * I + NI + j] = g[extraAt(big, x, h, j)]!; }
+    return v;
+  }
   if (!grows(g)) return g.subarray(NG);
   const v = new Float32Array(n * NI + (n + 1) * NO);
   for (let h = 0; h < neuronsOf(g); h++) { const o = HEAD + h * UNIT; v.set(g.subarray(o + 2, o + OUT), h * NI); for (let k = 0; k < NO; k++) v[n * NI + k * (n + 1) + h] = g[o + OUT + k]!; }
@@ -151,15 +193,15 @@ export function layered(g: Genome, n = neuronsOf(g)): Float32Array {
 /** O contrário de `widen`: cabe se não tiver neurónios a mais. */
 export function narrow(g: Genome): Genome | null {
   if (neuronsOf(g) > NH) return null;
-  const v = new Float32Array(GENOME_LEN); v.set(g.subarray(0, NG)); v.set(layered(g, NH), NG); return v;
+  const v = new Float32Array(GENOME_LEN); v.set(g.subarray(0, NG)); v.set(layered(fit(g, 0), NH), NG); return carry(g, v);
 }
 /** O maior número de origem que tem. */
-export function lastPiece(g: Genome): number { let n = 0; for (let o = HEAD; o < g.length; o += UNIT) n = Math.max(n, g[o]!); return n; }
+export function lastPiece(g: Genome): number { let n = 0; for (let o = HEAD, U = unitOf(g); o + U <= g.length; o += U) n = Math.max(n, g[o]!); return n; }
 /** Quem vem de outra ilha traz números que aqui podem ser de outra peça: troca-os todos, menos os dos primeiros bichos. */
 export function renumber(g: Genome, mint: () => number): Genome {
-  const v = g.slice(), fresh = new Map<number, number>(), marks: number[] = []; for (let o = HEAD; o < g.length; o += UNIT) marks.push(g[o]!);
+  const v = g.slice(), U = unitOf(g), fresh = new Map<number, number>(), marks: number[] = []; for (let o = HEAD; o + U <= g.length; o += U) marks.push(g[o]!);
   for (const m of marks.sort((x, y) => x - y)) fresh.set(m, m <= BORN ? m : mint());
-  for (let o = HEAD; o < g.length; o += UNIT) { v[o] = fresh.get(g[o]!)!; v[o + 1] = fresh.get(g[o + 1]!) ?? 0; }
+  for (let o = HEAD; o + U <= g.length; o += U) { v[o] = fresh.get(g[o]!)!; v[o + 1] = fresh.get(g[o + 1]!) ?? 0; }
   return v;
 }
 
@@ -167,10 +209,10 @@ export function renumber(g: Genome, mint: () => number): Genome {
 export function foreignGenome(s: string): Genome | null {
   let g: Genome;
   try { g = decodeGenome(s); } catch { return null; }
-  const marked = grows(g), seen = new Set<number>();
-  for (let i = 0; i < g.length; i++) { const v = g[i]!; if (!Number.isFinite(v) || !(marked && isMark(i)) && (i < NG ? v < 0 || v > 1 : Math.abs(v) > 4)) return null; }
+  const marked = grows(g), U = unitOf(g), last = extrasOf(g) ? g.length - 1 : -1, seen = new Set<number>();
+  for (let i = 0; i < g.length; i++) { const v = g[i]!; if (!Number.isFinite(v) || i !== last && !(marked && i >= HEAD && (i - HEAD) % U < 2) && (i < NG ? v < 0 || v > 1 : Math.abs(v) > 4)) return null; }
   // Cada número só aparece uma vez, e uma cópia é sempre mais nova do que o original.
-  if (marked) for (let o = HEAD; o < g.length; o += UNIT) { const n = g[o]!, from = g[o + 1]!; if (!Number.isInteger(n) || !Number.isInteger(from) || n < 1 || n > LAST || from < 0 || from >= n || seen.has(n)) return null; seen.add(n); }
+  if (marked) for (let o = HEAD; o + U <= g.length; o += U) { const n = g[o]!, from = g[o + 1]!; if (!Number.isInteger(n) || !Number.isInteger(from) || n < 1 || n > LAST || from < 0 || from >= n || seen.has(n)) return null; seen.add(n); }
   return g;
 }
 
@@ -183,40 +225,44 @@ export function distance(a: Genome, b: Genome): number {
     body += d * d;
   }
   if (grows(a)) return Math.sqrt(body / OLD) * 4 + mindGap(a, b) * 1.1;
-  let brain = 0;
-  for (let i = NG; i < GENOME_LEN; i++) { const d = a[i]! - b[i]!; brain += d * d; }
-  return Math.sqrt(body / OLD) * 4 + Math.sqrt(brain / NW) * 1.1;
+  let brain = 0; const x = moreOf(a) * NH;
+  for (let i = NG; i < GENOME_LEN + x; i++) { const d = a[i]! - b[i]!; brain += d * d; }
+  return Math.sqrt(body / OLD) * 4 + Math.sqrt(brain / (NW + x)) * 1.1;
 }
 
 /** Compara peças com o mesmo número. A que só um tem compara-se com aquela de que foi copiada, se o outro a tiver, e senão com nada: uma cópia acabada de fazer quase não conta. */
 function mindGap(a: Genome, b: Genome): number {
-  let sum = 0, n = NO;
+  let sum = 0, n = NO; const U = unitOf(a);
   const match = (g: Genome, o: number, other: Genome): number => { for (let m = g[o]!; m;) { const j = find(other, m); if (j >= 0) return j; const k = find(g, m); m = k < 0 ? 0 : g[k + 1]!; } return -1; };
-  const add = (g: Genome, o: number, other: Genome) => { const j = match(g, o, other); for (let k = 2; k < UNIT; k++) { const d = g[o + k]! - (j < 0 ? 0 : other[j + k]!); sum += d * d; } n += NI + NO; };
+  const add = (g: Genome, o: number, other: Genome) => { const j = match(g, o, other); for (let k = 2; k < U; k++) { const d = g[o + k]! - (j < 0 ? 0 : other[j + k]!); sum += d * d; } n += U - 2; };
   for (let k = NG; k < HEAD; k++) { const d = a[k]! - b[k]!; sum += d * d; }
-  for (let o = HEAD; o < a.length; o += UNIT) add(a, o, b);
-  for (let o = HEAD; o < b.length; o += UNIT) if (find(a, b[o]!) < 0) add(b, o, a);
+  for (let o = HEAD; o + U <= a.length; o += U) add(a, o, b);
+  for (let o = HEAD; o + U <= b.length; o += U) if (find(a, b[o]!) < 0) add(b, o, a);
   return Math.sqrt(sum / n);
 }
 
 const hidden = new Float64Array(NH), many = new Float64Array(SLOTS), sums = new Float64Array(NO);
 function thinkGrown(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut?: Float32Array): void {
-  sums.fill(0);
-  for (let o = HEAD, h = 0; o < g.length; o += UNIT, h++) {
+  sums.fill(0); const x = moreOf(g), U = UNIT + x;
+  for (let o = HEAD, h = 0; o + U <= g.length; o += U, h++) {
     let s = 0;
     for (let i = 0; i < NI; i++) s += g[o + 2 + i]! * inp[i]!;
+    for (let j = 0; j < x; j++) s += g[o + UNIT + j]! * inp[NI + j]!;
     many[h] = s = Math.tanh(s);
     for (let k = 0; k < NO; k++) sums[k]! += g[o + OUT + k]! * s;
   }
   for (let k = 0; k < NO; k++) out[k] = Math.tanh(sums[k]! + g[NG + k]!);
   if (hiddenOut) hiddenOut.set(many.subarray(0, neuronsOf(g)));
 }
+/** As entradas que este cérebro espera, a zero: as de sempre e, a seguir, as dos sentidos a mais que tem. */
+export const blankInputs = (g: Genome): Float64Array => new Float64Array(NI + moreOf(g));
 export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut?: Float32Array): void {
   if (grows(g)) return thinkGrown(g, inp, out, hiddenOut);
-  let w = NG;
+  let w = NG; const x = moreOf(g);
   for (let h = 0; h < NH; h++) {
     let s = 0;
     for (let i = 0; i < NI; i++) s += g[w++]! * inp[i]!;
+    for (let j = 0; j < x; j++) s += g[GENOME_LEN + h * x + j]! * inp[NI + j]!;
     hidden[h] = Math.tanh(s);
   }
   for (let k = 0; k < NO; k++) {
@@ -230,30 +276,35 @@ export function think(g: Genome, inp: Float64Array, out: Float32Array, hiddenOut
 /**
  * Os últimos genes que estão no valor com que todos nascem não se escrevem, como antes de existirem: sem essas regras, o que se
  * guarda é igual, letra a letra. O cuidado escreve-se sempre, porque já se escrevia.
- * Um cérebro que cresce escreve-se de outra maneira, que diz a versão e quantos genes do corpo tem: `n1.` com o número de genes do corpo e os números todos.
- * Também aí se calam os últimos, mas só os que vieram depois dos dentes: os outros já se escreviam.
+ * Um cérebro que cresce escreve-se de outra maneira, que diz a versão e quantos genes do corpo tem: `n1.` com o número de genes do corpo e os
+ * números todos. Nesses escrevem-se sempre os genes até aos dentes, pela mesma razão.
  */
 export function encodeGenome(g: Genome): string {
-  const least = grows(g) ? G.teeth + 1 : G.breath; let body = NG; while (body > least && g[body - 1] === LATER[body - 1 - OLD]![1]) body--;
+  const big = grows(g); let body = NG; while (body > (big ? G.flask : G.breath) && g[body - 1] === LATER[body - 1 - OLD]![1]) body--;
   const v = body < NG ? Float32Array.from([...g.subarray(0, body), ...g.subarray(NG)]) : g;
-  return `${grows(g) ? `n1.${body}:` : ''}${Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64')}`;
+  return (big ? `n1.${body}:` : '') + Buffer.from(v.buffer, v.byteOffset, v.byteLength).toString('base64');
+}
+/** Os números de um genoma escrito. Se traz sentidos a mais, têm de ser dos que aqui existem. */
+function numbers(s: string): Float32Array {
+  const raw = new Float32Array(new Uint8Array(Buffer.from(s, 'base64')).buffer), extras = extrasOf(raw);
+  if (!Number.isInteger(extras) || extras >= 2 ** EXTRA.length) throw new Error('genoma com sentidos desconhecidos');
+  return raw;
 }
 /** Também lê genomas de antes de um ou mais dos genes que vieram depois: os que faltam entram com o valor com que todos nascem. */
 export function decodeGenome(s: string): Genome {
   const grown = /^n1\.(\d+):/.exec(s); if (grown) return decodeGrown(s.slice(grown[0].length), +grown[1]!);
-  const b = Buffer.from(s, 'base64'), missing = GENOME_LEN - b.length / 4;
-  if (!Number.isInteger(missing) || missing < 0 || missing > LATER.length) throw new Error('genoma com tamanho errado');
-  const raw = new Float32Array(new Uint8Array(b).buffer);
+  const raw = numbers(s), x = moreOf(raw), full = GENOME_LEN + (x && x * NH + 1), missing = full - raw.length;
+  if (missing < 0 || missing > LATER.length) throw new Error('genoma com tamanho errado');
   if (!missing) return raw;
-  const g = new Float32Array(GENOME_LEN), body = NG - missing;
+  const g = new Float32Array(full), body = NG - missing;
   for (const [gene, born] of LATER) g[gene] = born;
   g.set(raw.subarray(0, body)); g.set(raw.subarray(body), NG);
   return g;
 }
 function decodeGrown(s: string, body: number): Genome {
-  const b = Buffer.from(s, 'base64'), n = (b.length / 4 - body - NO) / UNIT;
+  const raw = numbers(s), x = moreOf(raw), n = (raw.length - (x ? 1 : 0) - body - NO) / (UNIT + x);
   if (!Number.isInteger(n) || n < 1 || n > SLOTS || body > NG || body < NG - LATER.length) throw new Error('genoma com tamanho errado');
-  const raw = new Float32Array(new Uint8Array(b).buffer), g = new Float32Array(HEAD + n * UNIT);
+  const g = new Float32Array(HEAD + raw.length - body - NO);
   for (const [gene, born] of LATER) g[gene] = born;
   g.set(raw.subarray(0, body)); g.set(raw.subarray(body), NG);
   return g;

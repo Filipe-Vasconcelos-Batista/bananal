@@ -7,6 +7,7 @@ import { live, state, type Critter, type Frame, type Hello } from './net';
 import { spentOnMap } from './stamina';
 import { drawSting, drawSwarm, Hives } from './swarms';
 import { BUNCH } from './taste';
+import { Rivers } from './water';
 import { Coast, driftAt, finish, SEA, seaAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
@@ -47,6 +48,7 @@ export class IslandMap {
   private fx: Effects;
   private night: Night;
   private hives = new Hives();
+  private rivers = new Rivers();
   private hello: Hello;
 
   constructor(canvas: HTMLCanvasElement, hello: Hello) {
@@ -85,7 +87,7 @@ export class IslandMap {
   paintWhole(g: CanvasRenderingContext2D, x: number, y: number, width: number): void {
     const { w, h } = this.hello, s = width / w;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-    g.drawImage(this.ground(), 0, 0, w, h);
+    g.drawImage(this.ground(), 0, 0, w, h); this.water(g, null);
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), s = d ? crownSize(d[2]!) : 54, b = 28 * fullness(d, live.cur?.tick);
@@ -95,6 +97,8 @@ export class IslandMap {
     }
     g.restore();
   }
+  /** Rios e lagos por cima do chão. No filme mostram-se os de agora, a não ser que o mar tenha outra altura. */
+  private water(g: CanvasRenderingContext2D, now: number | null): void { const { tw, tile, tide } = this.hello; if (live.rivers && !(this.film && tide)) this.rivers.draw(g, live.rivers, tw, tile, LAND_BANDS[this.season]![0]!, this.still ? null : now, this.zoom); }
   /** O chão desta estação. Com o mar a mexer-se, pinta-se a costa nova aos bocados. */
   private ground(): HTMLCanvasElement {
     const { sea: first, tide, eras } = this.hello, season = this.season;
@@ -184,7 +188,7 @@ export class IslandMap {
     const land = this.ground();
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
     if (!this.coast.busy || !this.shown || this.film) this.shown = this.film ? land : this.fx.land(land, this.season);
-    g.drawImage(this.shown, 0, 0, hello.w, hello.h);
+    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.water(g, now);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 

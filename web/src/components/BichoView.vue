@@ -12,14 +12,15 @@ import Family from './Family.vue';
 import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
-const name = ref(''), YEAR = 14400, NI = 22, NO = 7;
+const name = ref(''), YEAR = 14400, NO = 7;
 const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, kit: bicho.value!.attacks?.genes }; });
-const yi = (i: number) => 9 + i * 14.2, yo = (o: number) => 50 + o * 40;
+/** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
+const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
 const gap = computed(() => Math.min(30, 270 / Math.max(1, bicho.value!.hidden.length - 1))), yh = (h: number) => 159 + (h - (bicho.value!.hidden.length - 1) / 2) * gap.value;
 /** Só as ligações que estão mesmo a pesar neste instante. */
 const links = computed(() => {
-  const b = bicho.value!, NH = b.hidden.length, out: { d: string; v: number }[] = [];
+  const b = bicho.value!, NI = b.inputs.length, NH = b.hidden.length, out: { d: string; v: number }[] = [];
   for (let h = 0; h < NH; h++) for (let i = 0; i < NI; i++) { const v = b.weights[h * NI + i]! * b.inputs[i]!; if (Math.abs(v) > 0.55) out.push({ d: `M112 ${yi(i)}C150 ${yi(i)} 145 ${yh(h)} 182 ${yh(h)}`, v }); }
   for (let o = 0; o < NO; o++) for (let h = 0; h < NH; h++) { const v = b.weights[NI * NH + o * (NH + 1) + h]! * b.hidden[h]!; if (Math.abs(v) > 0.55) out.push({ d: `M182 ${yh(h)}C215 ${yh(h)} 215 ${yo(o)} 250 ${yo(o)}`, v }); }
   return out;
@@ -28,6 +29,7 @@ const doing = computed(() => {
   const b = bicho.value!, o = b.outputs, w: string[] = [];
   w.push(b.flight?.aloft ? 'voa' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
+  if (b.water?.drinking && b.water.left < 0.99) w.push('bebe');
   if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
@@ -50,6 +52,11 @@ const armour = computed(() => {
   const mouth = teeth < 0.02 ? 'Não tem dentes para carapaças.' : `Os dentes desfazem ${pct(0.8 * teeth)} da carapaça de quem ele morde, e da fruta só aproveita ${pct(chews)}.`;
   return `${back} ${mouth}${upkeep > 0.005 ? ` Com isto gasta mais ${pct(upkeep)} parado.` : ''}`;
 });
+/** A água que leva e o que o cantil lhe dá, em palavras. */
+const water = computed(() => {
+  const { left, flask } = bicho.value!.water!, more = flask < 1.05 ? 'Leva uma reserva de água normal.' : `Leva ${flask.toFixed(1).replace('.', ',')} vezes a reserva de água normal, e paga-a em energia.`;
+  return `${left <= 0 ? 'Já não tem água, e está a perder saúde. ' : left < 0.25 ? 'Tem muita sede. ' : ''}${more}`;
+});
 const days = (ticks: number) => { const d = Math.max(1, Math.round(ticks / 1200)); return d === 1 ? 'um dia' : `${d} dias`; };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!.id, name: name.value }); name.value = ''; } }
@@ -66,6 +73,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <dl class="bars">
         <div><dt>Energia</dt><dd><i :style="{ width: pct(bicho.energy) }" /></dd></div><div><dt>Saúde</dt><dd><i :style="{ width: pct(Math.max(0, bicho.health)) }" /></dd></div>
         <div v-if="bicho.breath"><dt>Fôlego</dt><dd><i :style="{ width: pct(bicho.breath.left) }" /></dd></div>
+        <div v-if="bicho.water"><dt>Água</dt><dd><i :style="{ width: pct(bicho.water.left) }" /></dd></div>
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}.</p>
@@ -75,7 +83,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
       <Family :id="bicho.id" @bicho="(id) => emit('bicho', id)" />
       <h2>Cérebro</h2>
-      <p class="quiet">Do que sente, à esquerda, ao que faz, à direita. Linha cheia puxa, tracejada trava.<template v-if="bicho.code"> Tem {{ bicho.hidden.length }} {{ bicho.hidden.length === 1 ? 'neurónio' : 'neurónios' }} no meio.</template></p>
+      <p class="quiet">Do que sente, à esquerda, ao que faz, à direita. Linha cheia puxa, tracejada trava.<template v-if="state.hello?.minds"> Tem {{ bicho.hidden.length }} {{ bicho.hidden.length === 1 ? 'neurónio' : 'neurónios' }} no meio.</template></p>
       <svg viewBox="0 0 340 322" class="brain" role="img" :aria-label="`Rede neuronal: ${doing}`">
         <path v-for="(l, i) in links" :key="i" :d="l.d" :class="l.v > 0 ? 'pos' : 'neg'" :stroke-width="Math.min(3.5, Math.abs(l.v) * 1.3)" />
         <g v-for="(n, i) in state.hello?.inputs" :key="n"><text x="100" :y="yi(i) + 3.5" text-anchor="end">{{ n }}</text><circle cx="110" :cy="yi(i)" r="4.5" :style="{ '--v': Math.min(1, Math.abs(bicho.inputs[i]!)) }" /></g>
@@ -92,6 +100,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <template v-if="bicho.insects"><h2>O que aprendeu dos enxames</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.insects.hunch[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.insects.hunch[i]!) / 2), width: pct(Math.abs(bicho.insects.hunch[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ heard(bicho.insects.hunch) }}</p></template>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
+      <p v-if="bicho.water" class="facts">{{ water }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>
   </section>

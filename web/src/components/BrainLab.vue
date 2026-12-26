@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
-import { NI, NO, think } from '../brain';
+import { NO, think } from '../brain';
 import { drawCritter } from '../draw';
-import type { Bicho } from '../net';
+import { state, type Bicho } from '../net';
 import { breathe, paceOf } from '../stamina';
 import { FRUIT } from '../taste';
 /** Corre no browser uma cópia do cérebro do bicho, num mundo de brincar: nada disto toca na ilha. */
@@ -18,14 +18,14 @@ const energy = ref(0.4), night = ref(false), wet = ref(props.b.genes[5]! > 0.5),
 watch(() => props.b.id, () => { brain.value = props.b.weights; });
 const clamp = (v: number, a: number, z: number) => Math.max(a, Math.min(z, v));
 const run = computed(() => {
-  const w = brain.value, g = props.b.genes, light = night.value ? 0 : 1, range = props.b.sight * (0.45 + 0.55 * light), cosFov = Math.cos(props.b.fov), inp = new Float64Array(NI), hid = new Float64Array(props.b.hidden.length), out = new Float32Array(NO), path = [[0, 0]];
+  const w = brain.value, g = props.b.genes, light = night.value ? 0 : 1, range = props.b.sight * (0.45 + 0.55 * light), cosFov = Math.cos(props.b.fov), inp = new Float64Array(props.b.inputs.length), thirst = state.hello?.inputs.indexOf('sede') ?? -1, hid = new Float64Array(props.b.hidden.length), out = new Float32Array(NO), path = [[0, 0]];
   let x = 0, y = 0, a = 0, v = 0, wind = 1, bites = 0, ate: Key | null = null, saw = false;
   const put = (o: number, t: { x: number; y: number; on: boolean }) => { if (!t.on) return false; const dx = t.x - x, dy = t.y - y, d = Math.hypot(dx, dy) + 1e-6, c = Math.cos(a), s = Math.sin(a); if (d > range || (dx * c + dy * s) / d < cosFov && d > 20) return false; inp[o] = 1 - d / range; inp[o + 1] = (dy * c - dx * s) / d; inp[o + 2] = (dx * c + dy * s) / d; return true; };
   for (let t = 0; t < 300; t++) {
     if (t % 2 === 0) {
       inp.fill(0); inp[0] = 1; inp[1] = energy.value; inp[2] = 1; inp[3] = light; if (put(4, things.fruta)) { inp[7] = wet.value ? -1 : 0.5; if (props.b.taste && !wet.value) inp[21] = props.b.taste.likes[red.value ? 1 : 0]!; saw = true; } if (put(8, things.carne)) saw = true;
       if (put(11, things.outro)) saw = true, inp[14] = clamp((14 - props.b.r) / 6, -1, 1);
-      inp[19] = out[5]!; inp[20] = out[6]!; if (breath) inp[16] = 1 - wind;
+      inp[19] = out[5]!; inp[20] = out[6]!; if (breath) inp[16] = 1 - wind; if (props.b.water && thirst > 0) inp[thirst] = 1 - props.b.water.left;
       if (wet.value) inp[17] = inp[18] = 1;
       think(w, inp, hid, out);
     }

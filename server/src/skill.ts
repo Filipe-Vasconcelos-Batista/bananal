@@ -1,4 +1,4 @@
-import { G, NI, NO, think } from './engine/genome.ts';
+import { blankInputs, G, NO, think } from './engine/genome.ts';
 import { breathe, paceOf } from './engine/stamina.ts';
 import type { Creature } from './engine/world.ts';
 
@@ -6,7 +6,7 @@ import type { Creature } from './engine/world.ts';
 function finds(c: Creature, tires: boolean): boolean {
   const g = c.genome, aqua = g[G.aqua]!, wet = aqua > 0.5, half = Math.acos(c.cosFov), d0 = c.range * 0.65, side = Math.min(0.55, half * 0.6);
   const fx = d0 * Math.cos(side), fy = -d0 * Math.sin(side), medium = wet ? 0.25 + 0.75 * aqua : 1 - 0.55 * aqua;
-  const inp = new Float64Array(NI), out = new Float32Array(NO);
+  const inp = blankInputs(g), out = new Float32Array(NO);
   let x = 0, y = 0, a = 0, v = 0, wind = 1;
   for (let t = 0; t < 300; t++) {
     if (t % 2 === 0) {
