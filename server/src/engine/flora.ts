@@ -18,9 +18,12 @@ import type { Rng } from './rng.ts';
  *
  * As que nascem com a regra dos sabores (ver flavours.ts) têm ainda outro, a seguir ao lugar do perfume, haja-o ou não:
  * - sabor: a que sabe a fruta. Dá a volta, como a cor. Não se paga: um sabor não é melhor do que outro.
+ *
+ * E as que nascem com a regra do cheiro a folha roída (ver outcry.ts) têm mais um, a seguir ao lugar dos outros dois, que também começa a zero:
+ * - socorro: quanto cheiro larga por cada folha que lhe arrancam. Paga-se em fruta, e só quando se usa.
  */
-export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor'] as const;
-export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7 } as const;
+export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro'] as const;
+export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8 } as const;
 /** A versão pertence à ilha e guarda-se com ela: diz quantos genes tem cada árvore e cada fruto. */
 export type FloraVersion = 1 | 2;
 /** Genes da primeira versão. */
@@ -55,10 +58,10 @@ export const STEP = 0.08, HUE_STEP = 0.03;
 /** Três casas chegam, e o que se guarda fica pequeno. */
 const neat = (v: number): number => Math.round(v * 1000) / 1000;
 export const wildFlora = (rng: Rng, genes = NF): Flora => Array.from({ length: genes }, (_, i) => ROUND.has(i) ? neat(rng.next()) % 1 : neat(rng.next()));
-/** Cada gene muda metade das vezes: as árvores têm poucas gerações para se adaptarem. O gene `asleep` só guarda lugar, e fica como está. */
-export function mutateFlora(g: Flora, rng: Rng, asleep = -1): Flora {
+/** Cada gene muda metade das vezes: as árvores têm poucas gerações para se adaptarem. Os genes `asleep` só guardam lugar, e ficam como estão. */
+export function mutateFlora(g: Flora, rng: Rng, asleep: number | readonly number[] = -1): Flora {
   return g.map((v, i) => {
-    if (i === asleep) return v;
+    if (typeof asleep === 'number' ? i === asleep : asleep.includes(i)) return v;
     if (!rng.chance(0.5)) return v;
     const n = v + rng.gauss() * (ROUND.has(i) ? HUE_STEP : STEP);
     return ROUND.has(i) ? neat(n - Math.floor(n)) % 1 : neat(Math.max(0, Math.min(1, n)));

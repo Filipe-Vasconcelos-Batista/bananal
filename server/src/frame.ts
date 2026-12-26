@@ -3,6 +3,7 @@ import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
+import { SHOWN } from './engine/outcry.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
 import { BUG, FAMILIES, familyOf, LEAST } from './engine/insects.ts';
@@ -83,7 +84,7 @@ export function nightStats(w: World): { noite: number | null; olhos: number | nu
   return { noite: share === null ? null : Math.round(share * 100), olhos: w.nights && n ? Math.round(w.creatures.reduce((s, c) => s + c.genome[G.night]!, 0) / n * 100) : null };
 }
 /** As folhas de cada árvore, uma letra por árvore, de 0 a 9, e quem as está a comer. Lido em web/src/net.ts. */
-export const encodeLeaves = (w: World): { v: string; quem: number[] } => ({ v: w.trees.map((t) => Math.round((t.leaves ?? 1) * 9)).join(''), quem: w.creatures.filter((c) => c.browsed >= 0 && w.tick - c.browsed < 3 && c.out[0]! < 0.5 && c.fodder[0] > 1).map((c) => c.id) });
+export const encodeLeaves = (w: World): { v: string; quem: number[]; /** as árvores que largaram cheiro há pouco, pela ordem delas */ cheiram?: number[] } => ({ ...(w.outcry && { cheiram: w.trees.flatMap((t, i) => t.cried !== undefined && w.tick - t.cried <= SHOWN && t.genes![F.outcry]! >= 0.02 ? [i] : []) }), v: w.trees.map((t) => Math.round((t.leaves ?? 1) * 9)).join(''), quem: w.creatures.filter((c) => c.browsed >= 0 && w.tick - c.browsed < 3 && c.out[0]! < 0.5 && c.fodder[0] > 1).map((c) => c.id) });
 /** Números por árvore em `encodeLight`. */
 export const LIGHT = 6;
 /** As contas de cada árvore, em centésimos: a densidade da copa, a parte da luz que lhe chega, e, da que apanha, as partes do tronco, da copa, da fruta e das sementes leves. Lido em web/src/light.ts. */
