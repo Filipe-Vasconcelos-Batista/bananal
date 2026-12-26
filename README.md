@@ -78,7 +78,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 ### Observar
 
 - **Ver o tempo e os acontecimentos no mapa**: chuva, neve, chão gretado na seca e gelo no frio rigoroso; um salto onde alguém nasce, uma cruz onde alguém morre e um estalo onde há uma dentada. A 16× e a 64× só se mostra parte dos nascimentos e mortes, e nenhuma dentada.
-- **Colorir o mapa** pela dieta, pelo jeito para nadar, pela energia, nas ilhas que os têm, pelo fôlego, pelas asas, pela carapaça, pelos dentes, pelo mergulho, pelas garras de escavar, por quem guarda comida, pela maneira de morder, pelo pescoço e, onde a fruta engana, por quem aprende, para ver num relance onde andam os caçadores ou quem tem fome.
+- **Colorir o mapa** pela dieta, pelo jeito para nadar, pela energia, nas ilhas que os têm, pelo fôlego, pelas asas, pela carapaça, pelos dentes, pelo mergulho, pelas garras de escavar, por quem guarda comida, pela barriga, pela maneira de morder, pelo pescoço e, onde a fruta engana, por quem aprende, para ver num relance onde andam os caçadores ou quem tem fome.
 - **Ver quem reage a quem**, nas ilhas em que há encontros: um balão por cima de quem se desvia de um bicho de outra espécie, ou se vira para ele, e um tracejado até ao outro. Mostram-se poucos de cada vez.
 - **Ver quem escolhe quem**, nas ilhas em que se escolhe o par: um coração por cima de quem acabou de ter uma cria com outro, e um coração riscado por cima de quem recusou alguém.
 - **Ver quem caça em companhia**, nas ilhas em que isso conta: um círculo tracejado à volta de uma presa em perigo que vários mordem, com uma marca por cada um.
