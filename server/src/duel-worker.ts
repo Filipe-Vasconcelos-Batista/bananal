@@ -3,9 +3,9 @@ import { parentPort, workerData } from 'node:worker_threads';
 import { duel } from './duel.ts';
 import { decodeGenome } from './engine/genome.ts';
 
-const { a, b, seed, rounds, care, breath, wings, taste, armour } = workerData as { a: string[]; b: string[]; seed: number; rounds: number; care: boolean; breath: boolean; wings: boolean; taste: boolean; armour: boolean };
+const { a, b, seed, rounds, care, breath, wings, taste, armour, insects } = workerData as { a: string[]; b: string[]; seed: number; rounds: number; care: boolean; breath: boolean; wings: boolean; taste: boolean; armour: boolean; insects: boolean };
 const ga = a.map(decodeGenome), gb = b.map(decodeGenome);
 for (let r = 0; r < rounds; r++) {
-  const counts = duel(ga, gb, seed + r * 7919, seed ^ (r + 1), 1, (n, done) => parentPort!.postMessage({ r, n, done }), (w) => { w.care = w.careMutates = care; w.breath = w.breathMutates = breath; w.wings = w.wingsMutate = wings; if (taste) w.deceive(); w.armour = w.armourMutates = armour; });
+  const counts = duel(ga, gb, seed + r * 7919, seed ^ (r + 1), 1, (n, done) => parentPort!.postMessage({ r, n, done }), (w) => { w.care = w.careMutates = care; w.breath = w.breathMutates = breath; w.wings = w.wingsMutate = wings; if (taste) w.deceive(); w.armour = w.armourMutates = armour; if (insects) w.hive(); });
   parentPort!.postMessage({ r, n: counts, done: 1 });
 }

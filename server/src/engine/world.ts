@@ -24,8 +24,8 @@ import { breathe, gaitOf, MIDDLE, paceOf, type Gait } from './stamina.ts';
 import { CROP, HARM, learn, LEARN_COST, spell, type Likes, type Taste, type Tint } from './taste.ts';
 import { makeTerrain, tileAt, type Terrain } from './terrain.ts';
 import {
-  APPETITE, ARRIVES, ASLEEP, asleep, bloom, BUG, CRUMB, edible, fade, FAINT, familyOf, FAMILIES, FEW, FOUNDERS, GULP, HALF, heed, HUSH, HUSH_EVERY, HUSH_SUMMERS, JAR, LEAST, MAX_SWARMS, mutateBug, NECTAR, NECTAR_REACH,
-  nectarSkill, NEST, pollen, ROUND, SCRAP_REACH, scrapSkill, SPLIT, SPREAD, STALE, STING, swarmUpkeep, warnings, WARNS, wildBug, yearOf, ZONE_H, ZONE_TREES, ZONE_W, type BugGenes, type Hunch, type Insects, type Swarm,
+  APPETITE, ARRIVES, bloom, BLOWN, BUG, CRUMB, edible, fade, FAINT, familyOf, FAMILIES, FEW, FOUNDERS, GULP, HALF, heed, homely, HUSH, HUSH_EVERY, HUSH_SUMMERS, JAR, LEAST, MAX_SWARMS, mutateBug, NECTAR, NECTAR_REACH,
+  nectarSkill, NEST, pollen, RESCUE, ROUND, SCRAP_REACH, scrapSkill, spends, SPLIT, SPREAD, STALE, STING, warnings, WARNS, wildBug, yearOf, ZONE_H, ZONE_TREES, ZONE_W, type BugGenes, type Hunch, type Insects, type Swarm,
 } from './insects.ts';
 import { makeTide, seaAt, shore, type Tide } from './tide.ts';
 import { CHEW, CLAD, CLAD_DAYS, has, HEAVY, noArms, pierce, SHELL_KEEP, TEETH_KEEP, type Arms } from './armour.ts';
@@ -321,23 +321,27 @@ export class World {
     const flower = trees.map((t, k) => { t.bees = Math.round(served[k]! / (served[k]! + HALF) * 1000) / 1000; return NECTAR * open * (0.35 + this.terrain.fertility[tileAt(t.x, t.y)]!) / (served[k]! + HALF); });
     const income = new Float64Array(b.swarms.length);
     for (let n = 0; n < who.length; n++) { const s = b.swarms[who[n]!]!; income[who[n]!]! += flower[where[n]!]! * nectarSkill(s.genes) * s.size; }
-    const kept: Swarm[] = [], born: Swarm[] = [];
+    const kept: Swarm[] = [], ready: Swarm[] = [];
     for (let i = 0; i < b.swarms.length; i++) {
       const s = b.swarms[i]!; if (s.size < LEAST) continue;
-      const got = income[i]! + this.scavenge(s, rng), cost = swarmUpkeep(s) * ROUND * cold * (asleep(s.genes, open) ? ASLEEP : 1), net = got - cost, hoard = s.genes[BUG.hoard]!;
+      const got = income[i]! + this.scavenge(s, rng), cost = spends(s, got, cold), net = got - cost, hoard = s.genes[BUG.hoard]!;
       if (net > 0) { const store = clamp(JAR * hoard - s.honey, 0, net * hoard); s.honey += store; s.size = Math.min(SPLIT * 1.5, s.size + net - store); }
       else { const jar = Math.min(s.honey, -net); s.honey -= jar; s.size += net + jar; }
       if (s.size < LEAST) continue;
       kept.push(s);
-      // Quem não ganha para o que gasta procura outro sítio, a não ser que esteja a dormir.
-      if (net < 0 && !asleep(s.genes, open) || !this.dry(s.x, s.y)) { const a = rng.next() * 6.2832, x = s.x + Math.cos(a) * 30, y = s.y + Math.sin(a) * 30; if (this.dry(x, y) || !this.dry(s.x, s.y)) { s.x = clamp(x, 2, W - 2); s.y = clamp(y, 2, H - 2); } }
-      if (s.size < SPLIT || b.swarms.length + born.length >= MAX_SWARMS) continue;
+      // Quem não ganha para o que gasta procura outro sítio, a não ser que não haja flores em lado nenhum.
+      if (net < 0 && !homely(s.genes, open) || !this.dry(s.x, s.y)) { const a = rng.next() * 6.2832, x = s.x + Math.cos(a) * 30, y = s.y + Math.sin(a) * 30; if (this.dry(x, y) || !this.dry(s.x, s.y)) { s.x = clamp(x, 2, W - 2); s.y = clamp(y, 2, H - 2); } }
+      if (s.size >= SPLIT) ready.push(s);
+    }
+    for (const s of ready) {
+      // Com a ilha cheia, a cria tira o ninho ao enxame mais fraco.
+      if (kept.length >= MAX_SWARMS) { let k = 0; for (let i = 1; i < kept.length; i++) if (kept[i]!.size < kept[k]!.size) k = i; if (kept[k]!.size >= s.size / 2) break; kept.splice(k, 1); }
       let x = s.x, y = s.y; for (let k = 0; k < 6; k++) { const a = rng.next() * 6.2832, d = rng.range(60, 320); x = s.x + Math.cos(a) * d; y = s.y + Math.sin(a) * d; if (this.dry(x, y)) break; x = s.x; y = s.y; }
       s.size /= 2; s.honey /= 2;
-      born.push({ id: b.next++, x, y, size: s.size, honey: s.honey, genes: mutateBug(s.genes, rng), born: this.tick });
+      kept.push({ id: b.next++, x, y, size: s.size, honey: s.honey, genes: mutateBug(s.genes, rng), born: this.tick });
     }
-    b.swarms = [...kept, ...born];
-    if (b.swarms.length < FEW && rng.chance(0.05)) { const at = this.anyLand(rng); this.settle(b, at.x, at.y, ARRIVES, 0, wildBug(rng)); }
+    b.swarms = kept;
+    if (b.swarms.length < MAX_SWARMS && rng.chance(b.swarms.length < FEW ? RESCUE : BLOWN)) { const at = this.anyLand(rng); this.settle(b, at.x, at.y, ARRIVES, 0, wildBug(rng)); }
     b.rng = rng.s; this.indexBugs();
     for (const c of this.creatures) fade(c.hunch);
   }
@@ -345,7 +349,7 @@ export class World {
   private scavenge(s: Swarm, rng: Rng): number {
     let left = APPETITE * scrapSkill(s.genes) * s.size, got = 0; if (left < 0.05) return 0;
     const cx = Math.floor(s.x / CELL), cy = Math.floor(s.y / CELL);
-    for (let gy = Math.max(0, cy - 1); gy <= Math.min(GH - 1, cy + 1); gy++) for (let gx = Math.max(0, cx - 1); gx <= Math.min(GW - 1, cx + 1); gx++) for (let i = this.fHead[gy * GW + gx]!; i >= 0; i = this.fNext[i]!) {
+    for (let gy = Math.max(0, cy - 2); gy <= Math.min(GH - 1, cy + 2); gy++) for (let gx = Math.max(0, cx - 2); gx <= Math.min(GW - 1, cx + 2); gx++) for (let i = this.fHead[gy * GW + gx]!; i >= 0; i = this.fNext[i]!) {
       const kind = this.fk[i]!; if (kind !== MEAT && (kind !== BANANA || this.hangs(i) || this.ripeness(i) < STALE) || (this.fx[i]! - s.x) ** 2 + (this.fy[i]! - s.y) ** 2 > SCRAP_REACH ** 2) continue;
       const food = this.foodEnergy(i); if (food > left && !rng.chance(left / food)) return got;
       this.fk[i] = 0; got += food; left -= food; if (left <= 0) return got;

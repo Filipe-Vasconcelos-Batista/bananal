@@ -21,36 +21,40 @@ export interface Swarm { id: number; x: number; y: number; /** operárias e mel,
 /** O dado é só desta regra. `quiet` diz, por zona da ilha, há quantos verões seguidos ninguém lá poliniza. */
 export interface Insects { rng: [number, number, number, number]; next: number; swarms: Swarm[]; quiet: number[]; /** último ano em que uma zona sem polinizadores foi notícia */ hushed: number; /** se já se contou dos mentirosos */ liars: boolean }
 
-/** Quantos enxames cabem, quantos há quando a ilha nasce, e abaixo de quantos o vento traz outros. */
+/** Quantos enxames cabem, quantos há quando a ilha nasce, e abaixo de quantos o vento os traz mais depressa. */
 export const MAX_SWARMS = 240 * AREA, FOUNDERS = 80 * AREA, FEW = 12 * AREA;
+/** Por ronda: o vento traz um enxame qualquer cerca de duas vezes por ano, e muitas mais se houver poucos. */
+export const BLOWN = 0.003 * AREA, RESCUE = 0.05;
 /** De quantos em quantos instantes os enxames comem, crescem e se dividem, todos ao mesmo tempo. */
 export const ROUND = 20;
 /** Operárias com que se divide, com que chega um enxame trazido pelo vento, e abaixo das quais acaba. */
-export const SPLIT = 60, ARRIVES = 20, LEAST = 4;
+export const SPLIT = 60, ARRIVES = 20, LEAST = 3;
 /** Uma dentada não chega ao ninho: estas operárias ficam sempre, e o enxame pode recompor-se. */
-export const NEST = 12;
+export const NEST = 15;
 /** O mel que cabe num enxame que só pense nisso. */
 export const JAR = 80;
 /** Até onde vão à procura de flores, e de restos. */
-export const NECTAR_REACH = 130, SCRAP_REACH = 60;
+export const NECTAR_REACH = 130, SCRAP_REACH = 110;
 /** Quanto gasta cada unidade de operárias por instante, e o que lhe somam, no máximo, o ferrão e o mel que se guarda. */
-export const KEEP = 0.0006, STING_KEEP = 0.4, HOARD_KEEP = 0.2;
-/** No frio, sem flores, os enxames das flores ficam em casa e gastam só esta parte. */
-export const ASLEEP = 0.4;
+export const KEEP = 0.0007, STING_KEEP = 0.2, HOARD_KEEP = 0.2;
+/** Quem não encontra nem um quarto do que gasta, como quem vive das flores no inverno, fica em casa e gasta só esta parte. */
+export const ASLEEP = 0.25;
 /** Néctar que uma árvore pode dar por ronda, no auge, e enxame com que dá metade dele. */
-export const NECTAR = 2, HALF = 60;
+export const NECTAR = 1.4, HALF = 40;
 /** Parte das próprias operárias que um enxame só de restos consegue comer numa ronda. */
-export const APPETITE = 0.05;
+export const APPETITE = 0.06;
 /** Uma banana conta como resto quando já passou do ponto (1 no ponto, 2 podre). */
 export const STALE = 1.5;
 /** Fruta que dá uma árvore sem ninguém por perto, e com tudo polinizado, em vezes a de sempre. A média de uma ilha fica perto de 1. */
-export const ALONE = 0.6, SERVED = 1.25;
+export const ALONE = 0.7, SERVED = 1.2;
 export const pollen = (served: number | undefined): number => served === undefined ? 1 : ALONE + (SERVED - ALONE) * served;
 
 /** Jeito para as flores e para os restos: quem fica a meio só tem um quarto de cada. */
 export const nectarSkill = (g: BugGenes): number => (1 - g[BUG.diet]) ** 2, scrapSkill = (g: BugGenes): number => g[BUG.diet] ** 2;
-/** Dorme quem vive das flores, quando não as há. */
-export const asleep = (g: BugGenes, open: number): boolean => open < 0.1 && g[BUG.diet] < 0.5;
+/** O que gasta numa ronda em que ganhou `got`. */
+export const spends = (s: Swarm, got: number, cold: number): number => { const all = swarmUpkeep(s) * ROUND * cold; return got < all / 4 ? all * ASLEEP : all; };
+/** No inverno das flores não vale a pena mudar de sítio à procura delas. */
+export const homely = (g: BugGenes, open: number): boolean => open < 0.1 && g[BUG.diet] < 0.5;
 /** Se há o que morder: mel, ou operárias fora do ninho. */
 export const edible = (s: Swarm): boolean => s.honey > 0.01 || s.size > NEST;
 export const swarmUpkeep = (s: Swarm): number => s.size * KEEP * (1 + STING_KEEP * s.genes[BUG.sting] + HOARD_KEEP * s.genes[BUG.hoard]);
@@ -58,7 +62,7 @@ export const swarmUpkeep = (s: Swarm): number => s.size * KEEP * (1 + STING_KEEP
 export const bloom = (growth: number): number => Math.max(0, Math.min(1.5, (growth - 0.6) / 0.75));
 
 /** O que tira uma dentada: operárias quase não alimentam, o mel alimenta muito. */
-export const CRUMB = 0.15, GULP = 1.5;
+export const CRUMB = 0.35, GULP = 1.5;
 /** O que custa uma picada do ferrão no máximo, a qualquer corpo. */
 export const STING = 1;
 /** Um enxame vê-se a metade da distância de um fruto. Sem isto tapava a fruta que cai à volta dele. */
@@ -81,7 +85,7 @@ export function fade(h: Hunch): void { for (let i = 0; i < FAMILIES; i++) h[i]! 
 const STEP = 0.08, HUE_STEP = 0.03;
 const unit = (v: number): number => Math.max(0, Math.min(1, v));
 /** O ferrão começa baixo, e o resto quase ao acaso. */
-export const wildBug = (rng: Rng): BugGenes => [rng.next(), rng.range(0, 0.4), rng.next(), rng.range(0, 0.8)];
+export const wildBug = (rng: Rng): BugGenes => [rng.next(), rng.range(0, 0.3), rng.next(), rng.range(0, 0.8)];
 export const mutateBug = (g: BugGenes, rng: Rng): BugGenes => g.map((v, i) => {
   if (!rng.chance(0.5)) return v;
   const n = v + rng.gauss() * (i === BUG.colour ? HUE_STEP : STEP); return i === BUG.colour ? n - Math.floor(n) : unit(n);

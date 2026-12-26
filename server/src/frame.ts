@@ -1,6 +1,7 @@
 import { BANANA, H, SIZE, W } from './engine/config.ts';
 import { F } from './engine/flora.ts';
 import { G } from './engine/genome.ts';
+import { BUG, LEAST } from './engine/insects.ts';
 import type { World } from './engine/world.ts';
 
 /** Um dia do filme: tick, número de bichos e 4 bytes por bicho (x, y, cor, tamanho). Lido em web/src/film.ts. */
@@ -40,4 +41,18 @@ export function encodeFrame(w: World): Buffer {
     b[o + 4] = (w.taste && w.fk[i] === BANANA && w.ft[i] ? 0 : w.fk[i]!) | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = w.hangs(i) ? 201 + Math.round(w.fv[i]! * 54) : byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
+}
+
+/** Números por enxame em `encodeSwarms`. */
+export const SWARM = 9;
+/** Os enxames que se veem, tudo seguido: número, x, y, operárias, mel, cor (0 a 255), ferrão e dieta (0 a 100), e o bicho que acabou de picar, ou 0. Lido em web/src/swarms.ts. */
+export function encodeSwarms(w: World): number[] {
+  const out: number[] = [], n = Math.round; if (!w.insects) return out;
+  for (const s of w.insects.swarms) if (s.size >= LEAST) out.push(s.id, n(s.x), n(s.y), n(s.size), n(s.honey), n(s.genes[BUG.colour] * 255), n(s.genes[BUG.sting] * 100), n(s.genes[BUG.diet] * 100), s.hit && w.tick - s.hit.tick < 40 && s.genes[BUG.sting] > 0.05 ? s.hit.id : 0);
+  return out;
+}
+/** As medidas dos enxames para o painel Números. */
+export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null } {
+  const v = w.insects?.swarms, mean = (gene: number) => v?.length ? Math.round(v.reduce((a, s) => a + s.genes[gene]!, 0) / v.length * 100) : null, restos = v ? v.filter((s) => s.genes[BUG.diet] >= 0.5).length : null;
+  return { flores: v ? v.length - restos! : null, restos, ferrao: mean(BUG.sting), mel: mean(BUG.hoard) };
 }

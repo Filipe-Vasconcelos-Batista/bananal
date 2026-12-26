@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { BANANA, DAY, SEASON, YEAR } from './engine/config.ts';
 import { G } from './engine/genome.ts';
-import { BUG, FAMILIES, familyOf, pollen, warnings, WARNS, type Swarm } from './engine/insects.ts';
+import { BUG, CRUMB, FAMILIES, familyOf, pollen, warnings, WARNS, type Swarm } from './engine/insects.ts';
 import { Rng } from './engine/rng.ts';
 import { wayOf, World } from './engine/world.ts';
 
@@ -43,7 +43,7 @@ const sort = (): void => {
 };
 w.robbed = (c, s, eat, sting) => {
   gain[Math.min(gain.length - 1, Math.floor(w.tick / SEASON))]! += eat - sting; if (w.tick <= LATE) return;
-  if (eat > 0.15) loot.honey += eat; else loot.crumbs += eat; loot.sting += sting;
+  if (eat > CRUMB) loot.honey += eat; else loot.crumbs += eat; loot.sting += sting;
   const q = bySize[quarter(c.genome[G.size]!)]!; q.bites++; q.eat += eat; q.sting += sting;
   const k = kinds.get(s.id); if (k !== undefined) { tally[k]!.dentadas++; tally[k]!.perda += eat; }
 };
