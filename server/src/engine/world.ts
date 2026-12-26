@@ -22,7 +22,7 @@ import { blank, bruise, FIERCE, linger, LOOK, NEAR, SWAYED, verdict, type Memory
 import { dawn, driftAt, heatAt } from './eras.ts';
 import { rainAt } from './rain.ts';
 import { apply, DULL, learnFrom, learned, LESSON_COST, newLore, packLore, unpackLore, type Lore, type SavedLore } from './lessons.ts';
-import { airAt, blow, FLIGHT, GUST, musk, reek, SETS, sniffed, stillAir, windAt, type Air, type Wind } from './breeze.ts';
+import { airAt, airborne, blow, FLIGHT, GUST, musk, reek, SETS, sniffed, stillAir, TAKES, windAt, type Air, type Wind } from './breeze.ts';
 import { BELLY, copySeeds, dunged, GUT, type Seed } from './seeds.ts';
 import { burden, floating, gliding, nimble, SCHOOLED, WHALE, WHALE_DAYS, type Buoy } from './weight.ts';
 import { UNLIKE, firstGenome, type Origin } from './origin.ts';
@@ -348,7 +348,9 @@ export class World {
   droughts = 1;
   randomSeeds = false;
   /** Quantas árvores nasceram de fruta comida e de fruta esquecida. Só para medir. */
-  sown = { eaten: 0, forgotten: 0 };
+  sown = { eaten: 0, forgotten: 0, blown: 0 };
+  /** Nenhuma árvore deita sementes ao vento. Para as experiências: não faz parte do estado guardado. */
+  heavy = false;
   private floraRng: Rng;
   private told: [number, number, number] | null = null;
   private toldAt = 0;
@@ -759,6 +761,11 @@ export class World {
     const p = airAt(c.x, c.y), from = this.wind.angle + Math.PI + (this.noseless ? 2 * Math.PI * ((c.id * 0.618 + Math.floor(this.tick / DAY) * 0.381) % 1) : 0), side = Math.sin(from - c.a), f = sniffed(a.fruit[p]!), m = sniffed(a.meat[p]!);
     this.waftage[0] = f; this.waftage[1] = f * side; this.waftage[2] = m; this.waftage[3] = m * side; if (a.hunt) { const h = sniffed(a.hunt[p]!); this.waftage[4] = h; this.waftage[5] = h * side; }
   }
+  /** Uma árvore deita uma semente leve ao vento. */
+  private cast(t: Tree): void {
+    const far = this.wind.force * FLIGHT * (1 - (t.genes ?? MEAN)[F.pulp]!) * this.rng.next(), x = t.x + Math.cos(this.wind.angle) * far, y = t.y + Math.sin(this.wind.angle) * far; if (x < 0 || y < 0 || x >= W || y >= H) return;
+    if (this.rng.chance(TAKES / this.crop * this.terrain.fertility[tileAt(x, y)]!) && this.sprout(x, y, t.genes, t.tall)) { this.sown.blown++; if (this.volcano) this.rooted(x, y, 'vento'); }
+  }
   /** Uma semente esquecida que o vento leva: quanto menor o fruto de que veio, mais longe. */
   private adrift(i: number): void {
     const far = this.wind.force * FLIGHT * (1 - (this.flora ? this.fg[i * this.ng + F.pulp]! : 0.5)) * this.rng.next(), x = this.fx[i]! + Math.cos(this.wind.angle) * far, y = this.fy[i]! + Math.sin(this.wind.angle) * far; if (x < 0 || y < 0 || x >= W || y >= H) return;
@@ -1121,6 +1128,7 @@ export class World {
       const t = this.trees[i]!;
       if (t.dies < this.tick) { this.trees.splice(i--, 1); this.treesRev++; if (this.wings) this.shed(); continue; }
       if (rng.chance(BANANA_RATE * g * this.crop * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!) * (this.insects ? pollen(t.bees) : 1) * (this.flora ? yieldOf(t.genes ?? MEAN, dry) : 1) * (place ? place(t) : 1) * (this.leaves ? bears(t.tall!, this.leavesFree ? 1 : t.leaves!) : 1) * (this.rain ? rainAt(this.rain, t.y, this.tick, (t.genes ?? MEAN)[F.root]!) : 1))) {
+        if (this.air?.hunt && !this.heavy && rng.chance(airborne((t.genes ?? MEAN)[F.pulp]!))) { this.cast(t); continue; }
         const a = rng.next() * 6.2832, d = 10 + 45 * rng.next();
         const x = t.x + Math.cos(a) * d, y = t.y + Math.sin(a) * d;
         const high = this.wings ? heightAt(d) : 0;

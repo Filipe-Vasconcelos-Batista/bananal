@@ -19,6 +19,14 @@ export const FRUITY = 0.02, MEATY = 0.05, HALF = 0.6;
 export const FLIGHT = 420;
 /** A parte dos frutos esquecidos cuja semente chega a levantar voo. A maior parte cai no mar, em areia ou à sombra de outra árvore. */
 export const SETS = 0.04;
+/**
+ * Sementes leves. Uma árvore de fruto pequeno deita ao vento uma parte dos frutos que daria, já sem polpa: ninguém os come, e ninguém os leva a não ser o
+ * vento. Com a polpa a meio ou acima, nenhum; com a polpa a zero, esta parte. É uma escolha entre pagar a quem leve a semente e não pagar a ninguém.
+ */
+export const AIRBORNE = 0.8;
+export const airborne = (pulp: number): number => AIRBORNE * Math.max(0, 1 - 2 * pulp);
+/** A parte das sementes leves que pega em terra boa. São muitas e trazem poucas reservas. */
+export const TAKES = 0.02;
 
 export interface Wind { angle: number; force: number }
 /** O rumo para onde sopra e a força, de 0,25 a 1. Há um rumo dominante, que a estação e os dias desviam. */
