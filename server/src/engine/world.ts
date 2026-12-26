@@ -525,7 +525,7 @@ export class World {
       }
     }
   }
-  /** Uma cria de `mother`. O cuidado, o fôlego, o aprender, as asas, a carapaça e os dentes e os neurónios a mais ou a menos sorteiam-se com dados próprios, tirados do número da cria. */
+  /** Uma cria de `mother`. O cuidado, o fôlego, o aprender, as asas, a carapaça, os dentes e os neurónios a mais ou a menos sorteiam-se com dados próprios, tirados do número da cria. */
   private child(mother: Genome, mate: Genome | null): Genome {
     const g = mutate(mate ? crossover(mother, mate, this.rng) : mother, this.rng, ...this.fixedSteps);
     if (this.careMutates) inheritCare(g, mother, mate, new Rng(Math.imul(this.seed ^ 0x5bd1e995, 31) + this.nextId));
