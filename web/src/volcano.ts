@@ -12,8 +12,8 @@ const mix = (a: RGB, b: RGB, k: number): RGB => a.map((v, i) => v + (b[i]! - v) 
 // ---------- a cor da terra nova ----------
 /** Rocha acabada de arrefecer, areia preta, e a neve que lá cai. */
 const ROCK: RGB = [58, 50, 60], SAND: RGB = [98, 88, 96], SNOW: RGB = [226, 232, 236], TOP: RGB = [128, 108, 104];
-/** Até onde, da boca, a terra é do vulcão. */
-export const extent = (f: Fire, tile: number): number => f.most * 1.29 + 2.6 * tile;
+/** Até onde, da boca, a terra é do vulcão: fica aquém da costa mais próxima. */
+export const extent = (f: Fire, tile: number): number => f.most * 1.29 + 0.6 * tile;
 /**
  * A cor de um ponto da ilha do vulcão. A rocha é preta e clareia para cima, em degraus; conforme vai dando mais, passa também em degraus à cor
  * que a terra tem nesta época. A praia fica preta para sempre.
@@ -64,14 +64,14 @@ export class Eruption {
     return { sunk: (i) => this.wet.has(i), edge };
   }
   private *tiles(f: Fire, tw: number, tile: number): Generator<[i: number, x: number, y: number, heat: number]> {
-    for (let k = 0; k < f.hot.length; k += 2) { const i = f.hot[k]!; yield [i, (i % tw + 0.3 + 0.4 * hash(i)) * tile, (Math.floor(i / tw) + 0.3 + 0.4 * hash(i + 77)) * tile, f.hot[k + 1]! / 9]; }
+    for (let k = 0; k < f.hot.length; k += 2) { const i = f.hot[k]!; yield [i, (i % tw + 0.1 + 0.8 * hash(i)) * tile, (Math.floor(i / tw) + 0.1 + 0.8 * hash(i + 77)) * tile, f.hot[k + 1]! / 9]; }
   }
   /** A lava, em tintas lisas umas dentro das outras: crosta, vermelho, laranja, amarelo. */
   private lava(g: CanvasRenderingContext2D, f: Fire, tw: number, tile: number, t: number, sunk: (i: number) => boolean, from = 0): void {
     const all = [...this.tiles(f, tw, tile)], inks: [string, number, number][] = [['#2b2029', 0.98, 0], ['#b3261e', 0.8, 0.12], ['#f0621f', 0.58, 0.34], ['#ffc13d', 0.32, 0.6]];
     for (const [ink, size, need] of inks.slice(from)) {
       g.fillStyle = ink; g.beginPath();
-      for (const [i, x, y, heat] of all) { if (heat < need || sunk(i)) continue; const r = tile * size * (0.72 + 0.28 * heat) * (1 + 0.09 * Math.sin(t / 380 + i * 1.7)) * (0.9 + 0.3 * hash(i + 5)); g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); }
+      for (const [i, x, y, heat] of all) { if (heat < need || sunk(i)) continue; const r = tile * size * (0.72 + 0.28 * heat) * (1 + 0.09 * Math.sin(t / 380 + i * 1.7)) * (0.75 + 0.6 * hash(i + 5)); g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); }
       g.fill();
     }
   }
@@ -81,13 +81,13 @@ export class Eruption {
     const drowned = [...this.tiles(f, tw, tile)].filter(([i]) => sunk(i));
     if (drowned.length > 5) {
       for (const [r, a] of [[92, 0.24], [58, 0.3]] as const) { g.globalAlpha = a * this.lit; g.fillStyle = '#b5e3d3'; g.beginPath(); g.ellipse(f.x, f.y, r * (1 + 0.03 * Math.sin(t / 700)), r * 0.8, 0.3, 0, TAU); g.fill(); }
-      for (const [ink, size, a] of [['#e2592a', 1.05, 0.5], ['#ffc061', 0.6, 0.6]] as const) { g.globalAlpha = a * this.lit; g.fillStyle = ink; g.beginPath(); for (const [i, x, y, heat] of drowned) { const r = tile * size * heat * (0.8 + 0.2 * Math.sin(t / 300 + i)); g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); } g.fill(); }
+      for (const [ink, size, a] of [['#c93a1c', 1, 0.7], ['#ff8a2b', 0.66, 0.8], ['#ffd257', 0.32, 0.85]] as const) { g.globalAlpha = a * this.lit; g.fillStyle = ink; g.beginPath(); for (const [i, x, y, heat] of drowned) { const r = tile * size * heat * (0.8 + 0.2 * Math.sin(t / 300 + i)); g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU); } g.fill(); }
     }
     g.globalAlpha = 1; this.lava(g, f, tw, tile, t, sunk);
     // Vapor onde a lava toca o mar.
     g.fillStyle = '#f3f8f7'; g.beginPath();
-    for (const i of edge.slice(0, 36)) for (let j = 0; j < 2; j++) {
-      const u = t / 1900 + hash(i * 3 + j), k = u % 1, x = (i % tw + hash(i + j * 9)) * tile + 14 * k, y = (Math.floor(i / tw) + hash(i + j * 5 + 3)) * tile - 30 * k, r = (3 + 11 * k) * (k < 0.75 ? 1 : (1 - k) * 4); g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU);
+    const every = Math.max(1, Math.ceil(edge.length / 16)); for (const [n, i] of edge.entries()) for (let j = 0; j < 2; j++) {
+      if (n % every) continue; const u = t / 1900 + hash(i * 3 + j), k = u % 1, x = (i % tw + hash(i + j * 9)) * tile + 14 * k, y = (Math.floor(i / tw) + hash(i + j * 5 + 3)) * tile - 30 * k, r = (2.5 + 9 * k) * (k < 0.75 ? 1 : (1 - k) * 4); g.moveTo(x + r, y); g.arc(x, y, r, 0, TAU);
     }
     g.globalAlpha = 0.62; g.fill(); g.globalAlpha = 1;
   }
@@ -101,7 +101,7 @@ export class Eruption {
       for (const p of all) { const x = f.x + p.x + SHADE[0] * p.high, y = f.y + p.y + (SHADE[1] - WIND[1]) * p.high * 0.8, r = p.r * p.a * 0.95; g.moveTo(x + r, y); g.ellipse(x, y, r, r * 0.8, 0, 0, TAU); }
       g.fill();
       for (const p of all) {
-        const x = f.x + p.x, y = f.y + p.y, l = 34 + 46 * p.high / HIGH + p.tone * 12; if (!v.seen(x, y)) continue;
+        const x = f.x + p.x, y = f.y + p.y, l = 27 + 50 * p.high / HIGH + p.tone * 12; if (!v.seen(x, y)) continue;
         // Duas tintas por baforada: a escura, e a clara do lado do sol.
         g.globalAlpha = p.a * this.lit * veil; g.fillStyle = `hsl(285 7% ${l}%)`; g.beginPath(); g.arc(x, y, p.r, 0, TAU); g.fill();
         g.fillStyle = `hsl(300 8% ${l + 11}%)`; g.beginPath(); g.arc(x - p.r * 0.2, y - p.r * 0.24, p.r * 0.68, 0, TAU); g.fill();
@@ -118,10 +118,9 @@ export class Eruption {
   glow(g: CanvasRenderingContext2D, f: Fire, v: View, hello: Relief & { tw: number; tile: number }): void {
     if (!v.seen(f.x, f.y) && !this.near(f, v)) return; const t = this.still ? 0 : v.now, { tw, tile } = hello, { sunk } = this.shore(f, hello, tw);
     if (v.dark > 0.02 && f.hot.length) { g.globalAlpha = Math.min(1, v.dark * 1.15); this.lava(g, f, tw, tile, t, sunk, 1); }
-    g.globalCompositeOperation = 'screen'; const halo = this.halo ??= ring(), at = (x: number, y: number, r: number, a: number) => { g.globalAlpha = a; g.drawImage(halo, x - r, y - r, r * 2, r * 2); };
-    for (const [i, x, y, heat] of this.tiles(f, tw, tile)) if (!((i + Math.floor(i / tw)) % 2)) at(x, y, 46, heat * (0.08 + 0.3 * v.dark));
-    if (this.lit > 0) at(f.x, f.y, 150 + 90 * v.dark + 6 * Math.sin(t / 210), this.lit * (0.28 + 0.5 * v.dark) * (1 + 0.08 * Math.sin(t / 130)));
-    g.globalCompositeOperation = 'source-over';
+    const halo = this.halo ??= gleam(), at = (x: number, y: number, r: number, a: number) => { g.globalAlpha = a; g.drawImage(halo, x - r, y - r, r * 2, r * 2); };
+    for (const [i, x, y, heat] of this.tiles(f, tw, tile)) if (!((i + Math.floor(i / tw)) % 2)) at(x, y, 46, heat * (0.05 + 0.3 * v.dark));
+    if (this.lit > 0) at(f.x, f.y, 120 + 150 * v.dark + 6 * Math.sin(t / 210), this.lit * (0.3 + 0.55 * v.dark) * (1 + 0.08 * Math.sin(t / 130)));
     if (this.lit > 0) {
       g.strokeStyle = '#ffd257'; g.lineCap = 'round'; g.lineWidth = Math.max(1.8, 1.4 / v.zoom); g.globalAlpha = this.lit; g.beginPath();
       for (let i = 0; i < 26; i++) {
@@ -133,9 +132,9 @@ export class Eruption {
     g.globalAlpha = 1;
   }
 }
-/** A mancha do clarão, em rodelas lisas como os outros brilhos da noite. */
-function ring(): HTMLCanvasElement {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 192; const g = cv.getContext('2d')!;
-  for (const [r, ink, a] of [[95, '#ff5a1f', 0.16], [76, '#ff5a1f', 0.2], [56, '#ff7a26', 0.26], [36, '#ff9a35', 0.4], [19, '#ffd27a', 0.6]] as const) { g.globalAlpha = a; g.fillStyle = ink; g.beginPath(); g.arc(96, 96, r, 0, TAU); g.fill(); }
-  return cv;
+/** A mancha do clarão: pinta-se uma vez, forte no meio e a perder-se para fora. */
+function gleam(): HTMLCanvasElement {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 192; const g = cv.getContext('2d')!, r = g.createRadialGradient(96, 96, 0, 96, 96, 96);
+  for (const [at, ink] of [[0, 'rgba(255,214,120,.95)'], [0.1, 'rgba(255,160,54,.8)'], [0.28, 'rgba(244,98,31,.45)'], [0.6, 'rgba(214,58,38,.16)'], [1, 'rgba(180,30,40,0)']] as const) r.addColorStop(at, ink);
+  g.fillStyle = r; g.fillRect(0, 0, 192, 192); return cv;
 }

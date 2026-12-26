@@ -178,7 +178,7 @@ export class IslandMap {
       // Manchas lisas, como numa impressão a poucas tintas
       const lush = this.hello.rain ? 1.5 - 1.15 * y * S / h : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
       let c: readonly number[] = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
-      if (!wet && fire && Math.abs(x * S - fire.x) < wide && Math.abs(y * S - fire.y) < wide) c = rock(c, v, sample(f, x * S, y * S), !band, season === 3);
+      if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, sample(f, x * S, y * S), !band, season === 3);
       if (this.hello.climate) {
         // De uma ponta à outra em degraus, com as margens a seguir o relevo.
         const k = x * S / w * 2 - 1 + drift + (v - 0.45) * 0.5 + Math.sin(y * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
