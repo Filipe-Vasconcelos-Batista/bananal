@@ -770,6 +770,43 @@ A sede leva-os à água, isso vê-se. Mas houve menos bichos e, em três das cin
 
 O que isto **não** mostra: que a sede separe as espécies, nem que uma sede mais leve fizesse o mesmo. Cinco ilhas são poucas para uma medida que varia tanto de umas para as outras. Também não medi se quem se encontra na água faz alguma coisa por causa disso.
 
+## Há medo antes do mal?
+
+Cada bicho via o vizinho mais próximo sem saber o que ele andava a fazer, e sem se lembrar de nada. Dei-lhe quatro sentidos: se o vizinho vem ou vai, se acabou de morder alguém, o que lhe fizeram os dessa cor, e se a cor é nova. Depois perguntei: quem já foi mordido por uma cor afasta-se de um desconhecido dessa cor, antes de ele lhe morder? Critério em [2026-12-26-encontros.md](experiencias/2026-12-26-encontros.md), escrito antes de correr: cinco sementes (1041 a 1045), 25 anos, limite de 2,78 erros-padrão. No controlo, cada bicho sente a opinião que tem de outra cor.
+
+**Quanto se afastam mais de um desconhecido com uma cor que já os mordeu do que de um com outra cor?** Durante o primeiro segundo, em partes da velocidade máxima:
+
+| Semente | Memória certa | Memória baralhada | Diferença |
+|---|---|---|---|
+| 1041 | +0,004 | −0,076 | +0,080 |
+| 1042 | +0,006 | −0,009 | +0,015 |
+| 1043 | +0,032 | −0,037 | +0,069 |
+| 1044 | +0,006 | −0,006 | +0,013 |
+| 1045 | +0,000 | −0,030 | +0,030 |
+| Média (erro-padrão) | +0,009 (0,006) | −0,032 (0,013) | **+0,041 (0,014)** |
+
+**Sim**, pelo critério: 2,97 erros-padrão, quando o limite era 2,78, e o mesmo sinal nas cinco ilhas. Eu esperava «não sei», e enganei-me. Mas é um «sim» com três avisos:
+
+- **É muito pouco.** Quatro centésimos da velocidade máxima são, num corpo médio, uns 2 pontos do mapa num segundo, e o corpo tem perto de 20 de comprimento. Não se vê a olho.
+- **Não é uma fuga.** Com ou sem memória, os bichos andam em direção a quem acabam de ver, talvez só porque andam para a frente e é para aí que veem. Quem tem a memória certa aproxima-se dos dois tipos quase por igual: a diferença, +0,009, só por si não se distingue de zero (1,7 erros-padrão).
+- **O controlo não é neutro.** Uma memória baralhada não é só ruído: engana. Dá má opinião de quem não fez mal e tira-a a quem fez, e quem a usar pode ir para o lado errado. Três quartos da diferença são o lado baralhado abaixo de zero, e só um quarto o lado certo acima. O que isto mostra bem é que os cérebros usam a opinião. Que ela, certa, os afaste do perigo, mostra-o muito menos.
+
+**Só para descrever**, sem tirar conclusões:
+
+| | Memória certa | Memória baralhada | Diferença (erro-padrão) |
+|---|---|---|---|
+| Vizinhos vistos que são de outra espécie | 38,8% | 34,8% | +4,0 pontos (4,5) |
+| Habitantes | 228 | 226 | +2 (17) |
+| Espécies com nome | 7,0 | 6,7 | +0,4 (0,9) |
+| Tempo com caçadores | 55,6% | 58,7% | −3,1 pontos (27,6) |
+| Tempo com nadadores | 84,3% | 91,1% | −6,7 pontos (6,5) |
+| Tempo com terrestres | 94,5% | 89,2% | +5,3 pontos (12,3) |
+| Tempo com os três | 44,8% | 45,6% | −0,8 pontos (19,5) |
+
+**O que correu mal.** Na afinação, a medida contava o mesmo desconhecido sempre que ele voltava a ser o mais próximo. Mudei-a antes de validar, para contar só a primeira vez. E a notícia de que duas espécies passam a evitar-se pedia seis desvios em cada dez vezes que se vissem, o que nunca aconteceu. Medi quanto é costume em duas ilhas, uma ou duas em dez, e baixei para três. Isto fiz enquanto a validação corria, mas a notícia não mexe na ilha.
+
+O que isto **não** mostra: que a memória ajude a viver, porque não pus os que a têm contra os que não a têm. Também não separei a memória dos outros três sentidos, iguais nos dois braços. E passar o limite por tão pouco, com cinco ilhas, pede que alguém repita.
+
 ## Repetir
 
 ```sh
@@ -804,6 +841,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/minds.ts 961 20 cresce simples 6 0.5 # semente, anos, braço («mudo» e «fixo» são os outros), mundo (simples ou engana), provas, anos de cada uma
 ./dev.sh server node src/waterhole.ts 1001 25 sede > ilhas/1001-sede.json # semente, anos; «rios» é o controlo, sem sede, e «sem» a ilha sem rios
 ./dev.sh server node src/waterhole.ts ilhas      # junta uma pasta com tudo isto e compara
+./dev.sh server node src/wary.ts 1041 25 certo > ilhas/1041-certo.json # semente, anos; «baralhado» é o controlo, e «sem» a ilha sem encontros
+./dev.sh server node src/wary.ts ilhas          # junta uma pasta com tudo isto e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

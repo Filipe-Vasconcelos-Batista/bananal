@@ -27,11 +27,11 @@ export function linger(m: Memory, family: number, ticks: number): void { m.views
 /** Quanto tem de mudar o que um bicho faz, por causa do vizinho, para se dizer que se desviou dele ou se virou para ele. */
 export const SWAYED = 0.5;
 /**
- * Duas espécies evitam-se quando, num ano, pelo menos seis em cada dez vezes que se veem se desviam, as duas. Deixam de se evitar abaixo de
- * três em dez, numa delas. `n` conta as vezes que cada uma viu a outra e `away` as que se desviou. A chave são os números das duas espécies.
+ * Duas espécies evitam-se quando, num ano, cada uma se desvia da outra pelo menos três em cada dez vezes que a vê: o costume é uma ou duas. Deixam de se evitar
+ * quando uma delas o faz menos de uma vez e meia em dez. `n` conta as vezes que cada uma viu a outra e `away` as que se desviou. A chave são os números das duas espécies.
  */
 export interface Pair { n: [number, number]; away: [number, number]; shy: boolean }
-export const SHY = { from: 0.6, to: 0.3, least: 40 } as const;
+export const SHY = { from: 0.3, to: 0.15, least: 40 } as const;
 /** De quanto em quanto tempo se olha para todos, para a crónica. */
 export const LOOK = 300;
 /** Se este ano mudou alguma coisa entre as duas: diz-se se passam a evitar-se, ou se deixam de o fazer. */

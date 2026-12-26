@@ -46,7 +46,7 @@ test('o olhar: diz quem se desviou de quem, e com que cor na memória', () => {
   c.memory.views[f] = c.memory.known[f] = 0; assert.equal(print(w), s);
 });
 test('é notícia quando duas espécies passam a evitar-se, e quando deixam', () => {
-  const p = (x: number, y: number, shy: boolean, n: number = SHY.least): Pair => ({ n: [n, n], away: [x * n, y * n], shy }); assert.equal(verdict(p(0.7, 0.7, false)), true); assert.equal(verdict(p(0.7, 0.5, false)), null); assert.equal(verdict(p(0.7, 0.7, true)), null); assert.equal(verdict(p(0.7, 0.1, true)), false); assert.equal(verdict(p(1, 1, false, 10)), null);
+  const p = (x: number, y: number, shy: boolean, n: number = SHY.least): Pair => ({ n: [n, n], away: [x * n, y * n], shy }); assert.equal(verdict(p(SHY.from, 1, false)), true); assert.equal(verdict(p(1, SHY.from / 2, false)), null); assert.equal(verdict(p(SHY.from, 1, true)), null); assert.equal(verdict(p(1, SHY.to / 2, true)), false); assert.equal(verdict(p(1, 1, false, 10)), null);
   for (const type of ['evitam-se', 'já não se evitam']) assert.match(narrate({ tick: 0, type, data: { id: 1, a: 'Musa rubra', b: 'Musa lenta' } })!.text, /Musa rubra.*Musa lenta/);
 });
 for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.minds = w.mindsMutate = true; w.deceive(); w.hive(); w.irrigate(); }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {

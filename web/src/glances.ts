@@ -58,8 +58,8 @@ export class Glances {
       const age = (now - s.at) / LIFE, pop = v.still ? 1 : age < 0.1 ? 1.12 * Math.sin(age / 0.1 * 1.8) : 1; g.globalAlpha = Math.min(1, (1 - age) * 5);
       const a = o ? Math.atan2(o.y - p.y, o.x - p.x) : 0, from = p.c.r * 1.5, to = o ? Math.hypot(o.x - p.x, o.y - p.y) - o.c.r * 1.5 : 0;
       // Um tracejado até ao outro, para se ver de quem se trata.
-      if (to - from > 8 / zoom) for (const [ink, w] of [[INK, 4.2], [PAPER[s.kind]!, 2.2]] as const) {
-        g.strokeStyle = ink; g.lineWidth = w / zoom; g.lineCap = 'round'; g.setLineDash([0.1, 7 / zoom]); g.beginPath(); g.moveTo(p.x + Math.cos(a) * from, p.y + Math.sin(a) * from); g.lineTo(p.x + Math.cos(a) * to, p.y + Math.sin(a) * to); g.stroke(); g.setLineDash([]);
+      if (to - from > 8 / zoom) for (const [ink, w] of [[INK, 5.4], [PAPER[s.kind]!, 3.4]] as const) {
+        g.strokeStyle = ink; g.lineWidth = w / zoom; g.lineCap = 'round'; g.setLineDash([0.1, 8 / zoom]); g.beginPath(); g.moveTo(p.x + Math.cos(a) * from, p.y + Math.sin(a) * from); g.lineTo(p.x + Math.cos(a) * to, p.y + Math.sin(a) * to); g.stroke(); g.setLineDash([]);
       }
       g.save(); g.translate(p.x, p.y - p.c.r * 1.15); g.scale(pop, pop); drawSign(g, s.kind, size, a); g.restore();
     }

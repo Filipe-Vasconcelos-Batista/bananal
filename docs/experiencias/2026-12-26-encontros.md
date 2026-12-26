@@ -52,3 +52,9 @@ A parte dos vizinhos vistos que é de outra espécie, nos últimos dez anos. Dos
 «Não sei». A opinião está lá e muda depressa, mas para servir de alguma coisa o cérebro tem de ligar esse sentido à volta que dá, e o lado para onde fugir vem noutra entrada. Numa rede tão pequena isso é difícil de acertar em 25 anos. E quem vive cercado de uma cor que morde não ganha muito em fugir de todos os que a têm.
 
 Dê o que der, a regra só existe nas ilhas em que alguém a escolher.
+
+## Notas depois da validação
+
+- As 10 corridas acabaram sem erros, à primeira, e nenhuma ilha ficou de fora. Resposta: **sim**, por pouco: +0,041, com erro-padrão 0,014 (2,97 erros-padrão). Enganei-me na previsão. Os resultados e os avisos estão no [caderno](../experiencias.md#há-medo-antes-do-mal).
+- Só depois de ver os números reparei que o controlo não é neutro: uma memória baralhada pode empurrar para o lado errado, e três quartos da diferença são esse lado abaixo de zero. O critério ficou como estava.
+- Enquanto a validação corria mudei o limiar da notícia de que duas espécies se evitam. Não mexe na ilha nem nestes números.
