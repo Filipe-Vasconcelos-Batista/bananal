@@ -71,6 +71,18 @@ Aqui não o consegui mostrar. A mesma ilha segue três caminhos a partir do ano 
 
 Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pontos, com erros-padrão de 6 e 5). A medida foi mal escolhida: esta ilha renova-se tão depressa que, mesmo sem catástrofe, quase tudo já é novo ao fim de cinco anos. O salto do primeiro ano é grande, mas não era a pergunta combinada, e com poucos sobreviventes a ilha volta a criar bichos ao acaso, o que pode explicar parte dele. O que se vê bem é a recuperação: de cerca de 13 sobreviventes, a população volta ao normal num ano.
 
+## Os mundos grandes envelhecem?
+
+**Parece que sim, mas isto não é uma experiência: é o que está escrito nos arquivos de três mundos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. Conto as espécies com nome no balanço de cada ano.
+
+| Mundo | Máximo nos anos que vi | Ano 25 | Ano 50 | Ano 80 | Ano 100 |
+|---|---|---|---|---|---|
+| Clima e árvores com ADN | 25 | 25 | 13 | 5 | 4 |
+| O mesmo, com chuva | 16 | 10 | 9 | 3 | 3 |
+| O mesmo, com chuva, peso e asas | 58 | 40 | 23 | 7 | 9 |
+
+Os três nascem cheios de espécies e perdem quase todas. O das asas foi de longe o mais rico enquanto novo e acabou só um pouco acima dos outros. São três mundos, um de cada, por isso não digo que alguma regra ajude. Mas chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar. O que falta saber é o que mantém um mundo variado ao fim de 80.
+
 ## Um inverno longo derruba os gigantes?
 
 **Não: sobraram os grandes, ao contrário do que se conta dos dinossauros. E oito anos depois já não se via diferença.** Num mundo de quatro ilhas, no ano 60, durante meio ano só nasceu 15% da fruta e das algas de sempre. Dos 734 bichos sobraram entre 62 e 102. Para comparar, noutro futuro do mesmo mundo morreram logo outros tantos, mas à sorte, e num terceiro não aconteceu nada. Cinco réplicas de 12 anos, com as regras e o [critério](experiencias/2026-12-25-asteroide.md) escritos antes. Com cinco pares são precisos 2,78 erros-padrão.
