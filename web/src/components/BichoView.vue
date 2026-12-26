@@ -136,7 +136,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.sea" class="facts">{{ walks(bicho.sea) }}</p>
       <p v-if="state.hello?.origin" class="facts">{{ strays(bicho.genes, state.hello.origin) }}</p>
       <p v-if="bicho.buoy && !state.lost && weighs(bicho.buoy)" class="facts">{{ weighs(bicho.buoy) }}</p>
-      <p v-if="bicho.nose && !state.lost && Math.max(bicho.nose.fruit, bicho.nose.meat) > 0.15" class="facts">O vento traz-lhe cheiro a {{ bicho.nose.fruit <= 0.15 ? 'carne' : bicho.nose.meat <= 0.15 ? 'fruta madura' : 'fruta madura e a carne' }}.</p>
+      <p v-if="bicho.nose && !state.lost && Math.max(bicho.nose.fruit, bicho.nose.meat) > 0.15" class="facts">O vento traz-lhe cheiro a {{ bicho.nose.fruit <= 0.15 ? 'carne' : bicho.nose.meat <= 0.15 ? 'fruta madura' : 'fruta madura e a carne' }}.<template v-if="Math.abs(bicho.nose.rising ?? 0) > 0.15"> O da comida que lhe serve está a {{ bicho.nose.rising! > 0 ? 'subir' : 'descer' }}.</template></p>
       <p v-if="bicho.seeds && !state.lost" class="facts">Leva {{ bicho.seeds === 1 ? 'uma semente' : `${['', '', 'duas', 'três', 'quatro'][bicho.seeds]} sementes` }} na barriga. {{ bicho.seeds === 1 ? 'Vai' : 'Vão' }} cair onde calhar.</p>
       <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>
       <p v-if="bicho.seabird && !state.lost && gulls(bicho.seabird)" class="facts">{{ gulls(bicho.seabird) }}</p>

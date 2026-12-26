@@ -9,6 +9,7 @@ import { drawGleam } from './eyes';
 import { Glances } from './glances';
 import { drawMunch, Meadow } from './grass';
 import { lawn } from './lawn';
+import { drawPerfume, scent } from './perfume';
 import { drawBrowse, drawTall, fronds, grownTo, STEPS, tree } from './leaves';
 import { Hunts } from './hunts';
 import { Night } from './night';
@@ -210,9 +211,13 @@ export class IslandMap {
   private crown(hue: number, left = STEPS): HTMLCanvasElement { const k = Math.floor(hue * 8) % 8, j = left * 8 + k; return this.crowns[j] ??= this.paintPalm(leafColors(k / 8), 0, left); }
   /** Onde se comem as folhas: a altura da árvore que está em `live.trees[i]`, o tamanho do desenho e quantas folhas lhe restam. */
   private stand(i: number): { tall: number | null; by: number; left: number } { const t = live.treeTall?.[i / 2]; return t === undefined ? { tall: null, by: 1, left: STEPS } : { tall: t / 100, by: grownTo(t / 100), left: fronds(+(live.treeLeaves[i / 2] ?? 9) / 9) }; }
-  /** O que se diz da bananeira que está neste ponto do ecrã, onde elas têm altura. */
+  /** O que se diz da bananeira que está neste ponto do ecrã, onde elas têm altura ou perfume. */
   describe(px: number, py: number): string | null {
-    const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) { const t = this.stand(i); if (t.tall !== null && Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) < 27 * t.by) return tree(t.tall, +(live.treeLeaves[i / 2] ?? 9) / 9); }
+    const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
+      const t = this.stand(i), dna = this.hello.perfume ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue;
+      return [t.tall === null ? '' : tree(t.tall, +(live.treeLeaves[i / 2] ?? 9) / 9), dna ? scent(dna[6] ?? 0, dna[0]!) : ''].filter(Boolean).join(' ');
+    }
+   
     return null;
   }
   /** `left` diz quantos pares de folhas ainda tem: das outras fica só a nervura, castanha. */
@@ -343,6 +348,7 @@ export class IslandMap {
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, dna, x, y, s);
       this.fx.palm(g, this.crown(dna[3]!, t.left), x, y, now, this.season, z, s);
       g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
+      if (hello.perfume && this.zoom > 1.2) drawPerfume(g, dna[6] ?? 0, x, y, s, this.still ? 0 : now / 1000);
     }
     g.globalAlpha = 1;
     for (const i of high) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1);

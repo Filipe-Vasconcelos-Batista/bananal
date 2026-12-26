@@ -21,6 +21,7 @@ const RULES: [string, [string, string][]][] = [
     ['erva', 'Erva, que só sustenta quem é grande'],
     ['folhas', 'Folhas que se comem, pescoços e árvores altas'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
+    ['perfume', 'Fruta perfumada, e um cheiro que diz de onde vem'],
     ['despensa', 'Fruta que se enterra para depois, e que às vezes dá uma árvore'],
   ]],
   ['Os corpos', [
