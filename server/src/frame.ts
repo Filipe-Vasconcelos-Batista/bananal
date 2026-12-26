@@ -2,7 +2,7 @@ import { BANANA, H, SIZE, W } from './engine/config.ts';
 import { F } from './engine/flora.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
-import { BUG, LEAST } from './engine/insects.ts';
+import { BUG, familyOf, LEAST } from './engine/insects.ts';
 import { SPRING } from './engine/rivers.ts';
 import type { World } from './engine/world.ts';
 
@@ -59,6 +59,12 @@ export function encodeSwarms(w: World): number[] {
   const out: number[] = [], n = Math.round; if (!w.insects) return out;
   for (const s of w.insects.swarms) if (s.size >= LEAST) out.push(s.id, n(s.x), n(s.y), n(s.size), n(s.honey), n(s.genes[BUG.colour] * 255), n(s.genes[BUG.sting] * 100), n(s.genes[BUG.diet] * 100), s.hit && w.tick - s.hit.tick < 40 && s.genes[BUG.sting] > 0.05 ? s.hit.id : 0);
   return out;
+}
+/** Números por olhar em `encodeGlances`. */
+export const GLANCE = 3;
+/** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Lido em web/src/glances.ts. */
+export function encodeGlances(w: World): number[] {
+  return w.swayed().sort((a, b) => Math.abs(b.toward) - Math.abs(a.toward) || a.c.id - b.c.id).flatMap(({ c, o, toward }) => { const f = familyOf(o.genome[G.hue]!); return [c.id, o.id, toward < 0 ? c.memory.views[f]! < -0.1 ? 1 : 2 : c.memory.known[f]! < 0.5 ? 3 : 4]; });
 }
 /** As medidas dos enxames para o painel Números. */
 export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null } {

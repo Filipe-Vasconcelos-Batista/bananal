@@ -18,6 +18,7 @@ import {
 } from './parasites.ts';
 import { DAILY, isleAt, islesOf, voyage, type Isle } from './isles.ts';
 import { EXTRA, type Extra } from './extra.ts';
+import { blank, bruise, FIERCE, linger, LOOK, NEAR, SWAYED, verdict, type Memory, type Pair } from './encounters.ts';
 import { dawn, driftAt, heatAt } from './eras.ts';
 import { rainAt } from './rain.ts';
 import { burden, nimble } from './weight.ts';
@@ -66,6 +67,8 @@ export interface Creature {
   shell: number; teeth: number;
   /** Água que lhe resta, de 0 a 1, e quantas reservas normais leva. Só mexe, e só se guarda, nas ilhas com rios. */
   water: number; flask: number;
+  /** O que aprendeu de cada família de cores dos outros bichos, e o último instante em que mordeu alguém. Só mexem, e só se guardam, nas ilhas com encontros. */
+  memory: Memory; struck: number;
   /** Derivados do genoma, recalculados ao carregar. */
   r: number; emax: number; vmax: number; range: number; cosFov: number; life: number; upkeep: number; gait: Gait;
   /** Quantos neurónios tem, e o genoma com que pensa: é o seu, a não ser numa experiência. */
@@ -106,8 +109,8 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
-  creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'neurons' | 'mind' | 'wind' | 'down' | 'wing' | 'lift' | 'reach' | 'likes' | 'hunch' | 'shell' | 'teeth' | 'water' | 'flask'> & { genome: string; out: number[]; wind?: number; water?: number; down?: number; likes?: Likes; hunch?: Hunch })[];
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; tide?: Tide; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com encontros. */ encounters?: [string, Pair][]; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
+  creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'neurons' | 'mind' | 'wind' | 'down' | 'wing' | 'lift' | 'reach' | 'likes' | 'hunch' | 'shell' | 'teeth' | 'water' | 'flask' | 'memory' | 'struck'> & { genome: string; out: number[]; wind?: number; water?: number; memory?: Memory; struck?: number; down?: number; likes?: Likes; hunch?: Hunch })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[]; /** Onde a fruta engana, a cor de cada alimento. */ tint?: number[] };
   flora?: FloraState;
@@ -193,6 +196,14 @@ export class World {
   scent: [near: number, side: number, ahead: number] = [0, 0, 0];
   /** Mortos de sede neste instante. */
   private parched = new Set<number>();
+  /** Os pares de espécies que se têm visto, ou null onde não há encontros. Escolhe-se quando a ilha nasce, com `acquaint`, e guarda-se com ela. */
+  encounters: Map<string, Pair> | null = null;
+  /** O que se sente em vez da opinião verdadeira, e quem mediu quer saber de cada dentada e de cada vizinho visto. Para as experiências: não fazem parte do estado guardado. */
+  regard: ((c: Creature, family: number) => number) | null = null;
+  bitten: ((c: Creature, by: Creature) => void) | null = null;
+  met: ((c: Creature, o: Creature | null) => void) | null = null;
+  /** O vizinho mais próximo que via o último bicho que sentiu. */
+  private beside: Creature | null = null;
   /** Os sentidos a mais desta ilha (ver extra.ts), e os mesmos num número. Vêm das regras. */
   private extra: Extra[] = [];
   extras = 0;
@@ -322,6 +333,39 @@ export class World {
     this.rivers = this.flaskMutates = true; this.wake(); this.flood();
     const n = this.trees.length; this.trees = this.trees.filter((t) => !this.now!.fresh[tileAt(t.x, t.y)]); for (let k = this.trees.length; k < n; k++) this.sproutAnywhere();
     this.treesRev++;
+  }
+  /** A partir daqui cada bicho lembra-se de quem o mordeu, e nota o que os outros fazem. */
+  acquaint(): void { this.encounters = new Map(); this.wake(); }
+  /** O que fica de um instante ao pé do vizinho mais próximo. Só se sente de dois em dois. */
+  private mingle(c: Creature): void {
+    const o = this.beside; this.met?.(c, o);
+    if (o && this.tick - o.struck >= FIERCE && Math.hypot(o.x - c.x, o.y - c.y) < c.r + o.r + NEAR) linger(c.memory, familyOf(o.genome[G.hue]!), 2);
+  }
+  /**
+   * O que um bicho está a fazer por causa do vizinho que vê: pensa-se com ele e sem ele, no mesmo instante. `toward` é positivo se se vira ou anda mais
+   * para ele, e negativo se se desvia. Não muda o futuro. Quem chama já arrumou os bichos por casas.
+   */
+  sway(c: Creature): { o: Creature; toward: number } | null {
+    const rng = this.rng, inp = new Float64Array(this.inp.length), beside = this.beside; this.rng = new Rng([...rng.s]); this.sense(c, inp); this.rng = rng; const o = this.beside; this.beside = beside; if (!o) return null;
+    const a = new Float32Array(NO), b = new Float32Array(NO), side = inp[12]!, ahead = inp[13]!; think(c.mind, inp, a);
+    inp.fill(0, 11, this.breath ? 16 : 17); this.extra.forEach((e, j) => { if (e.other) inp[NI + j] = 0; }); think(c.mind, inp, b);
+    return { o, toward: (a[1]! - b[1]!) * side + (Math.max(0, a[0]!) - Math.max(0, b[0]!)) * ahead };
+  }
+  /** Todos os que neste momento se viram para um de outra espécie, ou se desviam dele. Só para mostrar. */
+  swayed(): { c: Creature; o: Creature; toward: number }[] { this.index(); return this.creatures.flatMap((c) => { const s = this.sway(c); return s && s.o.species !== c.species && Math.abs(s.toward) >= SWAYED ? [{ c, ...s }] : []; }); }
+  /** Quatro vezes por dia conta quem se desviou de quem, e uma vez por ano vê se duas espécies passaram a evitar-se, ou deixaram. */
+  private lookForGrudges(all: Map<string, Pair>): void {
+    for (const c of this.creatures) {
+      const s = this.sway(c); if (!s || s.o.species === c.species) continue;
+      const [a, b] = [Math.min(c.species, s.o.species), Math.max(c.species, s.o.species)], i = c.species === a ? 0 : 1; if (!this.species.get(a)!.recognised || !this.species.get(b)!.recognised) continue;
+      let p = all.get(`${a}-${b}`); if (!p) all.set(`${a}-${b}`, p = { n: [0, 0], away: [0, 0], shy: false }); p.n[i]++; if (s.toward <= -SWAYED) p.away[i]++;
+    }
+    if (this.tick % YEAR) return;
+    for (const [k, p] of all) {
+      const [a, b] = k.split('-').map((id) => this.species.get(+id)), now = verdict(p); if (!a || !b) { all.delete(k); continue; }
+      if (now !== null) { p.shy = now; this.emit(now ? 'evitam-se' : 'já não se evitam', { id: a.id, a: a.name, b: b.name }); }
+      p.n = [0, 0]; p.away = [0, 0]; if (!p.shy) all.delete(k);
+    }
   }
   /** Uma vez por estação: quanta água há em cada rio. */
   private flood(): void {
@@ -580,7 +624,7 @@ export class World {
       id: this.nextId++, parent: parent?.id ?? 0, species: 0, gen: (parent?.gen ?? 0) + 1, born: this.tick,
       x: clamp(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
       energy, health: 1, cooldown: MATURITY, kids: 0, kills: 0, eaten: 0, name: null,
-      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, gave: -1, got: -1, wind: 1, down: 0, wing: 0, lift: 0, reach: 0, likes: [0, 0], hunch: new Array<number>(FAMILIES).fill(0), shell: 0, teeth: 0, /** com tanta sede como quem o gerou */ water: parent?.water ?? 1, flask: 1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE), neurons: 0, mind: genome,
+      genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, gave: -1, got: -1, wind: 1, down: 0, wing: 0, lift: 0, reach: 0, likes: [0, 0], hunch: new Array<number>(FAMILIES).fill(0), shell: 0, teeth: 0, /** com tanta sede como quem o gerou */ water: parent?.water ?? 1, flask: 1, memory: blank(), struck: -FIERCE, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE), neurons: 0, mind: genome,
     };
     if (this.minds && !parent) this.nextPiece = Math.max(this.nextPiece, lastPiece(genome) + 1);
     this.derive(c);
@@ -909,7 +953,8 @@ export class World {
     // Onde há insetos, o mesmo sentido traz a opinião sobre a cor do enxame, quando é ele o mais próximo, e nada nos outros casos.
     if (ib >= 0) { const f = familyOf(swarms![ib]!.genes[BUG.colour]!); inp[21] = c.hunch[f]!; } else if (swarms && !this.taste) inp[21] = 0;
     if (this.rivers) this.smell(c, range, cos, sin);
-    for (let j = 0; j < this.extra.length; j++) inp[NI + j] = this.extra[j]!.feel(this, c, ic < 0 ? null : this.creatures[ic]!);
+    this.beside = ic < 0 ? null : this.creatures[ic]!;
+    for (let j = 0; j < this.extra.length; j++) inp[NI + j] = this.extra[j]!.feel(this, c, this.beside);
   }
 
   // ---------- um instante ----------
@@ -929,6 +974,8 @@ export class World {
     }
     this.index();
     if (this.insects) { const b = this.insects; if (this.tick % ROUND === 0) this.stepBugs(b); if (this.tick % YEAR === SEASON * 2) this.lookForHush(b); if (!b.liars && this.tick % DAY === 0) this.lookForLiars(b); }
+    if (this.encounters && this.tick % LOOK === 0) this.lookForGrudges(this.encounters);
+    if (this.encounters && this.tick % ROUND === 0) for (const c of this.creatures) fade(c.memory.views);
     const n = this.creatures.length;
     for (let i = 0; i < n; i++) if (this.creatures[i]!.health > 0) this.live(this.creatures[i]!);
     this.bury();
@@ -949,7 +996,7 @@ export class World {
   private live(c: Creature): void {
     const g = c.genome, out = c.out;
     if (this.care && this.tick - c.born < CARE_AGE) this.nurse(c);
-    if ((this.tick + c.id) % 2 === 0) { this.sense(c, this.inp); think(c.mind, this.inp, out); }
+    if ((this.tick + c.id) % 2 === 0) { this.sense(c, this.inp); think(c.mind, this.inp, out); if (this.encounters) this.mingle(c); }
     // Movimento
     c.a += out[1]! * 0.16;
     const air = this.wings && this.aloft(c), ford = !air && !!this.now?.fresh[tileAt(c.x, c.y)], wet = !air && !ford && this.terrain.elevation[tileAt(c.x, c.y)]! <= this.sea, aqua = g[G.aqua]!, swim = aqua * (1 - SOAKED * c.wing);
@@ -1017,9 +1064,11 @@ export class World {
         if (o.species === c.species && !mate) mate = o;
         const flying = this.wings && this.aloft(o);
         if (biting && (air || !flying) && d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d) {
+          const had = o.health;
           // Morde melhor quem está no seu meio: a água é refúgio contra caçadores de terra, e vice-versa.
           o.health -= 0.06 * (0.1 + 0.9 * diet) * (air ? AIR_BITE : wet ? 0.15 + 0.85 * swim : ford ? Math.max(FORD, 0.15 + 0.85 * swim) : 1 - 0.5 * aqua) * (c.r / o.r) ** 1.5 * (flying || o.out[0]! <= PUSH ? 1 : 1 - HOP * Math.min(1, o.lift)) * pierce(o.shell, c.teeth);
           o.attacker = c.id;
+          if (this.encounters) { c.struck = this.tick; bruise(o.memory, familyOf(g[G.hue]!), had - o.health); this.bitten?.(o, c); }
           if (o.health <= 0) c.kills++;
         }
       }
@@ -1157,9 +1206,9 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
-      creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, neurons: _n, mind: _m, wing: _w, lift: _f, reach: _h, shell: _s, teeth: _t, flask: _k, water, wind, down, likes, hunch, ...rest }) =>
-        ({ ...rest, ...(this.breath && { wind }), ...(this.wings && { down }), ...(this.rivers && { water }), ...(this.taste && { likes: [...likes] as Likes }), ...(this.insects && { hunch: [...hunch] }), genome: encodeGenome(genome), out: Array.from(out) })),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(this.encounters && { encounters: [...this.encounters].map(([k, p]): [string, Pair] => [k, { ...p, n: [...p.n], away: [...p.away] }]) }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
+      creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, neurons: _n, mind: _m, wing: _w, lift: _f, reach: _h, shell: _s, teeth: _t, flask: _k, memory, struck, water, wind, down, likes, hunch, ...rest }) =>
+        ({ ...rest, ...(this.breath && { wind }), ...(this.wings && { down }), ...(this.rivers && { water }), ...(this.encounters && { memory: { views: [...memory.views], known: [...memory.known] }, struck }), ...(this.taste && { likes: [...likes] as Likes }), ...(this.insects && { hunch: [...hunch] }), genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
       trees: this.trees.map((t) => ({ ...t })),
       food: { x: f(this.fx), y: f(this.fy), kind: f(this.fk), born: f(this.fb), value: f(this.fv), ...(this.flora && { genes }), ...(this.taste && { tint: f(this.ft) }) },
@@ -1182,8 +1231,9 @@ export class World {
     if (s.insects) { w.insects = { ...s.insects, rng: [...s.insects.rng], quiet: [...s.insects.quiet], swarms: s.insects.swarms.map((x) => ({ ...x, genes: [...x.genes] as BugGenes })) }; w.indexBugs(); }
     if (w.tide) { w.sea = seaAt(w.tide, w.tick); Object.assign(w.terrain, shore(w.terrain.elevation, w.sea)); }
     if (s.rivers) { w.rivers = w.flaskMutates = true; w.wake(); w.flood(); }
+    if (s.encounters) { w.encounters = new Map(s.encounters.map(([k, p]) => [k, { ...p, n: [...p.n], away: [...p.away] }])); w.wake(); }
     for (const x of s.creatures) {
-      const genome = decodeGenome(x.genome), c: Creature = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome, out: Float32Array.from(x.out), gave: -1, got: -1, wind: x.wind ?? 1, down: x.down ?? 0, wing: 0, lift: 0, reach: 0, likes: [...(x.likes ?? [0, 0])] as Likes, hunch: x.hunch ? [...x.hunch] : new Array<number>(FAMILIES).fill(0), shell: 0, teeth: 0, water: x.water ?? 1, flask: 1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE), neurons: 0, mind: genome };
+      const genome = decodeGenome(x.genome), c: Creature = { ...x, house: x.house ?? 0, plague: x.plague ?? 0, key: x.key ?? 0, heals: x.heals ?? 0, immuneKey: x.immuneKey ?? 0, immuneUntil: x.immuneUntil ?? 0, genome, out: Float32Array.from(x.out), gave: -1, got: -1, wind: x.wind ?? 1, down: x.down ?? 0, wing: 0, lift: 0, reach: 0, likes: [...(x.likes ?? [0, 0])] as Likes, hunch: x.hunch ? [...x.hunch] : new Array<number>(FAMILIES).fill(0), shell: 0, teeth: 0, water: x.water ?? 1, flask: 1, memory: x.memory ? { views: [...x.memory.views], known: [...x.memory.known] } : blank(), struck: x.struck ?? -FIERCE, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE), neurons: 0, mind: genome };
       w.derive(c);
       w.creatures.push(c); w.byId.set(c.id, c);
     }
@@ -1234,6 +1284,7 @@ export class World {
       immune: this.tick < c.immuneUntil ? { colour: colourName(c.immuneKey), left: c.immuneUntil - this.tick } : null,
       feeding: c.gave >= 0 && this.tick - c.gave < 15, fed: c.got >= 0 && this.tick - c.got < 15,
       range: c.range * (0.45 + 0.55 * this.light), fov: Math.acos(c.cosFov), sight: c.range, r: c.r, vmax: c.vmax, breath: this.breath ? { left: c.wind, ...c.gait } : null, flight: this.wings ? { lift: c.lift, reach: Math.min(1, c.reach), aloft: this.aloft(c) } : null, taste: this.taste ? { likes: [...c.likes] as Likes, good: this.taste.good } : null, /** Onde o cérebro cresce ou tem sentidos a mais, o genoma escrito para o passaporte. */ code: this.minds || this.extras ? encodeGenome(c.genome) : null, insects: this.insects ? { hunch: [...c.hunch] } : null,
+      encounters: this.encounters ? { views: [...c.memory.views], known: [...c.memory.known] } : null,
       water: this.rivers ? { left: c.water, flask: c.flask, drinking: !this.aloft(c) && !!this.now!.bank[tileAt(c.x, c.y)] } : null,
       armour: this.armour ? { shell: c.shell, teeth: c.teeth, /** parte da dentada que passa, de quem não tem dentes e de quem os tem no máximo */ lets: [pierce(c.shell, 0), pierce(c.shell, 1)], pace: 1 - HEAVY * c.shell, chews: 1 - CHEW * c.teeth, upkeep: SHELL_KEEP * c.shell + TEETH_KEEP * c.teeth } : null,
     };

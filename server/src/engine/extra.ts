@@ -1,3 +1,6 @@
+import { BRISK, FIERCE } from './encounters.ts';
+import { G } from './genome.ts';
+import { familyOf } from './insects.ts';
 import type { Creature, World } from './world.ts';
 
 /**
@@ -7,10 +10,16 @@ import type { Creature, World } from './world.ts';
  * Para acrescentar um basta uma linha no fim da lista. `on` diz em que ilhas existe e `feel` o que se sente, à volta de −1 a 1; `o` é o bicho
  * mais próximo que se vê, ou null. Quem liga a regra em world.ts chama `wake` a seguir. A ordem faz parte do formato guardado: nunca se muda nem se tira nenhum.
  */
-export interface Extra { name: string; on: (w: World) => boolean; feel: (w: World, c: Creature, o: Creature | null) => number }
+export interface Extra { name: string; on: (w: World) => boolean; feel: (w: World, c: Creature, o: Creature | null) => number; /** se fala do vizinho */ other?: true }
+const hue = (o: Creature): number => familyOf(o.genome[G.hue]!);
 export const EXTRA: readonly Extra[] = [
   { name: 'sede', on: (w) => w.rivers, feel: (_, c) => 1 - c.water },
   { name: 'água doce: perto', on: (w) => w.rivers, feel: (w) => w.scent[0] },
   { name: 'água doce: lado', on: (w) => w.rivers, feel: (w) => w.scent[1] },
   { name: 'água doce: frente', on: (w) => w.rivers, feel: (w) => w.scent[2] },
+  // Só o que o outro anda, e não o que se anda para ele: 1 vem direito a mim, −1 vai-se embora.
+  { name: 'bicho: vem ou vai', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? Math.max(-1, Math.min(1, o.v * ((c.x - o.x) * Math.cos(o.a) + (c.y - o.y) * Math.sin(o.a)) / (Math.hypot(c.x - o.x, c.y - o.y) + 1e-6) / BRISK)) : 0 },
+  { name: 'bicho: anda a morder', on: (w) => !!w.encounters, other: true, feel: (w, _, o) => o ? Math.max(0, 1 - (w.tick - o.struck) / FIERCE) : 0 },
+  { name: 'bicho: opinião', on: (w) => !!w.encounters, other: true, feel: (w, c, o) => o ? w.regard ? w.regard(c, hue(o)) : c.memory.views[hue(o)]! : 0 },
+  { name: 'bicho: cor nova', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? 1 - c.memory.known[hue(o)]! : 0 },
 ];

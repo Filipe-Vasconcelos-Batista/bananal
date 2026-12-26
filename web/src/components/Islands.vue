@@ -24,6 +24,7 @@ const RULES: [string, [string, string][]][] = [
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
+    ['encontros', 'Encontros: lembram-se das cores de quem os mordeu'],
   ]],
 ], picked = ref<string[]>([]);
 onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });
