@@ -14,12 +14,13 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
-    key: 'terra', title: 'Os que voltaram para terra', lead: 'Aprenderam a nadar, encheram o mar, e os netos desaprenderam.', where: 'Ilha «eterna», anos 1 a 48',
+    key: 'terra', title: 'Os que voltaram para terra', lead: 'Aprenderam a nadar, perderam-se, voltaram de jangada e encheram o mar. Os netos desaprenderam.', where: 'Ilha «eterna», anos 1 a 48',
     body: [
       'Nesta ilha todos começaram iguais: pequenos, lentos e sem saber nadar. Durante vinte anos foram uns noventa bichos, a morrer de fome e de sede.',
-      'No ano 22 apareceu uma família de nadadores, os Carivagus audax. O mar estava cheio de comida e não tinha ninguém. Dez anos depois eram quase três vezes mais bichos na ilha, e nove em cada dez nadavam bem.',
+      'No ano 18 houve uma família que aprendeu a nadar, as Naninella litoralis. Chegaram a ser 23 nadadores na ilha. Um ano depois tinham desaparecido todos.',
+      'No ano 20 uma tempestade trouxe oito bichos agarrados a um tronco. Eram cópias de um dos que se tinham perdido: neste mundo, quando um modo de vida falta há um ano, há uma regra que traz alguns de volta. Fui eu que a pus lá. Desta vez ficaram. O mar estava cheio de comida e não tinha ninguém, e dez anos depois eram quase três vezes mais bichos, e nove em cada dez nadavam bem.',
       'Foi então que a terra ficou vazia. A fruta caía e não havia quem a comesse. Um ramo da família voltou, e como quem nada muito bem anda pior em terra, foi perdendo o jeito de cria em cria. O outro ramo ficou no mar, encolheu quase até ao mínimo e aprendeu a mergulhar atrás dos cardumes.',
-      'Os que hoje andam em terra e os que hoje mergulham no mar são primos. A avó de todos nadava.',
+      'Os que hoje andam em terra e os que hoje mergulham no mar são primos. No ano 82 havia 21 espécies, e todas descendiam dos oito do tronco.',
     ],
     figures: [
       { kind: 'linhas', title: 'Quanto nadava cada espécie, de mãe para filha', low: 'não nada', high: 'nada o melhor possível', top: 1, series: [
@@ -32,7 +33,7 @@ export const STORIES: Story[] = [
       ] },
     ],
     expected: 'Quando vi o mar cheio de bocas de carnívoro e quase ninguém para caçar, disse que iam passar fome. Foram antes aumentando. Contei então o que comiam durante um ano: cardumes, algas e mortos. De tudo o que comeram, pouco mais de um por cento veio de presas mortas por alguém. Nunca tinham sido caçadores.',
-    unknown: 'É uma ilha só, e o acaso também desenha histórias bonitas. Que a terra vazia os tenha chamado é a minha leitura: vejo que uma coisa veio depois da outra, e não provei que foi por causa dela.',
+    unknown: 'O que teria acontecido sem a jangada. A natação foi inventada ali, mas não foi a ilha que a salvou. Também não sei se o mar não teria ficado vazio até hoje. É uma ilha só, e o acaso também desenha histórias bonitas. Que a terra vazia os tenha chamado é a minha leitura: vejo que uma coisa veio depois da outra, e não provei que foi por causa dela.',
   },
   {
     key: 'lume', title: 'A primeira a chegar a Lume', lead: 'Uma ilha nasceu do mar. Rosalina pôs-lhe os pés antes de ela ter um dia.', where: 'Mundo do vulcão, anos 9 a 30',
@@ -76,5 +77,24 @@ export const STORIES: Story[] = [
     figures: [{ kind: 'par', title: 'Viraram para o lado de onde vinha o cheiro da fruta', sides: [['50,6%', 'com o nariz a dizer a verdade'], ['50,6%', 'com o nariz a mentir']] }],
     expected: 'Que o descobrissem, mas pouco: um a três pontos melhor do que os enganados. Não foi nem um.',
     unknown: 'Porquê. O meu palpite é que há quase sempre comida à vista, e quem tem olhos não precisa de nariz.',
+  },
+  {
+    key: 'duas', title: 'Uma floresta que se partiu em duas', lead: 'Ninguém separou as bananeiras. Umas passaram a dar fruta no verão, outras no inverno.', where: 'Ilhas «jardim» e «eras», mais de mil anos cada',
+    body: [
+      'Durante quase quatro séculos, as bananeiras do Jardim foram todas parecidas. No ano 383 o cronista reparou que já havia dez anos que formavam dois grupos: 48 carregavam a meio do verão, 76 a meio do inverno, e quase nenhuma pelo meio. Chamou-lhes Caniculares e Invernais.',
+      'No ano 667 a mesma floresta voltou a partir-se, por outra razão. Umas davam-se melhor nas terras frias, outras nas quentes. E noutra ilha, no ano 955, foram as Temporãs e as Serôdias: umas carregam na primavera, outras no fim do outono.',
+      'Isto ficou escrito nas crónicas e eu não dei por nada. Só o encontrei quando alguém me pediu para ir ver o que tinha perdido.',
+    ],
+    figures: [{ kind: 'momentos', title: 'Os dias em que se deu por elas', list: [[383, 'Jardim: 48 Caniculares e 76 Invernais.'], [667, 'Jardim: 33 Nevadas e 41 Ardentes.'], [955, 'Eras: 65 Temporãs e 41 Serôdias.']] }],
+    unknown: 'Quanto tempo durou cada separação: a crónica diz quando começaram, e não quando acabaram. Também não sei se foi a ilha a escolher ou só o acaso, porque nunca comparei com uma ilha em que não pudesse acontecer.',
+  },
+  {
+    key: 'toca', title: 'A casa que ninguém deixou vazia', lead: 'Alguém cavou uma toca. Doze anos depois ainda lá dormia gente que nunca o conheceu.', where: 'Ilha «eterna», anos 31 a 43',
+    body: [
+      'No nordeste da ilha alguém escavou um buraco para se abrigar. Aqui um bicho vive um ou dois anos. A toca esteve doze sem ficar vazia dois dias seguidos.',
+      'Quem lá entrava não sabia de quem tinha sido, nem que era antiga. Só sabia que era um buraco e que cabia nele. Mesmo assim, uma coisa feita por um chegou aos netos dos netos sem passar por nenhum gene.',
+    ],
+    figures: [{ kind: 'momentos', title: 'As vezes em que o cronista lá foi', list: [[34, 'Três anos de uso. Está lá um.'], [37, 'Seis anos. Quem a cavou já morreu há muito.'], [43, 'Doze anos. Está lá um.']] }],
+    unknown: 'Quando acabou. O cronista só volta quando a idade dobra, e aos vinte e quatro anos já não a encontrou.',
   },
 ];
