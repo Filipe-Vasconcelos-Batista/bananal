@@ -46,6 +46,7 @@ const RULES: [string, [string, string][]][] = [
     ['sono', 'É preciso dormir: quem está acordado cansa-se, e quem dorme não vê quem chega'],
     ['disfarce', 'Quem está quieto e tem a cor do chão vê-se mal, e quem se mostra parece maior'],
     ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
+    ['emboscada', 'Emboscadas: quem está escondido numa toca pode morder quem passa (com tocas)'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
     ['limpeza', 'Carraças, e quem as tira aos outros'],
     ['estomago', 'Barriga: a carne enche pouco, as folhas e as algas enchem muito'],
@@ -57,7 +58,7 @@ const RULES: [string, [string, string][]][] = [
   ]],
 ], picked = ref<string[]>([]), turn = ref(20);
 /** O que cada uma destas traz consigo. */
-const NEEDS = [['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco']] as const;
+const NEEDS = [['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas']] as const;
 /** Com a vida a começar no mar e as crias a nascer pequenas, em quatro ensaios a vida não pegou em nenhum: não se escolhem juntas. O vulcão traz a terra que muda. Nenhum dos dois se junta com o mar que sobe e desce. */
 const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || (picked.value.includes('vulcao') || picked.value.includes('serras')) && key === 'geografia' || picked.value.includes('berco') && key === 'infancia' || NEEDS.some(([a, b]) => key === b && picked.value.includes(a));
 watch(picked, (now, was) => { const lacks = NEEDS.find(([a, b]) => now.includes(a) && !now.includes(b)); if (lacks) { picked.value = [...now, lacks[1]]; return; } if (now.includes('berco') && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if ((now.includes('vulcao') || now.includes('serras')) && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });

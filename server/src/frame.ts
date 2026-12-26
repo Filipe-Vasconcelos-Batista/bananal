@@ -1,3 +1,4 @@
+import { bared } from './engine/ambush.ts';
 import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
@@ -171,6 +172,8 @@ export const encodeFishing = (w: World): number[] => w.seabirds ? w.creatures.fi
 export const HOLE = 4;
 /** As tocas: número, x, y, e quantos lá estão. Lido em web/src/burrows.ts. */
 export const encodeHoles = (w: World): number[] => (w.burrows?.holes ?? []).flatMap((h) => [h.id, h.x, h.y, h.n]);
+/** Quem atacou há pouco de dentro de uma toca, e por isso está à vista. Vai com as tocas. */
+export const encodeLunges = (w: World): number[] => w.ambush ? w.creatures.filter((c) => bared(c, w.tick)).map((c) => c.id) : [];
 /** Números por fruto enterrado em `encodeMounds`. */
 export const MOUND = 3;
 /** Os frutos enterrados: x, y, e quem os enterrou. Lido em web/src/larder.ts. */

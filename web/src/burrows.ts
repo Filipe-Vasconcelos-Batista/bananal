@@ -31,11 +31,18 @@ export function drawPeek(g: CanvasRenderingContext2D, r: number, colour: string,
   const k = Math.min(5, r * 0.75); g.fillStyle = colour; g.beginPath(); g.arc(k * 0.25, 0, k * 0.85, 0, 7); g.fill(); drawEyes(g, night, k);
 }
 
-export interface Digger { claws: number; inside: boolean; /** quantos mais lá estão */ others: number; digging: boolean; fits: boolean; /** parte do que comeu na vida que veio das raízes */ share: number | null }
+/** Terra que salta da boca da toca quando alguém ataca de lá, virada para onde ele se atirou. `t` vai de 0 a 1 e recomeça. */
+export function drawBurst(g: CanvasRenderingContext2D, a: number, t: number): void {
+  g.save(); g.rotate(a); g.fillStyle = '#7a5230'; g.globalAlpha *= 1 - t * 0.8;
+  for (let i = 0; i < 9; i++) { const b = (i - 4) * 0.27, d = 10 + (12 + i * 5 % 9) * t; g.beginPath(); g.arc(Math.cos(b) * d, Math.sin(b) * d - Math.sin(t * Math.PI) * 3, 2.6 - (i % 3) * 0.6, 0, 7); g.fill(); }
+  g.restore();
+}
+
+export interface Digger { claws: number; inside: boolean; /** quantos mais lá estão */ others: number; digging: boolean; fits: boolean; /** parte do que comeu na vida que veio das raízes */ share: number | null; /** só onde há emboscadas: se espera lá dentro de boca aberta, e se atacou há pouco e está à vista */ lurks?: boolean; bared?: boolean }
 /** O que as garras lhe dão, de que vive e se cabe numa toca, em palavras. */
 export function burrows(o: Digger): string {
   const claws = o.claws < 0.005 ? 'Não tem garras para escavar.' : o.claws < 0.15 ? 'As garras ainda mal servem para escavar.' : `As garras desenterram ${Math.round(o.claws * 100)}% do que podiam as maiores, e em terra tiram-lhe ${Math.round(o.claws * 30)}% da velocidade.`;
   const food = o.share === null || o.claws < 0.005 && !o.share ? '' : o.share < 0.005 ? ' Do que já comeu, quase nada veio das raízes.' : ` Do que já comeu, ${Math.round(o.share * 100)}% da energia veio das raízes.`;
-  const home = o.inside ? ` Está numa toca${o.others > 0 ? ` com ${o.others === 1 ? 'mais um' : `mais ${o.others}`}` : ', sozinho'}: quem for grande não o vê nem lhe chega, mas ele também vê pouco cá para fora.` : o.fits ? ' É pequeno que chegue para entrar numa toca.' : ' É grande de mais para entrar numa toca.';
+  const home = o.inside ? ` Está numa toca${o.others > 0 ? ` com ${o.others === 1 ? 'mais um' : `mais ${o.others}`}` : ', sozinho'}: quem for grande não o vê nem lhe chega, mas ele também vê pouco cá para fora.${o.bared ? ' Atacou há pouco lá de dentro, e por agora todos o veem e lhe podem morder.' : o.lurks ? ' Tem a boca aberta, e morde quem lhe passar encostado.' : ''}` : o.fits ? ' É pequeno que chegue para entrar numa toca.' : ' É grande de mais para entrar numa toca.';
   return claws + food + home;
 }
