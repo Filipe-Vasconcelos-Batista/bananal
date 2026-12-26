@@ -10,6 +10,7 @@ export const NEWCOMERS: Readonly<Record<string, Newcomer>> = {
   mato: { has: (w) => !!w.brush, join: (w) => w.overgrow(), title: 'Começou a crescer mato', text: 'Um mato baixo começa a pegar em terra. Fechado, tapa a vista mas não o cheiro. Come-se pouco dele, e quem é pesado parte-o ao passar.' },
   socorro: { has: (w) => !!w.outcry, join: (w) => w.cryOut(), title: 'Uma folha roída já pode cheirar', text: 'Há um gene novo nas árvores, que começa a zero em todas. Quem o tiver larga um cheiro no vento quando lhe arrancam as folhas, e paga-o em fruta. Qualquer um o pode sentir.' },
   emboscada: { has: (w) => !!w.ambush, join: (w) => w.lurk(), title: 'Já se pode atacar de dentro da toca', text: 'Até aqui quem estava numa toca não mordia ninguém cá fora. Agora pode, e fica à vista quando o faz.' },
+  forma: { has: (w) => !!w.shape, join: (w) => w.sculpt(), title: 'A forma do corpo já se herda', text: 'Até aqui todos tinham a mesma silhueta. Agora as crias podem sair mais compridas, mais largas de um lado, com cauda ou com barbatanas, sempre com a mesma área. Todos começam com o corpo de sempre.' },
   juba: { has: (w) => !!w.display, join: (w) => w.flaunt(), title: 'Já se pode parecer maior', text: 'Há um gene novo, a juba, que começa a zero em todos. Quem a tiver pode eriçá-la e parecer maior do que é.' },
 };
 /** O que falta juntar a esta ilha, pela ordem pedida. Um nome que não existe é um engano de quem pediu, e diz-se logo. */

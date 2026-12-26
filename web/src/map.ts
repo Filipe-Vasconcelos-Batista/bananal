@@ -15,6 +15,7 @@ import { lawn } from './lawn';
 import { Shrubs } from './shrubs';
 import { budget, frondsOf, laden, MIDDLING, readLight, spread, thickness, type Sunlit } from './light';
 import { drawFlavour, tasting } from './flavours';
+import { ahead } from './shape';
 import { cries, drawCry } from './outcry';
 import { drawPerfume, scent } from './perfume';
 import { drawBrowse, drawTall, fronds, grownTo, STEPS, tree } from './leaves';
@@ -403,7 +404,7 @@ export class IslandMap {
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (burns) this.fire.glow(g, fire!, sight, hello);
     // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
-    if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z); }
+    if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z, c.shape === undefined ? 0 : ahead(c.shape, c.aqua)); }
     if (!this.film) this.fx.top(g);
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });

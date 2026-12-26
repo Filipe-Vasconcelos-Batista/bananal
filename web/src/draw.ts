@@ -5,6 +5,7 @@ import { drawMane, MANED } from './display';
 import { drawEyes, drawShut } from './eyes';
 import { drawNeck, stretch } from './leaves';
 import type { Look } from './net';
+import { figure, paint, type Figure } from './shape';
 import { FRUIT } from './taste';
 
 export const bodyColor = (hue: number, light = 58): string => `hsl(${Math.round(hue * 360)} 72% ${light}%)`;
@@ -29,16 +30,16 @@ export const heatColor = (v: number): string => { const k = Math.max(-1, Math.mi
  * Uma asa de cada lado, do tamanho do gene, com três penas e duas cores: a do corpo e uma mais clara. `spread` diz quanto estão abertas;
  * com 0 estão fechadas, pousadas nas costas.
  */
-function drawWings(g: CanvasRenderingContext2D, wing: number, r: number, spread: number, light: string, dark: string, simple: boolean): void {
+function drawWings(g: CanvasRenderingContext2D, wing: number, r: number, spread: number, light: string, dark: string, simple: boolean, /** quantas vezes o corpo é mais largo do que o de sempre, onde ela se agarra */ k = 1): void {
   g.save(); g.lineJoin = 'round';
   for (const s of [-1, 1]) {
     if (!spread) {
       const long = r * (0.45 + 1.1 * wing), wide = r * (0.17 + 0.16 * wing), x = r * 0.3 - long / 2;
-      g.save(); g.translate(x, s * r * 0.42); g.rotate(s * -0.14);
+      g.save(); g.translate(x, s * r * 0.42 * k); g.rotate(s * -0.14);
       g.beginPath(); g.moveTo(long / 2, 0); g.quadraticCurveTo(long * 0.3, -wide * 1.5, -long * 0.62, 0); g.quadraticCurveTo(long * 0.3, wide * 1.5, long / 2, 0); g.fillStyle = light; g.fill(); g.stroke();
       g.restore(); continue;
     }
-    const out = r * (0.75 + (0.3 + 1.75 * wing) * spread), deep = r * (0.5 + 0.7 * wing), front = r * 0.42, y0 = s * r * 0.5, tipX = front - deep * 0.95, tipY = s * out, end = front - deep * 1.15;
+    const out = r * (0.75 + (0.3 + 1.75 * wing) * spread), deep = r * (0.5 + 0.7 * wing), front = r * 0.42, y0 = s * r * 0.5 * k, tipX = front - deep * 0.95, tipY = s * out + y0 - s * r * 0.5, end = front - deep * 1.15;
     g.beginPath(); g.moveTo(front, y0); g.bezierCurveTo(front + r * 0.22, (y0 + tipY) / 2, front - r * 0.05, tipY, tipX, tipY);
     // As penas: três bicos arredondados na borda de trás.
     for (let i = 1; i <= 3; i++) { const u = i / 3, x = tipX + (end - tipX) * u, y = tipY + (y0 - tipY) * u, dy = (y0 - tipY) / 3; g.bezierCurveTo(x - deep * 0.42, y - dy, x - deep * 0.42, y - dy * 0.2, x, y); }
@@ -54,17 +55,17 @@ const WINGED = 0.04;
 /** Genes a partir dos quais a carapaça e os dentes se veem. */
 const CLAD = 0.05;
 /** As pontas das placas, que saem do corpo dos dois lados. Desenham-se antes dele, e é por elas que se reconhece a silhueta. */
-function drawSpikes(g: CanvasRenderingContext2D, shell: number, r: number, long: number, wide: number, light: string): void {
+function drawSpikes(g: CanvasRenderingContext2D, shell: number, r: number, long: number, wide: number, light: string, at = (x: number) => x, k = (_: number) => 1): void {
   g.fillStyle = light;
   for (const s of [-1, 1]) for (const x of [-0.62, -0.2, 0.22]) {
-    const px = x * r * long, py = s * r * wide * Math.sqrt(1 - x * x) * 0.9, out = r * (0.08 + 0.34 * shell), half = r * (0.15 + 0.1 * shell);
+    const px = r * at(x * long), py = s * r * wide * Math.sqrt(1 - x * x) * 0.9 * k(x * long), out = r * (0.08 + 0.34 * shell), half = r * (0.15 + 0.1 * shell);
     g.beginPath(); g.moveTo(px + half, py); g.lineTo(px - out * 0.45, py + s * out); g.lineTo(px - half, py); g.closePath(); g.fill(); g.stroke();
   }
 }
 /** As placas das costas: três ao longo da espinha, que crescem até se tocarem, e outras de cada lado quando a carapaça já é grande. */
-function drawPlates(g: CanvasRenderingContext2D, shell: number, r: number, long: number, wide: number, light: string, simple: boolean): void {
+function drawPlates(g: CanvasRenderingContext2D, shell: number, r: number, long: number, wide: number, light: string, simple: boolean, at = (x: number) => x, k = (_: number) => 1): void {
   g.save(); g.lineJoin = 'round'; g.fillStyle = light; g.lineWidth *= 0.8;
-  const plate = (x: number, y: number, a: number) => { g.beginPath(); for (let i = 0; i < 6; i++) { const t = i / 6 * 2 * Math.PI; g.lineTo((x + Math.cos(t) * a) * r * long, (y + Math.sin(t) * a * 1.3) * r * wide); } g.closePath(); g.fill(); g.stroke(); };
+  const plate = (x: number, y: number, a: number) => { g.beginPath(); for (let i = 0; i < 6; i++) { const t = i / 6 * 2 * Math.PI; g.lineTo(at((x + Math.cos(t) * a) * long) * r, (y + Math.sin(t) * a * 1.3) * r * wide * k(x * long)); } g.closePath(); g.fill(); g.stroke(); };
   const side = (shell - 0.3) / 0.7;
   if (side > 0 && !simple) for (const s of [-1, 1]) for (const x of [-0.46, -0.08]) plate(x, s * 0.56, 0.1 + 0.13 * side);
   for (const x of [-0.66, -0.27, 0.12]) plate(x, 0, 0.12 + 0.14 * shell);
@@ -105,16 +106,17 @@ function drawFangs(g: CanvasRenderingContext2D, venom: number, r: number, long: 
   g.restore();
 }
 /** As resistências, por cima do corpo: uma borda castanha é pele grossa, dois brilhos são um corpo escorregadio, e a coleira roxa é o antídoto. */
-function drawGuards(g: CanvasRenderingContext2D, [skin, slip, antidote]: readonly number[], r: number, long: number, wide: number): void {
+function drawGuards(g: CanvasRenderingContext2D, [skin, slip, antidote]: readonly number[], r: number, long: number, wide: number, /** o corpo que se vestiu, se não for o de sempre */ f: Figure | null = null): void {
   g.save();
-  if (skin! > SEEN) { const w = r * (0.1 + 0.26 * skin!); g.lineWidth = w; g.strokeStyle = '#8a5a34'; g.beginPath(); g.ellipse(0, 0, r * long - w * 0.55, r * wide - w * 0.55, 0, 0, 7); g.stroke(); }
-  if (antidote! > SEEN) { const w = r * (0.12 + 0.24 * antidote!), y = r * wide * 0.93; g.lineCap = 'butt'; for (const [k, c] of [[w + r * 0.14, '#fffdf5'], [w, VIOLET]] as const) { g.lineWidth = k; g.strokeStyle = c; g.beginPath(); g.moveTo(r * 0.2, -y); g.quadraticCurveTo(r * 0.4, 0, r * 0.2, y); g.stroke(); } }
-  if (slip! > SEEN) { g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; for (const [y, a, b, k] of [[-0.45, -0.7, 0.05, 1], [-0.14, -0.62, -0.3, 0.7]] as const) { g.lineWidth = r * (0.08 + 0.16 * slip!) * k; g.beginPath(); g.moveTo(r * a, r * y * 0.8); g.quadraticCurveTo(r * (a + b) / 2, r * (y - 0.14), r * b, r * y); g.stroke(); } }
+  if (skin! > SEEN && f) { g.save(); paint(g, f, r, 'clip'); g.lineWidth = 2 * r * (0.1 + 0.26 * skin!); g.strokeStyle = '#8a5a34'; paint(g, f, r, 'stroke'); g.restore(); }
+  else if (skin! > SEEN) { const w = r * (0.1 + 0.26 * skin!); g.lineWidth = w; g.strokeStyle = '#8a5a34'; g.beginPath(); g.ellipse(0, 0, r * long - w * 0.55, r * wide - w * 0.55, 0, 0, 7); g.stroke(); }
+  if (antidote! > SEEN) { const w = r * (0.12 + 0.24 * antidote!), y = r * wide * 0.93 * (f ? f.k(0.2) : 1); g.lineCap = 'butt'; for (const [k, c] of [[w + r * 0.14, '#fffdf5'], [w, VIOLET]] as const) { g.lineWidth = k; g.strokeStyle = c; g.beginPath(); g.moveTo(r * 0.2, -y); g.quadraticCurveTo(r * 0.4, 0, r * 0.2, y); g.stroke(); } }
+  if (slip! > SEEN) { g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; const thin = f ? Math.min(1, f.k(-0.3)) : 1; for (const [y0, a, b, k] of [[-0.45, -0.7, 0.05, 1], [-0.14, -0.62, -0.3, 0.7]] as const) { const y = y0 * thin; g.lineWidth = r * (0.08 + 0.16 * slip!) * k; g.beginPath(); g.moveTo(r * a, r * y * 0.8); g.quadraticCurveTo(r * (a + b) / 2, r * (y - 0.14), r * b, r * y); g.stroke(); } }
   g.restore();
 }
 /** Barbatanas de quem mergulha, uma de cada lado, viradas para trás e tão compridas como o gene. Desenham-se antes do corpo. */
-function drawFins(g: CanvasRenderingContext2D, dive: number, r: number, wide: number, light: string): void {
-  const n = r * (0.55 + 1.15 * dive), y = r * wide * 0.72; g.save(); g.lineJoin = 'round'; g.fillStyle = light;
+function drawFins(g: CanvasRenderingContext2D, dive: number, r: number, wide: number, light: string, k = 1): void {
+  const n = r * (0.55 + 1.15 * dive), y = r * wide * 0.72 * k; g.save(); g.lineJoin = 'round'; g.fillStyle = light;
   for (const s of [-1, 1]) { g.beginPath(); g.moveTo(r * 0.42, s * y); g.quadraticCurveTo(r * 0.3, s * (y + n * 0.75), -n * 0.75, s * (y + n)); g.quadraticCurveTo(-n * 0.3, s * (y + n * 0.35), -r * 0.28, s * y); g.closePath(); g.fill(); g.stroke(); }
   g.restore();
 }
@@ -145,53 +147,62 @@ export function drawHanging(g: CanvasRenderingContext2D, x: number, y: number, s
 export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag = 0, biting = false, simple = false, tint?: string, /** quanto abre as asas, se as tiver: 0 fechadas, 1 abertas */ spread = 1): void {
   const fill = tint ?? bodyColor(c.hue), dark = tint ? '#10213f' : bodyColor(c.hue, 30), long = 1.12 + c.aqua * 0.35, wide = 0.92 - c.aqua * 0.2;
   g.lineWidth = Math.max(0.8, r * 0.13); g.strokeStyle = '#10213f'; g.fillStyle = dark;
+  // Onde a forma se herda, o corpo é um contorno só, e as peças agarram-se a ele nos sítios de sempre.
+  const f = figure(c.shape, c.aqua), at = f?.at ?? ((x: number) => x), k = f?.k ?? (() => 1), snout = f ? at(long) - long : 0;
   const wing = c.wings ?? 0, lid = tint ?? bodyColor(c.hue, 78);
-  if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple); g.fillStyle = dark; }
-  if ((c.dive ?? 0) > FINNED) { drawFins(g, c.dive!, r, wide, lid); g.fillStyle = dark; }
-  if ((c.mane ?? 0) > MANED) { drawMane(g, c.mane!, c.shown ?? 0, r, lid, dark, simple); g.fillStyle = dark; }
+  if (wing > WINGED && spread > 0) { drawWings(g, wing, r, spread, lid, dark, simple, k(0.1)); g.fillStyle = dark; }
+  if ((c.dive ?? 0) > FINNED) { drawFins(g, c.dive!, r, wide, lid, k(0)); g.fillStyle = dark; }
+  if ((c.mane ?? 0) > MANED) { if (f) { g.save(); g.scale(at(1), Math.max(0.75, k(0))); } drawMane(g, c.mane!, c.shown ?? 0, r, lid, dark, simple); if (f) g.restore(); g.fillStyle = dark; }
   const shell = c.shell ?? 0, teeth = c.teeth ?? 0;
-  if (shell > CLAD) { drawSpikes(g, shell, r, long, wide, lid); g.fillStyle = dark; }
+  if (shell > CLAD) { drawSpikes(g, shell, r, long, wide, lid, at, k); g.fillStyle = dark; }
   const kit = c.kit && parts(c.kit), bites = c.diet > 0.4;
-  if (kit && kit.mouth[1] > SEEN) { drawCoil(g, kit.mouth[1], r, long, wag, lid); g.fillStyle = dark; }
+  if (kit && kit.mouth[1] > SEEN) { drawCoil(g, kit.mouth[1], r, f ? -at(-long) : long, wag, lid); g.fillStyle = dark; }
   if (kit && bites && kit.mouth[0] > SEEN) { drawClaws(g, kit.mouth[0], r); g.fillStyle = dark; }
   // Cauda: leque nos nadadores, ponta nos terrestres
+  // Quem tem cauda no contorno vai perdendo esta, que era só um desenho.
+  const stub = f ? Math.max(0, 1 - 3 * f.tail) : 1, back = f ? at(-0.7) + 0.7 : 0;
+  if (stub) {
+  g.save(); if (f) { g.translate(r * back, 0); g.scale(1, Math.min(1, k(-0.7)) * stub); }
   g.beginPath();
   g.moveTo(-r * long * 0.75, 0);
-  const t = Math.sin(wag) * r * 0.45, tail = r * (1.75 + c.aqua * 0.35);
+  const t = Math.sin(wag) * r * 0.45, tail = r * (0.7 + (1.05 + c.aqua * 0.35) * stub);
   if (c.aqua > 0.5) { g.lineTo(-tail, t - r * 0.62); g.lineTo(-tail * 0.88, t); g.lineTo(-tail, t + r * 0.62); }
   else { g.lineTo(-r * 0.7, -r * 0.35); g.lineTo(-tail, t); g.lineTo(-r * 0.7, r * 0.35); }
-  g.closePath(); g.fill();
-  if (c.legs !== undefined) { if (!simple) drawLegs(g, c.legs, r, wide, wag, dark); }
+  g.closePath(); g.fill(); g.restore();
+  }
+  if (c.legs !== undefined) { if (!simple) drawLegs(g, c.legs, r, wide, wag, dark, at, k); }
   else if (!simple && c.aqua <= 0.5) {
     // Patas
     for (const s of [-1, 1]) for (const p of [-0.42, 0.38]) {
-      g.beginPath(); g.ellipse(r * p + Math.sin(wag * 1.4 + p * 4 + s) * r * 0.16, s * r * 0.86, r * 0.24, r * 0.17, 0, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(r * at(p) + Math.sin(wag * 1.4 + p * 4 + s) * r * 0.16, s * r * 0.86 * k(p), r * 0.24, r * 0.17, 0, 0, 7); g.fill();
     }
   }
   // Onde há pescoço, o focinho, os dentes e os olhos vão na ponta dele.
-  const neck = stretch(c.neck ?? 0) * r, ahead = (draw: () => void) => { if (!neck) { draw(); return; } g.save(); g.translate(neck, 0); draw(); g.restore(); };
-  if ((c.dig ?? 0) > SPADED) { drawSpades(g, c.dig!, r, wide, dark); g.fillStyle = dark; }
+  const neck = (stretch(c.neck ?? 0) + snout) * r, ahead = (draw: () => void) => { if (!neck) { draw(); return; } g.save(); g.translate(neck, 0); draw(); g.restore(); };
+  if ((c.dig ?? 0) > SPADED) { drawSpades(g, c.dig!, r, wide * k(0.5), dark); g.fillStyle = dark; }
   // Focinho dos carnívoros
+  const slim = Math.min(1, k(0.6));
   ahead(() => {
+    if (f) g.scale(1, slim);
     if (c.diet > 0.4) {
       g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();
     }
     if (kit && kit.mouth[2] > SEEN) drawFangs(g, kit.mouth[2], r, long + (bites ? 0.2 : 0));
-    if (teeth > CLAD) drawTeeth(g, teeth, r, long, biting);
+    if (teeth > CLAD) drawTeeth(g, teeth, r, long, biting); if (f) g.scale(1, 1 / slim);
   });
-  g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.fillStyle = fill; g.fill();
+  g.fillStyle = fill; if (f) paint(g, f, r, 'fill', simple); else { g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.fill(); }
   if (!simple && !tint) {
-    g.save(); g.clip(); g.fillStyle = dark; g.globalAlpha = 0.55;
-    if (c.pattern > 0.66) for (let i = -2; i <= 0; i++) { g.fillRect(i * r * 0.46, -r, r * 0.2, r * 2); }
-    else if (c.pattern > 0.33) for (const [x, y] of [[-0.6, -0.35], [-0.2, 0.32], [-0.75, 0.3], [0.05, -0.42]] as const) { g.beginPath(); g.arc(x * r, y * r, r * 0.17, 0, 7); g.fill(); }
+    g.save(); if (!f) g.clip(); g.fillStyle = dark; g.globalAlpha = 0.55;
+    if (c.pattern > 0.66) for (let i = -2; i <= 0; i++) { if (!f) { g.fillRect(i * r * 0.46, -r, r * 0.2, r * 2); continue; } const x = i * 0.46 + 0.1, h = r * wide * Math.sqrt(1 - (x / long) ** 2) * k(x); g.fillRect(r * (at(x) - 0.1), -h, r * 0.2, h * 2); }
+    else if (c.pattern > 0.33) for (const [x, y] of [[-0.6, -0.35], [-0.2, 0.32], [-0.75, 0.3], [0.05, -0.42]] as const) { g.beginPath(); g.arc(at(x) * r, y * r * k(x), r * 0.17, 0, 7); g.fill(); }
     g.restore();
   }
-  g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.stroke();
-  if (kit) drawGuards(g, kit.body, r, long, wide);
-  if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple);
-  if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
-  if (neck) drawNeck(g, c.neck!, r, long, wag, fill, dark, simple);
-  ahead(() => c.asleep ? drawShut(g, r, dark) : drawEyes(g, c.night ?? 0, r));
+  if (f) paint(g, f, r, 'stroke', simple); else { g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.stroke(); }
+  if (kit) drawGuards(g, kit.body, r, long, wide, f);
+  if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple, at, k);
+  if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple, k(0));
+  if (stretch(c.neck ?? 0)) { g.save(); g.translate(snout * r, 0); drawNeck(g, c.neck!, r, long, wag, fill, dark, simple); g.restore(); }
+  const eyes = f && !stretch(c.neck ?? 0) ? Math.max(0.62, Math.min(1.35, k(0.58))) : 1; ahead(() => c.asleep ? drawShut(g, r, dark, eyes) : drawEyes(g, c.night ?? 0, r, eyes));
 }
 
 /** Duas baforadas a sair do focinho de quem está esfalfado. `t` vai de 0 a 1 e recomeça. */

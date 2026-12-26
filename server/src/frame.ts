@@ -3,6 +3,7 @@ import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
+import { code, shapeOf } from './engine/shape.ts';
 import { SHOWN } from './engine/outcry.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
@@ -51,6 +52,8 @@ export function clad(w: World, old: Uint8Array): Uint8Array<ArrayBuffer> {
 export const encodeSprings = (w: World): { x: number; y: number; name: string }[] => (w.springs?.wells ?? []).map((s) => ({ x: (s.at % TW + 0.5) * TILE, y: (Math.floor(s.at / TW) + 0.5) * TILE, name: s.name }));
 /** De que fonte descende cada bicho, dois números por bicho: qual é, e a fonte, a contar de 1, ou 0 se veio de fora. Nos fotogramas já não há lugar. */
 export const encodeLines = (w: World): number[] => w.springs ? w.creatures.flatMap((c: Creature) => [c.id, c.well]) : [];
+/** A forma do corpo de cada bicho, dois números por bicho: qual é, e a forma arredondada. Só vai de vez em quando: nunca muda, mas há sempre quem acabe de nascer. Lido em web/src/outline.ts. */
+export const encodeShapes = (w: World): number[] => w.shape ? w.creatures.flatMap((c) => [c.id, code(shapeOf(c.genome))]) : [];
 /** Para o painel Números: a parte de cada linha, do mar com algas e da terra com verde, em centésimos. */
 export function lineStats(w: World): Record<string, number | null> {
   const out: Record<string, number | null> = {}, part = (v: Float32Array, on: readonly number[]) => { let n = 0; for (const i of on) if (v[i]! > 0) n++; return on.length ? Math.round(n / on.length * 100) : 0; };
