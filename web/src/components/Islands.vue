@@ -27,6 +27,7 @@ const RULES: [string, [string, string][]][] = [
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
     ['ataques', 'Três maneiras de morder, e três de resistir'],
+    ['licoes', 'Aprendem com o que lhes acontece'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
     ['encontros', 'Memória das cores de quem os mordeu'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],

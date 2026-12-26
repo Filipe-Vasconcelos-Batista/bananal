@@ -14,7 +14,7 @@ export const FADING = 0.96;
 /** Quanto a expectativa se aproxima do que aconteceu, por pensamento. */
 export const HOPING = 0.01;
 /** A força de uma lição, com o gene no máximo, e até onde uma ligação aprendida pode ir. */
-export const FORCE = 2, MOST = 1.5;
+export const FORCE = 6, MOST = 1.5;
 /** Uma refeição de um oitavo da energia que cabe no corpo já conta como a melhor; perder um quinto da saúde, como a pior dor. */
 export const FEAST = 8, ACHE = 5;
 /** Abaixo disto não se aprende nada, e não se gasta memória com isso. */
@@ -33,6 +33,8 @@ const clip = (v: number, m: number): number => v > m ? m : v < -m ? -m : v;
 export function learnFrom(l: Lore, health: number, gene: number, sign = 1): void {
   const felt = (Math.min(1, l.joy * FEAST) - Math.min(1, Math.max(0, l.health - health) * ACHE)) * sign, k = FORCE * gene * (felt - l.hope);
   l.hope += HOPING * (felt - l.hope); l.joy = 0; l.health = health;
+  // Sem prémio nem dor não há lição. Tirá-las a toda a hora, da comida que não vem, chegava a ensinar o contrário.
+  if (!felt) return;
   for (let i = 0; i < l.w.length; i++) l.w[i] = clip(l.w[i]! + k * l.e[i]!, MOST);
 }
 /** Junta ao que o cérebro decidiu o que se aprendeu, e lembra-se do que sentiu e do que fez. */
