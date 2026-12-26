@@ -166,7 +166,6 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Compensa ensinar aos filhos onde se comeu? | Não se viu. Com o mesmo ADN, as famílias que ensinam deixam tantos descendentes como as que não ensinam |
 | Uma catástrofe abre espaço a algo novo? | Não o consegui mostrar. A ilha já se renova depressa sozinha, e recupera num ano de perder nove em cada dez |
 | Um inverno longo derruba os gigantes? | Não: num mundo de quatro ilhas foram os grandes que sobraram, porque têm mais reservas. Se o mundo fica diferente depois disso, não sei |
-| Um inverno longo derruba os gigantes? | Não: num mundo de quatro ilhas foram os grandes que sobraram, porque têm mais reservas. Se o mundo fica diferente depois disso, não sei |
 | Os parasitas aumentam a variedade? | Não se viu, e falharam o limite do equilíbrio. Por isso estão desligados |
 | Várias ilhas com poucas viagens dão mais variedade do que ilhas isoladas? | Não sei. Em quatro mundos de cinco ilhas, as diferenças não se distinguem do acaso |
 | Porque é que as ilhas velhas param de inventar? | Travam a própria evolução. As crias mudam cada vez menos, e quando soltei o travão numa delas voltou a descer nos cinco futuros |
