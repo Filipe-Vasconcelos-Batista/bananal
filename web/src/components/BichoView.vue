@@ -4,6 +4,7 @@ import { fights } from '../attacks';
 import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { burrows } from '../burrows';
+import { infested } from '../cleaning';
 import { bicho, follow, send, state } from '../net';
 import { sees } from '../eyes';
 import { courts, said } from '../glances';
@@ -42,7 +43,7 @@ const doing = computed(() => {
   if (b.grass?.eating) w.push('pasta');
   if (b.depths?.under) w.push('mergulha'); if (b.leaves?.eating) w.push('come folhas');
   if (b.burrow?.digging) w.push('escava'); if (b.burrow?.inside) w.push('está numa toca');
-  if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
+  if (b.cleaning?.picking) w.push('limpa outro'); if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
 });
@@ -125,6 +126,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.leaves" class="facts">{{ reaches(bicho.leaves) }}</p>
       <p v-if="bicho.burrow" class="facts">{{ burrows(bicho.burrow) }}</p>
       <p v-if="bicho.scent && !state.lost" class="facts"><i v-if="!bicho.scent.wet && bicho.scent.top !== null" class="swatch" :style="{ background: familyColor(bicho.scent.top) }" />{{ smells(bicho.scent) }}</p>
+      <p v-if="bicho.cleaning && !state.lost" class="facts">{{ infested(bicho.cleaning) }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>
   </section>
