@@ -88,7 +88,9 @@ E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo t
 
 ## É a mutação que falta aos mundos velhos?
 
-**Sim, e é o efeito mais forte que já medi aqui.** Peguei em cinco ilhas velhas, com 251 a 927 anos, e dei a cada uma dois futuros de 25 anos. Num não mexi em nada. No outro as crias passaram a sair tão diferentes dos pais como se o gene da mutação estivesse a meio da escala, e o gene deixou de mandar ([critério e previsão](experiencias/2026-12-26-variedade.md), escritos antes).
+**Aos 25 anos dá mais espécies, e muitas. Aos 100, não sei. E não se vê que dê mais maneiras de viver.**
+
+**Primeira volta, 25 anos: sim, e é o efeito mais forte que já medi aqui.** Peguei em cinco ilhas velhas, com 251 a 927 anos, e dei a cada uma dois futuros de 25 anos. Num não mexi em nada. No outro as crias passaram a sair tão diferentes dos pais como se o gene da mutação estivesse a meio da escala, e o gene deixou de mandar ([critério e previsão](experiencias/2026-12-26-variedade.md), escritos antes).
 
 | Espécies com nome e vivas, anos 11 a 25 | Igual | Com mais mutação |
 |---|---|---|
@@ -101,7 +103,20 @@ E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo t
 
 A diferença é de +5,1 espécies (erro-padrão 0,6), a **8,9 erros-padrão**, e o limite era 2,78. Eu previa também menos habitantes, e isso não se viu: −8 em 228 (24).
 
-@@
+**Segunda volta, 100 anos.** Mais espécies podiam ser só mais nomes: se as crias saem mais diferentes, há mais bichos que o cronista não sabe onde arrumar. Por isso repeti com outra sorte durante um século, e contei também os modos de vida com pelo menos doze bichos, seja qual for a espécie: dieta em três, nadar ou não, tamanho em três. Critério escrito depois de ver a primeira volta e antes desta. Contam os anos 76 a 100:
+
+| | Igual | Com mais mutação | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Espécies com nome e vivas | 4,0 | 6,5 | +2,5 (1,4) | 1,7: **não sei** |
+| Modos de vida com gente | 3,1 | 3,4 | +0,3 (0,3) | 0,9: **não sei** |
+
+Em quatro das cinco ilhas havia mais espécies até ao fim, mas a mares começou melhor e acabou pior: 3,3 contra 5,4. E um século depois as ilhas tinham uns três modos de vida cada uma, com muita mutação ou com pouca.
+
+**O que tiro daqui.** A falta de mutação explica boa parte dos nomes que se perdem, mas não se vê que explique a pobreza de vidas. Se calhar uma ilha destas só tem lugar para três ou quatro maneiras de viver, e o que falta não é quem invente, é o que haja para inventar. É uma ideia, não um resultado.
+
+Só para descrever: com mais mutação houve mais caçadores (52% dos bichos, contra 15%) e nasceram mais espécies por ano (2,3, contra 0,4).
+
+O que isto **não** mostra: que um mundo que nasça com esta regra fique rico, porque estes já eram velhos quando ela começou. Nem o que se passa nos mundos de quatro ilhas, que não entraram aqui.
 
 ## Um inverno longo derruba os gigantes?
 
@@ -880,6 +895,7 @@ O que isto **não** mostra: que a memória ajude a viver, porque não pus os que
 ./dev.sh server node src/sorts.ts 631 30 sente arvores # semente, anos; «neutro» é o controlo, e «arvores» junta o registo de quem descende de quem
 ./dev.sh server node src/sorts-table.ts ilhas/*.json   # junta o que o anterior escreveu, um ficheiro por ilha e por braço
 ./dev.sh server node src/brake.ts ilha.db 1 25 solta # cópia de uma ilha guardada, réplica, anos; «igual» é o controlo; «corpo», «cerebro» e «nada» separam o que o gene governa
+./dev.sh server node src/brake.ts ilha.db 2 100 presa # o corpo e o cérebro mudam sempre como se o gene valesse 0,5; compara-se com «igual»
 ./dev.sh server node src/ages.ts 861 30 eras   # semente, anos; «parado» é o controlo
 ./dev.sh server node src/bulk.ts 911 30 peso   # semente, anos; «leve» é o controlo
 DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inverno 2 0.15 # cópia de um mundo guardado, réplica, anos, braço, estações, comida que resta; «acaso» e «nada» são os outros braços
