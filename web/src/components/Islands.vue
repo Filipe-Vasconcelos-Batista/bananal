@@ -25,6 +25,7 @@ const RULES: [string, [string, string][]][] = [
   ]],
   ['Os corpos', [
     ['berco', 'A vida começa no mar, com um só antepassado, e sair dele tem de ser inventado'],
+    ['poucos', 'A barriga, a temperatura e a qualidade da comida só chegam quando já houver muita vida, uma de cada vez'],
     ['celula', 'Esse antepassado nasce sem cérebro: come o que lhe toca e divide-se, mais nada'],
     ['infancia', 'Crescer: nasce-se pequeno e cresce-se com o que se come'],
     ['boia', 'A água segura o peso dos grandes, que só o pagam em terra'],
