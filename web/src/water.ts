@@ -44,8 +44,8 @@ export class Rivers {
     }
     g.save(); g.lineCap = g.lineJoin = 'round';
     this.ages.forEach(({ lakes, dry }, k) => {
-      const line = (p: Path2D, w: number, c: string, a: number) => { g.globalAlpha = a * (1 - k * 0.2); g.lineWidth = w; g.strokeStyle = c; g.stroke(p); };
-      line(lakes, tile * 1.35, MUD, 0.45); line(dry, 9, MUD, 0.75); line(dry, 5, '#ecd9a8', 1); g.setLineDash([3, 6]); line(dry, 1.6, MUD, 1); g.setLineDash([]);
+      const line = (p: Path2D, w: number, c: string, a: number) => { g.globalAlpha = a * [1, 0.7, 0.45, 0.25][k]!; g.lineWidth = w; g.strokeStyle = c; g.stroke(p); };
+      line(lakes, tile * 1.35, MUD, 0.45); line(dry, 8, MUD, 0.7); line(dry, 4.5, '#ecd9a8', 1); g.setLineDash([3, 6]); line(dry, 1.6, MUD, 1); g.setLineDash([]);
     });
     g.restore();
   }

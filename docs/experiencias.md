@@ -800,6 +800,43 @@ Era o que eu previa. O limite era 2,78 erros-padrão. Uma ilha nunca teve caçad
 
 O que isto **não** mostra: que a roda não exista. Vinte e cinco anos podem ser pouco, porque os genes partem do zero e só a meio da história há defesas a sério. Também não mostra o que faria um cérebro que sentisse a que é que a presa resiste: aqui ninguém o sente, e morde-se às cegas.
 
+## Um rio que muda de sítio leva os bichos com ele?
+
+Até aqui um rio corria sempre no mesmo sítio. Há agora ilhas em que a terra muda: a água escava e larga areia, as ondas gastam a costa, o fundo empurra o chão para cima, e os rios e os lagos vão atrás. Comparei cinco delas com as mesmas ilhas de relevo parado, com os mesmos rios à nascença e a mesma sede. Critério em [2026-12-26-geografia.md](experiencias/2026-12-26-geografia.md), escrito antes de correr: sementes 1061 a 1065, 25 anos, limite de 2,78 erros-padrão.
+
+**Que parte dos bichos está à beira do leito que o rio tinha no primeiro dia?** Do ano 15 ao 25:
+
+| Semente | Terra que muda | Terra parada | Diferença |
+|---|---|---|---|
+| 1061 | 7,3% | 8,9% | −1,6 pontos |
+| 1062 | 6,6% | 8,8% | −2,2 pontos |
+| 1063 | 6,7% | 10,5% | −3,8 pontos |
+| 1064 | 10,6% | 7,4% | +3,2 pontos |
+| 1065 | 9,1% | 12,9% | −3,8 pontos |
+| Média | 8,0% | 9,7% | −1,7 pontos (1,3) |
+
+**Não sei.** A diferença é de 1,3 erros-padrão. Em quatro ilhas foi para o lado que eu esperava, e na quinta foi ao contrário. Tinha previsto «sim», e falhei.
+
+**Os rios mudaram mesmo.** Ao fim de cinco anos, 55% das casas de rio do primeiro dia já não tinham rio, e ao fim de 25 eram 71% (entre 59% e 80%).
+
+**Só para descrever**, sem tirar conclusões:
+
+| | Terra que muda | Terra parada | Diferença (erro-padrão) |
+|---|---|---|---|
+| A três casas ou menos do leito antigo | 22,4% | 25,3% | −2,9 pontos (2,7) |
+| À beira do rio de hoje | 11,0% | 9,7% | +1,3 pontos (1,5) |
+| À beira de qualquer água doce | 13,3% | 20,7% | −7,4 pontos (2,0) |
+| Habitantes | 210 | 173 | +37 (24) |
+| Espécies com nome | 5,7 | 3,3 | +2,4 (1,4) |
+
+Mesmo com a terra parada, menos de um décimo dos bichos estava à beira de um rio, e essa beira é 8% da terra: quase o que calhava ao acaso. Quem bebe nos lagos não segue rio nenhum. E os lagos mudam mais do que os rios: enchem-se nos primeiros anos, e talvez por isso haja menos gente à beira de água doce.
+
+**O que correu mal.** Na afinação, em três ilhas de 15 anos, a diferença saiu quase igual nas três (−0,3, −0,7 e −0,8 pontos), e fiei-me nisso para prever. Também lá havia menos espécies com a terra a mudar, e na validação houve mais: com tão poucas ilhas, nenhum dos dois números quer dizer nada.
+
+O que isto **não** mostra: que os bichos não liguem ao rio. A medida pergunta por um sítio, e a maior parte deles não estava lá. Também não separa os que foram atrás da água dos que nasceram já ao pé dela.
+
+**A terra, sem bichos.** Em quatro ilhas (sementes 5, 12, 841 e 1051) e 200 anos, a área cresceu entre 4% e 6%. A primeira versão, sem ondas, crescia 15% a 20% e alisava a costa toda. A mudança é maior no princípio, porque uma ilha acabada de nascer tem muitas covas que a água nunca encheu: um lago cheio de areia é uma notícia dos primeiros dez anos, e um lago novo é raro.
+
 ## Repetir
 
 ```sh
@@ -834,6 +871,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/minds.ts 961 20 cresce simples 6 0.5 # semente, anos, braço («mudo» e «fixo» são os outros), mundo (simples ou engana), provas, anos de cada uma
 ./dev.sh server node src/waterhole.ts 1001 25 sede > ilhas/1001-sede.json # semente, anos; «rios» é o controlo, sem sede, e «sem» a ilha sem rios
 ./dev.sh server node src/waterhole.ts ilhas      # junta uma pasta com tudo isto e compara
+./dev.sh server node src/course.ts 1061 25 viva > ilhas/1061-viva.json # semente, anos; «parada» é o controlo, com o relevo sempre igual
+./dev.sh server node src/course.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

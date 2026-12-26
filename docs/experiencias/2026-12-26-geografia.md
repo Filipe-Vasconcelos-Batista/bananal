@@ -50,3 +50,8 @@ Que parte está a três casas ou menos do leito antigo, que parte está à beira
 «Sim», mas por muito pouco: menos de um ponto. À beira de um rio antigo sem água não há nada que os segure, mas também nunca lá estiveram muitos.
 
 Dê o que der, a regra só existe nas ilhas em que alguém a escolher.
+
+## Notas depois da validação
+
+- As 10 corridas acabaram sem erros, à primeira, e nenhuma ilha ficou sem bichos. Ao fim de 25 anos, 71% das casas de rio do primeiro dia já não tinham rio, por isso havia pergunta a que responder. Resposta: **não sei**. Os resultados estão no [caderno](../experiencias.md#um-rio-que-muda-de-sítio-leva-os-bichos-com-ele).
+- A minha previsão era «sim», e falhou.

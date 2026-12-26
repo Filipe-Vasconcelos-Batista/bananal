@@ -277,7 +277,7 @@ const timer = setInterval(() => {
     if (world.geo && landRev !== world.landRev) { landRev = world.landRev; ground.look(world); }
     for (const c of clients) {
       if (!ready(c)) continue;
-      if (world.geo && c.land !== ground.rev) { const v = ground.since(c.land); c.land = ground.rev; send(c, { t: 'terra', v }); }
+      if (world.geo && c.land !== ground.rev) { const v = ground.since(c.land); c.land = ground.rev; if (v.length) send(c, { t: 'terra', v }); }
       if (c.trees !== world.treesRev) { c.trees = world.treesRev; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]), adn: world.flora ? world.trees.flatMap((t) => (t.genes ?? MEAN).map((v) => Math.round(v * 100))) : null, cores: world.taste ? world.trees.map((t) => t.tint ?? 0) : null }); }
       if (world.rivers && c.rivers !== world.riversRev) { c.rivers = world.riversRev; send(c, { t: 'rios', rios: courses(world), leitos: oldBeds(world) }); }
       c.ws.send(frame);
