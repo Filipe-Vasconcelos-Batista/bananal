@@ -1,14 +1,14 @@
 /** As carraças: como se veem num corpo, o brilho de quem limpa outro, e o que a ficha diz. */
 
 /** Carga a partir da qual se veem. Quase todos têm algumas: só se mostram em quem está mesmo cheio. */
-export const LOADED = 0.6;
-const AT = [[-0.35, -0.42], [0.18, 0.4], [-0.7, 0.18], [0.3, -0.36], [-0.12, 0.05]] as const;
+export const LOADED = 0.5;
+const AT = [[-0.3, -0.46], [-0.08, 0.42], [-0.72, 0.16], [0.02, -0.12], [-0.45, 0.02]] as const;
 /** Quantos pontos se desenham: de dois a cinco. */
 export const dots = (load: number): number => load < LOADED ? 0 : Math.min(AT.length, 2 + Math.floor((load - LOADED) / (1 - LOADED) * 4));
-/** Pontos escuros nas costas de um bicho já posto na origem e virado para a direita. */
+/** Pontos escuros, com patinhas, nas costas de um bicho já posto na origem e virado para a direita. */
 export function drawTicks(g: CanvasRenderingContext2D, load: number, r: number, id: number): void {
-  const n = dots(load), flip = id % 2 ? 1 : -1; if (!n) return; g.lineWidth = r * 0.05; g.strokeStyle = 'rgba(255,253,245,.75)'; g.fillStyle = '#2a1016';
-  for (let i = 0; i < n; i++) { const [x, y] = AT[(i + id) % AT.length]!; g.beginPath(); g.ellipse(x * r, y * r * flip, r * 0.13, r * 0.1, id + i, 0, 7); g.fill(); g.stroke(); }
+  const n = dots(load), flip = id % 2 ? 1 : -1; if (!n) return; g.lineWidth = r * 0.06; g.strokeStyle = g.fillStyle = '#2a1016';
+  for (let i = 0; i < n; i++) { const [x, y] = AT[(i + id) % AT.length]!; g.save(); g.translate(x * r, y * r * flip); g.rotate(id + i); g.beginPath(); for (const k of [-0.09, 0, 0.09]) { g.moveTo(k * r, -r * 0.2); g.lineTo(k * r * 0.6, r * 0.2); } g.stroke(); g.beginPath(); g.ellipse(0, 0, r * 0.15, r * 0.11, 0, 0, 7); g.fill(); g.restore(); }
 }
 /** Uma estrela pequena à frente da boca de quem está a limpar. `t` vai de 0 a 1 e recomeça. */
 export function drawShine(g: CanvasRenderingContext2D, r: number, t: number): void {

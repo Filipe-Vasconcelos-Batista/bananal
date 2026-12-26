@@ -43,7 +43,7 @@ const doing = computed(() => {
   if (b.grass?.eating) w.push('pasta');
   if (b.depths?.under) w.push('mergulha'); if (b.leaves?.eating) w.push('come folhas');
   if (b.burrow?.digging) w.push('escava'); if (b.burrow?.inside) w.push('está numa toca');
-  if (b.cleaning?.picking) w.push('limpa outro'); if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
+  if (b.cleaning?.picking && o[2]! <= 0.3) w.push('limpa outro'); if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
 });
