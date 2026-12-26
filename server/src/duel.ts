@@ -1,4 +1,5 @@
 import { TILE, TW, YEAR } from './engine/config.ts';
+import { coastOf } from './engine/brine.ts';
 import type { Genome } from './engine/genome.ts';
 import { Rng } from './engine/rng.ts';
 import { World } from './engine/world.ts';
@@ -11,7 +12,8 @@ export function duel(a: Genome[], b: Genome[], island: number, draw: number, yea
   // Também sem epidemias: atacam pela cor, que nada diz sobre saber viver, e decidiam o duelo pela sorte de quem adoece primeiro.
   w.spontaneous = w.parasites = false;
   rules?.(w);
-  const land = near ? w.terrain.land.filter((t) => near((t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE)) : w.terrain.land;
+  // Onde a vida começa no mar largam-se à beira de água, que serve a quem tem patas e a quem não as tem.
+  const land = w.brine ? coastOf(w.terrain.shallow, w.terrain.elevation) : near ? w.terrain.land.filter((t) => near((t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE)) : w.terrain.land;
   for (let i = 0; i < TEAM * 2; i++) {
     const side = (i % 2) as 0 | 1, t = rng.pick(land);
     team.set(w.spawn(rng.pick(side ? b : a).slice(), (t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, null, 80).id, side);

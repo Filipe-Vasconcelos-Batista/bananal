@@ -26,6 +26,7 @@ test('numa ilha a sério, quem nasce sem mãe nasce igual aos outros, e no mesmo
   const seen = new Set<number>(); let other = 0; for (let i = 0; i < 6000; i++) { w.step(); for (const c of w.creatures) if (!seen.has(c.id)) { seen.add(c.id); if (!c.parent) { n++; assert.deepEqual(body(c.genome), FIRST32); } else if (body(c.genome).some((v, i) => v !== FIRST32[i])) other++; } }
   assert.ok(n > 20); assert.ok(other > 0, 'as crias já saem diferentes'); assert.ok(!('origin' in plain.save()));
 });
+/** Sem a vida a começar no mar, que põe outros primeiros: as duas juntas estão em brine.test.ts. */
 for (const [name, tide] of [['com o mar a mexer', true], ['com a terra a mudar', false]] as const) test(`com todas as outras regras, ${name}: guardar ou observar a meio não muda o futuro`, () => {
   const w = new World(11, true, 2, tide); w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.slips = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true; w.deceive(); w.hive(); if (tide) w.irrigate(); else w.kindle(SEASON + 300); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); w.float(); w.level(); w.thrift(); w.infest(); w.swallow(); w.gale(); w.teach();
   assert.equal(w.extras, 2 ** EXTRA.length - 1); run(w, SEASON); for (const c of w.creatures) if (!c.parent) assert.deepEqual(body(c.genome), FIRST32);
