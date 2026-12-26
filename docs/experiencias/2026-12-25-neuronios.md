@@ -71,3 +71,8 @@ Verificação: a mesma prova nas ilhas mudas, em que as duas metades são iguais
 Pergunta 1: «não sei» nos dois mundos, porque a diferença é da ordem de um neurónio e o acaso mexe outro tanto. Pergunta 2: «não sei». Pergunta 3: usam-nos, nos dois mundos; que façam coisas novas espero-o no simples, e no outro não aposto. Pergunta 4: «não sei», porque o equilíbrio varia muito de ilha para ilha.
 
 Dê o que der, a regra só existe nas ilhas em que alguém a escolher.
+
+## Notas durante a validação
+
+- **2026-12-26, 00:05.** A sessão reiniciou a meio e parou as corridas. Estavam completas 5 de 60. Quatro ficaram cortadas (961 mudo e fixo, na fruta que engana; 962 mudo e fixo, no mundo simples) e repetiram-se do princípio, com o mesmo código congelado. As outras 51 ainda não tinham começado.
+- **2026-12-26, 00:40.** Foi pedido que se fizessem menos provas. A regra foi: se já houvesse mais de metade, acabava-se; se não, ficavam só cinco sementes. Estavam completas 39 de 60, por isso acaba-se a validação como estava escrita, e não se corre mais nada. A decisão tomou-se só pela contagem: até aqui não se olhou para nenhum resultado da validação.
