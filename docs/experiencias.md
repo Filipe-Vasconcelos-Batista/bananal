@@ -1608,6 +1608,29 @@ O resto é só descrição:
 - **Quem guarda semeia pouco.** Duas árvores por ano nasceram do que se esqueceu, e quase quatro no controlo, em ilhas com mais de 180. Os frutos enterram-se onde caem, ao pé da mãe, e aí quase nada pega. Os esquilos levam-nos para longe, e aqui ninguém leva nada.
 - Houve 134 habitantes com lembrança e 152 sem ela (diferença −18, erro-padrão 17), 183 e 187 árvores (−4, erro-padrão 1), e 2,8 e 2,6 modos de vida (+0,2, erro-padrão 0,4).
 
+## Se a fruta trouxer pouca matéria para fazer crias, a dieta aproxima-se da carne?
+
+**Não sei.** Com a regra, uma cria custa matéria além de energia. A fruta traz pouca, as algas alguma, e a carne, os cardumes, os insetos e as carraças muita. O [critério](experiencias/2026-12-26-qualidade.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1451 a 1455), 25 anos cada. No controlo a conta é a mesma, mas toda a comida enche a reserva por igual.
+
+A medida é o gene médio da dieta dos vivos, de 0 (plantas) a 1 (carne), nos anos 16 a 25:
+
+| | Fruta traz pouca | Toda igual | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene da dieta** (a pergunta) | 0,25 | 0,19 | **+0,06 (0,05)** |
+
+Semente a semente foi 0,22, 0,14, 0,22, 0,40 e 0,27 contra 0,24, 0,22, 0,07, 0,24 e 0,19: subiu em três ilhas e desceu em duas. São 1,23 erros-padrão, e o critério pedia 2,78. A vida pegou nas dez ilhas.
+
+**O que correu mal.** Os dois braços deviam encher a reserva mais ou menos ao mesmo ritmo, e não encheram: 0,89 de matéria por energia comida com a regra, 0,46 no controlo. Acertei o controlo pela afinação, feita em ilhas de oito anos onde quase só se comia fruta. Mais velhas, comem-se nelas muito mais algas e cardumes. Por isso, nos anos que contam, a matéria sobrava nos dois lados e a regra apertava pouco: a reserva andava em média a 61% com a regra e a 49% no controlo. E a escala que validei não tinha sido experimentada, porque as duas rondas de afinação acabaram com números baixos de mais para a vida pegar.
+
+O resto é só descrição:
+
+- **Ninguém passou a viver de carne.** Quase não houve bichos com dieta acima de 0,6, em nenhum dos braços. A parte do que se comeu que era carne, peixe, insetos ou carraças, com o mel dos enxames à parte, foi a mesma: 17%.
+- **Para juntar matéria não é preciso mudar de boca.** Os cardumes, os insetos e as carraças alimentam qualquer dieta por igual, e o gene só conta para a carne.
+- **Quem mistura tem mais crias pela mesma comida.** Com a regra, 7,1 crias por mil de energia comida, contra 5,1 de quem quase só come plantas, e foi assim nas cinco ilhas. No controlo foram 8,7 e 8,1, e só em três.
+- **Há menos crias e menos bichos:** 1375 nascimentos por ano e 139 habitantes, em vez de 1852 e 179 (diferenças −477, erro-padrão 182, e −40, erro-padrão 18).
+- As mortes por predação foram 15% e 7% (+8 pontos, erro-padrão 4), e os modos de vida 2,3 e 2,9 (−0,5, erro-padrão 0,4).
+- Os corpos ficaram maiores nas cinco ilhas: gene do tamanho 0,33 e 0,24 (+0,10, erro-padrão 0,02). Não era a pergunta, e entre dezanove medidas alguma havia de se destacar. Não sei porquê.
+
 ## Repetir
 
 ```sh
@@ -1676,6 +1699,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/firsts.ts 1311 25 iguais > ilhas/1311-iguais.json # semente, anos; «sorte» é o corpo ao acaso, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/landfall.ts 1351 25 patas > ilhas/1351-patas.json # semente, anos; «dormentes» é o controlo, em que as patas se veem mas não fazem nada, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/nourishment.ts 1451 25 qualidade > ilhas/1451-qualidade.json # semente, anos; «igual» é o controlo, em que toda a comida enche o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
