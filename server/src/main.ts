@@ -7,7 +7,7 @@ import { WebSocketServer, type WebSocket } from 'ws';
 import { census, memory } from './census.ts';
 import { dateOf, narrate } from './chronicle.ts';
 import { waysOfLife } from './ways.ts';
-import { DAY, H, SIZE, TH, TILE, TW, W, YEAR } from './engine/config.ts';
+import { DAY, H, SEASON, SIZE, TH, TILE, TW, W, YEAR } from './engine/config.ts';
 import { F, MEAN, meanFlora } from './engine/flora.ts';
 import { EXTRA } from './engine/extra.ts';
 import { ERAS, LONGEST, SHORTEST } from './engine/eras.ts';
@@ -30,6 +30,7 @@ import { birthMap, courses, encodeFilm, encodeFishing, encodeFrame, encodeGlance
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
+import { ranges, wanderings } from './ranges.ts';
 import { measure, river } from './river.ts';
 import { sidesOf } from './sides.ts';
 import { skill } from './skill.ts';
@@ -140,6 +141,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
+    if (url.pathname === '/api/faixas') return json(wanderings(store, world, q('anos', 0, 2 ** 30)));
     if (url.pathname === '/api/memoria') return json(memory(store, world));
     if (url.pathname === '/api/museu') return json(museum(store, world));
     if (url.pathname === '/api/arvore') return json(descent(store, world, q('anos', 0, 2 ** 30), q('ate', 1200, 3000)));
@@ -306,6 +308,7 @@ const timer = setInterval(() => {
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);
     if (world.tick % DAY === 0) { store.film(world.tick, encodeFilm(world)); store.flow(world.tick, measure(world)); }
+    if (world.climate?.equator && world.tick % SEASON === 0) store.roam(world.tick, ranges(world));
     if (world.tick % YEAR === 0) store.remember(world.tick, census(world));
     if (world.tick % STAT_EVERY !== 0) continue;
     const [polpa, casca, raiz] = world.flora && world.trees.length ? meanFlora(world.trees).map((v) => Math.round(v * 100)) as [number, number, number] : [null, null, null];
