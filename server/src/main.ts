@@ -178,7 +178,7 @@ const server = createServer(async (req, res) => {
       return json({ founder, now: alive.length ? founder?.map((_, i) => all.reduce((s, g) => s + g[i]!, 0) / alive.length) ?? null : null });
     }
     if (url.pathname === '/api/historico') return json(store.stats());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/descobertas' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));

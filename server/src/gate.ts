@@ -13,6 +13,8 @@ export interface Place { nome: string; sobre: string; url: string }
 interface Entry { type: string; date: string; title: string; text: string }
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'";
 const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png' };
+/** As páginas da primeira porta. São todas o mesmo ficheiro, que escolhe o que mostrar pelo caminho. */
+const PAGES = new Set(['/casa', '/descobertas']);
 /** Quantos aparelhos podem ver ao vivo ao mesmo tempo. Cada mundo aceita vinte, e sobram alguns para este computador. */
 const CROWD = 12;
 /** O que se tira da página de um mundo para quem só vê, e o caminho de volta. */
@@ -57,7 +59,7 @@ export function openGate(places: Place[], first: number, names: string[], web: s
   const out = [start(first, async (_req, res, url) => {
     if (url.pathname === '/') { res.writeHead(302, { location: '/casa' }); res.end(); return; }
     if (url.pathname === '/api/casa') { if (Date.now() - last.at > 15_000) last = { at: Date.now(), body: summary() }; const body = await last.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
-    const path = url.pathname === '/casa' ? '/index.html' : normalize(decodeURIComponent(url.pathname)); let body: Buffer;
+    const path = PAGES.has(url.pathname) ? '/index.html' : normalize(decodeURIComponent(url.pathname)); let body: Buffer;
     try { if (path.includes('..') || path.includes('\0')) throw new Error(); body = await readFile(join(web, path)); } catch { res.writeHead(404); res.end('não existe'); return; }
     res.writeHead(200, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream', 'cache-control': path.startsWith('/assets/') ? 'max-age=31536000, immutable' : 'no-cache' }); res.end(body);
   })];
