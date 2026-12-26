@@ -21,7 +21,7 @@ onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmoun
         <h3>{{ w.nome }}</h3><p>{{ w.sobre }}</p>
         <template v-if="w.vivo">
           <p class="now"><b>{{ w.vivo.quando }}</b><span>{{ w.vivo.bichos }} bichos</span><span>{{ w.vivo.especies }} espécies</span></p>
-          <p class="ways"><a class="solid" :href="link(w)">Ver ao vivo</a><a class="plain" :href="link(w, '/livro')">Livro</a><a class="plain" :href="link(w, '/gazeta')">Gazeta</a></p>
+          <p class="ways"><a class="solid" :href="link(w)">Ver ao vivo</a><a class="plain" :href="link(w, '/livro')">Livro</a><a class="plain" :href="link(w, '/gazeta')">Gazeta</a><a class="plain" :href="link(w, '/glossario')">Glossário</a></p>
           <div v-if="w.balanco" class="note"><h4>{{ w.balanco.title }}</h4><p>{{ w.balanco.text }}</p></div>
           <details v-if="w.novas.length || w.seculo"><summary>O que lá aconteceu de maior</summary><ol><li v-for="n in [...w.novas, ...(w.seculo ? [w.seculo] : [])]" :key="n.date + n.title"><time>{{ n.date }}</time><b>{{ n.title }}</b><p>{{ n.text }}</p></li></ol></details>
         </template>

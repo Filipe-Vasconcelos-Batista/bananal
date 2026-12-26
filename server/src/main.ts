@@ -20,6 +20,7 @@ import { sharedPart } from './engine/company.ts';
 import { partOf } from './engine/depths.ts';
 import { partOf as shareIn } from './engine/burrows.ts';
 import { SWIMMER } from './engine/brine.ts';
+import { bodyOf, glossary } from './glossary.ts';
 import { FIRST } from './engine/origin.ts';
 import { descent } from './descent.ts';
 import { gazette } from './gazette.ts';
@@ -147,6 +148,7 @@ const server = createServer(async (req, res) => {
       return json({ total: store.speciesTotal(), rows, roots: store.roots(living) });
     }
     if (url.pathname === '/api/familia') { pedigree.watch(world); return json(pedigree.family(world, q('id', 0, 2 ** 50))); }
+    if (url.pathname === '/api/glossario') return json(glossary(store, world, islands.current));
     if (url.pathname === '/api/notaveis') return json(world.notables());
     if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
@@ -168,13 +170,13 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/mudanca') {
       const id = q('id', 0, 2 ** 50), row = store.speciesById(id), alive = world.creatures.filter((c) => c.species === id);
-      const body = (g: ArrayLike<number>) => [...Array.from(g).slice(0, 8), ...(world.care ? [g[G.care]!] : []), ...(world.breath ? [g[G.breath]!] : []), ...(world.wings ? [g[G.wings]!] : []), ...(world.taste ? [g[G.learn]!] : []), ...(world.armour ? [g[G.shell]!, g[G.teeth]!] : []), ...(world.rivers ? [g[G.flask]!] : []), ...(world.attacks ? kitGenes(g) : []), ...(world.courtship ? [g[G.choosy]!] : []), ...(world.nights ? [g[G.night]!] : []), ...(world.depths ? [g[G.dive]!] : []), ...(world.leaves ? [g[G.neck]!] : []), ...(world.burrows ? [g[G.dig]!] : []), ...(world.brine ? [g[G.legs]!] : []), ...(world.larder ? [g[G.hoard]!] : []), ...(world.stomach ? [g[G.gut]!] : []), ...(world.warmth ? [g[G.fur]!] : [])];
+      const body = (g: ArrayLike<number>) => bodyOf(world, g);
       const all = alive.map((c) => body(c.genome));
       const founder = row ? body(decodeGenome(row.genome)) : null;
       return json({ founder, now: alive.length ? founder?.map((_, i) => all.reduce((s, g) => s + g[i]!, 0) / alive.length) ?? null : null });
     }
     if (url.pathname === '/api/historico') return json(store.stats());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/gazeta' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));

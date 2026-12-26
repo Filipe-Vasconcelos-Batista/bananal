@@ -1,0 +1,43 @@
+/** O que o glossário diz de cada espécie, e o que cada palavra quer dizer. */
+import { LESS, MORE } from './genes.ts';
+import type { Look } from './net.ts';
+export interface Kind { id: number; name: string; count: number; peak: number; since: number; from: string; look: Look; genes: number[]; dry: number; near: number }
+
+export const join = (a: string[]): string => a.length > 1 ? `${a.slice(0, -1).join(', ')} e ${a.at(-1)}` : a[0] ?? '';
+/** As maiores diferenças entre dois corpos, da maior para a mais pequena, em frases. `which` diz que gene da página é cada um. */
+export function gaps(a: number[], b: number[], which: number[], least: number, most: number): string[] {
+  return a.map((v, i) => ({ i, d: v - b[i]! })).filter((x) => Math.abs(x.d) >= least && which[x.i] !== undefined).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, most).map((x) => (x.d > 0 ? MORE : LESS)[which[x.i]!]!);
+}
+/** A média das outras espécies: cada uma conta o mesmo, tenha dez bichos ou cem. */
+export const others = (k: Kind, all: readonly Kind[]): number[] | null => { const o = all.filter((x) => x.id !== k.id); return o.length ? k.genes.map((_, i) => o.reduce((s, x) => s + x.genes[i]!, 0) / o.length) : null; };
+export function unlike(k: Kind, all: readonly Kind[], which: number[]): string {
+  const o = others(k, all); if (!o) return 'É a única espécie com nome que há agora, por isso não há com quem a comparar.';
+  const d = gaps(k.genes, o, which, 0.1, 4); return d.length ? `Comparados com a média das outras espécies, ${join(d)}.` : 'O corpo deles está muito perto da média das outras espécies.';
+}
+export function nearest(k: Kind, all: readonly Kind[], which: number[]): { name: string; id: number; text: string } | null {
+  const n = all.find((x) => x.id === k.near); if (!n) return null;
+  const d = gaps(k.genes, n.genes, which, 0.08, 2); return { name: n.name, id: n.id, text: d.length ? `Ao pé deles, ${join(d)}.` : 'Por fora quase não se distinguem. O que os separou está no cérebro, ou já se perdeu.' };
+}
+/** O corpo e a vida em poucas palavras. */
+export function sketch(k: Kind): string {
+  const { size, diet } = k.look, body = size > 0.7 ? 'Corpulentos' : size < 0.25 ? 'Miúdos' : 'De porte médio', food = diet > 0.75 ? 'feitos para viver de carne' : diet > 0.6 ? 'com mais jeito para a carne' : diet > 0.35 ? 'capazes de comer de tudo um pouco' : 'feitos para viver de plantas';
+  return `${body}, ${food}. ${k.dry >= 90 ? 'Estão quase todos em terra.' : k.dry <= 10 ? 'Estão quase todos na água.' : `Neste momento, ${k.dry}% estão em terra e os outros na água.`}`;
+}
+export const WORDS: [string, string][] = [
+  ['Espécie', 'Um grupo de bichos aparentados com ADN parecido. Cada espécie tem um fundador. Uma cria fica na espécie da mãe enquanto o corpo e o cérebro dela não se afastarem demais dos desse fundador. Quando se afastam, a cria passa para uma espécie vizinha com que se pareça ou funda uma nova. Na natureza é costume dizer que são da mesma espécie os que conseguem ter crias férteis entre si. Aqui a conta faz-se só pela diferença no ADN.'],
+  ['Espécie com nome', 'Muitas espécies novas acabam com um ou dois bichos. O cronista só fala de uma quando chega a ter doze vivos ao mesmo tempo. É a partir daí que ela aparece nesta lista.'],
+  ['Fundador', 'O primeiro bicho de uma espécie. É com ele que se comparam todos os que vêm depois.'],
+  ['ADN e gene', 'O ADN é a lista de números com que um bicho nasce. Cada número é um gene. Uns fazem o corpo, como o tamanho ou as patas, e os outros fazem o cérebro. As crias herdam-nos com pequenos erros.'],
+  ['Cérebro', 'O que decide o que o bicho faz com aquilo que sente. Duas espécies podem ter o corpo igual e portar-se de maneira diferente.'],
+  ['Geração', 'Quantas mães há entre um bicho e o primeiro da família.'],
+  ['Extinção', 'Quando morre o último. Uma espécie extinta não volta, mas pode ter deixado filhas com outro nome.'],
+];
+/** O segundo nome, quando descreve o fundador (ver server/src/engine/names.ts). */
+export const EPITHETS: [string, string][] = [
+  ['vorax, ferox, carnifex', 'gosta de carne'], ['natans, marinus, algivorus', 'nada bem'], ['gigas, robustus, maximus', 'é grande'], ['minimus, pusillus, nanus', 'é muito pequeno'], ['celer, cursor', 'é rápido'], ['vigilans, oculatus', 'vê longe'], ['caecus, myops', 'vê mal'],
+];
+/** O que faz cada gene do corpo, pela ordem de `GENE`. */
+export const MEANS = [
+  'Os grandes mordem com mais força e guardam mais energia, mas gastam mais.', 'A que passo consegue andar. Ser rápido gasta mais.', 'A que distância vê.', 'Quão larga é a vista: estreita vê só em frente, larga vê também para os lados.', 'Quanto aproveita da carne. Quem aproveita bem a carne aproveita mal as plantas.', 'Quão bem anda na água.', 'Quanta energia dá a cada cria quando ela nasce.', 'Quantos erros leva o ADN quando passa para as crias.',
+  'Se dá de comer às crias depois de nascerem.', 'Quanto tempo aguenta a correr.', 'Quem as tem grandes levanta voo e chega à fruta da copa.', 'Se muda de gosto conforme o que lhe fez bem ou mal.', 'Protege das dentadas, e pesa.', 'Servem para furar carapaças.', 'Quanta água leva consigo, para andar longe dos rios.', 'Uma das três maneiras de atacar: apertar.', 'Uma das três maneiras de atacar: envenenar.', 'Protege de quem ataca a agarrar.', 'Ajuda a escapar de quem aperta.', 'Protege do veneno.', 'Quão exigente é ao escolher com quem tem crias.', 'Vê melhor de noite, e pior de dia.', 'Quanto tempo aguenta debaixo de água.', 'Com ele chega às folhas mais altas.', 'O jeito para cavar tocas e chegar às raízes.', 'Sem elas quase não se anda em terra.', 'Se enterra fruta para comer mais tarde.', 'Uma barriga grande leva mais comida de cada vez.', 'Guarda o calor: bom no frio, mau onde faz calor.',
+];

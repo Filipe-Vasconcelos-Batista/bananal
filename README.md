@@ -26,6 +26,10 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
+### O glossário
+
+O botão **Glossário** abre uma página que explica o que é uma espécie e o que querem dizer as outras palavras, e tem uma ficha por cada espécie viva. Cada ficha diz em que é que ela se afasta da média das outras e com qual se parece mais. As contas são feitas na hora, sobre os corpos dos bichos vivos. O cérebro não entra nelas, e duas espécies podem ser iguais por fora e pensar de outra maneira.
+
 ### Ver de outros aparelhos da casa
 
 Os mundos só respondem ao computador onde correm. Para os ver num telemóvel há um porteiro (`node src/gate.ts`, em [server/src/gate.ts](server/src/gate.ts)), que fala com eles por dentro. A primeira porta mostra todos os mundos, um resumo de cada um e as histórias. Cada porta seguinte mostra um mundo ao vivo. Quem entra por ali pode ver tudo, seguir um bicho e dar-lhe nome, e mais nada: a velocidade, as bananas, as doenças e as ilhas novas são travadas no porteiro, e não só escondidas na página. `MUNDOS` diz que mundos há (`[{"nome":"…","sobre":"…","url":"http://…:8000"}]`), `PORTA` a primeira porta e `NOMES` os endereços por que se pode entrar. Não tem palavra-passe, por isso é só para uma rede de confiança.

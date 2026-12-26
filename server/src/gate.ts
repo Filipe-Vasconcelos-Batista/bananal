@@ -38,6 +38,8 @@ const note = (e?: Entry) => e ? { date: e.date, title: e.title, text: e.text } :
 export function openGate(places: Place[], first: number, names: string[], web: string) {
   const hosts = new Set(names), known = (req: IncomingMessage) => hosts.has((req.headers.host ?? '').replace(/:\d+$/, ''));
   const ask = async <T>(p: Place, path: string): Promise<T> => { const r = await fetchFrom(`${p.url}/api/${path}`, 6000); if (r.status !== 200) throw new Error(`HTTP ${r.status}`); return JSON.parse(r.body.toString()) as T; };
+  // Diz uma vez por aparelho que ele chegou cá: é assim que se sabe se um telemóvel consegue entrar.
+  const met = new Set<string>(), greet = (req: IncomingMessage) => { const who = req.socket.remoteAddress ?? ''; if (met.size < 200 && !met.has(who)) { met.add(who); console.log(`Entrou ${who.replace('::ffff:', '')}${known(req) ? '' : ', por um endereço que não conheço'}.`); } };
   let last = { at: 0, body: Promise.resolve('[]') };
   const summary = async (): Promise<string> => JSON.stringify(await Promise.all(places.map(async (p, k) => {
     const base = { nome: p.nome, sobre: p.sobre, porta: first + 1 + k };
@@ -48,6 +50,7 @@ export function openGate(places: Place[], first: number, names: string[], web: s
   })));
   const start = (port: number, answer: (req: IncomingMessage, res: ServerResponse, url: URL) => Promise<void>) => createServer(async (req, res) => {
     res.setHeader('x-content-type-options', 'nosniff'); res.setHeader('content-security-policy', CSP); res.setHeader('referrer-policy', 'no-referrer');
+    greet(req);
     if (!known(req)) { res.writeHead(403); res.end('endereço não autorizado'); return; } if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
     try { await answer(req, res, new URL(req.url ?? '/', 'http://casa')); } catch { if (!res.headersSent) res.writeHead(502); res.end('este mundo não respondeu'); }
   }).listen(port);
