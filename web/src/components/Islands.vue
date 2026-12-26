@@ -10,6 +10,7 @@ const RULES: [string, [string, string][]][] = [
     ['eras', 'Eras quentes e geladas, à vez'],
     ['chuva', 'Um norte chuvoso e um sul seco'],
     ['mar', 'Um mar que sobe e desce'],
+    ['sede', 'Rios e lagos, e sede'],
   ]],
   ['As árvores', [
     ['flora', 'Bananeiras com ADN'],

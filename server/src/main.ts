@@ -150,7 +150,7 @@ function join_(ws: WebSocket): void {
 }
 const hello = () => ({
     t: 'ola', ilha: islands.current, grain: GRAIN, isles: world.isles, w: W, h: H, tw: TW, th: TH, tile: TILE, speeds: SPEEDS, genes: GENES, care: world.care, breath: world.breath, wings: world.wings, taste: !!world.taste, armour: world.armour, minds: world.minds, rivers: world.rivers, climate: !!world.climate, eras: world.climate?.eras ?? null, rain: !!world.rain, flora: world.flora, tipos: world.flora && world.floraVersion === 2, sea: world.tide && world.sea, tide: world.tide && { top: world.tide.top, period: world.tide.period, split: world.tide.split }, inputs: [...INPUTS.map((n) => world.breath && n === 'bicho: brilho' ? 'cansaço' : world.taste && n === 'acaso' ? 'planta: opinião' : world.rivers && n.startsWith('água ') ? n.replace('água', 'mar') : n), ...EXTRA.filter((e) => e.on(world)).map((e) => e.name)], outputs: OUTPUTS,
-    elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, (v) => v * 255)).toString('base64'),
+    elevation: Buffer.from(Uint8Array.from(world.terrain.elevation, /** de um lago manda-se a altura da água, para a página não pôr ondas do mar no fundo dele */ (v, i) => (world.now?.fresh[i] === 2 ? world.waters!.level[i]! + 0.01 : v) * 255)).toString('base64'),
     fertility: Buffer.from(Uint8Array.from(world.terrain.fertility, (v) => v * 255)).toString('base64'),
   });
 // ---------- duelos ----------
