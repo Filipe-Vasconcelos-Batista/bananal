@@ -76,6 +76,7 @@ onMounted(() => box.value!.showModal());
     <p v-if="state.hello?.tide">Nesta ilha o mar sobe e desce, devagar: uma volta inteira demora {{ state.hello.tide.period }} anos. As bananeiras que ficam debaixo de água morrem.</p>
     <p>O botão Rio mostra a história toda num desenho: cada espécie é uma corrente, e a largura diz quantos eram.</p>
     <p>O botão Vidas mostra quem vive de quê: um ponto por bicho, pelo que come, pelo tamanho e por onde vive. Os lugares vazios são vidas que ainda ninguém inventou. Em baixo, a barra leva-te aos anos que passaram, e Ver os anos mostra os lugares a encher e a esvaziar.</p>
+    <p>O botão Árvore mostra como todas as espécies de hoje se juntam em antepassados comuns, e quantas ficaram pelo caminho.</p>
     <p>O botão Museu guarda os fósseis das espécies que já se extinguiram, as mais antigas em baixo.</p>
     <p>O botão Invenções conta quantas vezes cada coisa apareceu de novo: voar, nadar bem, viver de carne. Mostra também as espécies que chegaram à mesma vida por caminhos diferentes.</p>
     <p>O botão Documentário deixa a câmara escolher sozinha o que vale a pena ver.</p>

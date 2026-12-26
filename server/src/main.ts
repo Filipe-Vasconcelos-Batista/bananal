@@ -21,6 +21,7 @@ import { partOf } from './engine/depths.ts';
 import { partOf as shareIn } from './engine/burrows.ts';
 import { SWIMMER } from './engine/brine.ts';
 import { FIRST } from './engine/origin.ts';
+import { descent } from './descent.ts';
 import { gazette } from './gazette.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
@@ -135,6 +136,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/rio') return json(river(store, world, q('anos', 0, 2 ** 30)));
     if (url.pathname === '/api/memoria') return json(memory(store, world));
     if (url.pathname === '/api/museu') return json(museum(store, world));
+    if (url.pathname === '/api/arvore') return json(descent(store, world, q('anos', 0, 2 ** 30), q('ate', 1200, 3000)));
     if (url.pathname === '/api/invencoes') return json(inventions(store, world));
     if (url.pathname === '/api/gazeta') return json({ ilha: islands.current, ...gazette(store, world, q('decada', 0, 2 ** 30)) });
     if (url.pathname === '/api/livro') {
