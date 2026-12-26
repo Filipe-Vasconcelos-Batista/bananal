@@ -9,7 +9,7 @@ import {
   type Flora, type FloraVersion, type Sort,
 } from './flora.ts';
 import {
-  crossover, decodeGenome, distance, encodeGenome, fit, foreignGenome, G, grows, inherit, inheritCare, lastPiece, layered, mutate, mutateExtras, narrow, neuronsOf, NG, NI, NO, randomGenome, renumber, rewire, SLIP, think, widen, type Genome,
+  crossover, decodeGenome, distance, encodeGenome, fit, foreignGenome, G, grows, inherit, inheritCare, lastPiece, layered, mutate, mutateExtras, narrow, neuronsOf, NG, NI, NO, unwired, randomGenome, renumber, rewire, SLIP, think, widen, type Genome,
 } from './genome.ts';
 import { BORN, NEURON_COST } from './mind.ts';
 import { colourName, epithet, newGenus, personName } from './names.ts';
@@ -863,9 +863,9 @@ export class World {
   private fillOut(c: Creature): void { if (stageOf(c.genome[G.size]!, c.grown!) !== c.stage) this.derive(c); }
   /** A partir daqui, quem nasce do nada tem o corpo dos primeiros. */
   level(): void { this.origin = { told: false }; }
-  /** A partir daqui a vida começa no mar, com um só antepassado. Traz o corpo igual para todos. Chama-se antes de haver bichos. */
-  spring(): void {
-    this.level(); this.legsMutate = true; this.brine = { eve: null, kin: 0, left: 0, tries: 0, algae: new Float32Array(this.terrain.elevation.length), told: { land: false, fruit: false, back: false }, days: 0 };
+  /** A partir daqui a vida começa no mar, com um só antepassado. Traz o corpo igual para todos. Chama-se antes de haver bichos. Com `bare`, ele não tem cérebro. */
+  spring(bare = false): void {
+    this.level(); this.legsMutate = true; this.brine = { eve: null, kin: 0, left: 0, tries: 0, algae: new Float32Array(this.terrain.elevation.length), told: { land: false, fruit: false, back: false }, days: 0, ...(bare && { bare: true as const }) };
     this.brine.algae.set(this.shoalNow());
   }
   /** O mar baixo de agora, uma marca por casa. */
@@ -887,7 +887,7 @@ export class World {
   private hatch(b: Brine): void {
     if (!b.left) {
       if (this.creatures.length) return; const g = randomGenome(this.rng, this.minds); g.set(SWIMMER);
-      b.eve = fit(g, this.extras, this.extras ? new Rng(Math.imul(this.seed ^ 0x1b873593, 31) + this.nextId) : undefined); b.kin = 0; b.left = COPIES; b.tries++;
+      b.eve = fit(g, this.extras, this.extras ? new Rng(Math.imul(this.seed ^ 0x1b873593, 31) + this.nextId) : undefined); if (b.bare) b.eve = unwired(b.eve); b.kin = 0; b.left = COPIES; b.tries++;
     }
     if (!this.rng.chance(HATCH)) return; this.shoalNow(); const t = this.rng.pick(this.coast.length ? this.coast : this.terrain.shallow), g = mutate(b.eve!, this.rng); b.left--;
     if (this.extras) mutateExtras(g, new Rng(Math.imul(this.seed ^ 0x3c6ef372, 31) + this.nextId));

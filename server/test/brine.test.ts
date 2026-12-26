@@ -4,7 +4,7 @@ import { narrate } from '../src/chronicle.ts';
 import { DAY, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { ASHORE_DAYS, BAND, coastOf, COPIES, CRAWL, scrape, SWIMMER, treads, yields } from '../src/engine/brine.ts';
 import { EXTRA } from '../src/engine/extra.ts';
-import { decodeGenome, distance, encodeGenome, G, NG, randomGenome, type Genome } from '../src/engine/genome.ts';
+import { decodeGenome, distance, encodeGenome, G, grows, moreOf, mutate, mutateExtras, NG, NI, NO, randomGenome, think, type Genome } from '../src/engine/genome.ts';
 import { RAIN } from '../src/engine/rain.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { tileAt } from '../src/engine/terrain.ts';
@@ -72,4 +72,14 @@ for (const [name, tide] of [['com o mar a mexer', true], ['com a terra a mudar',
   assert.equal(w.extras, 2 ** EXTRA.length - 1); run(w, SEASON + 500); assert.ok(w.creatures.length); const b = World.load(JSON.parse(JSON.stringify(w.save()))); assert.deepEqual(b.save(), w.save());
   for (let i = 0; i < SEASON; i++) { w.step(); b.step(); assert.deepEqual(b.events, w.events); w.events.length = b.events.length = 0; if (i % 50 === 0) for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); }
   assert.deepEqual(b.save(), w.save()); assert.ok(b.tick > DAY);
+});
+test('onde o antepassado nasce sem cérebro, os primeiros só se dividem, e o cérebro pode aparecer nas crias', () => {
+  for (const minds of [false, true]) {
+    const w = new World(1601, true, 2); w.minds = w.mindsMutate = minds; w.warm(); w.hoard(); w.spring(true); while (!w.brine!.eve) run(w, 1);
+    const eve = w.brine!.eve!, n = NI + moreOf(eve), out = new Float32Array(NO), rng = new Rng(4); assert.ok(moreOf(eve)); assert.equal(grows(eve), minds); assert.deepEqual([...eve.subarray(0, NG)], [...Float32Array.from(SWIMMER)]);
+    for (let i = 0; i < 20; i++) { think(eve, Float64Array.from({ length: n }, () => rng.range(-1, 1)), out); assert.deepEqual([...out].map((v, k) => k === 3 ? v > 0.7 : v === 0), Array(NO).fill(true)); }
+    const back = World.load(JSON.parse(JSON.stringify(w.save()))); assert.equal(back.brine!.bare, true); assert.deepEqual([...back.brine!.eve!], [...eve]); run(w, 50); run(back, 50); assert.equal(JSON.stringify(back.save()), JSON.stringify(w.save()));
+    let g = eve; for (let i = 0; i < 30; i++) g = mutateExtras(mutate(g, rng), rng); const a = new Float32Array(NO), b = new Float32Array(NO); think(g, new Float64Array(n), a); think(g, new Float64Array(n).fill(1), b); assert.ok(a.some((v, k) => Math.abs(v - b[k]!) > 0.01), 'ao fim de umas gerações, o que se sente já conta');
+  }
+  const w = new World(3); w.spring(); assert.ok(!('bare' in w.save().brine!), 'fora da regra nada se guarda');
 });
