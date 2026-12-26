@@ -1483,10 +1483,30 @@ Vi também uma coisa que não procurava, e que é um defeito da regra. **O vento
 
 O resto é só descrição: 216 habitantes com vento e 206 com o nariz trocado (diferença 10, erro-padrão 14), 59 e 66 árvores (−7, erro-padrão 8), 3,5 e 3,4 modos de vida (+0,1, erro-padrão 0,6).
 
+## A evolução quer guardar comida?
+
+**Não sei, e nada aponta para o sim.** Agora pode enterrar-se fruta. Quem tem o gene e já comeu bem enterra a fruta madura em que toca, lembra-se de onde está a mais próxima das suas, e os outros só dão com ela por acaso. O [critério](experiencias/2026-12-26-despensa.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1401 a 1405), 25 anos cada. No controlo tudo é igual e custa o mesmo, mas quem enterra esquece-se logo: não sente onde está o que é seu, nem o encontra melhor do que os outros.
+
+A medida é o gene médio dos vivos, de 0 a 1, nos anos 16 a 25:
+
+| | Lembra-se | Esquece-se | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene de guardar** (a pergunta) | 0,12 | 0,24 | **−0,12 (0,04)** |
+
+O gene ficou mais baixo nas cinco ilhas em que lembrar podia servir de alguma coisa, ao contrário do que se podia esperar. São 2,74 erros-padrão, e o critério pedia 2,78. Falhou por pouco, e por isso a resposta é «não sei», e não «não quer». Não sei porque ficou mais baixo.
+
+O resto é só descrição:
+
+- **Quase tudo o que se guarda se perde.** Enterraram-se uns 620 frutos por ano. O dono desenterrou 125, os outros 229, e os que sobram passaram do prazo. De cada cem desenterrados, em média, 61 foram comidos por outro, e 95 onde o dono se esquece.
+- **No inverno quase não conta.** Só 0,3% do que se comeu nessa estação foi fruta que o próprio tinha guardado. A crónica conta a primeira espécie que chegue a um décimo, e só aconteceu numa ilha das cinco, no ano 5.
+- **Quem guarda semeia pouco.** Duas árvores por ano nasceram do que se esqueceu, e quase quatro no controlo, em ilhas com mais de 180. Os frutos enterram-se onde caem, ao pé da mãe, e aí quase nada pega. Os esquilos levam-nos para longe, e aqui ninguém leva nada.
+- Houve 134 habitantes com lembrança e 152 sem ela (diferença −18, erro-padrão 17), 183 e 187 árvores (−4, erro-padrão 1), e 2,8 e 2,6 modos de vida (+0,2, erro-padrão 0,4).
+
 ## Repetir
 
 ```sh
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/hoarders.ts 1401 25 lembra > ilhas/1401-lembra.json # num contentor; semente, anos; «esquece» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
