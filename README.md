@@ -248,6 +248,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Quando as faixas de calor se mexem, os bichos vão atrás? | Não sei. Em três ilhas de cinco foram um pouco, mas a diferença não passa o critério. Mesmo que seja verdade, andam um vigésimo do que a faixa anda |
 | As árvores perfumam-se porque alguém responde? | Não sei. O perfume subiu pouco e o mesmo nos dois braços, e nada mostra que os bichos sigam o cheiro. Duas em cada três árvores novas vieram do vento, que não cheira nada |
 | Se todos começarem com o mesmo corpo, há no fim tantos modos de vida? | Há mais, por pouco: 4,5 em vez de 3,9 nos anos 16 a 25. A diferença passa o critério à justa, e não sei porquê. Demoram é mais a aparecer |
+| Se a vida começar em quatro sítios, acaba numa só família? | Não sei. Ao fim de 40 anos restavam em média duas das quatro linhas, e só uma em três mundos de dez. Com o mesmo começo e outra sorte, ganhou a mesma família em duas sementes de cinco. É só uma descrição |
 | Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso? | É a seleção, com folga: nos anos 16 a 25 o gene das patas vai em 0,80, e em 0,18 nas ilhas onde não servem para nada. Primeiro saem de rastos, e só depois inventam as patas |
 | Começar sem cérebro ajuda a vida a pegar? | Não sei. Em ilhas pequenas e simples pareceu ajudar muito, mas no mundo grande com todas as regras não se confirmou. O aperto do princípio parece vir das dificuldades do mundo, e foi daí que nasceu a ideia de elas chegarem aos poucos |
 
