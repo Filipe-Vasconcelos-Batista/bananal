@@ -1,5 +1,5 @@
 /** Nomes dos genes do corpo, pela ordem do genoma, e como se diz mais e menos de cada um. */
-export const GENE = ['Tamanho', 'Velocidade', 'Visão', 'Campo de visão', 'Gosto por carne', 'Jeito para nadar', 'Investe nas crias', 'Taxa de mutação', 'Cuida das crias', 'Fôlego', 'Asas', 'Aprende com o que come', 'Carapaça', 'Dentes', 'Reserva de água', 'Aperta', 'Veneno', 'Pele grossa', 'Corpo escorregadio', 'Antídoto', 'Exigente com o par'];
+export const GENE = ['Tamanho', 'Velocidade', 'Visão', 'Campo de visão', 'Gosto por carne', 'Jeito para nadar', 'Investe nas crias', 'Taxa de mutação', 'Cuida das crias', 'Fôlego', 'Asas', 'Aprende com o que come', 'Carapaça', 'Dentes', 'Reserva de água', 'Aperta', 'Veneno', 'Pele grossa', 'Corpo escorregadio', 'Antídoto', 'Exigência'];
 /** Lugar de cada um no genoma: entre a mutação e o cuidado ficam a cor e o padrão, e no fim o gosto, que é uma cor. */
 export const GENE_AT = [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
 /** Quais destes genes têm efeito numa ilha: os últimos só nas que nasceram com essa regra. */

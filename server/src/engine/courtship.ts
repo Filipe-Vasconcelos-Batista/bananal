@@ -30,10 +30,10 @@ export const impression = (seed: number, who: number, whom: number): number => n
 export interface Court { id: number; tick: number; ok: boolean }
 /**
  * Duas espécies, durante um ano: quantas vezes uma teve uma cria encostada à outra, quantas dessas crias foram das duas, e se já houve um ano
- * em que as tiveram em comum. A chave são os números das duas.
+ * em que as tiveram em comum. A chave são os números das duas. Quando se misturam, é em quatro de cada cinco vezes, por isso dez vezes sem nenhuma já não é sorte.
  */
 export interface Couple { met: number; kids: number; had: boolean }
-export const SPLIT = { least: 40, kids: 5 } as const;
+export const SPLIT = { least: 10, kids: 5 } as const;
 /** No fim do ano: verdade se já tiveram crias em comum e neste ano, lado a lado, nem uma. Começa outro ano. */
 export function parted(p: Couple): boolean {
   const over = p.had && p.met >= SPLIT.least && !p.kids; p.had = !over && (p.had || p.kids >= SPLIT.kids); p.met = p.kids = 0; return over;

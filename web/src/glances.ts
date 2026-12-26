@@ -30,7 +30,7 @@ export function courts({ choosy, fancy, patience, waited }: Suitor): string {
   return `Para ter crias gosta de ${name}, e ${choosy < 0.25 ? 'é pouco exigente' : choosy < 0.6 ? 'é exigente' : 'é muito exigente'}: recusa ${Math.round(choosy * 100)} em cada 100 dos que têm uma cor bem diferente. Se ninguém lhe agradar, espera ${long} e tem a cria sozinho.${waited ? ' Agora está à espera.' : ''}`;
 }
 
-const INK = '#10213f', PAPER = ['', '#d7263d', '#fffdf5', '#ffd84d', '#fffdf5', '#ffd3dc', '#fffdf5'], MARK = ['', '#fffdf5', '#d7263d', INK, '#0b5cad', '#d7263d', '#9aa6b8'];
+const INK = '#10213f', PAPER = ['', '#d7263d', '#fffdf5', '#ffd84d', '#fffdf5', '#ffd3dc', '#fffdf5'], MARK = ['', '#fffdf5', '#d7263d', INK, '#0b5cad', '#d7263d', '#5b6b85'];
 /** Um balão redondo com o bico na origem, por cima do bicho: «!» desvia-se, «?» vira-se para uma cor nova, seta vira-se, coração teve uma cria com o outro, coração riscado recusou-o. `s` é o raio e `a` a direção do outro. */
 export function drawSign(g: CanvasRenderingContext2D, kind: number, s: number, a: number): void {
   const y = -s * 1.55; g.lineJoin = g.lineCap = 'round';
@@ -39,8 +39,9 @@ export function drawSign(g: CanvasRenderingContext2D, kind: number, s: number, a
   g.fillStyle = g.strokeStyle = MARK[kind]!;
   if (kind < 4) { g.font = `400 ${s * 1.4}px 'Bowlby One', sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(kind === 3 ? '?' : '!', 0, y + s * 0.52); return; }
   if (kind > 4) {
-    const r = s * 0.62; g.beginPath(); g.moveTo(0, y + r); g.bezierCurveTo(-r * 1.7, y - r * 0.1, -r * 0.8, y - r * 1.3, 0, y - r * 0.4); g.bezierCurveTo(r * 0.8, y - r * 1.3, r * 1.7, y - r * 0.1, 0, y + r); g.fill();
-    if (kind === 6) { g.strokeStyle = INK; g.lineWidth = s * 0.26; g.beginPath(); g.moveTo(-r, y + r * 0.9); g.lineTo(r, y - r * 0.9); g.stroke(); } return;
+    const r = s * 0.7; g.beginPath(); g.moveTo(0, y + r); g.bezierCurveTo(-r * 1.7, y - r * 0.1, -r * 0.8, y - r * 1.3, 0, y - r * 0.4); g.bezierCurveTo(r * 0.8, y - r * 1.3, r * 1.7, y - r * 0.1, 0, y + r); g.fill();
+    if (kind === 6) for (const [ink, w] of [[PAPER[6]!, 0.4], ['#d7263d', 0.2]] as const) { g.strokeStyle = ink; g.lineWidth = s * w; g.beginPath(); g.moveTo(-r * 0.75, y + r * 0.75); g.lineTo(r * 0.75, y - r * 0.75); g.stroke(); }
+    return;
   }
   g.save(); g.translate(0, y); g.rotate(a); g.lineWidth = s * 0.3; g.beginPath(); g.moveTo(-s * 0.5, 0); g.lineTo(s * 0.45, 0); g.moveTo(s * 0.08, -s * 0.4); g.lineTo(s * 0.5, 0); g.lineTo(s * 0.08, s * 0.4); g.stroke(); g.restore();
 }
@@ -69,8 +70,8 @@ export class Glances {
       const p = place(s.id), o = place(s.other); if (!p) continue;
       const age = (now - s.at) / LIFE, pop = v.still ? 1 : age < 0.1 ? 1.12 * Math.sin(age / 0.1 * 1.8) : 1; g.globalAlpha = Math.min(1, (1 - age) * 5);
       const a = o ? Math.atan2(o.y - p.y, o.x - p.x) : 0, from = p.c.r * 1.5, to = o ? Math.hypot(o.x - p.x, o.y - p.y) - o.c.r * 1.5 : 0;
-      // Um tracejado até ao outro, para se ver de quem se trata.
-      if (to - from > 8 / zoom) for (const [ink, w] of [[INK, 5.4], [PAPER[s.kind]!, 3.4]] as const) {
+      // Um tracejado até ao outro, para se ver de quem se trata. Quem escolhe par estava encostado a ele: se já se afastaram muito, não se desenha.
+      if (to - from > 8 / zoom && (s.kind < 5 || (to - from) * zoom < 90)) for (const [ink, w] of [[INK, 5.4], [PAPER[s.kind]!, 3.4]] as const) {
         g.strokeStyle = ink; g.lineWidth = w / zoom; g.lineCap = 'round'; g.setLineDash([0.1, 8 / zoom]); g.beginPath(); g.moveTo(p.x + Math.cos(a) * from, p.y + Math.sin(a) * from); g.lineTo(p.x + Math.cos(a) * to, p.y + Math.sin(a) * to); g.stroke(); g.setLineDash([]);
       }
       g.save(); g.translate(p.x, p.y - p.c.r * 1.15); g.scale(pop, pop); drawSign(g, s.kind, size, a); g.restore();

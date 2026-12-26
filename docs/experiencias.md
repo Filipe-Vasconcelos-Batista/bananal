@@ -857,6 +857,37 @@ Cada bicho via o vizinho mais próximo sem saber o que ele andava a fazer, e sem
 
 O que isto **não** mostra: que a memória ajude a viver, porque não pus os que a têm contra os que não a têm. Também não separei a memória dos outros três sentidos, iguais nos dois braços. E passar o limite por tão pouco, com cinco ilhas, pede que alguém repita.
 
+## Escolher com quem se tem crias faz mais espécies?
+
+**Não sei.** Até aqui um bicho tinha crias com o primeiro da sua espécie que lhe tocasse, ou sozinho. Dei a cada um uma cor preferida e um gene que diz quanto é exigente. A espécie deixou de contar: os dois não podem ser geneticamente muito diferentes, e têm de se agradar. Quem não encontra ninguém que lhe agrade espera, até cinco horas, e depois tem a cria sozinho. As regras, o [critério](experiencias/2026-12-26-par.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1081 a 1085), 25 anos cada. No controlo os genes mudam mas não fazem nada.
+
+| Espécies com nome e vivas, anos 16 a 25 | Com escolha | Controlo |
+|---|---|---|
+| 1081 | 10,1 | 7,5 |
+| 1082 | 6,7 | 6,5 |
+| 1083 | 5,4 | 5,9 |
+| 1084 | 4,4 | 8,7 |
+| 1085 | 15,3 | 11,5 |
+| Média | 8,4 | 8,0 |
+
+A diferença é de +0,4 espécies (erro-padrão 1,4), a 0,25 erros-padrão, e o limite era 2,78. Era o que eu previa.
+
+**O que se viu.** Só descrição, nos mesmos anos:
+
+| | Com escolha | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Habitantes | 198 | 222 | −25 (19) |
+| Exigência média, de 0 a 1 | 0,08 | 0,20 | −0,12 (0,04) |
+| Crias com dois pais | 21,8% | 8,7% | +13,1 pontos (1,0) |
+| Crias de duas espécies | 6,8% | 0 | +6,8 pontos (0,9) |
+
+- **Quase ninguém escolhe.** Nas cinco ilhas a exigência ficou abaixo da do controlo, onde anda ao acaso porque não custa nada. Parece que aqui sai caro ser exigente, mas isto não era a pergunta, e não o pus à prova.
+- **As crias com dois pais mais do que duplicaram.** Perto de metade do aumento são crias entre espécies parecidas, que antes não podiam. O resto pode vir da espera, que dá mais tempo para encontrar alguém, mas não o medi.
+
+**O que correu mal.** Na afinação a espera ia até meio dia, e a exigência não saía do chão. Baixei-a para cinco horas, e subiu pouco. A notícia de duas espécies que deixam de se misturar pedia 40 crias lado a lado num ano, o que quase nunca acontece entre as mesmas duas. Baixei para dez, já depois de validar: a notícia não mexe na ilha. Com isso apareceu uma vez em 25 anos na ilha 1071.
+
+O que isto **não** mostra: que a escolha não separe espécies. Com uma exigência de 8 em 100 quase não houve escolha para pôr à prova, e com cinco ilhas só se veria uma diferença de umas quatro espécies. A regra também faz duas coisas ao mesmo tempo, porque deixa escolher e abre a porta entre espécies parecidas, e não as separei. Se a porta aberta tirar espécies e a escolha as der, aqui não se notava.
+
 ## Repetir
 
 ```sh
@@ -893,6 +924,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/waterhole.ts ilhas      # junta uma pasta com tudo isto e compara
 ./dev.sh server node src/wary.ts 1041 25 certo > ilhas/1041-certo.json # semente, anos; «baralhado» é o controlo, e «sem» a ilha sem encontros
 ./dev.sh server node src/wary.ts ilhas          # junta uma pasta com tudo isto e responde à pergunta
+./dev.sh server node src/suitors.ts evolui 1081 25 escolhe > ilhas/1081-escolhe.json # semente, anos; «neutro» é o controlo
+./dev.sh server node src/suitors.ts junta ilhas  # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
