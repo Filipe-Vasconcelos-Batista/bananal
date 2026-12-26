@@ -220,6 +220,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Se a fruta trouxer pouca matéria para fazer crias, a dieta aproxima-se da carne? | Não sei. Subiu em três ilhas de cinco e desceu em duas. Nos anos que contam a matéria quase nunca faltava, por isso a regra apertava pouco |
 | Com uma barriga por encher, quem come plantas e quem come carne afastam-se mais? | Não sei. As dietas ficaram até um pouco mais parecidas, mas a diferença não passa o critério. A barriga anda quase sempre longe de cheia, e ninguém chegou a viver de carne |
 | Com frio, os bichos juntam-se? | Não sei. A medida saltou muito de ilha para ilha, e o frio matou só quatro em cada mil dos que morreram. O calor matou oito vezes mais |
+| As árvores crescem porque as vizinhas lhes fazem sombra? | Sim. Ficaram mais altas do que onde a mesma sombra cai ao acaso, em 5 ilhas de 5. Perto de metade da diferença é crescer, o resto é não encolher |
 | Se todos começarem com o mesmo corpo, há no fim tantos modos de vida? | Há mais, por pouco: 4,5 em vez de 3,9 nos anos 16 a 25. A diferença passa o critério à justa, e não sei porquê. Demoram é mais a aparecer |
 | Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso? | É a seleção, com folga: nos anos 16 a 25 o gene das patas vai em 0,80, e em 0,18 nas ilhas onde não servem para nada. Primeiro saem de rastos, e só depois inventam as patas |
 
