@@ -1223,6 +1223,43 @@ São 0,92 erros-padrão, e o limite é 2,78. Previ o «não sei», mas errei o l
 
 Não experimentei tornar as tocas mais fáceis de usar depois de ver isto.
 
+## Bichos de cores diferentes afastam-se quando se podem cheirar?
+
+**Não sei.** Cada bicho passou a deixar no chão o cheiro da sua cor, que se vai em dois dias, e ganhou dois sentidos: quanto cheira ali aos seus e quanto cheira aos outros. As regras, o [critério](experiencias/2026-12-26-cheiro.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1231 a 1235), 25 anos cada. O controlo é a mesma ilha, com o mesmo cheiro na terra, mas cada um cheira outro sítio, tirado à sorte todos os dias.
+
+A medida é a parte dos vizinhos (a menos de 100 passos) que são de outra cor, a dividir pelo que daria baralhar as cores pelos mesmos sítios. Com 1 estão misturados ao acaso, com menos vivem separados. Médias dos anos 16 a 25:
+
+| Semente | Cheiro | Controlo | Diferença |
+|---|---|---|---|
+| 1231 | 0,656 | 0,676 | −0,020 |
+| 1232 | 0,538 | 0,486 | +0,052 |
+| 1233 | 0,564 | 0,610 | −0,046 |
+| 1234 | 0,574 | 0,695 | −0,121 |
+| 1235 | 0,551 | 0,585 | −0,034 |
+| Média (erro-padrão) | 0,576 | 0,610 | **−0,034 (0,028)** |
+
+São 1,23 erros-padrão, e o limite é 2,78. Era o que eu previa. O que não previ foi ver as cores tão separadas nos dois braços: contava com 0,75.
+
+**Já vivem separados sem precisarem do cheiro.** No controlo, onde ele não diz nada do sítio, um bicho tem à volta 39% menos vizinhos de outra cor do que se as cores estivessem baralhadas. As crias nascem ao pé de quem as gerou, e isso pode chegar para o explicar, mas não o medi à parte. O resto é só descrição, nas mesmas ilhas e nos mesmos anos:
+
+| | Cheiro | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Maneiras de viver | 3,44 | 3,25 | +0,18 (0,12) |
+| Habitantes | 235 | 214 | +21 (23) |
+| Espécies com nome | 8,9 | 6,7 | +2,2 (2,1) |
+| Cores vivas, das seis | 5,7 | 4,6 | +1,2 (0,5) |
+| Terra de uma só cor | 51% | 67% | −16 pontos (12) |
+| Dentadas entre cores, por ano | 10 035 | 20 614 | −10 579 (4605) |
+| Dentadas ao todo, por ano | 27 462 | 65 926 | −38 464 (15 608) |
+
+- **Mordeu-se menos onde o cheiro diz a verdade.** As dentadas entre cores foram menos nas cinco ilhas, as dentadas ao todo em quatro, e em média ficaram mais cores vivas. É a coisa mais curiosa da tabela, mas nenhuma destas diferenças passa os 2,78 erros-padrão, e são várias medidas olhadas depois. Para se levar a sério precisava de um critério seu e de sementes novas. Uma dentada aqui é um instante de boca na presa, e não uma morte.
+- **O controlo não é igual em tudo.** Lá cheirava-se mais aos outros (0,28 em vez de 0,12, de 0 a 1), porque os sítios tirados à sorte são de todas as cores. Uma diferença entre os braços também podia vir daí.
+- **O cheiro não diz para que lado fugir.** Só se sente o chão onde se está. Um bicho que quisesse evitar terra alheia tinha de se lembrar do que cheirou há pouco.
+
+Não experimentei um cheiro com direção depois de ver isto.
+
+A regra custa pouco: com 460 bichos são 0,012 milésimos de segundo por instante, 1,8% do tempo da ilha, e 9 KB em 687 na ilha guardada, antes de comprimir.
+
 ## Repetir
 
 ```sh
@@ -1280,6 +1317,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/giraffes.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/warren.ts 1201 25 abrigo > ilhas/1201-abrigo.json # semente, anos; «marca» é o controlo, onde uma toca é só um buraco no chão, e «sem» a ilha de sempre
 ./dev.sh server node src/warren.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
+./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
