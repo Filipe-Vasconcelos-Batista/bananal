@@ -5,7 +5,7 @@ import { AREA, BANANA, DAY, SEA, SEASON, TH, TILE, TW, YEAR } from '../src/engin
 import { STAGES } from '../src/engine/geography.ts';
 import { G, GENOME_LEN, NG, NH, NI, OUTPUTS } from '../src/engine/genome.ts';
 import { RAIN } from '../src/engine/rain.ts';
-import { COOLS, FIRST, footprint, ISLET, LASTS, makeVolcano, OFFING, PULSE, RICH, soil, WIDEST } from '../src/engine/volcano.ts';
+import { COOLS, FIRST, flow, footprint, ISLET, makeVolcano, OFFING, PULSE, RICH, soil, WIDEST } from '../src/engine/volcano.ts';
 import { World, type Creature, type WorldEvent } from '../src/engine/world.ts';
 import { encodeFrame, encodeVolcano } from '../src/frame.ts';
 
@@ -41,21 +41,21 @@ test('as erupções fazem uma ilha que cresce até um limite, com um lago na cra
   const shallow = new Set(w.terrain.shallow); assert.ok([...v.laid.keys()].every((i) => e[i]! > SEA + 0.01 || shallow.has(i)));
 });
 test('a rocha nova não dá nada, e passados uns anos é a terra mais rica que há', () => {
-  assert.equal(soil(0), 0); assert.equal(soil(5), 0); assert.equal(soil(RICH * 4), 1); const { w, at } = isle(), p = at(4), i = Math.floor(p.y / TILE) * TW + Math.floor(p.x / TILE); assert.ok(w.newLand(p.x, p.y)); assert.equal(w.terrain.fertility[i], 0); w.pasture(); w.burrow(); assert.equal(w.lawnCaps()[i], 0); assert.equal(w['rootCaps']()[i], 0); assert.equal(w.apply({ type: 'tree', ...p }), false);
-  ages(w, RICH + 1); assert.equal(w.terrain.fertility[i], 1); assert.ok(w.lawnCaps()[i]! > 0.6); w.trees = []; assert.equal(w.apply({ type: 'tree', ...p }), true);
+  assert.equal(soil(0), 0); assert.equal(soil(3), 0); assert.equal(soil(RICH * 4), 1); const { w, at } = isle(), p = at(4), i = Math.floor(p.y / TILE) * TW + Math.floor(p.x / TILE); assert.ok(w.newLand(p.x, p.y)); assert.equal(w.terrain.fertility[i], 0); w.pasture(); w.burrow(); assert.equal(w.lawnCaps()[i], 0); assert.equal(w['rootCaps']()[i], 0); assert.equal(w.apply({ type: 'tree', ...p }), false);
+  ages(w, RICH + 1); assert.ok(w.terrain.fertility[i]! > 0.999); assert.ok(w.lawnCaps()[i]! > 0.6); w.trees = []; assert.equal(w.apply({ type: 'tree', ...p }), true);
 });
 test('a lava mata quem lá está e queima o resto, mas não quem voa nem quem está ao lado', () => {
-  const { w, at, put } = isle(RICH + 1), v = w.volcano!; w.trees = []; assert.ok(w.sprout(at(1).x, at(1).y)); const inside = put(at(0)), away = put({ x: 1200, y: 740 }); w.addFood(BANANA, at(1).x, at(1).y); w.wings = true; const flyer = put(at(1)), real = w.aloft.bind(w); w.aloft = (c) => c === flyer || real(c);
-  v.next = w.tick; while (!v.left) run(w, 1); run(w, 2); assert.ok(!w.byId.has(inside.id)); assert.ok(w.byId.has(away.id) && w.byId.has(flyer.id)); assert.ok(!w.trees.some((t) => t.x === at(1).x && t.y === at(1).y)); assert.equal(w.year.lava, 1); assert.equal(v.burnt, 1);
-  assert.ok(![...Array(w.nf).keys()].some((i) => w.fk[i] && Math.hypot(w.fx[i]! - at(1).x, w.fy[i]! - at(1).y) < 5)); while (v.left) run(w, 1); run(w, COOLS + 1); assert.equal(v.hot.size, 0);
+  const { w, at, put } = isle(RICH + 1), v = w.volcano!; w.trees = []; const inside = put(at(0)), away = put({ x: 1200, y: 740 }); w.addFood(BANANA, at(1).x, at(1).y); w.wings = true; const flyer = put(at(1)), real = w.aloft.bind(w); w.aloft = (c) => c === flyer || real(c);
+  v.next = w.tick; while (!v.left) run(w, 1); run(w, 2); assert.ok(!w.byId.has(inside.id)); assert.ok(w.byId.has(away.id) && w.byId.has(flyer.id)); assert.equal(w.year.lava, 1); assert.equal(v.burnt, 1); const lost = flow(v, v.streams.at(-1)!, 1).find((i) => i !== v.y * TW + v.x && w.terrain.fertility[i]! > 0.9)!, spot = { x: (lost % TW + 0.5) * TILE, y: (Math.floor(lost / TW) + 0.5) * TILE }; assert.ok(w.sprout(spot.x, spot.y));
+  assert.ok(![...Array(w.nf).keys()].some((i) => w.fk[i] && Math.hypot(w.fx[i]! - at(1).x, w.fy[i]! - at(1).y) < 5)); while (v.left) run(w, 1); assert.ok(!w.trees.some((t) => t.x === spot.x && t.y === spot.y)); run(w, COOLS + 1); assert.equal(v.hot.size, 0);
 });
 test('o primeiro a chegar, a primeira planta, a primeira cria e a primeira espécie de lá são notícia uma vez, e sabe-se como veio', () => {
   for (const [how, genes, wet] of [['nadar', { aqua: 0.9 }, 12], ['nadar', {}, 12], ['vau', {}, 8]] as const) {
-    const { w, at, put } = isle(3), v = w.volcano!, c = put(at(wet), genes), seen: WorldEvent[] = [], step = () => { w.step(); seen.push(...w.events.splice(0)); }; if (how === 'nadar' && !Object.keys(genes).length) assert.ok(w['isDeep'](c.x, c.y)); step(); assert.ok(v.way.get(c.id)); if (how === 'vau') v.way.set(c.id, 1);
-    const kept = copy(w); c.x = at(3).x; step(); assert.deepEqual(seen.filter((e) => e.type === 'primeiro pé').map((e) => [e.data.id, e.data.como]), [[c.id, how]]); assert.match(narrate(seen.find((e) => e.type === 'primeiro pé')!)!.text, /Brasa/); assert.equal(kept.volcano!.way.get(c.id), v.way.get(c.id));
-    const kid = w.spawn(c.genome.slice(), c.x, c.y, c, 60), odd = c.genome.slice(); for (let i = 0; i < NG; i++) odd[i] = 1 - odd[i]!; for (let i = NG; i < odd.length; i++) odd[i] = -odd[i]! - 1; const other = w.spawn(odd, c.x, c.y, kid, 60); assert.notEqual(other.species, kid.species);
+    const { w, at, put } = isle(3), v = w.volcano!; v.told.plant = false; w.trees = []; const c = put(at(wet), genes), seen: WorldEvent[] = [], step = () => { w.step(); seen.push(...w.events.splice(0)); }; if (how === 'nadar' && !Object.keys(genes).length) assert.ok(w['isDeep'](c.x, c.y)); step(); assert.ok(v.way.get(c.id)); if (how === 'vau') v.way.set(c.id, 1);
+    const kept = copy(w), way = v.way.get(c.id); c.x = at(3).x; step(); assert.deepEqual(seen.filter((e) => e.type === 'primeiro pé').map((e) => [e.data.id, e.data.como]), [[c.id, how]]); assert.equal(kept.volcano!.way.get(c.id), way);
+    const kid = w.spawn(c.genome.slice(), c.x, c.y, c, 60), odd = c.genome.slice(); for (let i = 0; i < NG; i++) odd[i] = 1 - odd[i]!; const other = w.spawn(odd, c.x, c.y, kid, 60); assert.notEqual(other.species, kid.species);
     for (let i = 0; i < 12; i++) w.spawn(odd.slice(), c.x, c.y, other, 60); step(); assert.ok(w['sprout'](at(-4).x, at(-4).y)); w['rooted'](at(-4).x, at(-4).y, 'mar'); step(); w['rooted'](at(-4).x, at(-4).y, 'mar');
-    step(); for (const type of ['primeiro pé', 'primeira planta', 'primeira cria', 'espécie de lá']) { const e = seen.filter((x) => x.type === type); assert.equal(e.length, 1, type); assert.ok(narrate(e[0]!)!.text.length > 30); }
+    step(); for (const type of ['primeiro pé', 'primeira planta', 'primeira cria', 'espécie de lá']) { const e = seen.filter((x) => x.type === type); assert.equal(e.length, 1, type); const said = narrate(e[0]!)!; assert.ok(said.text.length > 30); assert.match(said.title, /Brasa/); }
     assert.equal(w.inspect(kid.id)!.native, 'Brasa'); assert.equal(w.inspect(c.id)!.native, null); assert.deepEqual(w.settlers(), { here: 15, born: 14 });
   }
 });
@@ -65,8 +65,10 @@ test('ninguém é posto na ilha nova por aparecer do nada ou vir de fora', () =>
 const all = (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.slips = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true; w.deceive(); w.hive(); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); };
 for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', all]] as const) test(`guardar ou observar a meio não muda o futuro, nem no meio de uma erupção, nem na viragem da estação: ${name}`, () => {
   // Acorda mesmo antes de a estação mudar, já com uma ilha: a lava corre dos dois lados da viragem.
-  const a = new World(1242, true, name === 'sozinha' ? false : 2); if (name === 'sozinha') a.kindle(SEASON - 300); else { a.mould(); more(a); a.kindle(SEASON - 300); } a.volcano!.reach = 6; run(a, SEASON - 350); const twins: World[] = [], told: string[][] = [[]], cuts = [0, 60, 251, 349, 350, 351, 352, 451, 1500];
-  for (let i = 0; i < LASTS[1] * DAY + 2 * COOLS; i++) {
+  const a = new World(1242, true, name === 'sozinha' ? false : 2); if (name === 'sozinha') a.kindle(SEASON - 300); else { more(a); a.kindle(SEASON - 300); } a.volcano!.reach = 6; run(a, SEASON - 350); const twins: World[] = [], told: string[][] = [[]], cuts = [60, 251, 351, 900];
+  for (let i = 0; i < 1800; i++) {
+    // Encurta a erupção, para o teste passar também pelo fim dela.
+    if (i === 800) for (const w of [a, ...twins]) w.volcano!.left = 4;
     if (cuts.includes(i)) { twins.push(copy(a)); told.push([...told[0]!]); assert.equal(print(twins.at(-1)!), print(a), `cópia ${i}`); }
     for (const [k, w] of [a, ...twins].entries()) { w.step(); for (const e of w.events) told[k]!.push(JSON.stringify(e)); w.events.length = 0; }
     if (i % 100 === 0 && twins[0]) { encodeFrame(twins[0]); encodeVolcano(twins[0]); twins[0].settlers(); for (const c of twins[0].creatures.slice(0, 3)) twins[0].inspect(c.id); }

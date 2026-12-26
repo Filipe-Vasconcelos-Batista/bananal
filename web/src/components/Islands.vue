@@ -13,6 +13,7 @@ const RULES: [string, [string, string][]][] = [
     ['sede', 'Rios e lagos, e sede'],
     ['fundo', 'Cardumes no mar fundo, e bichos que mergulham'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
+    ['vulcao', 'Um vulcão no mar, que faz uma ilha nova (com terra que muda)'],
   ]],
   ['As plantas', [
     ['flora', 'Bananeiras com ADN'],
@@ -38,9 +39,9 @@ const RULES: [string, [string, string][]][] = [
     ['noite', 'Olhos de noite, e luzes que se veem ao longe'],
   ]],
 ], picked = ref<string[]>([]);
-/** A terra que muda traz os rios e a sede, e não se junta com o mar que sobe e desce. */
-const fixed = (key: string) => picked.value.includes('geografia') && (key === 'sede' || key === 'mar');
-watch(picked, (now, was) => { if (now.includes('geografia') && !was.includes('geografia')) picked.value = [...now.filter((k) => k !== 'mar' && k !== 'sede'), 'sede']; });
+/** O vulcão traz a terra que muda, e ela os rios e a sede. Nenhum dos dois se junta com o mar que sobe e desce. */
+const fixed = (key: string) => picked.value.includes('geografia') && (key === 'sede' || key === 'mar') || picked.value.includes('vulcao') && key === 'geografia';
+watch(picked, (now, was) => { if (now.includes('vulcao') && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = [...now.filter((k) => k !== 'mar' && k !== 'sede'), 'sede']; });
 onMounted(async () => { box.value!.showModal(); try { const r = await api<{ atual: string; ilhas: Info[] }>('ilhas'); list.value = r.ilhas; now.value = r.atual; } catch { failed.value = true; } });
 // Ao mudar de ilha a página recarrega sozinha, quando o servidor confirma.
 const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras }); box.value!.close(); };

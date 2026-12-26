@@ -3,10 +3,10 @@ import { Rng } from './rng.ts';
 
 /**
  * O vulcão. Uma boca no fundo do mar, longe de qualquer costa, que dorme anos e acorda por uns dias. Cada erupção levanta o relevo à volta dela
- * um pouco de cada vez: a primeira às vezes só faz um baixio, e as seguintes uma ilha que vai crescendo até um certo tamanho. Entre uma e outra a
+ * um pouco de cada vez: a primeira faz um ilhéu, e às vezes pouco mais do que um baixio, e as seguintes fazem-no crescer até um certo tamanho. Entre uma e outra a
  * rocha assenta e o mar gasta-a, como a qualquer terra (ver erosion.ts).
  *
- * A lava queima o que está nas casas por onde passa, e mais nada. A rocha nova não dá nada durante um ano e meio, e depois, aos poucos, torna-se
+ * A lava queima o que está nas casas por onde passa, e mais nada. A rocha nova não dá nada durante um ano, e depois, aos poucos, torna-se
  * na melhor terra que há. Ninguém é posto lá, e nenhum bicho sabe que ela existe: chega quem voar, nadar ou for à deriva.
  */
 /** Anos até à primeira erupção, anos entre o fim de uma e o princípio da seguinte, e os dias que dura cada uma. */
@@ -14,7 +14,7 @@ export const FIRST = [6, 12] as const, SLEEP = [10, 20] as const, LASTS = [3, 6]
 /** De quantos em quantos instantes a terra sobe durante uma erupção. A meio de cada intervalo, para nunca calhar com a geologia da estação. */
 export const PULSE = DAY / 6;
 /** O raio da ilha ao nível do mar, em casas: o que pode ter no máximo, com que começa a conta, e o que cada erupção lhe soma. A maior fica com perto de um vigésimo da terra de uma ilha. */
-export const WIDEST = 9, SEED = -1.5, GROWS = [2, 5.5] as const;
+export const WIDEST = 9, SEED = -0.5, GROWS = [3, 6] as const;
 /** O que o cone sobe por casa, acima da água e debaixo dela. */
 export const SLOPE = 0.022, FLANK = 0.045;
 /** Raio da cratera, a fundura dela e o raio que a ilha precisa de ter para ficar com uma. A chuva faz ali um lago, e é a única água doce da ilha. */
@@ -24,13 +24,13 @@ export const KEEPS = 0.75;
 /** Rios de lava por erupção, e quanto tempo uma casa queima depois de a lava lá passar. */
 export const STREAMS = [3, 5] as const, COOLS = DAY / 3;
 /** Anos em que a rocha não dá nada, e ao fim dos quais é a terra mais rica que há. */
-export const BARREN = 1.5, RICH = 6;
+export const BARREN = 1, RICH = 5;
 /** Casas de terra a partir das quais já é uma ilha, e abaixo das quais o mar a levou. */
 export const ISLET = 8, GONE = 3;
 /** Distância da boca à costa mais próxima, em casas: a menor e a maior. */
 export const OFFING = [13, 18] as const;
-/** Enquanto lá não houver nenhuma árvore, a hipótese por dia de dar à costa um fruto que o mar trouxe: um de dois em dois anos. */
-export const WASHED = DAY / YEAR / 2;
+/** Enquanto lá não houver nenhuma árvore, a hipótese por dia de dar à costa um fruto que o mar trouxe: um por ano. */
+export const WASHED = DAY / YEAR;
 
 export interface Volcano {
   /** o dado é só desta regra */ rng: [number, number, number, number]; /** o nome da ilha */ name: string; /** a boca, em casas, e o maior raio que ali cabe */ x: number; y: number; most: number; /** o que faz a costa não ser um círculo */ bends: [number, number, number];
