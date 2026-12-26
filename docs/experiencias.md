@@ -1746,7 +1746,7 @@ Semente a semente foi 0,60, 0,49, 0,52, 0,62 e 0,52 contra 0,40, 0,45, 0,46, 0,4
 **O que correu mal.**
 
 - **A segunda ronda de afinação não tinha mostrado nada:** −0,001 em três ilhas de 10 anos. A primeira, com outra regra para as sementes leves, dera 0,056. Dez anos parecem ser pouco para se ver, porque uma árvore vive de três a nove.
-- **A primeira conta da fruta ficou curta:** a regra dava 69% da de sempre, e foi preciso acertá-la.
+- **A conta da fruta falhou duas vezes.** Primeiro a regra dava 69% da de sempre. Acertei-a, mas depois mudei a parte que vai para as sementes leves e não voltei a medir. Só depois de validar vi que nos primeiros dois anos há 18% de fruta a mais (oito ilhas, já sem a que gelou). Os dois braços têm a mesma conta, por isso a resposta não muda, mas com menos fruta a ilha teria menos gente.
 - Uma ilha do controlo ficou nos 77 habitantes, abaixo dos 80 que tinha pedido. O critério deixava passar uma.
 
 O resto é só descrição:

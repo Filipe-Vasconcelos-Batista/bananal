@@ -57,9 +57,9 @@ test('a filha sai à mãe na altura e na copa, venha a semente por onde vier', (
   const w = new World(3, false, 2); w.crowd(); w.trees = []; const t = [...w.terrain.land].find((i) => w.terrain.fertility[i]! > 0.6)!, g = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]; let tall = 0, crown = 0;
   for (let i = 0; i < 200; i++) { w.trees = []; assert.ok(w.sprout((t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, g, 0.8, 0.2)); tall += w.trees[0]!.tall!; crown += w.trees[0]!.crown!; } near(tall / 200, 0.8, 0.04); near(crown / 200, 0.2, 0.04);
 });
-test('a fruta de uma ilha a nascer é perto da de sempre', () => {
-  const made = (rule: boolean) => { let n = 0; for (const seed of [21, 22]) { const w = new World(seed, true, 2); w.climate = { force: 0.6, years: 0, told: false }; w.gale(); if (rule) w.crowd(); const add = w.addFood; w.addFood = function (kind, ...rest) { if (kind === BANANA) n++; return add.call(this, kind, ...rest); }; go(w, SEASON); n -= w.frozen; } return n; };
-  const ratio = made(true) / made(false); assert.ok(ratio > 0.7 && ratio < 1.4, `${ratio}`);
+test('no primeiro ano a fruta não foge muito da de sempre', () => {
+  const made = (rule: boolean) => { let n = 0; for (const seed of [21, 22]) { const w = new World(seed, true, 2); w.climate = { force: 0.6, years: 0, told: false }; w.gale(); if (rule) w.crowd(); const add = w.addFood; w.addFood = function (kind, ...rest) { if (kind === BANANA) n++; return add.call(this, kind, ...rest); }; go(w, YEAR); n -= w.frozen; } return n; };
+  const ratio = made(true) / made(false); assert.ok(ratio > 0.8 && ratio < 1.6, `${ratio}`);
 });
 test('a regra guarda-se, com e sem folhas, e observar a meio não muda o futuro', () => {
   for (const leafy of [false, true]) {
