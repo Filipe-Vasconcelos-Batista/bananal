@@ -19,7 +19,7 @@ import {
 import { DAILY, isleAt, islesOf, voyage, type Isle } from './isles.ts';
 import { EXTRA, type Extra } from './extra.ts';
 import { blank, bruise, FIERCE, linger, LOOK, NEAR, SWAYED, verdict, type Memory, type Pair } from './encounters.ts';
-import { dawn, driftAt, heatAt } from './eras.ts';
+import { dawn, driftAt, heatAt, stretch, zoneOf } from './eras.ts';
 import { rainAt } from './rain.ts';
 import { apply, DULL, learnFrom, learned, LESSON_COST, newLore, packLore, unpackLore, type Lore, type SavedLore } from './lessons.ts';
 import { airAt, airborne, blow, FLIGHT, GUST, musk, reek, SETS, sniffed, stillAir, TAKES, windAt, type Air, type Wind } from './breeze.ts';
@@ -159,7 +159,7 @@ export const WAYS = ['caçadores', 'nadadores', 'terrestres'] as const;
 /** Modo de vida de um bicho, segundo o corpo. */
 export const wayOf = (g: Genome): 0 | 1 | 2 => g[G.diet]! > 0.45 ? 0 : g[G.aqua]! > 0.6 ? 1 : 2;
 export interface Way { genome: string; seen: number }
-export interface Climate { force: number; /** há quantos anos seguidos os do frio são maiores do que os do calor */ years: number; told: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar; sem isto está parado */ eras?: number }
+export interface Climate { force: number; /** há quantos anos seguidos os do frio são maiores do que os do calor */ years: number; told: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar; sem isto está parado */ eras?: number; /** Só nos mundos com equador, em que o calor depende da latitude: a que distância do meio já faz o máximo do frio, de 0 a 1 (ver eras.ts) */ equator?: number }
 /** Quanto pesa o clima numa ilha que o tem: o valor com que se fez a experiência (ver docs/experiencias.md). */
 export const CLIMATE = 0.6;
 /** O que um corpo gasta parado, antes do que cada regra lhe junta: o tamanho, as pernas e os olhos. */
@@ -393,7 +393,7 @@ export class World {
   private told: [number, number, number] | null = null;
   private toldAt = 0;
   /**
-   * Um oeste frio e um leste quente, ou null se a ilha é toda igual. No frio um corpo pequeno gasta mais, no quente gasta mais um
+   * Um lado frio e um quente, ou um equador, ou null se a ilha é toda igual. No frio um corpo pequeno gasta mais, no quente gasta mais um
    * grande, até `force` da despesa de base nas pontas. Pertence à ilha: escolhe-se quando nasce e guarda-se com ela.
    */
   climate: Climate | null = null;
@@ -547,7 +547,7 @@ export class World {
     return base * (this.weather === 'seca' ? 0.45 : this.weather === 'abundância' ? 1.5 : 1);
   }
   /** Um degrau do mar. O que fica debaixo de água perde-se: a bananeira morre e a fruta vai com a corrente. Os bichos que se arranjem. */
-  private turnEra(period: number): void { this.drift = driftAt(period, this.tick); const era = dawn(period, this.tick); if (era) this.emit('era', { tipo: era }); }
+  private turnEra(period: number): void { this.drift = driftAt(period, this.tick); const era = dawn(period, this.tick); if (era) this.emit('era', { tipo: era, ...(this.climate!.equator && { equador: 1 }) }); }
   private moveSea(tide: Tide): void {
     const sea = seaAt(tide, this.tick); if (sea === this.sea) return;
     const e = this.terrain.elevation, drowned = (x: number, y: number) => e[tileAt(x, y)]! <= sea, up = sea > this.sea;
@@ -568,10 +568,10 @@ export class World {
   private secondFlora(): void { this.floraVersion = 2; this.ng = genesOf(2); this.fg = new Float64Array(MAX_FOOD * this.ng).fill(0.5); }
   /** Quanto muda o ritmo de uma árvore com o clima do sítio e a época do ano; só na segunda versão da flora. */
   private place(dry: boolean): (t: Tree) => number {
-    const felt = !!this.climate && !this.numbTrees, drift = this.drift, key = `${felt} ${dry} ${this.treesRev}${drift ? ` ${drift}` : ''}`, phase = phaseOf(this.tick), warmth = (x: number) => drift ? (heatAt(x, drift) + 1) / 2 : x / W;
+    const felt = !!this.climate && !this.numbTrees, drift = this.drift, key = `${felt} ${dry} ${this.treesRev}${drift ? ` ${drift}` : ''}`, phase = phaseOf(this.tick), equator = this.climate?.equator, warmth = (t: { x: number; y: number }) => drift || equator ? (heatAt(t.x, t.y, drift, equator) + 1) / 2 : t.x / W;
     if (this.evened.key !== key) this.evened = { key, by: felt ? share(this.trees, (i) => { const t = this.trees[i]!; return (0.35 + this.terrain.fertility[tileAt(t.x, t.y)]!) * yieldOf(t.genes!, dry); }, warmth) : 1 };
     const { by } = this.evened;
-    return (t) => (felt ? by * suits(t.genes![F.clime]!, warmth(t.x)) : 1) * inSeason(t.genes![F.epoch]!, phase);
+    return (t) => (felt ? by * suits(t.genes![F.clime]!, warmth(t)) : 1) * inSeason(t.genes![F.epoch]!, phase);
   }
   /** Dá aos cérebros os sentidos que as regras desta ilha pedem. Chama-se ao ligar uma dessas regras, antes de haver bichos. */
   private wake(): void {
@@ -663,8 +663,8 @@ export class World {
   }
   /** Em cada instante cresce uma parte das casas. Onde a terra passou a ser água, deixa de haver erva logo. */
   private sprawl(g: Grass): void {
-    const cap = this.lawnCaps(), { lawn } = g, pace = GROW * this.growth, force = this.climate?.force ?? 0; if (this.wiped !== this.capsKey) { this.wiped = this.capsKey; for (let i = 0; i < cap.length; i++) if (!cap[i]) lawn[i] = 0; }
-    for (let i = this.tick % SWEEP; i < cap.length; i += SWEEP) if (cap[i]) lawn[i] = regrow(lawn[i]!, cap[i]!, pace * vigour(i, this.rain, force, this.drift));
+    const cap = this.lawnCaps(), { lawn } = g, pace = GROW * this.growth, force = this.climate?.force ?? 0, equator = this.climate?.equator; if (this.wiped !== this.capsKey) { this.wiped = this.capsKey; for (let i = 0; i < cap.length; i++) if (!cap[i]) lawn[i] = 0; }
+    for (let i = this.tick % SWEEP; i < cap.length; i += SWEEP) if (cap[i]) lawn[i] = regrow(lawn[i]!, cap[i]!, pace * vigour(i, this.rain, force, this.drift, equator));
   }
   /** A partir daqui comem-se as folhas, as árvores têm altura, e as crias podem nascer com mais pescoço. Traz o ADN das árvores. */
   leaf(): void {
@@ -690,7 +690,7 @@ export class World {
   /** De noite, onde gela, estraga-se parte da fruta: a da copa e a do chão. */
   private freeze(): void {
     const air = hourly(this.tick); for (let i = 0; i < this.nf; i++) {
-      if (this.fk[i] !== BANANA) continue; const p = frosted(PLACE * heatAt(this.fx[i]!, this.drift) + air, this.fg[i * this.ng + F.husk]!);
+      if (this.fk[i] !== BANANA) continue; const p = frosted(PLACE * this.heat(this.fx[i]!, this.fy[i]!) + air, this.fg[i * this.ng + F.husk]!);
       if (p > 0 && this.rng.chance(NIP * p)) { this.fk[i] = 0; this.frozen++; }
     }
   }
@@ -708,7 +708,7 @@ export class World {
   }
   /** As folhas voltam a crescer ao ritmo da erva, com a estação, o tempo e o sítio. */
   private flush(): void {
-    const pace = GROW * this.growth, force = this.climate?.force ?? 0; for (const t of this.trees) if (t.leaves! < 1) t.leaves = regrow(t.leaves!, 1, pace * vigour(tileAt(t.x, t.y), this.rain, force, this.drift));
+    const pace = GROW * this.growth, force = this.climate?.force ?? 0, equator = this.climate?.equator; for (const t of this.trees) if (t.leaves! < 1) t.leaves = regrow(t.leaves!, 1, pace * vigour(tileAt(t.x, t.y), this.rain, force, this.drift, equator));
   }
   /** Um instante a comer das folhas. Diz se comeu: se a erva debaixo dos pés lhe der mais, ou não chegar cá acima, não. */
   private browse(c: Creature, l: Leafage, force: number, diet: number, saved: number): boolean {
@@ -778,7 +778,7 @@ export class World {
   }
   /** Em cada instante crescem as raízes de uma parte das casas. Uma vez por volta vê-se que tocas se encheram de água ou ficaram vazias tempo de mais. */
   private underground(b: Burrows): void {
-    const cap = this.rootCaps(), force = this.climate?.force ?? 0; for (let i = this.tick % SWEEP; i < cap.length; i += SWEEP) b.roots[i] = cap[i] ? regrow(b.roots[i]!, cap[i]!, SPROUTS * vigour(i, this.rain, force, this.drift)) : 0;
+    const cap = this.rootCaps(), force = this.climate?.force ?? 0, equator = this.climate?.equator; for (let i = this.tick % SWEEP; i < cap.length; i += SWEEP) b.roots[i] = cap[i] ? regrow(b.roots[i]!, cap[i]!, SPROUTS * vigour(i, this.rain, force, this.drift, equator)) : 0;
     if (this.tick % SWEEP === 0 && b.holes.some((h) => !cap[h.at] || !h.n && this.tick - h.used > CAVES_IN)) {
       const gone = new Set<number>(); b.holes = b.holes.filter((h) => { const stays = cap[h.at]! > 0 && (h.n > 0 || this.tick - h.used <= CAVES_IN); if (!stays) { gone.add(h.id); this.holeAt.delete(h.at); } return stays; });
       for (const c of this.creatures) if (gone.has(c.den)) c.den = c.hid = 0;
@@ -829,7 +829,7 @@ export class World {
   private soaked(x: number, y: number): boolean { const i = tileAt(x, y); return this.terrain.elevation[i]! <= this.sea || !!this.now?.fresh[i]; }
   /** O cheiro vai-se, e cada um deixa mais um pouco onde está: quem voa não deixa, e quem está numa toca deixa-o à boca dela. */
   private waft(m: Marks): void {
-    const dry = this.dryLand(); wane(m.scent, dry, this.rain, this.weather, this.tick);
+    const dry = this.dryLand(); wane(m.scent, dry, this.rain, this.weather, this.tick, this.climate?.equator);
     for (const c of this.creatures) { const { x, y } = c.den && this.burrows!.holes.find((h) => h.id === c.den) || c; if (!(this.wings && this.aloft(c)) && !this.soaked(x, y)) scentOf(m.scent, patchAt(x, y), familyOf(c.genome[G.hue]!), c.r); }
     if (this.tick % DAY || this.tick < YEAR) return; const { own, land } = realms(m.scent, dry);
     own.forEach((n, f) => { if (n) { m.held[f] = Math.max(m.held[f]!, n); return; } const had = m.held[f]! / land; m.held[f] = 0; if (had >= REALM) this.emit('sem terra', { cor: f, tinha: Math.round(had * 100), vivos: this.creatures.filter((c) => familyOf(c.genome[G.hue]!) === f).length }); });
@@ -868,12 +868,16 @@ export class World {
   thrift(): void { this.flesh = true; }
   /** A partir daqui uma cria também se faz de matéria, e a fruta traz pouca. Só para as experiências, com `even` toda a comida traz a mesma. */
   nourish(even = false): void { this.quality = true; this.evenFare = even; }
+  /** O calor que faz agora neste sítio, de −1 a 1. */
+  heat(x: number, y: number): number { return heatAt(x, y, this.drift, this.climate?.equator); }
+  /** A partir daqui o meio do mapa é quente e as pontas norte e sul são frias, em vez do oeste e do leste. Chama-se antes dos rios e da luz. */
+  tropics(): void { this.climate = { ...(this.climate ?? { force: CLIMATE, years: 0, told: false }), equator: stretch(this.terrain.land) }; }
   /** A partir daqui sente-se o frio e o calor, e morre-se deles. Sem um lado frio e um quente não havia regra, por isso traz o clima se faltar. Só para as experiências, com `aloof` os vizinhos não aquecem ninguém. */
   warm(aloof = false): void { this.climate ??= { force: CLIMATE, years: 0, told: false }; this.warmth = this.furMutates = true; this.aloof = aloof; this.wake(); }
   /** A temperatura que faz onde este bicho está, já com o abrigo da toca, da água ou da sombra, e sem os vizinhos. Quem voa anda por cima das copas. */
   outside(c: Creature, wet: boolean, air: boolean): number {
     if (this.airOn !== this.tick) { this.airOn = this.tick; this.airNow = hourly(this.tick); this.sunNow = sun(this.tick); }
-    const out = PLACE * heatAt(c.x, this.drift) + this.airNow; if (c.den) return out * (1 - DEN); const felt = wet ? out * (1 - WATER) : out;
+    const out = PLACE * this.heat(c.x, c.y) + this.airNow; if (c.den) return out * (1 - DEN); const felt = wet ? out * (1 - WATER) : out;
     if (air || out <= 0 || !this.sunNow) return felt; const t = this.canopy()[tileAt(c.x, c.y)]; return t ? shaded(felt, (this.leaves ? t.leaves! : 1) * (this.thicket ? catches(t.crown!) : 1), this.sunNow) : felt;
   }
   /** Um instante de frio ou de calor. Diz se morreu. */
@@ -1171,7 +1175,7 @@ export class World {
   /** Uma estação de geologia, repartida por instantes seguidos: a água, as ondas e o fundo; por onde corre a água agora; a ilha muda; e por fim as notícias. */
   private reshape(g: Geography, stage: number): void {
     if (!stage) { const e = g.next = this.terrain.elevation.slice(); erode(e, this.waters!, this.sea); waves(e, this.waters!, this.sea); heave(e, g.root, this.seed, seasonOf(this.tick) * SEASON / YEAR, this.volcano ? resting(this.volcano, g.root) : g.root); return; }
-    if (stage === 3) { this.lookForLand(g); return; } if (!g.next) return; if (stage === 1) { g.waters = basin(g.next, this.sea, this.rain); return; }
+    if (stage === 3) { this.lookForLand(g); return; } if (!g.next) return; if (stage === 1) { g.waters = basin(g.next, this.sea, this.rain, this.climate?.equator); return; }
     const e = g.next, waters = g.waters!; g.beds = bedsAfter(g.beds, this.waters!, waters, seasonOf(this.tick)); g.next = g.waters = null; this.relay(e, waters);
   }
   /** A terra passa a ter este relevo, e tudo o que dele vem muda com ela. */
@@ -1212,7 +1216,7 @@ export class World {
     for (const i of hot) { v.hot.set(i, this.tick + COOLS); if (e[i]! > this.sea) v.laid.set(i, this.tick); }
     const lit = (x: number, y: number) => v.hot.has(tileAt(x, y));
     this.trees = this.trees.filter((t) => !lit(t.x, t.y)); for (let i = 0; i < this.nf; i++) if (lit(this.fx[i]!, this.fy[i]!)) this.fk[i] = 0; this.washOut(lit); if (this.insects) for (const s of this.insects.swarms) if (lit(s.x, s.y)) s.size = 0;
-    v.left--; this.relay(e, basin(e, this.sea, this.rain)); if (!last) return;
+    v.left--; this.relay(e, basin(e, this.sea, this.rain, this.climate?.equator)); if (!last) return;
     const rng = new Rng(v.rng); v.quiet = this.tick; v.next = this.tick + Math.round(rng.range(...SLEEP) * YEAR); v.rng = rng.s; v.streams = [];
     this.emit('vulcão calado', { nome: v.name, casas: v.land, mortos: v.burnt, vez: v.count });
   }
@@ -1267,14 +1271,14 @@ export class World {
   }
   /** Uma vez por estação: quanta água há em cada rio. */
   private flood(): void {
-    const e = this.terrain.elevation; if (!this.waters || this.basinSea !== this.sea) { this.waters = basin(e, this.sea, this.rain); this.basinSea = this.sea; }
+    const e = this.terrain.elevation; if (!this.waters || this.basinSea !== this.sea) { this.waters = basin(e, this.sea, this.rain, this.climate?.equator); this.basinSea = this.sea; }
     this.now = freshNow(this.waters, e, this.sea, flowing(this.season, this.weather)); this.riversRev++;
   }
   /** Gasta água, ou bebe, e perde saúde quem não a tem. Diz se morreu. */
   private drink(c: Creature, force: number, air: boolean, salt: number): boolean {
     if (!air && this.now!.bank[tileAt(c.x, c.y)]) { c.water = Math.min(1, c.water + DRINK / c.flask); return false; }
     if (this.salty && c.water < brackish(salt)) { c.water = Math.min(brackish(salt), c.water + DRINK / c.flask); return false; }
-    c.water = Math.max(0, c.water - LOSS * (1 - salt) / c.flask * (1 + (this.season === 1 ? SUMMER : 0) + (this.climate ? HOT * Math.max(0, heatAt(c.x, this.drift)) : 0) + RUN * force * force));
+    c.water = Math.max(0, c.water - LOSS * (1 - salt) / c.flask * (1 + (this.season === 1 ? SUMMER : 0) + (this.climate ? HOT * Math.max(0, this.heat(c.x, c.y)) : 0) + RUN * force * force));
     if (c.water > 0 || (c.health -= PARCH) > 0) return false;
     this.parched.add(c.id); return true;
   }
@@ -1442,7 +1446,7 @@ export class World {
     for (let i = 0; i < this.trees.length; i++) {
       const t = this.trees[i]!;
       if (t.dies < this.tick) { this.trees.splice(i--, 1); this.treesRev++; if (this.wings) this.shed(); continue; }
-      if (rng.chance(BANANA_RATE * g * this.crop * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!) * (this.insects ? pollen(t.bees) : 1) * (this.flora ? yieldOf(t.genes ?? MEAN, dry) : 1) * (place ? place(t) : 1) * (this.leaves ? bears(this.thicket ? 0.5 : t.tall!, this.leavesFree ? 1 : t.leaves!) : 1) * (this.thicket ? spend(t.tall!, t.crown!, this.sunlit()[i]!, dry).left / this.thicket.par : 1) * (this.rain ? rainAt(this.rain, t.y, this.tick, (t.genes ?? MEAN)[F.root]!) : 1))) {
+      if (rng.chance(BANANA_RATE * g * this.crop * (0.35 + terrain.fertility[tileAt(t.x, t.y)]!) * (this.insects ? pollen(t.bees) : 1) * (this.flora ? yieldOf(t.genes ?? MEAN, dry) : 1) * (place ? place(t) : 1) * (this.leaves ? bears(this.thicket ? 0.5 : t.tall!, this.leavesFree ? 1 : t.leaves!) : 1) * (this.thicket ? spend(t.tall!, t.crown!, this.sunlit()[i]!, dry).left / this.thicket.par : 1) * (this.rain ? rainAt(this.rain, t.y, this.tick, (t.genes ?? MEAN)[F.root]!, this.climate?.equator) : 1))) {
         if (this.air?.hunt && !this.heavy && rng.chance((this.thicket ? lightSeeds : airborne)((t.genes ?? MEAN)[F.pulp]!))) { this.cast(t); continue; }
         const a = rng.next() * 6.2832, d = 10 + 45 * rng.next();
         const x = t.x + Math.cos(a) * d, y = t.y + Math.sin(a) * d;
@@ -1747,12 +1751,12 @@ export class World {
   /** Uma vez por ano compara o tamanho dos dois lados. Só é notícia uma vez, e só depois de três anos seguidos com uma diferença grande. */
   private compareSides(k: Climate): void {
     const size = [0, 0], n = [0, 0];
-    for (const c of this.creatures) { const s = c.x < W / 3 ? 0 : c.x > W * 2 / 3 ? 1 : 2; if (s < 2) { size[s]! += c.genome[G.size]!; n[s]!++; } }
+    for (const c of this.creatures) { const s = k.equator ? [0, 2, 1][zoneOf(heatAt(c.x, c.y, 0, k.equator))]! : c.x < W / 3 ? 0 : c.x > W * 2 / 3 ? 1 : 2; if (s < 2) { size[s]! += c.genome[G.size]!; n[s]!++; } }
     const cold = size[0]! / n[0]!, hot = size[1]! / n[1]!;
     k.years = Math.min(...n) >= 15 && cold - hot > 0.2 ? k.years + 1 : 0;
     if (k.years < 3 || k.told) return;
     k.told = true;
-    this.emit('adaptação', { frio: Math.round(cold * 100), quente: Math.round(hot * 100), ...(this.warmth && { corpo: 1 }) });
+    this.emit('adaptação', { frio: Math.round(cold * 100), quente: Math.round(hot * 100), ...(this.warmth && { corpo: 1 }), ...(k.equator && { equador: 1 }) });
   }
   private die(c: Creature, cause: Cause): void {
     this.year[cause] = (this.year[cause] ?? 0) + 1;
@@ -2023,7 +2027,7 @@ export class World {
     if (wet) cost += 0.03 * (1 - swim);
     if (air) cost += AIR * c.upkeep;
     if (this.weather === 'rigor' && !c.hid) cost *= 1.25;
-    if (this.climate && !this.warmth) cost += upkeep * this.climate.force * heatAt(c.x, this.drift) * (c.size * 2 - 1);
+    if (this.climate && !this.warmth) cost += upkeep * this.climate.force * this.heat(c.x, c.y) * (c.size * 2 - 1);
     if (this.taste) cost += LEARN_COST * g[G.learn]!; if (this.lessons) cost += LESSON_COST * g[G.learn]!;
     if (this.minds) cost += NEURON_COST * c.neurons;
     if (c.plague) {

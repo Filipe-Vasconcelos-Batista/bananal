@@ -64,7 +64,7 @@ export function lightOn(trees: readonly Shaded[], astray = false): Float64Array 
   by.forEach(({ i }, k) => { out[i] = lit[by[(k + 1) % by.length]!.i]!; }); return out;
 }
 
-/** Temperatura de fora abaixo da qual gela (ver warmth.ts). De oeste até meio da ilha no inverno, e quase só na ponta no verão. */
+/** Temperatura de fora abaixo da qual gela (ver warmth.ts). Na metade fria da ilha no inverno, e quase só no sítio mais frio no verão. */
 export const FREEZING = -1;
 /** De quantos em quantos instantes se vê que fruta gelou, a parte que se estraga por instante e por unidade abaixo disso sem casca, e quanto a casca protege. */
 export const NIP = 20, BITE = 0.01, RIND = 3;

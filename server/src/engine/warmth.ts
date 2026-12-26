@@ -1,7 +1,7 @@
 import { DAY, YEAR } from './config.ts';
 
 /**
- * O calor do corpo. Cá fora está mais frio a oeste, no inverno e de noite, e mais quente a leste, no verão e ao meio-dia. Cada bicho tem a sua
+ * O calor do corpo. Cá fora está mais frio nos sítios frios (o oeste, ou as pontas de um mundo com equador), no inverno e de noite, e mais quente nos quentes, no verão e ao meio-dia. Cada bicho tem a sua
  * temperatura, que vai atrás da de fora: depressa num corpo pequeno, devagar num grande ou com pelo. O corpo também aquece por dentro, um pouco
  * sempre e mais a correr, e quem perde o calor devagar guarda mais desse. Por isso ser grande ou ter pelo protege do frio e pesa no calor, tudo
  * na mesma conta e em linha reta, sem um prémio para um lado nem um castigo para o outro.
@@ -9,7 +9,7 @@ import { DAY, YEAR } from './config.ts';
  * Entre −1 e 1 está-se bem. Fora disso perde-se saúde, tanto mais quanto mais longe, e não se sara. Os abrigos mudam o que está lá fora: uma toca
  * e a água ficam mais perto do ameno, a copa de uma árvore tira parte do calor do dia, e os vizinhos chegados aquecem-se um pouco uns aos outros, só no frio.
  */
-/** Quanto pesam o sítio, a época e a hora: de um lado ao outro da ilha, do inverno ao verão, da meia-noite ao meio-dia, para cada lado do ameno. */
+/** Quanto pesam o sítio, a época e a hora: do sítio mais frio ao mais quente, do inverno ao verão, da meia-noite ao meio-dia, para cada lado do ameno. */
 export const PLACE = 1, SEASONAL = 0.6, DAILY = 0.7;
 /** Instantes que um corpo médio sem pelo demora a fazer dois terços do caminho até à temperatura de fora. */
 export const LAG = 300;

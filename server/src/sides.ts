@@ -3,6 +3,7 @@
  * Só observa: os bichos que compara saem de um dado à parte, feito do instante, e nunca do da ilha.
  */
 import { SEASON, TH, TW, W } from './engine/config.ts';
+import { heatAt } from './engine/eras.ts';
 import { F } from './engine/flora.ts';
 import { distance, G } from './engine/genome.ts';
 import { Rng } from './engine/rng.ts';
@@ -26,6 +27,8 @@ export function division(a: Creature[], b: Creature[], dice: Rng, pairs = PAIRS,
 export const lander = (c: Creature): boolean => c.genome[G.aqua]! <= 0.6;
 /** Metade da ilha: 0 a oeste, 1 a leste. */
 export const half = (p: { x: number }): 0 | 1 => p.x < W / 2 ? 0 : 1;
+/** Com equador: 0 mais perto das pontas geladas, a norte ou a sul, 1 mais perto do equador. As eras não mudam ninguém de lado. */
+export const belt = (equator: number) => (p: { x: number; y: number }): 0 | 1 => heatAt(p.x, p.y, 0, equator) < 0 ? 0 : 1;
 /** De que lado do mar fica cada sítio: o do mais próximo dos dois maiores pedaços de terra, com o mar neste nível. */
 export function banks(elevation: Float32Array, top: number): Int8Array {
   const side = new Int8Array(TW * TH), near = pieces(elevation, top).slice(0, 2).map((p) => {
@@ -39,9 +42,9 @@ export function banks(elevation: Float32Array, top: number): Int8Array {
 
 /** Tudo em centésimos; vazio onde a ilha não tem a regra ou onde faltam bichos ou árvores para medir. */
 export interface Sides {
-  /** diferença entre as metades oeste e leste (com clima) */ lados: number | null;
+  /** diferença entre as metades fria e quente: oeste e leste, ou, com equador, as pontas e o meio (com clima) */ lados: number | null;
   /** diferença entre os dois pedaços de terra que o mar separa (com mar) */ pedacos: number | null;
-  /** tamanho médio dos bichos de terra de cada metade (com clima) */ tamOeste: number | null; tamLeste: number | null;
+  /** tamanho médio dos bichos de terra de cada metade, a fria e a quente (com clima) */ tamOeste: number | null; tamLeste: number | null;
   /** gene do clima das bananeiras de cada metade (com clima e tipos de árvores) */ climaOeste: number | null; climaLeste: number | null;
 }
 /** De uma ilha sem lados, ou de quando ainda não se mediam. */
@@ -58,9 +61,9 @@ export function measureSides(w: World): Sides {
   // Com todos iguais não há diferença nenhuma para repartir, e a conta dava zero sobre zero.
   const share = ([a, b]: [Creature[], Creature[]]) => { const d = division(a, b, dice); return d && d.between > 0 ? Math.round(d.share * 100) : null; };
   if (w.climate) {
-    const [west, east] = split(people, half), size = (c: Creature) => c.genome[G.size]!;
+    const side = w.climate.equator ? belt(w.climate.equator) : half, [west, east] = split(people, side), size = (c: Creature) => c.genome[G.size]!;
     out.lados = share([west, east]); out.tamOeste = mean(west, size); out.tamLeste = mean(east, size);
-    if (w.flora && w.floraVersion === 2) [out.climaOeste, out.climaLeste] = split(w.trees, half).map((v) => mean(v, (t) => t.genes![F.clime]!)) as [number | null, number | null];
+    if (w.flora && w.floraVersion === 2) [out.climaOeste, out.climaLeste] = split(w.trees, side).map((v) => mean(v, (t) => t.genes![F.clime]!)) as [number | null, number | null];
   }
   if (parts) {
     let map = maps.get(w); if (!map) maps.set(w, map = banks(w.terrain.elevation, w.tide!.top));

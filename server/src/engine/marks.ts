@@ -32,9 +32,9 @@ export function dryPatches(elevation: Float32Array, sea: number, fresh: Uint8Arr
   const dry = new Uint8Array(PW * PH); for (let i = 0; i < elevation.length; i++) if (elevation[i]! > sea && !fresh?.[i]) dry[Math.floor(i / TW / 4) * PW + Math.floor(i % TW / 4)] = 1; return dry;
 }
 /** Vai-se um pouco do cheiro de cada pedaço. Perde sempre pelo menos uma unidade: ao fim de uns dias não sobra nada. */
-export function wane(scent: Uint16Array, dry: Uint8Array, rain: number, weather: string, tick: number): void {
+export function wane(scent: Uint16Array, dry: Uint8Array, rain: number, weather: string, tick: number, equator?: number): void {
   const wet = SHOWERS[weather] ?? 1; for (let y = 0, k = 0; y < PH; y++) {
-    const lost = 1 - Math.exp(-FADE * (0.5 + 0.5 * wet * (rain ? rainAt(rain, (y + 0.5) * PATCH, tick, 0.5) : 1)));
+    const lost = 1 - Math.exp(-FADE * (0.5 + 0.5 * wet * (rain ? rainAt(rain, (y + 0.5) * PATCH, tick, 0.5, equator) : 1)));
     for (let x = 0; x < PW; x++) for (let f = 0; f < FAMILIES; f++, k++) { const v = scent[k]!; if (v) scent[k] = dry[y * PW + x] ? v - Math.ceil(v * lost) : 0; }
   }
 }

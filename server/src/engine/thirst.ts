@@ -1,4 +1,5 @@
 import { DAY, H, TH, TILE, TW } from './config.ts';
+import { drought } from './rain.ts';
 import { drain, nearestFresh, SPRING, type Waters } from './rivers.ts';
 
 /**
@@ -32,8 +33,8 @@ export const FULLEST = Math.max(...SEASONAL);
 /** Notícia: uma seca que deixa sem água pelo menos esta parte dos rios de sempre. */
 export const PARCHED = 0.5;
 
-/** Por onde corre a água, com o mar nesta altura. Onde chove mais a norte, os rios do sul são mais fracos. */
-export const basin = (elevation: Float32Array, sea: number, rain: number): Waters => drain(elevation, sea, rain ? (i) => 1 + rain * (1 - 2 * ((i / TW | 0) + 0.5) * TILE / H) : undefined);
+/** Por onde corre a água, com o mar nesta altura. Os rios são mais fracos onde chove menos. */
+export const basin = (elevation: Float32Array, sea: number, rain: number, equator?: number): Waters => drain(elevation, sea, rain ? equator ? (i) => 1 + rain * (1 - 2 * drought(((i / TW | 0) + 0.5) * TILE, equator)) : (i) => 1 + rain * (1 - 2 * ((i / TW | 0) + 0.5) * TILE / H) : undefined);
 /** O que há nesta estação: `fresh` 1 rio e 2 lago, `bank` 1 onde se bebe, `near` a água doce mais próxima de cada casa, a direito. Os lagos nunca secam. */
 export interface Fresh { fresh: Uint8Array; bank: Uint8Array; near: Int32Array; /** lagos fora do que já era mar baixo: também têm algas */ ponds: number[] }
 export function freshNow(b: Waters, elevation: Float32Array, sea: number, k: number): Fresh {

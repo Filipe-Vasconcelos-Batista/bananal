@@ -49,7 +49,7 @@ test('cada árvore dá-se melhor na sua temperatura, e a do meio não ganha às 
 test('o gene do clima muda quem dá a fruta, não quanta há', () => {
   const w = isle(33), base = (dry: boolean) => w.trees.map((t) => (0.35 + w.terrain.fertility[tileAt(t.x, t.y)]!) * yieldOf(t.genes!, dry)), sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
   for (const dry of [false, true]) {
-    const b = base(dry), k = share(w.trees, (i) => b[i]!, (x) => x / W); near(sum(b), sum(b.map((v, i) => v * k * suits(w.trees[i]!.genes![F.clime]!, w.trees[i]!.x / W))), 1e-6);
+    const b = base(dry), k = share(w.trees, (i) => b[i]!, (t) => t.x / W); near(sum(b), sum(b.map((v, i) => v * k * suits(w.trees[i]!.genes![F.clime]!, w.trees[i]!.x / W))), 1e-6);
     // O motor usa a mesma conta: tira-se a época e tem de dar o mesmo total.
     w.tick = 5000; const place = w['place'](dry); near(sum(b), sum(b.map((v, i) => v * place(w.trees[i]!) / inSeason(w.trees[i]!.genes![F.epoch]!, 5000 / YEAR))), 1e-6);
   }
