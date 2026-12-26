@@ -1,9 +1,10 @@
 import { reactive, shallowRef } from 'vue';
 import type { Attacks } from './attacks';
+import { readGlances, type Glance, type Memory } from './glances';
 import { amend, renew } from './land';
 import { readSwarms, type Swarm } from './swarms';
 
-export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se há asas, e fruta presa na copa */ wings?: boolean; /** se há fruta de duas cores e uma faz mal */ taste?: boolean; /** se há carapaças, e dentes para elas */ armour?: boolean; /** se há várias maneiras de morder e de resistir */ attacks?: boolean; /** se o cérebro cresce e encolhe */ minds?: boolean; /** se há enxames */ insects?: boolean; /** se há rios, e sede */ rivers?: boolean; /** se a terra muda, e como era quando a ilha nasceu */ geography?: boolean; born?: { elevation: string; fertility: string; rios: number[] } | null; /** se tem um oeste frio e um leste quente */ climate: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar, se o faz */ eras?: number | null; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
+export interface Hello { ilha: string; /** casas por unidade nas posições dos fotogramas */ grain?: number; w: number; h: number; tw: number; th: number; tile: number; speeds: number[]; genes: string[]; /** se cuidar das crias tem efeito nesta ilha */ care: boolean; /** se correr cansa */ breath: boolean; /** se há asas, e fruta presa na copa */ wings?: boolean; /** se há fruta de duas cores e uma faz mal */ taste?: boolean; /** se há carapaças, e dentes para elas */ armour?: boolean; /** se há várias maneiras de morder e de resistir */ attacks?: boolean; /** se o cérebro cresce e encolhe */ minds?: boolean; /** se há enxames */ insects?: boolean; /** se há rios, e sede */ rivers?: boolean; /** se os bichos se lembram das cores de quem os mordeu */ encounters?: boolean; /** se a terra muda, e como era quando a ilha nasceu */ geography?: boolean; born?: { elevation: string; fertility: string; rios: number[] } | null; /** se tem um oeste frio e um leste quente */ climate: boolean; /** anos que o clima demora a aquecer, arrefecer e voltar, se o faz */ eras?: number | null; /** se chove muito a norte e pouco a sul */ rain?: boolean; /** as ilhas de um mundo grande, vazio nas outras */ isles?: { x: number; y: number; name: string }[]; /** se as bananeiras têm ADN */ flora: boolean; /** se também têm clima e época */ tipos: boolean; /** nível do mar, se sobe e desce, e o que é preciso para saber o de outros tempos */ sea: number | null; tide: { top: number; period: number; /** nível a partir do qual a terra está partida em duas, se alguma vez está */ split: number | null } | null; inputs: string[]; outputs: string[]; elevation: string; fertility: string }
 export interface Look { hue: number; size: number; diet: number; aqua: number; pattern: number; /** gene das asas, nas ilhas que as têm */ wings?: number; /** genes da carapaça e dos dentes, nas ilhas que os têm */ shell?: number; teeth?: number; /** genes de apertar, do veneno, da pele, de escorregar e do antídoto, nas ilhas com vários ataques */ kit?: number[] }
 export interface LiveSpecies extends Look { id: number; name: string; count: number }
 export interface Status { tick: number; date: string; season: number; light: number; weather: string; speed: number; pop: number; gen: number; born: number; trees: number; tps: number; /** nível do mar, nas ilhas em que se mexe */ sea?: number; species: LiveSpecies[]; speciesTotal: number }
@@ -29,6 +30,8 @@ export interface Bicho {
   code?: string | null;
   /** O que aprendeu de cada família de cores dos enxames, de −1 a 1; nada nas ilhas sem insetos. */
   insects?: { hunch: number[] } | null;
+  /** O que aprendeu de cada família de cores dos outros bichos; nada nas ilhas sem encontros. */
+  encounters?: Memory | null;
   /** Parasita que tem agora, e aquele de que se defende. */
   ill: { colour: string; left: number } | null; immune: { colour: string; left: number } | null;
 }
@@ -47,7 +50,7 @@ export const state = reactive({
 });
 export const bicho = shallowRef<Bicho | null>(null);
 /** Os fotogramas chegam 12 vezes por segundo; ficam fora da reatividade do Vue de propósito. */
-export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, os genes de cada árvore, em centésimos: quatro, ou seis se a ilha tiver clima e época */ treeGenes: null as number[] | null, /** cor da fruta de cada árvore, onde ela engana */ treeTints: null as number[] | null, /** rios e lagos, onde os há (ver water.ts) */ rivers: null as number[] | null, /** leitos que a água largou, onde a terra muda */ beds: [] as number[], treesRev: 0, swarms: [] as Swarm[] };
+export const live = { prev: null as Frame | null, cur: null as Frame | null, trees: [] as number[], /** com flora, os genes de cada árvore, em centésimos: quatro, ou seis se a ilha tiver clima e época */ treeGenes: null as number[] | null, /** cor da fruta de cada árvore, onde ela engana */ treeTints: null as number[] | null, /** rios e lagos, onde os há (ver water.ts) */ rivers: null as number[] | null, /** leitos que a água largou, onde a terra muda */ beds: [] as number[], treesRev: 0, swarms: [] as Swarm[], /** quem está a reagir a outro bicho, os mais fortes primeiro */ glances: [] as Glance[] };
 
 function decode(buf: ArrayBuffer): Frame {
   const grain = state.hello?.grain ?? 20;
@@ -100,6 +103,7 @@ export function connect(): void {
     else if (m.t === 'terra') { if (state.hello) amend(state.hello, m.v); }
     else if (m.t === 'arvores') { live.trees = m.arvores; live.treeGenes = m.adn; live.treeTints = m.cores; live.treesRev++; }
     else if (m.t === 'enxames') live.swarms = readSwarms(m.v);
+    else if (m.t === 'olhares') live.glances = readGlances(m.v);
     else if (m.t === 'rios') { live.rivers = m.rios; live.beds = m.leitos ?? []; }
     else if (m.t === 'cronica') { mergeEntries([m.entry]); if (!state.paged && state.entries.length > 400) state.entries = state.entries.slice(0, 400); }
     else if (m.t === 'bicho' && m.id === state.followId) { if (m.bicho) bicho.value = m.bicho; else state.lost = true; }

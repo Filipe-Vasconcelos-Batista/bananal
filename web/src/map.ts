@@ -2,6 +2,7 @@ import { attackColor } from './attacks';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
 import { Effects } from './effects';
+import { Glances } from './glances';
 import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
 import { live, state, type Critter, type Frame, type Hello } from './net';
@@ -54,6 +55,7 @@ export class IslandMap {
   private fx: Effects;
   private night: Night;
   private hives = new Hives();
+  private glances = new Glances();
   private rivers = new Rivers();
   private hello: Hello;
 
@@ -283,6 +285,7 @@ export class IslandMap {
     if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (!this.film) this.fx.top(g);
+    if (hello.encounters && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (!this.film && hello.isles?.length) this.names(g, z, d);
   };
 }

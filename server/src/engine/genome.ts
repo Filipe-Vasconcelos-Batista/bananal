@@ -90,6 +90,8 @@ export function randomGenome(rng: Rng, growing = false): Genome {
   return g;
 }
 
+/** Onde nenhuma cópia é perfeita, as crias mudam pelo menos como se o gene da mutação valesse isto. */
+export const SLIP = 0.5;
 /** Com que frequência e em quanto muda cada gene do corpo. */
 const BODY_CHANCE = 0.25, bodyStep = (m: number) => 0.02 + 0.05 * m;
 /** Os genes à parte herdam-se e mudam como os outros do corpo: metade das vezes vêm do par, se o houver. */

@@ -18,6 +18,8 @@ import { skill } from '../src/skill.ts';
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const print = (w: World) => JSON.stringify(w.save()), near = (a: number, b: number, e = 1e-6) => assert.ok(Math.abs(a - b) <= e, `${a} e ${b}`);
 const wet = (w: World) => { w.irrigate(); return w; }, ALL = 2 ** EXTRA.length - 1;
+/** Os sentidos que os rios trazem, só esses. */
+const WET = EXTRA.reduce((m, e, k) => e.on({ rivers: true } as World) ? m | 1 << k : m, 0), WETS = WET.toString(2).replaceAll('0', '').length;
 const loaded = (luck: number, which: number) => ({ next: () => luck, int: () => which }) as unknown as Rng;
 const acts = (g: Genome, inp: Float64Array) => { const out = new Float32Array(NO); think(g, inp, out); return out; };
 const senses = (g: Genome, rng: Rng) => blankInputs(g).map(() => rng.range(-1, 1));
@@ -85,8 +87,8 @@ test('o rio atrasa quem não nada, menos do que o mar, e quem nada anda ali como
   const river = (w: World, i: number) => w.now!.fresh[i] === 2 && [1, -1, TW, -TW].every((d) => w.now!.fresh[i + d] === 2); near(pace(river, 0) / pace(dry, 0), FORD, 1e-3); assert.ok(pace(river, 1) > pace(dry, 1));
 });
 test('a água doce sente-se à distância da vista, e a sede cresce com a falta dela', () => {
-  const { w, c } = alone((w, i) => bank(w, i), (g) => { g[G.vision] = 1; }); c.water = 0.25; const b = w.inspect(c.id)!, [thirst, close, side, ahead] = b.inputs.slice(NI) as [number, number, number, number]; near(thirst, 0.75); assert.ok(close > 0.4 && close < 1); near(side * side + ahead * ahead, 1);
-  assert.equal(b.inputs.length, NI + EXTRA.length); assert.equal(b.weights.length, (NI + EXTRA.length) * NH + (NH + 1) * NO); assert.deepEqual(decodeGenome(b.code!), c.genome); assert.ok(skill(w.creatures) >= 0);
+  const { w, c } = alone((w, i) => bank(w, i), (g) => { g[G.vision] = 1; }); c.water = 0.25; const b = w.inspect(c.id)!, [thirst, close, side, ahead] = b.inputs.slice(NI, NI + 4) as [number, number, number, number]; near(thirst, 0.75); assert.ok(close > 0.4 && close < 1); near(side * side + ahead * ahead, 1);
+  assert.equal(b.inputs.length, NI + WETS); assert.equal(b.weights.length, (NI + WETS) * NH + (NH + 1) * NO); assert.deepEqual(decodeGenome(b.code!), c.genome); assert.ok(skill(w.creatures) >= 0);
 });
 test('no verão os rios levam menos, os lagos ficam, e com a chuva o sul seca primeiro', () => {
   const w = wet(new World(6)), spring = w.now!, count = (f: Uint8Array, k: number) => f.reduce((n, v) => n + (v === k ? 1 : 0), 0); assert.ok(w.trees.every((t) => !spring.fresh[Math.floor(t.y / TILE) * TW + Math.floor(t.x / TILE)]));
@@ -97,7 +99,7 @@ test('no verão os rios levam menos, os lagos ficam, e com a chuva o sul seca pr
   assert.match(narrate({ tick: 0, type: 'rios secos', data: { parte: 62 } })!.text, /62%/); assert.match(narrate({ tick: YEAR, type: 'ano', data: { ano: 1, total: 5, nasceram: 3, fome: 1, velhice: 0, predacao: 0, sede: 4, espontaneos: 0, dominante: null, dominantes: 0, especies: 1, arvores: 50 } })!.text, /De sede morreram 4/);
 });
 for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.minds = w.mindsMutate = true; w.deceive(); }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
-  const other = name !== 'sozinha', first = new World(11, true, other ? 2 : false, other); more(first); const a = run(wet(first), 5 * SEASON + DAY), b = World.load(JSON.parse(print(a))); assert.ok(b.rivers && b.flaskMutates); assert.equal(b.extras, ALL); assert.ok(a.creatures.length > 20);
+  const other = name !== 'sozinha', first = new World(11, true, other ? 2 : false, other); more(first); const a = run(wet(first), 5 * SEASON + DAY), b = World.load(JSON.parse(print(a))); assert.ok(b.rivers && b.flaskMutates); assert.equal(b.extras, WET); assert.ok(a.creatures.length > 20);
   assert.deepEqual(b.now, a.now); assert.ok(a.creatures.some((c) => c.water < 1)); const told: string[][] = [[], []];
   for (let i = 0; i < SEASON + 2 * DAY; i++) { a.step(); b.step(); [a, b].forEach((w, k) => { for (const e of w.events) told[k]!.push(JSON.stringify(e)); w.events.length = 0; }); if (i % 50 === 0) { for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); encodeFrame(b); courses(b); skill(b.creatures); } }
   assert.equal(print(b), print(a)); assert.deepEqual(told[1], told[0]); assert.ok(a.creatures.some((c) => c.genome[G.flask]! > 0)); assert.equal(encodeFrame(a).length, 12 + a.creatures.length * BODY + a.nf * 6);
@@ -105,7 +107,7 @@ for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: W
 test('passaportes e duelos: cada ilha recebe os sentidos que tem', () => {
   const w = run(wet(new World(9)), 300), g = w.creatures[0]!.genome, send = (v: World, x: Genome) => v.apply({ type: 'arrive', species: 'Musa peregrina', from: 'madeira', genome: encodeGenome(x) });
   const plain = run(new World(9), 300); assert.ok(send(plain, g)); assert.deepEqual(plain.creatures.at(-1)!.genome, fit(g, 0)); run(plain, 50);
-  for (const x of [g, randomGenome(new Rng(2)), widen(g)]) { assert.ok(send(w, x)); assert.equal(extrasOf(w.creatures.at(-1)!.genome), ALL); same(grows(x) ? narrow(x)! : x, w.creatures.at(-1)!.genome); } run(w, 50);
+  for (const x of [g, randomGenome(new Rng(2)), widen(g)]) { assert.ok(send(w, x)); assert.equal(extrasOf(w.creatures.at(-1)!.genome), WET); same(grows(x) ? narrow(x)! : x, w.creatures.at(-1)!.genome); } run(w, 50);
   const go = () => duel([g], [randomGenome(new Rng(3))], 77, 5, 0.1, undefined, (v) => { v.irrigate(); }); assert.deepEqual(go(), go());
 });
 test('no mar gasta menos água quem está feito para ele', () => {

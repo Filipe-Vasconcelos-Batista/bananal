@@ -21,11 +21,13 @@ const RULES: [string, [string, string][]][] = [
   ]],
   ['Os corpos', [
     ['folego', 'Correr cansa'],
+    ['copia', 'Nenhuma cria é uma cópia perfeita'],
     ['peso', 'Um corpo grande gasta muito mais'],
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
     ['ataques', 'Três maneiras de morder, e três de resistir'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
+    ['encontros', 'Memória das cores de quem os mordeu'],
   ]],
 ], picked = ref<string[]>([]);
 /** A terra que muda traz os rios e a sede, e não se junta com o mar que sobe e desce. */
