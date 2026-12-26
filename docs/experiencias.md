@@ -1516,6 +1516,26 @@ Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava mui
 
 A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
 
+## Quando se nasce pequeno e se cresce com o que se come, dá-se mais a cada cria?
+
+**Não sei.** Uma cria nascia com o corpo todo. Com esta regra nasce pequena, cresce com o que recebe e só tem crias quando é adulta, por isso dar-lhe mais ao nascer passa a poupar-lhe tempo. O [critério](experiencias/2026-12-26-infancia.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1431 a 1435), 25 anos cada, com as regras de um mundo novo e com o cuidado ligado.
+
+| Anos 16 a 25 | Crescem | Nascem feitos | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene do que se dá a cada cria** (a pergunta) | 0,57 | 0,44 | **+0,13 (0,06)** |
+| Energia que cada cria recebe ao nascer | 47 | 39 | +8 (4) |
+| Gene do cuidado | 0,19 | 0,19 | 0,00 (0,06) |
+| Mortes de quem ainda não podia ter crias | 65% | 19% | +47 pontos (3) |
+| Habitantes | 151 | 139 | +12 (21) |
+| Gene do tamanho | 0,39 | 0,40 | −0,01 (0,04) |
+| Modos de vida | 2,0 | 2,6 | −0,6 (0,3) |
+
+A diferença é de 2,14 erros-padrão, e o limite eram 2,78. Foi positiva em quatro ilhas e um pouco negativa na outra (+0,19, +0,20, +0,03, +0,30 e −0,05), e do tamanho que eu esperava. Pode haver um efeito, mas cinco ilhas não chegam para o dizer.
+
+O resto da tabela é só descrição. O que mais muda é quem morre: quase duas em cada três mortes são de quem ainda não chegou a adulto. Quem lá chega demora em média dia e meio, e não meio. O cuidado ficou igual nos dois braços e os corpos não encolheram, embora um corpo pequeno se faça mais depressa. Em duas das cinco ilhas com a regra a vida demorou quatro anos a passar dos sessenta bichos, que é o número até onde a ilha vai deitando bichos novos.
+
+Juntar esta regra à da vida que começa no mar é arriscado. Vi quatro ilhas com as duas (sementes 1441 a 1444), sem critério escrito antes, e ao fim de seis anos a vida ainda não se tinha aguentado em nenhuma. Sem crescer, nas mesmas quatro, só numa parecia ter pegado.
+
 ## Se um corpo não deixar carne vinda do nada, caça-se mais?
 
 **Não sei.** Um corpo deixava sempre a mesma carne, tivesse o bicho comido muito ou nada, e uma cria que morria à fome no primeiro dia valia mais morta do que a mãe gastou a fazê-la. Com a regra nova, a carne faz-se do que se come. O [critério](experiencias/2026-12-26-corpo.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1421 a 1425), 25 anos cada, com as regras de um mundo novo.
@@ -1596,6 +1616,7 @@ MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num 
 node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/carrion.ts 1421 25 feitos > ilhas/1421-feitos.json # num contentor; semente, anos; «dados» é o outro braço, e uma pasta em vez da semente junta tudo
+./dev.sh server node src/growing.ts 1431 25 crescem > ilhas/1431-crescem.json # semente, anos; «feitos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
