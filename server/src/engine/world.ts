@@ -22,6 +22,7 @@ import { blank, bruise, FIERCE, linger, LOOK, NEAR, SWAYED, verdict, type Memory
 import { dawn, driftAt, heatAt } from './eras.ts';
 import { rainAt } from './rain.ts';
 import { burden, floating, gliding, nimble, SCHOOLED, WHALE, WHALE_DAYS, type Buoy } from './weight.ts';
+import { UNLIKE, firstGenome, type Origin } from './origin.ts';
 import { Rng } from './rng.ts';
 import { breathe, gaitOf, MIDDLE, paceOf, type Gait } from './stamina.ts';
 import { basin, DRINK, driedUp, flowing, FORD, freshNow, HOT, LOSS, PARCH, PARCHED, RUN, STORE, STORE_KEEP, SUMMER, type Fresh } from './thirst.ts';
@@ -113,6 +114,8 @@ export interface Species {
   caring?: boolean;
   /** Veio do mar numa jangada, ou nasceu de quem veio antes de ter nome. */
   raft?: boolean;
+  /** Só onde todos começam com o mesmo corpo: veio de outra ilha, ou descende de quem veio, e por isso não descende dos primeiros. */
+  foreign?: boolean;
 }
 /** Mãe, cria ou irmão. */
 export const family = (c: Creature, o: Creature): boolean => o.id === c.parent || o.parent === c.id || !!c.parent && o.parent === c.parent;
@@ -143,7 +146,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; /** Só nas ilhas em que a água segura o peso. */ buoy?: Buoy; slips?: true; tide?: Tide; /** Só nas ilhas em que a terra muda. */ geo?: SavedGeography; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com vários ataques. */ attacks?: Foes; /** Só nas ilhas com encontros. */ encounters?: [string, Pair][]; /** Só nas ilhas em que se escolhe o par. */ courtship?: [string, Couple][]; /** Só nas ilhas com olhos de noite. */ nights?: Nights; /** Só nas ilhas com erva. */ grass?: Omit<Grass, 'lawn'> & { lawn: string }; /** Só nas ilhas em que se comem as folhas. */ leaves?: Leafage; /** Só nas ilhas em que se caça em companhia. */ company?: Company; /** Só nas ilhas com fundo do mar. */ depths?: Depths; /** Só nas ilhas com tocas. */ burrows?: Omit<Burrows, 'roots' | 'work'> & { roots: string; work: [number, number][] }; /** Só nas ilhas com cheiro. */ marks?: { scent: string; held: number[] }; /** Só nas ilhas com um vulcão. */ volcano?: SavedVolcano; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
+  year: World['year']; records: World['records']; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; rain?: number; weight?: true; /** Só nas ilhas em que a água segura o peso. */ buoy?: Buoy; /** Só nas ilhas em que todos começam com o mesmo corpo. */ origin?: Origin; slips?: true; tide?: Tide; /** Só nas ilhas em que a terra muda. */ geo?: SavedGeography; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com vários ataques. */ attacks?: Foes; /** Só nas ilhas com encontros. */ encounters?: [string, Pair][]; /** Só nas ilhas em que se escolhe o par. */ courtship?: [string, Couple][]; /** Só nas ilhas com olhos de noite. */ nights?: Nights; /** Só nas ilhas com erva. */ grass?: Omit<Grass, 'lawn'> & { lawn: string }; /** Só nas ilhas em que se comem as folhas. */ leaves?: Leafage; /** Só nas ilhas em que se caça em companhia. */ company?: Company; /** Só nas ilhas com fundo do mar. */ depths?: Depths; /** Só nas ilhas com tocas. */ burrows?: Omit<Burrows, 'roots' | 'work'> & { roots: string; work: [number, number][] }; /** Só nas ilhas com cheiro. */ marks?: { scent: string; held: number[] }; /** Só nas ilhas com um vulcão. */ volcano?: SavedVolcano; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
   creatures: (Omit<Creature, 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'neurons' | 'mind' | 'wind' | 'down' | 'wing' | 'lift' | 'reach' | 'likes' | 'hunch' | 'shell' | 'teeth' | 'water' | 'flask' | 'kit' | 'dose' | 'held' | 'memory' | 'struck' | 'wait' | 'court' | 'menu' | 'grazed' | 'fodder' | 'browsed' | 'neck' | 'stature' | 'prey' | 'bit' | 'bites' | 'shared' | 'hours' | 'dive' | 'lung' | 'under' | 'haul' | 'claws' | 'den' | 'nap' | 'tubers' | 'hid' | 'spade'> & { den?: number; nap?: number; tubers?: Part; lung?: number; under?: boolean; haul?: Haul; prey?: number; bit?: number; bites?: Bites; shared?: number; hours?: Hours; wait?: number; menu?: Menu; fodder?: Menu; dose?: number; held?: number; genome: string; out: number[]; wind?: number; water?: number; memory?: Memory; struck?: number; down?: number; likes?: Likes; hunch?: Hunch })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[]; /** Onde a fruta engana, a cor de cada alimento. */ tint?: number[]; /** Onde se caça em companhia, o morto de que veio cada pedaço de carne ainda guardado, ou 0. */ dead?: number[]; /** Onde se comem as folhas, a altura da mãe de cada banana. */ tall?: number[] };
@@ -349,6 +352,8 @@ export class World {
   weight = false;
   /** Se a água segura o peso dos grandes que nadam bem, ou null. Só faz diferença com `weight`. Escolhe-se quando a ilha nasce, com `float`, e guarda-se com ela. */
   buoy: Buoy | null = null;
+  /** Se quem nasce do nada tem sempre o mesmo corpo (ver origin.ts), ou null. Escolhe-se quando a ilha nasce, com `level`, e guarda-se com ela. */
+  origin: Origin | null = null;
   /** Quanto o norte é mais chuvoso do que o sul, ou 0 se chove por igual. Escolhe-se quando a ilha nasce e guarda-se com ela. */
   rain = 0;
   /** O mar que sobe e desce, ou null se está parado. Escolhe-se quando a ilha nasce, porque decide o terreno, e guarda-se com ela. */
@@ -665,6 +670,17 @@ export class World {
   }
   /** A partir daqui a água segura o peso. */
   float(): void { this.buoy = { days: 0, told: false }; }
+  /** A partir daqui, quem nasce do nada tem o corpo dos primeiros. */
+  level(): void { this.origin = { told: false }; }
+  /** Uma vez por dia. A primeira espécie que já não é como os primeiros eram é notícia uma só vez. Quem veio de outra ilha não conta. */
+  private lookForApart(o: Origin): void {
+    const n = new Map<number, [all: number, swim: number, large: number, meat: number]>(); for (const c of this.creatures) { const k = n.get(c.species) ?? [0, 0, 0, 0], g = c.genome; k[0]++; k[1] += g[G.aqua]!; k[2] += g[G.size]!; k[3] += g[G.diet]!; n.set(c.species, k); }
+    for (const [id, [all, swim, large, meat]] of n) {
+      const s = this.species.get(id)!; if (!s.recognised || s.foreign || all < RECOGNISED_AT) continue;
+      const how = { nada: swim > UNLIKE.swim * all ? 1 : 0, grande: large > UNLIKE.large * all ? 1 : 0, carne: meat > UNLIKE.meat * all ? 1 : 0 }; if (!how.nada && !how.grande && !how.carne) continue;
+      o.told = true; this.emit('já diferentes', { id, nome: s.name, vivos: all, ...how }); return;
+    }
+  }
   /** Se está dentro de água, doce ou salgada. */
   private bathing(c: Creature): boolean { const i = tileAt(c.x, c.y); return !(this.wings && this.aloft(c)) && (!!this.now?.fresh[i] || this.terrain.elevation[i]! <= this.sea); }
   /** Com a água a segurar o peso, o que gasta parado e a velocidade que tem, em vezes o de terra. */
@@ -1161,6 +1177,7 @@ export class World {
       };
       if (own?.caring) home.caring = true;
       if (own?.raft && !own.recognised) home.raft = true;
+      if (own?.foreign) home.foreign = true;
       this.species.set(home.id, home);
     }
     c.species = home.id;
@@ -1498,14 +1515,14 @@ export class World {
     if (this.volcano) this.smoulder(this.volcano);
     if (this.tick % YEAR === SEASON * 3 + DAY) this.christmas();
     if (this.climate && this.tick % YEAR === 0) this.compareSides(this.climate);
-    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) { if (SIZE === 1) this.rafts(); else if (this.rng.chance(DAILY)) this.storm(); } if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); if (this.wings && !this.flock.told) this.lookForFlock(); if (this.armour && !this.armourNumb) this.lookForArms(); if (this.attacks && !this.attacksNumb && !this.foes.told) this.lookForVenom(); if (this.grass && !this.grass.told) this.lookForHerd(this.grass); if (this.leaves && !this.leaves.told) this.lookForHerd(this.leaves, true); if (this.nights && !this.nightNumb && !this.nights.told) this.lookForOwls(this.nights); if (this.depths && !this.depths.told) this.lookForPod(this.depths); if (this.buoy && this.weight && !this.buoy.told) this.lookForWhale(this.buoy); }
+    if (this.tick % DAY === 0) { this.lookForEve(); if (this.spontaneous) { if (SIZE === 1) this.rafts(); else if (this.rng.chance(DAILY)) this.storm(); } if (this.parasites) this.spark(); if (this.care) this.lookForCarers(); if (this.wings && !this.flock.told) this.lookForFlock(); if (this.armour && !this.armourNumb) this.lookForArms(); if (this.attacks && !this.attacksNumb && !this.foes.told) this.lookForVenom(); if (this.grass && !this.grass.told) this.lookForHerd(this.grass); if (this.leaves && !this.leaves.told) this.lookForHerd(this.leaves, true); if (this.nights && !this.nightNumb && !this.nights.told) this.lookForOwls(this.nights); if (this.depths && !this.depths.told) this.lookForPod(this.depths); if (this.buoy && this.weight && !this.buoy.told) this.lookForWhale(this.buoy); if (this.origin && !this.origin.told) this.lookForApart(this.origin); }
     if (this.taste && this.tick >= this.taste.next) this.turnTaste(this.taste);
     this.stepPlants(); if (this.grass && !this.bare) this.sprawl(this.grass); if (this.depths && this.tick % BEAT === 0) this.flow(this.depths); if (this.leaves && this.tick % SWEEP === 0) this.flush(); if (this.burrows) this.underground(this.burrows); if (this.marks && this.tick % WAFT === 0) this.waft(this.marks);
     // Geração espontânea: só enquanto a vida não se aguenta sozinha.
     if (this.spontaneous && this.creatures.length < 60 && this.rng.chance(0.08)) {
-      const t = this.rng.pick(this.ground()), g = fit(randomGenome(this.rng, this.minds), this.extras, this.extras ? new Rng(Math.imul(this.seed ^ 0x1b873593, 31) + this.nextId) : undefined);
-      // O gosto de quem nasce do nada é ao acaso, como a cor.
-      if (this.courtship) g[G.fancy] = new Rng(Math.imul(this.seed ^ 0x4cf5ad43, 31) + this.nextId).next();
+      const t = this.rng.pick(this.ground()), g = fit((this.origin ? firstGenome : randomGenome)(this.rng, this.minds), this.extras, this.extras ? new Rng(Math.imul(this.seed ^ 0x1b873593, 31) + this.nextId) : undefined);
+      // O gosto de quem nasce do nada é ao acaso, como a cor. Onde todos começam iguais, o gosto também é o mesmo.
+      if (this.courtship && !this.origin) g[G.fancy] = new Rng(Math.imul(this.seed ^ 0x4cf5ad43, 31) + this.nextId).next();
       this.spawn(g, (t % TW + 0.5) * TILE, (Math.floor(t / TW) + 0.5) * TILE, null, 70);
       this.year.spontaneous++;
     }
@@ -1773,7 +1790,7 @@ export class World {
     if (!genome || this.creatures.length + 6 > MAX_CREATURES) return false;
     const t = this.rng.pick(genome[G.aqua]! > 0.6 && this.terrain.shallow.length ? this.terrain.shallow : this.ground());
     const x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE, first = this.spawn(genome, x, y, null, 90), s = this.species.get(first.species)!;
-    s.name = this.freeName(species);
+    s.name = this.freeName(species); if (this.origin) s.foreign = true;
     this.found(first);
     for (let i = 1; i < 6; i++) this.spawn(genome.slice(), x + this.rng.range(-40, 40), y + this.rng.range(-40, 40), first, 90);
     this.emit('chegada', { id: first.id, especie: species, ilha: from });
@@ -1798,7 +1815,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.buoy && { buoy: { ...this.buoy } }), ...(this.slips && { slips: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.attacks && { attacks: copyFoes(this.foes) }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(this.encounters && { encounters: [...this.encounters].map(([k, p]): [string, Pair] => [k, { ...p, n: [...p.n], away: [...p.away] }]) }), ...(this.grass && { grass: { ...this.grass, year: [...this.grass.year] as Menu, last: this.grass.last && [...this.grass.last] as Menu, lawn: packRelief(this.grass.lawn) } }), ...(this.geo && { geo: { relief: packRelief(this.terrain.elevation), beds: [...this.geo.beds], was: packChart(this.geo.was), since: this.geo.since } }), ...(this.leaves && { leaves: copyLeafage(this.leaves) }), ...(this.nights && { nights: copyNights(this.nights) }), ...(this.courtship && { courtship: [...this.courtship].map(([k, p]): [string, Couple] => [k, { ...p }]) }), ...(this.company && { company: copyCompany(this.company) }), ...(this.depths && { depths: copyDepths(this.depths) }), ...(this.burrows && { burrows: { ...copyBurrows(this.burrows), roots: packRelief(this.burrows.roots), work: [...this.burrows.work] } }), ...(this.marks && { marks: { scent: packScent(this.marks.scent), held: [...this.marks.held] } }), ...(this.volcano && { volcano: packVolcano(this.volcano) }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.rain && { rain: this.rain }), ...(this.weight && { weight: true as const }), ...(this.buoy && { buoy: { ...this.buoy } }), ...(this.origin && { origin: { ...this.origin } }), ...(this.slips && { slips: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.attacks && { attacks: copyFoes(this.foes) }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(this.encounters && { encounters: [...this.encounters].map(([k, p]): [string, Pair] => [k, { ...p, n: [...p.n], away: [...p.away] }]) }), ...(this.grass && { grass: { ...this.grass, year: [...this.grass.year] as Menu, last: this.grass.last && [...this.grass.last] as Menu, lawn: packRelief(this.grass.lawn) } }), ...(this.geo && { geo: { relief: packRelief(this.terrain.elevation), beds: [...this.geo.beds], was: packChart(this.geo.was), since: this.geo.since } }), ...(this.leaves && { leaves: copyLeafage(this.leaves) }), ...(this.nights && { nights: copyNights(this.nights) }), ...(this.courtship && { courtship: [...this.courtship].map(([k, p]): [string, Couple] => [k, { ...p }]) }), ...(this.company && { company: copyCompany(this.company) }), ...(this.depths && { depths: copyDepths(this.depths) }), ...(this.burrows && { burrows: { ...copyBurrows(this.burrows), roots: packRelief(this.burrows.roots), work: [...this.burrows.work] } }), ...(this.marks && { marks: { scent: packScent(this.marks.scent), held: [...this.marks.held] } }), ...(this.volcano && { volcano: packVolcano(this.volcano) }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, neurons: _n, mind: _m, wing: _w, lift: _f, reach: _h, shell: _s, teeth: _t, flask: _k, grazed: _z, browsed: _b, neck: _q, stature: _y, menu, fodder, hours, memory, struck, wait, court: _d, prey, bit, bites, shared, dive: _x, lung, under, haul, claws: _x1, den, nap, tubers, hid: _j, spade: _x2, water, kit: _i, dose, held, wind, down, likes, hunch, ...rest }) =>
         ({ ...rest, ...(this.breath && { wind }), ...(this.wings && { down }), ...(this.rivers && { water }), ...(this.encounters && { memory: { views: [...memory.views], known: [...memory.known] }, struck }), ...(this.courtship && { wait }), ...(this.company && { prey, bit, bites: bites.map(([id, t]): Bites[number] => [id, t]), shared }), ...(this.depths && { lung, under, haul: [...haul] as Haul }), ...(this.burrows && { den, nap, tubers: [...tubers] as Part }), ...(this.taste && { likes: [...likes] as Likes }), ...(this.insects && { hunch: [...hunch] }), ...(this.attacks && { dose, held }), ...(this.grass && { menu: [...menu] as Menu }), ...(this.leaves && { fodder: [...fodder] as Menu }), ...(this.nights && { hours: [...hours] as Hours }), genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -1816,7 +1833,7 @@ export class World {
     w.flora = !!s.flora;
     w.tick = s.tick; w.rng = new Rng(s.rng); w.nextId = s.nextId; w.nextSpecies = s.nextSpecies;
     w.weather = s.weather; w.everBorn = s.everBorn; w.maxGen = s.maxGen; w.year = { ...s.year }; w.records = { ...s.records }; w.houses = new Map(s.houses); w.ways = (s.ways ?? [null, null, null]).map((x) => x && { ...x });
-    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.weight = !!s.weight; w.buoy = s.buoy ? { ...s.buoy } : null; w.slips = !!s.slips; w.drift = driftAt(s.climate?.eras, s.tick);
+    w.plagues = new Map((s.plagues ?? []).map((p) => [p.id, { ...p }])); w.nextPlague = s.nextPlague ?? 1; w.climate = s.climate ? { ...s.climate } : null; w.rain = s.rain ?? 0; w.weight = !!s.weight; w.buoy = s.buoy ? { ...s.buoy } : null; w.origin = s.origin ? { ...s.origin } : null; w.slips = !!s.slips; w.drift = driftAt(s.climate?.eras, s.tick);
     w.breath = w.breathMutates = !!s.breath;
     w.wings = w.wingsMutate = !!s.wings; if (s.wings) w.flock = { ...s.wings }; w.taste = s.taste ? { ...s.taste, rng: [...s.taste.rng] } : null; w.learnMutates = !!s.taste; w.minds = w.mindsMutate = !!s.minds; w.nextPiece = s.minds ?? BORN + 1;
     w.armour = w.armourMutates = !!s.armour; if (s.armour) w.arms = { shell: { ...s.armour.shell }, teeth: { ...s.armour.teeth } };

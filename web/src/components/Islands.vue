@@ -25,6 +25,7 @@ const RULES: [string, [string, string][]][] = [
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
   ]],
   ['Os corpos', [
+    ['origem', 'Todos começam com o mesmo corpo, pequeno e simples'],
     ['folego', 'Correr cansa'],
     ['copia', 'Nenhuma cria é uma cópia perfeita'],
     ['peso', 'Um corpo grande gasta muito mais'],
