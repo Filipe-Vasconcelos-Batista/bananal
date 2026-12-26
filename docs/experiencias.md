@@ -96,6 +96,19 @@ Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, c
 
 O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com que começou. O das três maneiras de morder desce devagar. Os dois últimos ainda sobem, mas são novos de mais para se saber. É um mundo de cada, com várias regras diferentes ao mesmo tempo: não diz qual delas ajuda, nem se foi sorte.
 
+**E perder nomes não é o mesmo que perder vidas.** Contei os modos de vida com pelo menos doze bichos (explicados na secção seguinte), em média, nos últimos dois anos de cada mundo de quatro ilhas:
+
+| Mundo | Idade | Modos de vida | Espécies |
+|---|---|---|---|
+| Peso, terra que muda, sede e crias nunca iguais | 63 anos | 9,5 | 43 |
+| Peso, insetos e três maneiras de morder | 97 | 8,0 | 20 |
+| Chuva, peso e asas | 400 | 6,6 | 10 |
+| Peso, erva, três maneiras de morder e escolha de par | 10 | 6,2 | 40 |
+| Peso, sede e insetos | 150 | 5,6 | 15 |
+| Quase tudo junto | 72 | 4,2 | 22 |
+
+O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Não se pode concluir que seja das regras: um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
+
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
 ## É a mutação que falta aos mundos velhos?
