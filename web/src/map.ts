@@ -11,6 +11,7 @@ import { drawZ, drawGleam } from './eyes';
 import { Glances } from './glances';
 import { drawMunch, Meadow } from './grass';
 import { lawn } from './lawn';
+import { Shrubs } from './shrubs';
 import { budget, frondsOf, laden, MIDDLING, readLight, spread, thickness, type Sunlit } from './light';
 import { drawFlavour, tasting } from './flavours';
 import { drawPerfume, scent } from './perfume';
@@ -128,7 +129,7 @@ export class IslandMap {
     }
     g.restore();
   }
-  private shore = new Shore();
+  private shore = new Shore(); private shrubs = new Shrubs();
   /** A faixa entre marés. No filme anda depressa demais para se ver. */
   private tides(g: CanvasRenderingContext2D): void {
     const { ebb, elevation, tw, th, tile, sea } = this.hello; if (!ebb || this.film || this.old || !live.cur) return;
@@ -137,6 +138,7 @@ export class IslandMap {
   /** A erva e as algas de agora: no filme e no mapa antigo não se sabe como estava. */
   private grass(g: CanvasRenderingContext2D, zoom: number, a: { x: number; y: number }, b: { x: number; y: number }): void {
     if ((this.hello.grass || this.hello.brine) && !this.film && !this.old) this.meadow.draw(g, this.hello.tw, this.hello.th, this.season, state.status?.weather === 'seca', zoom, a, b);
+    if (this.hello.brush && !this.film && !this.old) this.shrubs.draw(g, this.hello.tw, this.hello.th, zoom, a, b);
   }
   /** Rios e lagos por cima do chão. No filme mostram-se os de agora, a não ser que o mar tenha outra altura. */
   private water(g: CanvasRenderingContext2D, now: number | null): void {
