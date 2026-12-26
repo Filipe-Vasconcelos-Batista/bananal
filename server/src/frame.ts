@@ -1,4 +1,4 @@
-import { BANANA, H, SIZE, W } from './engine/config.ts';
+import { BANANA, H, SIZE, TILE, W } from './engine/config.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
 import { FULLEST } from './engine/thirst.ts';
@@ -10,6 +10,7 @@ import { shareOf } from './engine/grass.ts';
 import { darkShare } from './engine/night.ts';
 import { LOW, TOP } from './engine/depths.ts';
 import { felt } from './engine/marks.ts';
+import { COOLS } from './engine/volcano.ts';
 import { World } from './engine/world.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
@@ -138,6 +139,11 @@ export const encodeHoles = (w: World): number[] => (w.burrows?.holes ?? []).flat
 /** O cheiro: seis letras por pedaço de terra, uma por cor, de `0` (nada) a 63 passos acima, ou seis espaços onde só há água. Lido em web/src/marks.ts. */
 export function encodeMarks(w: World): string {
   if (!w.marks) return ''; const dry = w.dryLand(), { scent } = w.marks; let out = ''; for (let k = 0; k < scent.length; k++) out += dry[Math.floor(k / FAMILIES)] ? String.fromCharCode(48 + Math.round(felt(scent[k]!) * 63)) : ' '; return out;
+}
+/** O vulcão: a boca, o maior raio e o de agora, se está a deitar lava, há quantas estações se calou (−1 se nunca acordou), o nome da ilha, ou nada se ainda não a há, e as casas a arder, duas a duas: qual é, e o calor, de 1 a 9. Lido em web/src/volcano.ts. */
+export function encodeVolcano(w: World): { x: number; y: number; most: number; reach: number; on: boolean; quiet: number; name: string; hot: number[] } | null {
+  const v = w.volcano; if (!v) return null;
+  return { x: (v.x + 0.5) * TILE, y: (v.y + 0.5) * TILE, most: v.most * TILE, reach: Math.round(Math.max(0, v.reach) * TILE), on: v.left > 0, quiet: v.quiet < 0 ? -1 : seasonOf(w.tick) - seasonOf(v.quiet), name: v.told.land ? v.name : '', hot: [...v.hot].flatMap(([i, until]) => [i, Math.max(1, Math.ceil((until - w.tick) / COOLS * 9))]) };
 }
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;

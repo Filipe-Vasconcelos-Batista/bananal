@@ -45,9 +45,9 @@ export interface Burrows {
   roots: Float32Array; /** o que já se cavou em cada casa que ainda não tem toca */ work: Map<number, number>; holes: Hole[]; next: number; /** anos que uma toca precisa de ter para ser notícia */ news: number;
   /** quem dormiu numa toca, bicho a bicho e dia a dia, e a energia que veio das raízes, neste ano e no último completo */ slept: Part; dug: Part; last: { slept: Part; dug: Part } | null;
 }
-/** O mais que cada casa pode ter: nada na água nem nos rios, pouco na areia. */
+/** O mais que cada casa pode ter: nada na água, nos rios nem na rocha nova, pouco na areia. */
 export const rootCaps = (elevation: Float32Array, fertility: Float32Array, sea: number, fresh: Uint8Array | undefined): Float32Array =>
-  Float32Array.from(elevation, (e, i) => e <= sea || fresh?.[i] ? 0 : e <= sea + SAND - SEA ? POOR : Math.min(1, 0.3 + fertility[i]!));
+  Float32Array.from(elevation, (e, i) => e <= sea || fresh?.[i] || !fertility[i] ? 0 : e <= sea + SAND - SEA ? POOR : Math.min(1, 0.3 + fertility[i]!));
 /** Quem está a escavar passa nisto a parte do tempo em que está mesmo parado: a meia força já não escava nada. */
 export const digs = (gene: number, force: number): number => gene * Math.max(0, 1 - 2 * force);
 /** O que se desenterra num instante numa casa com `v`, com este esforço. Um corpo maior desenterra mais, na medida do que gasta. */

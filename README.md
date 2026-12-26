@@ -35,6 +35,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | | Um mar que sobe e desce |
 | | Rios, lagos e sede |
 | | Terra que muda, e leva os rios com ela |
+| | Um vulcão no mar, que faz uma ilha nova e vazia |
 | | Cardumes no mar fundo, e bichos que mergulham |
 | **As plantas** | Bananeiras que evoluem |
 | | Bananeiras que também têm clima e época |
@@ -57,7 +58,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | | Notar quem caça, e quem ajuda come primeiro |
 | | Um cheiro que cada um deixa na terra, e que os outros sentem |
 
-A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios e a sede. Só uma ilha vive de cada vez, e as outras ficam guardadas e paradas no tempo.
+A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios e a sede. O vulcão traz sempre a terra que muda. Só uma ilha vive de cada vez, e as outras ficam guardadas e paradas no tempo.
 
 ## O que se pode fazer
 
@@ -74,6 +75,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ver quem come das árvores**, nas ilhas em que se comem as folhas: a copa fica rala, a árvore mais alta vê-se maior e com uma sombra mais comprida, e os pescoços veem-se. Clica numa árvore para saberes a altura e as folhas que tem.
 - **Ver as tocas**, nas ilhas em que os bichos escavam: são buracos escuros com terra à volta, e de quem está lá dentro só se veem os olhos e o focinho.
 - **Ver os territórios**, nas ilhas em que os bichos deixam cheiro: o botão Territórios pinta cada sítio da cor que mais lá se cheira, com uma linha clara onde duas se encontram.
+- **Ver nascer uma ilha**, nas que têm um vulcão: lava, uma coluna de fumo e clarão de noite durante uns dias, e depois um cone preto a que o verde vai chegando. A crónica conta uma vez quem lá pôs os pés primeiro e como veio, a primeira árvore, a primeira cria e a primeira espécie de lá.
 - **Encontrar os notáveis**: o mais velho, o melhor caçador, o mais rápido, e todos os que batizaste.
 - **Ver o filme**: a história da ilha desde o princípio, dia a dia, com uma barra para ir a qualquer momento. Onde a terra muda, o chão do filme é o de agora.
 - **Comparar com o mapa antigo**: nas ilhas em que a terra muda, um botão mostra-a como era no dia em que a ilha nasceu.
@@ -94,6 +96,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ler a Gazeta**: um jornal de uma página por década, com a história mais importante em manchete, a necrologia das espécies que acabaram e o tempo que fez. Imprime-se numa folha A4.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
+- **Ver o mapa das vidas**: um ponto por bicho vivo, posto pelo que come, pelo tamanho e por onde vive: em terra, à tona, no mar fundo ou no ar. Vê-se que maneiras de viver estão cheias e quais ainda não têm ninguém.
 - **Visitar o museu**: as espécies extintas como fósseis em camadas de rocha, as mais antigas em baixo. Escolhe um para ver como era em vida, quanto durou e se deixou descendentes. As recordistas estão em âmbar.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
@@ -187,6 +190,8 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | As árvores crescem porque as comem? | Não sei. Em cinco ilhas ficaram com uma altura média de 0,49, em vez de 0,46, e a diferença não se distingue do acaso |
 | Um abrigo deixa os pequenos viver entre caçadores? | Não sei. Os bichos escavaram tocas, mas quase ninguém as usou, e a diferença para tocas que não escondem ninguém não se distingue do acaso |
 | Bichos de cores diferentes afastam-se quando se podem cheirar? | Não sei. Em cinco ilhas ficaram um pouco mais separados do que quando cheiram outro sítio qualquer, mas a diferença não se distingue do acaso |
+| Um mundo com muitas espécies tem muitas maneiras de viver? | Nem sempre. Um dos mundos mais velhos tinha perto de trinta espécies com nome, e quase todas cabiam em cinco dos 27 lugares do mapa das vidas. É só uma descrição, de um dia |
+| Alguém fica a viver numa ilha que não existia? | Numa de cinco, e só durante dois anos. Nas cinco chegou alguém e nasceram lá crias, em quatro delas em menos de um ano, mas fora a que ficou povoada nunca se juntaram mais de sete |
 | Se a água segurar o peso dos grandes, aparecem gigantes no mar? | Não sei. Apareceram em três ilhas de cinco, e em nenhuma sem a regra, mas são poucos e a diferença não passa o critério |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
@@ -250,6 +255,10 @@ web/src/             interface em Vue 3 e mapa em canvas
 **Os encontros** (só nas ilhas que nascem com eles). Nas outras ilhas um bicho vê o vizinho mais próximo, mas não sabe o que ele anda a fazer, nem se lembra do que lhe fizeram os parecidos com ele. Aqui nota se vem ou vai, se acabou de morder alguém e se tem uma cor nova, e guarda uma opinião sobre cada uma de seis famílias de cores. Uma dentada estraga-a depressa, estar ao pé de quem não morde melhora-a devagar, e um quinto esquece-se por dia. É a cor que conta e não a espécie, por isso quem tiver a cor de um caçador pode passar por ele. Morre com o dono. Em lado nenhum do código está escrito medo, curiosidade ou calma: o cérebro recebe quatro números e faz com eles o que calhar. No mapa, um balão mostra quem se desviou de outro ou se virou para ele, e a crónica conta quando duas espécies passam a evitar-se. Em cinco ilhas, ao fim de 25 anos, a memória mexia mesmo no que eles fazem, mas o efeito é muito pequeno. Sem esta regra, a ilha vive exatamente a mesma história.
 
 **A terra que muda** (só nas ilhas que nascem com ela, e traz sempre os rios e a sede). Nas outras ilhas o relevo vem da semente e fica igual para sempre. Aqui, uma vez por estação, a água escava onde corre depressa e larga areia onde abranda, as ondas gastam a costa, e o fundo empurra o chão devagar para cima, numa onda que demora 240 anos a passar. Depois contam-se outra vez os rios, os lagos, a costa e o que a terra dá. Os rios mudam de sítio, uns lagos enchem-se, outros nascem, e às vezes a areia fecha uma baía. A área da ilha fica quase igual: em quatro ilhas cresceu entre 4% e 6% em 200 anos. A bananeira que fica debaixo de água morre, e os bichos que lá estejam ficam simplesmente dentro de água. No mapa, onde a água deixou de passar fica uma fita de areia, ou uma mancha de lama onde havia um lago, que se apaga em dez anos. Se um rio que muda de sítio leva os bichos com ele, não sei. Não se junta com o mar que sobe e desce, porque a ilha dele é escolhida por um relevo que não pode mudar: o servidor recusa as duas juntas. Aqui o relevo guarda-se com a ilha, sem arredondar. Sem esta regra, a ilha vive exatamente a mesma história.
+
+**O vulcão** (só nas ilhas que nascem com ele, e traz sempre a terra que muda). Há uma boca no fundo do mar, longe de qualquer costa. Acorda entre os anos 6 e 12, por três a seis dias, e volta a acordar 10 a 20 anos depois. A terra à volta sobe um pouco de cada vez, e a ilha vai crescendo de erupção em erupção, no máximo até perto de um vigésimo da terra que já havia, enquanto o mar a gasta. A lava mata quem estiver nas casas por onde passa e queima o que lá houver; as outras ficam como estavam. A rocha não dá nada durante um ano, e ao fim de cinco é a melhor terra que há. Quando a erupção acaba a boca abate e a chuva enche a cratera, que é a única água doce dali. Ninguém é posto lá e nenhum bicho sabe que a ilha existe: chega quem voar, nadar ou for pelos baixios. As sementes vão na barriga de quem as comeu. Como quase nenhum bicho leva uma semente tão longe, o mar traz um fruto por ano, em média, mas só enquanto lá não houver nenhuma árvore.
+
+![De noite, uma ilha preta no meio do mar com lava a descer da cratera, faúlhas e uma coluna de fumo que o vento leva](docs/vulcao.png)
 
 **A escolha do par** (só nas ilhas que nascem com ela). Nas outras ilhas um bicho tem crias com o primeiro da sua espécie que lhe tocar, ou sozinho se não houver ninguém. Aqui um gene diz de que cor gosta e outro quanto é exigente. A exigência começa a 0 em todos, e o gosto não sabe de que cor é o próprio dono: ninguém nasce a preferir os seus. A espécie deixa de contar, porque é só um nome que o cronista dá. O que conta é que os dois não sejam diferentes de mais por dentro, e que se agradem um ao outro. Quem não encontra ninguém que lhe agrade espera, no máximo cinco horas, e depois tem a cria sozinho. Esperar é o preço de escolher, e quem recusa também perde as crias que os outros teriam com ele. No mapa, um coração mostra quem se agradou e um coração riscado quem recusou. A crónica conta quando duas espécies que tinham crias em comum passam um ano lado a lado sem nenhuma. Em cinco ilhas, ao fim de 25 anos, havia tantas espécies como sem ela, e quase ninguém se tornou exigente. Sem esta regra, a ilha vive exatamente a mesma história.
 

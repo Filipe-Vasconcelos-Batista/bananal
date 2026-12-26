@@ -75,12 +75,12 @@ export function waves(elevation: Float32Array, w: Waters, sea = SEA): number {
 export const LIFT = 0.006, SWELL = 0.12;
 /** Anos que demora a onda a passar. */
 export const AGE = 240;
-/** O fundo empurra. `root` é o relevo com que a ilha nasceu, que não muda, e `year` a idade dela. */
-export function heave(elevation: Float32Array, root: Float32Array, seed: number, year: number): void {
+/** O fundo empurra. `root` é o relevo com que a ilha nasceu, que não muda, `year` a idade dela, e `rest` a altura que cabe a cada sítio, se não for a de nascença. */
+export function heave(elevation: Float32Array, root: Float32Array, seed: number, year: number, rest = root): void {
   const rng = new Rng(seed ^ 0x4e6f7a3d), span = () => rng.range(-2.5, 2.5) / TW * SIZE, swells = Array.from({ length: 3 }, () => ({ a: span(), b: span(), at: rng.next(), turn: rng.chance(0.5) ? 1 : -1 }));
   for (let i = 0; i < elevation.length; i++) {
     const x = i % TW, y = i / TW | 0, inland = Math.max(0, Math.min(1, (root[i]! - SEA) * 5)); let up = 0;
     if (inland) for (const w of swells) up += Math.sin(6.2832 * (w.a * x + w.b * y + w.at + w.turn * year / AGE)) / swells.length;
-    elevation[i] = Math.max(0, Math.min(1, elevation[i]! + LIFT * (root[i]! + SWELL * inland * up - elevation[i]!)));
+    elevation[i] = Math.max(0, Math.min(1, elevation[i]! + LIFT * (rest[i]! + SWELL * inland * up - elevation[i]!)));
   }
 }

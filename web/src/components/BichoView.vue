@@ -81,6 +81,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
     <template v-else>
       <div class="card"><Sticker :look="look" :size="96" />
         <div><h3>{{ bicho.name }}</h3><p><em>{{ bicho.species }}</em>, {{ bicho.gen }}.ª geração</p>
+        <p v-if="bicho.native" class="quiet">Nasceu na ilha nova, {{ bicho.native }}</p>
           <p v-if="state.lost"><strong>Morreu.</strong> Fica aqui o último retrato.</p><p v-else>Neste momento {{ doing }}.</p></div></div>
       <dl class="bars">
         <div><dt>Energia</dt><dd><i :style="{ width: pct(bicho.energy) }" /></dd></div><div><dt>Saúde</dt><dd><i :style="{ width: pct(Math.max(0, bicho.health)) }" /></dd></div>

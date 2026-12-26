@@ -131,6 +131,39 @@ Isto é uma fotografia e não uma experiência. Há um mundo de cada, as regras 
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
+## O que mostra o mapa das vidas?
+
+Isto é uma descrição, não uma experiência: um mundo de cada, num só dia, e cada um com regras diferentes. O mapa das vidas (botão Vidas) reparte os bichos por onde vivem, pelo que comem e pelo tamanho, com nove lugares em cada meio. Contei os lugares com doze bichos ou mais em dezasseis mundos guardados, com `src/sample.ts`, na manhã de 26 de dezembro.
+
+| Mundo | Ano | Lugares habitados | No ar | Em terra | À tona | No fundo | Vivem de carne | Grandes |
+|---|---|---|---|---|---|---|---|---|
+| aromas | 9 | 9 de 18 | | 36% | 64% | | 7% | 4% |
+| tocas | 26 | 7 de 18 | | 51% | 49% | | 16% | 25% |
+| simples | 30 | 7 de 18 | | 36% | 64% | | 19% | 37% |
+| fundo | 50 | 10 de 27 | | 18% | 34% | 48% | 35% | 1% |
+| folhas | 60 | 6 de 27 | 0% | 39% | 61% | | 0% | 29% |
+| bando | 70 | 5 de 18 | | 30% | 70% | | 0% | 11% |
+| noite | 74 | 7 de 18 | | 29% | 71% | | 7% | 0% |
+| erva | 107 | 7 de 18 | | 59% | 41% | | 0% | 15% |
+| engana | 163 | 3 de 18 | | 91% | 9% | | 80% | 100% |
+| tudo | 177 | 5 de 27 | 1% | 41% | 58% | | 0% | 0% |
+| terra | 186 | 7 de 18 | | 43% | 57% | | 10% | 38% |
+| ataques | 198 | 6 de 18 | | 45% | 55% | | 10% | 0% |
+| rios | 234 | 5 de 18 | | 48% | 52% | | 33% | 38% |
+| chuva, sem peso | 345 | 5 de 18 | | 59% | 41% | | 16% | 99% |
+| mundo, sem peso | 420 | 2 de 18 | | 60% | 40% | | 2% | 100% |
+| asas | 489 | 6 de 27 | 89% | 0% | 11% | | 23% | 24% |
+
+**O número de espécies engana.** O mundo «tudo» tinha perto de trinta espécies com nome, mas quase todas cabiam em cinco lugares: gente média que come plantas em terra, e gente pequena à tona. Um nome novo quer dizer que alguém se afastou dos seus, não que tenha outra vida.
+
+**Muitos lugares ficam vazios.** Nenhum destes mundos enche metade dos lugares, tirando o mais novo, que chega lá à justa. Em cinco dos dezasseis quase ninguém vive de carne, e no fundo do mar não há quase ninguém grande. Este último caso é culpa minha: a regra do peso cobrava o mesmo dentro de água e em terra.
+
+**A regra do peso não chega para impedir um mundo de gigantes.** Os dois mundos que nasceram sem ela têm 99% e 100% de bichos grandes. Mas o «engana», que a tem, também chegou aos 100%, e oito em cada dez vivem lá de carne. Dos outros com a regra, nenhum passa dos 38%.
+
+**No mundo das asas a terra ficou vazia.** Ao fim de 489 anos, nove em cada dez têm asas que os levantam. Há também aves de rapina, que ninguém escreveu: 157 dos 694 habitantes têm asas que os levantam e vivem sobretudo de carne. São maiores do que os outros que voam (tamanho 0,70 em vez de 0,54), nadam bem, e tinham feito 367 mortes, mais de duas por cabeça. No instante da contagem, 46 estavam no ar.
+
+O que isto **não** mostra: que alguma regra tenha causado o que se vê ao lado dela, nem que seria assim noutro dia ou noutro mundo com as mesmas regras.
+
 ## Mais lugares onde viver dão mais maneiras de viver?
 
 **Não sei, e se dão, em 25 anos é pouco.** Era a minha aposta do dia, e falhou. Fiz cinco pares de mundos de quatro ilhas. Num, só clima, bananeiras com clima e época, corpos que pagam o seu peso e crias que nunca saem iguais. No outro, o mesmo com erva, mar fundo, copa e asas, insetos e três maneiras de morder. Conto os modos de vida em amostras de 200 bichos, uma vez por mês, do ano 16 ao 25 ([critério e previsão](experiencias/2026-12-26-lugares.md), escritos antes).
@@ -1279,6 +1312,35 @@ Não experimentei um cheiro com direção depois de ver isto.
 
 A regra custa pouco: com 460 bichos são 0,012 milésimos de segundo por instante, 1,8% do tempo da ilha, e 9 KB em 687 na ilha guardada, antes de comprimir.
 
+## Alguém fica a viver numa ilha que não existia?
+
+**Numa de cinco.** Num mundo antigo os lugares já têm dono. Agora uma ilha pode ter um vulcão no mar, que de vez em quando faz terra nova, nua e vazia. Ninguém é posto lá e nenhum bicho sabe que ela existe. As regras, o [critério](experiencias/2026-12-26-vulcao.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas (sementes 1251 a 1255), 40 anos cada, com o vulcão e com asas. Não há controlo, porque sem vulcão não há ilha nova, e por isso também não há prova estatística: é uma contagem.
+
+Uma ilha nova está povoada se, no fim de algum ano, viverem lá pelo menos doze bichos que lá nasceram.
+
+| Semente | Terra | Primeiro bicho | Primeira cria | Primeira planta | Espécie de lá | Mais nascidos lá, no fim de um ano | Povoada |
+|---|---|---|---|---|---|---|---|
+| 1251 | ano 8,1 | 1,2 anos depois, a voar | 4,1 | 3,1 | 20,4 | 4 | não |
+| 1252 | ano 8,6 | 0,2, pelos baixios | 0,2 | 4,0 | 27,6 | 2 | não |
+| 1253 | ano 11,5 | 0,1, a nado | 0,1 | 3,5 | nenhuma | 7 | não |
+| 1254 | ano 10,6 | no próprio dia, a nado | 0,1 | 4,4 | 8,7 | 4 | não |
+| 1255 | ano 11,6 | 0,2, a nado | 0,7 | 5,0 | 22,5 | 14 | **ano 36** |
+
+Os tempos das outras colunas são anos desde que a ilha apareceu. A previsão era uma ou nenhuma, com crias nas cinco, e acertou. Também dizia que o primeiro bicho chegava antes da primeira árvore, e chegou nas cinco.
+
+O que se viu a seguir é só descrição:
+
+- **Chegar é fácil, ficar é que não.** O mar baixo à volta da ilha nova tem algas, e quem pasta algas dá com ela sem querer. A rocha não dá nada durante um ano, e depois vive quase toda a gente do que dá uma árvore ou duas.
+- **A que ficou povoada foi a que teve mais árvores.** Em 1255 passaram de duas para sete no ano 31 e chegaram a dez, e os bichos vieram ao mesmo tempo. Durou pouco: 12 no ano 36, 14 no 37, e dois no fim do ano 40. Em 1253 houve oito árvores e nunca passaram de sete bichos nascidos lá, por isso árvores não chegam para o explicar.
+- **O mar traz sempre a primeira árvore.** Nas cinco ilhas nenhuma semente lá chegou primeiro na barriga de um bicho. Sem o fruto que dá à costa, talvez nunca houvesse nenhuma.
+- **Doze é muito para uma ilha destas.** As cinco tinham no fim entre 60 e 171 bichos ao todo, e a terra nova é no máximo um vigésimo da outra. Nada impedia que uma ilha tão rica tivesse mais gente por casa, mas o normal era ter dois ou três.
+- **A lava mata mais do que eu contava.** Entre nada e 59 bichos por erupção, 235 ao todo em treze erupções, porque a água à volta da boca é onde andam os que comem algas.
+- **Se ficam diferentes, não sei.** No fim do ano 40 viviam lá sete dos que lá nasceram, nas cinco ilhas juntas, e com um, nenhum, um, três e dois não se compara nada. Previ que nadassem muito melhor do que os outros. Em três ilhas assim foi (perto de 0,98, em vez de 0,45, 0,71 e 0,48), e na que ficou povoada não: 0,06 em vez de 0,15.
+
+Na afinação (sementes 1241 a 1243) nenhuma ficou povoada. Fiz as erupções maiores, a rocha mais depressa fértil e o fruto do mar mais frequente, uma só vez, e não voltei a experimentar antes de validar. A resposta é desta versão da regra: com outra fartura seria outra. Se os descendentes dos primeiros a chegar se tornam diferentes dos que ficaram continua por perguntar, e para isso é preciso que fiquem.
+
+Com o vulcão a dormir não se nota diferença no tempo de cada instante. Numa erupção há 18 a 36 instantes em que a terra sobe e se refazem os rios e a costa, e cada um custa cerca de cinco milésimos de segundo: em média menos de um décimo a mais do tempo da ilha, durante uns dias. Na ilha guardada são 1,5 KB em 840, antes de comprimir.
+
 ## Se a água segurar o peso dos grandes, aparecem gigantes no mar?
 
 **Não sei.** Num mundo com mais de 900 nadadores não havia ninguém grande no mar fundo. A regra do peso cobrava a um gigante o mesmo na água e em terra, e na natureza a água segura-o. Agora quem nada bem não paga lá o extra de ser grande. As regras, o [critério](experiencias/2026-12-26-baleia.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1271 a 1275), 25 anos cada, com clima, peso, mar fundo, cópia imperfeita e três maneiras de morder. O controlo é a mesma ilha sem a regra.
@@ -1375,6 +1437,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
 ./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
+./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
