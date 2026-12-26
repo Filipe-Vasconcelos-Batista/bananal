@@ -69,6 +69,6 @@ test('a regra guarda-se, com e sem folhas, e observar a meio não muda o futuro'
 });
 test('a crónica abre com a luz, e conta uma só vez quando há muitas árvores sem fruta', () => {
   const told = (luz: number) => narrate({ tick: 0, type: 'princípio', data: { luz } })!.text; assert.match(told(1), /disputam a luz/); assert.doesNotMatch(told(0), /disputam a luz/);
-  assert.match(narrate({ tick: 9, type: 'sem fruta', data: { quantas: 40, total: 180, altura: 61, media: 50 } })!.text, /40 em 180.*mais altas/);
+  assert.match(narrate({ tick: 9, type: 'sem fruta', data: { quantas: 40, total: 180, altura: 61, media: 50 } })!.text, /180 árvores.*40 já quase.*mais altas/);
   const w = new World(5, true, 2); w.crowd(); w.trees.forEach((t, i) => { if (i % 3 === 0) t.genes = t.genes!.map((v, k) => k === F.pulp ? 0 : v); }); w.tick = YEAR - 1; const news: string[] = []; for (let i = 0; i < 2; i++) { w.step(); news.push(...w.events.map((e) => e.type)); w.events.length = 0; w.tick = YEAR * 2 - 1; } assert.equal(news.filter((t) => t === 'sem fruta').length, 1);
 });
