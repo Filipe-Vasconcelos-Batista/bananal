@@ -1832,6 +1832,28 @@ O resto é só descrição:
 
 **O que isto não mostra.** São cinco sortes do mesmo mundo, e não cinco mundos. A caça desceu sozinha na maior parte das voltas com dentadas, de umas 43 em cada cem mortes para perto de 10 em três delas, por isso mediu-se o que faz uma caça média, e não a do ano 146, quando chegou a 65. Os caçadores conseguem encolher um mundo. Que tenham sido só eles a parti-lo a meio no ano 135 continua por saber: nessa altura também houve secas.
 
+## Se o clima pesar mais, os bichos vão atrás dele?
+
+**Não sei, e se vão, continua a ser pouco.** Nos mundos com equador os bichos quase não seguiam as faixas de calor, e numa conversa apareceu a explicação de que o clima não pesava que chegasse. Repetiram-se as cinco ilhas com equador, com o frio e o calor a tirarem três vezes mais saúde. O [critério](experiencias/2026-12-26-clima-pesado.md) ficou escrito antes de correr. O declive diz quanto da viagem da faixa os bichos fazem: 1 é segui-la por inteiro.
+
+| Semente | Como estava | Três vezes mais pesado | Diferença |
+|---|---|---|---|
+| 1641 | 0,047 | 0,038 | −0,009 |
+| 1642 | 0,062 | 0,094 | 0,032 |
+| 1643 | 0,053 | 0,074 | 0,021 |
+| 1644 | −0,034 | 0,106 | 0,140 |
+| 1645 | −0,020 | 0,067 | 0,087 |
+| **Média (erro-padrão)** | 0,022 | 0,076 | **+0,054 (0,026)** |
+
+São 2,05 erros-padrão, e o limite era 2,78. A previsão, «um pouco mais, e abaixo de 0,2», acertou no tamanho, mas a experiência não chega para a dar por certa.
+
+O resto é só descrição:
+
+- **O clima passou a matar muito mais, e viveram ali tantos bichos como antes.** Morreram por ilha 17 100 de calor em vez de 8300, e 2800 de frio em vez de 660. Os habitantes foram 252 em vez de 236. Quem morre é logo substituído.
+- Com o clima pesado, as cinco ilhas tiveram um declive acima de zero. Antes eram três em cinco.
+
+**O que isto não mostra.** Mesmo tomado à letra, os bichos fazem um décimo do caminho ou menos. Falta experimentar outra explicação: que não saibam para onde ir. E são ilhas pequenas, onde o fresco e o quente estão perto e o clima dá a volta em 20 anos.
+
 ## Repetir
 
 ```sh
