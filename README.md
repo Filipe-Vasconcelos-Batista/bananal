@@ -187,6 +187,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | As árvores crescem porque as comem? | Não sei. Em cinco ilhas ficaram com uma altura média de 0,49, em vez de 0,46, e a diferença não se distingue do acaso |
 | Um abrigo deixa os pequenos viver entre caçadores? | Não sei. Os bichos escavaram tocas, mas quase ninguém as usou, e a diferença para tocas que não escondem ninguém não se distingue do acaso |
 | Bichos de cores diferentes afastam-se quando se podem cheirar? | Não sei. Em cinco ilhas ficaram um pouco mais separados do que quando cheiram outro sítio qualquer, mas a diferença não se distingue do acaso |
+| Alguém fica a viver numa ilha que não existia? | Numa de cinco, e só durante dois anos. Nas cinco chegou alguém e nasceram lá crias, em quatro delas em menos de um ano, mas fora a que ficou povoada nunca se juntaram mais de sete |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 

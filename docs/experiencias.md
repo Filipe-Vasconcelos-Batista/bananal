@@ -1279,6 +1279,35 @@ Não experimentei um cheiro com direção depois de ver isto.
 
 A regra custa pouco: com 460 bichos são 0,012 milésimos de segundo por instante, 1,8% do tempo da ilha, e 9 KB em 687 na ilha guardada, antes de comprimir.
 
+## Alguém fica a viver numa ilha que não existia?
+
+**Numa de cinco.** Num mundo antigo os lugares já têm dono. Agora uma ilha pode ter um vulcão no mar, que de vez em quando faz terra nova, nua e vazia. Ninguém é posto lá e nenhum bicho sabe que ela existe. As regras, o [critério](experiencias/2026-12-26-vulcao.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas (sementes 1251 a 1255), 40 anos cada, com o vulcão e com asas. Não há controlo, porque sem vulcão não há ilha nova, e por isso também não há prova estatística: é uma contagem.
+
+Uma ilha nova está povoada se, no fim de algum ano, viverem lá pelo menos doze bichos que lá nasceram.
+
+| Semente | Terra | Primeiro bicho | Primeira cria | Primeira planta | Espécie de lá | Mais nascidos lá, no fim de um ano | Povoada |
+|---|---|---|---|---|---|---|---|
+| 1251 | ano 8,1 | 1,2 anos depois, a voar | 4,1 | 3,1 | 20,4 | 4 | não |
+| 1252 | ano 8,6 | 0,2, pelos baixios | 0,2 | 4,0 | 27,6 | 2 | não |
+| 1253 | ano 11,5 | 0,1, a nado | 0,1 | 3,5 | nenhuma | 7 | não |
+| 1254 | ano 10,6 | no próprio dia, a nado | 0,1 | 4,4 | 8,7 | 4 | não |
+| 1255 | ano 11,6 | 0,2, a nado | 0,7 | 5,0 | 22,5 | 14 | **ano 36** |
+
+Os tempos das outras colunas são anos desde que a ilha apareceu. A previsão era uma ou nenhuma, com crias nas cinco, e acertou. Também dizia que o primeiro bicho chegava antes da primeira árvore, e chegou nas cinco.
+
+O que se viu a seguir é só descrição:
+
+- **Chegar é fácil, ficar é que não.** O mar baixo à volta da ilha nova tem algas, e quem pasta algas dá com ela sem querer. A rocha não dá nada durante um ano, e depois vive quase toda a gente do que dá uma árvore ou duas.
+- **A que ficou povoada foi a que teve mais árvores.** Em 1255 passaram de duas para sete no ano 31 e chegaram a dez, e os bichos vieram ao mesmo tempo. Durou pouco: 12 no ano 36, 14 no 37, e dois no fim do ano 40. Em 1253 houve oito árvores e nunca passaram de sete bichos nascidos lá, por isso árvores não chegam para o explicar.
+- **O mar traz sempre a primeira árvore.** Nas cinco ilhas nenhuma semente lá chegou primeiro na barriga de um bicho. Sem o fruto que dá à costa, talvez nunca houvesse nenhuma.
+- **Doze é muito para uma ilha destas.** As cinco tinham no fim entre 60 e 171 bichos ao todo, e a terra nova é no máximo um vigésimo da outra. Nada impedia que uma ilha tão rica tivesse mais gente por casa, mas o normal era ter dois ou três.
+- **A lava mata mais do que eu contava.** Entre nada e 59 bichos por erupção, 235 ao todo em treze erupções, porque a água à volta da boca é onde andam os que comem algas.
+- **Se ficam diferentes, não sei.** No fim do ano 40 viviam lá sete dos que lá nasceram, nas cinco ilhas juntas, e com um, nenhum, um, três e dois não se compara nada. Previ que nadassem muito melhor do que os outros. Em três ilhas assim foi (perto de 0,98, em vez de 0,45, 0,71 e 0,48), e na que ficou povoada não: 0,06 em vez de 0,15.
+
+Na afinação (sementes 1241 a 1243) nenhuma ficou povoada. Fiz as erupções maiores, a rocha mais depressa fértil e o fruto do mar mais frequente, uma só vez, e não voltei a experimentar antes de validar. A resposta é desta versão da regra: com outra fartura seria outra. Se os descendentes dos primeiros a chegar se tornam diferentes dos que ficaram continua por perguntar, e para isso é preciso que fiquem.
+
+Com o vulcão a dormir não se nota diferença no tempo de cada instante. Numa erupção há 18 a 36 instantes em que a terra sobe e se refazem os rios e a costa, e cada um custa cerca de cinco milésimos de segundo: em média menos de um décimo a mais do tempo da ilha, durante uns dias. Na ilha guardada são 1,5 KB em 840, antes de comprimir.
+
 ## Repetir
 
 ```sh
