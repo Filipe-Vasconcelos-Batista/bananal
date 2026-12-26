@@ -8,7 +8,8 @@ import { SWIMMER } from '../src/engine/brine.ts';
 import { RAIN } from '../src/engine/rain.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { tileAt } from '../src/engine/terrain.ts';
-import { byTheSea, dampness, ROCKY, ROOTED, yielding } from '../src/engine/verdure.ts';
+import { byTheSea, dampness, HERB, herb, ROCKY, ROOTED, yielding } from '../src/engine/verdure.ts';
+import { adrift } from '../src/engine/light.ts';
 import { World, type WorldEvent } from '../src/engine/world.ts';
 import { encodeLines, encodeSprings, Ground, Lawn, lineStats } from '../src/frame.ts';
 
@@ -58,4 +59,30 @@ test('a página recebe o verde, a cobertura e as linhas, e olhar para eles não 
   const f = Buffer.from(g.pack().fertility, 'base64'); readLawn(l.pack()); assert.equal(f[i]! & 7, 4); const bare = w.terrain.land.find((k) => !w.verdure!.film[k] && !w.verdure!.soil[k])!; assert.equal(f[bare]! & 7, 0); assert.deepEqual([page.sea[i], page.tall[i]], [2, 7]); assert.deepEqual([page.sea[bare], page.tall[bare]], [0, 0]);
   const s = lineStats(w), lines = encodeLines(w); assert.equal(lines.length, w.creatures.length * 2); assert.ok(w.creatures.length); assert.ok(lines.every((k, n) => n % 2 === 0 || k >= 1 && k <= w.springs!.wells.length)); assert.ok(Math.abs([1, 2, 3, 4].reduce((a, k) => a + s[`linha${k}`]!, 0) - 100) <= 3); assert.ok(s.algas! > 0); assert.equal(typeof s.verde, 'number');
   assert.equal(encodeSprings(w).length, w.springs!.wells.length); assert.equal(JSON.stringify(w.save()), had); assert.deepEqual([lineStats(new World(6)), encodeLines(new World(6)), encodeSprings(new World(6))], [{}, [], []]);
+});
+
+// A primeira planta (ver HERB).
+const meadow = (seed: number, first = true) => { const w = new World(seed, true, 2); w.weight = true; w.irrigate(); w.gale(); w.leaf(); w.crowd(); w.spring(true); w.well(); w.strip(); if (first) w.pioneer(); w.spontaneous = false; w.step(); w.events.length = 0; return w; };
+/** Um ano sem bichos, com o solo todo feito. */
+const grow = (w: World, years: number) => { const all: WorldEvent[] = []; for (let i = 0; i < years * YEAR; i++) { if (i % DAY === 0) for (const k of w.terrain.land) w.verdure!.soil[k] = 1; w.creatures.length = 0; w.step(); all.push(...w.events); w.events.length = 0; } return all; };
+test('a primeira planta é rasteira, sem fruta, e só larga sementes ao vento', () => {
+  const w = meadow(1343); for (const i of w.terrain.land) w.verdure!.soil[i] = 1; for (let i = 0; i < 600 && !w.trees.length; i++) w['ripen'](w.verdure!); const t = w.trees[0]!, e = w.events.find((x) => x.type === 'primeira árvore')!;
+  assert.deepEqual([t.genes![0], t.genes![1], t.genes![2]], [HERB.pulp, HERB.husk, HERB.root]); assert.ok(t.tall! < 0.3 && t.crown! < 0.45); assert.equal(adrift(t.genes![0]!), 1); assert.equal(e.data.rasteira, 1);
+  assert.equal(w.ledger(0)!.fruit, 0); assert.match(narrate(e)!.text, /rasteira/); assert.doesNotMatch(narrate(e)!.text, /undefined|NaN/);
+});
+test('todas descendem dela: quem vem depois traz os genes de uma mãe, com erros pequenos', () => {
+  const w = meadow(77); for (const i of w.terrain.land) w.verdure!.soil[i] = 1; for (let i = 0; i < 600 && !w.trees.length; i++) w['ripen'](w.verdure!); const hue = w.trees[0]!.genes![3]!;
+  for (let i = 0; i < 60; i++) w['sproutAnywhere'](); assert.ok(w.trees.length > 20); for (const t of w.trees) { const d = Math.abs(t.genes![3]! - hue); assert.ok(Math.min(d, 1 - d) < 0.4); } assert.ok(w.trees.reduce((s, t) => s + t.genes![0]!, 0) / w.trees.length < 0.25);
+});
+test('se morrerem todas, o mar traz outra vez uma planta rasteira', () => {
+  const w = meadow(5); for (const i of w.terrain.land) w.verdure!.soil[i] = 1; for (const _ of [1, 2]) { w.trees = []; w.treesRev++; for (let i = 0; i < 600 && !w.trees.length; i++) w['ripen'](w.verdure!); assert.equal(w.trees[0]!.genes![0], 0); }
+  assert.equal(w.events.filter((x) => x.type === 'primeira árvore').length, 1);
+});
+test('o tronco e a fruta são notícia uma só vez, e guardar a meio não muda nada', () => {
+  const w = meadow(9); grow(w, 1); for (let i = 0; i < 40; i++) w['sproutAnywhere'](); w.trees.slice(0, 6).forEach((t) => { t.tall = 0.8; t.genes = t.genes!.map((v, i) => i === 0 ? 0.5 : v); }); w.events.length = 0;
+  w['ripen'](w.verdure!); w['ripen'](w.verdure!); const news = w.events.map((e) => e.type); assert.deepEqual(news.filter((x) => x.startsWith('primeir')).sort(), ['primeira fruta', 'primeiros troncos']); for (const e of w.events) assert.doesNotMatch(`${narrate(e)?.text}`, /undefined|NaN/);
+  w.events.length = 0; const b = World.load(JSON.parse(JSON.stringify(w.save()))); assert.deepEqual(b.verdure!.first, { trunk: true, fruit: true }); b.spontaneous = false; for (let i = 0; i < 300; i++) { w.step(); b.step(); } assert.deepEqual(b.save(), w.save());
+});
+test('a regra pede terra nua, luz e vento, e sem ela não fica rasto', () => {
+  assert.throws(() => new World(6).pioneer()); assert.ok(!('first' in meadow(6, false).save().verdure!)); assert.deepEqual(herb([0.9, 0.9, 0.9, 0.4, 0.3, 0.2, 0.7]), [0, 0, 0.2, 0.4, 0.3, 0.2, 0]);
 });

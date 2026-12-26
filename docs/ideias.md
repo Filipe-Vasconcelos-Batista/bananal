@@ -6,7 +6,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **A primeira planta.** Uma só, rasteira, sem tronco nem fruto, em vez de uma bananeira já feita que o mar traz.
 - **A árvore que pede ajuda.** Uma folha roída pode largar um cheiro, e quem caça pode segui-lo.
 - **O barulho.** Quem se mexe faz-se ouvir, tanto mais quanto mais pesado e mais depressa for. Ouve-se no mato e às escuras. Falta arranjar lugar no cérebro para mais um sentido.
 
