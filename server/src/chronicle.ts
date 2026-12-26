@@ -76,7 +76,8 @@ function tell(e: WorldEvent): Entry | null {
     }
     case 'século': return entry(`${d.ano} anos de ilha`, `Já passaram por aqui ${String(d.nasceram).replace(/\B(?=(\d{3})+$)/g, ' ')} bichos, em ${d.geracoes} gerações. ${+d.acabaram! ? `Nos últimos cem anos acabaram ${plural(+d.acabaram!, 'espécie', 'espécies')} com nome.` : 'Nos últimos cem anos não acabou nenhuma espécie com nome.'}${d.antiga ? ` ${d.antiga === d.maior ? `Nenhuma durou tanto nem foi tão numerosa como ${d.antiga}: ${years(+d.durou!)}, e ${d.pico} no melhor dia.` : `A que durou mais foi ${d.antiga}, ${years(+d.durou!)}. A mais numerosa foi ${d.maior}, com ${d.pico}.`}` : ''} Hoje vivem ${+d.vivas! === 1 ? 'cá só uma' : `cá ${d.vivas}`}.`, 3);
     case 'geração': return entry(`${d.gen} gerações`, `Nasceu um ${d.especie} com ${+d.gen! - 1} antepassados em linha direta. O primeiro da linha mexia-se ao acaso.`, 2);
-    case 'população': return entry('Nunca foram tantos', `Contam-se ${d.total} bichos na ilha.`, 1);
+    // No primeiro ano a ilha está só a encher: seria um recorde por dia.
+    case 'população': return e.tick < YEAR ? null : entry('Nunca foram tantos', `Contam-se ${d.total} bichos na ilha.`, 1);
     case 'longevo': return entry(`Vida longa de ${d.nome}`, `Morreu com ${years(+d.idade!)}, a maior idade registada. Era ${d.especie} e deixou ${plural(+d.filhos!, 'cria', 'crias')}.`, 1);
     case 'prolífico': return entry(`Descendência de ${d.nome}`, `Teve ${d.filhos} crias, mais do que qualquer outro até hoje. Era ${d.especie}.`, 1);
     case 'caçador': return entry(`${d.nome}, caçador`, `Morreu com ${d.presas} presas no currículo, um recorde da ilha. Era ${d.especie}.`, 2);
