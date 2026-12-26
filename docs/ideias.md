@@ -11,13 +11,14 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## As próximas, por ordem
 
-1. **A forma do corpo.** Uma silhueta que evolui: comprida ou redonda, mais larga à frente ou atrás, mais ou menos flexível. Cada uma com ganho e preço: o fino nada bem e entra em tocas, mas arrefece; o redondo guarda calor.
-2. **O barulho.** Quem se mexe faz-se ouvir, tanto mais quanto mais pesado e mais depressa for. Ouve-se no mato e às escuras. Falta arranjar lugar no cérebro para mais um sentido.
+1. **O barulho.** Quem se mexe faz-se ouvir, tanto mais quanto mais pesado e mais depressa for. Ouve-se no mato e às escuras. Falta arranjar lugar no cérebro para mais um sentido.
+2. **A forma do corpo.** Uma silhueta que evolui: comprida ou redonda, mais larga à frente ou atrás, mais ou menos flexível. Cada uma com ganho e preço: o fino nada bem e entra em tocas, mas arrefece; o redondo guarda calor.
 3. **A fruta venenosa.** Custa fruta à árvore e afasta quem lhe estraga a semente. Quem resiste fica com ela só para si, a cor pode avisar ou mentir, e quem guarda o veneno no corpo fica perigoso para quem o caça.
-4. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só depois do barulho, quando houver quem ouça.
+4. **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
 5. **O estrume.** Fica no chão, alimenta-o, traz parasitas a quem come ali e cheira ao que o bicho comeu.
-6. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
-7. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
+6. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só quando houver quem ouça.
+7. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
+8. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
 
 ## Que nunca chegaram a ser feitas
 
@@ -34,7 +35,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **O construtor.** Alguém que muda o sítio, como um castor faz um lago, e muitos que passam a viver dele.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
 - **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
-- **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
 - **Um arquipélago apressado.** Cada ilha no seu processador, com alguém a passar de vez em quando de uma para outra, só para ver milhares de anos. Perde-se o mar entre elas.
 
 ## Que talvez nunca deem
