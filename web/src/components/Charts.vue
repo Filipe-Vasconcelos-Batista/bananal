@@ -33,6 +33,8 @@ const plots = computed<Plot[]>(() => {
       note: 'Médias dos genes de todos os enxames. Uma subida do ferrão não prova que os bichos os deixem em paz: com poucos enxames, o acaso mexe muito.' },
     { title: 'De que morrem as presas', top: 100, lines: [{ key: 'agarrar', label: 'agarradas' }, { key: 'apertar', label: 'apertadas' }, { key: 'veneno', label: 'veneno' }],
       note: 'Em cada 100 mortes por dentada, quantas couberam a cada ataque no último ano completo. Só muda uma vez por ano. Uma linha que sobe não diz se há mais caçadores desses ou se os outros caçam pior.' },
+    { title: 'Erva', top: 100, lines: [{ key: 'pasto', label: 'comida', hint: 'do que se comeu no último ano' }, { key: 'erva', label: 'prado', hint: 'de pé agora' }],
+      note: 'Em cada 100 partes da energia que comeram, as que vieram da erva, contadas uma vez por ano. E quanto do prado está de pé: 100 é ninguém lhe tocar. Desce quando o comem, mas também com a seca, porque cresce mais devagar.' },
     { title: 'Genes das bananeiras', top: 100, lines: [{ key: 'polpa', label: 'polpa', hint: 'pouca → muita' }, { key: 'casca', label: 'casca', hint: 'fina → grossa' }, { key: 'raiz', label: 'raiz', hint: 'curta → funda' }],
       note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
     { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: 'leste', hint: 'metade quente' }] : [],

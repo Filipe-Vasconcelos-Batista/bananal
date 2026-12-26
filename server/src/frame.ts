@@ -6,6 +6,7 @@ import { G } from './engine/genome.ts';
 import { BUG, familyOf, LEAST } from './engine/insects.ts';
 import { SPRING } from './engine/rivers.ts';
 import { seasonOf } from './engine/geography.ts';
+import { shareOf } from './engine/grass.ts';
 import { World } from './engine/world.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
@@ -32,6 +33,28 @@ export class Ground {
   /** O que mudou depois desta volta, três números por casa: qual é, altura e fertilidade. */
   since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.elevation[i]!, this.fertility[i]!); }); return out; }
   pack(): { elevation: string; fertility: string } { return { elevation: b64(this.elevation), fertility: b64(this.fertility) }; }
+}
+/** A erva tal como a página a desenha: de cada casa, a altura e o que lhe falta para estar cheia, de 0 a 7. Só muda quando a diferença é clara, para não piscar, e lembra-se de quando mudou, como `Ground`. Lido em web/src/grass.ts. */
+export class Lawn {
+  rev = 0; private v = new Uint8Array(0); private at = new Uint32Array(0);
+  constructor(w: World) { this.look(w); }
+  look(w: World): this {
+    if (!w.grass) return this; const cap = w.lawnCaps(), { lawn } = w.grass, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
+    this.rev++; const step = (old: number, now: number) => !first && Math.abs(now - old) < 0.7 ? old : Math.round(now);
+    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = cap[i] ? step(old >> 3, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    return this;
+  }
+  /** O que mudou depois desta volta, dois números por casa: qual é, e a altura e a falta juntas. */
+  since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.v[i]!); }); return out; }
+  /** Tudo, uma letra por casa. */
+  pack(): string { return Buffer.from(this.v.map((v) => v + 48)).toString('latin1'); }
+}
+/** Quem está a pastar. */
+export const grazing = (w: World): number[] => w.grass ? w.creatures.filter((c) => c.grazed >= 0 && w.tick - c.grazed < 3 && c.out[0]! < 0.5 && c.menu[0] > 1).map((c) => c.id) : [];
+/** Para o painel Números: em cada cem partes do que se comeu no último ano completo, as que vieram da erva, e quanto do prado está de pé. */
+export function grassStats(w: World): { pasto: number | null; erva: number | null } {
+  if (!w.grass) return { pasto: null, erva: null }; const share = shareOf(w.grass.last), cap = w.lawnCaps(); let a = 0, b = 0; cap.forEach((v, i) => { a += w.grass!.lawn[i]!; b += v; });
+  return { pasto: share === null ? null : Math.round(share * 100), erva: b ? Math.min(100, Math.round(a / b * 100)) : null };
 }
 /** A ilha no dia em que nasceu, para o mapa antigo. */
 export function birthMap(w: World): { elevation: string; fertility: string; rios: number[] } { const b = new World(w.seed, false); b.rain = w.rain; b.irrigate(); return { ...new Ground(b).pack(), rios: courses(b) }; }

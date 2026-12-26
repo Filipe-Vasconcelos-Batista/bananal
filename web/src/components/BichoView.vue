@@ -5,6 +5,7 @@ import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
 import { said } from '../glances';
+import { feeds } from '../grass';
 import { spent } from '../stamina';
 import { FAMILIES, familyColor, heard } from '../swarms';
 import { learned, TINTS } from '../taste';
@@ -31,6 +32,7 @@ const doing = computed(() => {
   w.push(b.flight?.aloft ? 'voa' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (b.water?.drinking && b.water.left < 0.99) w.push('bebe');
+  if (b.grass?.eating) w.push('pasta');
   if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
   if (b.feeding) w.push('dá de comer a uma cria'); if (b.fed) w.push('recebe comida de quem o gerou');
   return w.length > 1 ? `${w.slice(0, -1).join(', ')} e ${w.at(-1)}` : w[0];
@@ -104,6 +106,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <p class="facts">{{ said(bicho.encounters) }}</p></template>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
       <p v-if="bicho.water" class="facts">{{ water }}</p>
+      <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
       <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>
   </section>
