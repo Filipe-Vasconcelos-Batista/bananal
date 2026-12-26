@@ -2020,3 +2020,11 @@ Em quatro ilhas foi para cima, mas entre 0,044 e 0,388, e numa ficou no zero. Em
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-mato.md) estão à parte. Em cinco ilhas por braço (sementes 1761 a 1765), 25 anos cada, com os primeiros cinco iguais nos dois, 9,9% das mortes foram por caça onde o mato tapa a vista, e 9,0% onde se vê através dele. A diferença foi de 0,0088, com um erro-padrão de 0,0072, e são 1,23 erros-padrão quando o limite era 2,78.
 
 O mato cobriu perto de um terço da terra e nunca ficou preso, nem todo fechado nem todo aberto. Do que se limpou, 72% foi partido pelos corpos grandes a passar. Mas em quatro das cinco ilhas quase não havia caçadores, e com tão poucos é difícil ver se esconder conta. As espécies também não mudaram de forma que se possa afirmar.
+
+## As árvores roídas passam a chamar quem caça?
+
+**Não sei, e nada aponta para o sim.** O [critério, a previsão e os números](experiencias/2026-12-26-socorro.md) estão à parte. Uma árvore pode agora largar um cheiro quando lhe roem as folhas, e paga-o em fruta. Antes de a ligar medi se havia um primeiro passo, e há: em duas ilhas sem a regra, quem cheirasse e andasse contra o vento ficava mais perto de quem roeu 90% e 89% das vezes, contra 43% e 42% num passo à sorte.
+
+Em cinco ilhas por braço (sementes 1771 a 1775), 25 anos cada, vi para que lado viram os que já mataram alguém, quando cheiram folha roída. Viraram para o lado certo 50,6% das vezes com o cheiro certo, e 51,3% com o cheiro a sair de outra árvore. A diferença foi de −0,7 pontos, com um erro-padrão de 0,8. São 0,89 erros-padrão, e o limite era 2,78. Só quatro dos cinco pares contam, porque numa ilha houve 380 casos e eram precisos 1000.
+
+Nas pontas da cadeia também não se viu nada: roeram-se 7,1 casas de folhas por árvore e por ano com o cheiro certo e 6,4 com o trocado, com diferenças enormes de ilha para ilha. O passo existe e ninguém mostrou tê-lo descoberto. As árvores começaram com meio gene, por isso não perguntei se ele aparece sozinho.

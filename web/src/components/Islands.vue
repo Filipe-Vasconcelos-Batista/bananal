@@ -25,6 +25,7 @@ const RULES: [string, [string, string][]][] = [
     ['erva', 'Erva, que só sustenta quem é grande'],
     ['mato', 'Mato, que tapa a vista e que os bichos abrem ao passar'],
     ['folhas', 'Folhas que se comem, pescoços e árvores altas'],
+    ['socorro', 'Árvores que podem largar cheiro quando lhes roem as folhas (com folhas)'],
     ['luz', 'Árvores que tapam o sol umas às outras, e noites que gelam a fruta'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
     ['perfume', 'Fruta perfumada, e um cheiro que diz de onde vem'],
@@ -60,7 +61,7 @@ const RULES: [string, [string, string][]][] = [
   ]],
 ], picked = ref<string[]>([]), turn = ref(20);
 /** O que cada uma destas traz consigo. */
-const NEEDS = [['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas']] as const;
+const NEEDS = [['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas'], ['socorro', 'folhas']] as const;
 /** Com a vida a começar no mar e as crias a nascer pequenas, em quatro ensaios a vida não pegou em nenhum: não se escolhem juntas. O vulcão traz a terra que muda. Nenhum dos dois se junta com o mar que sobe e desce. */
 const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || (picked.value.includes('vulcao') || picked.value.includes('serras')) && key === 'geografia' || picked.value.includes('berco') && key === 'infancia' || NEEDS.some(([a, b]) => key === b && picked.value.includes(a));
 watch(picked, (now, was) => { const lacks = NEEDS.find(([a, b]) => now.includes(a) && !now.includes(b)); if (lacks) { picked.value = [...now, lacks[1]]; return; } if (now.includes('berco') && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if ((now.includes('vulcao') || now.includes('serras')) && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });
