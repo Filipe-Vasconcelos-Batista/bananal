@@ -94,6 +94,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 - **Ler o livro**: a crónica em capítulos, um por ano, pronta a imprimir ou guardar em PDF.
 - **Ler a Gazeta**: um jornal de uma página por década, com a história mais importante em manchete, a necrologia das espécies que acabaram e o tempo que fez. Imprime-se numa folha A4.
 - **Ver o rio da vida**: a história inteira num só desenho, em que cada espécie é uma corrente e a largura diz quantos eram. Vê-se quem dominou, quando, e de quem descende. Conta a partir do dia em que a ilha o começou a medir.
+- **Ver o mapa das vidas**: um ponto por bicho vivo, posto pelo que come, pelo tamanho e por onde vive: em terra, à tona, no mar fundo ou no ar. Vê-se que maneiras de viver estão cheias e quais ainda não têm ninguém.
 - **Visitar o museu**: as espécies extintas como fósseis em camadas de rocha, as mais antigas em baixo. Escolhe um para ver como era em vida, quanto durou e se deixou descendentes. As recordistas estão em âmbar.
 - **Ver a árvore da vida**: quem descende de quem, e quem já desapareceu.
 - **Ver de onde veio uma espécie**: os retratos de todas as antepassadas em linha direta, da mais antiga até ela.
@@ -187,6 +188,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | As árvores crescem porque as comem? | Não sei. Em cinco ilhas ficaram com uma altura média de 0,49, em vez de 0,46, e a diferença não se distingue do acaso |
 | Um abrigo deixa os pequenos viver entre caçadores? | Não sei. Os bichos escavaram tocas, mas quase ninguém as usou, e a diferença para tocas que não escondem ninguém não se distingue do acaso |
 | Bichos de cores diferentes afastam-se quando se podem cheirar? | Não sei. Em cinco ilhas ficaram um pouco mais separados do que quando cheiram outro sítio qualquer, mas a diferença não se distingue do acaso |
+| Um mundo com muitas espécies tem muitas maneiras de viver? | Nem sempre. Um dos mundos mais velhos tinha perto de trinta espécies com nome, e quase todas cabiam em cinco dos 27 lugares do mapa das vidas. É só uma descrição, de um dia |
 | Alguém fica a viver numa ilha que não existia? | Numa de cinco, e só durante dois anos. Nas cinco chegou alguém e nasceram lá crias, em quatro delas em menos de um ano, mas fora a que ficou povoada nunca se juntaram mais de sete |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.

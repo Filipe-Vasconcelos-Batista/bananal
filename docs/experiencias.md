@@ -131,6 +131,39 @@ Isto é uma fotografia e não uma experiência. Há um mundo de cada, as regras 
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
+## O que mostra o mapa das vidas?
+
+Isto é uma descrição, não uma experiência: um mundo de cada, num só dia, e cada um com regras diferentes. O mapa das vidas (botão Vidas) reparte os bichos por onde vivem, pelo que comem e pelo tamanho, com nove lugares em cada meio. Contei os lugares com doze bichos ou mais em dezasseis mundos guardados, com `src/sample.ts`, na manhã de 26 de dezembro.
+
+| Mundo | Ano | Lugares habitados | No ar | Em terra | À tona | No fundo | Vivem de carne | Grandes |
+|---|---|---|---|---|---|---|---|---|
+| aromas | 9 | 9 de 18 | | 36% | 64% | | 7% | 4% |
+| tocas | 26 | 7 de 18 | | 51% | 49% | | 16% | 25% |
+| simples | 30 | 7 de 18 | | 36% | 64% | | 19% | 37% |
+| fundo | 50 | 10 de 27 | | 18% | 34% | 48% | 35% | 1% |
+| folhas | 60 | 6 de 27 | 0% | 39% | 61% | | 0% | 29% |
+| bando | 70 | 5 de 18 | | 30% | 70% | | 0% | 11% |
+| noite | 74 | 7 de 18 | | 29% | 71% | | 7% | 0% |
+| erva | 107 | 7 de 18 | | 59% | 41% | | 0% | 15% |
+| engana | 163 | 3 de 18 | | 91% | 9% | | 80% | 100% |
+| tudo | 177 | 5 de 27 | 1% | 41% | 58% | | 0% | 0% |
+| terra | 186 | 7 de 18 | | 43% | 57% | | 10% | 38% |
+| ataques | 198 | 6 de 18 | | 45% | 55% | | 10% | 0% |
+| rios | 234 | 5 de 18 | | 48% | 52% | | 33% | 38% |
+| chuva, sem peso | 345 | 5 de 18 | | 59% | 41% | | 16% | 99% |
+| mundo, sem peso | 420 | 2 de 18 | | 60% | 40% | | 2% | 100% |
+| asas | 489 | 6 de 27 | 89% | 0% | 11% | | 23% | 24% |
+
+**O número de espécies engana.** O mundo «tudo» tinha perto de trinta espécies com nome, mas quase todas cabiam em cinco lugares: gente média que come plantas em terra, e gente pequena à tona. Um nome novo quer dizer que alguém se afastou dos seus, não que tenha outra vida.
+
+**Muitos lugares ficam vazios.** Nenhum destes mundos enche metade dos lugares, tirando o mais novo, que chega lá à justa. Em cinco dos dezasseis quase ninguém vive de carne, e no fundo do mar não há quase ninguém grande. Este último caso é culpa minha: a regra do peso cobrava o mesmo dentro de água e em terra.
+
+**A regra do peso não chega para impedir um mundo de gigantes.** Os dois mundos que nasceram sem ela têm 99% e 100% de bichos grandes. Mas o «engana», que a tem, também chegou aos 100%, e oito em cada dez vivem lá de carne. Dos outros com a regra, nenhum passa dos 38%.
+
+**No mundo das asas a terra ficou vazia.** Ao fim de 489 anos, nove em cada dez têm asas que os levantam. Há também aves de rapina, que ninguém escreveu: 157 dos 694 habitantes têm asas que os levantam e vivem sobretudo de carne. São maiores do que os outros que voam (tamanho 0,70 em vez de 0,54), nadam bem, e tinham feito 367 mortes, mais de duas por cabeça. No instante da contagem, 46 estavam no ar.
+
+O que isto **não** mostra: que alguma regra tenha causado o que se vê ao lado dela, nem que seria assim noutro dia ou noutro mundo com as mesmas regras.
+
 ## Mais lugares onde viver dão mais maneiras de viver?
 
 **Não sei, e se dão, em 25 anos é pouco.** Era a minha aposta do dia, e falhou. Fiz cinco pares de mundos de quatro ilhas. Num, só clima, bananeiras com clima e época, corpos que pagam o seu peso e crias que nunca saem iguais. No outro, o mesmo com erva, mar fundo, copa e asas, insetos e três maneiras de morder. Conto os modos de vida em amostras de 200 bichos, uma vez por mês, do ano 16 ao 25 ([critério e previsão](experiencias/2026-12-26-lugares.md), escritos antes).

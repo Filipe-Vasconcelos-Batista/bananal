@@ -1,6 +1,7 @@
 /** O cronista: transforma acontecimentos do motor em português. Não conhece o mundo, só o que lhe contam. */
 import { DAY, SEASON, SEASONS, SIZE, YEAR } from './engine/config.ts';
 import { F } from './engine/flora.ts';
+import { decodeGenome, G, type Genome } from './engine/genome.ts';
 import type { WorldEvent } from './engine/world.ts';
 
 /** As seis cores que os bichos distinguem, pela ordem de `familyOf`. As mesmas da página. */
@@ -18,11 +19,28 @@ const years = (ticks: number): string => {
 };
 const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
 
+/** O que uma espécie tem de seu, além do tamanho e do que come, e a partir de quanto se diz. São genes que só existem onde há a regra deles. */
+const GIFTS: readonly (readonly [gene: number, from: number, words: string])[] = [
+  [G.wings, 0.5, 'asas'], [G.dive, 0.4, 'fôlego para mergulhar'], [G.neck, 0.35, 'pescoço comprido'], [G.dig, 0.4, 'garras de escavar'],
+  [G.night, 0.5, 'olhos de noite'], [G.venom, 0.4, 'veneno'], [G.shell, 0.45, 'carapaça'], [G.squeeze, 0.5, 'força para apertar'],
+];
+/** O que pode distinguir uma espécie daquela de onde veio: o que se diz quando sobe e quando desce, e a mudança que já se nota. */
+const SHIFTS: readonly (readonly [gene: number, up: string, down: string])[] = [
+  [G.size, 'são maiores', 'são mais pequenos'], [G.speed, 'correm mais', 'são mais lentos'], [G.vision, 'veem mais longe', 'veem menos longe'],
+  [G.diet, 'comem mais carne', 'comem menos carne'], [G.aqua, 'nadam melhor', 'nadam pior'],
+  [G.invest, 'dão mais a cada cria', 'dão menos a cada cria'],
+];
+const NOTED = 0.12;
+/** O que mais mudou desde a espécie de onde veio, ou nada se nenhuma mudança se nota. */
+function shift(now: Genome, was: Genome): string {
+  let most = NOTED, words = ''; for (const [g, up, down] of SHIFTS) { const d = now[g]! - was[g]!; if (Math.abs(d) >= most) { most = Math.abs(d); words = d > 0 ? up : down; } } return words && ` Comparados com eles, ${words}.`;
+}
 function portrait(d: WorldEvent['data']): string {
-  const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!;
+  const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!, g = d.genoma ? decodeGenome(String(d.genoma)) : null;
   const body = size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
-  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : 'vivem de fruta';
-  return `São ${body} e ${food}.`;
+  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
+  const own = g ? GIFTS.filter(([k, from]) => g[k]! >= from).sort((a, b) => g[b[0]]! - b[1] - g[a[0]]! + a[1]).slice(0, 2).map(([, , w]) => w) : [];
+  return `São ${body} e ${food}.${own.length ? ` Têm ${own.join(' e ')}.` : ''}${g && d.antes && d.paiNome ? shift(g, decodeGenome(String(d.antes))) : ''}`;
 }
 
 /** Num mundo de várias ilhas, o que se diz «da ilha» é do mundo todo. */
