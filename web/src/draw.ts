@@ -1,5 +1,6 @@
 import { parts, VIOLET } from './attacks';
 import { drawEyes } from './eyes';
+import { drawNeck, stretch } from './leaves';
 import type { Look } from './net';
 import { FRUIT } from './taste';
 
@@ -138,12 +139,16 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
       g.beginPath(); g.ellipse(r * p + Math.sin(wag * 1.4 + p * 4 + s) * r * 0.16, s * r * 0.86, r * 0.24, r * 0.17, 0, 0, 7); g.fill();
     }
   }
+  // Onde há pescoço, o focinho, os dentes e os olhos vão na ponta dele.
+  const neck = stretch(c.neck ?? 0) * r, ahead = (draw: () => void) => { if (!neck) { draw(); return; } g.save(); g.translate(neck, 0); draw(); g.restore(); };
   // Focinho dos carnívoros
-  if (c.diet > 0.4) {
-    g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();
-  }
-  if (kit && kit.mouth[2] > SEEN) drawFangs(g, kit.mouth[2], r, long + (bites ? 0.2 : 0));
-  if (teeth > CLAD) drawTeeth(g, teeth, r, long, biting);
+  ahead(() => {
+    if (c.diet > 0.4) {
+      g.beginPath(); g.moveTo(r * 0.6, -r * 0.55); g.lineTo(r * (long + 0.42), biting ? -r * 0.24 : 0); g.lineTo(r * 0.9, 0); g.lineTo(r * (long + 0.42), biting ? r * 0.24 : 0); g.lineTo(r * 0.6, r * 0.55); g.closePath(); g.fill();
+    }
+    if (kit && kit.mouth[2] > SEEN) drawFangs(g, kit.mouth[2], r, long + (bites ? 0.2 : 0));
+    if (teeth > CLAD) drawTeeth(g, teeth, r, long, biting);
+  });
   g.beginPath(); g.ellipse(0, 0, r * long, r * wide, 0, 0, 7); g.fillStyle = fill; g.fill();
   if (!simple && !tint) {
     g.save(); g.clip(); g.fillStyle = dark; g.globalAlpha = 0.55;
@@ -155,7 +160,8 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (kit) drawGuards(g, kit.body, r, long, wide);
   if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple);
   if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple);
-  drawEyes(g, c.night ?? 0, r);
+  if (neck) drawNeck(g, c.neck!, r, long, wag, fill, dark, simple);
+  ahead(() => drawEyes(g, c.night ?? 0, r));
 }
 
 /** Duas baforadas a sair do focinho de quem está esfalfado. `t` vai de 0 a 1 e recomeça. */
