@@ -54,7 +54,7 @@ function draw() {
   else if (things.fruta.on) { g.strokeStyle = FRUIT[red.value ? 1 : 0][1]; g.lineWidth = 6; g.beginPath(); g.arc(things.fruta.x, things.fruta.y - 5, 10, 0.35, 2.5); g.stroke(); }
   if (things.carne.on) { g.fillStyle = '#c9403a'; g.beginPath(); g.arc(things.carne.x, things.carne.y, 8, 0, 7); g.fill(); g.fillStyle = '#ffe9df'; g.beginPath(); g.arc(things.carne.x - 2, things.carne.y - 2, 3, 0, 7); g.fill(); }
   if (things.outro.on) { g.save(); g.translate(things.outro.x, things.outro.y); g.rotate(Math.PI); drawCritter(g, { hue: 0.02, size: 1, diet: 0.8, aqua: 0, pattern: 0.9 }, 16, 0.5); g.restore(); }
-  const q = props.b.genes, look = { size: q[0]!, diet: q[4]!, aqua: q[5]!, hue: q[8]!, pattern: q[9]!, wings: props.b.flight ? q[12]! : 0, shell: props.b.armour?.shell ?? 0, teeth: props.b.armour?.teeth ?? 0, kit: props.b.attacks?.genes };
+  const q = props.b.genes, look = { size: q[0]!, diet: q[4]!, aqua: q[5]!, hue: q[8]!, pattern: q[9]!, wings: props.b.flight ? q[12]! : 0, shell: props.b.armour?.shell ?? 0, teeth: props.b.armour?.teeth ?? 0, kit: props.b.attacks?.genes, night: props.b.night?.gene };
   g.save(); g.globalAlpha = 0.4; g.translate(r.x, r.y); g.rotate(r.a); drawCritter(g, look, props.b.r * 1.2, 0.5); g.restore(); drawCritter(g, look, props.b.r * 1.2, 0.5);
 }
 onMounted(draw); watch([run, night, wet, red], draw, { flush: 'post' });

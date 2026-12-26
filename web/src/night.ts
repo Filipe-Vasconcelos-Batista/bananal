@@ -61,6 +61,7 @@ const MOON = [150, 520] as const;
  */
 export class Night {
   private light = new Daylight();
+  get dark(): number { return this.light.dark; }
   private sheet = document.createElement('canvas');
   private s = this.sheet.getContext('2d', { alpha: false })!;
   private glows: (HTMLCanvasElement | undefined)[] = [];

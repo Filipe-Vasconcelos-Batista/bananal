@@ -7,6 +7,7 @@ import { BUG, familyOf, LEAST } from './engine/insects.ts';
 import { SPRING } from './engine/rivers.ts';
 import { seasonOf } from './engine/geography.ts';
 import { shareOf } from './engine/grass.ts';
+import { darkShare } from './engine/night.ts';
 import { World } from './engine/world.ts';
 
 /** Os rios e os lagos, quatro números por casa: qual é, para onde segue a água, as casas de terra que para ali escorrem, e o que há agora: 0 leito seco, 1 rio, 2 lago. Lido em web/src/water.ts. */
@@ -56,6 +57,11 @@ export function grassStats(w: World): { pasto: number | null; erva: number | nul
   if (!w.grass) return { pasto: null, erva: null }; const share = shareOf(w.grass.last), cap = w.lawnCaps(); let a = 0, b = 0; cap.forEach((v, i) => { a += w.grass!.lawn[i]!; b += v; });
   return { pasto: share === null ? null : Math.round(share * 100), erva: b ? Math.min(100, Math.round(a / b * 100)) : null };
 }
+/** Para o painel Números: em cada cem partes do que se comeu no último ano completo, as que foram comidas de noite, e a média do gene. */
+export function nightStats(w: World): { noite: number | null; olhos: number | null } {
+  const share = darkShare(w.nights?.last ?? null), n = w.creatures.length;
+  return { noite: share === null ? null : Math.round(share * 100), olhos: w.nights && n ? Math.round(w.creatures.reduce((s, c) => s + c.genome[G.night]!, 0) / n * 100) : null };
+}
 /** A ilha no dia em que nasceu, para o mapa antigo. */
 export function birthMap(w: World): { elevation: string; fertility: string; rios: number[] } { const b = new World(w.seed, false); b.rain = w.rain; b.irrigate(); return { ...new Ground(b).pack(), rios: courses(b) }; }
 
@@ -74,8 +80,8 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 32;
-/** Fotograma binário: cabeçalho de 12 bytes, 32 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
+export const BODY = 33;
+/** Fotograma binário: cabeçalho de 12 bytes, 33 bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
   b.writeUInt32LE(1, 0); b.writeUInt32LE(w.tick >>> 0, 4); b.writeUInt16LE(n, 8); b.writeUInt16LE(w.nf, 10);
@@ -90,6 +96,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + 24] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
     b[o + 25] = w.armour ? byte(g[G.shell]! * 255) : 0; b[o + 26] = w.armour ? byte(g[G.teeth]! * 255) : 0;
     KIT.forEach((k, i) => { b[o + 27 + i] = w.attacks ? byte(g[k]! * 255) : 0; });
+    b[o + 32] = w.nights ? byte(g[G.night]! * 255) : 0;
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {

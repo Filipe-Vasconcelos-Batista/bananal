@@ -30,6 +30,7 @@ const RULES: [string, [string, string][]][] = [
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
     ['encontros', 'Memória das cores de quem os mordeu'],
     ['par', 'Escolhem com quem têm crias'],
+    ['noite', 'Olhos de noite, e luzes que se veem ao longe'],
   ]],
 ], picked = ref<string[]>([]);
 /** A terra que muda traz os rios e a sede, e não se junta com o mar que sobe e desce. */
