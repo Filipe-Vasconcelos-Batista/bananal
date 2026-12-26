@@ -271,15 +271,15 @@ function drain(): void {
   }
   world.events.length = 0;
 }
-const SAVE_MS = 60_000;
+const SAVE_MS = 60_000, BUDGET = env.PRESSA === '1' ? 38 : 25;
 openIsland(islands.current);
 let owed = 0, last = performance.now(), loops = 0, tps = 0, counted = 0, countedAt = last, savedAt = last;
 const timer = setInterval(() => {
   const now = performance.now();
-  // No máximo 25 ms de simulação por cada 40 ms: a ilha nunca toma conta do computador.
+  // No máximo 25 ms de simulação por cada 40 ms: a ilha nunca toma conta do computador. Com PRESSA, 38: um mundo para envelhecer depressa ocupa um processador inteiro.
   owed = Math.min(owed + (now - last) / 1000 * 30 * speed, 30 * speed);
   last = now;
-  while (owed >= 1 && performance.now() - now < 25) {
+  while (owed >= 1 && performance.now() - now < BUDGET) {
     world.step(); pedigree.watch(world); owed--; counted++;
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);

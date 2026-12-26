@@ -10,6 +10,7 @@ services:
     environment:
       ILHA: ${ILHA:-natal-2026}
       VELOCIDADE: ${VELOCIDADE:-4}
+      PRESSA: ${PRESSA:-0}
       PARASITAS: ${PARASITAS:-0}
       CUIDADO: ${CUIDADO:-0}
       FLORA: ${FLORA:-0}

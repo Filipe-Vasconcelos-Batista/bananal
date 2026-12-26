@@ -21,6 +21,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `ILHA` | `natal-2026` | Nome da ilha, que é também a semente. Cada nome é um mundo diferente com a sua própria história |
 | `VELOCIDADE` | `4` | Velocidade ao arrancar: `0`, `1`, `4`, `16` ou `64` |
 | `PORTA` | `8765` | Porta local |
+| `PRESSA` | `0` | `1` deixa a simulação ocupar um processador quase inteiro. Serve, com `VELOCIDADE=64`, para um mundo envelhecer depressa |
 | `PARASITAS` | `0` | `1` liga os parasitas, uma experiência que mexe no equilíbrio (ver abaixo) |
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
