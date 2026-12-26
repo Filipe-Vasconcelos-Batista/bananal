@@ -17,7 +17,7 @@ export const familyColor = (i: number): string => `hsl(${FAMILIES[i]![1]} 85% 56
 export function heard(hunch: readonly number[]): string {
   const known = hunch.map((v, i) => [v, i] as const).filter(([v]) => Math.abs(v) >= 0.1).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]));
   if (!known.length) return 'Ainda não tem opinião sobre nenhum enxame.';
-  return `${known.map(([v, i], k) => `${k ? 'dos' : 'Dos'} enxames ${FAMILIES[i]![0]}, ${opinion(v)}`).join('; ')}. Se não voltar a provar, vai esquecendo.`;
+  return `${known.map(([v, i], k) => `${k ? 'dos' : 'Dos'} enxames ${FAMILIES[i]![0]}, ${opinion(v).replace('que faz', 'que fazem')}`).join('; ')}. Se não voltar a provar, vai esquecendo.`;
 }
 
 const INK = '#10213f';
