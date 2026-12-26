@@ -5,6 +5,7 @@ import { extname, join, normalize } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { dateOf, narrate } from './chronicle.ts';
+import { waysOfLife } from './ways.ts';
 import { DAY, H, SIZE, TH, TILE, TW, W, YEAR } from './engine/config.ts';
 import { MEAN, meanFlora } from './engine/flora.ts';
 import { EXTRA } from './engine/extra.ts';
@@ -268,7 +269,7 @@ const timer = setInterval(() => {
     store.stat({
       tick: world.tick, pop: world.creatures.length, species: [...world.species.values()].filter((s) => s.recognised).length,
       carn: world.creatures.filter((c) => c.genome[G.diet]! > 0.45).length, swim: world.creatures.filter((c) => c.genome[G.aqua]! > 0.6).length,
-      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null),
+      food: world.nf, trees: world.trees.length, gen: world.maxGen, skill: skill(world.creatures, 40, world.breath), muta: world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.genome[G.mutation]!, 0) / world.creatures.length * 100) : null, polpa, casca, raiz, neuronios: world.minds && world.creatures.length ? Math.round(world.creatures.reduce((s, c) => s + c.neurons, 0) / world.creatures.length * 10) / 10 : null, ...sidesOf(world), ...swarmStats(world), ...killShares(world.attacks ? world.foes : null), modos: waysOfLife(world.creatures),
     });
   }
   loops++;

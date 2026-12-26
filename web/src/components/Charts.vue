@@ -24,6 +24,7 @@ const plots = computed<Plot[]>(() => {
     one('carn', 'Comem carne', 'Bichos com corpo para comer carne. Não diz quantos caçam: alguns vivem do que os outros deixam.'),
     one('swim', 'Bons nadadores', 'Bichos com corpo para nadar. Não diz quantos estão agora na água.'),
     one('species', 'Espécies', 'As que têm nome na crónica. Uma descida pode ser só haver menos bichos, e não menos variedade entre eles.'),
+    one('modos', 'Modos de vida', 'Maneiras de viver com pelo menos doze bichos, juntando o que comem, se nadam bem e o tamanho. Há 18 possíveis. Duas espécies que vivem da mesma maneira contam como uma.'),
     one('muta', 'Quanto mudam as crias', 'A média do gene que diz quanto uma cria sai diferente da mãe, de 0 a 100. Mesmo a zero muda um pouco. Costuma nascer menos variedade quando desce, mas uma descida não diz porquê. Onde nenhuma cria é uma cópia perfeita, abaixo de 50 conta como 50.', 100),
     one('neuronios', 'Neurónios', 'Quantos tem cada bicho no meio do cérebro, em média. Os primeiros têm 4 e cabem até 24. Uma subida não prova que pensem melhor: uma cópia pode ficar só porque perdê-la faz mal.'),
     one('trees', 'Bananeiras', 'Árvores de pé. Não diz quanta fruta há: isso também depende da estação e do tempo que faz.'),
