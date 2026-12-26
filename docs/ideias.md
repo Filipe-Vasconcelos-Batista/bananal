@@ -21,7 +21,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Que nunca chegaram a ser feitas
 
-- **Viver mais tempo.** O que acontece a um mundo em que os bichos duram mais? A pergunta é simples e nunca se experimentou.
+- **Viver mais tempo.** Esticar a vida quase não muda nada: nos mundos de hoje só cerca de 1% morre de velho, e os outros morrem antes, quase todos de fome. O que falta experimentar é viver mais devagar, a gastar menos e a ter menos crias.
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.
