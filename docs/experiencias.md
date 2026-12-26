@@ -107,7 +107,27 @@ O dos rios nunca teve muitas espécies, mas ao fim de 120 anos tem as mesmas com
 | Peso, sede e insetos | 150 | 5,6 | 15 |
 | Quase tudo junto | 72 | 4,2 | 22 |
 
-O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Não se pode concluir que seja das regras: um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
+O das asas perdeu três quartos das espécies, mas aos 400 anos ainda tem mais de seis maneiras de viver. As ilhas sozinhas andam por três. Mas um mundo de quatro ilhas tem mais bichos, e com mais bichos é mais fácil haver doze em cada lugar.
+
+**Não é só por terem mais bichos.** Para o ver, sorteei em cada mundo 200 bichos, quatrocentas vezes, e contei os modos de vida só entre esses. Fica toda a gente com o mesmo tamanho:
+
+| Mundo | Idade | Modos de vida em 200 bichos |
+|---|---|---|
+| Peso, terra que muda, sede e crias nunca iguais | 91 anos | **6,0** |
+| Peso, erva, três maneiras de morder e escolha de par | 33 | **5,9** |
+| Peso, insetos e três maneiras de morder | 120 | **5,1** |
+| Peso, erva, insetos, três maneiras de morder e caça em companhia | 21 | **5,0** |
+| Peso, sede e insetos | 176 | **4,9** |
+| Quase tudo junto | 98 | 4,4 |
+| Chuva, peso e asas | 441 | 4,3 |
+| Clima e chuva | 346 | 3,6 |
+| Clima, peso e fruta que engana | 164 | 3,0 |
+| Clima e árvores com ADN | 421 | 2,0 |
+| Cinco ilhas sozinhas | 251 a 1227 | 2,0 a 3,0 |
+
+Os quatro primeiros mundos grandes, com poucas regras, têm tantos modos de vida como as ilhas sozinhas, ou pouco mais, à exceção do das asas. Por isso não chega ser grande. Também não é só serem novos: o das asas e o do clima têm quase a mesma idade, e o da fruta que engana é mais novo do que o dos rios. O que parece contar é haver mais do que fazer na vida.
+
+É uma fotografia e não uma experiência. Há um mundo de cada, as regras vêm às molhadas, e não sei qual delas pesa mais. Mas encaixa na suspeita da secção seguinte: a estas ilhas faltavam lugares.
 
 E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
 
@@ -1079,6 +1099,7 @@ O que isto **não** mostra: que os bichos não repartam o dia. Com cinco ilhas s
 ## Repetir
 
 ```sh
+MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
 ./dev.sh server node src/reflex.ts 1 7        # semente, anos
 ./dev.sh server node src/signal.ts 401 10 4 1 # semente, anos, provas, anos de cada prova
 ./dev.sh server node src/divide.ts 421 10 20   # semente, anos antes e depois da parede
