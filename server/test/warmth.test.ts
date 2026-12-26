@@ -77,7 +77,7 @@ test('a crónica diz quem morreu de frio e de calor', () => {
 
 test('com todas as regras juntas, a ilha guarda-se a meio e segue igual', () => {
   const w = new World(17, true, 2); w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.weight = w.slips = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true;
-  w.hive(); w.irrigate(); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); w.infest(); w.swallow(); w.gale(); w.teach(); w.level(); w.thrift(); w.hoard(); w.rear(); w.skim(); w.nourish(); w.satiate(); w.crowd(); w.warm(); w.scented(); w.blend();
+  w.hive(); w.irrigate(); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); w.infest(); w.swallow(); w.gale(); w.teach(); w.level(); w.thrift(); w.hoard(); w.rear(); w.skim(); w.nourish(); w.satiate(); w.crowd(); w.warm(); w.scented(); w.blend(); w.swash();
   for (let t = 0; t < 1500; t++) { w.step(); w.events.length = 0; }
   const again = World.load(JSON.parse(JSON.stringify(w.save()))); for (let t = 0; t < 1500; t++) { w.step(); again.step(); w.events.length = again.events.length = 0; }
   assert.deepEqual(JSON.parse(JSON.stringify(again.save())), JSON.parse(JSON.stringify(w.save())));

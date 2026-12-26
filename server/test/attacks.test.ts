@@ -63,7 +63,7 @@ test('sem a regra nada muda, e no controlo os genes mudam mas a história é a m
   const old = Array.from(g), pack = Buffer.from(Float32Array.from([...old.slice(0, G.squeeze), ...old.slice(NG)]).buffer).toString('base64'); assert.deepEqual(decodeGenome(pack), g);
 });
 test('guardar ou observar a meio não muda o futuro, sozinha ou com as outras regras', () => {
-  const all = (w: World) => { on(w); w.armour = w.armourMutates = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.weight = true; w.hive(); w.warm(); w.scented(); w.blend(); return w; };
+  const all = (w: World) => { on(w); w.armour = w.armourMutates = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.weight = true; w.hive(); w.warm(); w.scented(); w.blend(); w.swash(); return w; };
   for (const make of [() => on(new World(11)), () => all(new World(13, true, 2, true))]) {
     const a = run(make(), 3000); a.creatures.forEach((c, i) => { KIT.forEach((k, j) => { c.genome[k] = (i + j) % 3 / 2; }); a['derive'](c); }); run(a, SEASON - 50);
     assert.ok(a.creatures.some((c) => c.dose > 0)); const b = World.load(JSON.parse(print(a))); assert.ok(b.attacks && b.attacksMutate); assert.deepEqual(b.creatures.map((c) => [c.kit, c.upkeep]), a.creatures.map((c) => [c.kit, c.upkeep]));

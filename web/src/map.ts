@@ -1,3 +1,4 @@
+import { Shore } from './ebb';
 import { drawCrest } from './guise';
 import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
@@ -115,7 +116,7 @@ export class IslandMap {
   paintWhole(g: CanvasRenderingContext2D, x: number, y: number, width: number): void {
     const { w, h } = this.hello, s = width / w, old = this.old; this.old = false;
     g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.rect(0, 0, w, h); g.clip();
-    g.drawImage(this.ground(), 0, 0, w, h); this.grass(g, 1, { x: 0, y: 0 }, { x: w, y: h }); this.water(g, null); this.old = old; const f = live.volcano, all = { now: 0, zoom: 1, dark: 0, seen: () => true }; if (f?.hot.length) this.fire.ground(g, f, all, this.hello);
+    g.drawImage(this.ground(), 0, 0, w, h); this.tides(g); this.grass(g, 1, { x: 0, y: 0 }, { x: w, y: h }); this.water(g, null); this.old = old; const f = live.volcano, all = { now: 0, zoom: 1, dark: 0, seen: () => true }; if (f?.hot.length) this.fire.ground(g, f, all, this.hello);
     for (const c of live.cur?.critters.values() ?? []) { g.save(); g.translate(c.x, c.y); g.rotate(c.a); drawCritter(g, { ...c, size: 0 }, c.r * 1.5, c.id, c.biting, false, undefined, c.aloft ? 1 : 0); g.restore(); }
     for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i), t = this.stand(i), s = (d ? crownSize(d[2]!) : 54) * t.by * t.wide, b = 28 * fullness(d, live.cur?.tick) * t.by * t.fruit;
@@ -124,6 +125,12 @@ export class IslandMap {
       if (d) g.drawImage(bunches(d[0]!, d[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
     }
     g.restore();
+  }
+  private shore = new Shore();
+  /** A faixa entre marés. No filme anda depressa demais para se ver. */
+  private tides(g: CanvasRenderingContext2D): void {
+    const { ebb, elevation, tw, th, tile, sea } = this.hello; if (!ebb || this.film || this.old || !live.cur) return;
+    if (this.relief !== elevation) this.heights = bytes(this.relief = elevation); this.shore.draw(g, this.heights, tw, th, tile, state.status?.sea ?? sea ?? SEA, live.cur.tick, soil.rev);
   }
   /** A erva e as algas de agora: no filme e no mapa antigo não se sabe como estava. */
   private grass(g: CanvasRenderingContext2D, zoom: number, a: { x: number; y: number }, b: { x: number; y: number }): void {
