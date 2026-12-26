@@ -26,7 +26,7 @@ Abre <http://localhost:8765>. A ilha continua a viver mesmo com a página fechad
 | `CUIDADO` | `0` | `1` deixa aparecer o cuidado com as crias, outra experiência (ver abaixo) |
 | `FLORA` | `0` | `1` dá ADN às bananeiras de qualquer ilha que se abra, outra experiência (ver abaixo) |
 
-Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo novo feito na página tem sempre o essencial: um lado frio e outro quente, plantas que se adaptam, rios, sede e vento, sementes que viajam na barriga, o mesmo corpo pequeno para todos, um corpo que se faz do que se come no princípio, crias que nunca saem iguais, corpos grandes que pagam o seu peso e cansaço a correr. Sem isto não há vida que evolua, ou não há mundo que lhe resista. As experiências podem desligar uma de cada vez, porque é assim que se vê para que serve. As outras regras da tabela escolhem-se, e uma ilha fica com as suas para sempre:
+Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo novo feito na página tem sempre o essencial: um lado frio e outro quente, plantas que se adaptam, rios, sede e vento, sementes que viajam na barriga, o mesmo corpo pequeno para todos no princípio, corpos que se fazem do que se come, crias que nunca saem iguais, corpos grandes que pagam o seu peso e cansaço a correr. Sem isto não há vida que evolua, ou não há mundo que lhe resista. As experiências podem desligar uma de cada vez, porque é assim que se vê para que serve. As outras regras da tabela escolhem-se, e uma ilha fica com as suas para sempre:
 
 | | O que muda |
 |---|---|
