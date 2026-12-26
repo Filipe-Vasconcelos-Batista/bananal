@@ -1838,6 +1838,12 @@ O resto é só descrição:
 
 São cinco sortes do mesmo mundo, e não cinco mundos. E uma espécie também acaba quando os filhos mudam tanto que já têm outro nome: esta conta não separa isso de morrerem todos.
 
+## Com caçadores, as espécies que acabam morrem mesmo, ou mudam de nome?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-herda.md) estão à parte. É a pergunta que a anterior deixou aberta, com cinco voltas novas do mesmo mundo. Contam-se as espécies que acabaram em menos de cinco anos sem deixar ninguém vivo que descenda delas. Foram 50,5% com dentadas e 54,0% sem elas ferirem. A diferença é de −3,6 pontos, e são 1,62 erros-padrão quando o limite era 2,78.
+
+O que ficou só como descrição é curioso. Das que acabaram, deixaram herdeiros 48% com dentadas e 41% sem elas, e foi mais com dentadas nas cinco voltas. Parece que a caça não apaga mais famílias, e que faz mais espécies passarem a outras. Mas isso não era a pergunta, e fica por provar.
+
 ## Se o clima pesar mais, os bichos vão atrás dele?
 
 **Não sei, e se vão, continua a ser pouco.** Nos mundos com equador os bichos quase não seguiam as faixas de calor, e numa conversa apareceu a explicação de que o clima não pesava que chegasse. Repetiram-se as cinco ilhas com equador, com o frio e o calor a tirarem três vezes mais saúde. O [critério](experiencias/2026-12-26-clima-pesado.md) ficou escrito antes de correr. O declive diz quanto da viagem da faixa os bichos fazem: 1 é segui-la por inteiro.
