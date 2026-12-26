@@ -47,7 +47,8 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Uma ilha n
 | | Sementes que viajam na barriga de quem come a fruta |
 | | Vento, que leva sementes e traz cheiros de longe |
 | | Raízes debaixo da terra, e tocas onde os pequenos se escondem |
-| **Os corpos** | Bichos que se cansam a correr |
+| **Os corpos** | Primeiros bichos todos com o mesmo corpo, pequeno e simples |
+| | Bichos que se cansam a correr |
 | | Crias que nunca saem iguais a quem as gerou |
 | | Corpos grandes que pagam o seu peso |
 | | Água que segura o peso dos grandes que nadam bem |
@@ -197,6 +198,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Um mundo com muitas espécies tem muitas maneiras de viver? | Nem sempre. Um dos mundos mais velhos tinha perto de trinta espécies com nome, e quase todas cabiam em cinco dos 27 lugares do mapa das vidas. É só uma descrição, de um dia |
 | Alguém fica a viver numa ilha que não existia? | Numa de cinco, e só durante dois anos. Nas cinco chegou alguém e nasceram lá crias, em quatro delas em menos de um ano, mas fora a que ficou povoada nunca se juntaram mais de sete |
 | Se a água segurar o peso dos grandes, aparecem gigantes no mar? | Não sei. Apareceram em três ilhas de cinco, e em nenhuma sem a regra, mas são poucos e a diferença não passa o critério |
+| Se todos começarem com o mesmo corpo, há no fim tantos modos de vida? | Há mais, por pouco: 4,5 em vez de 3,9 nos anos 16 a 25. A diferença passa o critério à justa, e não sei porquê. Demoram é mais a aparecer |
 
 Os parasitas estão explicados mais abaixo. Das restantes, os números, os critérios e o que cada prova não mostra estão no [caderno de experiências](docs/experiencias.md), com os comandos para repetir tudo.
 
@@ -221,6 +223,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O peso** (só nas ilhas que nascem com ele). Um corpo que cresce ganha força com a grossura, mas peso com o volume: é por isso que um elefante não salta. Sem esta regra, o maior bicho gasta parado só 1,7 vezes mais do que o mais pequeno e ainda é um pouco mais rápido, e houve um mundo que se encheu de gigantes. Com ela, quem passa do tamanho médio paga como na natureza e fica mais lento. Do meio para baixo não muda nada.
 
 **A água segura o peso** (só nas ilhas que nascem com ela, que trazem sempre a regra do peso). A regra do peso cobrava a um gigante o mesmo no mar e em terra. Na natureza os maiores animais vivem na água, porque ela os segura, e uma baleia que dá à costa morre do seu próprio peso. Aqui, na água doce ou salgada, quem nada bem não paga o extra de ser grande nem perde a velocidade que ele tira, e quem nada assim-assim só se livra de parte. Com o resto do corpo a meio, o maior nadador gasta parado 0,055 por instante na água e 0,099 em terra. Um do meio gasta 0,044: na água um grande nunca gasta menos do que um médio. A correr quanto pode vai mais depressa do que ia, e isso também se paga. Não há gene novo nenhum, e o ar debaixo de água continua a não depender do tamanho. No mapa, os gigantes que nadam deixam um rasto no mar, e um repuxo quando vêm à tona. Em cinco ilhas, durante 25 anos, apareceram gigantes a nadar em três, e em nenhuma das mesmas ilhas sem a regra. Mas eram poucos e muito desiguais, e pelo critério que fixei antes não sei se é da regra. Sem ela, a ilha vive exatamente a mesma história.
+
+**O mesmo corpo para todos** (só nas ilhas que nascem com ele). Sem esta regra, os primeiros bichos trazem já corpos sorteados: um nasce grande, outro nasce a nadar, sem que ninguém o tenha inventado. Com ela, quem nasce do nada tem sempre o mesmo corpo, o mais simples do sorteio: pequeno, lento, a ver pouco, a comer plantas, sem saber nadar e cor de barro. O que houver de diferente vem das crias. O cérebro continua ao acaso, porque alguém tem de descobrir como se come. Vale também para quem aparece quando a ilha fica quase vazia. As jangadas trazem descendentes de quem cá viveu, e quem chega de outra ilha traz o corpo que tinha. Os dados do corpo lançam-se à mesma e deitam-se fora, para o primeiro bicho nascer no mesmo sítio e com o mesmo cérebro com ou sem a regra. A crónica avisa quando a primeira espécie com nome já nada bem, é grande ou come sobretudo carne, e a ficha de cada bicho diz quanto ele se afastou dos primeiros.
 
 **A chuva** (só nas ilhas que nascem com ela). A norte chove muito, a sul quase nada. Uma árvore na ponta norte dá 1,6 vezes a fruta de sempre, e na ponta sul 0,4. A sul a fruta também vem em aguaceiros, quase toda num dia em cada três, e ter raízes fundas rende mais. O clima corre de oeste para leste e a chuva de norte para sul, por isso as duas regras juntas dão quatro cantos diferentes: frio e molhado, quente e molhado, frio e seco, quente e seco. A chuva não acrescenta comida: se as árvores estivessem espalhadas por igual, a ilha daria a mesma fruta. Em dez ilhas, ao fim de 20 anos, as árvores do sul tinham raízes mais fundas do que as do norte. Se os bichos dos dois lados também se tornam diferentes, não sei.
 

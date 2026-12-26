@@ -13,6 +13,7 @@ import { smells } from '../marks';
 import { plunges } from '../shoals';
 import { reaches } from '../leaves';
 import { spent } from '../stamina';
+import { strays } from '../first';
 import { weighs } from '../whales';
 import { FAMILIES, familyColor, heard } from '../swarms';
 import { learned, TINTS } from '../taste';
@@ -120,6 +121,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.water" class="facts">{{ water }}</p>
       <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
+      <p v-if="state.hello?.origin" class="facts">{{ strays(bicho.genes, state.hello.origin) }}</p>
       <p v-if="bicho.buoy && !state.lost && weighs(bicho.buoy)" class="facts">{{ weighs(bicho.buoy) }}</p>
       <p v-if="bicho.nose && !state.lost && Math.max(bicho.nose.fruit, bicho.nose.meat) > 0.15" class="facts">O vento traz-lhe cheiro a {{ bicho.nose.fruit <= 0.15 ? 'carne' : bicho.nose.meat <= 0.15 ? 'fruta madura' : 'fruta madura e a carne' }}.</p>
       <p v-if="bicho.seeds && !state.lost" class="facts">Leva {{ bicho.seeds === 1 ? 'uma semente' : `${['', '', 'duas', 'três', 'quatro'][bicho.seeds]} sementes` }} na barriga. {{ bicho.seeds === 1 ? 'Vai' : 'Vão' }} cair onde calhar.</p>
