@@ -15,10 +15,11 @@ export const WORDS: Record<string, readonly [title: string, made: string, thing:
   voar: ['Voar', 'As asas foram inventadas', 'asas'], mergulhar: ['Mergulhar', 'Mergulhar foi inventado', 'o mergulho'], nadar: ['Nadar bem', 'Nadar bem foi inventado', 'maneira de nadar bem'],
   carne: ['Viver de carne', 'Viver de carne foi inventado', 'maneira de viver de carne'], gigante: ['Ser gigante', 'O corpo gigante foi inventado', 'o corpo gigante'], minúsculo: ['Ser minúsculo', 'O corpo minúsculo foi inventado', 'o corpo minúsculo'],
   pescoço: ['Ter o pescoço comprido', 'O pescoço comprido foi inventado', 'o pescoço comprido'], noite: ['Ver de noite', 'Os olhos de noite foram inventados', 'olhos de noite'], escavar: ['Escavar', 'As garras de escavar foram inventadas', 'garras de escavar'], guardar: ['Guardar comida', 'Guardar comida foi inventado', 'o hábito de guardar comida'],
+  pelo: ['Ter pelo', 'O pelo foi inventado', 'pelo'],
   veneno: ['Ter veneno', 'O veneno foi inventado', 'veneno'], carapaça: ['Ter carapaça', 'A carapaça foi inventada', 'carapaça'], patas: ['Ter patas', 'As patas foram inventadas', 'patas'],
 };
 /** Por esta ordem se escolhe de que se fala: primeiro o que mais custa a aparecer. */
-const FIRST = ['voar', 'patas', 'veneno', 'carapaça', 'pescoço', 'mergulhar', 'escavar', 'guardar', 'noite', 'carne', 'nadar', 'gigante', 'minúsculo'];
+const FIRST = ['voar', 'patas', 'veneno', 'carapaça', 'pescoço', 'mergulhar', 'escavar', 'guardar', 'pelo', 'noite', 'carne', 'nadar', 'gigante', 'minúsculo'];
 const FEW = ['nenhuma', 'uma', 'duas', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'], few = (n: number) => FEW[n] ?? `${n}`, cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 const times = (n: number) => `${few(n)} ${n === 1 ? 'vez' : 'vezes'}`;
 export const kinds = (n: number) => n === 1 ? '1 espécie' : `${n} espécies`;

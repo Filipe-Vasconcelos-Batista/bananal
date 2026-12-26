@@ -3,7 +3,7 @@ import { drawShine, drawTicks } from './cleaning';
 import { drawMound } from './larder';
 import { drawHole, drawPeek, peepers } from './burrows';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
-import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
+import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, heatColor, scaleColor } from './draw';
 import { Effects } from './effects';
 import { drawGleam } from './eyes';
 import { Glances } from './glances';
@@ -42,7 +42,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' | 'hoard' | 'gut' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'legs' | 'hoard' | 'gut' | 'warm' | 'fur' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -310,7 +310,7 @@ export class IslandMap {
       if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, c.r * 2.1, 0, 7); g.stroke(); }
       if (c.under) g.scale(0.8, 0.8);
       g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
-      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
+      drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.seabirds && !this.film && z > 0.8 && c.aloft && live.fishing.has(c.id)) drawCatch(g, c.r, this.still ? 0.25 : (now / 600 + c.id * 0.37) % 1);
@@ -328,7 +328,7 @@ export class IslandMap {
     // De quem está numa toca só se vê o focinho.
     if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
       if (!seen(x, y)) continue; g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
-      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
+      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
     }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
     if (hello.buoy && hello.deep && !this.film && !this.still) { this.spouts.look(cur.critters, now); this.spouts.draw(g, now, (id) => { const c = cur.critters.get(id), p = c && at(c); return p && seen(p.x, p.y) ? { x: p.x, y: p.y, r: c.r } : null; }); }
