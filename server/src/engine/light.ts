@@ -36,12 +36,14 @@ export function spend(tall: number, crown: number, light: number, dry: boolean):
   const caught = catches(crown) * light, trunk = TRUNK * tall, leafy = LEAFY * crown * (dry ? 1 + THIRSTY : 1);
   return { caught, trunk, crown: leafy, left: Math.max(0, caught - trunk - leafy) };
 }
-/** Parte do que sobra que vai para sementes leves. Aqui, uma árvore sem polpa nenhuma não faz fruta e só depende do vento. */
-export const adrift = (pulp: number): number => Math.max(0, 1 - 2 * pulp);
+/** Parte do que sobra à nascença que fica por árvore: a ilha enche-se logo no primeiro ano, umas tapam as outras, há sementes que vão no vento e fruta que gela. Com isto, a fruta que se pode comer num ano normal começa por ser a de sempre. */
+export const CROWDED = 0.65;
+/** Parte do que sobra que vai para sementes leves: nada com a polpa a meio, um quarto a meio caminho, tudo sem polpa nenhuma. Essa não faz fruta e só depende do vento. */
+export const adrift = (pulp: number): number => Math.max(0, 1 - 2 * pulp) ** 2;
 /** Se quase nada do que lhe sobra é fruta: menos de um décimo. */
 export const fruitless = (genes: Flora = MEAN): boolean => adrift(genes[F.pulp]!) > 0.9;
-/** A parte das árvores quase sem fruta que é notícia. */
-export const FEW = 0.1;
+/** A parte das árvores quase sem fruta que é notícia. Os genes de uma ilha a nascer são ao acaso, e já dão perto de uma em cada dez. */
+export const FEW = 0.2;
 
 export interface Shaded { x: number; y: number; tall?: number; crown?: number }
 /** Um número que sai do sítio da árvore, e que não muda enquanto ela viver. */

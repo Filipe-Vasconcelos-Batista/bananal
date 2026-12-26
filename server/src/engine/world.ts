@@ -48,7 +48,7 @@ import {
   nectarSkill, NEST, pollen, RESCUE, ROUND, SCRAP_REACH, scrapSkill, spends, SPLIT, SPREAD, STALE, STING, warnings, WARNS, wildBug, yearOf, ZONE_H, ZONE_TREES, ZONE_W, type BugGenes, type Hunch, type Insects, type Swarm,
 } from './insects.ts';
 import { caps, digest, FRUIT, GROW, grazer, HERD, HERD_DAYS, pluck, regrow, shareOf, SWEEP, vigour, WHOLE, type Grass, type Menu } from './grass.ts';
-import { catches, copyThicket, FEW as RARE, foliage, frosted, fruitless, adrift as lightSeeds, lightOn, NIP, spend, type Spent, type Thicket } from './light.ts';
+import { catches, copyThicket, CROWDED, FEW as RARE, foliage, frosted, fruitless, adrift as lightSeeds, lightOn, NIP, spend, type Spent, type Thicket } from './light.ts';
 import { bears, browse, copyLeafage, EXPOSED, FOLIAGE, LEAF_FRUIT, NECK_KEEP, statureOf, taller, UNDER, within, type Leafage } from './leaves.ts';
 import { makeTide, seaAt, shore, type Tide } from './tide.ts';
 import { CHEW, CLAD, CLAD_DAYS, has, HEAVY, noArms, pierce, SHELL_KEEP, TEETH_KEEP, type Arms } from './armour.ts';
@@ -668,7 +668,7 @@ export class World {
     for (const t of this.trees) { t.tall ??= 0.5; t.crown = 0.5; } if (!this.leaves) this.fh.fill(0.5, 0, this.nf); this.fc.fill(0.5, 0, this.nf); this.litRev = -1;
     // As contas fazem-se com a ilha a nascer, com as árvores todas a meio: em média, cada uma dá a fruta de sempre.
     const lit = this.sunlit(); let all = 0, left = 0; this.trees.forEach((t, i) => { const w = 0.35 + this.terrain.fertility[tileAt(t.x, t.y)]!; all += w; left += w * spend(t.tall!, t.crown!, lit[i]!, false).left; });
-    this.thicket.par = left > 0 ? left / all : 1;
+    this.thicket.par = left > 0 ? CROWDED * left / all : 1;
   }
   private sunlit(): Float64Array { if (this.litRev !== this.treesRev) { this.litRev = this.treesRev; this.dappled = lightOn(this.trees, this.shadeAstray); } return this.dappled; }
   /** As contas da árvore `i`, onde se disputa a luz: a parte que lhe chega, em que a gasta e quanta fruta dá, em vezes a de sempre. */
@@ -1455,7 +1455,7 @@ export class World {
       this.emit('tipos', { gene, nomeA: sortName(gene, a.at), a: a.at, quantasA: a.n, nomeB: sortName(gene, b.at), b: b.at, quantasB: b.n, ha: this.sorts[k]!.years });
     });
   }
-  /** O primeiro ano em que pelo menos uma em cada dez árvores quase não faz fruta, e deixa as sementes ao vento. */
+  /** O primeiro ano em que pelo menos uma em cada cinco árvores quase não faz fruta, e deixa as sementes ao vento. */
   private lookForBarren(k: Thicket): void {
     const few = this.trees.filter((t) => fruitless(t.genes)), n = this.trees.length; if (n < MIN_TREES || few.length < n * RARE) return;
     const mean = (of: 'tall' | 'crown', l: Tree[]) => Math.round(l.reduce((s, t) => s + t[of]!, 0) / l.length * 100); k.told = true; this.emit('sem fruta', { quantas: few.length, total: n, altura: mean('tall', few), media: mean('tall', this.trees) });

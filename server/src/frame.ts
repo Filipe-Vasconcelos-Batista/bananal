@@ -68,6 +68,17 @@ export function nightStats(w: World): { noite: number | null; olhos: number | nu
 }
 /** As folhas de cada árvore, uma letra por árvore, de 0 a 9, e quem as está a comer. Lido em web/src/net.ts. */
 export const encodeLeaves = (w: World): { v: string; quem: number[] } => ({ v: w.trees.map((t) => Math.round((t.leaves ?? 1) * 9)).join(''), quem: w.creatures.filter((c) => c.browsed >= 0 && w.tick - c.browsed < 3 && c.out[0]! < 0.5 && c.fodder[0] > 1).map((c) => c.id) });
+/** Números por árvore em `encodeLight`. */
+export const LIGHT = 6;
+/** As contas de cada árvore, em centésimos: a densidade da copa, a parte da luz que lhe chega, e, da que apanha, as partes do tronco, da copa, da fruta e das sementes leves. Lido em web/src/light.ts. */
+export function encodeLight(w: World): number[] | null {
+  return w.thicket ? w.trees.flatMap((t, i) => { const b = w.ledger(i)!, all = Math.max(b.caught, b.trunk + b.crown) || 1; return [t.crown!, b.light, b.trunk / all, b.crown / all, (b.left - b.seeds) / all, b.seeds / all].map((v) => Math.round(v * 100)); }) : null;
+}
+/** Para o painel Números: a altura e a densidade médias das árvores, em centésimos, e a parte da luz apanhada na ilha que acaba em fruta. */
+export function lightStats(w: World): { tronco: number | null; densa: number | null; emFruta: number | null } {
+  const n = w.trees.length; if (!w.thicket || !n) return { tronco: null, densa: null, emFruta: null }; let caught = 0, fruit = 0; for (let i = 0; i < n; i++) { const b = w.ledger(i)!; caught += b.caught; fruit += b.left - b.seeds; }
+  const mean = (of: 'tall' | 'crown') => Math.round(w.trees.reduce((s, t) => s + t[of]!, 0) / n * 100); return { tronco: mean('tall'), densa: mean('crown'), emFruta: caught ? Math.round(fruit / caught * 100) : null };
+}
 /** Para o painel Números: a altura média das árvores e o pescoço médio dos bichos, em centésimos. */
 export function leafStats(w: World): { altura: number | null; pescoco: number | null } {
   const mean = (v: number[]) => w.leaves && v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) : null; return { altura: mean(w.trees.map((t) => t.tall ?? 0)), pescoco: mean(w.creatures.map((c) => c.genome[G.neck]!)) };
