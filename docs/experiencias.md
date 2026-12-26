@@ -146,7 +146,7 @@ E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo t
 
 A diferença é de +0,1 (erro-padrão 0,6), a **0,14 erros-padrão**, e o limite era 2,78. Eu previa mais um a dois modos de vida. Com estes números, um efeito de dois ou mais fica quase fora de questão, e um mais pequeno não.
 
-O que mais ensina é o lado de lá: os mundos com poucos lugares têm **4,9**, tanto como os mundos cheios de regras que eu andava a elogiar. A diferença que vi nos arquivos não vinha dos lugares. Sobram pelo menos duas explicações, e não sei qual é. Uma é a idade: os mundos antigos com 2 ou 3 modos de vida têm todos mais de 160 anos, e estes 25. A outra são as regras que os dois lados desta experiência têm e os mundos mais antigos não, como o peso e as crias que nunca saem iguais.
+O que mais ensina é o lado de lá: os mundos com poucos lugares têm **4,9**, tanto como os mundos cheios de regras que eu andava a elogiar. A diferença que vi nos arquivos não vinha dos lugares. Sobram pelo menos duas explicações, e não sei qual é. Uma é a idade: os mundos antigos com 2 ou 3 modos de vida têm todos mais de 160 anos, e estes 25. A outra são as regras que os dois lados desta experiência têm e a maior parte dos mundos antigos não, como o peso e as crias que nunca saem iguais.
 
 Só para descrever: com muitos lugares houve mais habitantes (1119 contra 883), um pouco mais de espécies com nome (38 contra 33) e mais nadadores (67% contra 54%), e 13% dos bichos tinham asas grandes. Os lugares encheram-se. Mas a grelha dos modos de vida só olha para a dieta, a natação e o tamanho: uma foca, um pato e um peixe do mesmo tamanho contam como a mesma vida. Pode ser que a medida seja cega ao que mudou. Não troquei de medida depois de ver o resultado.
 
