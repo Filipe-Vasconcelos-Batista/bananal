@@ -13,6 +13,8 @@ import { drought } from './rain.ts';
  */
 /** Erva que um corpo do meio (raio 9) arranca por instante parado num prado cheio, e energia que tira de uma casa inteira. */
 export const PLUCK = 0.0033, RICH = 18;
+/** O mais que alguém tira de uma casa inteira: só o maior dos corpos, que não come carne nenhuma. É esta a energia que a erva tem. */
+export const WHOLE = RICH * 14 / 9;
 /** Erva com que já só se arranca metade: rapada, dá trabalho. */
 export const SHORT = 0.15;
 /** Quanto cresce por volta, e o que as raízes valem numa casa rapada. De nada até quase cheia demora mais de meio ano. */
