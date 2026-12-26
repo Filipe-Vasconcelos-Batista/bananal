@@ -30,8 +30,8 @@ const which = computed(() => genesOf(g.value?.regras ?? null)), shown = computed
   </main>
 </template>
 <style>
-main.gloss { overflow: visible; max-width: 720px; margin: 0 auto; padding: 24px 20px 88px; } main.gloss :focus-visible { outline-color: var(--ink); } .gloss h1 { font: 400 clamp(2.2rem, 10vw, 3.4rem)/1 'Bowlby One', sans-serif; color: var(--blue); } .gloss h2 { font: 400 1.5rem/1.2 'Bowlby One', sans-serif; margin: 40px 0 10px; } .gloss section { scroll-margin-top: 60px; }
+main.gloss { overflow: visible; max-width: 720px; margin: 0 auto; padding: 24px 20px 88px; } main.gloss :focus-visible { outline-color: var(--ink); } .gloss h1 { font: 400 clamp(2.2rem, 10vw, 3.4rem)/1 'Bowlby One', sans-serif; color: var(--blue); } .gloss h2 { font: 400 1.5rem/1.2 'Bowlby One', sans-serif; margin: 40px 0 10px; } .gloss section { scroll-margin-top: 30px; }
 .gloss dl div { padding: 12px 0; border-top: 1px solid var(--line); } .gloss dt { font-weight: 700; } .gloss dd ul { margin-top: 6px; } .gloss dd li { padding: 2px 0; }
 .gloss article { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 18px; padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; } .gloss article p { margin-top: 6px; } .gloss h3 { font-size: 1.25rem; font-style: italic; } .seek { display: flex; align-items: center; gap: 10px; font-weight: 600; margin: 16px 0; } .seek input { flex: 1; min-width: 0; border: 2px solid var(--ink); border-radius: 6px; background: var(--white); padding: 8px 10px; }
-@media (max-width: 520px) { .gloss article { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .gloss section { scroll-margin-top: 70px; } .gloss article { scroll-margin-top: 100px; } .gloss article { grid-template-columns: minmax(0, 1fr); } }
 </style>
