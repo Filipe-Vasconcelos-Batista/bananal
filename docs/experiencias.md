@@ -1483,6 +1483,39 @@ Vi também uma coisa que não procurava, e que é um defeito da regra. **O vento
 
 O resto é só descrição: 216 habitantes com vento e 206 com o nariz trocado (diferença 10, erro-padrão 14), 59 e 66 árvores (−7, erro-padrão 8), 3,5 e 3,4 modos de vida (+0,1, erro-padrão 0,6).
 
+## Aprender com o que acontece compensa?
+
+**Não, da maneira que experimentei. Quem aprende muito quase desaparece.** O cérebro com que um bicho nasce não muda. Por cima dele pus ligações novas, que ficam mais fortes quando ele come e mais fracas quando se magoa: uma versão muito simples do que se julga que a dopamina faz. Um gene, que começa a zero, diz quanto se muda de cada vez. As regras, o [critério](experiencias/2026-12-26-licoes.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1371 a 1375), 25 anos cada. No controlo, metade das vezes o prémio valia por dor.
+
+| Anos 16 a 25 | Prémio certo | Baralhado | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene médio** (a pergunta) | 0,008 | 0,007 | **+0,00081 (0,00028)** |
+| Viram contra o vento ao cheirar fruta | 50,3% | 50,4% | −0,1 pontos (0,4) |
+| Habitantes | 168 | 142 | +27 (18) |
+
+Pelo critério isto é um «sim», a 2,91 erros-padrão com o limite em 2,78. **Não o aceito.** Nos dois braços o gene ficou colado ao zero, onde só chegam as mutações acabadas de aparecer. A pergunta estava mal feita: perguntei se havia mais gene de um lado do que do outro, e não se havia algum.
+
+Por isso, já depois de ver os números e sem critério escrito, pus aprendizes e não aprendizes a competir na mesma ilha. Metade dos bichos, tirados à sorte, recebe o gene, que deixa de mudar. Meio ano depois conta-se que parte da ilha tem o gene, em cinco cópias de duas ilhas. Se não fizesse diferença, seria metade:
+
+| O que se aprende | Gene | Parte que fica |
+|---|---|---|
+| Nada: só se paga o gene | 0,5 | **47%** |
+| Tudo, a regra que validei | 0,05 | 5% |
+| | 0,3 | 2% |
+| Tudo, a descontar o que o bicho faz sempre | 0,05 | 24% |
+| | 0,3 | 2% |
+| Só o que dizem os cheiros do vento, e só para virar | 0,05 | 44% |
+| | 0,3 | 8% |
+| | 1 | 2% |
+| O mesmo, com um limite dez vezes mais baixo | 0,5 | 41% |
+| Tudo, com esse limite | 0,5 | 9% |
+
+O custo do gene não explica nada: quem o paga sem aprender fica quase com metade. O mal vem do que se aprende, e quanto mais se aprende pior. A minha leitura, que não testei, é que é **superstição**. Um bicho come e reforça tudo o que estava a sentir e a fazer nessa altura, e quase nada disso teve a ver com a comida. O cérebro que herdou já sabia comer, e a lição estraga-o.
+
+Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava muito. Lá havia uma coisa só para aprender, que mudava depressa demais para a família a saber. Parece-me que a diferença está aí: vale a pena aprender o que os pais não podiam ter ensinado.
+
+A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
+
 ## Com sementes leves, as árvores dividem-se em duas maneiras de viver?
 
 **Não se dividem: vão quase todas para um lado.** Uma árvore de fruto pequeno passou a poder deitar ao vento uma parte dos frutos, já em semente leve e sem polpa. O [critério](experiencias/2026-12-26-leves.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1381 a 1385), 25 anos cada. No controlo nenhuma árvore deita sementes ao vento.
@@ -1507,6 +1540,7 @@ A diferença decisiva está a 6 erros-padrão, com o limite em 2,78, e repete-se
 ```sh
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
 MUNDO=2 node server/src/sample.ts mundo.db 200 # modos de vida num mundo já guardado, sem simular nada: corre-se num contentor com a base de dados dele
