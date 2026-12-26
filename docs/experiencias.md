@@ -909,6 +909,43 @@ O que isto **não** mostra: que os bichos não liguem ao rio. A medida pergunta 
 
 **A terra, sem bichos.** Em quatro ilhas (sementes 5, 12, 841 e 1051) e 200 anos, a área cresceu entre 4% e 6%. A primeira versão, sem ondas, crescia 15% a 20% e alisava a costa toda. A mudança é maior no princípio, porque uma ilha acabada de nascer tem muitas covas que a água nunca encheu: um lago cheio de areia é uma notícia dos primeiros dez anos, e um lago novo é raro.
 
+## Um lugar novo na vida dá uma maneira nova de viver?
+
+Mais mutação tinha dado mais nomes, mas não mais maneiras de viver. Pensei que talvez faltasse o que haja para inventar, e pus erva na ilha: há muita, alimenta pouco, e só compensa a quem é grande. Comparei cinco ilhas com as mesmas ilhas sem erva, em que caem bananas a mais com a energia que os bichos da ilha gémea tiraram da erva. Critério em [2026-12-26-erva.md](experiencias/2026-12-26-erva.md), escrito antes de correr: sementes 1101 a 1105, 25 anos, limite de 2,78 erros-padrão.
+
+**Quantos modos de vida têm pelo menos doze bichos?** Média dos anos 16 a 25:
+
+| Semente | Erva | A mesma energia em fruta | Diferença |
+|---|---|---|---|
+| 1101 | 3,72 | 2,93 | +0,79 |
+| 1102 | 3,42 | 3,69 | −0,27 |
+| 1103 | 3,05 | 4,10 | −1,05 |
+| 1104 | 3,94 | 2,39 | +1,55 |
+| 1105 | 3,24 | 2,56 | +0,68 |
+| Média | 3,47 | 3,13 | +0,34 (0,45) |
+
+**Não sei.** A diferença é de 0,75 erros-padrão. Era o que eu esperava.
+
+**Quase ninguém pastou.** Em quatro das cinco ilhas o prado ficou por comer: estava de pé entre 98% e 100%, e nenhum bicho vivia sobretudo de erva. Só na 1104 houve quem o fizesse, 36% dos habitantes, com o tamanho quase no máximo (0,99 em 1), e o prado desceu a 42%. A pergunta era o que acontece quando se enche um lugar novo, e em quatro ilhas ele ficou vazio.
+
+**Só para descrever**, sem tirar conclusões:
+
+| | Erva | Fruta | Diferença (erro-padrão) |
+|---|---|---|---|
+| Habitantes | 232 | 183 | +48 (36) |
+| Espécies com nome | 8,2 | 6,2 | +2,0 (2,1) |
+| Vivem sobretudo de erva | 7,2% | 0% | +7,2 pontos (7,2) |
+| Tamanho médio, de 0 a 1 | 0,22 | 0,41 | −0,19 (0,11) |
+| Caçadores | 15,1% | 24,2% | −9,1 pontos (14,1) |
+
+A média de quem vive de erva vem toda de uma ilha. E o tamanho médio, que eu esperava maior com erva, saiu menor, sem se distinguir do acaso.
+
+Uma explicação possível, que não testei: quando os corpos pequenos ganham nos primeiros anos, já ninguém está perto do tamanho a que a erva compensa. Em seis ilhas de nove anos que fiz só para ver a página, a erva deu entre 1% e 26% do que se comeu no último ano.
+
+**O que correu mal.** A afinação era para ser uma volta e foram quatro, porque a erva ou não servia para nada ou enchia a ilha de gente. Os números com que fiquei estão entre a terceira e a quarta volta, e não os experimentei antes de validar. Também não corri a ilha de sempre nas sementes da validação, por isso não sei se cumpri o meu limite de 25% a mais ou a menos de habitantes.
+
+O que isto **não** mostra: que um lugar novo não dê maneiras novas de viver. Para isso era preciso que alguém o ocupasse, e só aconteceu numa ilha. E a medida não distingue quem pasta de quem come fruta com o mesmo corpo.
+
 ## Repetir
 
 ```sh
@@ -948,6 +985,9 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/wary.ts ilhas          # junta uma pasta com tudo isto e responde à pergunta
 ./dev.sh server node src/course.ts 1061 25 viva > ilhas/1061-viva.json # semente, anos; «parada» é o controlo, com o relevo sempre igual
 ./dev.sh server node src/course.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/meadow.ts 1101 25 erva > ilhas/1101-erva.json # semente, anos; «sem» é a ilha de sempre
+./dev.sh server node src/meadow.ts 1101 25 fruta ilhas/1101-erva.json > ilhas/1101-fruta.json # o controlo, com a mesma energia em fruta: precisa do ficheiro anterior
+./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes

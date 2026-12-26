@@ -12,8 +12,12 @@ import type { Creature, World } from './world.ts';
  * mais próximo que se vê, ou null. Quem liga a regra em world.ts chama `wake` a seguir. A ordem faz parte do formato guardado: nunca se muda nem se tira nenhum.
  */
 export interface Extra { name: string; on: (w: World) => boolean; feel: (w: World, c: Creature, o: Creature | null) => number; /** se fala do vizinho */ other?: true }
-/** Erva a dois passos daqui, um pouco para um lado. */
-const ahead = (w: World, c: Creature, turn: number): number => w.grass!.lawn[tileAt(c.x + Math.cos(c.a + turn) * 45, c.y + Math.sin(c.a + turn) * 45)]!;
+/** De que lado há mais erva, a dois passos daqui. O seno e o cosseno só se fazem uma vez: isto corre para todos, a toda a hora. */
+const REACH = [Math.cos(0.8) * 45, Math.sin(0.8) * 45] as const;
+const greener = (lawn: Float32Array, c: Creature): number => {
+  const cos = Math.cos(c.a), sin = Math.sin(c.a), [u, v] = REACH;
+  return lawn[tileAt(c.x + cos * u - sin * v, c.y + sin * u + cos * v)]! - lawn[tileAt(c.x + cos * u + sin * v, c.y + sin * u - cos * v)]!;
+};
 const hue = (o: Creature): number => familyOf(o.genome[G.hue]!);
 export const EXTRA: readonly Extra[] = [
   { name: 'sede', on: (w) => w.rivers, feel: (_, c) => 1 - c.water },
@@ -27,5 +31,5 @@ export const EXTRA: readonly Extra[] = [
   { name: 'bicho: cor nova', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? 1 - c.memory.known[hue(o)]! : 0 },
   { name: 'erva: aqui', on: (w) => !!w.grass, feel: (w, c) => w.grass!.lawn[tileAt(c.x, c.y)]! },
   // De que lado há mais, à frente: positivo é o lado para onde vira a saída `virar` quando é positiva.
-  { name: 'erva: lado', on: (w) => !!w.grass, feel: (w, c) => ahead(w, c, 0.8) - ahead(w, c, -0.8) },
+  { name: 'erva: lado', on: (w) => !!w.grass, feel: (w, c) => greener(w.grass!.lawn, c) },
 ];
