@@ -4,7 +4,7 @@ import { api, send } from '../net';
 interface Info { nome: string; quando: string; bichos: number; especies: number }
 const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>(), list = ref<Info[]>([]), now = ref(''), name = ref(''), failed = ref(false);
 /** O que já não se escolhe: sem isto não há vida que evolua, ou não há mundo que lhe resista. As experiências podem desligar uma de cada vez, a página não. */
-const BASE = ['clima', 'tipos', 'sede', 'vento', 'barriga', 'origem', 'copia', 'peso', 'folego'];
+const BASE = ['clima', 'tipos', 'sede', 'vento', 'barriga', 'origem', 'corpo', 'sozinha', 'copia', 'peso', 'folego'];
 /** O que se pode escolher quando uma ilha nasce: o nome que o servidor conhece e o que se lê. */
 const RULES: [string, [string, string][]][] = [
   ['O lugar', [
@@ -24,11 +24,11 @@ const RULES: [string, [string, string][]][] = [
     ['despensa', 'Fruta que se enterra para depois, e que às vezes dá uma árvore'],
   ]],
   ['Os corpos', [
+    ['berco', 'A vida começa no mar, com um só antepassado, e sair dele tem de ser inventado'],
     ['boia', 'A água segura o peso dos grandes, que só o pagam em terra'],
     ['asas', 'Asas, e fruta que fica na copa'],
     ['carapaca', 'Carapaças, e dentes para as furar'],
     ['ataques', 'Três maneiras de morder, e três de resistir'],
-    ['licoes', 'Aprendem com o que lhes acontece'],
     ['cerebro', 'Cérebros que crescem, e cada neurónio gasta'],
     ['encontros', 'Memória das cores de quem os mordeu'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
@@ -52,7 +52,7 @@ const go = (nome: string, regras = {}) => { send({ t: 'ilha', nome, ...regras })
     <p v-if="failed">Não consegui ler a lista.</p>
     <ul><li v-for="i in list" :key="i.nome"><button :disabled="i.nome === now" @click="go(i.nome)"><b>{{ i.nome }}</b><span>{{ i.nome === now ? 'Estás aqui' : `${i.quando}, ${i.bichos} bichos` }}</span></button></li></ul>
     <form @submit.prevent="name.trim() && go(name, Object.fromEntries([...BASE, ...picked].map((r) => [r, true])))"><label for="nova">Criar ou abrir pelo nome</label><p class="quiet">O nome é a semente: o mesmo nome dá sempre o mesmo ponto de partida.</p><div><input id="nova" v-model="name" maxlength="40" autocomplete="off" /><button class="solid">Ir</button></div><p class="new">Se for nova, pode ter:</p>
-      <p>Um mundo novo tem sempre um lado frio e outro quente, plantas que se adaptam, rios, sede e vento. Lá todos começam com o mesmo corpo pequeno, nenhuma cria sai igual, correr cansa e um corpo grande custa mais. O resto escolhe-se:</p>
+      <p>Um mundo novo tem sempre um lado frio e outro quente, plantas que se adaptam, rios, sede e vento. Lá todos começam com o mesmo corpo pequeno, nenhuma cria sai igual, o corpo faz-se do que se come, correr cansa e um corpo grande custa mais. E o que se perder não volta de jangada. O resto escolhe-se:</p>
       <div class="rules"><fieldset v-for="[title, rules] in RULES" :key="title"><legend>{{ title }}</legend><label v-for="[key, text] in rules" :key="key" class="check"><input v-model="picked" type="checkbox" :value="key" :disabled="fixed(key)" /> {{ text }}</label></fieldset></div></form>
     <button class="plain" @click="box!.close()">Fechar</button>
   </dialog>

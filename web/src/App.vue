@@ -7,6 +7,7 @@ import Help from './components/Help.vue';
 import Islands from './components/Islands.vue';
 import Documentary from './components/Documentary.vue';
 import Film from './components/Film.vue';
+import Stories from './components/Stories.vue';
 import Inventions from './components/Inventions.vue';
 import Lives from './components/Lives.vue';
 import Museum from './components/Museum.vue';
@@ -24,10 +25,10 @@ const TABS: [Tab, string][] = [['cronica', 'Crónica'], ['especies', 'Espécies'
 const TOOLS: [Tool, string][] = [['ver', 'Observar'], ['bananas', 'Largar bananas'], ['tree', 'Plantar bananeira'], ['plague', 'Largar uma doença']];
 const WEATHER: Record<string, string> = { seca: 'seca', abundância: 'fartura', rigor: 'frio rigoroso', praga: 'praga' };
 const tab = ref<Tab>('cronica'), tool = ref<Tool>('ver'), canvas = ref<HTMLCanvasElement>(), species = ref(0), speed = computed(() => state.status?.speed ?? 1);
-const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'], ill: ['Doença', 'são', 'doente'], care: ['Cuidado com as crias', 'nenhum', 'muito'], breath: ['Fôlego', 'arranque', 'resistência'], wings: ['Asas', 'nenhumas', 'grandes'], learn: ['Aprende com o que come', 'nada', 'muito'], shell: ['Carapaça', 'nenhuma', 'inteira'], teeth: ['Dentes', 'fracos', 'fortes'], dive: ['Mergulho', 'nenhum', 'fundo'], dig: ['Garras de escavar', 'nenhumas', 'grandes'], attack: ['Como mordem', '', ''], night: ['Olhos', 'de dia', 'de noite'], neck: ['Pescoço', 'nenhum', 'comprido'], mites: ['Carraças', 'nenhumas', 'muitas'], hoard: ['Guarda comida', 'nunca', 'muito'] } as const;
+const TINTS = { natural: ['Cor natural', '', ''], diet: ['Gosto por carne', 'fruta e algas', 'carne'], aqua: ['Jeito para nadar', 'terra', 'mar'], energy: ['Energia', 'com fome', 'saciado'], ill: ['Doença', 'são', 'doente'], care: ['Cuidado com as crias', 'nenhum', 'muito'], breath: ['Fôlego', 'arranque', 'resistência'], wings: ['Asas', 'nenhumas', 'grandes'], learn: ['Aprende com o que come', 'nada', 'muito'], shell: ['Carapaça', 'nenhuma', 'inteira'], teeth: ['Dentes', 'fracos', 'fortes'], dive: ['Mergulho', 'nenhum', 'fundo'], dig: ['Garras de escavar', 'nenhumas', 'grandes'], attack: ['Como mordem', '', ''], night: ['Olhos', 'de dia', 'de noite'], neck: ['Pescoço', 'nenhum', 'comprido'], mites: ['Carraças', 'nenhumas', 'muitas'], legs: ['Patas', 'nenhumas', 'inteiras'], hoard: ['Guarda comida', 'nunca', 'muito'] } as const;
 const tint = ref<keyof typeof TINTS>('natural');
 watch(tint, (t) => { if (map) map.tint = t; });
-const film = ref(false), documentary = ref(false), river = ref(false), lives = ref(false), museum = ref(false), inventions = ref(false), choosing = ref(false), helping = ref(false), old = ref(false), realms = ref(false), sounding = ref(false);
+const film = ref(false), documentary = ref(false), river = ref(false), lives = ref(false), museum = ref(false), inventions = ref(false), stories = ref(false), choosing = ref(false), helping = ref(false), old = ref(false), realms = ref(false), sounding = ref(false);
 watch(old, (o) => { if (map) map.old = o; if (o) realms.value = false; }); watch(realms, (r) => { if (map) map.realms = r; if (r) old.value = false; }); watch([film, documentary], ([f, d]) => { if (f || d) old.value = false; });
 let sound: IslandSound | null = null;
 let map: IslandMap | null = null, ro: ResizeObserver | null = null, resume = 4;
@@ -91,7 +92,7 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
     <main>
       <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
       <div class="brand"><h1>Bananal</h1><p v-if="old">A terra no dia em que a ilha nasceu</p><p v-else-if="realms && !film">A cor que mais se cheira em cada sítio</p><p v-else-if="state.status && !film">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
-      <div v-if="!film" class="tint"><label>Colorir por <select v-model="tint"><template v-for="(t, k) in TINTS" :key="k"><option v-if="(k !== 'care' || state.hello?.care) && (k !== 'breath' || state.hello?.breath) && (k !== 'wings' || state.hello?.wings) && (k !== 'learn' || state.hello?.taste) && (k !== 'attack' || state.hello?.attacks) && (k !== 'night' || state.hello?.nights) && (k !== 'dive' || state.hello?.deep) && (k !== 'neck' || state.hello?.leaves) && (k !== 'dig' || state.hello?.burrows) && (k !== 'mites' || state.hello?.cleaning) && (k !== 'hoard' || state.hello?.larder) && (k !== 'shell' && k !== 'teeth' || state.hello?.armour)" :value="k">{{ t[0] }}</option></template></select></label>
+      <div v-if="!film" class="tint"><label>Colorir por <select v-model="tint"><template v-for="(t, k) in TINTS" :key="k"><option v-if="(k !== 'care' || state.hello?.care) && (k !== 'breath' || state.hello?.breath) && (k !== 'wings' || state.hello?.wings) && (k !== 'learn' || state.hello?.taste) && (k !== 'attack' || state.hello?.attacks) && (k !== 'night' || state.hello?.nights) && (k !== 'dive' || state.hello?.deep) && (k !== 'neck' || state.hello?.leaves) && (k !== 'dig' || state.hello?.burrows) && (k !== 'mites' || state.hello?.cleaning) && (k !== 'legs' || state.hello?.brine) && (k !== 'hoard' || state.hello?.larder) && (k !== 'shell' && k !== 'teeth' || state.hello?.armour)" :value="k">{{ t[0] }}</option></template></select></label>
         <p v-if="tint === 'attack'" class="kinds"><span v-for="a in ATTACKS" :key="a[0]"><i :style="{ background: a[1] }" />{{ a[2] }}</span><span><i :style="{ background: PEACEFUL }" />não caça</span></p>
         <p v-else-if="tint !== 'natural'"><span>{{ TINTS[tint][1] }}</span><i :style="{ background: `linear-gradient(90deg, ${scaleColor(0)}, ${scaleColor(1)})` }" /><span>{{ TINTS[tint][2] }}</span></p></div>
       <p v-if="!state.online" class="toast" role="status">A ligar à ilha…</p><p v-else-if="state.notice" class="toast" role="status">{{ state.notice }}</p>
@@ -101,13 +102,14 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
         <div v-if="state.hello?.marks" class="group"><button :aria-pressed="realms" @click="realms = !realms">Territórios</button></div>
         <div class="group" role="group" aria-label="Ferramenta"><button v-for="t in TOOLS" :key="t[0]" :aria-pressed="tool === t[0]" @click="tool = t[0]">{{ t[1] }}</button></div>
         <div v-if="state.hello?.geography" class="group"><button :aria-pressed="old" @click="old = !old">Mapa antigo</button></div>
-        <div class="group many"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button @click="documentary = !!map">Documentário</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><a href="/gazeta">Gazeta</a><button @click="river = true">Rio</button><button @click="lives = true">Vidas</button><button @click="museum = true">Museu</button><button @click="inventions = true">Invenções</button><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
+        <div class="group many"><button @click="choosing = true">Ilhas</button><button @click="film = true">Filme</button><button @click="documentary = !!map">Documentário</button><button :aria-pressed="sounding" @click="toggleSound">Som</button><a href="/livro">Livro</a><a href="/gazeta">Gazeta</a><button @click="stories = true">Histórias</button><button @click="river = true">Rio</button><button @click="lives = true">Vidas</button><button @click="museum = true">Museu</button><button @click="inventions = true">Invenções</button><button @click="poster">Cartaz</button><button @click="helping = true">Ajuda</button></div>
       </div>
       <Documentary v-if="documentary" :map="map!" @close="documentary = false" />
       <Help v-if="helping" @close="helping = false" />
       <River v-if="river" @close="river = false" @species="(id) => { species = id; tab = 'especies'; }" />
       <Lives v-if="lives" @close="lives = false" @species="(id) => { species = id; tab = 'especies'; }" />
       <Museum v-if="museum" @close="museum = false" />
+      <Stories v-if="stories" @close="stories = false" />
       <Inventions v-if="inventions" @close="inventions = false" @species="(id) => { species = id; tab = 'especies'; }" />
       <Islands v-if="choosing" @close="choosing = false" />
     </main>

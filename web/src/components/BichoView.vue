@@ -19,13 +19,14 @@ import { strays } from '../first';
 import { weighs } from '../whales';
 import { FAMILIES, familyColor, heard } from '../swarms';
 import { learned, TINTS } from '../taste';
+import { walks } from '../ashore';
 import BrainLab from './BrainLab.vue';
 import Family from './Family.vue';
 import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, dig: bicho.value!.burrow?.claws ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, dig: bicho.value!.burrow?.claws ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck, legs: bicho.value!.sea?.legs }; });
 /** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
 const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
@@ -42,7 +43,7 @@ const doing = computed(() => {
   w.push(b.flight?.aloft ? 'voa' : b.burrow?.inside && o[0]! > 0.1 ? 'trepa para sair' : o[0]! > 0.6 ? 'corre' : o[0]! > 0.1 ? 'anda' : 'está parado');
   if (b.breath && spent(b.breath)) w.push('está esfalfado');
   if (b.water?.drinking && b.water.left < 0.99) w.push('bebe');
-  if (b.grass?.eating) w.push('pasta');
+  if (b.grass?.eating) w.push('pasta'); if (b.sea?.eating) w.push('rapa algas');
   if (b.depths?.under) w.push('mergulha'); if (b.leaves?.eating) w.push('come folhas');
   if (b.burrow?.digging) w.push('escava'); if (b.burrow?.inside) w.push('está numa toca'); if (b.larder?.busy) w.push('enterra um fruto');
   if (b.cleaning?.picking && o[2]! <= 0.3) w.push('limpa outro'); if (o[2]! > 0.3) w.push('morde'); if (o[3]! > 0) w.push('quer ter crias'); if (o[4]! > 0.3) w.push('brilha');
@@ -123,9 +124,9 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.water" class="facts">{{ water }}</p>
       <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
+      <p v-if="bicho.sea" class="facts">{{ walks(bicho.sea) }}</p>
       <p v-if="state.hello?.origin" class="facts">{{ strays(bicho.genes, state.hello.origin) }}</p>
       <p v-if="bicho.buoy && !state.lost && weighs(bicho.buoy)" class="facts">{{ weighs(bicho.buoy) }}</p>
-      <p v-if="bicho.lessons && !state.lost" class="facts">{{ bicho.lessons.gene < 0.02 ? 'Nasceu sem jeito para aprender: faz o que o cérebro lhe manda, e o que lhe acontece não o muda.' : bicho.lessons.learned < 0.02 ? 'Tem jeito para aprender, mas ainda aprendeu pouco.' : bicho.lessons.learned < 0.1 ? 'Já mudou um pouco com o que lhe aconteceu.' : 'Já mudou muito com o que lhe aconteceu. As crias não herdam nada disso.' }}</p>
       <p v-if="bicho.nose && !state.lost && Math.max(bicho.nose.fruit, bicho.nose.meat) > 0.15" class="facts">O vento traz-lhe cheiro a {{ bicho.nose.fruit <= 0.15 ? 'carne' : bicho.nose.meat <= 0.15 ? 'fruta madura' : 'fruta madura e a carne' }}.</p>
       <p v-if="bicho.seeds && !state.lost" class="facts">Leva {{ bicho.seeds === 1 ? 'uma semente' : `${['', '', 'duas', 'três', 'quatro'][bicho.seeds]} sementes` }} na barriga. {{ bicho.seeds === 1 ? 'Vai' : 'Vão' }} cair onde calhar.</p>
       <p v-if="bicho.depths" class="facts">{{ plunges(bicho.depths) }}</p>

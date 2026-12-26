@@ -1483,6 +1483,112 @@ Vi também uma coisa que não procurava, e que é um defeito da regra. **O vento
 
 O resto é só descrição: 216 habitantes com vento e 206 com o nariz trocado (diferença 10, erro-padrão 14), 59 e 66 árvores (−7, erro-padrão 8), 3,5 e 3,4 modos de vida (+0,1, erro-padrão 0,6).
 
+## Aprender com o que acontece compensa?
+
+**Não, da maneira que experimentei. Quem aprende muito quase desaparece.** O cérebro com que um bicho nasce não muda. Por cima dele pus ligações novas, que ficam mais fortes quando ele come e mais fracas quando se magoa: uma versão muito simples do que se julga que a dopamina faz. Um gene, que começa a zero, diz quanto se muda de cada vez. As regras, o [critério](experiencias/2026-12-26-licoes.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1371 a 1375), 25 anos cada. No controlo, metade das vezes o prémio valia por dor.
+
+| Anos 16 a 25 | Prémio certo | Baralhado | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Gene médio** (a pergunta) | 0,008 | 0,007 | **+0,00081 (0,00028)** |
+| Viram contra o vento ao cheirar fruta | 50,3% | 50,4% | −0,1 pontos (0,4) |
+| Habitantes | 168 | 142 | +27 (18) |
+
+Pelo critério isto é um «sim», a 2,91 erros-padrão com o limite em 2,78. **Não o aceito.** Nos dois braços o gene ficou colado ao zero, onde só chegam as mutações acabadas de aparecer. A pergunta estava mal feita: perguntei se havia mais gene de um lado do que do outro, e não se havia algum.
+
+Por isso, já depois de ver os números e sem critério escrito, pus aprendizes e não aprendizes a competir na mesma ilha. Metade dos bichos, tirados à sorte, recebe o gene, que deixa de mudar. Meio ano depois conta-se que parte da ilha tem o gene, em cinco cópias de duas ilhas. Se não fizesse diferença, seria metade:
+
+| O que se aprende | Gene | Parte que fica |
+|---|---|---|
+| Nada: só se paga o gene | 0,5 | **47%** |
+| Tudo, a regra que validei | 0,05 | 5% |
+| | 0,3 | 2% |
+| Tudo, a descontar o que o bicho faz sempre | 0,05 | 24% |
+| | 0,3 | 2% |
+| Só o que dizem os cheiros do vento, e só para virar | 0,05 | 44% |
+| | 0,3 | 8% |
+| | 1 | 2% |
+| O mesmo, com um limite dez vezes mais baixo | 0,5 | 41% |
+| Tudo, com esse limite | 0,5 | 9% |
+
+O custo do gene não explica nada: quem o paga sem aprender fica quase com metade. O mal vem do que se aprende, e quanto mais se aprende pior. A minha leitura, que não testei, é que é **superstição**. Um bicho come e reforça tudo o que estava a sentir e a fazer nessa altura, e quase nada disso teve a ver com a comida. O cérebro que herdou já sabia comer, e a lição estraga-o.
+
+Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava muito. Lá havia uma coisa só para aprender, que mudava depressa demais para a família a saber. Parece-me que a diferença está aí: vale a pena aprender o que os pais não podiam ter ensinado.
+
+A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
+
+## Se um corpo não deixar carne vinda do nada, caça-se mais?
+
+**Não sei.** Um corpo deixava sempre a mesma carne, tivesse o bicho comido muito ou nada, e uma cria que morria à fome no primeiro dia valia mais morta do que a mãe gastou a fazê-la. Com a regra nova, a carne faz-se do que se come. O [critério](experiencias/2026-12-26-corpo.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1421 a 1425), 25 anos cada, com as regras de um mundo novo.
+
+| Anos 16 a 25 | Corpos feitos | Corpos dados | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Mortes por predação** (a pergunta) | 10% | 23% | **−13 pontos (11)** |
+| Do que se apanha do chão, parte que é carne | 8% | 20% | −12 pontos (2) |
+| Bichos que vivem sobretudo de carne | 0% | 6% | −6 pontos (4) |
+| Habitantes | 151 | 130 | +20 (13) |
+| Modos de vida | 2,4 | 2,4 | 0,0 (0,4) |
+
+A diferença na caça é de 1,18 erros-padrão, longe do limite de 2,78, e vem quase toda de duas ilhas em que se caçava muito sem a regra. O resto da tabela é só descrição. Em nenhuma das cinco ilhas com a regra ficou, em média, quem viva sobretudo de carne; sem ela houve em três das cinco mais de 1%. Pode ser que parte da vida de caçador se fizesse à custa da carne que vinha do nada. Era preciso outra experiência para o dizer.
+
+A regra fica em todas as ilhas que se criam na página, porque corrige uma conta errada, e não por este resultado.
+
+## Com sementes leves, as árvores dividem-se em duas maneiras de viver?
+
+**Não se dividem: vão quase todas para um lado.** Uma árvore de fruto pequeno passou a poder deitar ao vento uma parte dos frutos, já em semente leve e sem polpa. O [critério](experiencias/2026-12-26-leves.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1381 a 1385), 25 anos cada. No controlo nenhuma árvore deita sementes ao vento.
+
+| Anos 16 a 25 | Com sementes leves | Sem | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Árvores com polpa no meio** (a pergunta) | 9,5% | 26,3% | **−16,8 pontos (2,8)** |
+| Fruto pequeno | 83,8% | 33,6% | +50,2 pontos (7,5) |
+| Fruto grande | 6,7% | 40,1% | −33,4 pontos (6,4) |
+| Árvores novas de sementes comidas, em dez anos | 74 | 203 | −128 (23) |
+| Árvores novas pelo vento, em dez anos | 268 | 0 | |
+| Árvores | 183 | 116 | +68 (13) |
+| Habitantes | 139 | 138 | +1 (28) |
+| Modos de vida | 2,6 | 2,5 | +0,1 (0,4) |
+
+A diferença decisiva está a 6 erros-padrão, com o limite em 2,78, e repete-se nas cinco ilhas. Mas o critério pedia pelo menos 20% de árvores de cada lado para se falar em duas maneiras de viver, e de fruto grande restam 6,7%.
+
+É o efeito mais forte que vi neste projeto, e o primeiro em que as plantas mudam por causa de um caminho novo, e não só do clima. A força dele depende de números que escolhi: que parte dos frutos vira semente leve, e quantas pegam. Com sementes que pegassem menos, talvez os dois caminhos coubessem na mesma ilha. Não experimentei. Também não experimentei ilhas sem bichos, por isso não sei quanto disto se deve a eles.
+
+## Se a vida começar no mar, é a seleção que a põe em terra, ou o acaso?
+
+**É a seleção, com folga.** Na Terra toda a vida descende de um só antepassado, e ele vivia na água. Com esta regra a terra do Bananal nasce vazia. Há um antepassado no mar baixo, sessenta cópias dele a rapar algas, e um gene de patas que começa a zero em todos. Sem patas anda-se em terra a um quinto do passo e gasta-se mais 60%. As regras, o [critério](experiencias/2026-12-26-berco.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1351 a 1355), 25 anos cada, com clima, peso, cópia imperfeita e bananeiras com clima e época. O controlo é a mesma ilha com as patas dormentes: o gene muda e vê-se, mas todos andam em terra como se não o tivessem.
+
+A medida é a média do gene das patas em todos os vivos (de 0 a 1), nos anos 16 a 25:
+
+| Semente | Patas | Dormentes | Diferença |
+|---|---|---|---|
+| 1351 | 0,80 | 0,19 | +0,61 |
+| 1352 | 0,93 | 0,28 | +0,64 |
+| 1353 | 0,61 | 0,12 | +0,49 |
+| 1354 | 0,76 | 0,15 | +0,61 |
+| 1355 | 0,90 | 0,18 | +0,72 |
+| Média (erro-padrão) | 0,80 | 0,18 | **+0,61 (0,04)** |
+
+São 16,7 erros-padrão, e o limite é 2,78. Era o que eu previa, e não é uma grande surpresa: fui eu que fiz as patas úteis em terra e pus lá a fruta. O que não escrevi em lado nenhum foi que alguém tivesse de sair do mar. O acaso sozinho também sobe o gene, porque ele não pode descer de zero, e por isso é que se compara com as ilhas dormentes.
+
+O resto é só descrição, sem veredicto, nas mesmas ilhas e nos mesmos anos:
+
+| | Patas | Dormentes | Diferença (erro-padrão) |
+|---|---|---|---|
+| Gene das patas em quem está em terra | 0,90 | 0,19 | +0,71 (0,03) |
+| Gene das patas em quem está na água | 0,69 | 0,18 | +0,50 (0,07) |
+| Parte dos bichos que está em terra | 53% | 63% | −10 pontos (1,5) |
+| Jeito para nadar (gene, de 0 a 1) | 0,75 | 0,56 | +0,18 (0,02) |
+| Habitantes | 309 | 486 | −177 (36) |
+| Espécies com nome | 12,0 | 17,8 | −5,8 (1,5) |
+| Espécies que vivem em terra | 2,3 | 5,3 | −3,0 (0,6) |
+| Modos de vida | 5,1 | 5,6 | −0,6 (0,3) |
+
+- **Primeiro sai-se do mar, e só depois se inventam as patas.** A primeira espécie a viver em terra apareceu entre os anos 1 e 4,8, nos dois braços, com o gene das patas ainda perto de zero. Vai de rastos até à fruta da praia. A primeira a viver sobretudo das árvores veio entre os anos 1,9 e 8,3.
+- **As ilhas com patas têm menos gente**, menos espécies e uma parte menor dos bichos em terra. Não esperava nada disto e não sei porque é. Não medi quem morre de quê, e qualquer explicação seria inventada agora.
+- **Voltar ao mar é raro.** Aconteceu numa das cinco ilhas, a 1353, com três espécies, a primeira no ano 11,8. Só conto quem descende de gente de terra com patas e já as perdeu em metade. Nas ilhas dormentes quase ninguém chega a ter patas que se percam, por isso o zero de lá não quer dizer nada.
+- **A vida nem sempre pega à primeira.** Foi preciso entre um e oito antepassados, e numa das ilhas só pegou no ano 4. Até lá a ilha está quase deserta.
+- **As duas ilhas de cada par não são iguais em tudo.** Partem da mesma semente, mas em três dos cinco pares pegaram antepassados diferentes. É mais uma fonte de acaso, e está contada no erro-padrão.
+
+**O que correu mal.** Ao escrever os testes, já depois de afinar, vi que algumas casas da borda, dadas como mar baixo, estavam em seco e tinham algas. Corrigi antes de validar e disse-o no critério, mas a afinação foi feita com esse erro.
+
 ## A evolução quer guardar comida?
 
 **Não sei, e nada aponta para o sim.** Agora pode enterrar-se fruta. Quem tem o gene e já comeu bem enterra a fruta madura em que toca, lembra-se de onde está a mais próxima das suas, e os outros só dão com ela por acaso. O [critério](experiencias/2026-12-26-despensa.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1401 a 1405), 25 anos cada. No controlo tudo é igual e custa o mesmo, mas quem enterra esquece-se logo: não sente onde está o que é seu, nem o encontra melhor do que os outros.
@@ -1506,6 +1612,9 @@ O resto é só descrição:
 
 ```sh
 MUNDO=2 node server/src/places.ts 1211 25 muitos > ilhas/1211-muitos.json # num contentor; semente, anos; «poucos» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/fluff.ts 1381 25 leves > ilhas/1381-leves.json # num contentor; semente, anos; «pesadas» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/pupils.ts 1371 25 certo > ilhas/1371-certo.json # num contentor; semente, anos; «baralhado» é o outro braço, e uma pasta em vez da semente junta tudo
+node server/src/carrion.ts 1421 25 feitos > ilhas/1421-feitos.json # num contentor; semente, anos; «dados» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/hoarders.ts 1401 25 lembra > ilhas/1401-lembra.json # num contentor; semente, anos; «esquece» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/nose.ts 1331 25 vento > ilhas/1331-vento.json # num contentor; semente, anos; «trocado» é o outro braço, e uma pasta em vez da semente junta tudo
 node server/src/lineage.ts mundo.db # de quantos bichos descendem as espécies vivas de um mundo já guardado; também num contentor
@@ -1565,6 +1674,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/apart.ts 1231 25 cheiro > ilhas/1231-cheiro.json # semente, anos; «trocado» é o controlo, em que cada um cheira outro sítio, e «sem» a ilha de sempre
 ./dev.sh server node src/leviathans.ts 1271 25 boia > ilhas/1271-boia.json # semente, anos; «sem» é o controlo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/firsts.ts 1311 25 iguais > ilhas/1311-iguais.json # semente, anos; «sorte» é o corpo ao acaso, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/landfall.ts 1351 25 patas > ilhas/1351-patas.json # semente, anos; «dormentes» é o controlo, em que as patas se veem mas não fazem nada, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
