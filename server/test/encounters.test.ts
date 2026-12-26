@@ -50,7 +50,10 @@ test('é notícia quando duas espécies passam a evitar-se, e quando deixam', ()
   for (const type of ['evitam-se', 'já não se evitam']) assert.match(narrate({ tick: 0, type, data: { id: 1, a: 'Musa rubra', b: 'Musa lenta' } })!.text, /Musa rubra.*Musa lenta/);
 });
 for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: World) => { w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.minds = w.mindsMutate = true; w.deceive(); w.hive(); w.irrigate(); w.pasture(); w.band(); w.deepen(); w.burrow(); w.mark(); w.infest(); w.swallow(); w.gale(); w.teach(); w.spring(); w.hoard(); w.level(); w.thrift(); }]] as const) test(`a regra guarda-se, e guardar ou observar a meio não muda o futuro: ${name}`, () => {
-  const other = name !== 'sozinha', first = new World(11, true, other ? 2 : false, other); more(first); first.acquaint(); const a = run(first, 3 * SEASON + DAY), b = World.load(JSON.parse(print(a))); assert.equal(b.extras, other ? 2 ** EXTRA.length - 1 : MASK); assert.equal(print(b), print(a));
+  const other = name !== 'sozinha', first = new World(11, true, other ? 2 : false, other); more(first); first.acquaint(); const a = run(first, 3 * SEASON + DAY);
+  // Com a vida a começar no mar pode não haver, neste dia, um vivo que já tenha sido mordido: põe-se a lembrança a um, que é o que se quer ver guardado.
+  if (other) a.creatures[0]!.memory.views[0] = -0.4;
+  const b = World.load(JSON.parse(print(a))); assert.equal(b.extras, other ? 2 ** EXTRA.length - 1 : MASK); assert.equal(print(b), print(a));
   assert.ok(a.creatures.some((c) => c.memory.views.some((v) => v < 0))); assert.ok(other || a.encounters!.size > 0); const told: string[][] = [[], []];
   for (let i = 0; i < SEASON + DAY; i++) { a.step(); b.step(); [a, b].forEach((w, k) => { for (const e of w.events) told[k]!.push(JSON.stringify(e)); w.events.length = 0; }); if (i % 50 === 0) { for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); encodeFrame(b); encodeGlances(b); } }
   assert.equal(print(b), print(a)); assert.deepEqual(told[1], told[0]);
