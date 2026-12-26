@@ -1886,6 +1886,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/faro.ts 1521 25 verdade > ilhas/1521-verdade.json # semente, anos; «acaso» é o controlo, em que os sentidos da fruta dizem o lado à sorte, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/bluff.ts 1711 25 vista > ilhas/1711-vista.json # semente, anos; «invisivel» é o controlo, em que a juba custa o mesmo e ninguém a vê, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
@@ -1918,3 +1919,9 @@ Quase toda a diferença vem de uma ilha em que, sem marés, a vida só pegou ao 
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-sono.md) estão à parte. Em cinco ilhas por braço (sementes 1681 a 1685), 25 anos cada, 80% dos sonos foram escolhidos por quem sentia o seu próprio cansaço, contra 95% por quem sentia o de outro. A diferença vai ao contrário do que se esperaria, mas são só 1,64 erros-padrão, e metade vem de uma ilha.
 
 O que mudou de certeza foi o tempo parados. Antes estavam quietos 2% a 7% do tempo. Com esta regra dormem perto de um quarto, porque o corpo os obriga, e não porque tenham aprendido a descansar.
+
+## Mostrar-se maior faz os outros afastarem-se?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-mostrar.md) estão à parte. Em cinco ilhas por braço (sementes 1711 a 1715), 25 anos cada, compararam-se jubas que se veem com jubas que custam o mesmo e ninguém vê. Perante quem estava eriçado, os outros recuaram mais 0,0095 da sua velocidade máxima quando a juba se via, com um erro-padrão de 0,0087.
+
+Nos dois braços os primeiros nasceram já com meia juba, para haver o que ver. Se a juba aparece sozinha, a começar do zero, ficou por medir.
