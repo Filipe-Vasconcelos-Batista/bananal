@@ -1,5 +1,6 @@
 import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
+import { drawMound } from './larder';
 import { drawHole, drawPeek, peepers } from './burrows';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, scaleColor } from './draw';
@@ -41,7 +42,7 @@ export class IslandMap {
   followId = 0;
   highlight = 0;
   /** Colorir por uma característica em vez da cor natural. */
-  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' = 'natural';
+  tint: 'natural' | 'diet' | 'aqua' | 'energy' | 'ill' | 'care' | 'breath' | 'wings' | 'learn' | 'shell' | 'teeth' | 'dive' | 'dig' | 'attack' | 'night' | 'neck' | 'mites' | 'hoard' = 'natural';
   /** Imagem do filme a mostrar em vez do presente. */
   film: Frame | null = null;
   /** Mostra só a terra, como era no dia em que a ilha nasceu. */
@@ -284,6 +285,7 @@ export class IslandMap {
     if (hello.deep && !this.film) {
       const t = this.still ? 0 : now / 1000; for (const s of live.shoals) { const p = this.schools.place(live.shoals, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); }
     }
+    if (hello.larder && !this.film && this.zoom > 1.4) for (const m of live.mounds) if (seen(m.x, m.y)) { g.save(); g.translate(m.x, m.y); drawMound(g, m, m.by === this.followId); g.restore(); }
     if (hello.burrows && !this.film) for (const h of live.holes) { if (!seen(h.x, h.y)) continue; g.save(); g.translate(h.x, h.y); drawHole(g, h, this.zoom); g.restore(); }
     // Comida. A que está na copa desenha-se no fim, por cima das folhas.
     const high: number[] = [];

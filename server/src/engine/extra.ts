@@ -54,4 +54,7 @@ export const EXTRA: readonly Extra[] = [
   { name: 'no vento: carne, lado', on: (w) => !!w.air, feel: (w) => w.waftage[3] },
   { name: 'no vento: caçadores', on: (w) => !!w.air?.hunt, feel: (w) => w.waftage[4] },
   { name: 'no vento: caçadores, lado', on: (w) => !!w.air?.hunt, feel: (w) => w.waftage[5] },
+  // O mais próximo dos frutos que enterrou, por muito longe que esteja: lembra-se, não o vê.
+  { name: 'despensa: perto', on: (w) => !!w.larder, feel: (w) => w.cache[0] },
+  { name: 'despensa: lado', on: (w) => !!w.larder, feel: (w) => w.cache[1] },
 ];

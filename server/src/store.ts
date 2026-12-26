@@ -17,6 +17,7 @@ export interface StatRow extends Sides { tick: number; pop: number; species: num
   /** Percentagem da terra que cheira sobretudo a uma só cor; vazia onde não se cheira nada. */ territorios?: number | null;
   /** Quantos vivem na ilha que o vulcão fez, e quantos deles lá nasceram; vazias onde não há vulcão. */ novos?: number | null; nativos?: number | null;
   /** Em cada cem partes do que se limpou no último ano completo, as que foram entre cores diferentes, e em cada cem do que se comeu, as que vieram das carraças; vazias onde não as há. */ entreCores?: number | null; limpeza?: number | null;
+  /** Frutos enterrados no último ano completo, e em cada cem dos desenterrados os que o foram por quem não os enterrou; vazios onde não se guarda comida. */ guardados?: number | null; roubados?: number | null;
   /** Modos de vida com gente que chegue (ver ways.ts). */ modos?: number | null;
   /** Lugares do mapa das vidas com gente que chegue, no princípio do ano; vazia até ao primeiro ano que se contou. */ lugares?: number | null;
   /** Percentagem da energia do último ano completo que veio da erva, e do prado que está de pé; vazias onde não a há. */ pasto?: number | null; erva?: number | null;
@@ -25,7 +26,7 @@ export interface StatRow extends Sides { tick: number; pop: number; species: num
 
 export const STAT_EVERY = DAY / 2;
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */

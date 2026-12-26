@@ -89,9 +89,9 @@ export function encodeFilm(w: World): Buffer {
 export const GRAIN = 20 / SIZE;
 
 /** Bytes que cada bicho ocupa num fotograma. */
-export const BODY = 37;
-/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar e as carraças. */
-export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1;
+export const BODY = 38;
+/** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar, as carraças e o gene de guardar. */
+export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, HOARD_AT = MITES_AT + 1;
 /** Fotograma binário: cabeçalho de 12 bytes, `BODY` bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -112,6 +112,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + NECK_AT] = w.leaves ? byte(g[G.neck]! * 255) : 0;
     b[o + DIG_AT] = w.burrows ? byte(g[G.dig]! * 127) | (c.den ? 128 : 0) : 0;
     b[o + MITES_AT] = w.cleaning ? byte(c.mites * 127) | (c.picking >= 0 && w.tick - c.picking < 10 ? 128 : 0) : 0;
+    b[o + HOARD_AT] = w.larder ? byte(g[G.hoard]! * 255) : 0;
     o += BODY;
   }
   for (let i = 0; i < w.nf; i++) {
@@ -137,6 +138,10 @@ export const encodeShoals = (w: World): number[] => (w.depths?.shoals ?? []).fla
 export const HOLE = 4;
 /** As tocas: número, x, y, e quantos lá estão. Lido em web/src/burrows.ts. */
 export const encodeHoles = (w: World): number[] => (w.burrows?.holes ?? []).flatMap((h) => [h.id, h.x, h.y, h.n]);
+/** Números por fruto enterrado em `encodeMounds`. */
+export const MOUND = 3;
+/** Os frutos enterrados: x, y, e quem os enterrou. Lido em web/src/larder.ts. */
+export const encodeMounds = (w: World): number[] => (w.larder?.all ?? []).flatMap((b) => [Math.round(b.x), Math.round(b.y), b.by]);
 /** O cheiro: seis letras por pedaço de terra, uma por cor, de `0` (nada) a 63 passos acima, ou seis espaços onde só há água. Lido em web/src/marks.ts. */
 export function encodeMarks(w: World): string {
   if (!w.marks) return ''; const dry = w.dryLand(), { scent } = w.marks; let out = ''; for (let k = 0; k < scent.length; k++) out += dry[Math.floor(k / FAMILIES)] ? String.fromCharCode(48 + Math.round(felt(scent[k]!) * 63)) : ' '; return out;
