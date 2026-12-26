@@ -14,7 +14,7 @@ import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
 import { Realms } from './marks';
 import { live, state, type Critter, type Frame, type Hello } from './net';
-import { Bubbles, drawShoal } from './shoals';
+import { Bubbles, drawCatch, drawShoal } from './shoals';
 import { spentOnMap } from './stamina';
 import { drawSting, drawSwarm, Hives } from './swarms';
 import { BUNCH } from './taste';
@@ -311,6 +311,7 @@ export class IslandMap {
       drawCritter(g, { ...c, size: 0 }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
       if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
+      if (hello.seabirds && !this.film && z > 0.8 && c.aloft && live.fishing.has(c.id)) drawCatch(g, c.r, this.still ? 0.25 : (now / 600 + c.id * 0.37) % 1);
       if (hello.cleaning && !this.film && this.zoom > 1.4) drawTicks(g, c.mites ?? 0, c.r, c.id);
       if (hello.cleaning && !this.film && z > 0.8 && c.picking) drawShine(g, c.r, this.still ? 0.5 : (now / 700 + c.id * 0.37) % 1);
       if (FESTIVE && c.named) {

@@ -134,6 +134,8 @@ export function encodeSwarms(w: World): number[] {
 export const SHOAL = 5;
 /** Os cardumes: número, x, y, e quanto há à superfície e em baixo, em centésimos. Lido em web/src/shoals.ts. */
 export const encodeShoals = (w: World): number[] => (w.depths?.shoals ?? []).flatMap((s) => [s.id, Math.round(s.x), Math.round(s.y), Math.round(s.top / TOP * 100), Math.round(s.low / LOW * 100)]);
+/** Quem apanhou alguma coisa no mar a voar há menos de um terço de segundo, para se ver no mapa. Vai com os cardumes. */
+export const encodeFishing = (w: World): number[] => w.seabirds ? w.creatures.filter((c) => c.swooped >= 0 && w.tick - c.swooped < 10).map((c) => c.id) : [];
 /** Números por toca em `encodeHoles`. */
 export const HOLE = 4;
 /** As tocas: número, x, y, e quantos lá estão. Lido em web/src/burrows.ts. */
