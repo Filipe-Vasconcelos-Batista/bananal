@@ -114,3 +114,7 @@ test('no mar gasta menos água quem está feito para ele', () => {
   const spent = (aqua: number, salt: number) => { const w = new World(3, false); w.spontaneous = false; w.irrigate(); w.spawn(randomGenome(new Rng(2)), 600, 600, null, 100); const c = w.creatures[0]!; w.now!.bank.fill(0); c.water = 0.5; w['drink'](c, 0, false, salt * aqua); return 0.5 - c.water; };
   assert.ok(spent(1, 0) > 0); assert.equal(spent(1, 1), 0); assert.ok(Math.abs(spent(0.5, 1) - spent(0.5, 0) / 2) < 1e-9);
 });
+test('a lista de sentidos lê-se como se escreveu, também quando são mais do que cabia na soma de antes', () => {
+  const plain = randomGenome(new Rng(5), true); for (const m of [1, 5, 2 ** 22, 2 ** 23 - 1, 2 ** 23, 2 ** 23 + 1, 2 ** 24 - 1, 2 ** 24, 2 ** 26 + 12345, 2 ** 29 - 1]) { const g = fit(plain, m); assert.equal(extrasOf(g), m); assert.equal(neuronsOf(g), neuronsOf(plain)); same(fit(g, 0), plain); }
+  assert.equal(fit(plain, 5).at(-1), 2 ** 23 + 5);
+});

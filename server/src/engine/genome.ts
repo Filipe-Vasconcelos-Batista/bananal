@@ -56,7 +56,15 @@ export const HEAD = NG + NO, UNIT = 2 + NI + NO, OUT = 2 + NI;
 const LAST = 2 ** 24 - 1;
 const MARK = 2 ** 23, bits = (m: number): number => { let n = 0; for (; m; m &= m - 1) n++; return n; };
 /** Que sentidos a mais tem este genoma, um bit por cada um de `EXTRA`, e quantos são. */
-export const extrasOf = (g: Genome): number => { const v = g[g.length - 1]!; return v >= MARK ? v - MARK : 0; };
+export const extrasOf = (g: Genome): number => {
+  const v = g[g.length - 1]!; if (v >= MARK) return v - MARK; if (!(v <= -2 * MARK)) return 0;
+  const up = Math.floor(Math.log2(-v)); return (up - 23) * MARK + (-v / 2 ** up - 1) * MARK;
+};
+/**
+ * O número que diz que sentidos são estes. Até 23 sentidos é a soma de sempre. Daí para cima a soma já não cabia sem erro num número destes, e
+ * escreve-se de outra maneira, negativa: os primeiros 23 na mantissa e os outros no expoente.
+ */
+const marked = (extras: number): number => extras < MARK ? MARK + extras : -(1 + extras % MARK / MARK) * 2 ** (23 + Math.floor(extras / MARK));
 export const moreOf = (g: Genome): number => bits(extrasOf(g));
 export const grows = (g: Genome): boolean => { const x = moreOf(g); return g.length !== GENOME_LEN + (x && x * NH + 1); };
 /** Quantos números ocupa cada neurónio de um cérebro que cresce. */
@@ -72,7 +80,7 @@ export function fit(g: Genome, extras: number, rng?: Rng): Genome {
   const big = grows(g), n = neuronsOf(g), x = bits(had), y = bits(extras), U = UNIT + x, V = UNIT + y, v = new Float32Array((big ? HEAD + n * V : GENOME_LEN + n * y) + (y ? 1 : 0));
   v.set(g.subarray(0, big ? HEAD : GENOME_LEN)); if (big) for (let h = 0; h < n; h++) v.set(g.subarray(HEAD + h * U, HEAD + h * U + UNIT), HEAD + h * V);
   for (let h = 0; h < n; h++) for (let k = 0, j = 0; extras >> k; k++) if (extras >> k & 1) v[extraAt(big, y, h, j++)] = had >> k & 1 ? g[extraAt(big, x, h, bits(had & (1 << k) - 1))]! : rng ? rng.gauss() * 0.8 : 0;
-  if (y) v[v.length - 1] = MARK + extras;
+  if (y) v[v.length - 1] = marked(extras);
   return v;
 }
 /** Dá a `to`, que tem os mesmos neurónios noutro formato, os sentidos a mais de `from`. */
@@ -162,7 +170,7 @@ function crossMinds(a: Genome, b: Genome, rng: Rng): Genome {
     if (theirs.get(root) === s < 0 && kept.length < SLOTS) kept.push(g.subarray(o, o + U));
   }
   if (!kept.length) return a;
-  const g = new Float32Array(HEAD + kept.length * U + (extras ? 1 : 0)); g.set(a.subarray(0, HEAD)); kept.forEach((k, h) => g.set(k, HEAD + h * U)); if (extras) g[g.length - 1] = MARK + extras;
+  const g = new Float32Array(HEAD + kept.length * U + (extras ? 1 : 0)); g.set(a.subarray(0, HEAD)); kept.forEach((k, h) => g.set(k, HEAD + h * U)); if (extras) g[g.length - 1] = marked(extras);
   return g;
 }
 /** De longe a longe, um neurónio a mais ou a menos. `mint` dá um número por estrear. Só numa experiência a cópia não divide a força com o original. */

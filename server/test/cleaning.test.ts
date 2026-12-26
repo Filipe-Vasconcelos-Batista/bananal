@@ -20,7 +20,7 @@ function field(numb = false): { w: World; put: (size: number, mouth?: number, dx
 
 test('sem a regra não há nada dela, e ligá-la não gasta a sorte da ilha', () => {
   const w = run(new World(12), 2000); assert.doesNotMatch(print(w), /"cleaning"|"mites"|"gleaned"/); assert.equal(w.inspect(w.creatures[0]!.id)!.cleaning, null); assert.equal(encodeFrame(w)[12 + MITES_AT], 0); assert.deepEqual(cleaningStats(null), { entreCores: null, limpeza: null });
-  const a = new World(12), b = new World(12); b.infest(); assert.deepEqual(a.rng.s, b.rng.s); assert.deepEqual(a.save().food, b.save().food); assert.equal(b.extras, 3 * 2 ** (EXTRA.length - 2));
+  const a = new World(12), b = new World(12); b.infest(); assert.deepEqual(a.rng.s, b.rng.s); assert.deepEqual(a.save().food, b.save().food); assert.equal(b.extras, 3 * 2 ** EXTRA.findIndex((e) => e.name === 'carraças: minhas'));
 });
 test('as carraças juntam-se aos poucos, mais a quem tem companhia, e quem as leva paga por elas', () => {
   const alone = field(), c = alone.put(0.5); run(alone.w, DAY); assert.ok(c.mites > 0.1 && c.mites < 0.7, `${c.mites}`);
@@ -40,7 +40,7 @@ test('a energia das carraças saiu toda dos corpos', () => {
   const left = w.creatures.reduce((s, c) => s + c.mites * BLOOD * skin(c.r), 0); assert.ok(eaten > 0, 'ninguém limpou'); assert.ok(eaten + left < paid, `${eaten} + ${left} e ${paid}`); near(w.cleaning!.last![1], eaten, 1e-6); assert.ok(w.cleaning!.last![0] <= w.cleaning!.last![1] && w.cleaning!.last![1] <= w.cleaning!.last![2]);
 });
 for (const [name, tide] of [['com todas as outras e o mar a mexer', true], ['com todas as outras e a terra a mudar', false]] as const) test(`guardar ou observar a meio não muda o futuro: ${name}`, () => {
-  const w = new World(11, true, 2, tide); w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.slips = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true; w.float(); w.deceive(); w.hive(); if (tide) w.irrigate(); else w.kindle(SEASON + 300); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); w.infest();
+  const w = new World(11, true, 2, tide); w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.rain = RAIN; w.weight = w.slips = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true; w.float(); w.deceive(); w.hive(); if (tide) w.irrigate(); else w.kindle(SEASON + 300); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); w.infest(); w.swallow(); w.gale(); w.level();
   assert.equal(w.extras, 2 ** EXTRA.length - 1); const a = run(w, SEASON - 507), b = World.load(JSON.parse(print(a))); assert.equal(print(b), print(a)); assert.ok(a.creatures.some((c) => c.mites > 0));
   for (let i = 0; i < SEASON; i++) { a.step(); b.step(); assert.deepEqual(b.events, a.events); a.events.length = b.events.length = 0; if (i % 50 === 0) { encodeFrame(b); for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); } }
   assert.equal(print(b), print(a));
