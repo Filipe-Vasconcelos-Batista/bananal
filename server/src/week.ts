@@ -10,10 +10,10 @@ import { World } from './engine/world.ts';
 
 /** Liga as regras todas, pela ordem em que `openIsland` as liga. O que muda aqui muda lá. */
 export function week(w: World, eras = ERAS): World {
-  w.rain = RAIN; w.weight = w.slips = true; w.swallow(); w.gale(); w.climate = { force: 0.6, years: 0, told: false, eras };
+  w.rain = RAIN; w.weight = w.slips = true; w.swallow(); w.gale(); w.climate = { force: 0.6, years: 0, told: false, eras }; w.tropics();
   w.breath = w.breathMutates = true; w.wings = w.wingsMutate = true; w.armour = w.armourMutates = true; w.attacks = w.attacksMutate = true; w.minds = w.mindsMutate = true;
   w.hive(); w.irrigate(); w.salty = true; w.acquaint(); w.mould(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.crowd(); w.burrow(); w.mark(); w.infest(); w.level(); w.thrift();
-  w.delay(['estomago', 'calor', 'qualidade']); w.scented(); w.blend(); w.tuck(); w.swash(); w.rise(); w.tropics(); w.alone = true; w.spring(true); w.skim(); w.hoard(); w.well(); w.strip(); w.parasites = true; return w;
+  w.delay(['estomago', 'calor', 'qualidade']); w.scented(); w.blend(); w.tuck(); w.swash(); w.rise(); w.alone = true; w.spring(true); w.skim(); w.hoard(); w.well(); w.strip(); w.parasites = true; return w;
 }
 if (process.argv[1]?.endsWith('week.ts')) {
   const [seed = '1701', years = '10', luck = '0'] = process.argv.slice(2), w = week(new World(+seed, true, 2)); if (+luck) w.rng.next();
