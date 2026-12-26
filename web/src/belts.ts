@@ -48,7 +48,8 @@ export function zones([, , , , cold, hot]: Point): string {
   const parts = ([[cold, 'no frio'], [Math.max(0, 100 - cold - hot), 'no ameno'], [hot, 'no quente']] as const).filter(([n]) => n >= 5).sort((a, b) => b[0] - a[0]);
   return parts[0]![0] >= 95 ? `Vivem quase todos ${parts[0]![1]}.` : `Em cada 100, ${parts.map(([n, s]) => `${n} vivem ${s}`).join(', ').replace(/, ([^,]*)$/, ' e $1')}.`;
 }
-/** Quanto andaram desde o último auge, eles e as mães. Só onde há eras é que há auges. */
-export function walked([, , , , , , n]: Point, eras: number | null): string {
-  if (!eras) return ''; return Math.abs(n) < 2 ? 'Desde o último auge do clima, andando, quase não saíram do sítio.' : `Desde o último auge do clima andaram ${Math.abs(n)} pontos ${n > 0 ? 'para as pontas' : 'para o equador'}, de mães para crias.`;
+/** Quanto andaram desde o último auge, eles e as mães, ou desde o princípio se ainda não houve nenhum. Só onde há eras é que há auges. */
+export function walked([, , , , , , n]: Point, eras: number | null, tick: number): string {
+  if (!eras) return ''; const since = tick < eras / 4 * YEAR ? 'Desde o princípio' : 'Desde o último auge do clima';
+  return Math.abs(n) < 2 ? `${since} quase não saíram do sítio a andar.` : `${since} andaram ${Math.abs(n)}% desse caminho ${n > 0 ? 'para as pontas' : 'para o equador'}, de mães para crias.`;
 }

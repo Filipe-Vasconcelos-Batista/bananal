@@ -25,5 +25,5 @@ test('uma espécie nova sai de onde estava a mãe, e o dedo apanha a mais próxi
 });
 test('as frases somam cem, e só falam de auges onde há eras', () => {
   assert.equal(zones([0, 20, 0, 0, 20, 30, 0]), 'Em cada 100, 50 vivem no ameno, 30 vivem no quente e 20 vivem no frio.'); assert.equal(zones([0, 20, 0, 0, 0, 98, 0]), 'Vivem quase todos no quente.');
-  assert.equal(walked([0, 1, 0, 0, 0, 0, 9], null), ''); assert.match(walked([0, 1, 0, 0, 0, 0, 9], 60), /9 pontos para as pontas/); assert.match(walked([0, 1, 0, 0, 0, 0, -4], 60), /4 pontos para o equador/); assert.match(walked([0, 1, 0, 0, 0, 0, 1], 60), /quase não saíram/);
+  assert.equal(walked([0, 1, 0, 0, 0, 0, 9], null, 0), ''); assert.match(walked([0, 1, 0, 0, 0, 0, 9], 60, 15 * YEAR), /último auge.*9% desse caminho para as pontas/); assert.match(walked([0, 1, 0, 0, 0, 0, -4], 60, 14 * YEAR), /princípio andaram 4% desse caminho para o equador/); assert.match(walked([0, 1, 0, 0, 0, 0, 1], 60, 0), /quase não saíram/);
 });

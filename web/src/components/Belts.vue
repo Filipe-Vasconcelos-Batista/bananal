@@ -21,7 +21,7 @@ onUnmounted(() => { clearInterval(timer); ro?.disconnect(); });
 const setRange = (v: number) => { range.value = v; void load(); };
 const ranges = computed(() => { const d = data.value, age = d?.since != null ? (d.now - d.since) / YEAR : 0; return [0, ...[200, 50].filter((v) => v < age * 0.7)]; });
 const enough = computed(() => (data.value?.ticks.length ?? 0) >= 3 && !!data.value!.lines.length), small = computed(() => size.value.w < 640);
-const pad = computed(() => small.value ? { l: 20, t: 6, r: 6, b: 176 } : { l: 26, t: 8, r: 190, b: 28 });
+const pad = computed(() => small.value ? { l: 20, t: 6, r: 6, b: 202 } : { l: 26, t: 8, r: 190, b: 28 });
 const inner = computed(() => ({ w: Math.max(10, size.value.w - pad.value.l - pad.value.r), h: Math.max(10, size.value.h - pad.value.t - pad.value.b) }));
 const f = computed(() => enough.value && size.value.w ? frame(data.value!, inner.value.w, inner.value.h) : null);
 const by = computed(() => new Map(data.value?.lines.map((l) => [l.id, l])));
@@ -84,7 +84,7 @@ const from = (l: Line) => by.value.get(l.parent)?.name;
         </g>
       </svg>
       <div v-if="enough && (seen || small)" class="tip" :style="place" role="status">
-        <template v-if="seen"><p><i :style="{ background: bodyColor(seen.l.hue, 48) }" /><b>{{ seen.l.name }}</b></p><p>{{ seen.date }}</p><p class="told">{{ seen.n }} {{ zones(seen.p) }}</p><p class="told">{{ walked(seen.p, data!.eras) }}</p>
+        <template v-if="seen"><p><i :style="{ background: bodyColor(seen.l.hue, 48) }" /><b>{{ seen.l.name }}</b></p><p>{{ seen.date }}</p><p class="told">{{ seen.n }} {{ zones(seen.p) }}</p><p class="told">{{ walked(seen.p, data!.eras, data!.ticks[seen.p[0]]!) }}</p>
           <button v-if="small" class="solid" @click="open(seen.l.id)">Abrir a ficha</button></template>
         <p v-else class="told">Toca numa linha para saberes quem é. Uma linha que acompanha a mancha não prova que alguém tenha viajado: também se muda de sítio a morrer mais de um lado e a nascer mais do outro.</p>
       </div>
