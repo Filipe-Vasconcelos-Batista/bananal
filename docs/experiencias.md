@@ -1807,6 +1807,31 @@ O resto é só descrição:
 
 **O que isto não mostra.** São ilhas sozinhas e pequenas, com o clima a dar a volta em 20 anos. Num mundo de várias ilhas, ou com uma volta mais lenta, pode ser diferente, e não experimentei.
 
+## São os caçadores que mantêm o mundo pequeno?
+
+**Sim.** No mundo do vulcão, entre os anos 134 e 146, a caça chegou a dois terços das mortes e os bichos caíram para metade. Para saber se os caçadores conseguem fazer uma coisa destas, pegou-se numa cópia do mundo no ano 202 e repetiram-se 8 anos com cinco sortes diferentes. Em cada uma há dois casos: tudo igual, ou as dentadas não ferem ninguém. O [critério](experiencias/2026-12-26-cacadores.md) ficou escrito antes de correr.
+
+Habitantes, em média, nos anos 3 a 8 de cada volta:
+
+| Sorte | Com dentadas | Sem ferir | Diferença | Mortes por caça, com dentadas |
+|---|---|---|---|---|
+| 1 | 956 | 1046 | 90 | 17% |
+| 2 | 816 | 926 | 110 | 17% |
+| 3 | 871 | 1130 | 260 | 35% |
+| 4 | 888 | 1013 | 125 | 30% |
+| 5 | 782 | 964 | 182 | 15% |
+| **Média (erro-padrão)** | 862 | 1016 | **+153 (31)** | 23% |
+
+São 4,99 erros-padrão, e o limite era 2,78. Sem dentadas o mundo leva mais 18% de bichos.
+
+O resto é só descrição:
+
+- **A fome fica com quase todos os que os dentes deixam escapar.** Com dentadas morriam 2340 por ano de caça. Sem elas, morreram mais 1940 de fome e mais 260 de sede.
+- **Há menos árvores sem caçadores**, 494 em vez de 579 em média, e assim foi nas cinco voltas. Pode ser por haver mais bocas, e não foi experimentado.
+- **Tirar os caçadores não empobreceu o mundo**: contaram-se 33 espécies em vez de 29.
+
+**O que isto não mostra.** São cinco sortes do mesmo mundo, e não cinco mundos. A caça desceu sozinha na maior parte das voltas com dentadas, de umas 43 em cada cem mortes para perto de 10 em três delas, por isso mediu-se o que faz uma caça média, e não a do ano 146, quando chegou a 65. Os caçadores conseguem encolher um mundo. Que tenham sido só eles a parti-lo a meio no ano 135 continua por saber: nessa altura também houve secas.
+
 ## Repetir
 
 ```sh
