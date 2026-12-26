@@ -1,6 +1,6 @@
 /**
  * As histórias do historiador. A crónica conta tudo o que acontece; aqui só está o que alguém achou bonito, escolhido à mão depois de ver muitos mundos.
- * Tudo é verdade: os nomes, os anos e os números vêm dos mundos, e cada história diz no fim o que não se sabe. Não se escrevem histórias novas sozinhas.
+ * Tudo é verdade: os nomes, os anos e os números vêm dos mundos, e cada história diz o que eu esperava, se o tinha dito antes de ver, e no fim o que não se sabe. Não se escrevem histórias novas sozinhas.
  */
 export type Point = [year: number, value: number, name: string];
 export interface Lines { kind: 'linhas'; title: string; low: string; high: string; top: number; series: { name: string; colour: string; points: Point[]; /** onde fica o nome em relação ao fim da linha */ above: boolean }[] }
@@ -8,7 +8,7 @@ export interface Lines { kind: 'linhas'; title: string; low: string; high: strin
 export interface Tries { kind: 'tentativas'; title: string; rows: [what: string, times: number, living: number][] }
 export interface Moments { kind: 'momentos'; title: string; list: [year: number, what: string][] }
 export interface Pair { kind: 'par'; title: string; sides: [value: string, what: string][] }
-export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair)[]; unknown: string }
+export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair)[]; /** só o que ficou dito antes de se saber */ expected?: string; unknown: string }
 
 const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
@@ -18,8 +18,8 @@ export const STORIES: Story[] = [
     body: [
       'Nesta ilha todos começaram iguais: pequenos, lentos e sem saber nadar. Durante vinte anos foram uns noventa bichos, a morrer de fome e de sede.',
       'No ano 22 apareceu uma família de nadadores, os Carivagus audax. O mar estava cheio de comida e não tinha ninguém. Dez anos depois eram quase três vezes mais bichos na ilha, e nove em cada dez nadavam bem.',
-      'Foi então que a terra ficou vazia. A fruta caía e não havia quem a comesse. Um ramo da família voltou, e como quem nada muito bem anda pior em terra, foi perdendo o jeito de cria em cria. O outro ramo ficou no mar, encolheu quase até ao mínimo e virou-se para a carne.',
-      'Os que hoje andam em terra e os que hoje caçam no mar são primos. A avó de todos nadava.',
+      'Foi então que a terra ficou vazia. A fruta caía e não havia quem a comesse. Um ramo da família voltou, e como quem nada muito bem anda pior em terra, foi perdendo o jeito de cria em cria. O outro ramo ficou no mar, encolheu quase até ao mínimo e aprendeu a mergulhar atrás dos cardumes.',
+      'Os que hoje andam em terra e os que hoje mergulham no mar são primos. A avó de todos nadava.',
     ],
     figures: [
       { kind: 'linhas', title: 'Quanto nadava cada espécie, de mãe para filha', low: 'não nada', high: 'nada o melhor possível', top: 1, series: [
@@ -31,6 +31,7 @@ export const STORIES: Story[] = [
         { name: 'Nadam bem', colour: BLUE, above: false, points: crowd.map(([y, , swim]): Point => [y, swim, '']) },
       ] },
     ],
+    expected: 'Quando vi o mar cheio de bocas de carnívoro e quase ninguém para caçar, disse que iam passar fome. Foram antes aumentando. Contei então o que comiam durante um ano: cardumes, algas e mortos. De tudo o que comeram, pouco mais de um por cento veio de presas mortas por alguém. Nunca tinham sido caçadores.',
     unknown: 'É uma ilha só, e o acaso também desenha histórias bonitas. Que a terra vazia os tenha chamado é a minha leitura: vejo que uma coisa veio depois da outra, e não provei que foi por causa dela.',
   },
   {
@@ -41,6 +42,7 @@ export const STORIES: Story[] = [
       'Durante quase vinte anos o vulcão esteve calado. Quando voltou a acordar, já lá vivia gente.',
     ],
     figures: [{ kind: 'momentos', title: 'A vida de Lume até agora', list: [[9, 'Nasce a ilha. Rosalina chega a nado no mesmo dia. A lava mata um bicho.'], [10, 'Nasce Jacinto, filho de Clementina, que veio de fora.'], [12, 'O mar traz um fruto, e dele nasce a primeira árvore.'], [29, 'O vulcão acorda outra vez, ao fim de 19,7 anos. A lava mata 18 bichos.']] }],
+    expected: 'Que alguém chegasse a nado antes de haver uma árvore, e assim foi. Também contava com que uma em cada cinco destas ilhas ficasse povoada, ou nenhuma.',
     unknown: 'Nas ilhas de ensaio, só uma em cada cinco destas ilhas novas chegou a ter gente que lá ficasse. Os outros passaram, comeram e foram-se embora.',
   },
   {
@@ -61,16 +63,18 @@ export const STORIES: Story[] = [
       'Em vinte e cinco anos, meia dúzia de gerações de árvores, a floresta quase toda mudou de lado. Aconteceu nas cinco ilhas em que se podia, e em nenhuma das outras.',
     ],
     figures: [{ kind: 'par', title: 'Árvores de fruto pequeno, nos últimos dez anos', sides: [['84%', 'onde as sementes podiam ir ao vento'], ['34%', 'onde não podiam']] }],
+    expected: 'Mais árvores de fruto pequeno, mas não tantas: em meia dúzia de gerações, achava que nem se ia notar o vazio entre os dois caminhos. Notou-se logo.',
     unknown: 'Se é bom para a ilha. Há mais árvores do que dantes e o mesmo número de bichos. E fui eu que escolhi quantas sementes leves pegam: com menos, talvez os dois caminhos vivessem lado a lado.',
   },
   {
     key: 'nariz', title: 'O nariz que ninguém usou', lead: 'Demos-lhes o vento e o cheiro da fruta. Não fizeram caso.', where: 'Dez ilhas, 25 anos cada',
     body: [
       'Uma borboleta da noite encontra outra a centenas de metros com um truque simples: cheira, vira-se contra o vento e voa. Dei aos bichos o cheiro e o lado de onde ele vinha. O truque, tinham de o descobrir.',
-      'Para saber se o descobriam, fiz ilhas iguais em que o nariz lhes mentia sobre o lado do vento. Apostei que os outros se iam sair melhor.',
+      'Para saber se o descobriam, fiz ilhas iguais em que o nariz lhes mentia sobre o lado do vento.',
       'Ao fim de 25 anos, viravam para o lado certo tantas vezes como quem era enganado. Metade. É o que dá uma moeda ao ar.',
     ],
     figures: [{ kind: 'par', title: 'Viraram para o lado de onde vinha o cheiro da fruta', sides: [['50,6%', 'com o nariz a dizer a verdade'], ['50,6%', 'com o nariz a mentir']] }],
+    expected: 'Que o descobrissem, mas pouco: um a três pontos melhor do que os enganados. Não foi nem um.',
     unknown: 'Porquê. O meu palpite é que há quase sempre comida à vista, e quem tem olhos não precisa de nariz.',
   },
 ];

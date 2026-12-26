@@ -39,7 +39,7 @@ for (const [name, big] of kinds) test(`sentidos a mais, num cérebro ${name}: en
   // Escrever e ler, e recusar o que não se conhece.
   assert.deepEqual(decodeGenome(encodeGenome(a)), a); assert.deepEqual(foreignGenome(encodeGenome(a)), a);
   const spoil = (f: (v: Genome) => void) => { const v = a.slice(); f(v); return encodeGenome(v); }, last = a.length - 1;
-  for (const bad of [spoil((v) => { v[last]! += ALL + 1; }), spoil((v) => { v[last]! -= 1; }), spoil((v) => { v[last] = NaN; }), spoil((v) => { v[last - 1] = 5; })]) assert.equal(foreignGenome(bad), null);
+  for (const bad of [spoil((v) => { v[last]! += ALL + 1; }), spoil((v) => { v[last] = less.at(-1)!; }), spoil((v) => { v[last] = NaN; }), spoil((v) => { v[last - 1] = 5; })]) assert.equal(foreignGenome(bad), null);
   // Cruzar: cada neurónio traz os seus sentidos, de um pai só.
   const at = (g: Genome, h: number) => big ? HEAD + h * (UNIT + EXTRA.length) + UNIT : GENOME_LEN + h * EXTRA.length, first = (h: number) => big ? HEAD + h * (UNIT + EXTRA.length) + 2 : NG + h * NI; let mine = 0;
   for (let k = 0; k < 200; k++) { const c = crossover(a, b, rng); assert.equal(c.length, a.length); assert.equal(extrasOf(c), ALL); for (let h = 0; h < n; h++) { const o = big ? c[first(h) - 2]! - 1 : h, from = c[first(h)] === a[first(o)] ? a : b; if (from === a) mine++; assert.deepEqual(c.slice(at(c, h), at(c, h) + EXTRA.length), from.slice(at(from, o), at(from, o) + EXTRA.length)); } }
