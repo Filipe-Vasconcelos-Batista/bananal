@@ -118,3 +118,8 @@ test('a lista de sentidos lê-se como se escreveu, também quando são mais do q
   const plain = randomGenome(new Rng(5), true); for (const m of [1, 5, 2 ** 22, 2 ** 23 - 1, 2 ** 23, 2 ** 23 + 1, 2 ** 24 - 1, 2 ** 24, 2 ** 26 + 12345, 2 ** 29 - 1]) { const g = fit(plain, m); assert.equal(extrasOf(g), m); assert.equal(neuronsOf(g), neuronsOf(plain)); same(fit(g, 0), plain); }
   assert.equal(fit(plain, 5).at(-1), 2 ** 23 + 5);
 });
+test('onde se bebe do mar, quem está feito para ele enche a reserva, quem nada a meio não bebe nada, e isso guarda-se com a ilha', () => {
+  const at = (aqua: number, salty: boolean) => { const w = wet(new World(3)); w.spontaneous = false; w.salty = salty; const i = w.terrain.shallow.find((t) => !w.now!.bank[t] && w.terrain.elevation[t]! < SEA - 0.02)!, g = new Float32Array(GENOME_LEN); g[G.size] = 0.5; g[G.aqua] = aqua; const c = w.spawn(g, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, null, 1000); c.water = 0.1; run(w, 200); return { w, water: c.water }; };
+  assert.ok(at(1, false).water <= 0.1); assert.equal(at(1, true).water, 1); assert.ok(Math.abs(at(0.75, true).water - 0.5) < 0.01); assert.ok(at(0.5, true).water < 0.1); assert.equal(at(0.5, true).water, at(0.5, false).water);
+  const { w } = at(1, true); assert.equal(World.load(JSON.parse(JSON.stringify(w.save()))).salty, true); assert.ok(!('salty' in at(1, false).w.save()));
+});

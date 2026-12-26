@@ -11,6 +11,12 @@ export const LOSS = 1 / (2 * DAY);
 export const SUMMER = 0.5, HOT = 0.5, RUN = 1;
 /** Parte de uma reserva normal que se bebe por instante: vazia, enche em cinco segundos. */
 export const DRINK = 1 / 150;
+/**
+ * Quanto a água do mar enche uma reserva, a quem lá está: nada até metade do gene de nadar, e toda a quem nada na perfeição. É só nas ilhas em
+ * que o sal se deita fora. Sem isto uma família que nunca saísse do mar morria de sede: gastava pouco, mas não enchia, e cada cria nascia com
+ * a falta que a mãe já tinha.
+ */
+export const brackish = (swim: number): number => Math.max(0, 2 * swim - 1);
 /** Saúde que se perde por instante sem água nenhuma. */
 export const PARCH = 1 / 600;
 /** O gene `cantil`, no máximo: quantas reservas leva a mais, e o que soma ao gasto do corpo parado. */
