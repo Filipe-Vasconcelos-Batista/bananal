@@ -3,7 +3,7 @@ import { drawCrest } from './guise';
 import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
 import { drawMound } from './larder';
-import { drawHole, drawPeek, peepers } from './burrows';
+import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, heatColor, scaleColor } from './draw';
 import { Effects } from './effects';
@@ -354,9 +354,10 @@ export class IslandMap {
     };
     if (hello.deep) for (const c of cur.critters.values()) if (c.under) critter(c);
     for (const c of cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c);
-    // De quem está numa toca só se vê o focinho.
+    // De quem está numa toca só se vê o focinho. Quem atacou de lá há pouco vê-se inteiro, onde está, com a terra a saltar.
     if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
-      if (!seen(x, y)) continue; g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
+      if (!seen(x, y)) continue; if (hello.ambush && live.lunging.has(c.id)) { if (!this.film && z > 0.6) { g.save(); g.translate(x, y); g.globalAlpha = 1; drawBurst(g, at(c).a, this.still ? 0.4 : (now / 450 + c.id * 0.37) % 1); g.restore(); } critter(c); continue; }
+      g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
       const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
     }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
