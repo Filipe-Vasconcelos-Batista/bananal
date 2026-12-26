@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { DAY, SEASON, TILE, TW, W, YEAR } from '../src/engine/config.ts';
-import { decodeGenome, encodeGenome, G, GENOME_LEN, NG, NH, NI, OUTPUTS, randomGenome } from '../src/engine/genome.ts';
+import { decodeGenome, encodeGenome, extrasOf, fit, G, GENOME_LEN, NG, NH, NI, OUTPUTS, randomGenome } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { CLOSE, DEN, holds, hourly, HUG, huddled, settles, shaded, strain, sun, WATER } from '../src/engine/warmth.ts';
 import { World, type Creature } from '../src/engine/world.ts';
@@ -73,4 +73,18 @@ test('a crónica diz quem morreu de frio e de calor', () => {
   assert.match([1, 2, 3].map((a) => year(a, 9, 0)).join(' '), /foi o frio, com 9/);
   const died = (causa: string) => narrate({ tick: 9, type: 'morte', data: { id: 1, nome: 'Ana', especie: 'x', causa, idade: 900, filhos: 0 } })!.text; assert.match(died('frio'), /Foi o frio/); assert.match(died('calor'), /Foi o calor/);
   const told = (calor: number) => narrate({ tick: 0, type: 'princípio', data: { calor } })!.text; assert.match(told(1), /morrer-se de frio/); assert.doesNotMatch(told(0), /temperatura/);
+});
+
+test('com todas as regras juntas, a ilha guarda-se a meio e segue igual', () => {
+  const w = new World(17, true, 2); w.climate = { force: 0.6, years: 0, told: false, eras: 20 }; w.weight = w.slips = w.breath = w.breathMutates = w.wings = w.wingsMutate = w.armour = w.armourMutates = w.attacks = w.attacksMutate = w.minds = w.mindsMutate = true;
+  w.hive(); w.irrigate(); w.acquaint(); w.choose(); w.pasture(); w.band(); w.darken(); w.deepen(); w.leaf(); w.burrow(); w.mark(); w.infest(); w.swallow(); w.gale(); w.teach(); w.level(); w.thrift(); w.hoard(); w.rear(); w.skim(); w.nourish(); w.satiate(); w.warm();
+  for (let t = 0; t < 1500; t++) { w.step(); w.events.length = 0; }
+  const again = World.load(JSON.parse(JSON.stringify(w.save()))); for (let t = 0; t < 1500; t++) { w.step(); again.step(); w.events.length = again.events.length = 0; }
+  assert.deepEqual(JSON.parse(JSON.stringify(again.save())), JSON.parse(JSON.stringify(w.save())));
+});
+
+test('um genoma diz sem erro que sentidos a mais tem, sejam quais forem dos 31', () => {
+  const g = randomGenome(new Rng(3)), all = 2 ** 31 - 1; let e = 1;
+  const tries = [1, 2 ** 22, 2 ** 23 - 1, 2 ** 23, 2 ** 24 - 1, 2 ** 29 - 1, 2 ** 30 - 1, 2 ** 30, all, all - 1, ...Array.from({ length: 31 }, (_, k) => 2 ** k), ...Array.from({ length: 256 }, (_, up) => up * 2 ** 23 + 1), ...Array.from({ length: 3000 }, () => e = (e * 1103515245 + 12345) % 2 ** 31)];
+  for (const x of tries) if (x) assert.equal(extrasOf(fit(g, x)), x);
 });

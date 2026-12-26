@@ -92,7 +92,7 @@ export const GRAIN = 20 / SIZE;
 /** Bytes que cada bicho ocupa num fotograma. */
 export const BODY = 40;
 /** Onde começam, dentro deles, os genes dos ataques, e onde estão os dos olhos de noite, do mergulho, do pescoço, o de escavar, as carraças, as patas, e que parte do comprimento de adulto já tem e o gene de guardar. */
-export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, LEGS_AT = MITES_AT + 1, STAGE_AT = LEGS_AT + 1, HOARD_AT = STAGE_AT + 1;
+export const KIT_AT = 27, NIGHT_AT = KIT_AT + KIT.length, DIVE_AT = NIGHT_AT + 1, NECK_AT = DIVE_AT + 1, DIG_AT = NECK_AT + 1, MITES_AT = DIG_AT + 1, GUT_AT = 19, LEGS_AT = MITES_AT + 1, STAGE_AT = LEGS_AT + 1, HOARD_AT = STAGE_AT + 1;
 /** Fotograma binário: cabeçalho de 12 bytes, `BODY` bytes por bicho e 6 por alimento. Os dois bits de baixo do tipo dizem o que é, e 0 é uma banana vermelha, das ilhas em que a fruta engana. Com flora, os seis de cima dizem o tamanho de cada banana (1 a 63). Com asas, a maturação de uma fruta presa na copa vai de 201 a 255 e diz a altura. O mesmo formato é lido em web/src/net.ts. */
 export function encodeFrame(w: World): Buffer {
   const n = w.creatures.length, b = Buffer.allocUnsafe(12 + n * BODY + w.nf * 6), byte = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
@@ -104,7 +104,8 @@ export function encodeFrame(w: World): Buffer {
     b[o + 8] = byte((a - Math.floor(a)) * 255); b[o + 9] = byte(c.r * 10); b[o + 10] = byte(g[G.hue]! * 255); b[o + 11] = byte(g[G.pattern]! * 255);
     b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
     b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
-    b.writeUInt32LE(c.species, o + 16); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255); b[o + 23] = byte(g[G.learn]! * 255);
+    // Uma espécie nunca chega a ter um número de quatro bytes: o de cima leva o gene da barriga.
+    b.writeUInt32LE(c.species, o + 16); if (w.stomach) b[o + GUT_AT] = byte(g[G.gut]! * 255); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255); b[o + 23] = byte(g[G.learn]! * 255);
     b[o + 24] = w.wings ? byte(g[G.wings]! * 127) | (w.aloft(c) ? 128 : 0) : 0;
     b[o + 25] = w.armour ? byte(g[G.shell]! * 255) : 0; b[o + 26] = w.armour ? byte(g[G.teeth]! * 255) : 0;
     KIT.forEach((k, i) => { b[o + KIT_AT + i] = w.attacks ? byte(g[k]! * 255) : 0; });

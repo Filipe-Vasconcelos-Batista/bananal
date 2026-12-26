@@ -1684,6 +1684,31 @@ O resto é só descrição:
 - As mortes por predação foram 15% e 7% (+8 pontos, erro-padrão 4), e os modos de vida 2,3 e 2,9 (−0,5, erro-padrão 0,4).
 - Os corpos ficaram maiores nas cinco ilhas: gene do tamanho 0,33 e 0,24 (+0,10, erro-padrão 0,02). Não era a pergunta, e entre dezanove medidas alguma havia de se destacar. Não sei porquê.
 
+## Com uma barriga por encher, quem come plantas e quem come carne afastam-se mais?
+
+**Não sei.** Com a regra, o que se come tem de caber na barriga e só vira energia aos poucos: a carne ocupa pouco e alimenta muito, a verdura é o contrário. O [critério](experiencias/2026-12-26-barriga.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1471 a 1475), 25 anos cada. No controlo há a mesma barriga, o mesmo gene e o mesmo custo, mas toda a comida ocupa, demora e rende o mesmo.
+
+A medida é o desvio-padrão do gene da dieta entre os vivos, nos anos 16 a 25. Quanto maior, mais diferentes são as bocas:
+
+| | Barriga | Toda a comida igual | Diferença (erro-padrão) |
+|---|---|---|---|
+| **Desvio-padrão da dieta** (a pergunta) | 0,065 | 0,073 | **−0,008 (0,006)** |
+
+Semente a semente foi 0,062, 0,054, 0,066, 0,066 e 0,079 contra 0,069, 0,070, 0,092, 0,067 e 0,068: desceu em quatro ilhas e subiu numa. São 1,26 erros-padrão, e o critério pedia 2,78. A vida pegou nas dez ilhas, numa delas à justa: 80,2 habitantes, e o limite era 80.
+
+**O controlo ficou bem acertado.** Aproveitava 0,97, ocupava 1,02 e demorava 260, tirados de ilhas com 13 a 16 anos. Nos anos que contam, a média do que se comeu com a regra foi 0,97, 0,99 e 269.
+
+O resto é só descrição:
+
+- **Não há dois lados para afastar.** Com a regra nunca se viu ninguém com dieta acima de 0,6. Por isso não pude comparar quanto tempo passam a comer uns e outros. Quem come plantas passou a comer 8% do tempo com a regra e 7% no controlo.
+- **A barriga raramente trava alguém.** Andou em média a 21% e a 19%. O que parece faltar é comida para encontrar, e não lugar para ela.
+- **Comeu-se menos verdura:** 16% da energia em vez de 24% (−8 pontos, erro-padrão 4). A fruta foi 70% e 65%, a carne, o peixe e os insetos 14% e 11%.
+- O gene da barriga foi de 0,07 a 0,64 com a regra e de 0,07 a 0,34 no controlo, com médias de 0,24 e 0,16 (+0,08, erro-padrão 0,11). A dieta média foi 0,18 e 0,22 (−0,04, erro-padrão 0,04).
+- Houve 121 e 117 habitantes (+5, erro-padrão 15), e 22% e 15% das mortes foram por predação (+7 pontos, erro-padrão 9).
+- **Há menos modos de vida nas cinco ilhas:** 1,5 e 2,1 (−0,6, erro-padrão 0,2). Não era a pergunta, e entre tantas medidas alguma havia de se destacar. Não sei porquê.
+
+O computador reiniciou depois de validar e perderam-se os ficheiros. As dez ilhas voltaram a correr com as mesmas sementes e o mesmo motor, e deram os mesmos números.
+
 ## Com frio, os bichos juntam-se?
 
 **Não sei.** Com a regra do frio e do calor, quem está fora do ameno perde saúde e pode morrer, e no frio cada vizinho a menos de 36 unidades aquece um pouco. O [critério](experiencias/2026-12-26-calor.md) e a previsão, que era «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1491 a 1495), 25 anos cada. No controlo é tudo igual, mas os vizinhos não aquecem ninguém.
@@ -1777,6 +1802,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/landfall.ts 1351 25 patas > ilhas/1351-patas.json # semente, anos; «dormentes» é o controlo, em que as patas se veem mas não fazem nada, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/apart.ts ilhas          # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/nourishment.ts 1451 25 qualidade > ilhas/1451-qualidade.json # semente, anos; «igual» é o controlo, em que toda a comida enche o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/bellies.ts 1471 25 barriga > ilhas/1471-barriga.json # semente, anos; «igual» é o controlo, em que toda a comida enche e demora o mesmo, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/huddle.ts 1491 25 calor > ilhas/1491-calor.json # semente, anos; «sozinhos» é o controlo, em que os vizinhos não aquecem ninguém, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/spared.ts 1291 25 limpa > ilhas/1291-limpa.json # semente, anos; «torna» é o controlo, em que ser limpo não serve de nada, e «sem» a ilha de sempre
 ./dev.sh server node src/spared.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta

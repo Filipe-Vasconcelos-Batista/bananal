@@ -7,6 +7,7 @@ import { burrows } from '../burrows';
 import { infested } from '../cleaning';
 import { keeps } from '../larder';
 import { builds } from '../quality';
+import { carries } from '../stomach';
 import { feels } from '../warmth';
 import { bicho, follow, send, state } from '../net';
 import { sees } from '../eyes';
@@ -99,6 +100,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <div><dt>Vida gasta</dt><dd><i :style="{ width: pct(Math.min(1, bicho.age / bicho.life)) }" /></dd></div>
       </dl>
       <p class="facts">{{ age }}. {{ bicho.kids }} {{ bicho.kids === 1 ? 'cria' : 'crias' }}, {{ bicho.eaten }} {{ bicho.eaten === 1 ? 'refeição' : 'refeições' }}, {{ bicho.kills }} {{ bicho.kills === 1 ? 'presa' : 'presas' }}{{ helped(bicho.kills, bicho.company?.shared) }}.</p>
+      <p v-if="bicho.belly && !state.lost" class="facts">{{ carries(bicho.belly) }}</p>
       <p v-if="bicho.stuff && !state.lost" class="facts">{{ builds(bicho.stuff) }}</p>
       <p v-if="bicho.warmth && !state.lost" class="facts">{{ feels(bicho.warmth) }}</p>
       <p v-if="bicho.childhood" class="facts">{{ grows(bicho.childhood) }}</p>

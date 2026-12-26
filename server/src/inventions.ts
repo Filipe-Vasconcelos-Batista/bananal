@@ -99,11 +99,15 @@ export interface Inventions { now: number; named: number; /** espécies cuja mã
 const read = new WeakMap<Store, { genes: Map<number, Genome>; last: number }>(), ready = new WeakMap<Store, { at: number; v: Inventions }>();
 /** Durante quantos milissegundos serve a mesma resposta. */
 const FRESH = 10_000;
-export function inventions(store: Store, w: World): Inventions {
-  const old = ready.get(store); if (old && Date.now() - old.at < FRESH) return old.v;
+/** Os genes do corpo do primeiro bicho de cada espécie com nome. */
+export function bodies(store: Store): ReadonlyMap<number, Genome> {
   let r = read.get(store); if (!r) read.set(store, r = { genes: new Map(), last: 0 });
   for (const s of store.founders(r.last)) { if (!r.genes.has(s.id)) r.genes.set(s.id, decodeGenome(s.genome).slice(0, NG)); r.last = Math.max(r.last, s.recognised); }
-  const rows = store.lineages(), by = new Map(rows.map((s) => [s.id, s])), { genes } = r, sums = new Map<number, { n: number; g: Float64Array }>();
+  return r.genes;
+}
+export function inventions(store: Store, w: World): Inventions {
+  const old = ready.get(store); if (old && Date.now() - old.at < FRESH) return old.v;
+  const rows = store.lineages(), by = new Map(rows.map((s) => [s.id, s])), genes = bodies(store), sums = new Map<number, { n: number; g: Float64Array }>();
   for (const c of w.creatures) if (by.has(c.species)) { let o = sums.get(c.species); if (!o) sums.set(c.species, o = { n: 0, g: new Float64Array(NG) }); o.n++; for (let i = 0; i < NG; i++) o.g[i]! += c.genome[i]!; }
   const now = new Map([...sums].map(([id, { n, g }]) => [id, g.map((v) => v / n)]));
   const alive = (id: number): Face => ({ id, name: by.get(id)!.name, look: w.portrait(id) });

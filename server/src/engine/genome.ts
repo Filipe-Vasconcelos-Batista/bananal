@@ -4,11 +4,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'pelo'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, fur: 30 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar e o pelo vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga e o pelo vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -29,6 +29,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.dig, 0],
   [G.legs, 0],
   [G.hoard, 0],
+  [G.gut, 0],
   [G.fur, 0],
 ];
 
@@ -57,17 +58,24 @@ export type Genome = Float32Array;
 export const HEAD = NG + NO, UNIT = 2 + NI + NO, OUT = 2 + NI;
 /** O último número que se escreve sem erro num genoma. */
 const LAST = 2 ** 24 - 1;
+/** Quantos expoentes há acima dos pesos, de cada sinal, e onde começam os minúsculos. */
+const WIDE = 104, TINY = -60;
 const MARK = 2 ** 23, bits = (m: number): number => { let n = 0; for (; m; m &= m - 1) n++; return n; };
 /** Que sentidos a mais tem este genoma, um bit por cada um de `EXTRA`, e quantos são. */
 export const extrasOf = (g: Genome): number => {
-  const v = g[g.length - 1]!; if (v >= MARK) return v - MARK; if (!(v <= -2 * MARK)) return 0;
-  const up = Math.floor(Math.log2(-v)); return (up - 23) * MARK + (-v / 2 ** up - 1) * MARK;
+  const v = g[g.length - 1]!, big = Math.abs(v); if (v >= MARK && v < 2 * MARK) return v - MARK;
+  const low = v < 0 && big < 2 ** (TINY + 1) && big > 0; if (!(big >= 2 * MARK && big < Infinity) && !low) return 0;
+  const e = Math.floor(Math.log2(big)), up = low ? 2 * WIDE + 1 + TINY - e : v < 0 ? e - 23 : e - 23 + WIDE;
+  return up * MARK + (big / 2 ** e - 1) * MARK;
 };
 /**
- * O número que diz que sentidos são estes. Até 23 sentidos é a soma de sempre. Daí para cima a soma já não cabia sem erro num número destes, e
- * escreve-se de outra maneira, negativa: os primeiros 23 na mantissa e os outros no expoente.
+ * O número que diz os sentidos. Os 23 primeiros cabem na parte certa de um número de 32 bits. Os outros vão no expoente: primeiro nos negativos
+ * enormes, depois nos positivos enormes e por fim nos negativos minúsculos, onde nenhum peso anda. Chega para 31 sentidos.
  */
-const marked = (extras: number): number => extras < MARK ? MARK + extras : -(1 + extras % MARK / MARK) * 2 ** (23 + Math.floor(extras / MARK));
+const marked = (extras: number): number => {
+  const up = Math.floor(extras / MARK), part = 1 + extras % MARK / MARK; if (!up) return MARK + extras;
+  return up <= WIDE ? -part * 2 ** (23 + up) : up <= 2 * WIDE ? part * 2 ** (23 + up - WIDE) : -part * 2 ** (TINY + 2 * WIDE + 1 - up);
+};
 export const moreOf = (g: Genome): number => bits(extrasOf(g));
 export const grows = (g: Genome): boolean => { const x = moreOf(g); return g.length !== GENOME_LEN + (x && x * NH + 1); };
 /** Quantos números ocupa cada neurónio de um cérebro que cresce. */

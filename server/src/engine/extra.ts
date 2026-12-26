@@ -1,5 +1,6 @@
 import { BRISK, FIERCE } from './encounters.ts';
 import { G } from './genome.ts';
+import { filled } from './stomach.ts';
 import { tileAt } from './terrain.ts';
 import { familyOf } from './insects.ts';
 import type { Creature, World } from './world.ts';
@@ -57,6 +58,8 @@ export const EXTRA: readonly Extra[] = [
   // O mais próximo dos frutos que enterrou, por muito longe que esteja: lembra-se, não o vê.
   { name: 'despensa: perto', on: (w) => !!w.larder, feel: (w) => w.cache[0] },
   { name: 'despensa: lado', on: (w) => !!w.larder, feel: (w) => w.cache[1] },
+  // Quão cheia tem a barriga. Sem isto ninguém podia aprender a parar.
+  { name: 'barriga: cheia', on: (w) => w.stomach, feel: (_, c) => filled(c.belly) / c.holds },
   // A temperatura do próprio corpo: negativa com frio, positiva com calor. A meio de cada lado é onde começa a fazer mal.
   { name: 'o meu calor', on: (w) => w.warmth, feel: (_, c) => Math.max(-1, Math.min(1, c.temp / 2)) },
 ];
