@@ -9,6 +9,7 @@ export const NEWCOMERS: Readonly<Record<string, Newcomer>> = {
   sabores: { has: (w) => !!w.flavours, join: (w) => w.savour(), title: 'A fruta ganhou sabores', text: 'Até aqui uma banana valia o mesmo para todos. Agora cada árvore tem um sabor e cada bicho um paladar, e da fruta do seu paladar tira-se mais. Os parentes começam parecidos.' },
   mato: { has: (w) => !!w.brush, join: (w) => w.overgrow(), title: 'Começou a crescer mato', text: 'Um mato baixo começa a pegar em terra. Fechado, tapa a vista mas não o cheiro. Come-se pouco dele, e quem é pesado parte-o ao passar.' },
   socorro: { has: (w) => !!w.outcry, join: (w) => w.cryOut(), title: 'Uma folha roída já pode cheirar', text: 'Há um gene novo nas árvores, que começa a zero em todas. Quem o tiver larga um cheiro no vento quando lhe arrancam as folhas, e paga-o em fruta. Qualquer um o pode sentir.' },
+  estrume: { has: (w) => !!w.dung, join: (w) => w.manure(), title: 'O chão passou a contar', text: 'Comer uma planta tira alimento ao chão, e o estrume devolve-o onde cair. Onde há mais, a erva e a fruta crescem mais depressa. Onde é fresco há mais carraças.' },
   emboscada: { has: (w) => !!w.ambush, join: (w) => w.lurk(), title: 'Já se pode atacar de dentro da toca', text: 'Até aqui quem estava numa toca não mordia ninguém cá fora. Agora pode, e fica à vista quando o faz.' },
   juba: { has: (w) => !!w.display, join: (w) => w.flaunt(), title: 'Já se pode parecer maior', text: 'Há um gene novo, a juba, que começa a zero em todos. Quem a tiver pode eriçá-la e parecer maior do que é.' },
 };
