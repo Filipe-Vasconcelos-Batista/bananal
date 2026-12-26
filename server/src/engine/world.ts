@@ -339,7 +339,9 @@ export class World {
   // ---------- tempo e clima ----------
   get season(): number { return Math.floor(this.tick / SEASON) % 4; }
   /** 0 à meia-noite, 1 ao meio-dia. */
-  get light(): number { return clamp(0.5 - 0.75 * Math.cos((this.tick % DAY) / DAY * 2 * Math.PI) + 0.15, 0, 1); }
+  get light(): number { if (this.litAt !== this.tick) { this.litAt = this.tick; this.litBy = clamp(0.5 - 0.75 * Math.cos((this.tick % DAY) / DAY * 2 * Math.PI) + 0.15, 0, 1); } return this.litBy; }
+  /** A luz só muda com o instante, e há centenas de olhos a perguntar por ela. */
+  private litAt = -1; private litBy = 0;
   /** Crescimento das plantas: pico no verão, mínimo no inverno. */
   get growth(): number {
     const base = 0.95 + 0.4 * Math.sin((this.tick / YEAR - 0.125) * 2 * Math.PI);
@@ -1091,11 +1093,13 @@ export class World {
       }
     }
     // Quem brilha no escuro vê-se de mais longe, e parece mais perto do que está: ganha o que parecer mais próximo.
+    // Só se procura até onde alguém ainda possa ganhar, com uma folga para quem andou desde que se arrumou `lit`.
     let far = 1; if (this.nights && !this.nightNumb && this.light < 1) {
-      const R = range * (1 + SHINE), x1 = Math.min(LW - 1, Math.floor((c.x + R) / LIT)), y1 = Math.min(LH - 1, Math.floor((c.y + R) / LIT)), { light } = this;
+      const R = Math.min(range, Math.sqrt(bc) + 10) * (1 + SHINE), x1 = Math.min(LW - 1, Math.floor((c.x + R) / LIT)), y1 = Math.min(LH - 1, Math.floor((c.y + R) / LIT)), { light } = this;
       for (let gy = Math.max(0, Math.floor((c.y - R) / LIT)); gy <= y1; gy++) for (let gx = Math.max(0, Math.floor((c.x - R) / LIT)); gx <= x1; gx++) for (const i of this.lit[gy * LW + gx]!) {
         const o = this.creatures[i]!; if (o === c || o.health <= 0) continue;
-        const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy, k = shine(o.out[4]!, light), near = d / (k * k);
+        const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy; if (d >= bc * (1 + SHINE) ** 2) continue;
+        const k = shine(o.out[4]!, light), near = d / (k * k);
         if (near >= bc || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
         bc = near; ic = i; far = k;
       }

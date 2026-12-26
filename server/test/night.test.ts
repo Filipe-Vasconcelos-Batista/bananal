@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
-import { encodeFrame } from '../src/frame.ts';
+import { BODY, encodeFrame, NIGHT_AT } from '../src/frame.ts';
 import { DAY, SEASON } from '../src/engine/config.ts';
 import { distance, G, GENOME_LEN, INPUTS, NG } from '../src/engine/genome.ts';
 import { DIM, DROWSE, eye, isNight, lamp, nocturnal, OWL_DAYS, OWLS, rest, SHINE, shine, USUAL } from '../src/engine/night.ts';
@@ -30,7 +30,7 @@ test('quem brilha vê-se de mais longe no escuro, e só no escuro, e alumia à s
   const near1 = INPUTS.indexOf('bicho: perto'), look = (tick: number, glow: number) => { const { w, c } = still(tick, { x: 0 }, { x: 0 }); const [a, b] = c as [Creature, Creature]; b.x = a.x + a.range * DIM * 1.5; b.out[4] = glow; w['index'](); const inp = new Float64Array(INPUTS.length); w.sense(a, inp); return inp; };
   assert.equal(look(0, 0)[near1], 0); const lit = look(0, 1); near(lit[near1]!, 1 - 1.5 / (1 + SHINE), 1e-6); near(lit[near1 + 2]!, 1, 1e-6);
   assert.equal(look(DAY / 2, 1)[near1], look(DAY / 2, 0)[near1]); assert.equal(shine(1, 1), 1); assert.equal(lamp(1, 1), 1); assert.equal(lamp(-1, 0), 0);
-  const { w, c } = still(0, { x: 0 }, { x: 50, night: 1 }); assert.equal(w.sight(c[0]!), DIM); assert.ok(w.sight(c[1]!) > 1); c[0]!.out[4] = 1; assert.ok(w.sight(c[0]!) > DIM);
+  const { w, c } = still(0, { x: 0 }, { x: 50, night: 1 }); assert.equal(w.sight(c[0]!), DIM); assert.ok(w.sight(c[1]!) > 1); assert.equal(encodeFrame(w)[12 + BODY + NIGHT_AT], 255); assert.equal(encodeFrame(w)[12 + NIGHT_AT], 0); c[0]!.out[4] = 1; assert.ok(w.sight(c[0]!) > DIM);
 });
 test('sem a regra não há rasto dela, e no controlo o gene muda mas a história é a mesma', () => {
   const off = run(new World(12), 6000), dull = new World(12); dull.darken(); dull.nightNumb = true; run(dull, 6000); assert.ok(dull.creatures.some((c) => c.genome[G.night]! > 0)); assert.ok(dull.nights!.year[1] > 0); assert.equal(strict(dull), strict(off));

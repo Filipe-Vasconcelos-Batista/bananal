@@ -977,6 +977,44 @@ Uma explicação possível, que não testei: quando os corpos pequenos ganham no
 
 O que isto **não** mostra: que um lugar novo não dê maneiras novas de viver. Para isso era preciso que alguém o ocupasse, e só aconteceu numa ilha. E a medida não distingue quem pasta de quem come fruta com o mesmo corpo.
 
+## Repartem o dia entre si?
+
+**Não sei.** De noite toda a gente via pior, e por igual. Dei-lhes um gene que troca vista de dia por vista de noite, sem ganho nem perda ao fim de 24 horas, e um corpo que gasta menos quando está parado e a ver mal. Quem brilha passou a ver-se de mais longe no escuro. Se uns ficarem com a noite e outros com o dia, a parte das refeições feitas de noite tem de variar mais de bicho para bicho. As regras, o [critério](experiencias/2026-12-26-noite.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1141 a 1145), 25 anos cada. No controlo o gene muda mas nada disto faz efeito.
+
+| Desvio-padrão da parte comida de noite, sem o acaso, em pontos, anos 16 a 25 | Com a regra | Controlo |
+|---|---|---|
+| 1141 | 6,5 | 6,1 |
+| 1142 | 6,7 | 5,5 |
+| 1143 | 8,5 | 6,9 |
+| 1144 | 7,7 | 4,9 |
+| 1145 | 6,3 | 6,8 |
+| Média | 7,1 | 6,0 |
+
+A diferença é de +1,1 pontos (erro-padrão 0,6), a **2,0 erros-padrão**, e o limite era 2,78. Em quatro das cinco ilhas foi para o lado esperado, e não chega.
+
+**O que se viu.** Só descrição, nos mesmos anos:
+
+| | Com a regra | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Refeições feitas de noite | 48,3% | 49,1% | −0,8 pontos (0,6) |
+| Gene médio, de 0 a 1 | 0,14 | 0,16 | −0,02 (0,03) |
+| Ligação entre o gene e comer de noite (correlação) | 0,10 | 0,01 | +0,09 (0,02) |
+| Modos de vida com gente | 3,4 | 3,5 | −0,1 (0,3) |
+| Habitantes | 218 | 222 | −4 (45) |
+| Espécies com nome | 6,6 | 8,6 | −2,0 (2,1) |
+| Brilho de dia | 0,29 | 0,36 | −0,07 (0,13) |
+| Brilho de noite | 0,34 | 0,38 | −0,04 (0,14) |
+
+- **O gene ficou onde o acaso o leva.** Andou tão baixo com a regra como no controlo, e nenhuma ilha passou a ver melhor de noite.
+- **Quem o tinha comia um pouco mais de noite.** A ligação é positiva nas cinco ilhas, mas fraca: explica cerca de um centésimo das diferenças. Não era a pergunta, e não lhe pus critério.
+- **A crónica nunca anunciou uma espécie da noite.**
+
+**Uma explicação possível, que não pus à prova.** Medi três ilhas de sempre antes de começar: à meia-noite come-se só 6% a 9% menos do que ao meio-dia, embora se veja menos de metade da distância. Há fruta por perto a qualquer hora, e quem vê pior quase não perde nada. Sem um custo a sério numa das metades do dia, não há razão para a deixar a outros.
+
+**O que correu mal.** A medida que eu trazia contava todos os bichos com 20 refeições. Há ilhas de bichos miúdos que as fazem em menos de um dia, e quem só viveu uma tarde parece um bicho do dia sem ter escolhido nada. Vi isso na afinação e passei a pedir três dias de vida, antes de validar. Com a medida antiga a resposta é a mesma: +1,6 pontos (2,6). Depois de validar tornei a conta de quem brilha mais rápida, e confirmei, numa ilha e em 20 mil instantes, que dá exatamente a mesma história.
+
+O que isto **não** mostra: que os bichos não repartam o dia. Com cinco ilhas só se veria uma diferença de um ponto e meio ou mais. Também não separa os olhos, o brilho e o descanso, que vieram juntos, nem diz se o brilho passou a querer dizer alguma coisa.
+
 ## Repetir
 
 ```sh
@@ -1021,6 +1059,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/meadow.ts 1101 25 erva > ilhas/1101-erva.json # semente, anos; «sem» é a ilha de sempre
 ./dev.sh server node src/meadow.ts 1101 25 fruta ilhas/1101-erva.json > ilhas/1101-fruta.json # o controlo, com a mesma energia em fruta: precisa do ficheiro anterior
 ./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/owls.ts evolui 1141 25 noite > ilhas/1141-noite.json # semente, anos; «neutro» é o controlo
+./dev.sh server node src/owls.ts junta ilhas     # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
