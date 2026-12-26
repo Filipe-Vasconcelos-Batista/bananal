@@ -909,6 +909,37 @@ O que isto **não** mostra: que os bichos não liguem ao rio. A medida pergunta 
 
 **A terra, sem bichos.** Em quatro ilhas (sementes 5, 12, 841 e 1051) e 200 anos, a área cresceu entre 4% e 6%. A primeira versão, sem ondas, crescia 15% a 20% e alisava a costa toda. A mudança é maior no princípio, porque uma ilha acabada de nascer tem muitas covas que a água nunca encheu: um lago cheio de areia é uma notícia dos primeiros dez anos, e um lago novo é raro.
 
+## Escolher com quem se tem crias faz mais espécies?
+
+**Não sei.** Até aqui um bicho tinha crias com o primeiro da sua espécie que lhe tocasse, ou sozinho. Dei a cada um uma cor preferida e um gene que diz quanto é exigente. A espécie deixou de contar: os dois não podem ser geneticamente muito diferentes, e têm de se agradar. Quem não encontra ninguém que lhe agrade espera, até cinco horas, e depois tem a cria sozinho. As regras, o [critério](experiencias/2026-12-26-par.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1081 a 1085), 25 anos cada. No controlo os genes mudam mas não fazem nada.
+
+| Espécies com nome e vivas, anos 16 a 25 | Com escolha | Controlo |
+|---|---|---|
+| 1081 | 10,1 | 7,5 |
+| 1082 | 6,7 | 6,5 |
+| 1083 | 5,4 | 5,9 |
+| 1084 | 4,4 | 8,7 |
+| 1085 | 15,3 | 11,5 |
+| Média | 8,4 | 8,0 |
+
+A diferença é de +0,4 espécies (erro-padrão 1,4), a 0,25 erros-padrão, e o limite era 2,78. Era o que eu previa.
+
+**O que se viu.** Só descrição, nos mesmos anos:
+
+| | Com escolha | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Habitantes | 198 | 222 | −25 (19) |
+| Exigência média, de 0 a 1 | 0,08 | 0,20 | −0,12 (0,04) |
+| Crias com dois pais | 21,8% | 8,7% | +13,1 pontos (1,0) |
+| Crias de duas espécies | 6,8% | 0 | +6,8 pontos (0,9) |
+
+- **Quase ninguém escolhe.** Nas cinco ilhas a exigência ficou abaixo da do controlo, onde anda ao acaso porque não custa nada. Parece que aqui sai caro ser exigente, mas isto não era a pergunta, e não o pus à prova.
+- **As crias com dois pais mais do que duplicaram.** Perto de metade do aumento são crias entre espécies parecidas, que antes não podiam. O resto pode vir da espera, que dá mais tempo para encontrar alguém, mas não o medi.
+
+**O que correu mal.** Na afinação a espera ia até meio dia, e a exigência não saía do chão. Baixei-a para cinco horas, e subiu pouco. A notícia de duas espécies que deixam de se misturar pedia 40 crias lado a lado num ano, o que quase nunca acontece entre as mesmas duas. Baixei para dez, já depois de validar: a notícia não mexe na ilha. Com isso apareceu uma vez em 25 anos na ilha 1071.
+
+O que isto **não** mostra: que a escolha não separe espécies. Com uma exigência de 8 em 100 quase não houve escolha para pôr à prova, e com cinco ilhas só se veria uma diferença de umas quatro espécies. A regra também faz duas coisas ao mesmo tempo, porque deixa escolher e abre a porta entre espécies parecidas, e não as separei. Se a porta aberta tirar espécies e a escolha as der, aqui não se notava.
+
 ## Um lugar novo na vida dá uma maneira nova de viver?
 
 Mais mutação tinha dado mais nomes, mas não mais maneiras de viver. Pensei que talvez faltasse o que haja para inventar, e pus erva na ilha: há muita, alimenta pouco, e só compensa a quem é grande. Comparei cinco ilhas com as mesmas ilhas sem erva, em que caem bananas a mais com a energia que os bichos da ilha gémea tiraram da erva. Critério em [2026-12-26-erva.md](experiencias/2026-12-26-erva.md), escrito antes de correr: sementes 1101 a 1105, 25 anos, limite de 2,78 erros-padrão.
@@ -985,6 +1016,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/wary.ts ilhas          # junta uma pasta com tudo isto e responde à pergunta
 ./dev.sh server node src/course.ts 1061 25 viva > ilhas/1061-viva.json # semente, anos; «parada» é o controlo, com o relevo sempre igual
 ./dev.sh server node src/course.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta
+./dev.sh server node src/suitors.ts evolui 1081 25 escolhe > ilhas/1081-escolhe.json # semente, anos; «neutro» é o controlo
+./dev.sh server node src/suitors.ts junta ilhas  # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/meadow.ts 1101 25 erva > ilhas/1101-erva.json # semente, anos; «sem» é a ilha de sempre
 ./dev.sh server node src/meadow.ts 1101 25 fruta ilhas/1101-erva.json > ilhas/1101-fruta.json # o controlo, com a mesma energia em fruta: precisa do ficheiro anterior
 ./dev.sh server node src/meadow.ts ilhas         # junta uma pasta só com estes ficheiros e responde à pergunta

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { drawCritter, drawFood } from '../draw';
 import { drawSign } from '../glances';
 import { state, type Look } from '../net';
@@ -7,13 +7,16 @@ const emit = defineEmits<{ close: [] }>(), box = ref<HTMLDialogElement>();
 const food = (kind: number, ripe = 1) => (g: CanvasRenderingContext2D) => { g.scale(2, 2); drawFood(g, kind, 0, kind === 1 ? 0 : 1, ripe); };
 const body = (o: Partial<Look>, bite = false) => (g: CanvasRenderingContext2D) => drawCritter(g, { hue: 0.08, size: 0.5, diet: 0, aqua: 0, pattern: 0, ...o }, 11, 0.6, bite);
 const sign = (kind: number) => (g: CanvasRenderingContext2D) => { g.translate(0, 16); drawSign(g, kind, 12, 0); };
-const SIGNS: [string, string, (g: CanvasRenderingContext2D) => void, string][] = [
+type Sign = [string, string, (g: CanvasRenderingContext2D) => void, string];
+/** Na primeira visita a ajuda abre antes de se saber que regras tem a ilha: os sinais delas juntam-se quando ela o diz. */
+const SIGNS = computed<Sign[]>(() => [
   ['Banana verde', 'Alimenta pouco.', food(1, 0.2), '#86bb58'], ['Banana madura', 'A melhor refeição da ilha.', food(1, 1), '#86bb58'], ['Banana passada', 'Ainda serve, e pode dar uma bananeira.', food(1, 1.9), '#86bb58'],
   ['Alga', 'Rende mais a quem sabe nadar.', food(2), '#5cb8cf'], ['Carne', 'O que resta de um bicho que morreu.', food(3), '#86bb58'],
   ['Com patas', 'Vive em terra.', body({}), '#86bb58'], ['Com cauda em leque', 'Bom nadador.', body({ aqua: 0.9, hue: 0.5 }), '#5cb8cf'], ['Com focinho pontiagudo', 'Gosta de carne. De boca aberta, está a morder.', body({ diet: 0.8, hue: 0.98 }, true), '#86bb58'],
-  ...(state.hello?.encounters ? [['Desvia-se', 'O outro tem uma cor que já o mordeu.', sign(1), '#86bb58'], ['Desvia-se', 'Dessa cor ainda não tem má opinião.', sign(2), '#86bb58'], ['Vira-se para ele', 'É uma cor que mal conhece.', sign(3), '#86bb58'], ['Vira-se para ele', 'É uma cor que já conhece.', sign(4), '#86bb58']] as [string, string, (g: CanvasRenderingContext2D) => void, string][] : []),
-];
-const paint = (el: unknown, i: number) => { const c = el as HTMLCanvasElement | null; if (!c || c.width === 112) return; c.width = 112; c.height = 88; const g = c.getContext('2d')!, s = SIGNS[i]!; g.scale(2, 2); g.fillStyle = s[3]; g.fillRect(0, 0, 56, 44); g.translate(28, 22); s[2](g); };
+  ...(state.hello?.encounters ? [['Desvia-se', 'O outro tem uma cor que já o mordeu.', sign(1), '#86bb58'], ['Desvia-se', 'Dessa cor ainda não tem má opinião.', sign(2), '#86bb58'], ['Vira-se para ele', 'É uma cor que mal conhece.', sign(3), '#86bb58'], ['Vira-se para ele', 'É uma cor que já conhece.', sign(4), '#86bb58']] as Sign[] : []),
+  ...(state.hello?.courtship ? [['Agradaram-se', 'Acabaram de ter uma cria juntos.', sign(5), '#86bb58'], ['Recusou-o', 'Não quis ter crias com o outro.', sign(6), '#86bb58']] as Sign[] : []),
+]);
+const paint = (el: unknown, i: number) => { const c = el as HTMLCanvasElement | null; if (!c || c.width === 112) return; c.width = 112; c.height = 88; const g = c.getContext('2d')!, s = SIGNS.value[i]!; g.scale(2, 2); g.fillStyle = s[3]; g.fillRect(0, 0, 56, 44); g.translate(28, 22); s[2](g); };
 onMounted(() => box.value!.showModal());
 </script>
 <template>
@@ -35,6 +38,7 @@ onMounted(() => box.value!.showModal());
     <p v-if="state.hello?.rivers">Nesta ilha há rios e lagos, e todos têm sede. Só se bebe à beira de água doce, e a do mar não serve, mas quem nada bem gasta lá menos. Gasta mais água quem corre, e no verão todos gastam mais. Alguns rios secam no verão ou numa seca, e no mapa fica o leito tracejado. Os lagos nunca secam.</p>
     <p v-if="state.hello?.encounters">Nesta ilha cada bicho nota se o vizinho vem ou vai, se anda a morder e se tem uma cor nova, e lembra-se das cores de quem o mordeu. Só distingue seis cores, e não espécies: quem tiver a cor de um caçador pode passar por ele. O que faz com isso é com o cérebro. Quando um muda de caminho por causa de outro de outra espécie, aparece um balão por cima dele e um tracejado até ao outro. Mostram-se só alguns, e nenhum acima de 4×. O que um bicho aprendeu morre com ele.</p>
     <p v-if="state.hello?.geography">Nesta ilha a terra muda. Uma vez por estação os rios levam areia e largam-na mais abaixo, as ondas gastam a costa e o fundo empurra o chão devagar para cima. Por isso os rios mudam de sítio, uns lagos enchem-se de areia e outros nascem. Onde a água deixou de passar fica uma fita de areia, ou uma mancha de lama onde havia um lago, que se apaga em dez anos. As bananeiras que ficam debaixo de água morrem. O botão Mapa antigo mostra a terra no dia em que a ilha nasceu.</p>
+    <p v-if="state.hello?.courtship">Nesta ilha cada bicho pode escolher com quem tem crias. Nasce com uma cor preferida e com mais ou menos exigência, e as crias herdam as duas. Os dois têm de se agradar, e não podem ser diferentes de mais por dentro: a espécie não conta. Quem não encontra ninguém que lhe agrade espera, no máximo cinco horas, e depois tem a cria sozinho. Um coração por cima de um bicho mostra que acabou de ter uma cria com outro, e um coração riscado que recusou alguém. O tracejado vai até ao outro, enquanto está perto. Mostram-se só alguns, e nenhum acima de 4×.</p>
     <p v-if="state.hello?.grass">Nesta ilha há erva, e em troca as bananeiras dão menos fruta. Alimenta pouco. Quanto maior é um corpo, mais tempo a tem na barriga e mais tira dela: um grande pode viver só de pastar, um pequeno morre de fome num prado cheio. Pasta quem anda devagar de boca fechada, e no mapa veem-se-lhe as folhas na boca. Onde comeram muito a erva fica rala e vê-se a terra. Volta a crescer sozinha, depressa no verão e devagar no inverno.</p>
     <p v-if="state.hello?.tipos">A mancha por baixo da copa é o clima de que a árvore gosta: azul para o frio, vermelho para o calor, nenhuma para o meio-termo. A flor na borda é a época em que dá mais fruta e lê-se como um relógio: em cima começa a primavera, à direita o verão, em baixo o outono e à esquerda o inverno. Nessa altura os cachos ficam maiores.</p>
     <p v-if="state.hello?.tide">Nesta ilha o mar sobe e desce, devagar: uma volta inteira demora {{ state.hello.tide.period }} anos. As bananeiras que ficam debaixo de água morrem.</p>

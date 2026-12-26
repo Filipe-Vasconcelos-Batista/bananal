@@ -109,9 +109,11 @@ export function encodeSwarms(w: World): number[] {
 }
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;
-/** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Lido em web/src/glances.ts. */
+/** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Onde se escolhe o par, à frente destes: 5 teve uma cria com o outro, 6 recusou-o. Lido em web/src/glances.ts. */
 export function encodeGlances(w: World): number[] {
-  return w.swayed().sort((a, b) => Math.abs(b.toward) - Math.abs(a.toward) || a.c.id - b.c.id).flatMap(({ c, o, toward }) => { const f = familyOf(o.genome[G.hue]!); return [c.id, o.id, toward < 0 ? c.memory.views[f]! < -0.1 ? 1 : 2 : c.memory.known[f]! < 0.5 ? 3 : 4]; });
+  // Os mais recentes primeiro, e só durante um segundo e meio a 1×: o que passou já não se vê.
+  const pairs = w.courtship ? w.creatures.filter((c) => c.court && w.tick - c.court.tick < 45).sort((a, b) => b.court!.tick - a.court!.tick || a.id - b.id).flatMap((c) => [c.id, c.court!.id, c.court!.ok ? 5 : 6]) : [];
+  return !w.encounters ? pairs : pairs.concat(w.swayed().sort((a, b) => Math.abs(b.toward) - Math.abs(a.toward) || a.c.id - b.c.id).flatMap(({ c, o, toward }) => { const f = familyOf(o.genome[G.hue]!); return [c.id, o.id, toward < 0 ? c.memory.views[f]! < -0.1 ? 1 : 2 : c.memory.known[f]! < 0.5 ? 3 : 4]; }));
 }
 /** As medidas dos enxames para o painel Números. */
 export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null } {
