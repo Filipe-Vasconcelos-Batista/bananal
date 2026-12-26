@@ -33,6 +33,15 @@ export const STAT_EVERY = DAY / 2;
 const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados', 'tronco', 'densa', 'emFruta', 'perfume', 'linha1', 'linha2', 'linha3', 'linha4', 'linha5', 'linha6', 'linha7', 'linha8', 'linha9', 'algas', 'verde'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
+/** De quanto em quanto tempo se guarda uma cópia inteira do mundo, e quantas se guardam ao todo. Cada uma ocupa entre 1 e 2 MB. */
+export const ALBUM_EVERY = 10 * YEAR, ALBUM = 40;
+/** A cópia que faz menos falta quando já são de mais: a que tem as vizinhas mais juntas, e das iguais a mais antiga. A primeira e a última ficam sempre. */
+export function spare(ticks: number[]): number | null {
+  if (ticks.length <= ALBUM) return null; let at = 1;
+  for (let i = 2; i < ticks.length - 1; i++) if (ticks[i + 1]! - ticks[i - 1]! < ticks[at + 1]! - ticks[at - 1]!) at = i;
+  return ticks[at]!;
+}
+
 /** Um ficheiro SQLite por ilha. Tudo o que é histórico vive aqui; o motor só conhece o presente. */
 export class Store {
   private db: DatabaseSync;
@@ -50,6 +59,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS ranges(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS census(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
+      CREATE TABLE IF NOT EXISTS album(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
     for (const c of LATER) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
@@ -66,6 +76,7 @@ export class Store {
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM atlas WHERE tick > ?').run(tick); this.mapped = this.charted().length > 0;
     this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM album WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM ranges WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
     this.db.prepare('UPDATE species SET died = NULL WHERE died > ?').run(tick);
@@ -78,9 +89,13 @@ export class Store {
     return snap;
   }
   save(s: Snapshot): void {
-    this.db.prepare('INSERT OR REPLACE INTO snapshots VALUES(?, ?)').run(s.tick, gzipSync(JSON.stringify(s), { level: 4 }));
+    const body = gzipSync(JSON.stringify(s), { level: 4 });
+    this.db.prepare('INSERT OR REPLACE INTO snapshots VALUES(?, ?)').run(s.tick, body);
+    const kept = this.album(); if (!kept.length || s.tick - kept.at(-1)! >= ALBUM_EVERY) { this.db.prepare('INSERT INTO album VALUES(?, ?)').run(s.tick, body); const old = spare([...kept, s.tick]); if (old !== null) this.db.prepare('DELETE FROM album WHERE tick = ?').run(old); }
     this.db.exec('DELETE FROM snapshots WHERE tick NOT IN (SELECT tick FROM snapshots ORDER BY tick DESC LIMIT 3)');
   }
+  /** Os instantes de que há uma cópia inteira do mundo, para se poder voltar atrás e perguntar «e se?». Ver album.ts. */
+  album(): number[] { return (this.db.prepare('SELECT tick FROM album ORDER BY tick').all() as { tick: number }[]).map((r) => r.tick); }
   savePedigree(v: unknown): void { this.db.prepare('INSERT OR REPLACE INTO pedigree VALUES(1, ?)').run(gzipSync(JSON.stringify(v), { level: 4 })); }
   pedigree<T>(): T[] {
     const r = this.db.prepare('SELECT body FROM pedigree WHERE id = 1').get() as { body: Uint8Array } | undefined;
