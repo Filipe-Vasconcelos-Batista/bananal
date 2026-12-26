@@ -59,3 +59,7 @@ test('passaportes e duelos levam os sentidos, e quem vem de fora ganha os que lh
   const w = new World(9); w.acquaint(); run(w, 100); const g = randomGenome(new Rng(2)); assert.ok(w.apply({ type: 'arrive', species: 'Musa peregrina', from: 'madeira', genome: encodeGenome(g) })); const c = w.creatures.at(-1)!; assert.equal(extrasOf(c.genome), MASK); assert.deepEqual(fit(c.genome, 0), g); assert.deepEqual(decodeGenome(w.inspect(c.id)!.code!), c.genome);
   const go = () => duel([c.genome], [g], 77, 5, 0.1, undefined, (v) => { v.acquaint(); }); assert.deepEqual(go(), go());
 });
+test('o veneno também ensina, mesmo sem tirar logo saúde', () => {
+  const { w, c, o } = two(18, (g) => { g[G.diet] = g[G.venom] = 1; g[output('morder', BIAS)] = 4; }); w.attacks = true; w['derive'](o); run(w, 2);
+  assert.ok(c.dose > 0); assert.ok(c.memory.views[familyOf(o.genome[G.hue]!)]! < -0.05);
+});

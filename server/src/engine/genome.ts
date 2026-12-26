@@ -4,11 +4,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes e o cantil vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques e as resistências vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -21,6 +21,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.shell, 0],
   [G.teeth, 0],
   [G.flask, 0],
+  [G.squeeze, 0], [G.venom, 0], [G.skin, 0], [G.slip, 0], [G.antidote, 0],
 ];
 
 export const INPUTS = [
@@ -89,6 +90,8 @@ export function randomGenome(rng: Rng, growing = false): Genome {
   return g;
 }
 
+/** Onde nenhuma cópia é perfeita, as crias mudam pelo menos como se o gene da mutação valesse isto. */
+export const SLIP = 0.5;
 /** Com que frequência e em quanto muda cada gene do corpo. */
 const BODY_CHANCE = 0.25, bodyStep = (m: number) => 0.02 + 0.05 * m;
 /** Os genes à parte herdam-se e mudam como os outros do corpo: metade das vezes vêm do par, se o houver. */

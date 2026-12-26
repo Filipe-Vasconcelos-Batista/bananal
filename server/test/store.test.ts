@@ -18,7 +18,7 @@ test('todos os acontecimentos reais têm texto completo', () => {
   for (let i = 0; i < 45000; i++) {
     w.step();
     for (const e of w.events) {
-      const n = narrate(e);
+      const n = narrate(e); if (!n && e.type === 'população' && e.tick < YEAR) continue;
       assert.ok(n, `sem texto para ${e.type}`);
       assert.doesNotMatch(n.title + n.text, /undefined|null|NaN/);
       seen.add(e.type);

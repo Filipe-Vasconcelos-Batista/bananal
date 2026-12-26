@@ -1,9 +1,10 @@
 import { G } from './engine/genome.ts';
+import { KIT } from './engine/attacks.ts';
 import { personName } from './engine/names.ts';
 import type { Creature, World } from './engine/world.ts';
 
 interface Rec { id: number; parent: number; name: string; species: string; gen: number; born: number; died: number | null; look: number[] }
-export interface Relative { id: number; name: string; species: string; gen: number; born: number; died: number | null; look: { size: number; diet: number; aqua: number; hue: number; pattern: number; wings?: number; shell?: number; teeth?: number } }
+export interface Relative { id: number; name: string; species: string; gen: number; born: number; died: number | null; look: { size: number; diet: number; aqua: number; hue: number; pattern: number; wings?: number; shell?: number; teeth?: number; kit?: number[] } }
 /** Até onde se recorda para trás. Sem limite, a árvore crescia uma geração de cada vez para sempre. */
 const DEPTH = 40;
 
@@ -18,7 +19,7 @@ export class Pedigree {
   }
   private add(w: World, c: Creature): void {
     const g = c.genome, r = (v: number) => Math.round(v * 100) / 100;
-    this.recs.set(c.id, { id: c.id, parent: c.parent, name: c.name ?? personName(c.id), species: w.species.get(c.species)!.name, gen: c.gen, born: c.born, died: null, look: [G.size, G.diet, G.aqua, G.hue, G.pattern, ...(w.wings || w.armour ? [G.wings] : []), ...(w.armour ? [G.shell, G.teeth] : [])].map((i) => r(g[i]!)) });
+    this.recs.set(c.id, { id: c.id, parent: c.parent, name: c.name ?? personName(c.id), species: w.species.get(c.species)!.name, gen: c.gen, born: c.born, died: null, look: [G.size, G.diet, G.aqua, G.hue, G.pattern, ...(w.wings || w.armour || w.attacks ? [G.wings] : []), ...(w.armour || w.attacks ? [G.shell, G.teeth] : []), ...(w.attacks ? KIT : [])].map((i) => r(g[i]!)) });
   }
   /** Chamar depois de cada instante. Os recém-nascidos estão sempre no fim da lista. */
   watch(w: World): void {
@@ -40,7 +41,7 @@ export class Pedigree {
   save(): Rec[] { return [...this.recs.values()]; }
   family(w: World, id: number): { ancestors: Relative[]; siblings: Relative[]; children: Relative[]; descendants: number } | null {
     const me = this.recs.get(id); if (!me) return null;
-    const show = (r: Rec): Relative => { const [size, diet, aqua, hue, pattern, wings, shell, teeth] = r.look as [number, number, number, number, number, number?, number?, number?]; return { id: r.id, name: w.byId.get(r.id)?.name ?? r.name, species: r.species, gen: r.gen, born: r.born, died: w.byId.has(r.id) ? null : r.died ?? w.tick, look: { size, diet, aqua, hue, pattern, ...(wings && { wings }), ...(shell && { shell }), ...(teeth && { teeth }) } }; };
+    const show = (r: Rec): Relative => { const [size, diet, aqua, hue, pattern, wings, shell, teeth, ...kit] = r.look as [number, number, number, number, number, number?, number?, number?, ...number[]]; return { id: r.id, name: w.byId.get(r.id)?.name ?? r.name, species: r.species, gen: r.gen, born: r.born, died: w.byId.has(r.id) ? null : r.died ?? w.tick, look: { size, diet, aqua, hue, pattern, ...(wings && { wings }), ...(shell && { shell }), ...(teeth && { teeth }), ...(kit.length && { kit }) } }; };
     const ancestors: Relative[] = [], siblings: Relative[] = [], children: Relative[] = [];
     for (let p = this.recs.get(me.parent); p && ancestors.length < 12; p = this.recs.get(p.parent)) ancestors.push(show(p));
     let descendants = 0;

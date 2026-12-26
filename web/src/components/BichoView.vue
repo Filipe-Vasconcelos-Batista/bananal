@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { fights } from '../attacks';
 import { GENE, GENE_AT, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { bicho, follow, send, state } from '../net';
@@ -13,7 +14,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0 }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, kit: bicho.value!.attacks?.genes }; });
 /** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
 const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
@@ -103,6 +104,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <p class="facts">{{ said(bicho.encounters) }}</p></template>
       <p v-if="bicho.armour" class="facts">{{ armour }}</p>
       <p v-if="bicho.water" class="facts">{{ water }}</p>
+      <p v-if="bicho.attacks" class="facts">{{ fights(bicho.attacks) }}</p>
     </template>
   </section>
 </template>

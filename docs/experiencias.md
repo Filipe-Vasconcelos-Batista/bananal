@@ -73,15 +73,35 @@ Ao fim de cinco anos não há diferença que se distinga do acaso (+4 e −6 pon
 
 ## Os mundos grandes envelhecem?
 
-**Parece que sim, mas isto não é uma experiência: é o que está escrito nos arquivos de três mundos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. Conto as espécies com nome no balanço de cada ano.
+**Sim, todos os que têm idade para isso. Mas isto não é uma experiência: é o que está escrito nos arquivos.** Cada um tem quatro ilhas e vive sozinho desde que nasceu, com regras diferentes. São médias por 20 anos, das espécies com nome e do gene que diz quanto as crias saem diferentes (de 0 a 100).
 
-| Mundo | Máximo nos anos que vi | Ano 25 | Ano 50 | Ano 80 | Ano 100 |
-|---|---|---|---|---|---|
-| Clima e árvores com ADN | 25 | 25 | 13 | 5 | 4 |
-| O mesmo, com chuva | 16 | 10 | 9 | 3 | 3 |
-| O mesmo, com chuva, peso e asas | 58 | 40 | 23 | 7 | 9 |
+| Mundo | Anos 0 a 20 | Anos 80 a 100 | Anos 200 a 220 | Anos 300 a 320 |
+|---|---|---|---|---|
+| Clima e árvores com ADN | 23 espécies | 4, gene 3 | 3, gene 4 | 4, gene 4 |
+| O mesmo, com chuva | 15, gene 21 | 4, gene 5 | 3, gene 4 | 4, gene 5 |
+| O mesmo, com chuva, peso e asas | 40, gene 72 | 11, gene 7 | 9, gene 6 | |
+| Clima, peso e fruta que engana | 20, gene 59 | 12, gene 12 | | |
 
-Os três nascem cheios de espécies e perdem quase todas. O das asas foi de longe o mais rico enquanto novo e acabou só um pouco acima dos outros. São três mundos, um de cada, por isso não digo que alguma regra ajude. Mas chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar. O que falta saber é o que mantém um mundo variado ao fim de 80.
+Nascem cheios de espécies e perdem quase todas. O das asas pareceu recuperar, com 11 a 13 espécies entre os anos 80 e 180, mas depois voltou a descer. O mesmo se vê nas ilhas pequenas, que aos 700 anos andam por uma a três. Chega para mudar a pergunta: olhar para os primeiros 20 ou 30 anos, como quase todas as experiências daqui, pode enganar.
+
+E há uma pista: as crias mudam cada vez menos, e as espécies descem ao mesmo tempo. A secção seguinte vê se uma coisa puxa pela outra.
+
+## É a mutação que falta aos mundos velhos?
+
+**Sim, e é o efeito mais forte que já medi aqui.** Peguei em cinco ilhas velhas, com 251 a 927 anos, e dei a cada uma dois futuros de 25 anos. Num não mexi em nada. No outro as crias passaram a sair tão diferentes dos pais como se o gene da mutação estivesse a meio da escala, e o gene deixou de mandar ([critério e previsão](experiencias/2026-12-26-variedade.md), escritos antes).
+
+| Espécies com nome e vivas, anos 11 a 25 | Igual | Com mais mutação |
+|---|---|---|
+| natal-2026 | 4,5 | 11,0 |
+| dois-mundos | 4,2 | 10,4 |
+| mares | 4,4 | 9,6 |
+| jardim | 1,1 | 4,5 |
+| eras | 4,3 | 8,6 |
+| Média | 3,7 | **8,8** |
+
+A diferença é de +5,1 espécies (erro-padrão 0,6), a **8,9 erros-padrão**, e o limite era 2,78. Eu previa também menos habitantes, e isso não se viu: −8 em 228 (24).
+
+@@
 
 ## Um inverno longo derruba os gigantes?
 
@@ -770,6 +790,36 @@ A sede leva-os à água, isso vê-se. Mas houve menos bichos e, em três das cin
 
 O que isto **não** mostra: que a sede separe as espécies, nem que uma sede mais leve fizesse o mesmo. Cinco ilhas são poucas para uma medida que varia tanto de umas para as outras. Também não medi se quem se encontra na água faz alguma coisa por causa disso.
 
+## Três ataques e três resistências
+
+**Não sei se a pergunta continua a mudar.** A carapaça era uma só defesa, boa contra tudo, e quase acabou com a caça. Aqui há três maneiras de morder (agarrar, apertar, veneno) e uma resistência para cada uma, que não serve contra as outras. Se toda a gente resistir a uma, devia passar a compensar outra. As regras, o [critério](experiencias/2026-12-26-ataques.md) e a previsão ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1021 a 1025), 25 anos cada. No controlo os genes mudam mas não fazem nada.
+
+Em cada ano medi que parte da boca dos caçadores vai para cada ataque. «Ida e volta» é tudo o que essa mistura andou do ano 6 ao 25, menos a distância entre o princípio e o fim. Um ataque que vence de uma vez e fica dá 0.
+
+| | Com a regra | Controlo | Diferença (erro-padrão) | Em erros-padrão |
+|---|---|---|---|---|
+| Ida e volta (4 pares) | 0,79 | 1,10 | −0,31 (0,30) | −1,0: não sei |
+
+Era o que eu previa. O limite era 2,78 erros-padrão. Uma ilha nunca teve caçadores com a regra ligada, e o critério manda deixá-la de fora com o seu par. Com quatro pares o limite certo seria até mais alto, 3,18, mas aqui não faz diferença.
+
+**O que se viu.** Só descrição, nos anos 6 a 25:
+
+| | Com a regra | Controlo | Diferença (erro-padrão) |
+|---|---|---|---|
+| Mortes por dentada, por ano | 423 | 818 | −395 (410) |
+| Caçadores | 35 | 48 | −13 (24) |
+| Espécies com nome | 7,4 | 7,8 | −0,5 (1,5) |
+| Tempo em que os três modos de vida convivem | 62% | 66% | −4 pontos (26) |
+| Vezes em que outro ataque passou para a frente | 0,6 | 0,4 | 0,2 (0,8) |
+
+- **Uma ilha fez o que eu esperava.** Na 1021 a pele grossa subiu de 2% até passar de metade do corpo. A partir do ano 15 o veneno subiu também, e do ano 20 em diante matou mais do que as garras. Mas não voltou atrás: foi uma mudança, e não uma roda. É uma ilha, e não prova que uma coisa tenha puxado pela outra.
+- **Na 1025 trocou-se três vezes de ataque**, mas nessa altura havia poucos caçadores e quase não se matava ninguém. Com tão poucos, o acaso faz o mesmo.
+- **A caça.** Com a regra houve metade das mortes por dentada (52%). A média diz pouco: em três das cinco ilhas com a regra quase não se caçou (75, 28 e 63 mortes por ano), e no controlo também houve uma assim (11) e outras duas fracas (189 e 291). Não digo que a regra não faça mal à caça. Digo que não o consigo ver com cinco ilhas.
+
+**O que correu mal.** Na primeira volta da afinação, apertar quase não matava: o mal dependia duas vezes do gene, e um pouco dele não servia de nada. Era um vale escondido, dos que eu queria evitar, e foi corrigido antes de validar. A segunda volta ficou nos 53% das mortes por dentada, pouco acima da metade que me tinha imposto, com duas ilhas de três quase sem caça. Não afinei mais. E a medida gasta-se em ilhas sem caça: com meia dúzia de caçadores, a mistura anda ao acaso.
+
+O que isto **não** mostra: que a roda não exista. Vinte e cinco anos podem ser pouco, porque os genes partem do zero e só a meio da história há defesas a sério. Também não mostra o que faria um cérebro que sentisse a que é que a presa resiste: aqui ninguém o sente, e morde-se às cegas.
+
 ## Há medo antes do mal?
 
 Cada bicho via o vizinho mais próximo sem saber o que ele andava a fazer, e sem se lembrar de nada. Dei-lhe quatro sentidos: se o vizinho vem ou vai, se acabou de morder alguém, o que lhe fizeram os dessa cor, e se a cor é nova. Depois perguntei: quem já foi mordido por uma cor afasta-se de um desconhecido dessa cor, antes de ele lhe morder? Critério em [2026-12-26-encontros.md](experiencias/2026-12-26-encontros.md), escrito antes de correr: cinco sementes (1041 a 1045), 25 anos, limite de 2,78 erros-padrão. No controlo, cada bicho sente a opinião que tem de outra cor.
@@ -847,6 +897,8 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/race.ts evolui 931 30 ligado > ilhas/931-ligado.json # semente, anos; «neutro» é o controlo; um quarto número escolhe os anos a guardar (10,20,30)
 ./dev.sh server node src/race.ts prova ilhas/931-ligado.json 12 2 ligado > ilhas/931-prova.json # o ficheiro anterior, repetições, dias; «dormente» cala a carapaça e os dentes
 ./dev.sh server node src/race-table.ts ilhas     # junta uma pasta com tudo isto e responde às perguntas
+./dev.sh server node src/turnover.ts evolui 1021 25 ligado > ilhas/1021-ligado.json # semente, anos; «neutro» é o controlo
+./dev.sh server node src/turnover.ts junta ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/swarms.ts 981 25 insetos > ilhas/981-insetos.json # semente, anos
 ./dev.sh server node src/swarms.ts 981 25 fruta ilhas/981-insetos.json > ilhas/981-fruta.json # a mesma comida em fruta: precisa do ficheiro anterior; «sem» é a ilha de sempre
 ./dev.sh server node src/swarms-table.ts ilhas/98*.json # junta tudo e responde à pergunta
