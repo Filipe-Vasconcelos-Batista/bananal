@@ -2445,3 +2445,22 @@ Não se sabe se a ajuda vem mais dos genes copiados ou do que se aprendeu a vive
 ./dev.sh server node src/heirs.ts 2171 30 nada > ilhas/2171.json # semente, anos; as duas metades vivem na mesma ilha
 ./dev.sh server node src/heirs.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## De onde vem a carne que se come?
+
+Isto é uma medida, e não uma experiência: não tem critério fixado antes nem várias sementes. São cópias de dois mundos, a Novena no ano 121 e o Pélago no ano 66, paradas num instante e postas a andar à parte. Ficou escrita porque mudou o que vem a seguir.
+
+Eu tinha dito que nestes mundos quem comia carne vivia de restos. Era uma dedução, e estava errada. Contei a carne toda que se comeu: **80 a 89% vinha dos cardumes**, que voltam a crescer sozinhos sem comer nada. No Lume e na Alvorada, que não os têm, quase toda a carne comida vem de corpos.
+
+Tirei os cardumes de uma cópia de cada mundo, para ver se quem vivia deles passava a caçar:
+
+| | Vivos ao dia 3 | Vivem sobretudo de carne, ao dia 3 | Ao dia 9 a 15 |
+|---|---|---|---|
+| Novena, com cardumes | 893 | 535 | |
+| Novena, sem cardumes | 390 | 51 | 0 |
+| Pélago, com cardumes | 859 | 498 | |
+| Pélago, sem cardumes | 334 | 30 | 0 |
+
+Não passaram a caçar: morreram. As espécies também ficaram menos, no Pélago de 53 para cerca de 28. O mesmo aconteceu quando troquei de repente os cardumes antigos por outros vivos, que comem algas. É por isso que a regra nova os apaga aos poucos.
+
+O que isto não mostra: se com mais tempo a caça apareceria, e se noutros mundos seria igual.
