@@ -200,6 +200,10 @@ export const encodeMounds = (w: World): number[] => (w.larder?.all ?? []).flatMa
 export const HEAT = 3;
 /** A temperatura de cada corpo, com 0 em −2, 50 no ameno e 100 em 2, e o gene do pelo, em centésimos: o bicho, a temperatura e o pelo. Lido em web/src/warmth.ts. */
 export const encodeHeat = (w: World): number[] => w.warmth ? w.creatures.flatMap((c) => [c.id, Math.round(Math.max(0, Math.min(1, (c.temp + 2) / 4)) * 100), Math.round(c.genome[G.fur]! * 100)]) : [];
+/** Números por bicho em `encodeLodged`. */
+export const LODGED = 3;
+/** Quem tem hóspedes: o bicho, quanto mexe a larva, em centésimos, ou −1 se não a tem, e quantos adultos leva. Lido em web/src/lodgers.ts. */
+export const encodeLodged = (w: World): number[] => { const l = w.lodgers; return l ? w.creatures.flatMap((c) => { const m = l.larvae.get(c.id), n = l.worms.get(c.id)?.length ?? 0; return m === undefined && !n ? [] : [c.id, m === undefined ? -1 : Math.round(m * 100), n]; }) : []; };
 /** O cheiro: seis letras por pedaço de terra, uma por cor, de `0` (nada) a 63 passos acima, ou seis espaços onde só há água. Lido em web/src/marks.ts. */
 export function encodeMarks(w: World): string {
   if (!w.marks) return ''; const dry = w.dryLand(), { scent } = w.marks; let out = ''; for (let k = 0; k < scent.length; k++) out += dry[Math.floor(k / FAMILIES)] ? String.fromCharCode(48 + Math.round(felt(scent[k]!) * 63)) : ' '; return out;

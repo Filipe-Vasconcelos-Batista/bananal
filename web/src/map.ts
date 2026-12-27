@@ -6,6 +6,7 @@ import { Shore } from './ebb';
 import { drawCrest } from './guise';
 import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
+import { drawLodged } from './lodgers';
 import { drawMound } from './larder';
 import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
@@ -361,6 +362,7 @@ export class IslandMap {
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.seabirds && !this.film && z > 0.8 && c.aloft && live.fishing.has(c.id)) drawCatch(g, c.r, this.still ? 0.25 : (now / 600 + c.id * 0.37) % 1);
       if (hello.cleaning && !this.film && this.zoom > 1.4) drawTicks(g, c.mites ?? 0, c.r, c.id);
+      if (hello.lodgers && !this.film && this.zoom > 1.4) { const l = live.lodged.get(c.id); if (l) drawLodged(g, l, c.r); }
       if (hello.cleaning && !this.film && z > 0.8 && c.picking) drawShine(g, c.r, this.still ? 0.5 : (now / 700 + c.id * 0.37) % 1);
       if (FESTIVE && c.named) {
         const r = c.r; g.fillStyle = '#d7263d'; g.beginPath(); g.moveTo(r * 0.25, -r * 0.62); g.lineTo(r * 0.25, r * 0.62); g.lineTo(-r * 1.05, r * 0.25); g.closePath(); g.fill();

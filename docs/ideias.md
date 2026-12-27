@@ -8,7 +8,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **Se o mundo nunca parar de mudar, a variedade fica?** Uma mudança na comida abre espaço por uns anos, e depois fecha-se. Falta ver o que acontece se ela se repetir.
 - **Árvores que crescem.** Hoje nascem já adultas. Hão de nascer rasteiras e crescer com a luz que apanham, umas com pressa e madeira fraca, outras devagar e para durar.
-- **O parasita com duas casas.** Um ajudante está a fazê-lo.
 
 ## As próximas, por ordem
 
@@ -28,7 +27,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Árvores de inverno.** Folhas que caem com o frio e rebentam na primavera, com o que isso muda para quem vive delas.
 - **Uma erva que evolua.** As árvores têm genes, a erva não.
 - **Migrações com o clima.** Já aprenderam a seguir a fruta. Nunca se viu seguirem as faixas de calor, e três experiências não chegaram para o dizer.
-- **O parasita com duas casas.** Vive na presa, e só se multiplica se um caçador a comer.
 - **A cortiça espalha-se onde há mais fogo?** Numa experiência sobre outra coisa pareceu que sim. O gene já existe, falta fazer a pergunta a sério.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
 - **O alarme dos outros.** Uma espécie que se aproveita do aviso de outra. O grito já existe.
