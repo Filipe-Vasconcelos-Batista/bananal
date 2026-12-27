@@ -4,11 +4,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, em [0,1], menos três da forma (ver `lowest`). A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar', 'comprido', 'frente', 'cauda', 'barbatanas', 'lugar', 'figado', 'ritmo', 'mos', 'obra'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33, long: 34, front: 35, tail: 36, fins: 37, place: 38, liver: 39, pace: 40, mill: 41, dam: 42 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar', 'comprido', 'frente', 'cauda', 'barbatanas', 'lugar', 'figado', 'ritmo', 'mos', 'obra', 'abreCorpo', 'abreComida', 'abreBichos', 'abreSitio', 'abreCheiro', 'abreOuvido', 'fecho'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33, long: 34, front: 35, tail: 36, fins: 37, place: 38, liver: 39, pace: 40, mill: 41, dam: 42, openBody: 43, openFood: 44, openOthers: 45, openPlace: 46, openSmell: 47, openSound: 48, shut: 49 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga, o pelo, a juba, o paladar, a forma do corpo, o fígado, o ritmo, as mós e a obra vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga, o pelo, a juba, o paladar, a forma do corpo, o fígado, o ritmo, as mós, a obra e os sentidos por fechar vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -38,6 +38,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.pace, 0],
   [G.mill, 0],
   [G.dam, 0],
+  [G.openBody, 0], [G.openFood, 0], [G.openOthers, 0], [G.openPlace, 0], [G.openSmell, 0], [G.openSound, 0], [G.shut, 0.5],
 ];
 
 export const INPUTS = [
@@ -133,6 +134,7 @@ export function randomGenome(rng: Rng, growing = false): Genome {
   g[G.aqua] = rng.range(0, 0.6);
   g[G.hue] = rng.next();
   g[G.breath] = MIDDLE;
+  g[G.shut] = 0.5;
   for (let i = NG; i < g.length; i++) g[i] = rng.gauss() * 0.8;
   if (growing) for (let h = 0; h < BORN; h++) { g[HEAD + h * UNIT] = h + 1; g[HEAD + h * UNIT + 1] = 0; }
   return g;

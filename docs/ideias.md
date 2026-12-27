@@ -18,7 +18,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Que nunca chegaram a ser feitas
 
-- **Nascer com o instinto e afiná-lo em vida.** O cérebro com que se nasce é o cérebro com que se morre: só as opiniões sobre cores e sabores é que mudam. Falta um gene que deixe as ligações mexerem-se com o que corre bem ou mal, e que custe energia. Quem nasce num mundo que não muda ganha pouco com isso.
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.

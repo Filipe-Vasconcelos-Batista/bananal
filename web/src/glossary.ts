@@ -45,4 +45,11 @@ export const MEANS = [
   'Se é mais comprido ou mais largo do que o corpo de sempre. O comprido nada mais depressa e vira-se mais devagar.', 'Se é mais largo à frente ou atrás. A meio é igual dos dois lados.', 'Empurra na água, mas custa a virar e perde calor.', 'Travam na água. Longe do meio do corpo, servem de leme.', 'Tira a maior parte do mal da fruta venenosa, e gasta energia todos os dias.', 'Faz tudo mais devagar e na mesma medida: gasta menos, anda, come e morde mais devagar, espera mais entre crias e envelhece mais tarde.',
   'Dentes de moer: com eles a erva rija custa menos a arrancar e alimenta mais. Gastam energia todos os dias, e mordem pior.',
   'O jeito para fazer represas: parado à beira de um rio, larga paus na água, e atrás deles forma-se um charco. Cada pau custa energia.',
+  'Quanto ainda mudam em vida as ligações do que sente do próprio corpo, como a fome e a sede. Gasta energia.',
+  'Quanto ainda mudam em vida as ligações da comida que vê. Gasta energia.',
+  'Quanto ainda mudam em vida as ligações dos outros bichos que vê. Gasta energia.',
+  'Quanto ainda mudam em vida as ligações do que sente do sítio onde está, como a água e a luz. Gasta energia.',
+  'Quanto ainda mudam em vida as ligações dos cheiros. Gasta energia.',
+  'Quanto ainda mudam em vida as ligações do que ouve. Gasta energia.',
+  'Até que idade mudam as ligações que nasceram abertas.',
 ];

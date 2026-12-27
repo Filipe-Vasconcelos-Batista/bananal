@@ -12,7 +12,7 @@ import { MIDDLE } from './stamina.ts';
  * que vieram depois estão no valor com que todos nascem.
  */
 export const FIRST: readonly number[] = (() => {
-  const g = new Array<number>(NG).fill(0); g[G.size] = g[G.speed] = g[G.vision] = 0.2; g[G.fov] = g[G.invest] = g[G.mutation] = 0.5; g[G.hue] = 0.05; g[G.breath] = MIDDLE; return g;
+  const g = new Array<number>(NG).fill(0); g[G.size] = g[G.speed] = g[G.vision] = 0.2; g[G.fov] = g[G.invest] = g[G.mutation] = 0.5; g[G.hue] = 0.05; g[G.breath] = MIDDLE; g[G.shut] = 0.5; return g;
 })();
 /**
  * Um bicho do nada com o corpo dos primeiros. Os dados do corpo lançam-se à mesma e deitam-se fora: gasta exatamente os que `randomGenome`

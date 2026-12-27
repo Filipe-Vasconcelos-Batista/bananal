@@ -60,6 +60,7 @@ const RULES: [string, [string, string][]][] = [
     ['inverno', 'Árvores de inverno: onde gela o frio estraga as folhas, e há árvores que as largam antes'],
     ['rijeza', 'Erva rija: a erva ganha um gene, e pode ficar dura de comer mas lenta a crescer'],
     ['mos', 'Mós: dentes para a erva rija, que gastam e mordem mal (traz a erva rija)'],
+    ['afinar', 'Afinar em vida: nasce-se com algumas ligações do cérebro por fechar, e o que acontece ainda as muda'],
     ['represas', 'Represas: quem as fizer põe paus no rio, e nasce um charco que serve a todos'],
     ['crescer', 'Árvores que crescem: nascem rasteiras, e umas têm pressa e outras duram'],
     ['travo', 'Fruta verde dura: há árvores que não a deixam comer antes de tempo'],
