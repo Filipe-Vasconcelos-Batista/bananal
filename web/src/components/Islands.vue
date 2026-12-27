@@ -51,6 +51,7 @@ const RULES: [string, [string, string][]][] = [
     ['disfarce', 'Quem está quieto e tem a cor do chão vê-se mal, e quem se mostra parece maior'],
     ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
     ['grito', 'Voz: podem gritar, custa energia e ouve-se longe'],
+    ['fogo', 'Fogo: caem raios, e o mato seco arde'],
     ['barulho', 'Barulho: quem se mexe ouve-se, também no mato e às escuras'],
     ['forma', 'Corpos que mudam de forma: compridos, largos, com cauda ou barbatanas'],
     ['emboscada', 'Emboscadas: quem está escondido numa toca pode morder quem passa (com tocas)'],

@@ -1,4 +1,5 @@
 import { drawShout } from './shout-draw.ts';
+import { corky, drawFire } from './fire.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
 import { Shore } from './ebb';
 import { drawCrest } from './guise';
@@ -241,9 +242,9 @@ export class IslandMap {
   /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor ou cheiro a folha roída. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
       const shape = t.tall === null ? '' : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
-      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : ''].filter(Boolean).join(' ');
+      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : ''].filter(Boolean).join(' ');
     }
     return null;
   }
@@ -312,6 +313,7 @@ export class IslandMap {
     g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b);
     if (this.realms && live.marks && !this.film && !this.old) this.kingdoms.draw(g, live.marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still);
     this.water(g, now);
+    if (hello.fire && !this.film && !this.old) drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6);
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 

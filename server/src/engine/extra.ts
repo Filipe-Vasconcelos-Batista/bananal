@@ -73,4 +73,8 @@ export const EXTRA: readonly Extra[] = [
   { name: 'grito: quanto', on: (w) => !!w.shout, feel: (w) => w.shout!.heard[0] },
   { name: 'grito: lado', on: (w) => !!w.shout, feel: (w) => w.shout!.heard[1] },
   { name: 'grito: da minha cor', on: (w) => !!w.shout, feel: (w) => w.shout!.heard[2] },
+  // O calor de um fogo por perto, e de onde vem. Não diz que queima.
+  { name: 'fogo: quanto', on: (w) => !!w.fire, feel: (w) => w.fire!.felt[0] },
+  { name: 'fogo: lado', on: (w) => !!w.fire, feel: (w) => w.fire!.felt[1] },
+  { name: 'fogo: frente', on: (w) => !!w.fire, feel: (w) => w.fire!.felt[2] },
 ];

@@ -21,9 +21,12 @@ import type { Rng } from './rng.ts';
  *
  * E as que nascem com a regra do cheiro a folha roída (ver outcry.ts) têm mais um, a seguir ao lugar dos outros dois, que também começa a zero:
  * - socorro: quanto cheiro larga por cada folha que lhe arrancam. Paga-se em fruta, e só quando se usa.
+ *
+ * E as das ilhas com fogo (ver fire.ts) têm ainda outro, no fim, também a zero no princípio:
+ * - cortiça: quantas vezes escapa quando o fogo lhe chega. Paga-se em fruta, todos os dias.
  */
-export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro'] as const;
-export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8 } as const;
+export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça'] as const;
+export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9 } as const;
 /** A versão pertence à ilha e guarda-se com ela: diz quantos genes tem cada árvore e cada fruto. */
 export type FloraVersion = 1 | 2;
 /** Genes da primeira versão. */
@@ -46,9 +49,11 @@ export const HUSK_COST = 0.2;
 export const ROOT_COST = 0.15;
 /** Parte dos frutos que se perde por ter todo o perfume. Quem não tem nenhum não paga nada. */
 export const PERFUME_COST = 0.15;
+/** Parte dos frutos que se perde por ter a cortiça toda. */
+export const CORK_COST = 0.12;
 /** Quantas vezes o ritmo de sempre dá esta árvore, com este tempo. */
 export const yieldOf = (g: Flora, dry: boolean): number =>
-  (1 - HUSK_COST * (2 * g[F.husk]! - 1)) * (1 + (dry ? 1 : -ROOT_COST) * (2 * g[F.root]! - 1)) * (1 - PERFUME_COST * (g[F.perfume] ?? 0)) / pulpOf(g[F.pulp]!);
+  (1 - HUSK_COST * (2 * g[F.husk]! - 1)) * (1 + (dry ? 1 : -ROOT_COST) * (2 * g[F.root]! - 1)) * (1 - PERFUME_COST * (g[F.perfume] ?? 0)) * (1 - CORK_COST * (g[F.cork] ?? 0)) / pulpOf(g[F.pulp]!);
 /** Probabilidade de uma árvore secar quando começa uma seca: só quem tem a raiz mais curta do que a média. */
 export const WITHER = 0.5;
 export const withers = (root: number): number => WITHER * Math.max(0, 1 - 2 * root);
