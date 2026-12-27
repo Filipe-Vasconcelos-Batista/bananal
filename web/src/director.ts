@@ -5,6 +5,7 @@
 import type { Site } from './sites.ts';
 import { mainOf } from './attacks.ts';
 import { MANED } from './display.ts';
+import { Following, type Pair } from './brood.ts';
 import type { Fight } from './fights.ts';
 import type { Glance } from './glances.ts';
 import type { Bicho, Critter, Entry, Frame, Status } from './net';
@@ -17,14 +18,14 @@ export interface Card { id: number; name: string; species: string; why: string }
 export interface Scene {
   now: number; frame: Frame; status: Status; bicho: Bicho | null; /** o bicho seguido já não existe */ lost: boolean;
   entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null; /** o último terramoto, enquanto é novo */ quake?: { x: number; y: number; force: number; wave: number } | null; /** de que vulcão fala uma notícia, onde há mais do que um */ mouthOf?: (e: Entry) => { x: number; y: number } | null;
-  /** o tamanho do mundo, se não for o de uma ilha só */ w?: number; h?: number; /** o que só se vê com o tempo devagar, e o nome de uma espécie pelo número */ fights?: readonly Fight[]; glances?: readonly Glance[]; burning?: { x: number; y: number }[]; nameOf?: (species: number) => string | undefined;
+  /** o tamanho do mundo, se não for o de uma ilha só */ w?: number; h?: number; /** o que só se vê com o tempo devagar, e o nome de uma espécie pelo número */ fights?: readonly Fight[]; /** as crias que têm por perto quem as gerou */ brood?: readonly Pair[]; glances?: readonly Glance[]; burning?: { x: number; y: number }[]; nameOf?: (species: number) => string | undefined;
 }
 /** O que se quer ver. «tudo» é o realizador a escolher sozinho, e «seguir» fica com o mesmo bicho até ele morrer. */
 export type Focus = 'tudo' | 'lutas' | 'encontros' | 'evolução' | 'ilha' | 'seguir';
-const ONLY: Record<Exclude<Focus, 'tudo'>, readonly Kind[]> = { lutas: ['luta', 'caça'], encontros: ['encontro', 'par', 'nascimento'], evolução: ['linhagem', 'espécie'], ilha: ['desembarque', 'paisagem', 'bananal', 'vulcão', 'terramoto', 'incêndio', 'tempo', 'noite', 'crónica'], seguir: ['notável', 'batizado', 'bicho'] };
+const ONLY: Record<Exclude<Focus, 'tudo'>, readonly Kind[]> = { lutas: ['luta', 'caça'], encontros: ['encontro', 'par', 'nascimento', 'cria'], evolução: ['linhagem', 'espécie'], ilha: ['desembarque', 'paisagem', 'bananal', 'vulcão', 'terramoto', 'incêndio', 'tempo', 'noite', 'crónica'], seguir: ['notável', 'batizado', 'bicho'] };
 /** A que velocidade o mundo anda de verdade: um mundo pesado pedido a 64× pode ir quase a 1×. */
 export function pace(s: { speed: number; tps: number }): number { if (!s.speed || !s.tps) return s.speed; const real = s.tps / 30; return Math.min(s.speed, [1, 4, 16, 64].find((v) => real <= v * 1.3) ?? 64); }
-export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho' | 'luta' | 'encontro' | 'par' | 'incêndio' | 'terramoto' | 'linhagem' | 'desembarque';
+export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho' | 'luta' | 'encontro' | 'par' | 'incêndio' | 'terramoto' | 'linhagem' | 'desembarque' | 'cria';
 export interface Shot {
   n: number; kind: Kind; key: string; /** bicho a filmar, ou 0 */ id: number; prey: number; species: number; entry: Entry | null; why: string;
   x: number; y: number; /** raio da ilha a mostrar, em unidades do mapa */ span: number; /** não havia nada do que se pediu, e mostra-se outra coisa entretanto */ waiting?: boolean;
@@ -178,7 +179,7 @@ export function crowd(points: { x: number; y: number }[], cell = 260): { x: numb
 }
 
 /** Quanto interessa cada tipo de plano, antes de descontar os que se viram há pouco. */
-const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6, luta: 5, encontro: 3.4, par: 3.6, incêndio: 5, terramoto: 5.2, linhagem: 3, desembarque: 4.4 };
+const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6, luta: 5, encontro: 3.4, par: 3.6, incêndio: 5, terramoto: 5.2, linhagem: 3, desembarque: 4.4, cria: 4.8 };
 const REST = 7, MEMORY = 12;
 
 const pace1 = (s: Scene) => s.status.speed > 0 && s.status.speed <= 4;
@@ -206,6 +207,7 @@ export class Director {
   constructor(random: () => number, travel: (shot: Shot, s: Scene) => number) { this.random = random; this.travel = travel; }
 
   /** Só quem está na água ou acabou de sair: desde quando lá está, e quando saiu, ou 0. E quem já se viu desembarcar. */
+  private after = new Following(); private pairs: readonly Pair[] | null = null;
   private shore = new Map<number, { since: number; out: number }>(); private landed: { id: number; at: number }[] = [];
   /** Depois de uma falha na ligação não se sabe o que aconteceu: começa um plano novo. */
   reset(): void { this.shot = null; this.caption = null; this.line = null; this.last = null; this.maxId = 0; this.newborn = []; this.lastTick = -1; this.shore.clear(); this.landed = []; }
@@ -234,6 +236,8 @@ export class Director {
     } else this.shore.clear();
     for (const id of this.shore.keys()) if (!s.frame.critters.has(id)) this.shore.delete(id);
     this.landed = this.landed.filter((l) => s.now - l.at < 9000).slice(-12);
+    // O mesmo aviso do servidor só se olha uma vez.
+    if (!pace1(s)) this.after.clear(); else if (s.brood && s.brood !== this.pairs) { this.pairs = s.brood; this.after.look(s.brood, (id) => s.frame.critters.get(id)); }
     if (!s.entries.length) return;
     if (this.read >= 0) for (const e of s.entries) { if (e.id <= this.read) break; if (!(e.type === 'morte' && e.title === this.mourned)) this.news.push({ e, at: s.now }); }
     this.read = s.entries[0]!.id;
@@ -328,6 +332,7 @@ export class Director {
       const fight = fights.map((x) => [worth(x), x] as const).sort((p, q) => q[0] - p[0]).slice(0, 3); for (const [, x] of fight) body('luta', x.a, 1, { prey: x.b.id, why: this.bout(x.a, x.b, x.both), span: 110 + x.a.r * 4, hold: 14_000 });
       const meet = (kinds: number[]) => some((s.glances ?? []).filter((g) => kinds.includes(g.kind) && f.critters.has(g.id) && f.critters.has(g.other)));
       for (const [kind, g] of [['encontro', meet([1, 2, 3, 4])], ['par', meet([5, 6])]] as const) if (g) body(kind, f.critters.get(g.id)!, 1, { prey: g.other, why: String(g.kind), span: 130 });
+      const kin = some(this.after.now().filter((p) => f.critters.has(p.kid) && f.critters.has(p.parent))); if (kin) body('cria', f.critters.get(kin.kid)!, 1, { prey: kin.parent, span: 100 });
       const hunt = this.hunt(list); if (hunt) body('caça', hunt[0], 1, { prey: hunt[1].id, span: 130 });
       const thin = any(list.filter((c) => c.energy < 0.2)); if (thin) body('fome', thin);
     }
@@ -443,6 +448,7 @@ export class Director {
       const o = s.frame.critters.get(t.prey), who = o ? o.species === s.frame.critters.get(t.id)?.species ? 'outro da mesma espécie' : this.called(o.species) : 'outro bicho';
       return { key: `olhar-${t.why}`, say: [() => ({ 1: `Desvia-se de ${who}. Bichos daquela cor já o morderam.`, 2: `Desvia-se de ${who}.`, 3: `Vira-se para ${who}, de uma cor que mal conhece.`, 4: `Vira-se para ${who}.`, 5: 'Escolheu outro para terem uma cria.', 6: 'Recusou outro que podia ser par dele.' })[t.why] ?? ''] };
     }
+    if (t.kind === 'cria') return { key: 'atrás', ok: () => this.after.now().some((p) => p.kid === t.id), say: [() => 'É uma cria, e anda atrás de quem a gerou.', () => 'Ainda não cresceu. Quem a gerou vai à frente, e ela vai atrás.'] };
     if (t.kind === 'desembarque') return { key: 'desembarque', say: [() => 'Estava na água e acabou de sair para terra.', () => 'Saiu do mar há pouco e anda agora em seco.'] };
     if (t.kind === 'fome') return TOPICS.find((x) => x.key === 'energia' && x.ok!(this.ctx()())) ?? null;
     if (t.kind === 'mar') return TOPICS.find((x) => x.key === 'nadar')!;

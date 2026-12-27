@@ -30,7 +30,7 @@ import { asked, welcome } from './newcomers.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
-import { birthMap, courses, encodeDams, encodeSeaAir, encodeFights, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeLunges, encodeMarks, encodeMounds, encodeSeams, encodeTremor, encodeHunts, encodeShoals, encodeLeaves, encodeLines, encodeLodged, encodeShapes, encodeSprings, lineStats, encodeLight, encodeSizes, encodeWinter, encodeCones, encodeSwarms, encodeCraters, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, lightStats, nightStats, oldBeds, swarmStats, Tufts, Woods } from './frame.ts';
+import { birthMap, courses, encodeBrood, encodeDams, encodeSeaAir, encodeFights, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeLunges, encodeMarks, encodeMounds, encodeSeams, encodeTremor, encodeHunts, encodeShoals, encodeLeaves, encodeLines, encodeLodged, encodeShapes, encodeSprings, lineStats, encodeLight, encodeSizes, encodeWinter, encodeCones, encodeSwarms, encodeCraters, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, lightStats, nightStats, oldBeds, swarmStats, Tufts, Woods } from './frame.ts';
 import { progress } from './progress.ts';
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
@@ -402,6 +402,7 @@ const timer = setInterval(() => {
     const blaze = world.fire && loops % 6 === 0 && (world.fire.burning.size || burning) ? JSON.stringify({ t: 'fogo', v: [...world.fire.burning.keys()] }) : null; if (blaze) burning = world.fire!.burning.size > 0;
     const hunts = world.company && loops % 6 === 0 && slow ? JSON.stringify({ t: 'caçadas', v: encodeHunts(world) }) : null;
     const fights = world.encounters && loops % 6 === 0 && slow ? JSON.stringify({ t: 'lutas', v: encodeFights(world) }) : null;
+    const brood = world.raising && loops % 6 === 0 && slow ? JSON.stringify({ t: 'crias', v: encodeBrood(world) }) : null;
     // Os cardumes andam ainda mais devagar do que os enxames.
     const shoals = world.depths && loops % 6 === 0 ? JSON.stringify({ t: 'cardumes', v: encodeShoals(world), ...(world.seabirds && { quem: encodeFishing(world) }) }) : null;
     const leaves = world.leaves && loops % 6 === 0 ? JSON.stringify({ t: 'folhas', ...encodeLeaves(world) }) : null;
@@ -442,6 +443,7 @@ const timer = setInterval(() => {
       if (blaze) c.ws.send(blaze);
       if (hunts) c.ws.send(hunts);
       if (fights) c.ws.send(fights);
+      if (brood) c.ws.send(brood);
       if (shoals) c.ws.send(shoals);
       if (leaves) c.ws.send(leaves);
       if (holes) c.ws.send(holes);

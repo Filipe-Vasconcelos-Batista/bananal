@@ -40,7 +40,7 @@ function step(now: number): void {
   const frame = live.cur, status = state.status; if (!frame || !status) return;
   if (now - asked > 6000) { asked = now; api<Scene['notables']>('notaveis').then((n) => { notables = n; }, () => { /* tenta outra vez a seguir */ }); }
   const was = director.shot;
-  director.step({ now, frame, status: { ...status, speed: pace(status) }, w: hello.w, h: hello.h, fights: live.fights, glances: live.glances, nameOf: (id) => status.species.find((x) => x.id === id)?.name, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: state.hello?.taste, quake: onFault(live.tremor, frame.tick, pace(status)), volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters) });
+  director.step({ now, frame, status: { ...status, speed: pace(status) }, w: hello.w, h: hello.h, fights: live.fights, brood: live.brood, glances: live.glances, nameOf: (id) => status.species.find((x) => x.id === id)?.name, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: state.hello?.taste, quake: onFault(live.tremor, frame.tick, pace(status)), volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters) });
   const t = director.shot!, c = director.caption, o = caption.value;
   if (t !== was) { shot.value = t.n; if (t.id !== state.followId) follow(t.id); }
   if (c?.key !== o?.key || c?.text !== o?.text || c?.title !== o?.title || c?.sub !== o?.sub) caption.value = c;
