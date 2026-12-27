@@ -66,7 +66,8 @@ export class Store {
       CREATE TABLE IF NOT EXISTS census(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS album(tick INTEGER PRIMARY KEY, body BLOB);
-      CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);`);
+      CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);
+      CREATE TABLE IF NOT EXISTS ages(since INTEGER PRIMARY KEY, body TEXT);`);
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
     for (const c of LATER) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
     // O Natal vem todos os anos e chegou a encher um terço das notícias importantes: passou a notícia pequena.
@@ -243,6 +244,11 @@ export class Store {
   between(from: number, to: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE tick >= ? AND tick < ? ORDER BY id LIMIT 5000').all(from, to) as never;
   }
+  /** As eras que já acabaram e têm nome (ver ages.ts), da mais antiga para a mais nova. Depois de escritas não mudam. */
+  ages<T>(): T[] { return (this.db.prepare('SELECT body FROM ages ORDER BY since').all() as { body: string }[]).map((r) => JSON.parse(r.body) as T); }
+  addAge(since: number, a: unknown): void { this.db.prepare('INSERT OR IGNORE INTO ages VALUES(?, ?)').run(since, JSON.stringify(a)); }
+  allStats(): StatRow[] { return this.db.prepare('SELECT * FROM stats ORDER BY tick').all() as never; }
+  typed(type: string): { tick: number; title: string }[] { return this.db.prepare('SELECT tick, title FROM entries WHERE type = ? ORDER BY tick').all(type) as never; }
   /** As medidas de um período, com o último instante incluído: a que se tira à meia-noite do último dia ainda é desse período. */
   statsIn(from: number, to: number): StatRow[] { return this.db.prepare('SELECT * FROM stats WHERE tick > ? AND tick <= ? ORDER BY tick').all(from, to) as never; }
   /** Os balanços de cada ano e, onde já se media o rio, quantos eram de cada espécie nesse mesmo instante. */

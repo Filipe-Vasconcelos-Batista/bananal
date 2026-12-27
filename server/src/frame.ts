@@ -1,6 +1,6 @@
 import { voice } from './engine/shout.ts';
 import { bared } from './engine/ambush.ts';
-import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
+import { BANANA, DAY, H, SIZE, TILE, TW, W, YEAR } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
@@ -11,6 +11,7 @@ import { LEAST as HOLDS } from './engine/dams.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
 import { BUG, FAMILIES, familyOf, LEAST } from './engine/insects.ts';
+import { platesOf } from './engine/plates.ts';
 import { SPRING } from './engine/rivers.ts';
 import { seasonOf } from './engine/geography.ts';
 import { shareOf } from './engine/grass.ts';
@@ -234,6 +235,20 @@ export function encodeMarks(w: World): string {
 export function encodeVolcano(w: World): { x: number; y: number; most: number; reach: number; on: boolean; quiet: number; name: string; hot: number[] } | null {
   const v = w.volcano; if (!v) return null;
   return { x: (v.x + 0.5) * TILE, y: (v.y + 0.5) * TILE, most: v.most * TILE, reach: Math.round(Math.max(0, v.reach) * TILE), on: v.left > 0, quiet: v.quiet < 0 ? -1 : seasonOf(w.tick) - seasonOf(v.quiet), name: v.told.land ? v.name : '', hot: [...v.hot].flatMap(([i, until]) => [i, Math.max(1, Math.ceil((until - w.tick) / COOLS * 9))]) };
+}
+/** Os vulcões que nascem e morrem, cada um na forma de `encodeVolcano` com mais: o raio da cratera, há quantos anos morreu, ou −1, e a linha onde está; e as cinzas que taparam o sol. Lido em web/src/craters.ts. */
+export function encodeCraters(w: World): { all: { id: number; label: string; x: number; y: number; most: number; reach: number; pit: number; on: boolean; quiet: number; name: string; dead: number; dry: boolean; hot: number[] }[]; skies: [at: number, much: number][] } | null {
+  const c = w.craters; if (!c) return null; const hot = c.all.map(() => [] as number[]), awake = c.all.flatMap((v, k) => v.left || v.quiet >= 0 && w.tick - v.quiet < DAY ? [k] : []);
+  // Cada casa a arder é do vulcão acordado mais próximo.
+  if (awake.length) for (const [i, until] of c.hot) { const far = (k: number) => Math.hypot(i % TW - c.all[k]!.x, Math.floor(i / TW) - c.all[k]!.y), k = awake.reduce((a, b) => far(b) < far(a) ? b : a); hot[k]!.push(i, Math.max(1, Math.ceil((until - w.tick) / COOLS * 9))); }
+  return { all: c.all.map((v, k) => ({ id: v.id, label: v.name, x: (v.x + 0.5) * TILE, y: (v.y + 0.5) * TILE, most: Math.max(1, v.reach) * TILE, reach: Math.round(Math.max(0, v.reach) * TILE), pit: Math.round(v.pit * TILE), on: v.left > 0, quiet: v.quiet < 0 ? -1 : seasonOf(w.tick) - seasonOf(v.quiet), name: v.sea && v.dry ? v.name : '', dead: v.dead < 0 ? -1 : Math.floor((w.tick - v.dead) / YEAR), dry: v.dry, hot: hot[k]! })), skies: c.skies.map((s) => [s.at, Math.round(s.much * 1000) / 1000]) };
+}
+/** As bordas das placas, para quem quiser ver o que está por baixo: de que maneira se mexem (0 chocam, 1 afastam-se, 2 roçam) e as casas de cada uma. Lido em web/src/quakes.ts. */
+export function encodeSeams(w: World): { way: number; tiles: number[] }[] | null { return w.plates ? platesOf(w.seed).seams.map((s) => ({ way: ['choca', 'afasta', 'roça'].indexOf(s.way), tiles: s.tiles })) : null; }
+/** O último terramoto: quando foi, a força, em quantas casas de terra entrou a onda, e onde cedeu, três a três: x, y e quanto soltou, em centésimos. Lido em web/src/quakes.ts. */
+export function encodeTremor(w: World): { at: number; force: number; wave: number; spots: number[] } | null {
+  const q = w.quakes, t = q?.last; if (!q || !t) return null;
+  return { at: t.at, force: Math.round(t.force * 100) / 100, wave: t.wave, spots: t.broke.flatMap(([k, v]) => { const { tiles } = q.patches[k]!, i = tiles[tiles.length >> 1]!; return [(i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, Math.round(v * 100)]; }) };
 }
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;

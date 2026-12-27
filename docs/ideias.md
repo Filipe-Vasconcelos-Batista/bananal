@@ -7,7 +7,8 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## A ser feitas agora
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
-- **Vulcões que nascem, dormem e morrem.** Hoje três mundos têm um, sempre no mesmo sítio, que dorme e acorda. Falta poderem abrir noutro lado, ficar calados durante gerações, apagar-se de vez, e uma erupção muito grande que tape o sol do mundo todo. Uma sequência destas podia abrir uma era: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há. Matam quem lá está e deixam terra nova para quem chegar primeiro. A Novena é o sítio certo.
+- **Uma era aberta por vulcões.** Já há vulcões que nascem, dormem e morrem, e erupções que tapam o sol por umas estações. Falta o que dura: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há.
+- **Terramotos.** A tensão junta-se nas bordas presas e solta-se de uma vez: tocas que caem, encostas que deslizam e tapam rios, uma onda na costa baixa.
 
 ## As próximas, por ordem
 
@@ -31,3 +32,10 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## Que talvez nunca deem
 
 - **Um corpo que cresce como um embrião,** com braços a sair de qualquer sítio. É possível, mas com mil bichos ao mesmo tempo o computador talvez não aguente.
+
+## Das conversas de 27 de dezembro
+
+- **O mar sem ar.** Um aquecimento ou uma cinza muito grande tira o ar à água, e quem só vive no mar fica sem lugar. Tem de vir como consequência, não como castigo solto.
+- **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia.
+- **Pais que defendem, com infância.** O cuidado que há só dá comida, e está desligado em todos os mundos. Experimentar infância e cuidado juntos, com os pais a afastar quem ameaça a cria.
+- **Quanto se vive, por herança.** Hoje depende só do tamanho. Um corpo que dura mais gastaria energia a reparar-se. Por agora só três mortes em cada mil são de velhice, por isso vem depois da infância.

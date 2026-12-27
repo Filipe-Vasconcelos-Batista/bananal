@@ -19,6 +19,7 @@ export const SCENES: Record<Kind, [string, string]> = {
   desembarque: ['Entrada em terra', 'Aqui a vida começou no mar. Quem sai dele precisa de patas, e de encontrar o que comer.'],
   incêndio: ['Fogo', 'Mata quem não foge, e abre clareiras onde o mato tapava tudo.'],
   vulcão: ['Vulcão', 'A lava mata e faz terra nova.'],
+  terramoto: ['Terramoto', 'A borda entre duas placas cedeu.'],
   bananal: ['Floresta', 'As árvores também evoluem: na fruta, na casca, na altura.'],
   paisagem: ['O mundo', 'Cada ponto que se mexe é um bicho.'], tempo: ['O tempo que faz', 'Uma estação má muda quem consegue viver.'], noite: ['Noite', 'De noite vê-se menos, e caça-se de outra maneira.'],
   notável: ['Figura do mundo', 'Um dos que mais se destacam entre os vivos.'], batizado: ['Com nome dado', 'Alguém cá de casa deu-lhe este nome.'],
