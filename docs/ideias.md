@@ -8,10 +8,13 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
 - **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
+- **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
 
 ## As próximas, por ordem
 
-1. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
+1. **Haver sobras.** Nas ilhas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
+2. **O alarme dos outros,** agora que já há gritos.
+3. **O parasita com duas casas.**
 
 ## Que nunca chegaram a ser feitas
 
