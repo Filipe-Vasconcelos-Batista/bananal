@@ -2050,6 +2050,12 @@ Mais de metade da diferença vem de os que ouviam o sítio errado terem virado p
 
 Antes de ligar a regra contou-se se o ouvido podia servir. A quem caça, sim: em 21% e 47% do tempo com fome, em duas ilhas, havia uma presa que não se via e se teria ouvido. A quem é caçado, quase nunca.
 
+## Vale a pena gritar?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-grito.md) estão à parte. Os bichos ganharam uma voz que custa energia, se ouve longe e não quer dizer nada. Em cinco ilhas por braço (sementes 1851 a 1855), 25 anos cada, mediu-se a força média com que se gritava nos últimos dez. Deu 0,098 onde se ouve o que se grita ali e 0,181 onde cada um ouve o que se grita ao pé de outro. A diferença foi de −0,083, com um erro-padrão de 0,037. São 2,27 erros-padrão, e o limite era 2,78.
+
+Se for mais do que sorte, é ao contrário do que se esperaria de uma voz útil: ser ouvido fez calar. Gritar diz a todos onde se está, e quem caça também ouve. Em nenhuma ilha apareceu um chamamento que eu conseguisse reconhecer.
+
 ## A forma do corpo ajusta-se ao sítio onde se vive?
 
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-forma.md) estão à parte. A silhueta passou a herdar-se, e o que ela faz ao nadar, ao virar e ao guardar o calor mede-se no próprio contorno. Em cinco ilhas por braço (sementes 1821 a 1825), 25 anos cada, vi se quem vive na água tem uma forma que desliza melhor do que a de quem vive em terra. Teve, mais 0,163 com a física da sua forma, e mais 0,044 onde cada um vive com a física da forma de outro. A diferença foi de 0,120, com um erro-padrão de 0,088. São 1,36 erros-padrão, e o limite era 2,78. Em três ilhas foi para cima e em duas para baixo.

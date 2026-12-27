@@ -9,7 +9,7 @@ import { GENE, GENE_AT, genesOf } from '../src/genes.ts';
 import { hides } from '../src/guise.ts';
 
 test('a página e o motor contam a juba da mesma maneira', () => {
-  assert.equal(SWELL, ENGINE); assert.equal(GENE_AT[GENE.indexOf('Juba')], G.mane); const net = readFileSync(new URL('../src/net.ts', import.meta.url), 'utf8'); assert.ok(net.includes(`mane: v.getUint8(o + ${MANE_AT})`));
+  assert.equal(SWELL, ENGINE); assert.equal(GENE_AT[GENE.indexOf('Juba')], G.mane); const net = readFileSync(new URL('../src/net.ts', import.meta.url), 'utf8'); assert.ok(net.includes(`mane: state.hello.shout ? (v.getUint8(o + ${MANE_AT}) >> 4) / 15 : v.getUint8(o + ${MANE_AT})`));
   const no = { care: false, breath: false }; assert.ok(!genesOf(no).includes(GENE.indexOf('Juba'))); assert.ok(genesOf({ ...no, display: true }).includes(GENE.indexOf('Juba')));
 });
 test('eriçada vê-se bem maior do que deitada, e tanto maior quanto o gene', () => {
