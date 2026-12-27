@@ -6,13 +6,13 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
+- **Se o mundo nunca parar de mudar, a variedade fica?** Uma mudança na comida abre espaço por uns anos, e depois fecha-se. Falta ver o que acontece se ela se repetir.
 - **Árvores que crescem.** Hoje nascem já adultas. Hão de nascer rasteiras e crescer com a luz que apanham, umas com pressa e madeira fraca, outras devagar e para durar.
 - **Clareiras.** O número máximo de árvores fui eu que o pus, e quase todos os mundos grandes vivem encostados a ele. Uma semente há de pegar conforme a luz do sítio onde cai.
 - **O parasita com duas casas.** Um ajudante está a fazê-lo.
 
 ## As próximas, por ordem
 
-1. **Uma mudança abre espaço por uns anos?** Quando a fruta passou a comer-se madura, a variedade pareceu subir muito durante cinco anos e depois voltar atrás. Primeiro confirmar em ilhas novas. Depois, a pergunta que interessa: se o mundo nunca parar de mudar, a variedade fica?
 1. **Haver sobras.** Nas ilhas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
 2. **O alarme dos outros,** agora que já há gritos.
 3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.

@@ -2127,3 +2127,14 @@ Come-se melhor, mas não vivem mais bichos nem há mais maneiras de viver. Nos p
 ./dev.sh server node src/slack.ts 1911 25 dura > ilhas/1911-dura.json # semente, anos; o outro braço é «mole»
 ./dev.sh server node src/slack.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Uma mudança na comida abre espaço por uns anos?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-salto.md) estão à parte. Na experiência anterior pareceu haver um salto de variedade logo depois de a fruta passar a comer-se madura. Repeti-a em cinco ilhas novas por braço (sementes 1941 a 1945), só com os cinco anos a seguir à mudança. Contaram-se 5,587 modos de vida contra 4,463. A diferença é 1,123, com um erro-padrão de 0,165: são 6,82, e o limite era 2,78.
+
+Houve também mais bichos, 397 contra 281, e um modo de vida só conta a partir de 12. Parte do salto pode ser só isso. E passa: ao fim de dez anos, nas ilhas da outra experiência, já não se notava.
+
+```bash
+./dev.sh server node src/slack.ts 1941 10 dura 5 > ilhas/1941-dura.json # semente, anos, braço, e quantos dos últimos anos contam; o outro braço é «mole»
+./dev.sh server node src/slack.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

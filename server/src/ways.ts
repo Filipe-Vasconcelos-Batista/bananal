@@ -9,3 +9,11 @@ export function waysOfLife(all: readonly { genome: Genome }[]): number {
   const n = new Array<number>(18).fill(0); for (const c of all) n[wayOfLife(c.genome)]!++;
   return n.filter((k) => k >= WAY_OF).length;
 }
+/**
+ * Quantos modos de vida há de facto, sem depender de quantos bichos há: 2 se forem dois do mesmo tamanho, pouco mais de 1 se um deles tiver quase todos.
+ * É a exponencial da entropia. `waysOfLife` precisa de 12 bichos num modo, e por isso sobe quando a ilha se enche, mesmo que ninguém tenha mudado.
+ */
+export function evenWays(all: readonly { genome: Genome }[]): number {
+  const n = new Array<number>(18).fill(0); for (const c of all) n[wayOfLife(c.genome)]!++; if (!all.length) return 0;
+  return Math.exp(-n.reduce((s, k) => k ? s + k / all.length * Math.log(k / all.length) : s, 0));
+}
