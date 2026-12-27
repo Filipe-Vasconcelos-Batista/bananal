@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { H, TH, TW, W } from '../src/engine/config.ts';
 import { THIN } from '../src/engine/brine.ts';
 import { BEAT, type Depths } from '../src/engine/depths.ts';
-import { ARRIVES, FISH, hits, LEAST, live, MOST, newcomer, settle, shoaling, SPLIT, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
+import { ARRIVES, FISH, hits, LEAST, leftOver, live, MOST, newcomer, settle, shoaling, SPLIT, WEAN, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { narrate } from '../src/chronicle.ts';
 import { World } from '../src/engine/world.ts';
@@ -43,4 +43,9 @@ test('precisa das algas do mar', () => { assert.throws(() => new World(5, false)
 test('a crónica diz o que mudou nos cardumes, uma vez por cada coisa', () => {
   const w = born(), d = w.depths!; d.shoals = Array.from({ length: 9 }, (_, i) => ({ ...fish([0.5, 0, 0]), id: i + 1 })); w.events.length = 0; w['lookForSchooling'](d); w['lookForSchooling'](d);
   assert.equal(w.events.length, 1); assert.match(narrate(w.events[0]!)!.text, /afastam/);
+});
+test('num mundo que já tinha cardumes, a comida grátis apaga-se aos poucos', () => {
+  const f: Fishery = { next: 2, told: [], old: 2, until: WEAN }; assert.equal(leftOver(f, 0), 1); assert.equal(leftOver(f, WEAN / 2), 0.5); assert.equal(leftOver(f, WEAN), 0); assert.equal(leftOver({ next: 1, told: [] }, 0), 0);
+  const after = (id: number, tick: number) => { const s = { ...fish(), id }; shoaling({ shoals: [s] } as unknown as Depths, f, water(0, tick), new Rng(1)); return total(s); };
+  assert.ok(after(1, 0) > ARRIVES); assert.ok(after(1, WEAN) < ARRIVES); assert.ok(after(2, 0) < ARRIVES);
 });

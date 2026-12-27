@@ -99,7 +99,7 @@ import { COIL, copyFoes, CRUSH, DOSE, HOLD, KIT, kitGenes, kitKeep, kitOf, lets,
 import { BITING, copyCompany, FIRST, GIANT, lately, noCompany, noteBite, PERIL, SHOWN, type Bites, type Company, type Hunt } from './company.ts';
 import { CHOICE, doubt, impression, LIMIT, parted, PATIENCE, type Couple, type Court } from './courtship.ts';
 import { copyNights, darkShare, eye, isNight, lamp, nocturnal, noNights, OWL_DAYS, OWLS, rest, SHINE, shine, type Hours, type Nights } from './night.ts';
-import { enliven, FISH, hits, isLiving, meanFish, newcomer, SCHOOLS, SHOWS, shoaling, type Living } from './fish.ts';
+import { enliven, FISH, hits, isLiving, meanFish, newcomer, SCHOOLS, SHOWS, shoaling, WEAN, type Living } from './fish.ts';
 import { airAfter, BEAT, breed, BREED, CLUMSY, copyDepths, deepAt, deepTiles, drift, KEEP as DIVE_KEEP, LOW, partOf, POD, POD_DAYS, SCHOOL, seafarer, sip, TOP, wildShoals, WORTH, type Depths, type Haul, type Shoal } from './depths.ts';
 import { APART, CAVES_IN, copyBurrows, CLIMB, digs, FITS, FRUIT as ROOTED, gallery, middle, MOST, MOUTH, NAP, OLD, partOf as shareIn, PEEK, ROOM, rootCaps, SETTLES, SLOWER, SPROUTS, STARCH, STILL, unearth, WORK, type Burrows, type Hole, type Part } from './burrows.ts';
 import { allAt, BEAT as WAFT, dryPatches, elsewhere, felt, leave as scentOf, noMarks, owner, packScent, patchAt, realms, REALM, unpackScent, wane, type Marks } from './marks.ts';
@@ -1199,7 +1199,7 @@ export class World {
   /** A partir daqui os cardumes são vivos: comem algas, passam fome, dividem-se e herdam. Num mundo a nascer há só um; os que já houver ficam com o que têm. Têm o dado do fundo do mar. */
   school(): void {
     if (!this.brine) throw new Error('os cardumes vivos precisam das algas do mar'); if (!this.depths) this.deepen(); const d = this.depths!, next = d.shoals.reduce((a, s) => Math.max(a, s.id), 0) + 1;
-    d.fish = { next, told: [] }; if (this.tick) { d.shoals = d.shoals.map(enliven); return; }
+    d.fish = { next, told: [] }; if (this.tick) { d.shoals = d.shoals.map(enliven); d.fish.old = next; d.fish.until = this.tick + WEAN; return; }
     const rng = new Rng(d.rng), on = this.shoalNow(), i = rng.pick(this.terrain.shallow.filter((k) => on[k])); d.shoals = [newcomer(d.fish.next++, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, rng.next() * 6.2832)]; d.rng = rng.s;
   }
   /** Notícia, uma vez por cada uma: os cardumes passaram a fugir, a apertar-se ou a descer. */

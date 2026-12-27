@@ -33,7 +33,7 @@ export interface Shoal { id: number; x: number; y: number; /** para onde vai */ 
 /** Energia que veio dos cardumes, e a que veio de tudo. */
 export type Haul = [deep: number, all: number];
 export interface Depths { /** o dado é só desta regra */ rng: [number, number, number, number]; shoals: Shoal[]; /** neste ano e no último completo */ year: Haul; last: Haul | null; /** há quantos dias se vê uma espécie do fundo, e se já foi notícia */ days: number; told: boolean; /** só onde os cardumes são vivos */ fish?: Fishery }
-export const copyDepths = (d: Depths): Depths => ({ ...d, rng: [...d.rng], shoals: d.shoals.map((s) => ({ ...s, ...('genes' in s && { genes: [...(s as Living).genes] }) })), year: [...d.year], last: d.last && [...d.last], ...(d.fish && { fish: { next: d.fish.next, told: [...d.fish.told] } }) });
+export const copyDepths = (d: Depths): Depths => ({ ...d, rng: [...d.rng], shoals: d.shoals.map((s) => ({ ...s, ...('genes' in s && { genes: [...(s as Living).genes] }) })), year: [...d.year], last: d.last && [...d.last], ...(d.fish && { fish: { ...d.fish, told: [...d.fish.told] } }) });
 
 /** Mar fundo acompanha a maré, como as algas. */
 export const deepAt = (e: number, sea: number): boolean => e <= sea - (SEA - DEEP);

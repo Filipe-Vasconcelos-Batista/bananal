@@ -1,6 +1,6 @@
-import { AREA, TILE, TW, TH, W, H } from './config.ts';
+import { AREA, TILE, TW, TH, W, H, YEAR } from './config.ts';
 import { SLIME, THIN } from './brine.ts';
-import { SCHOOL, type Depths, type Shoal } from './depths.ts';
+import { BREED, breed, SCHOOL, TOP, type Depths, type Shoal } from './depths.ts';
 import type { Rng } from './rng.ts';
 
 /**
@@ -17,7 +17,7 @@ export const FISH = { flee: 0, tight: 1, deep: 2 } as const;
 export type FishGenes = [flee: number, tight: number, deep: number];
 export interface Living extends Shoal { genes: FishGenes; /** quem lhe mordeu por último: onde estava, e quando */ bx: number; by: number; bt: number }
 /** O número do próximo cardume, e as notícias já dadas. */
-export interface Fishery { next: number; told: string[] }
+export interface Fishery { next: number; told: string[]; /** Só num mundo que já tinha cardumes: os antigos têm número abaixo de `old`, e o que cresciam do nada vai-se apagando até `until`. */ old?: number; until?: number }
 
 /** Quantos cabem. Muito antes disso costumam faltar as algas. */
 export const MOST = 40 * AREA;
@@ -38,6 +38,12 @@ export const ROAM = 9, DASH = 26, SCARED = 120, SPRINT = 0.012;
 /** Notícia: tantos cardumes, com este valor médio de um gene. */
 export const SCHOOLS = 8, SHOWS = 0.3;
 
+/**
+ * Num mundo onde já se vivia de peixe grátis, tirá-lo de um dia para o outro matava em poucos dias quase todos os que viviam dele (ver docs/ideias.md). Por isso apaga-se
+ * em linha reta, durante estes anos, e só nos cardumes que já lá estavam. O que nasce deles já só conta com as algas.
+ */
+export const WEAN = 20 * YEAR;
+export const leftOver = (f: Fishery, tick: number): number => f.until === undefined ? 0 : Math.max(0, Math.min(1, (f.until - tick) / WEAN));
 const STEP = 0.08, unit = (v: number): number => Math.max(0, Math.min(1, v));
 export const mutateFish = (g: FishGenes, rng: Rng): FishGenes => g.map((v) => rng.chance(0.5) ? unit(v + rng.gauss() * STEP) : v) as FishGenes;
 export const isLiving = (s: Shoal): s is Living => (s as Living).genes !== undefined;
@@ -75,8 +81,9 @@ export function live(s: Living, sea: Sea, rng: Rng): boolean {
 }
 /** Uma ronda de todos. */
 export function shoaling(d: Depths, f: Fishery, sea: Sea, rng: Rng): void {
-  const young: Living[] = [], list = d.shoals as Living[]; let n = list.length;
+  const young: Living[] = [], list = d.shoals as Living[]; let n = list.length; const free = leftOver(f, sea.tick);
   d.shoals = list.filter((s) => {
+    if (free && s.id < f.old!) s.top = Math.max(s.top, breed(s.top, TOP, BREED * free));
     if (!live(s, sea, rng)) { n--; return false; }
     if (s.top + s.low >= SPLIT && n < MOST) { n++; s.top /= 2; s.low /= 2; const k: Living = { ...s, id: f.next++, a: rng.next() * 6.2832, genes: mutateFish(s.genes, rng) }; settle(k); young.push(k); }
     return true;
