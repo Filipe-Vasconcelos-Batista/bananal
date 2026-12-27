@@ -55,6 +55,6 @@ test('é notícia o hábito que passou por três, e só esse', () => {
   for (let i = 0; i < 40; i++) follow(pupil, g, { mind: wise.mind, genome: g, tuned: wise }, 1); assert.equal(passed(pupil, g), null, 'só passou por dois'); assert.ok(handed(pupil, g).lived > 0.3);
   for (let i = 0; i < 40; i++) follow(last, g, { mind: pupil.mind, genome: g, tuned: pupil }, 1); const h = passed(last, g)!; assert.ok(h.by > 0.1); assert.ok(SENSES[h.sense]);
   const undone = { ...last, mind: g }; assert.equal(passed(undone, g), null, 'o que viveu desfê-lo');
-  const w = island(), c = w.creatures.find((x) => !w.suckles(x) || !x.parent)!; c.born = -9999; delete c.made; w['derive'](c); c.genome = g; c.tuned = last; w['lookForHabit'](w.upbringing!); const e = w.events.filter((x) => x.type === 'hábito'); assert.equal(e.length, 1); assert.match(narrate(e[0]!)!.text, /passou por três.*mais forte do que os genes mandavam/);
+  const w = island(), c = w.creatures.find((x) => !w.suckles(x) || !x.parent)!; c.born = -9999; delete c.made; w['derive'](c); c.genome = g; c.tuned = last; w['lookForHabit'](w.upbringing!); const e = w.events.filter((x) => x.type === 'hábito'); assert.equal(e.length, 1); assert.match(narrate(e[0]!)!.text, /genes de nenhum dos três.*mais forte do que os genes mandavam/);
   assert.equal(World.load(JSON.parse(print(w))).upbringing!.told, true);
 });

@@ -1882,7 +1882,7 @@ export class World {
     let best: Species | null = null, k = 0; for (const [id, m] of n) { const s = this.species.get(id)!; if (s.recognised && s.count >= OPEN_CLAN && m * 2 > s.count && m > k) { best = s; k = m; } }
     by.days = Math.max(0, by.days + (best ? 1 : -1)); if (!best || by.days < OPEN_DAYS) return; by.told = true;
     const kin = this.creatures.filter((c) => c.species === best!.id), wide = OPENS.map((g) => kin.filter((c) => c.genome[g]! >= OPENED).length), most = wide.indexOf(Math.max(...wide)), grown = kin.filter((c) => c.tuned?.shut);
-    this.emit('afinar', { id: best.id, nome: best.name, tem: k, total: best.count, sentido: SENSES[most]!, ...(grown.length && { feitos: grown.length, mudou: Math.round(100 * grown.reduce((a, c) => a + changed(c.tuned, c.genome), 0) / grown.length) }) });
+    this.emit('afinar', { id: best.id, nome: best.name, tem: k, total: best.count, sentido: SENSES[most]!, ...(this.upbringing && { pais: 1 }), ...(grown.length && { feitos: grown.length, mudou: Math.round(100 * grown.reduce((a, c) => a + changed(c.tuned, c.genome), 0) / grown.length) }) });
   }
   /** O vento deste instante. Sai da semente e da data. */
   get wind(): Wind { if (this.windOn !== this.tick) { this.windOn = this.tick; this.windNow = windAt(this.seed, this.tick); } return this.windNow; }

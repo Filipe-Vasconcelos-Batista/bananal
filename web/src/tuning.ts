@@ -6,7 +6,7 @@ const days = (v: number): string => { const n = Math.round(v * 10) / 10; return 
 const part = (v: number): string => v < 0.01 ? 'menos de 1%' : `${Math.round(v * 100)}%`;
 function from(h: { all: number; lived: number }): string {
   if (h.all < 0.005) return ' De quem o gerou não lhe veio quase nada.';
-  return ` Por crescer perto de quem o gerou, ficaram mais parecidas com as dele: mudaram ${part(h.all)} por causa disso. ${h.lived < h.all / 100 ? 'O que ele aprendeu a viver quase não conta aí: veio tudo dos genes dele.' : `Dessa mudança, ${part(Math.min(1, h.lived / h.all))} é coisa que alguém aprendeu a viver, e não está nos genes de ninguém.`}`;
+  return ` Dessa mudança, o que lhe veio de quem o gerou vale ${part(h.all)}: ${h.lived < h.all / 100 ? 'eram coisas dos genes dele.' : `cerca de ${part(Math.min(1, h.lived / h.all))} disso não está nos genes, aprendeu-o alguém a viver.`}`;
 }
 export function tells(t: Tuned): string {
   if (!t.open.length) return 'Nasceu com o cérebro todo fechado: não muda com o que lhe acontece.';
