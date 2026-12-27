@@ -1,5 +1,6 @@
 import { DAY } from './config.ts';
 import type { Flora } from './flora.ts';
+import type { Kin } from './pollen.ts';
 
 /**
  * As sementes que viajam na barriga. Sem esta regra, quem come fruta madura faz saltar a semente, no mesmo instante, para um sítio ao acaso ali à
@@ -12,5 +13,5 @@ export const GUT = [DAY / 4, DAY * 1.5] as const;
 export const BELLY = 4;
 /** Com estrume é como ter duas hipóteses de pegar em vez de uma. */
 export const dunged = (fertility: number): number => 1 - (1 - fertility) ** 2;
-export interface Seed { /** quem a leva */ by: number; /** quando a larga */ due: number; /** os genes e a altura da mãe */ genes?: Flora; tall?: number; crown?: number }
+export interface Seed { /** quem a leva */ by: number; /** quando a larga */ due: number; /** os genes e a altura da mãe, ou o que veio dela e do pai */ genes?: Flora; tall?: number; crown?: number; /** só onde há pólen: onde estavam a mãe e o pai */ kin?: Kin }
 export const copySeeds = (l: readonly Seed[]): Seed[] => l.map((s) => ({ ...s, ...(s.genes && { genes: [...s.genes] }) }));

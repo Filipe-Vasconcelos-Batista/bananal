@@ -1,5 +1,6 @@
 import { AREA, CELL, GW, SEASON } from './config.ts';
 import type { Flora } from './flora.ts';
+import type { Bred } from './pollen.ts';
 import type { Part } from './burrows.ts';
 import type { Tint } from './taste.ts';
 
@@ -30,7 +31,7 @@ export const TAKES = 0.3;
 /** Notícia: uma espécie com pelo menos tantos bichos que, num inverno, tirou do que tinha guardado esta parte do que comeu. */
 export const KEEPERS = 12, PROVIDENT = 0.1;
 
-export interface Buried { x: number; y: number; /** quem o enterrou, e quando */ by: number; at: number; /** a idade que tinha: debaixo da terra não envelhece */ age: number; genes?: Flora; tint?: Tint; tall?: number; crown?: number }
+export interface Buried { x: number; y: number; /** quem o enterrou, e quando */ by: number; at: number; /** a idade que tinha: debaixo da terra não envelhece */ age: number; genes?: Flora; tint?: Tint; tall?: number; crown?: number; /** só onde há pólen: de quem é a semente */ bred?: Bred }
 /** Frutos enterrados, desenterrados pelo dono, desenterrados por outro, e árvores que nasceram dos esquecidos. */
 export type Count = [buried: number, own: number, stolen: number, sprouted: number];
 /** `all` vai do mais antigo para o mais novo. */

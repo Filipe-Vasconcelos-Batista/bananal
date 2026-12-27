@@ -28,6 +28,7 @@ const RULES: [string, [string, string][]][] = [
     ['folhas', 'Folhas que se comem, pescoços e árvores altas'],
     ['socorro', 'Árvores que podem largar cheiro quando lhes roem as folhas (com folhas)'],
     ['guardas', 'Seiva doce: há árvores que dão de beber aos enxames, e estes podem picar quem lhes rói as folhas (traz enxames e folhas)'],
+    ['polen', 'Pólen: um enxame pode levá-lo de uma árvore para outra, e a semente fica com genes das duas (traz enxames)'],
     ['luz', 'Árvores que tapam o sol umas às outras, e noites que gelam a fruta'],
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
     ['perfume', 'Fruta perfumada, e um cheiro que diz de onde vem'],
