@@ -12,8 +12,8 @@ import type { World } from './world.ts';
  * diz, sempre o mesmo. Quando a água sobe enche-as todas. Quando desce fica nelas, até à altura do sítio mais baixo por onde pode fugir para o mar. Depois seca, mais depressa
  * onde faz calor e numa seca. As da parte baixa da praia enchem-se outra vez na maré seguinte. As de cima só nas marés vivas, e pelo meio ficam em seco.
  *
- * Uma poça é água do mar para quem lá está dentro ou a tem à frente: conta para o andar, o nadar e os sentidos da água, como a maré. Mais nada. As algas, as árvores e os rios
- * seguem o mar médio, como sempre. Ninguém sabe que uma poça vai secar.
+ * Uma poça é água do mar para quem lá está dentro ou a tem à frente: conta para o andar, o nadar e os sentidos da água, como a maré. Enquanto tiver água crescem lá
+ * algas, com as regras do mar baixo, e quando seca morrem. As árvores e os rios seguem o mar médio, como sempre. Ninguém sabe que uma poça vai secar.
  */
 /** De quantos em quantos instantes se faz a conta. Cabe um número certo de vezes numa maré, e por isso nunca se perde a hora em que a água está mais alta. */
 export const EVERY = DAY / 24;

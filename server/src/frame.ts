@@ -72,7 +72,7 @@ export class Lawn {
   look(w: World): this {
     if (!w.grass && !w.brine) return this; const sea = w.brine && w.shoalNow(), algae = w.brine?.algae, cap = w.grass ? w.lawnCaps() : new Float32Array(w.terrain.elevation.length), lawn = w.grass?.lawn ?? cap, film = w.verdure?.film, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
     this.rev++; const step = (old: number, now: number) => !first && Math.abs(now - old) < 0.7 ? old : Math.round(now);
-    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : film?.[i] && !(lawn[i]! > 0.1) ? 128 | step(old >> 3 & 7, film[i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] || algae?.[i] && w.pooled(i) ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : film?.[i] && !(lawn[i]! > 0.1) ? 128 | step(old >> 3 & 7, film[i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
     return this;
   }
   /** O que mudou depois desta volta, dois números por casa: qual é, e a altura e a falta juntas. */

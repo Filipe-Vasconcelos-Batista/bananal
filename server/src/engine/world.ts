@@ -464,7 +464,9 @@ export class World {
   /** Se a maré está agora por cima desta casa. */
   covered(i: number): boolean { return this.terrain.elevation[i]! <= this.brim; }
   /** Se há água do mar nesta casa agora: a maré, ou uma poça que ela deixou. */
-  awash(i: number): boolean { return this.covered(i) || !!this.moon && !this.moon.hollow && this.moon.deep[i]! > 0; }
+  awash(i: number): boolean { return this.covered(i) || this.pooled(i); }
+  /** Se esta casa é uma cova da praia com água, esteja ou não a maré por cima. */
+  pooled(i: number): boolean { return !!this.moon && !this.moon.hollow && this.moon.deep[i]! > 0; }
   landRev = 0;
   now: Fresh | null = null;
   riversRev = 0;
@@ -1542,13 +1544,13 @@ export class World {
     const key = `${this.landRev} ${this.sea}`; if (key === this.shoalsKey) return this.shoals;
     this.shoalsKey = key; const { shallow, elevation } = this.terrain; this.shoals = new Uint8Array(elevation.length); for (const i of shallow) if (elevation[i]! <= this.sea) this.shoals[i] = 1; this.coast = coastOf(shallow, elevation, this.sea); return this.shoals;
   }
-  /** Em cada instante crescem as algas de uma parte das casas. No mar não há seca, e o inverno conta menos. */
+  /** Em cada instante crescem as algas de uma parte das casas. No mar não há seca, e o inverno conta menos. Com uma lua, uma poça com água é mar baixo, e quando seca as algas dela morrem. */
   private bloomSea(b: Brine): void {
-    const on = this.shoalNow(), pace = FILM * (0.6 + 0.4 * this.growth); for (let i = this.tick % SWEEP; i < on.length; i += SWEEP) b.algae[i] = on[i] ? regrow(b.algae[i]!, 1, pace) : 0;
+    const on = this.shoalNow(), pace = FILM * (0.6 + 0.4 * this.growth); for (let i = this.tick % SWEEP; i < on.length; i += SWEEP) b.algae[i] = on[i] || this.pooled(i) ? regrow(b.algae[i]!, 1, pace) : 0;
   }
   /** Com fontes, as algas não nascem do nada: só ganha as primeiras uma casa ao lado de outra que já as tenha, ou aonde a corrente leve um pedaço. Os lagos também contam, para as algas soltas. */
   private creepSea(b: Brine, f: Springs): void {
-    const on = this.shoalNow(), fresh = this.now?.fresh, pace = FILM * (0.6 + 0.4 * this.growth), { algae } = b, rng = new Rng(f.rng), wet = (i: number) => on[i] || fresh?.[i] === 2;
+    const on = this.shoalNow(), fresh = this.now?.fresh, pace = FILM * (0.6 + 0.4 * this.growth), { algae } = b, rng = new Rng(f.rng), wet = (i: number) => on[i] || fresh?.[i] === 2 || this.pooled(i);
     for (let i = this.tick % SWEEP; i < on.length; i += SWEEP) {
       if (!wet(i)) { algae[i] = 0; continue; } if (algae[i]) { algae[i] = regrow(algae[i]!, 1, pace); continue; }
       const n = beside(algae, i, THICK); if (n && rng.chance(CREEPS * n)) algae[i] = SPECK;
@@ -1563,7 +1565,7 @@ export class World {
 
   /** Um instante a rapar algas. Diz o que ganhou. */
   private nibble(c: Creature, b: Brine, force: number, swim: number, diet: number, saved: number): number {
-    const i = tileAt(c.x, c.y), v = b.algae[i]!; if (v <= 0 || force >= 1 || !this.shoalNow()[i]) return 0;
+    const i = tileAt(c.x, c.y), v = b.algae[i]!; if (v <= 0 || force >= 1 || !this.shoalNow()[i] && !this.pooled(i)) return 0;
     let took = scrape(c.r, v, (1 - force) * c.tempo); took *= this.fits(c, took * THIN, GREENS); const gain = Math.min(this.spare(c), took * yields(swim, diet));
     if (this.atOnce) this.atOnce.owe(b.algae, i, took); else b.algae[i] = v - took; this.bank(c, gain, saved); c.scraped = this.tick; this.fed(c, gain, GREENS, took * THIN); return gain;
   }

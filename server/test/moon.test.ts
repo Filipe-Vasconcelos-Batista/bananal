@@ -4,6 +4,7 @@ import { narrate } from '../src/chronicle.ts';
 import { DAY, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { MOON, pull, REACH, SPRING, SUN, swell, TURN } from '../src/engine/ebb.ts';
 import { G, GENOME_LEN } from '../src/engine/genome.ts';
+import { SWEEP } from '../src/engine/grass.ts';
 import { DRIES, DROUGHT, EVERY, Moon } from '../src/engine/moon.ts';
 import { World } from '../src/engine/world.ts';
 import { encodePools } from '../src/frame.ts';
@@ -45,13 +46,21 @@ test('uma poça é água para quem lá está, e quando seca fica em seco como na
   const feels = () => { w['index'](); w['sense'](c, w['inp']); return w['inp'][17]!; }; w.moon!.deep[i] = 0.004; assert.equal(w['bathing'](c), true); assert.equal(w.atSea(c), !w.now?.fresh[i]); assert.equal(feels(), 1);
   w.moon!.hollow = true; assert.equal(w['bathing'](c), false); w.moon!.hollow = false; w.moon!.deep[i] = 0; assert.equal(w['bathing'](c), false); assert.equal(feels(), 0);
 });
+test('numa poça com água crescem as algas do mar baixo, comem-se, e morrem quando ela seca', () => {
+  for (const springs of [false, true]) {
+    const w = born(); w.spring(); if (springs) w.well(); wait(w, EVERY); const b = w.brine!, i = upper(w)[0]!, sea = [...w.shoalNow().keys()].find((k) => w.shoalNow()[k] && !w.now?.fresh[k])!; assert.ok(!w.shoalNow()[i]); w.moon!.deep[i] = 0.004;
+    const pass = () => { for (let k = 0; k < SWEEP; k++) { w.tick++; if (springs) w['creepSea'](b, w.springs!); else w['bloomSea'](b); } }; w.tick = MOON / 4; b.algae[i] = b.algae[sea] = 0.4; pass(); assert.ok(b.algae[i]! > 0.4); near(b.algae[i]!, b.algae[sea]!, 1e-3);
+    const g = new Float32Array(GENOME_LEN); g[G.aqua] = 1; const c = w.spawn(g, ...mid(i), null, 60), had = b.algae[i]!; c.energy = 5; assert.ok(w['nibble'](c, b, 0, 1, 0, 0) > 0); assert.ok(b.algae[i]! < had);
+    w.moon!.hollow = true; assert.equal(w['nibble'](c, b, 0, 1, 0, 0), 0); w.moon!.hollow = false; w.moon!.deep[i] = 0; pass(); assert.equal(b.algae[i], 0); assert.equal(w['nibble'](c, b, 0, 1, 0, 0), 0);
+  }
+});
 test('chega a um mundo já vivo com marés, e diz-se na crónica', () => {
   const w = new World(12, true, 2); w.swash(); run(w, 700); const alive = w.creatures.length; assert.deepEqual(welcome(w, ['luas']), ['luas']); assert.deepEqual(welcome(w, ['luas']), []); assert.equal(w.creatures.length, alive); assert.match(narrate(w.events.at(-1)!)!.text, /Fui eu que o juntei/); assert.doesNotMatch(narrate({ type: 'princípio', tick: 0, data: { mares: 1, luas: 1 } })!.text, /undefined/);
 });
 test('guarda-se e volta igual a meio de uma poça a secar, e olhar não muda nada', () => {
   for (const together of [false, true]) {
     // Com a terra a mudar: os dois últimos passos apanham a volta da geologia.
-    const w = born(true); w.climate = { force: 0.6, years: 0, told: false }; w.mould(); if (together) w.unison(); run(w, 2 * DAY + 37); const c = copy(w); assert.equal(print(c), print(w)); assert.ok(encodePools(w).length > 4); assert.deepEqual([...c.moon!.deep], [...w.moon!.deep]);
+    const w = born(true); w.climate = { force: 0.6, years: 0, told: false }; w.mould(); if (together) { w.unison(); w.spring(); w.well(); } run(w, 2 * DAY + 37); const c = copy(w); assert.equal(print(c), print(w)); assert.ok(encodePools(w).length > 4); assert.deepEqual([...c.moon!.deep], [...w.moon!.deep]);
     for (let k = 0; k < 5; k++) { run(w, 331); for (let i = 0; i < 331; i++) { c.step(); c.events.length = 0; if (i % 40 === 0) { encodePools(c); for (const x of c.creatures.slice(0, 5)) c.inspect(x.id); } } assert.equal(print(c), print(w)); }
     assert.ok(w.tick > SEASON && w.creatures.length > 0); const s = w.moon!.save(); assert.deepEqual(Moon.load(s).save(), s);
   }
