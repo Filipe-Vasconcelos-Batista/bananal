@@ -23,7 +23,7 @@ const own = computed(() => trail.value.length > 1 ? `Do ano ${yearOf(trail.value
 let ground: { key: string; cv: HTMLCanvasElement } | null = null;
 function draw() {
   const s = page.value, c = cv.value; if (!s || !c) return; c.width = s.tw * K; c.height = s.th * K; const g = c.getContext('2d')!;
-  if (ground?.key !== `${s.tick}`) { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const q = k.getContext('2d')!, img = q.createImageData(c.width, c.height); paintRelief(img, relief.value, s.sea, s.tw, s.th, K); q.putImageData(img, 0, 0); ground = { key: `${s.tick}`, cv: k }; }
+  if (ground?.key !== `${s.tick}`) { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const q = k.getContext('2d')!, img = q.createImageData(c.width, c.height); paintRelief(img, relief.value, s.sea, s.tw, s.th, K, null, s.cover ? bytesOf(s.cover) : null); q.putImageData(img, 0, 0); ground = { key: `${s.tick}`, cv: k }; }
   g.drawImage(ground.cv, 0, 0); paintBeings(g, s, K, 3.4, chosen.value);
   const t = trail.value; if (t.length > 1) {
     g.lineJoin = 'round'; for (const [w, col] of [[6, 'rgba(20,26,66,.9)'], [3, '#fff']] as const) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); t.forEach(([, x, y], i) => i ? g.lineTo(x * K, y * K) : g.moveTo(x * K, y * K)); g.stroke(); }

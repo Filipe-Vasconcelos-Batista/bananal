@@ -1,14 +1,15 @@
 /** O filme do mundo: as folhas do atlas a passar, de dez em dez anos ou todas. Antes da primeira folha só há os pontos do filme antigo, sem a terra. */
 import { YEAR, yearOf } from './river.ts';
 
-/** O que se sabe de um ano. `relief` só falta nos anos de antes do atlas, e `grass` nas folhas de antes de se guardar a erva. */
-export interface Scene { tick: number; tw: number; th: number; sea: number; relief: Uint8Array | null; grass: Uint8Array | null; trees: number[]; who: [tile: number, hue: number, diet: number, species: number][] }
+/** O que se sabe de um ano. `relief` só falta nos anos de antes do atlas, e `grass` nas folhas de antes de se guardar a erva. `cover` é quanto do chão estava coberto, onde a terra começou nua. */
+export interface Scene { tick: number; tw: number; th: number; sea: number; relief: Uint8Array | null; grass: Uint8Array | null; cover?: Uint8Array | null; trees: number[]; who: [tile: number, hue: number, diet: number, species: number][] }
 /** Abre uma folha tal como a ilha a guarda (server/src/atlas.ts), já descomprimida. */
 export function readSheet(b: Uint8Array): Scene {
-  const v = new DataView(b.buffer, b.byteOffset, b.byteLength), tw = v.getUint16(2, true), th = v.getUint16(4, true), n = tw * th, trees: number[] = [], who: Scene['who'] = []; let at = 16 + n;
-  for (let k = v.getUint16(10, true); k > 0; k--, at += 2) trees.push(v.getUint16(at, true));
-  for (let k = v.getUint16(12, true); k > 0; k--, at += 8) who.push([v.getUint16(at, true), b[at + 2]!, b[at + 3]!, v.getUint32(at + 4, true)]);
-  return { tick: v.getUint32(6, true), tw, th, sea: b[1]!, relief: b.subarray(16, 16 + n), trees, who, grass: b[0] === 2 ? b.subarray(at, at + n) : null };
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength), tw = v.getUint16(2, true), th = v.getUint16(4, true), n = tw * th, has = b[0]! - 1, W = has & 2 ? 4 : 2, tile = (i: number) => W === 4 ? v.getUint32(i, true) : v.getUint16(i, true), trees: number[] = [], who: Scene['who'] = []; let at = 16 + n;
+  for (let k = v.getUint16(10, true); k > 0; k--, at += W) trees.push(tile(at));
+  for (let k = v.getUint16(12, true); k > 0; k--, at += W + 6) who.push([tile(at), b[at + W]!, b[at + W + 1]!, v.getUint32(at + W + 2, true)]);
+  const grass = has & 1 ? b.subarray(at, at += n) : null, cover = has & 4 ? b.subarray(at, at + n) : null;
+  return { tick: v.getUint32(6, true), tw, th, sea: b[1]!, relief: b.subarray(16, 16 + n), trees, who, grass, ...(cover && { cover }) };
 }
 export async function openSheet(body: ArrayBuffer): Promise<Scene> { return readSheet(new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())); }
 /** Os anos de antes do atlas, no mapa do mesmo tamanho: só onde estava cada bicho, e a cor. */

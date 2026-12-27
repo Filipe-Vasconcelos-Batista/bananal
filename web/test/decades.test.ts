@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
 import { decodeSheet, encodeSheet } from '../../server/src/atlas.ts';
 import { World } from '../../server/src/engine/world.ts';
@@ -16,6 +17,13 @@ test('a página lê uma folha tal como a ilha a escreve, com e sem erva', async 
     const [dots] = readDots(new Uint8Array(encodeFilm(w)).buffer, here.tw, here.th); assert.equal(dots!.tick, w.tick); assert.equal(dots!.who.length, w.creatures.length); assert.equal(sums(dots!).arvores, null);
     dots!.who.forEach(([t], i) => { const [u] = here.who[i]!; assert.ok(Math.abs(t % here.tw - u % here.tw) <= 1 && Math.abs(Math.floor(t / here.tw) - Math.floor(u / here.tw)) <= 1); });
   }
+});
+test('lê também as folhas do maior dos mundos, com quatro bytes por casa e o chão coberto', async () => {
+  const code = `const { World } = await import('../server/src/engine/world.ts'), { encodeSheet } = await import('../server/src/atlas.ts'), { W, H } = await import('../server/src/engine/config.ts');
+    const w = new World(5, true, 2); w.pasture(); while (w.creatures.length < 3) w.step(); const n = w.terrain.elevation.length; w.verdure = { film: new Float32Array(n).fill(1), soil: new Float32Array(n).fill(1) };
+    const c = w.creatures[0]; c.x = W - 1; c.y = H - 1; w.trees[0].x = W - 1; w.trees[0].y = H - 1; process.stdout.write(encodeSheet(w).toString('base64'));`;
+  const body = Buffer.from(execFileSync(process.execPath, ['--input-type=module', '-e', code], { env: { ...process.env, MUNDO: '3' }, encoding: 'utf8', cwd: new URL('..', import.meta.url).pathname }), 'base64'), s = await openSheet(new Uint8Array(body).buffer), n = s.tw * s.th;
+  assert.ok(n > 65536); assert.deepEqual([s.who[0]![0], s.trees[0]], [n - 1, n - 1]); assert.equal(s.grass!.length, n); s.cover!.forEach((v, i) => assert.equal(v, s.relief![i]! > s.sea ? 7 : 0));
 });
 test('escolhe-se de dez em dez anos, com o primeiro e o último', () => {
   const t = Array.from({ length: 34 }, (_, i) => (i + 3) * YEAR); assert.deepEqual(pickEvery(t, 10).map((x) => x / YEAR), [3, 13, 23, 33, 36]); assert.deepEqual(pickEvery(t, 1), t); assert.deepEqual(pickEvery([7], 10), [7]); assert.deepEqual(pickEvery([], 10), []);

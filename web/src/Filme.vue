@@ -42,7 +42,7 @@ const sum = computed(() => now.value && sums(now.value)), told = computed(() => 
 const caption = computed(() => { const s = sum.value; return s ? `O mundo no ano ${yearOf(now.value!.tick)}: ${many(s.bichos, 'bicho', 'bichos')}${s.arvores === null ? ', sem o mapa da terra' : `, ${many(s.arvores, 'árvore', 'árvores')}, ${s.terra}% de terra`}` : ''; });
 watch([now, cv], () => {
   const s = now.value, c = cv.value; if (!s || !c) return; const k = Math.max(1, Math.round(WIDE / s.tw)); if (c.width !== s.tw * k) c.width = s.tw * k; if (c.height !== s.th * k) c.height = s.th * k; const g = c.getContext('2d')!;
-  if (s.relief) { const img = g.createImageData(c.width, c.height); paintRelief(img, s.relief, s.sea, s.tw, s.th, k, s.grass); g.putImageData(img, 0, 0); } else { g.fillStyle = '#e4dfcb'; g.fillRect(0, 0, c.width, c.height); }
+  if (s.relief) { const img = g.createImageData(c.width, c.height); paintRelief(img, s.relief, s.sea, s.tw, s.th, k, s.grass, s.cover); g.putImageData(img, 0, 0); } else { g.fillStyle = '#e4dfcb'; g.fillRect(0, 0, c.width, c.height); }
   paintBeings(g, s, k, 5);
 }, { flush: 'post' });
 </script>
@@ -67,9 +67,9 @@ watch([now, cv], () => {
       <section v-if="all.length > 1" class="told" aria-labelledby="f-mudou"><h2 id="f-mudou">O que mudou</h2>
         <p v-if="fast">Carrega em «Parar» para leres o que mudou nesse ano.</p>
         <p v-else-if="!before">É a primeira imagem que há deste mundo.</p>
-        <template v-else><p><b>{{ span(before.tick, now.tick) }}.</b> {{ told.join(' ') }}</p><p v-if="now.grass && !before.grass">A partir desta imagem vê-se também a erva. Antes não ficava guardada, e o verde era só terra baixa.</p></template></section>
+        <template v-else><p><b>{{ span(before.tick, now.tick) }}.</b> {{ told.join(' ') }}</p><p v-if="now.cover && !before.cover && before.relief">A partir desta imagem vê-se também o verde rasteiro na rocha. Antes não ficava guardado.</p><p v-else-if="now.grass && !before.grass">A partir desta imagem vê-se também a erva. Antes não ficava guardada, e o verde era só terra baixa.</p></template></section>
       <section id="como" aria-labelledby="f-como"><h2 id="f-como">Como se lê</h2>
-        <ul><li><i class="dot" />Cada bola é um bicho, com a cor do corpo dele.</li><li v-if="now.relief"><i class="tree" />Cada triângulo é uma árvore.</li><template v-if="now.grass"><li><i class="grass" />Quanto mais verde, mais erva.</li><li><i class="bare" />Terra sem erva.</li></template><li v-else-if="now.relief"><i class="grass" />Nesta imagem o verde é só terra baixa: não ficou guardada a erva.</li></ul>
+        <ul><li><i class="dot" />Cada bola é um bicho, com a cor do corpo dele.</li><li v-if="now.relief"><i class="tree" />Cada triângulo é uma árvore.</li><template v-if="now.cover"><li><i class="grass" />Quanto mais verde, mais coberto está o chão.</li><li><i class="bare" />Rocha nua.</li></template><template v-else-if="now.grass"><li><i class="grass" />Quanto mais verde, mais erva.</li><li><i class="bare" />Terra sem erva.</li></template><li v-else-if="now.relief"><i class="grass" />Nesta imagem o verde é só terra baixa: não ficou guardada a erva.</li></ul>
         <p>Cada imagem mostra um só instante desse ano. O que se passou entre duas imagens não se vê aqui: está no <a href="/livro">Livro</a>.</p></section>
     </template>
   </main>

@@ -50,3 +50,8 @@ test('no maior dos mundos o número da casa não cabe em dois bytes, e a folha g
     console.log(JSON.stringify([TW * TH - 1, s.who[0][0], s.trees[0], s.who.length === w.creatures.length, s.trees.length === w.trees.length, s.grass.length === TW * TH, s.who[0][1] === Math.round(c.genome[6] * 255) || s.who[0][1] <= 255]))`;
   const [last, who, tree, ...ok] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', code], { env: { ...process.env, MUNDO: '3' }, encoding: 'utf8' })); assert.ok(last > 65536); assert.deepEqual([who, tree], [last, last]); assert.ok(ok.every(Boolean));
 });
+test('onde a terra começou nua, a página recebe o que a cobria, e nas folhas que não o têm recebe a erva', () => {
+  const store = new Store(':memory:'), w = new World(5, true, 2); w.pasture(); const n = TW * TH; store.chart(YEAR, encodeSheet(w));
+  w.verdure = { film: new Float32Array(n).fill(1), soil: new Float32Array(n) } as World['verdure']; store.chart(2 * YEAR, encodeSheet(w)); const s = decodeSheet(store.sheet(2 * YEAR)!), read = (y: number) => [...Buffer.from(sheet(store, y * YEAR, true)!.cover!, 'base64')];
+  assert.deepEqual(read(2), [...s.cover!]); assert.ok(read(2).includes(4)); assert.deepEqual(read(1), [...decodeSheet(store.sheet(YEAR)!).grass!]); assert.ok(!('cover' in sheet(store, YEAR)!));
+});
