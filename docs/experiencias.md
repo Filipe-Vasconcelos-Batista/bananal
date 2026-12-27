@@ -2395,3 +2395,27 @@ Eu previa «não sei». Em 30 anos houve em média 20 terramotos por ilha, que m
 ./dev.sh server node src/diggers.ts 2121 30 treme > ilhas/2121-treme.json # semente, anos; o outro braço é «oco»
 ./dev.sh server node src/diggers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Nascer por acabar espalha-se, se cada um puder?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-criar.md) estão à parte. Nascer feito ou por acabar passou a ser um gene, a zero em todos ao princípio. Quem nasce por acabar custa menos à mãe, mas tem de fazer o resto do corpo com o que come. Em cinco ilhas (sementes 2131 a 2135) o corpo com que cada um nasce foi o do seu gene, e noutras cinco foi o do gene de outro bicho ao acaso. Nos anos 31 a 40 o gene estava em 0,055 onde conta e em 0,185 onde não conta, e ficou mais baixo nas cinco. A diferença é −0,130, com um erro-padrão de 0,059: são −2,20, e o limite era 2,78.
+
+Parece que nascer por acabar não compensa aqui, e foi o que previ, mas uma das ilhas saiu tão diferente das outras que a conta não o garante.
+
+Há outro gene, o de ficar com as crias. Não se mediu se compensa.
+
+```bash
+./dev.sh server node src/broods.ts 2131 40 seu > ilhas/2131-seu-terra.json # semente, anos; o outro braço é «alheio»
+./dev.sh server node src/broods.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
+
+## Se o mar ficar sem ar, vai mais gente viver para terra?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-ar.md) estão à parte. A água passou a ter ar, que se gasta com o que apodrece e volta devagar. Em cinco ilhas por braço (sementes 2141 a 2145, 30 anos) pus um vulcão a tapar o céu com cinza. Numa cópia a falta de ar matava, na outra só se sentia. Nos últimos dez anos viviam em terra 128,0 bichos onde matava e 152,9 onde não. A diferença ficou a 1,88 erros-padrão, abaixo do limite.
+
+Era o que eu previa. O mar ficou sem ar em 13 a 17 dias, no pior dia em perto de um quarto dele, e morreram 70 bichos em média. Mas quem sobrou voltou a enchê-lo, e logo a seguir não havia mais gente em terra do que na outra cópia.
+
+```bash
+./dev.sh server node src/gaspers.ts 2141 ilhas falta # semente, pasta; o outro braço é «oco», e corre depois
+./dev.sh server node src/gaspers.ts ilhas # junta uma pasta só com os ficheiros das ilhas e responde à pergunta
+```

@@ -57,7 +57,7 @@ import { COLONY, COLONY_DAYS, PUSHED, snatch, SWOOP, type Seabirds } from './sea
 import { calm, carry, foodSmell, MEMORY, rising, SCENT, spot, smelt, strength, whiffAt } from './perfume.ts';
 import { copyBelly, digestInto, digestion, emptyBelly, filled, GUT_KEEP, GUT_SLOW, holdsOf, keeps, SCRAPS, type Belly } from './stomach.ts';
 import { feathers, sizeAt, stageAt, STAGES as GROWN, stageOf, strides } from './childhood.ts';
-import { BUILT, HEED, NURSERY, NURSERY_DAYS, partBorn, Raising, STAYS, UNDONE, type SavedRaising } from './raising.ts';
+import { BUILT, HEED, NURSERY, NURSERY_DAYS, Raising, STAYS, UNDONE, type SavedRaising } from './raising.ts';
 import { UNLIKE, firstGenome, type Origin } from './origin.ts';
 import { blends, groundOf, looks, seenFrom, SETTLE, SHOWY, SLOW } from './disguise.ts';
 import { APART as PAUSE, CROWD, LATER, type Dawn, type Hardship } from './dawn.ts';
@@ -1253,6 +1253,8 @@ export class World {
   rear(): void { if (this.raising) throw new Error('aqui já cada um nasce mais ou menos por acabar'); this.flesh = this.childhood = true; }
   /** A partir daqui cada um herda quanto do corpo lhe falta ao nascer, e quanto fica com as crias. Começam os dois a zero. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
   foster(astray = false): void { if (this.childhood) throw new Error('aqui já todos nascem pequenos'); const had = this.extras; this.raising = new Raising(astray); this.wake(); this.adjust(had); }
+  /** A partir daqui ninguém nasce de uma mãe já com o corpo todo. Quem já cá está fica como está. Traz os genes de `foster`, se ainda não os houver, e também não gasta a sorte da ilha. */
+  belittle(): void { if (!this.raising) this.foster(); this.raising!.small = true; }
   /** Uma parte do que recebeu vira corpo, e sai das reservas. Quando já não falta nada, deixa de haver conta. */
   private build(c: Creature, gain: number): void {
     const full = whole(c.genome[G.size]!), part = Math.max(0, Math.min(BUILT * gain, full - c.made!, c.energy)); c.energy -= part; c.made! += part; if (c.made! >= full - 1e-9) delete c.made;
@@ -1267,8 +1269,8 @@ export class World {
       if (r.told[k]) continue; const n = new Map<number, number>(); for (const c of this.creatures) if (k ? c.genome[G.stay]! >= STAYS : c.genome[G.undone]! >= UNDONE) n.set(c.species, (n.get(c.species) ?? 0) + 1);
       let best: Species | null = null, m = 0; for (const [id, v] of n) { const s = this.species.get(id)!; if (s.recognised && s.count >= NURSERY && v * 2 > s.count && v > m) { best = s; m = v; } }
       r.days[k] = Math.max(0, r.days[k] + (best ? 1 : -1)); if (!best || r.days[k] < NURSERY_DAYS) continue; r.told[k] = true;
-      const kin = this.creatures.filter((c) => c.species === best!.id && c.genome[G.undone]! >= UNDONE), flesh = kin.reduce((a, c) => a + partBorn(c.genome[G.undone]!), 0) / kin.length;
-      this.emit(k ? 'ficam' : 'por acabar', { id: best.id, nome: best.name, tem: m, total: best.count, ...(!k && { carne: Math.round(100 * flesh) }) });
+      const kin = this.creatures.filter((c) => c.species === best!.id && c.genome[G.undone]! >= UNDONE), flesh = kin.reduce((a, c) => a + r.born(c.genome[G.undone]!), 0) / kin.length;
+      this.emit(k ? 'ficam' : 'por acabar', { id: best.id, nome: best.name, tem: m, total: best.count, ...(!k && { carne: Math.round(100 * flesh), ...(r.small && { pequenos: 1 }) }) });
     }
   }
   /** Recebeu alguma coisa: se já chega para subir um degrau, o corpo muda. */
@@ -3206,7 +3208,7 @@ export class World {
         c.wait = 0; this.sideBySide(this.courtship!, c, mate, near);
       }
       this.wed?.(c, mate);
-      const genome = this.child(g, mate && mate.genome), part = this.raising ? partBorn((this.raising.astray ? this.creatures[Math.floor(fate(this.seed, this.nextId, this.tick, 0x20000000) * this.creatures.length)]!.genome : genome)[G.undone]!) : 1;
+      const genome = this.child(g, mate && mate.genome), part = this.raising ? this.raising.born((this.raising.astray ? this.creatures[Math.floor(fate(this.seed, this.nextId, this.tick, 0x20000000) * this.creatures.length)]!.genome : genome)[G.undone]!) : 1;
       // Quem nasce com menos corpo custa menos a quem o faz, na mesma medida.
       const cost = give * part; c.energy -= cost; if (this.quality) c.stuff -= cost;
       c.cooldown = Math.round(BIRTH_COOLDOWN / c.tempo);
@@ -3560,7 +3562,7 @@ export class World {
       /** Onde a fruta pode ser venenosa: o fígado, o que ele custa e quanto do mal tira, o veneno que tem no corpo, a saúde que lhe tira num dia se ficasse na mesma, a parte que veio de outros corpos, e o que pensa de cada cor de fruta. */ poison: this.poison ? this.sickly(c, this.poison) : null,
       /** Onde o ritmo se herda: a que ritmo vive, o que gasta parado por dia em partes do que lhe cabe, quanto falta até poder ter uma cria, em dias, e quantos anos pode viver. */ pace: this.paced ? { tempo: c.tempo, spends: c.upkeep * DAY / c.emax, waits: BIRTH_COOLDOWN / c.tempo / DAY, lives: c.life / YEAR } : null,
       /** Onde as ligações podem ficar por fechar: que sentidos este corpo deixou abertos, quanto ainda o estão, de 1 a 0, quanto já mudaram, em parte da força com que nasceram, e a idade em que fecham, em dias. */ tuning: this.tuning ? { open: opened(c.genome), left: ajar(this.tick - c.born, shutAge(c.genome, c.life)), changed: changed(c.tuned, c.genome), shuts: inDays(shutAge(c.genome, c.life)) } : null,
-      /** Onde se pode nascer por acabar: a parte da carne que o gene manda ter ao nascer, a que tem agora, o comprimento, o gene de ficar, quantas crias tem que ainda o são, a que distância está quem o gerou, se ainda for cria e ele viver, e se sente que lhe mordem uma. */ raising: this.raising ? { born: partBorn(c.genome[G.undone]!), made: c.made === undefined ? 1 : c.made / whole(c.genome[G.size]!), length: c.stage / GROWN, stay: c.genome[G.stay]!, kids: this.creatures.filter((k) => k.parent === c.id && this.suckles(k)).length, away: this.suckles(c) && this.byId.has(c.parent) ? Math.hypot(this.byId.get(c.parent)!.x - c.x, this.byId.get(c.parent)!.y - c.y) : null, alarm: this.raising.threat[0] > 0 } : null,
+      /** Onde se pode nascer por acabar: a parte da carne que o gene manda ter ao nascer, a que tem agora, o comprimento, o gene de ficar, quantas crias tem que ainda o são, a que distância está quem o gerou, se ainda for cria e ele viver, e se sente que lhe mordem uma. */ raising: this.raising ? { born: this.raising.born(c.genome[G.undone]!), made: c.made === undefined ? 1 : c.made / whole(c.genome[G.size]!), length: c.stage / GROWN, stay: c.genome[G.stay]!, kids: this.creatures.filter((k) => k.parent === c.id && this.suckles(k)).length, away: this.suckles(c) && this.byId.has(c.parent) ? Math.hypot(this.byId.get(c.parent)!.x - c.x, this.byId.get(c.parent)!.y - c.y) : null, alarm: this.raising.threat[0] > 0 } : null,
       /** Onde há represas: o gene, se está a pôr paus, e as casas do charco onde está, se estiver num. */ dams: this.dams ? { gene: c.genome[G.dam]!, laying: this.tick - (this.dams.hands.get(c.id) ?? -9) < 3, pond: this.dams.pools.get(this.dams.of.get(tileAt(c.x, c.y)) ?? -1)?.length ?? 0 } : null,
       /** Onde a água tem ar: o gene, e, para quem lá está, quanto ar há ali e quanto lhe falta. */ air: this.seaAir ? { gene: c.genome[G.blood]!, ...(this.atSea(c) && { here: this.seaAir.at(c), lack: this.seaAir.lack(c, Math.max(0, c.out[0]!)) * c.genome[G.aqua]! }) } : null,
       /** Onde há mós: o gene, a parte da rijeza da erva que sente, o que elas somam ao gasto parado, e a parte da dentada que lhe fica. */ mills: this.mills ? { gene: c.genome[G.mill]!, feels: c.gritty, upkeep: MILL_KEEP * c.genome[G.mill]!, bite: dulled(c.genome[G.mill]!) } : null,

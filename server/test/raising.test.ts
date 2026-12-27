@@ -6,7 +6,7 @@ import { STAGES } from '../src/engine/childhood.ts';
 import { DAY, MEAT, SEASON } from '../src/engine/config.ts';
 import { whole } from '../src/engine/flesh.ts';
 import { decodeGenome, encodeGenome, G, NG, NI, randomGenome } from '../src/engine/genome.ts';
-import { ALARM, BUILT, FEWEST, HEED, NEARBY, partBorn } from '../src/engine/raising.ts';
+import { ALARM, BUILT, FEWEST, HEED, NEARBY, partBorn, SMALL } from '../src/engine/raising.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 import { bodyOf } from '../src/glossary.ts';
@@ -86,4 +86,18 @@ test('as notícias saem uma vez cada, quando mais de metade de uma espécie é a
   const w = new World(12, true, 2); w.foster(); run(w, 3 * DAY); const all = w.creatures, r = w.raising!; assert.ok(all.length >= 12); const s = w.species.get(all[0]!.species)!; for (const c of all) { c.species = s.id; c.genome[G.undone] = c.genome[G.stay] = 0; } s.recognised = true; s.count = all.length; r.days = [50, 50];
   w['lookForBrood'](r); assert.equal(w.events.length, 0); all.forEach((c, i) => { if (i % 3) c.genome[G.undone] = 0.5; if (i % 4) c.genome[G.stay] = 0.5; }); r.days = [50, 50]; w['lookForBrood'](r); w['lookForBrood'](r);
   const [a, b] = w.events.map((e) => narrate(e)!); assert.equal(w.events.length, 2); assert.match(a!.text, new RegExp(`Dos ${all.length} .* ${all.filter((_, i) => i % 3).length} têm .* 5[23]%`)); assert.match(b!.text, new RegExp(` ${all.filter((_, i) => i % 4).length} têm`)); assert.deepEqual(r.told, [true, true]);
+});
+test('onde todos nascem pequenos, o gene a zero dá três décimos da carne, e no máximo dá o vigésimo de sempre', () => {
+  const small = (w: World) => w.belittle();
+  for (const [u, part] of [[0, SMALL], [0.5, (SMALL + FEWEST) / 2], [1, FEWEST]] as const) { const { mother, bear } = nest(u, 0, small), kid = bear(); near(kid.made!, part * whole(0.5)); near(mother.emax - mother.energy, (() => { const o = nest(0); o.bear(); return o.mother.emax - o.mother.energy; })() * part); }
+  const { bear } = nest(0, 0, small), kid = bear(), full = nest(0).bear(); assert.ok(kid.r / full.r > 0.6 && kid.r / full.r < 0.7 && kid.vmax < full.vmax && kid.emax < full.emax && kid.stage < STAGES);
+});
+test('os pequenos ligam-se a uma ilha viva sem mexer em quem lá está nem na sorte, e guardam-se com ela', () => {
+  for (const had of [false, true]) {
+    const w = new World(5); if (had) w.foster(); run(w, 2400); const grown = w.creatures.map((c) => [c.id, c.stage, c.r]), luck = [...w.rng.s];
+    assert.deepEqual(welcome(w, ['pequenos']), ['pequenos']); w.events.length = 0; assert.deepEqual(welcome(w, ['criar', 'pequenos']), []); assert.deepEqual([...w.rng.s], luck); assert.deepEqual(w.creatures.map((c) => [c.id, c.stage, c.r]), grown);
+    const first = w['nextId'], b = World.load(JSON.parse(print(w))); assert.ok(b.raising!.small); run(w, 1200); run(b, 1200); assert.equal(print(w), print(b));
+    const kids = w.creatures.filter((c) => c.id >= first && c.parent); assert.ok(kids.length > 3); for (const k of kids) assert.ok(k.stage < STAGES || w.tick - k.born > 20, 'só fica feito depois de comer');
+  }
+  const w = new World(5); w.rear(); assert.throws(() => w.belittle()); const plain = new World(5); plain.foster(); assert.ok(!('small' in plain.save().raising!));
 });

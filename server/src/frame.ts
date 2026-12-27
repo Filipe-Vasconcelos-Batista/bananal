@@ -8,6 +8,7 @@ import { FRESH, held } from './engine/cones.ts';
 import { code, shapeOf } from './engine/shape.ts';
 import { SHOWN } from './engine/outcry.ts';
 import { LEAST as HOLDS } from './engine/dams.ts';
+import { NEARBY } from './engine/raising.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
 import { BUG, FAMILIES, familyOf, LEAST } from './engine/insects.ts';
@@ -270,6 +271,11 @@ export const HUNT = 7;
 /** As caçadas de vários que se veem agora: a presa, onde está ou onde caiu, o seu raio, quantos a mordem, e os dois que se juntaram por último. Lido em web/src/hunts.ts. */
 export function encodeHunts(w: World): number[] {
   return [...w.hunts.values()].flatMap((h) => [h.id, Math.round(h.x), Math.round(h.y), Math.round(h.r * 10) / 10, h.who.length, ...h.who.slice(-2)]);
+}
+/** Quem ainda é cria e tem por perto quem a gerou, dois a dois: a cria e quem a gerou. Só para a câmara da TV: se anda atrás dele ou não, vê-se do que os dois fazem. Lido em web/src/brood.ts. */
+export function encodeBrood(w: World): number[] {
+  if (!w.raising) return []; const out: number[] = [];
+  for (const c of w.creatures) { const p = c.parent && w.suckles(c) ? w.byId.get(c.parent) : undefined; if (p && Math.hypot(p.x - c.x, p.y - c.y) < NEARBY) out.push(c.id, p.id); } return out;
 }
 /** Números por luta em `encodeFights`. */
 export const FIGHT = 3;

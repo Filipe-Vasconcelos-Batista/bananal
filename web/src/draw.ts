@@ -7,6 +7,7 @@ import { drawNeck, stretch } from './leaves';
 import type { Look } from './net';
 import { figure, paint, type Figure } from './shape';
 import { FRUIT } from './taste';
+import { youth } from './young';
 
 export const bodyColor = (hue: number, light = 58): string => `hsl(${Math.round(hue * 360)} 72% ${light}%)`;
 
@@ -143,8 +144,11 @@ export function drawHanging(g: CanvasRenderingContext2D, x: number, y: number, s
   for (const [w, c] of [[4.6, '#10213f'], [2.6, '#d3e84f']] as const) { g.strokeStyle = c; g.lineWidth = w * size; g.beginPath(); g.arc(x, y - 2.5 * size, 4 * size, 0.35, 2.5); g.stroke(); }
 }
 
+/** O corpo de uma cria ao lado da cabeça, e a cabeça e os olhos ao lado dos de um adulto. Já nasce com quase toda a cabeça que há de ter, e o corpo cresce mais do que ela. */
+const TRUNK = 0.26, HEAD = 0.72, WIDE_EYES = 0.75;
 /** Desenha um bicho virado para a direita, com raio r, na origem. A forma conta o que ele é. */
 export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag = 0, biting = false, simple = false, tint?: string, /** quanto abre as asas, se as tiver: 0 fechadas, 1 abertas */ spread = 1): void {
+  const small = youth(c.stage); if (small) { g.save(); g.translate(-r * 0.3 * small, 0); g.scale(1 - TRUNK * small, 1 - TRUNK * small); }
   const fill = tint ?? bodyColor(c.hue), dark = tint ? '#10213f' : bodyColor(c.hue, 30), long = 1.12 + c.aqua * 0.35, wide = 0.92 - c.aqua * 0.2;
   g.lineWidth = Math.max(0.8, r * 0.13); g.strokeStyle = '#10213f'; g.fillStyle = dark;
   // Onde a forma se herda, o corpo é um contorno só, e as peças agarram-se a ele nos sítios de sempre.
@@ -202,7 +206,15 @@ export function drawCritter(g: CanvasRenderingContext2D, c: Look, r: number, wag
   if (shell > CLAD) drawPlates(g, shell, r, long, wide, lid, simple, at, k);
   if (wing > WINGED && !spread) drawWings(g, wing, r, 0, lid, dark, simple, k(0));
   if (stretch(c.neck ?? 0)) { g.save(); g.translate(snout * r, 0); drawNeck(g, c.neck!, r, long, wag, fill, dark, simple); g.restore(); }
-  const eyes = f && !stretch(c.neck ?? 0) ? Math.max(0.62, Math.min(1.35, k(0.58))) : 1; ahead(() => c.asleep ? drawShut(g, r, dark, eyes) : drawEyes(g, c.night ?? 0, r, eyes));
+  const eyes = f && !stretch(c.neck ?? 0) ? Math.max(0.62, Math.min(1.35, k(0.58))) : 1;
+  if (!small) { ahead(() => c.asleep ? drawShut(g, r, dark, eyes) : drawEyes(g, c.night ?? 0, r, eyes)); return; }
+  // A cabeça redonda de uma cria, por cima do corpo, com os olhos grandes e bem afastados. Desenha-se ao tamanho verdadeiro, e não ao do corpo encolhido.
+  const shrunk = 1 - TRUNK * small, wideEye = 1 + WIDE_EYES * small, size = r * HEAD / shrunk, x = r * 0.62;
+  ahead(() => {
+    g.fillStyle = fill; g.strokeStyle = '#10213f'; g.lineWidth = Math.max(0.8, r * 0.13) / shrunk; g.beginPath(); g.arc(x, 0, size, 0, 7); g.fill(); g.stroke();
+    g.translate(x + size * 0.36 - r * 0.58 * wideEye, 0); const e = r * wideEye, apart = size * 0.52 / (e * 0.4);
+    if (c.asleep) drawShut(g, e, dark, apart); else drawEyes(g, c.night ?? 0, e, apart);
+  }); g.restore();
 }
 
 /** Duas baforadas a sair do focinho de quem está esfalfado. `t` vai de 0 a 1 e recomeça. */

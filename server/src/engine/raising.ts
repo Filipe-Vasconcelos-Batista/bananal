@@ -15,11 +15,17 @@ import type { Creature, World } from './world.ts';
  * O preço: a energia que dá, um décimo da qual se perde pelo caminho, e estar atento, que gasta todos os dias, haja crias ou não.
  *
  * A cria sente de que lado está quem a gerou, se viver e estiver perto. Nada a manda segui-lo.
+ *
+ * Todos pequenos. É uma variante, com nome próprio nas regras: `pequenos`. Que se nasce mais pequeno do que se fica é o que as coisas são, até nos peixes; quão pequeno
+ * é que é de cada um. Com ela, quem tem o gene a zero nasce já com `SMALL` da carne, e no máximo com o vigésimo de sempre. O resto das contas é igual.
+ * Quem não tem mãe (os primeiros, os que chegam de fora e os que nascem do nada) continua a aparecer feito.
  */
 /** Com o gene no máximo nasce-se com um vigésimo da carne, que é pouco mais de um terço do comprimento. */
 export const FEWEST = 0.05;
+/** Onde todos nascem pequenos, a carne de quem tem o gene a zero: três décimos, que dão uns dois terços do comprimento. */
+export const SMALL = 0.3;
 /** Que parte da carne de adulto tem quem nasce com este gene, e que parte da energia do costume a mãe lhe dá. */
-export const partBorn = (gene: number): number => 1 - (1 - FEWEST) * gene;
+export const partBorn = (gene: number, /** a de quem tem o gene a zero */ most = 1): number => most - (most - FEWEST) * gene;
 /** Do que recebe, a parte que vira corpo enquanto não estiver feito. */
 export const BUILT = 0.5;
 /** Parte do gasto parado que custa estar atento às crias, com o gene no máximo. */
@@ -33,17 +39,21 @@ export const UNDONE = 0.2, STAYS = 0.25, NURSERY = 12, NURSERY_DAYS = 12;
 /** Quem gerou a cria mordida, a cria, quem a mordeu e quando. */
 export type Alarm = [parent: number, kid: number, by: number, tick: number];
 /** O primeiro de cada par é dos que nascem por acabar, o segundo dos que ficam. */
-export interface SavedRaising { told: [boolean, boolean]; days: [number, number]; alarms: Alarm[] }
+export interface SavedRaising { told: [boolean, boolean]; days: [number, number]; alarms: Alarm[]; /** só onde todos nascem pequenos */ small?: true }
 
 export class Raising {
   told: [boolean, boolean] = [false, false]; days: [number, number] = [0, 0];
   /** Só para experiências, e não se guarda: o corpo com que cada um nasce é o que manda o gene de outro bicho ao acaso. */
   readonly astray: boolean;
+  /** Se ninguém nasce feito. */
+  small = false;
   /** Pela ordem em que aconteceram: a última dentada na cria de cada um. */
   private alarms = new Map<number, Alarm>();
   /** O que sente quem está a pensar: quem o gerou, e quem lhe morde a cria. Quão perto, de que lado e quanto à frente. */
   readonly parent: [near: number, side: number, ahead: number] = [0, 0, 0]; readonly threat: [near: number, side: number, ahead: number] = [0, 0, 0];
   constructor(astray = false) { this.astray = astray; }
+  /** Com que parte da carne nasce quem tem este gene, aqui. */
+  born(gene: number): number { return partBorn(gene, this.small ? SMALL : 1); }
 
   /** `by` mordeu `o`. Quem o gerou, se tiver o gene e `o` ainda for cria, fica avisado. */
   bitten(w: World, o: Creature, by: Creature): void {
@@ -58,8 +68,8 @@ export class Raising {
     const a = this.alarms.get(c.id); if (!a || w.tick - a[3] > ALARM) return;
     const kid = w.byId.get(a[1]), by = w.byId.get(a[2]); if (kid && by && by.health > 0) toward(this.threat, c, by, 1 - Math.hypot(kid.x - c.x, kid.y - c.y) / NEARBY, c.genome[G.stay]!);
   }
-  save(tick: number): SavedRaising { return { told: [...this.told], days: [...this.days], alarms: [...this.alarms.values()].filter((a) => tick - a[3] <= ALARM).map((a) => [...a]) }; }
-  static load(s: SavedRaising): Raising { const r = new Raising(); r.told = [...s.told]; r.days = [...s.days]; for (const a of s.alarms) r.alarms.set(a[0], [...a]); return r; }
+  save(tick: number): SavedRaising { return { told: [...this.told], days: [...this.days], alarms: [...this.alarms.values()].filter((a) => tick - a[3] <= ALARM).map((a) => [...a]), ...(this.small && { small: true as const }) }; }
+  static load(s: SavedRaising): Raising { const r = new Raising(); r.told = [...s.told]; r.days = [...s.days]; r.small = !!s.small; for (const a of s.alarms) r.alarms.set(a[0], [...a]); return r; }
 }
 function toward(out: [number, number, number], c: Creature, o: Creature, near: number, force: number): void {
   if (near <= 0) return; const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy) + 1e-6, cos = Math.cos(c.a), sin = Math.sin(c.a);
