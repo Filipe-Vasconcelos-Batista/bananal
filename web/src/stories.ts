@@ -14,6 +14,23 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'fontes', title: 'As nove fontes', lead: 'Nove começos sem nada em comum. Uma das fontes tentou seis vezes, e outra acertou à primeira.', where: 'Mundo «novena», anos 1 a 23',
+    body: [
+      'Este mundo tem nove ilhas, e ao pé de cada uma há uma fonte de água quente no mar baixo. No primeiro dia só ali havia algas, e só ali havia vida: um antepassado em cada fonte, e quarenta cópias dele. O resto do mar estava vazio.',
+      'Quase todos falharam logo. No primeiro ano acabou a gente de oito das nove fontes. A regra deixa uma fonte tentar outra vez, com um antepassado novo, enquanto o mundo for novo e ali não viver ninguém.',
+      'A Fonte Morna, em Cinza, tentou seis vezes. A primeira gente dela durou cinco dias, as três seguintes quatro, seis e quatro. A quinta passou de um ano. A sexta durou mais de dois anos e meio, e chegou a ter 66 bichos. Quando acabou, no ano 9, já era tarde para outra: uma fonte só pode recomeçar nos primeiros seis anos.',
+      'A Fonte do Sal, em Canela, tentou uma vez só. No terceiro ano a Iria, que era de lá, cruzou-se em Ventania com o Pessoa, da Fonte do Fumo. Nunca dois bichos de fontes diferentes se tinham visto. Não tinham antepassado nenhum em comum. Dos seis primeiros encontros entre famílias, cinco foram com gente do Sal.',
+      'A gente da Fonte Mansa aguentou dezoito anos sem nunca passar de 68 bichos. A do Sal chegou a 1293. Mas quem hoje enche o mar é a do Fumo, que falhou à primeira: no ano 23 são dela 709, mais de metade dos vivos.',
+      'Restam cinco famílias. Numa delas, a da Fonte da Moura, vivem 32.',
+    ],
+    figures: [
+      { kind: 'tentativas', title: 'Cada ponto é um antepassado que tentou. O cheio é o que ainda tem família no ano 23.', rows: [['Do Sal', 1, 1], ['Do Fumo', 2, 1], ['Da Lapa', 2, 1], ['Clara', 2, 1], ['Da Moura', 2, 1], ['Ruiva', 2, 0], ['Das Bolhas', 2, 0], ['Mansa', 3, 0], ['Morna', 6, 0]] },
+      { kind: 'par', title: 'Vivos no ano 23, da maior família e da mais pequena', sides: [['709', 'da Fonte do Fumo'], ['32', 'da Fonte da Moura']] },
+    ],
+    expected: 'Antes de o mundo abrir, disse que na manhã seguinte restariam quatro ou cinco famílias. No ano 23, ainda de noite, restam cinco.',
+    unknown: 'Se a Fonte Morna teve azar ou se era um sítio mau para começar. Cada antepassado é tirado à sorte, e seis é pouco para saber. Também não sei se as cinco ficam. Na Terra só ficou uma, e aqui a crónica há de dizê-lo se acontecer.',
+  },
+  {
     key: 'mil', title: 'Mil anos numa ilha pequena', lead: 'Foi a primeira ilha, e viveu quase sempre com umas duas centenas de bichos. Tudo o que lá vive vem de uma só espécie do primeiro ano.', where: 'Ilha «natal-2026», anos 1 a 1002',
     body: [
       'No primeiro ano, dez espécies receberam nome. Ao fim de dez anos já só duas tinham descendência. No ano 234 a crónica fez as contas: os 156 bichos vivos descendiam todos de um só, o Jacinto, nascido uns duzentos anos antes. E ele descendia dos Tropicola litoralis, uma das dez.',
