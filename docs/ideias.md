@@ -10,13 +10,14 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## As próximas, por ordem
 
-1. **Haver sobras.** Nas ilhas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
-2. **O alarme dos outros,** agora que já há gritos.
-3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
-4. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
-5. **Há mais árvores onde há caçadores?** Quando as dentadas deixaram de ferir, no mundo do vulcão, houve menos árvores nas cinco voltas. Só foi visto, e merece uma experiência própria, em ilhas diferentes. Fui ver, e na maior parte dos mundos a floresta está encostada ao máximo que eu lhe pus: primeiro é preciso que o limite esteja no sítio (clareiras), senão não há nada para medir.
-6. **A pressa compensa onde há fogo?** As árvores já crescem, e podem ter madeira leve ou densa. Em cinco ilhas ganhou a densa. O fogo abre clareiras, e é nelas que a leve cresce mais.
-7. **Morrer à sombra depois de grande.** Uma árvore feita a que uma vizinha tapa a luz deixa de dar fruta, mas vive até à idade dela. Na natureza acaba por morrer.
+1. **O mangal.** Num mundo com 686 árvores contei, em média, 713 frutas caídas por comer, e quase todos os bichos a passar fome no mar ao lado. Metade das árvores está a mais de 11 casas da água, e quem nada bem anda em terra a um quinto da velocidade. Não há meio caminho: nem uma fruta cai na água. Na Terra há árvores que vivem com as raízes dentro dela, e peixes que comem fruta. Falta aqui um gene de árvore, a começar a zero, que lhe deixe pegar no mar baixo e lhe custe alguma coisa. Depois vê-se se alguém passa a sair da água.
+2. **Haver sobras.** Nas ilhas pequenas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
+3. **O alarme dos outros,** agora que já há gritos.
+4. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
+5. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
+6. **Há mais árvores onde há caçadores?** Quando as dentadas deixaram de ferir, no mundo do vulcão, houve menos árvores nas cinco voltas. Só foi visto, e merece uma experiência própria, em ilhas diferentes. Fui ver, e na maior parte dos mundos a floresta está encostada ao máximo que eu lhe pus: primeiro é preciso que o limite esteja no sítio (clareiras), senão não há nada para medir.
+7. **A pressa compensa onde há fogo?** As árvores já crescem, e podem ter madeira leve ou densa. Em cinco ilhas ganhou a densa. O fogo abre clareiras, e é nelas que a leve cresce mais.
+8. **Morrer à sombra depois de grande.** Uma árvore feita a que uma vizinha tapa a luz deixa de dar fruta, mas vive até à idade dela. Na natureza acaba por morrer.
 
 ## Que nunca chegaram a ser feitas
 
