@@ -282,6 +282,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Com caçadores, as espécies que acabam morrem mesmo, ou mudam de nome? | Não sei. Acabaram depressa sem deixar ninguém 50,5% com dentadas e 54,0% sem elas. Os números sugerem que a caça as faz mudar mais do que as apaga, mas não era essa a pergunta |
 | Usam o ouvido? | Não sei. Os caçadores viraram um pouco mais para o lado do barulho do que onde ouviam o de outro sítio, mas a diferença não passou o limite |
 | Quem come o mato protege as árvores do fogo? | Sim. Morreram queimadas 2,95 árvores em cada cem por ano onde os bichos abrem o mato, e 12,66 onde ele fica como estava. Nenhum o faz por isso |
+| As árvores passam a defender a fruta verde? | Não sei. O gene que a torna dura subiu até 0,134 onde serve a quem o paga, e 0,091 onde calha a outra árvore. Não chega para distinguir do acaso |
 | Com a fruta em festa, os bichos passam por mais altos e baixos? | Sim. O número de bichos oscilou 0,578 onde as árvores largam a fruta guardada todas juntas, e 0,305 onde cada uma larga na sua altura |
 | Vale a pena gritar? | Não sei. Em quatro ilhas de cinco gritou-se menos onde a voz se ouvia no sítio certo, como se ser ouvido fizesse mal, mas a diferença não passou o limite |
 | A forma do corpo ajusta-se ao sítio onde se vive? | Não sei. Em três ilhas de cinco quem vive na água ficou com um corpo que desliza melhor do que onde a forma não conta, e em duas foi ao contrário. As formas mudam, mas não se viu que cada uma seja a do seu sítio |

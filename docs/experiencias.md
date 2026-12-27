@@ -2105,3 +2105,14 @@ Nenhuma árvore sabe das outras. Ficam a par porque o mau tempo é o mesmo para 
 ./dev.sh server node src/revelry.ts 1881 25 juntas > ilhas/1881-juntas.json # semente, anos; o outro braço é «desencontradas»
 ./dev.sh server node src/revelry.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## As árvores passam a defender a fruta verde?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-travo.md) estão à parte. Nestas ilhas a fruta come-se quase toda verde, quando vale pouco: quem espera fica sem ela. As árvores ganharam um gene que torna dura a fruta verde, a começar em zero. Em cinco ilhas por braço (sementes 1891 a 1895), 25 anos cada, o gene acabou em 0,134 onde a fruta é tão dura como o gene da árvore que a deu, e em 0,091 onde a dureza é a de outra árvore à sorte. A diferença é 0,043, com um erro-padrão de 0,019: são 2,23, e o limite era 2,78.
+
+Nas ilhas dos dois braços a fruta passou a ser comida mais madura, de 0,142 da maturação nos primeiros anos para 0,415 nos últimos. Isso é só descrição, sem controlo.
+
+```bash
+./dev.sh server node src/patience.ts 1891 25 certo > ilhas/1891-certo.json # semente, anos; o outro braço é «trocado»
+./dev.sh server node src/patience.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
