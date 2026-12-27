@@ -1,11 +1,15 @@
+import { SUNK } from './crust.ts';
 import { DEEP, ISLES, OPEN, SEA, SIZE, TH, TILE, TW } from './config.ts';
 import { islesOf } from './isles.ts';
 import { Rng } from './rng.ts';
 
-/** Num mundo só de mar, os montes mais altos do fundo ficam a esta distância da superfície, e o mais fundo tem esta altura. */
+/**
+ * Num mundo só de mar conta-se com o mar que sobe e desce com os séculos (ver crust.ts), e que ao princípio está em cima. É nessa altura que nenhum monte chega
+ * à superfície, por esta distância. Os mais altos ficam onde a luz chega, que sem algas não há vida, e são os primeiros a sair quando a água baixar.
+ */
 export const DROWNED = 0.012, PLAIN = 0.03;
-/** O relevo de uma ilha qualquer, espalmado até caber todo debaixo de água. */
-export const drown = (e: number): number => PLAIN + Math.max(0, Math.min(1, (e - 0.35) / 0.55)) * (SEA - DROWNED - PLAIN);
+/** O relevo de uma ilha qualquer, espalmado até caber todo debaixo desse mar. */
+export const drown = (e: number): number => PLAIN + Math.max(0, Math.min(1, (e - 0.35) / 0.55)) * (SEA + SUNK - DROWNED - PLAIN);
 
 export interface Terrain { elevation: Float32Array; fertility: Float32Array; shallow: number[]; land: number[]; /** a humidade de cada sítio, que não muda com o relevo */ moist: Float64Array }
 
