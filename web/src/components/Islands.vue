@@ -59,6 +59,7 @@ const RULES: [string, [string, string][]][] = [
     ['forma', 'Corpos que mudam de forma: compridos, largos, com cauda ou barbatanas'],
     ['emboscada', 'Emboscadas: quem está escondido numa toca pode morder quem passa (com tocas)'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
+    ['hospedes', 'Um parasita com duas casas: vive num bicho, e só se reproduz em quem o comer'],
     ['limpeza', 'Carraças, e quem as tira aos outros'],
     ['estomago', 'Barriga: a carne enche pouco, as folhas e as algas enchem muito'],
     ['qualidade', 'Nem toda a comida serve para fazer crias: a fruta traz pouco'],
