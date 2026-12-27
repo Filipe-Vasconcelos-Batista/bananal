@@ -39,9 +39,12 @@ import type { Rng } from './rng.ts';
  *
  * E as das ilhas com mangal (ver mangrove.ts) têm ainda outro, a zero no princípio:
  * - lodo: até que fundura do mar aguentam ter as raízes. Paga-se em fruta.
+ *
+ * E as das ilhas com árvores de inverno (ver winter.ts) têm ainda outro, a zero no princípio:
+ * - queda: que parte da copa largam quando começa a gelar onde estão. Não se paga em fruta: pagam-se as folhas novas.
  */
-export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça', 'veneno', 'festa', 'travo', 'pressa', 'lodo'] as const;
-export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9, poison: 10, feast: 11, green: 12, haste: 13, mud: 14 } as const;
+export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça', 'veneno', 'festa', 'travo', 'pressa', 'lodo', 'queda'] as const;
+export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9, poison: 10, feast: 11, green: 12, haste: 13, mud: 14, fall: 15 } as const;
 /** A versão pertence à ilha e guarda-se com ela: diz quantos genes tem cada árvore e cada fruto. */
 export type FloraVersion = 1 | 2;
 /** Genes da primeira versão. */

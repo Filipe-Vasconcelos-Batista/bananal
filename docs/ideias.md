@@ -23,7 +23,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.
 - **Insetos com ofícios.** Hoje um enxame é de um só género, com quatro genes. Faltam aranhas com teia, formigas que guardam uma árvore, escaravelhos do estrume.
-- **Árvores de inverno.** Folhas que caem com o frio e rebentam na primavera, com o que isso muda para quem vive delas.
 - **Migrações com o clima.** Já aprenderam a seguir a fruta. Três experiências não chegaram para dizer que seguem as faixas de calor. Num mundo, a Semana, a crónica viu-o duas vezes, e isso não chega para saber se foi sorte.
 - **A cortiça espalha-se onde há mais fogo?** Numa experiência sobre outra coisa pareceu que sim. O gene já existe, falta fazer a pergunta a sério.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
