@@ -35,7 +35,7 @@ test('cada forma tem ganho e preço, e um passo pequeno muda pouco', () => {
 });
 test('os genes herdam-se dos dois lados do zero, escrevem-se, leem-se e viajam', () => {
   const g = randomGenome(new Rng(2)); assert.deepEqual([...shapeOf(g)], [0, 0, 0, 0, 0]); const bare = encodeGenome(g).length; g.set([-0.4, 0.3, 0.2, 0.1, -0.9], G.long); assert.ok(encodeGenome(g).length > bare); assert.deepEqual(decodeGenome(encodeGenome(g)), g); assert.ok(foreignGenome(encodeGenome(g)));
-  g[G.tail] = -0.1; assert.equal(foreignGenome(encodeGenome(g)), null); g[G.tail] = 0; g[G.long] = -1.1; assert.equal(foreignGenome(encodeGenome(g)), null); assert.ok(NG > G.place); assert.equal(randomGenome(new Rng(2), true).slice(0, NG).at(-1), 0);
+  g[G.tail] = -0.1; assert.equal(foreignGenome(encodeGenome(g)), null); g[G.tail] = 0; g[G.long] = -1.1; assert.equal(foreignGenome(encodeGenome(g)), null); assert.ok(NG > G.place); assert.equal(randomGenome(new Rng(2), true)[G.place], 0);
   const mum = new Float32Array(GENOME_LEN), rng = new Rng(1), kid = mum.slice(); mum[G.mutation] = 1; const got = SHAPE.map(() => [0, 0]); for (let i = 0; i < 4000; i++) SHAPE.forEach((k, j) => { inherit(k, kid, mum, null, rng); if (kid[k]! < 0) got[j]![0]!++; if (kid[k]! > 0) got[j]![1]!++; });
   got.forEach(([low, high], j) => { assert.ok(high! > 300); if ([2, 3].includes(j)) assert.equal(low, 0); else assert.ok(low! > 300); }); mum[G.long] = -0.98; let least = 0; for (let i = 0; i < 500; i++) { inherit(G.long, kid, mum, null, rng); least = Math.min(least, kid[G.long]!); } assert.equal(least, -1);
 });
@@ -59,7 +59,7 @@ test('na experiência cada um vive com a física de outro, sempre a mesma, e as 
   const w = new World(5, true, 2); w.sculpt(true); go(w, 200); for (const c of w.creatures) { c.genome.set([luck.range(-1, 1), 0, luck.next(), 0, 0], G.long); } const g = randomGenome(new Rng(9)); const c = w.spawn(g, 1000, 700, null, 50); assert.ok(c.lent && c.lent.some((v) => v !== 0)); const was = c.build; assert.deepEqual(was, buildOf(c.lent)); w['derive'](c); assert.deepEqual(c.build, was); assert.deepEqual([...shapeOf(c.genome)], [0, 0, 0, 0, 0]); assert.doesNotMatch(print(w), /"lent"|"build"/);
 });
 test('sem a regra não fica rasto, e ligá-la não gasta a sorte da ilha', () => {
-  const w = go(new World(12), 3000); assert.doesNotMatch(print(w), /"shape"|"build"|"lent"/); assert.ok(w.creatures.every((c) => c.build === USUAL && !c.genome.subarray(G.long, NG).some(Boolean))); assert.equal(w.inspect(w.creatures[0]!.id)!.shape, null); assert.deepEqual(encodeShapes(w), []);
+  const w = go(new World(12), 3000); assert.doesNotMatch(print(w), /"shape"|"build"|"lent"/); assert.ok(w.creatures.every((c) => c.build === USUAL && !c.genome.subarray(G.long, G.place + 1).some(Boolean))); assert.equal(w.inspect(w.creatures[0]!.id)!.shape, null); assert.deepEqual(encodeShapes(w), []);
   const a = new World(12), b = new World(12); b.sculpt(); assert.deepEqual(a.rng.s, b.rng.s); const told = (forma: number) => narrate({ tick: 0, type: 'princípio', data: { forma } })!.text; assert.match(told(1), /mesma área/); assert.doesNotMatch(told(0), /mesma área/);
 });
 test('liga-se numa ilha já viva, guarda-se, e guardar ou observar a meio não muda o futuro', () => {
