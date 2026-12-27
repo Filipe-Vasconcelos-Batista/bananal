@@ -33,11 +33,11 @@ export interface Belly { room: [number, number, number]; food: [number, number, 
 export const emptyBelly = (): Belly => ({ room: [0, 0, 0], food: [0, 0, 0] });
 export const copyBelly = (b: Belly): Belly => ({ room: [...b.room], food: [...b.food] });
 export const filled = (b: Belly): number => b.room[0] + b.room[1] + b.room[2];
-/** Um instante a digerir, com `space` por encher nas reservas de energia. Escreve em `out` a energia que veio de cada comida, e diz o total. */
-export function digestInto(b: Belly, holds: number, space: number, even: boolean, out: [number, number, number]): number {
+/** Um instante a digerir, com `space` por encher nas reservas de energia. Escreve em `out` a energia que veio de cada comida, e diz o total. `tempo` é o ritmo do corpo (ver pace.ts). */
+export function digestInto(b: Belly, holds: number, space: number, even: boolean, out: [number, number, number], tempo = 1): number {
   out[0] = out[1] = out[2] = 0; const full = filled(b); if (full <= 0 || space <= 0) return 0;
   // Cada comida passa em proporção do lugar que ocupa. Quando já sobra pouco, acaba-se de vez.
-  let all = 0; const part = (k: Fare) => Math.min(1, holds / full / digestion(k, even).time);
+  let all = 0; const part = (k: Fare) => Math.min(1, holds / full / digestion(k, even).time * tempo);
   for (const k of [SUGAR, GREENS, PROTEIN] as const) all += out[k] = b.food[k] * part(k);
   const slow = all > space ? space / all : 1;
   for (const k of [SUGAR, GREENS, PROTEIN] as const) { const p = part(k) * slow; out[k] *= slow; if (p >= 1) b.room[k] = b.food[k] = 0; else { b.room[k] *= 1 - p; b.food[k] *= 1 - p; } }

@@ -36,9 +36,9 @@ export const shaded = (outside: number, leaves: number, height: number): number 
 export const holds = (r: number, fur: number): number => r / 9 * (1 + FUR * fur);
 /** Com tantos vizinhos chegados: só no frio, e nunca mais do que falta para o ameno. */
 export const huddled = (outside: number, n: number): number => outside < 0 ? Math.min(0, outside + HUG * n) : outside;
-/** Para onde vai a temperatura de um corpo que guarda isto, se ficar assim. */
-export const settles = (outside: number, hold: number, force: number): number => outside + IDLE * (hold - 1) + RUN * hold * force * force;
+/** Para onde vai a temperatura de um corpo que guarda isto, se ficar assim. Quem vive mais devagar (`tempo`, ver pace.ts) também faz menos calor. */
+export const settles = (outside: number, hold: number, force: number, tempo = 1): number => outside + IDLE * (hold * tempo - 1) + RUN * hold * tempo * force * force;
 /** A temperatura um instante depois. */
-export const warmed = (temp: number, outside: number, hold: number, force: number): number => temp + (settles(outside, hold, force) - temp) / (LAG * hold);
+export const warmed = (temp: number, outside: number, hold: number, force: number, tempo = 1): number => temp + (settles(outside, hold, force, tempo) - temp) / (LAG * hold);
 /** Quanto está fora do que aguenta: negativo com frio, positivo com calor, 0 se está bem. */
 export const strain = (temp: number): number => temp < -1 ? temp + 1 : temp > 1 ? temp - 1 : 0;
