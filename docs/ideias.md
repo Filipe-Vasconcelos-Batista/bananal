@@ -26,6 +26,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **As órfãs.** Uma cria só aprende com quem a gerou, e se ele morre a lição pára ali. Um hábito que só ele tinha pode acabar com ele, mesmo que os genes continuem. Na natureza há quem aprenda com uma tia ou com o grupo. Pergunta: das crias que ficam sem quem as gerou, safam-se melhor as que têm outros da família por perto?
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.
 - **Quanto se vive, por herança.** Hoje depende só do tamanho. Um corpo que dura mais gastaria energia a reparar-se. Por agora só três mortes em cada mil são de velhice, por isso vem depois da infância.
+- **Porque quase não se caça nos mundos novos?** No Lume, na Alvorada e no Natal, 26 a 37 em cada cem mortes são de caça. Na Semana, na Novena e no Pélago são 1 a 3, e quase tudo morre de fome. Nestes, a carne de um corpo é só a que ele juntou a comer. Na natureza também é, e há quem viva só de caçar. Primeiro medir: quanta carne anda viva, quanta apodrece sem ninguém lhe tocar, e quanto gasta quem caça por cada presa. Só depois pensar no que falta, sem dar prémio a ninguém.
 
 ## Largadas de propósito
 
