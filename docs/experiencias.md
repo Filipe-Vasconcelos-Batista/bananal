@@ -2299,3 +2299,17 @@ Há uma ajuda, igual nos dois braços: todos os enxames vivem só de néctar. À
 ./dev.sh server node src/matchmakers.ts 2061 28 cruza > ilhas/2061-cruza.json # semente, anos; o outro braço é «sozinha»
 ./dev.sh server node src/matchmakers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Onde há quem faça represas há mais vida à volta?
+
+**Ao contrário: havia menos bichos.** O [critério, a previsão e os números](experiencias/2026-12-27-represas.md) estão à parte. Os bichos passaram a ter um gene para largar paus no rio quando estão parados à beira dele, e atrás dos paus a água alarga-se num charco que serve a todos. Em cinco ilhas por braço (sementes 2081 a 2085), 25 anos cada, contei os bichos fora do mar nos últimos dez. Foram 108,2 onde os paus prendem a água, e 133,6 na mesma ilha com os paus a custar o mesmo e a corrente a levá-los. A diferença é −25,4, com um erro-padrão de 7,7: são −3,30, e o limite era 2,78. Foi para baixo nas cinco.
+
+Eu previa «não sei», e não sei explicar o que se viu. Nas ilhas da afinação, que não contam, foi para baixo num par e para cima nos outros três, por isso convém não confiar muito no tamanho do efeito.
+
+Nestas ilhas todos eram construtores, com o gene preso a meio, para haver sempre represas. Os rios ficaram quase todos represados: 126 casas de charco e só 10 de rio a correr, em vez de 56. Um construtor raro pode fazer outra coisa. Com o gene solto, em duas ilhas à parte, ele ficou igual onde os paus prendiam e onde a corrente os levava.
+
+```bash
+./dev.sh server node src/builders.ts 2081 25 prende > ilhas/2081-prende.json # semente, anos; o outro braço é «leva»
+./dev.sh server node src/builders.ts 9121 25 prende 5 solto # o mesmo com o gene solto, a partir do ano 5
+./dev.sh server node src/builders.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
