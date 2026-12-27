@@ -1,5 +1,5 @@
 import { drawShout } from './shout-draw.ts';
-import { corky, drawFire } from './fire.ts';
+import { corky, drawAsh, drawFire } from './fire.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
 import { Shore } from './ebb';
 import { drawCrest } from './guise';
@@ -313,7 +313,7 @@ export class IslandMap {
     g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b);
     if (this.realms && live.marks && !this.film && !this.old) this.kingdoms.draw(g, live.marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still);
     this.water(g, now);
-    if (hello.fire && !this.film && !this.old) drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6);
+    if (hello.fire && !this.film && !this.old) drawAsh(g, hello.tw, hello.tile);
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
@@ -407,6 +407,7 @@ export class IslandMap {
     if (burns) this.fire.sky(g, fire!, sight);
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
     if (burns) this.fire.glow(g, fire!, sight, hello);
+    if (hello.fire && !this.film && !this.old) drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6);
     // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
     if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z, c.shape === undefined ? 0 : ahead(c.shape, c.aqua)); }
     if (!this.film) this.fx.top(g);
