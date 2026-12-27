@@ -36,3 +36,25 @@ Sim. Mas conto que os vindos passem por enchentes e por quase desaparecerem, e n
 ## Exploração
 
 A ideia nasceu de uma volta com a sorte 1, antes deste critério. Os sessenta vindos passaram a mais de duzentos, caíram até 18, e ao fim de 4 anos eram 35, com 26 em terra. Dos daqui restavam 3, com 1 em terra. Essa sorte não entra na conta.
+
+## Resultado
+
+**Sim.** Foi corrido uma vez, como estava escrito, e nada mudou depois do critério. No último ano havia em média 41,8 descendentes dos vindos em terra, contra 2,2 dos daqui. A diferença é de 39,65, com erro-padrão 10,49: são 3,78 erros-padrão. A previsão estava certa.
+
+| Sorte | Em terra, vindos | Em terra, daqui | Vivos ao todo, vindos | Vivos ao todo, daqui |
+|---|---|---|---|---|
+| 11 | 10,8 | 5,9 | 16,0 | 54,6 |
+| 12 | 44,0 | 3,3 | 58,0 | 50,3 |
+| 13 | 64,1 | 1,5 | 80,9 | 14,3 |
+| 14 | 30,9 | 0,0 | 42,0 | 0,0 |
+| 15 | 59,3 | 0,0 | 76,0 | 0,0 |
+
+Só para descrever:
+
+- **Em toda a terra havia mais bichos**: 66,6 em média onde chegaram os de fora, e 23,0 onde não.
+- **Passaram por enchentes e quase desapareceram, como previ.** Na sorte 15 chegaram a ser 241 e caíram a 41. Na sorte 11, a certa altura, só havia 3 vivos.
+- **Os daqui não acabaram todos.** Em três sortes a gente deles continuou, mas no mar.
+- **Os vindos têm patas e não perderam o jeito de nadar.** Patas, 0,92 contra 0,52. Jeito de nadar, 0,98 contra 0,99.
+- **Morrem sobretudo de fome**, e depois de sede.
+
+O que isto não diz: se ficam para sempre, porque foram quatro anos. Também não diz porque é que os da casa nunca aprenderam em trezentos anos, só que a terra não os impedia. E é um mundo só, visto cinco vezes a partir do mesmo dia.

@@ -31,10 +31,10 @@ export class Camera {
   private from: Pose; private aim: Pose; private began = 0; private span = 0; private last = 0;
   private drift = { x: 0, y: 0 };
   constructor(pose: Pose) { this.pose = { ...pose }; this.from = { ...pose }; this.aim = { ...pose }; }
-  /** Parte para outro alvo. Devolve quantos milissegundos demora a chegar. */
-  go(to: Pose, now: number, view: number): number {
+  /** Parte para outro alvo. Devolve quantos milissegundos demora a chegar. `hurry` abaixo de 1 é para o que acaba depressa. */
+  go(to: Pose, now: number, view: number, hurry = 1): number {
     this.from = { ...this.pose }; this.aim = { ...to }; this.began = now;
-    this.span = Math.max(2600, Math.min(6500, path(this.from, to, view).length * 1300));
+    this.span = hurry * Math.max(2600, Math.min(6500, path(this.from, to, view).length * 1300));
     return this.span;
   }
   /** Salta para o alvo; só se usa com o ecrã tapado. */

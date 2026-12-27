@@ -23,6 +23,7 @@ test('o porteiro mostra os mundos, não deixa mandar neles, e só abre a quem en
     const [w] = await (await fetch(`${home}/api/casa`)).json() as any[]; assert.deepEqual([w.nome, w.porta, w.vivo.bichos, w.balanco.title], ['A', base + 1, 9, 'Balanço']);
     assert.equal(await (await fetch(home)).text(), 'casa'); 
     const page = await fetch(`${home}/descobertas`); assert.equal(page.status, 200); assert.match(page.headers.get('content-type')!, /text\/html/); assert.equal(await page.text(), 'casa'); for (const method of ['POST', 'PUT', 'DELETE']) assert.equal((await fetch(`${home}/descobertas`, { method })).status, 405, method); assert.equal((await fetch(`${home}/descobertas/x`)).status, 404);
+    const tv = await fetch(`${home}/tv`, { redirect: 'manual' }); assert.equal(tv.status, 302); assert.match(tv.headers.get('location')!, /^http:\/\/127\.0\.0\.1:\d+\/tv$/);
     const beside = await fetch(`${home}/lado-a-lado`); assert.equal(beside.status, 200); assert.equal(await beside.text(), 'casa'); assert.equal((await fetch(`${home}/lado-a-lado/x`)).status, 404);
     // O segundo mundo está em baixo: aparece na mesma, sem números. Dois pedidos seguidos só perguntam uma vez ao mundo.
     for (let i = 0; i < 2; i++) assert.deepEqual(await (await fetch(`${home}/api/lado-a-lado`)).json(), [{ nome: 'A', porta: base + 1, decadas: { agora: 1, decadas: [] } }, { nome: 'B', porta: base + 2, decadas: null }]);

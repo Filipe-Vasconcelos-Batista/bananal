@@ -10,7 +10,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O construtor.** Alguém que muda o sítio, como um castor faz um lago, e muitos que passam a viver dele.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
-- **Emigrantes.** Levar gente que sabe viver em terra para uma cópia de um mundo onde quase ninguém sai do mar, e ver se fica.
 
 ## As próximas, por ordem
 
@@ -21,6 +20,8 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Que nunca chegaram a ser feitas
 
+- **Nascer com o instinto e afiná-lo em vida.** O cérebro com que se nasce é o cérebro com que se morre: só as opiniões sobre cores e sabores é que mudam. Falta um gene que deixe as ligações mexerem-se com o que corre bem ou mal, e que custe energia. Quem nasce num mundo que não muda ganha pouco com isso.
+- **Vulcões que nascem, dormem e morrem.** Hoje só o Lume tem um, sempre no mesmo sítio, que dorme e acorda. Falta poderem abrir noutro lado, ficar calados durante gerações, apagar-se de vez, e uma erupção muito grande que tape o sol do mundo todo. Uma sequência destas podia abrir uma era: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há. Matam quem lá está e deixam terra nova para quem chegar primeiro. A Novena é o sítio certo.
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.

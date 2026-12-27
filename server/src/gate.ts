@@ -65,8 +65,10 @@ export function openGate(places: Place[], first: number, names: string[], web: s
     if (!known(req)) { res.writeHead(403); res.end('endereço não autorizado'); return; } if (req.method !== 'GET') { res.writeHead(405); res.end(); return; }
     try { await answer(req, res, new URL(req.url ?? '/', 'http://casa')); } catch { if (!res.headersSent) res.writeHead(502); res.end('este mundo não respondeu'); }
   }).listen(port);
-  const out = [start(first, async (_req, res, url) => {
+  const out = [start(first, async (req, res, url) => {
     if (url.pathname === '/') { res.writeHead(302, { location: '/casa' }); res.end(); return; }
+    // Um endereço curto, que se escreve bem com um comando de televisão: /tv abre a Novena, ou o último mundo se ela não estiver cá.
+    if (url.pathname === '/tv') { const k = places.findIndex((p) => p.nome === 'Novena'); res.writeHead(302, { location: `http://${req.headers.host!.replace(/:\d+$/, '')}:${first + 1 + (k < 0 ? places.length - 1 : k)}/tv` }); res.end(); return; }
     if (url.pathname === '/api/casa') { if (Date.now() - last.at > 15_000) last = { at: Date.now(), body: summary() }; const body = await last.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
     if (url.pathname === '/api/lado-a-lado') { if (Date.now() > side.until) side = { until: Date.now() + 60_000, body: compare() }; const body = await side.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
     const path = PAGES.has(url.pathname) ? '/index.html' : normalize(decodeURIComponent(url.pathname)); let body: Buffer;
