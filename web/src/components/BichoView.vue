@@ -21,6 +21,7 @@ import { builds as dammer } from '../dams';
 import { breathes } from '../seaair';
 import { tells as tuner } from '../tuning';
 import { raised } from '../raising';
+import { endures } from '../lasting';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -174,6 +175,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.dams" class="facts">{{ dammer(bicho.dams) }}</p>
       <p v-if="bicho.tuning" class="facts">{{ tuner(bicho.tuning) }}</p>
       <p v-if="bicho.raising" class="facts">{{ raised(bicho.raising) }}</p>
+      <p v-if="bicho.lasting" class="facts">{{ endures(bicho.lasting) }}</p>
       <p v-if="typeof bicho.well === 'string'" class="facts">{{ comes(bicho.well) }}</p>
       <p v-if="bicho.sea" class="facts">{{ walks(bicho.sea) }}</p>
       <p v-if="state.hello?.origin" class="facts">{{ strays(bicho.genes, state.hello.origin) }}</p>

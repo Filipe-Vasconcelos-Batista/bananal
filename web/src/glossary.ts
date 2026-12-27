@@ -57,4 +57,5 @@ export const MEANS = [
   'Quanto do corpo falta ao nascer. A mãe gasta menos, e a cria tem de fazer o resto com o que come.',
   'Dá da sua energia às próprias crias se estiverem perto e com mais fome, e sente quem as morde. Estar atento gasta energia todos os dias.',
   'Sangue que agarra o ar da água mesmo quando há pouco. Gasta energia todos os dias.',
+  'Quanto o corpo se repara. Quem o faz mais pode viver mais anos, até ao dobro, e gasta mais energia todos os dias.',
 ];

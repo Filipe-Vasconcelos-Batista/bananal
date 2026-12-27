@@ -68,6 +68,7 @@ const RULES: [string, [string, string][]][] = [
     ['criar', 'Criar: uns podem nascer por acabar, e quem os gera pode ficar com eles (não se junta com crescer)'],
     ['pequenos', 'Crias pequenas: ninguém nasce já do tamanho de um adulto (traz a regra de criar, e não se junta com a vida a começar no mar)'],
     ['pais', 'Aprender com quem nos gerou: as crias que crescem perto dele ficam com um pouco do que ele sabe hoje (traz as regras de afinar e de criar)'],
+    ['durar', 'Uns podem viver mais anos: o corpo repara-se mais, e gasta mais todos os dias'],
     ['represas', 'Represas: quem as fizer põe paus no rio, e nasce um charco que serve a todos'],
     ['crescer', 'Árvores que crescem: nascem rasteiras, e umas têm pressa e outras duram'],
     ['travo', 'Fruta verde dura: há árvores que não a deixam comer antes de tempo'],
