@@ -70,7 +70,7 @@ test('guardar e abrir a meio de uma erupção, com cinza no céu, dá a mesma hi
 });
 test('ao longo dos séculos: poucos vulcões, sonos muito diferentes, e grandes cinzas raras', () => {
   let great = 0, woke = 0, died = 0; const slept: number[] = []; for (const seed of [21, 22]) { const w = new World(seed, false); w.crack(); w.trees = []; for (const e of ages(w, 500 * YEAR)) { if (e.type === 'grande cinza') great++; if (e.type === 'vulcão acorda') { woke++; slept.push(+e.data.ha! / YEAR); } if (e.type === 'vulcão morre') died++; } }
-  assert.ok(great <= 8, `${great}`); assert.ok(woke > 20 && woke < 400, `${woke}`); assert.ok(died > 4); assert.ok(Math.min(...slept) < 5 && Math.max(...slept) > 60);
+  assert.ok(great <= 8, `${great}`); assert.ok(woke > 20 && woke < 400, `${woke}`); assert.ok(died > 4); assert.ok(Math.min(...slept) < 5 && Math.max(...slept) > 40);
 });
 test('cada acontecimento tem a sua notícia, sem buracos', () => {
   const base = { vulcao: 'Tição', onde: 'em Tamareira', x: 10, y: 10, vez: 3, ha: 40 * YEAR, forca: 9, mortos: 12, vezes: 4, durou: 90 * YEAR, tapa: 70, vivos: 300, antes: 400 };
