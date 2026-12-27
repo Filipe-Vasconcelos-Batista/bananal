@@ -14,7 +14,7 @@ services:
       PARASITAS: ${PARASITAS:-0}
       CUIDADO: ${CUIDADO:-0}
       FLORA: ${FLORA:-0}
-      # 1 é a ilha de sempre; 2 ou 3 fazem um mundo com 4 ou 9 vezes a área (TERRA: ilhas ou continente).
+      # 1 é a ilha de sempre; 2 ou 3 fazem um mundo com 4 ou 9 vezes a área (TERRA: ilhas, continente ou mar).
       MUNDO: ${MUNDO:-1}
       TERRA: ${TERRA:-ilhas}
       # Regras novas para um mundo que já vive, uma vez cada: «nome da ilha:sabores,emboscada». Vazio não junta nada.

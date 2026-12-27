@@ -8,8 +8,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 - **Uma era aberta por vulcões.** Já há vulcões que nascem, dormem e morrem, e erupções que tapam o sol por umas estações. Falta o que dura: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há.
-- **Um mundo que nasce só mar.** Fundos altos e baixos, nenhuma terra. O mar desce ao longo de século e meio e os vulcões fazem o resto.
-- **Placas.** O chão partido em seis a dez bocados que andam. Onde chocam, serras e vulcões que dormem muito; onde se afastam, muitos vulcões pequenos no mar; onde roçam, tremores.
 - **Terramotos.** A tensão junta-se nas bordas presas e solta-se de uma vez: tocas que caem, encostas que deslizam e tapam rios, uma onda na costa baixa.
 
 ## As próximas, por ordem
