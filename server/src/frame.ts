@@ -1,3 +1,4 @@
+import { voice } from './engine/shout.ts';
 import { bared } from './engine/ambush.ts';
 import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
@@ -156,7 +157,8 @@ export function encodeFrame(w: World): Buffer {
     b[o + MITES_AT] = w.cleaning ? byte(c.mites * 127) | (c.picking >= 0 && w.tick - c.picking < 10 ? 128 : 0) : 0;
     b[o + LEGS_AT] = w.brine ? byte(g[G.legs]! * 255) : 0; b[o + STAGE_AT] = byte(c.stage / STAGES * 255);
     b[o + SLEEP_AT] = w.sleep ? byte(c.tired * 127) | (c.asleep ? 128 : 0) : 0;
-    b[o + MANE_AT] = w.display ? byte(g[G.mane]! * 255) : 0;
+    // Onde se grita, a juba leva os quatro bits de cima e a voz os de baixo.
+    b[o + MANE_AT] = w.shout ? (w.display ? byte(g[G.mane]! * 15) << 4 : 0) | (c.asleep ? 0 : byte(voice(c.out[4]!) * 15)) : w.display ? byte(g[G.mane]! * 255) : 0;
     b[o + HOARD_AT] = w.larder ? byte(g[G.hoard]! * 255) : 0;
     o += BODY;
   }

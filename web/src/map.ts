@@ -1,3 +1,4 @@
+import { drawShout } from './shout-draw.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
 import { Shore } from './ebb';
 import { drawCrest } from './guise';
@@ -350,6 +351,7 @@ export class IslandMap {
       g.rotate(p.a); g.globalAlpha = c.under ? dim ? 0.12 : 0.5 : dim ? 0.18 : this.tint !== 'natural' ? 1 : 0.55 + 0.45 * Math.min(1, c.energy * 2.5);
       if (hello.guise && !hello.display && !simple && !this.film && c.glow > 0.3) drawCrest(g, c.r, c.glow, `hsl(${Math.round(c.hue * 360)} 62% 42%)`);
       drawCritter(g, { ...c, size: 0, shown: c.glow }, c.r, this.still ? 0 : now / 90 + c.id, c.biting, simple, this.tint === 'natural' || this.film ? undefined : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.aloft ? this.still ? 1 : 0.72 + 0.28 * Math.sin(now / 70 + c.id) : 0);
+      if (hello.shout && !this.film && !simple && c.voice) drawShout(g, c.r, c.voice, this.still ? 0.4 : (now / 900 + c.id * 0.37) % 1);
       if ((hello.grass || hello.brine) && !this.film && z > 0.8 && lawn.busy.has(c.id)) drawMunch(g, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.leaves && !this.film && z > 0.8 && live.browsing.has(c.id)) drawBrowse(g, c.neck ?? 0, c.r, this.still ? 0 : now / 160 + c.id);
       if (hello.seabirds && !this.film && z > 0.8 && c.aloft && live.fishing.has(c.id)) drawCatch(g, c.r, this.still ? 0.25 : (now / 600 + c.id * 0.37) % 1);

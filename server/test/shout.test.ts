@@ -5,6 +5,7 @@ import { narrate } from '../src/chronicle.ts';
 import { DAY, SEASON } from '../src/engine/config.ts';
 import { fit, G, GENOME_LEN, moreOf } from '../src/engine/genome.ts';
 import { carries, COST, HOARSE, HUSH, loud, REACH, SPELL, voice } from '../src/engine/shout.ts';
+import { BODY, encodeFrame, MANE_AT } from '../src/frame.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 
 const go = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; }, print = (w: World) => JSON.stringify(w.save());
@@ -35,4 +36,7 @@ test('sem a regra não fica rasto; chega a uma ilha viva, ao lado do barulho, se
 test('guardar ou observar a meio não muda o futuro', () => {
   const w = new World(11, true, 2); w.irrigate(); go(w, 700); w.speak(); go(w, 1337); const b = World.load(JSON.parse(print(w))); assert.equal(print(b), print(w)); assert.ok(b.shout);
   for (let i = 0; i < SEASON; i++) { w.step(); b.step(); assert.deepEqual(b.events, w.events); w.events.length = b.events.length = 0; if (i % 50 === 0) for (const c of b.creatures.slice(0, 5)) assert.doesNotMatch(voiced(b.inspect(c.id)!.shout!), /NaN|undefined/); } assert.equal(print(b), print(w));
+});
+test('a página recebe a força do grito, e a juba continua lá', () => {
+  const { w, put } = quiet(), c = put(600, 500, 0.8), i = 12 + w.creatures.indexOf(c) * BODY + MANE_AT; assert.equal(encodeFrame(w)[i]! & 15, 12); c.out[4] = 0.5; assert.equal(encodeFrame(w)[i], 0); w.flaunt(); c.genome[G.mane] = 1; c.out[4] = -1; assert.equal(encodeFrame(w)[i], 255);
 });
