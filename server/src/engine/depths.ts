@@ -1,3 +1,4 @@
+import { mouthOf } from './giants.ts';
 import { DEEP, H, SEA, TILE, TW, W } from './config.ts';
 import type { Fishery, Living } from './fish.ts';
 import type { Rng } from './rng.ts';
@@ -58,7 +59,7 @@ export function drift(s: Shoal, all: readonly Shoal[], rng: Rng, cx: number, cy:
   if (x === s.x || y === s.y) s.a += rng.range(1.5, 4.5); s.x = x; s.y = y;
 }
 /** O que um corpo com este raio tira por instante de uma camada que tem `v`. */
-export const sip = (r: number, v: number): number => Math.min(v, SIP * r / 9 * v / (v + SPARSE));
+export const sip = (r: number, v: number): number => Math.min(v, SIP * mouthOf(r) / 9 * v / (v + SPARSE));
 /** O ar que fica depois de um instante, de 0 a 1. Em baixo dura conforme o gene, e à superfície volta no resto da volta: a parte do tempo que se passa em baixo é sempre o gene vezes `HOLD / CYCLE`. */
 export const airAfter = (air: number, dive: number, under: boolean): number => under ? Math.max(0, air - 1 / (HOLD * dive)) : Math.min(1, air + 1 / (CYCLE - HOLD * dive));
 export const partOf = (h: Haul | null): number | null => h && h[1] > 0 ? h[0] / h[1] : null;

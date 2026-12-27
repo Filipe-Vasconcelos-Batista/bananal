@@ -35,7 +35,7 @@ export class IslandSound {
     this.nextNote = t + 0.075;
     const near = Math.max(0.12, 1 - Math.hypot(x.x - ear.x, x.y - ear.y) / (ear.radius * 1.6)), scale = SCALES[season]!;
     // Pequenos cantam agudo; a cor escolhe a nota, por isso cada espécie tem a sua melodia.
-    const step = Math.floor(x.hue * 10), midi = (high ? 57 : 36) + Math.round((14 - x.r) / 10 * 12 / 12) * 12 + scale[step % 5]! + (step > 4 ? 12 : 0);
+    const step = Math.floor(x.hue * 10), midi = (high ? 57 : 36) + Math.max(-1, Math.round((14 - x.r) / 10 * 12 / 12)) * 12 + scale[step % 5]! + (step > 4 ? 12 : 0);
     const o = c.createOscillator(), g = c.createGain(), p = c.createStereoPanner();
     o.type = x.aqua > 0.55 ? 'sine' : 'triangle'; o.frequency.value = 440 * 2 ** ((midi - 69) / 12);
     p.pan.value = Math.max(-0.9, Math.min(0.9, (x.x - ear.x) / ear.radius));

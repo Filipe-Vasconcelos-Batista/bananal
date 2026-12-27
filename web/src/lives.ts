@@ -24,7 +24,7 @@ export const bandsOf = (h: { wings?: boolean; deep?: boolean } | null): Band[] =
 interface Body { r: number; diet: number; aqua: number; wings?: number; dive?: number; /** onde se nasce pequeno, a parte do comprimento de adulto que já tem */ stage?: number }
 /** O raio que tem ou terá em adulto. */
 const full = (c: { r: number; stage?: number }): number => c.r / (c.stage || 1);
-/** O tamanho não vem no fotograma, mas o raio sim: vai de 4 a 14 em adulto. Quem ainda cresce conta com o corpo que terá. */
+/** O tamanho não vem no fotograma, mas o raio sim: vai de 4 a 14 em adulto, e um gigante conta como o maior. Quem ainda cresce conta com o corpo que terá. */
 export const sizeOf = (c: { r: number; stage?: number }): number => Math.max(0, Math.min(1, (full(c) - 4) / 10));
 export const bandOf = (c: Body): number => (c.wings ?? 0) * 9 / full(c) / CUTS.takeoff >= CUTS.lift ? AIR : c.aqua > CUTS.swim ? (c.dive ?? 0) >= CUTS.dive ? DEEP : TOP : LAND;
 const third = (v: number, [a, b]: readonly [number, number]) => v > b ? 2 : v > a ? 1 : 0;

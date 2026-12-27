@@ -1,3 +1,4 @@
+import { mouthOf } from './giants.ts';
 import { AREA, DAY, SEA, TILE, TW } from './config.ts';
 import { SAND } from './grass.ts';
 
@@ -51,7 +52,7 @@ export const rootCaps = (elevation: Float32Array, fertility: Float32Array, sea: 
 /** Quem está a escavar passa nisto a parte do tempo em que está mesmo parado: a meia força já não escava nada. */
 export const digs = (gene: number, force: number): number => gene * Math.max(0, 1 - 2 * force);
 /** O que se desenterra num instante numa casa com `v`, com este esforço. Um corpo maior desenterra mais, na medida do que gasta. */
-export const unearth = (r: number, v: number, effort: number): number => Math.min(v, UNEARTH * r / 9 * effort * v / (v + SCARCE));
+export const unearth = (r: number, v: number, effort: number): number => Math.min(v, UNEARTH * mouthOf(r) / 9 * effort * v / (v + SCARCE));
 /** De dentro de uma toca chega-se também às oito casas à volta, pelas galerias: aqui, qual delas tem mais raízes. */
 export function gallery(roots: Float32Array, at: number): number {
   let best = at; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const i = at + dy * TW + dx; if (roots[i]! > roots[best]!) best = i; } return best;

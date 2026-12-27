@@ -136,7 +136,7 @@ export class IslandMap {
   goTo(id: number): boolean { const c = live.cur?.critters.get(id); if (!c) return false; this.x = c.x; this.y = c.y; this.zoom = Math.max(this.zoom, 1.8); return true; }
   pick(px: number, py: number): Critter | null {
     const p = this.toWorld(px, py); let best: Critter | null = null, bd = Math.max(16 / this.zoom, 14);
-    for (const c of live.cur?.critters.values() ?? []) { const d = Math.hypot(c.x - p.x, c.y - p.y) - c.r; if (d < bd) { bd = d; best = c; } }
+    for (const c of live.cur?.critters.values() ?? []) { const o = Math.hypot(c.x - p.x, c.y - p.y) - c.r, /* dentro de vários, o que estiver mais ao centro do seu: assim um gigante não tapa quem anda por cima dele */ d = o < 0 ? o / c.r : o; if (d < bd) { bd = d; best = c; } }
     return best;
   }
 
@@ -392,7 +392,7 @@ export class IslandMap {
     const simple = z < 0.9;
     if (hello.buoy && !this.film) this.wakes(g, cur, prev, at, seen);
     const critter = (c: Critter) => {
-      const p = at(c); if (!seen(p.x, p.y)) return;
+      const p = at(c); if (!seen(p.x, p.y) && !(c.r > 14 && seen0({ ...p, reach: c.r * 2 }))) return;
       const dim = this.highlight && c.species !== this.highlight;
       if (c.id === this.followId && this.vision && !this.film) {
         g.fillStyle = 'rgba(255,253,245,.2)'; g.beginPath(); g.moveTo(p.x, p.y); g.arc(p.x, p.y, this.vision.range, p.a - this.vision.fov, p.a + this.vision.fov); g.closePath(); g.fill();
@@ -419,7 +419,8 @@ export class IslandMap {
       if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
     };
     if (hello.deep) for (const c of cur.critters.values()) if (c.under) critter(c);
-    for (const c of cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c);
+    // Um gigante desenha-se antes dos outros, para não tapar quem anda junto dele.
+    for (const c of hello.giants ? [...cur.critters.values()].sort((p, q) => q.r - p.r) : cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c);
     // De quem está numa toca só se vê o focinho. Quem atacou de lá há pouco vê-se inteiro, onde está, com a terra a saltar.
     if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
       if (!seen(x, y)) continue; if (hello.ambush && live.lunging.has(c.id)) { if (!this.film && z > 0.6) { g.save(); g.translate(x, y); g.globalAlpha = 1; drawBurst(g, at(c).a, this.still ? 0.4 : (now / 450 + c.id * 0.37) % 1); g.restore(); } critter(c); continue; }

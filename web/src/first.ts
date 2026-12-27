@@ -1,11 +1,13 @@
+import { adultRadius } from './giants';
+
 /** Onde todos começam com o mesmo corpo: quanto este já se afastou dele. Os genes vêm pela ordem de sempre: tamanho, velocidade, visão, campo, dieta e água. */
-const SIZE = 0, SPEED = 1, VISION = 2, DIET = 4, AQUA = 5;
+const SIZE = 0, SPEED = 1, VISION = 2, DIET = 4, AQUA = 5, GIANT = 56;
 /** Quanto uma medida tem de mudar para se dizer: o tamanho em vezes, os outros genes em pontos. */
 const TIMES = 1.15, MORE = 0.25;
 /** O raio do corpo, a mesma conta que o motor faz ao criar um bicho. */
-const radius = (size: number) => 4 + 10 * size;
+const radius = (genes: readonly number[]) => adultRadius(genes[SIZE]!, genes[GIANT]);
 export function strays(genes: readonly number[], first: readonly number[]): string {
-  const times = radius(genes[SIZE]!) / radius(first[SIZE]!), more = (k: number) => genes[k]! - first[k]! >= MORE, diet = genes[DIET]!, aqua = genes[AQUA]!;
+  const times = radius(genes) / radius(first), more = (k: number) => genes[k]! - first[k]! >= MORE, diet = genes[DIET]!, aqua = genes[AQUA]!;
   const says = [
     ...(first[AQUA]! > 0.6 ? aqua > 0.6 ? [] : ['já nada pior'] : aqua > 0.6 ? ['nada bem'] : more(AQUA) ? ['já nada alguma coisa'] : []), ...(diet > 0.6 ? ['come sobretudo carne'] : diet > 0.35 ? ['come de tudo um pouco'] : []),
     ...(more(SPEED) ? ['tem melhores pernas'] : []), ...(more(VISION) ? ['vê mais longe'] : []),

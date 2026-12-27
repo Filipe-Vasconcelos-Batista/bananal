@@ -1,3 +1,4 @@
+import { mouthOf } from './giants.ts';
 import { SEA, TW } from './config.ts';
 import { G, type Genome } from './genome.ts';
 import { FIRST } from './origin.ts';
@@ -25,7 +26,7 @@ export const treads = (legs: number, water: boolean): number => water ? 1 - DRAG
 export const SCRAPE = 0.012, THIN = 12, SLIME = 0.2;
 /** Quanto crescem por volta. */
 export const FILM = 0.035;
-export const scrape = (r: number, v: number, slow: number): number => Math.min(v, SCRAPE * r / 9 * slow * v / (v + SLIME));
+export const scrape = (r: number, v: number, slow: number): number => Math.min(v, SCRAPE * mouthOf(r) / 9 * slow * v / (v + SLIME));
 /** A energia que vale. Tal como as algas soltas, rende mais a quem nada bem e menos a quem gosta de carne. */
 export const yields = (swim: number, diet: number): number => THIN * (0.3 + 0.7 * swim) * (1 - 0.95 * diet * diet);
 

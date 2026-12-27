@@ -1,3 +1,4 @@
+import { gutOf } from './giants.ts';
 import { SEA, TILE, TW } from './config.ts';
 import { heatAt } from './eras.ts';
 import { catches } from './light.ts';
@@ -53,4 +54,4 @@ export const vigour = (i: number, rain: number, force: number, drift: number, eq
 export const regrow = (v: number, cap: number, pace: number): number => Math.max(0, v + pace * (v + ROOTS) * (1 - v / cap));
 /** O que um corpo arranca e a energia que tira disso. `slow` é a parte do tempo de cabeça baixa. */
 export const pluck = (r: number, v: number, slow: number): number => Math.min(v, PLUCK * (r / 9) ** 2 * slow * v / (v + SHORT));
-export const digest = (r: number, diet: number): number => RICH * r / 9 * (1 - diet);
+export const digest = (r: number, diet: number): number => RICH * gutOf(r) / 9 * (1 - diet);

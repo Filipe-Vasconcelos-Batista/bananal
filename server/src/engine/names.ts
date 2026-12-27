@@ -1,3 +1,4 @@
+import { adultOf } from './giants.ts';
 import { G, type Genome } from './genome.ts';
 import type { Rng } from './rng.ts';
 
@@ -10,11 +11,11 @@ export const newGenus = (rng: Rng): string => rng.pick(START) + rng.pick(END);
 
 /** O epíteto descreve o bicho quando ele tem algo de notável. */
 export function epithet(g: Genome, rng: Rng): string {
-  const o: string[] = [];
+  const o: string[] = [], size = adultOf(g[G.size]!, g[G.giant]!);
   if (g[G.diet]! > 0.6) o.push('vorax', 'ferox', 'carnifex');
   if (g[G.aqua]! > 0.7) o.push('natans', 'marinus', 'algivorus');
-  if (g[G.size]! > 0.75) o.push('gigas', 'robustus', 'maximus');
-  if (g[G.size]! < 0.2) o.push('minimus', 'pusillus', 'nanus');
+  if (size > 0.75) o.push('gigas', 'robustus', 'maximus');
+  if (size < 0.2) o.push('minimus', 'pusillus', 'nanus');
   if (g[G.speed]! > 0.78) o.push('celer', 'cursor');
   if (g[G.vision]! > 0.78) o.push('vigilans', 'oculatus');
   if (g[G.vision]! < 0.15) o.push('caecus', 'myops');

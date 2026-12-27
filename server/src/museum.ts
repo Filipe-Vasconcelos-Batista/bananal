@@ -1,6 +1,7 @@
 /** O Museu: as espécies com nome que já se extinguiram, arrumadas em camadas pela data em que acabaram. Só observa. */
 import { YEAR } from './engine/config.ts';
 import { kitGenes } from './engine/attacks.ts';
+import { adultOf } from './engine/giants.ts';
 import { decodeGenome, G } from './engine/genome.ts';
 import { SHAPE } from './engine/shape.ts';
 import type { World } from './engine/world.ts';
@@ -23,7 +24,7 @@ export function portrait(store: Store, id: number): Fossil['look'] {
   let look = looks.get(id);
   if (!look) {
     const g = decodeGenome(store.speciesById(id)!.genome), v = (k: number) => Math.round((g[k] ?? 0) * 1000) / 1000;
-    looks.set(id, look = { size: v(G.size), diet: v(G.diet), aqua: v(G.aqua), hue: v(G.hue), pattern: v(G.pattern), wings: v(G.wings), shell: v(G.shell), teeth: v(G.teeth), ...(kitGenes(g).some((x) => x > 0) && { kit: kitGenes(g) }), ...(v(G.night) && { night: v(G.night) }), ...(v(G.neck) && { neck: v(G.neck) }), ...(v(G.dive) && { dive: v(G.dive) }), ...(v(G.dig) && { dig: v(G.dig) }), ...(v(G.legs) && { legs: v(G.legs) }), ...(v(G.mane) && { mane: v(G.mane) }), ...(SHAPE.some((k) => v(k)) && { shape: SHAPE.map(v) }) });
+    looks.set(id, look = { size: Math.min(1, adultOf(v(G.size), v(G.giant))), diet: v(G.diet), aqua: v(G.aqua), hue: v(G.hue), pattern: v(G.pattern), wings: v(G.wings), shell: v(G.shell), teeth: v(G.teeth), ...(kitGenes(g).some((x) => x > 0) && { kit: kitGenes(g) }), ...(v(G.night) && { night: v(G.night) }), ...(v(G.neck) && { neck: v(G.neck) }), ...(v(G.dive) && { dive: v(G.dive) }), ...(v(G.dig) && { dig: v(G.dig) }), ...(v(G.legs) && { legs: v(G.legs) }), ...(v(G.mane) && { mane: v(G.mane) }), ...(SHAPE.some((k) => v(k)) && { shape: SHAPE.map(v) }) });
   }
   return look;
 }

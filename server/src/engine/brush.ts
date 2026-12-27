@@ -1,3 +1,4 @@
+import { gutOf } from './giants.ts';
 import { SEA, TILE, TW } from './config.ts';
 import { SAND } from './grass.ts';
 
@@ -56,10 +57,10 @@ export const through = (far: number, wood: number): number => Math.max(Math.min(
 export const heft = (r: number): number => Math.max(0, (r - UNDER) / OVER) ** 1.5;
 /** O mato que um corpo parte ao andar isto, e o andamento que lhe fica. */
 export const crushed = (r: number, wood: number, walked: number): number => wood * Math.min(1, BREAK * heft(r) * walked / TILE);
-export const wade = (r: number, wood: number): number => 1 - DRAG * wood * heft(r);
+export const wade = (r: number, wood: number): number => 1 - DRAG * wood * Math.min(1, heft(r));
 /** Os rebentos que um corpo arranca num instante. `slow` é a parte do tempo de cabeça baixa. */
 export const nip = (r: number, wood: number, slow: number): number => Math.min(wood, NIP * (r / 9) ** 2 * slow * wood / (wood + SPARSE));
-export const chew = (r: number, diet: number): number => POOR * r / 9 * (1 - diet);
+export const chew = (r: number, diet: number): number => POOR * gutOf(r) / 9 * (1 - diet);
 /** O pedaço de terra de uma casa. */
 export const plotAt = (i: number): number => Math.floor(Math.floor(i / TW) / PLOT) * Math.ceil(TW / PLOT) + Math.floor(i % TW / PLOT);
 /** Quanto mato há em cada pedaço de terra, em média, de 0 a 1, ou −1 onde quase não o pode haver. */

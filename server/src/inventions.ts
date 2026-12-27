@@ -1,4 +1,5 @@
 /** As invenções: quantas vezes cada coisa apareceu de novo na árvore das espécies com nome, como as asas nas aves e nos morcegos. Só observa. */
+import { adultOf } from './engine/giants.ts';
 import { GIFTS } from './chronicle.ts';
 import { decodeGenome, G, NG, type Genome } from './engine/genome.ts';
 import { liftOf } from './engine/wings.ts';
@@ -18,12 +19,12 @@ export const HALF = 0.5;
 const half = (key: string, of: Trait['of'], from: number, on: Trait['on'] = () => true): Trait => ({ key, of, from, under: from * HALF, on });
 /** Os mesmos limites da crónica, para as duas nunca se desmentirem. */
 const gift = (key: string, gene: number, on: Trait['on']): Trait => half(key, (g) => g[gene]!, GIFTS.find((x) => x[0] === gene)![1], on);
-const lift = (g: Genes) => liftOf(g[G.wings]!, 4 + 10 * g[G.size]!);
+const size = (g: Genes) => adultOf(g[G.size]!, g[G.giant] ?? 0), lift = (g: Genes) => liftOf(g[G.wings]!, 4 + 10 * size(g));
 export const TRAITS: readonly Trait[] = [
   half('voar', lift, 1, (w) => w.wings), gift('mergulhar', G.dive, (w) => !!w.depths), half('nadar', (g) => g[G.aqua]!, 0.6), half('carne', (g) => g[G.diet]!, 0.6),
-  half('gigante', (g) => g[G.size]!, 2 / 3),
+  half('gigante', size, 2 / 3),
   // Um terço da escala ainda é um pequeno vulgar. Aqui vale o que a crónica chama miúdo, abaixo de um quarto, e perde-se com o dobro do tamanho.
-  { key: 'minúsculo', of: (g) => -g[G.size]!, from: -0.25, under: -0.25 / HALF, on: () => true },
+  { key: 'minúsculo', of: (g) => -size(g), from: -0.25, under: -0.25 / HALF, on: () => true },
   gift('pescoço', G.neck, (w) => !!w.leaves), gift('noite', G.night, (w) => !!w.nights), gift('escavar', G.dig, (w) => !!w.burrows), gift('guardar', G.hoard, (w) => !!w.larder), gift('pelo', G.fur, (w) => w.warmth), gift('juba', G.mane, (w) => !!w.display), gift('veneno', G.venom, (w) => w.attacks), gift('carapaça', G.shell, (w) => w.armour), gift('patas', G.legs, (w) => !!w.brine), gift('devagar', G.pace, (w) => w.paced), gift('mós', G.mill, (w) => !!w.mills), gift('obra', G.dam, (w) => !!w.dams),
 ];
 
@@ -56,7 +57,7 @@ export function trace(t: Pick<Trait, 'key' | 'of' | 'from' | 'under'>, rows: rea
 /** Maneira de viver: o meio (0 no ar, 1 em terra, 2 à tona, 3 no mar fundo), a dieta em três e o tamanho em três, com os cortes de web/src/lives.ts. */
 export type Way = [band: number, diet: number, size: number];
 const third = (v: number, a: number, b: number) => v > b ? 2 : v > a ? 1 : 0;
-export const wayOf = (g: Genes): Way => [lift(g) >= 1 ? 0 : g[G.aqua]! > 0.6 ? g[G.dive]! >= 0.3 ? 3 : 2 : 1, third(g[G.diet]!, 0.35, 0.6), third(g[G.size]!, 1 / 3, 2 / 3)];
+export const wayOf = (g: Genes): Way => [lift(g) >= 1 ? 0 : g[G.aqua]! > 0.6 ? g[G.dive]! >= 0.3 ? 3 : 2 : 1, third(g[G.diet]!, 0.35, 0.6), third(size(g), 1 / 3, 2 / 3)];
 const same = (a: Way, b: Way) => a.every((v, i) => v === b[i]);
 /** Quanto se mudou, no que decide a diferença entre duas maneiras de viver, de 0 a 1. A maior das mudanças é a que conta. */
 function gap(a: Genes, b: Genes): number {

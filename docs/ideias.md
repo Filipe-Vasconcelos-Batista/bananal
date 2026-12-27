@@ -28,7 +28,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.
 - **Viver menos, por herança.** Quanto se vive já se herda (`durar`), mas só para cima. O mesmo gene podia ir de −1 a 1, como o comprimento do corpo: em baixo vive-se metade e gasta-se menos um décimo parado. A conta já está feita para isso.
 - **No mar também não há almoços grátis.** Nos mundos novos quase não se caça: na Semana, na Novena e no Pélago, 1 a 3 mortes em cada cem, contra 26 a 37 no Lume, na Alvorada e no Natal. A medida de 27 de dezembro mostrou porquê. Na Novena e no Pélago come-se três a quatro vezes mais carne do que a que os corpos deixam, e o que falta vem dos cardumes, que voltam a crescer sozinhos sem comer nada. Na natureza a única energia que entra de graça é a do sol, e entra pelas plantas. Primeiro, ensaiar em cópias um mar sem cardumes: aguenta-se? caça-se mais? Depois, a experiência a sério.
-- **Gigantes, e caçá-los em grupo.** O raio de um corpo está preso entre 4 e 14, e fui eu que pus esse teto. Tirá-lo, deixando o corpo pagar o seu peso, a comida e o calor. Só com presas muito maiores do que quem as caça é que uma alcateia pode compensar.
+- **Caçar gigantes em grupo.** O teto do tamanho já saiu (regra `gigantes`). Falta ver se aparecem gigantes e se alguém os caça. Só com presas muito maiores do que quem as caça é que uma alcateia pode compensar.
 
 ## Largadas de propósito
 

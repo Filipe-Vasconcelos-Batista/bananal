@@ -1,3 +1,4 @@
+import { stuffier } from './giants.ts';
 import { ALGA, ALGA_LIFE, DAY, MEAT, MEAT_LIFE, SEA, TH, TILE, TW } from './config.ts';
 import { G } from './genome.ts';
 import { packRelief, unpackRelief } from './geography.ts';
@@ -55,7 +56,7 @@ export interface SavedSeaAir { air: string; food: string; bloom: string; rot: st
 /** O ar que a água segura com este calor, de −1 a 1. */
 export const holdsAt = (heat: number): number => HOLDS - LOSES * heat;
 /** O ar de que um corpo precisa: conforme o tamanho e a força com que anda, de 0 a 1, o ritmo a que vive e o sangue que tem. */
-export const needs = (size: number, force: number, tempo: number, blood: number): number => NEED * (0.5 + size) * (0.75 + 0.5 * force) * tempo * (1 - GRABS * blood);
+export const needs = (size: number, force: number, tempo: number, blood: number): number => NEED * (size > 1 ? 1.5 * stuffier(size) : 0.5 + size) * (0.75 + 0.5 * force) * tempo * (1 - GRABS * blood);
 export const plotAt = (x: number, y: number): number => Math.min(CH - 1, Math.max(0, Math.floor(y / TILE / PLOT))) * CW + Math.min(CW - 1, Math.max(0, Math.floor(x / TILE / PLOT)));
 const plotOf = (i: number): number => Math.floor(i / TW / PLOT) * CW + Math.floor(i % TW / PLOT);
 

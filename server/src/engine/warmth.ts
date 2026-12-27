@@ -1,4 +1,5 @@
 import { DAY, YEAR } from './config.ts';
+import { LARGE } from './giants.ts';
 
 /**
  * O calor do corpo. Cá fora está mais frio nos sítios frios (o oeste, ou as pontas de um mundo com equador), no inverno e de noite, e mais quente nos quentes, no verão e ao meio-dia. Cada bicho tem a sua
@@ -34,11 +35,13 @@ export const sun = (tick: number): number => Math.max(0, -Math.cos(tick % DAY / 
 export const shaded = (outside: number, leaves: number, height: number): number => outside > 0 ? outside * (1 - SHADE * leaves * height) : outside;
 /** Quanto um corpo guarda o calor: 1 num corpo médio sem pelo. */
 export const holds = (r: number, fur: number): number => r / 9 * (1 + FUR * fur);
+/** Quanto do calor que faz lhe fica: o mesmo, até ao maior corpo de sempre. Daí para cima o calor cresce como o que se gasta e sai pela pele (ver giants.ts), e só a demora a aquecer continua a crescer como o comprimento. */
+export const retains = (r: number, fur: number): number => r > LARGE ? holds(LARGE, fur) * (r / LARGE) ** 0.25 : holds(r, fur);
 /** Com tantos vizinhos chegados: só no frio, e nunca mais do que falta para o ameno. */
 export const huddled = (outside: number, n: number): number => outside < 0 ? Math.min(0, outside + HUG * n) : outside;
 /** Para onde vai a temperatura de um corpo que guarda isto, se ficar assim. Quem vive mais devagar (`tempo`, ver pace.ts) também faz menos calor. */
 export const settles = (outside: number, hold: number, force: number, tempo = 1): number => outside + IDLE * (hold * tempo - 1) + RUN * hold * tempo * force * force;
 /** A temperatura um instante depois. */
-export const warmed = (temp: number, outside: number, hold: number, force: number, tempo = 1): number => temp + (settles(outside, hold, force, tempo) - temp) / (LAG * hold);
+export const warmed = (temp: number, outside: number, hold: number, force: number, tempo = 1, /** o calor que lhe fica, ver `retains` */ kept = hold): number => temp + (settles(outside, kept, force, tempo) - temp) / (LAG * hold);
 /** Quanto está fora do que aguenta: negativo com frio, positivo com calor, 0 se está bem. */
 export const strain = (temp: number): number => temp < -1 ? temp + 1 : temp > 1 ? temp - 1 : 0;

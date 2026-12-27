@@ -1,3 +1,5 @@
+import { hungrier, over } from './giants.ts';
+
 /**
  * O peso: um corpo que cresce ganha força com a grossura, mas peso com o volume. Sem esta regra o maior bicho gasta parado só 1,7 vezes
  * mais do que o mais pequeno, e ainda é um pouco mais rápido. Com ela, quem passa do meio paga como na natureza, onde o gasto cresce com
@@ -5,12 +7,12 @@
  * pequenos também pagassem à natureza viviam quase de graça.
  */
 const POWER = 3 * 0.75, SLOW = 0.35;
-/** O que o tamanho custaria se um corpo grande não pagasse nada a mais. */
-export const plain = (size: number): number => 0.021 + 0.022 * size;
+/** O que o tamanho custaria se um corpo grande não pagasse nada a mais. Para lá do maior corpo de sempre (ver giants.ts) todos pagam como na natureza. */
+export const plain = (size: number): number => size > 1 ? 0.043 * hungrier(size) : 0.021 + 0.022 * size;
 /** O que o tamanho custa por instante, parado. */
 export const burden = (size: number): number => size <= 0.5 ? 0.021 + 0.022 * size : 0.032 * ((4 + 10 * size) / 9) ** POWER;
-/** Parte da velocidade que o tamanho deixa ter: a do meio é a maior, como nos animais. */
-export const nimble = (size: number): number => size <= 0.5 ? 0.9 + 0.2 * size : 1 - SLOW * (2 * size - 1) ** 2;
+/** Parte da velocidade que o tamanho deixa ter: a do meio é a maior, como nos animais. Para lá do maior corpo de sempre cai como a força das pernas em vezes do peso. */
+export const nimble = (size: number): number => size <= 0.5 ? 0.9 + 0.2 * size : size > 1 ? (1 - SLOW) / over(size) : 1 - SLOW * (2 * size - 1) ** 2;
 
 /**
  * A água segura o peso. Na natureza os maiores animais vivem nela, e uma baleia que dá à costa morre do seu próprio peso. Com esta regra, quem está

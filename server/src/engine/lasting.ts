@@ -54,8 +54,8 @@ export class Lasting {
     let best: Durable | null = null;
     for (const [id, all] of kin) {
       if (all.length < MANY || !w.species.get(id)?.recognised || !all.some((c) => c.genome[G.last]! > 0)) continue;
-      const size = all.reduce((t, c) => t + c.genome[G.size]!, 0) / all.length; let n = 0, lives = 0, gene = 0;
-      for (const c of w.creatures) if (c.species !== id && Math.abs(c.genome[G.size]! - size) <= NEARLY) { n++; lives += c.life; gene += lastsOf(this.of(w, c)); }
+      const size = all.reduce((t, c) => t + w.adult(c.genome), 0) / all.length; let n = 0, lives = 0, gene = 0;
+      for (const c of w.creatures) if (c.species !== id && Math.abs(w.adult(c.genome) - size) <= NEARLY) { n++; lives += c.life; gene += lastsOf(this.of(w, c)); }
       if (n < MANY) continue; lives /= n; gene /= n;
       const long = all.filter((c) => c.life >= MUCH * lives && lastsOf(this.of(w, c)) >= MUCH * gene).length; if (long < WHOLE * all.length) continue;
       const own = all.reduce((t, c) => t + c.life, 0) / all.length; if (!best || own / lives > best.lives / best.others) best = { species: id, total: all.length, long, lives: own, others: lives };
