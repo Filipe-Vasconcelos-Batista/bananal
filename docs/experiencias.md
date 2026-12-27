@@ -2116,3 +2116,14 @@ Nas ilhas dos dois braços a fruta passou a ser comida mais madura, de 0,142 da 
 ./dev.sh server node src/patience.ts 1891 25 certo > ilhas/1891-certo.json # semente, anos; o outro braço é «trocado»
 ./dev.sh server node src/patience.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## As árvores de pressa ficam ao sol, e as de paciência à sombra?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-crescer.md) estão à parte. As árvores passaram a nascer rasteiras e a crescer com a luz que lhes sobra. Um gene, a pressa, diz de que madeira se fazem: a leve cresce depressa ao sol e dura poucos anos, a densa demora, dura e cresce com menos luz. Em cinco ilhas por braço (sementes 1931 a 1935), 25 anos cada, a correlação entre a pressa e a luz do sítio foi 0,055 quando cada árvore vive com a sua pressa, e −0,009 quando vive com a de outra à sorte. A diferença é 0,063, com um erro-padrão de 0,037: são 1,71, e o limite era 2,78.
+
+O que se viu, e não era a pergunta, foi a paciência a ganhar nas cinco ilhas: a pressa média ficou em 0,323, contra 0,485 onde o gene não faz nada a quem o tem. As árvores ficaram mais parecidas umas com as outras nisso, e não divididas em duas maneiras de viver.
+
+```bash
+./dev.sh server node src/haste.ts 1931 25 certo > ilhas/1931-certo.json # semente, anos; o outro braço é «trocado»
+./dev.sh server node src/haste.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

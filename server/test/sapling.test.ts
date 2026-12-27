@@ -46,3 +46,8 @@ test('numa ilha já viva as árvores que lá estão contam como grandes, e sem a
   const v = new World(9, true, 2); v.crowd(); run(v, 60); assert.deepEqual(welcome(v, ['crescer']), ['crescer']); assert.ok(v.clearings && v.trees.every((t) => !t.full && t.genes![F.haste] === 0.5)); assert.ok([...Array(v.nf).keys()].every((i) => v.fg[i * v.ng + F.haste] === 0.5));
   run(v, YEAR); assert.ok(v.trees.some((t) => t.full)); assert.ok(World.load(JSON.parse(print(v))).saplings);
 });
+test('uma semente pega à sombra, que só depois a trava', () => {
+  const tries = (on: boolean) => { const w = new World(3, false, 2); w.crowd(); if (on) w.raise(); else w.clear(); const at = w.terrain.land.find((i) => w.terrain.fertility[i]! > 0.6)!, x = (at % TW + 0.5) * TILE, y = (Math.floor(at / TW) + 0.5) * TILE; let n = 0;
+    for (let k = 0; k < 40; k++) { w.trees = Array.from({ length: 6 }, (_, i) => ({ x: x + 46 * Math.cos(i), y: y + 46 * Math.sin(i), dies: 1e9, genes: Array.from({ length: w.ng }, () => 0.5), tall: 1, crown: 1 })); w.treesRev++; if (w.sprout(x, y)) n++; } return n; };
+  assert.equal(tries(true), 40); assert.ok(tries(false) < 10);
+});
