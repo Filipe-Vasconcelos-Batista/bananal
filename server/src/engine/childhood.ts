@@ -11,9 +11,9 @@ import { bodyOf, whole } from './flesh.ts';
 /** Cresce-se aos degraus, para não refazer as contas do corpo a cada dentada: tantos até adulto, e ninguém é mais pequeno do que `LEAST`. */
 export const STAGES = 20, LEAST = 7;
 /** Em que degrau está quem recebeu `grown` em toda a vida. Só depende disso: ao carregar uma ilha dá o mesmo. */
-export const stageOf = (size: number, grown: number): number => {
-  const flesh = bodyOf(size, grown), full = whole(size); return flesh >= full ? STAGES : Math.max(LEAST, Math.min(STAGES - 1, Math.floor(STAGES * Math.cbrt(flesh / full))));
-};
+export const stageOf = (size: number, grown: number): number => stageAt(bodyOf(size, grown) / whole(size));
+/** O mesmo, para quem tem esta parte da carne de adulto. */
+export const stageAt = (part: number): number => part >= 1 ? STAGES : Math.max(LEAST, Math.min(STAGES - 1, Math.floor(STAGES * Math.cbrt(part))));
 /** O gene do tamanho que teria um adulto com o raio que este tem agora. Pode ficar abaixo de zero: uma cria é mais pequena do que qualquer adulto. */
 export const sizeAt = (size: number, stage: number): number => stage >= STAGES ? size : ((4 + 10 * size) * stage / STAGES - 4) / 10;
 /** Parte da velocidade que as pernas curtas deixam ter: cresce com a raiz do comprimento, como o passo dos animais. */

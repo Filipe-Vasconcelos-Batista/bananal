@@ -54,7 +54,7 @@ export class AtOnce {
   private bodies(w: World, n: number): void {
     const all = w.creatures;
     for (let i = 0; i < n; i++) { const c = all[i]!; if (c.health > 0 && !(c.dose && w.sicken(c)) && w.stomach) w.digest(c); }
-    if (w.care) { for (let i = 0; i < n; i++) if (all[i]!.health > 0 && w.suckles(all[i]!)) w.nurse(all[i]!); this.suckle(w); }
+    if (w.care || w.raising) { for (let i = 0; i < n; i++) if (all[i]!.health > 0 && w.suckles(all[i]!)) w.nurse(all[i]!); this.suckle(w); }
     if (w.sleep) for (let i = 0; i < n; i++) if (all[i]!.health > 0) w.slumber(all[i]!, w.sleep);
   }
   /** Só lê o que é de todos. Cada bicho escreve no que é só dele e no seu lugar de `outs`. */
