@@ -2138,3 +2138,14 @@ Houve também mais bichos, 397 contra 281, e um modo de vida só conta a partir 
 ./dev.sh server node src/slack.ts 1941 10 dura 5 > ilhas/1941-dura.json # semente, anos, braço, e quantos dos últimos anos contam; o outro braço é «mole»
 ./dev.sh server node src/slack.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Com o limite das árvores no sítio, elas ficam mais diferentes umas das outras?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-clareiras.md) estão à parte. Havia um máximo de árvores posto por mim, e três dos mundos grandes viviam quase sempre encostados a ele: a Génesis em 93% do tempo, a Semana em 85% e a Alvorada em 80%. Uma semente só pegava quando morria uma árvore em qualquer lado. Agora pode pegar conforme a luz que chega ao sítio onde cai. Em cinco ilhas por braço (sementes 1921 a 1925), 25 anos cada, medi quanto diferem as árvores umas das outras: 0,208 com o limite no sítio e 0,207 com o teto. São 0,09 erros-padrão, e o limite era 2,78.
+
+A floresta não precisa do meu número: sem ele ficou, em média, com 209 árvores em vez de 188, e nunca se contaram mais de 258.
+
+```bash
+./dev.sh server node src/glade.ts 1921 25 lugar > ilhas/1921-lugar.json # semente, anos; o outro braço é «teto»
+./dev.sh server node src/glade.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

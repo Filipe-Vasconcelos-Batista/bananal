@@ -34,3 +34,23 @@ Não sei. O limite no sítio dá valor a cair longe e a ser diferente do vizinho
 ## Afinação
 
 Só a semente 1926, para ver se a floresta se aguenta e se o guião corre. Em 12 anos com a regra ligada desde o princípio, o número de árvores andou entre 92 e 265. Com o teto andou entre 158 e 190. Não se mudou nenhum número a partir daqui.
+
+## Resultado
+
+Escrito em 2026-12-27, depois de correr as dez ilhas uma vez. Os dois braços partiram da mesma ilha nas cinco sementes. Nos fins de ano nunca se contaram mais de 258 árvores, muito longe das 760 do máximo que ficou para o computador.
+
+Quanto diferem as árvores vivas umas das outras, nos últimos 10 anos:
+
+| Semente | lugar | teto |
+| --- | --- | --- |
+| 1921 | 0,201 | 0,200 |
+| 1922 | 0,218 | 0,211 |
+| 1923 | 0,217 | 0,211 |
+| 1924 | 0,202 | 0,216 |
+| 1925 | 0,201 | 0,200 |
+
+Em média, 0,208 contra 0,207. São 0,09 erros-padrão, e o limite era 2,78. **Não sei.** É quase um empate, e a minha explicação para o que faltava às árvores não ganhou nada com isto.
+
+Só para descrever: houve 209 árvores contra 188, que não se distingue do acaso (2,02 erros-padrão), e 270 bichos contra 232 (3,74). Foram sete medidas a olho, e a pergunta não era essa. Os modos de vida, as espécies e a fome ficaram parecidos.
+
+Mesmo assim fico com a regra nos mundos novos. O máximo era uma coisa minha e não da ilha, e viu-se que a floresta se aguenta sem ele.

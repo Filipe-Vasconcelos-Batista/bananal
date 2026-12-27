@@ -8,7 +8,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **Se o mundo nunca parar de mudar, a variedade fica?** Uma mudança na comida abre espaço por uns anos, e depois fecha-se. Falta ver o que acontece se ela se repetir.
 - **Árvores que crescem.** Hoje nascem já adultas. Hão de nascer rasteiras e crescer com a luz que apanham, umas com pressa e madeira fraca, outras devagar e para durar.
-- **Clareiras.** O número máximo de árvores fui eu que o pus, e quase todos os mundos grandes vivem encostados a ele. Uma semente há de pegar conforme a luz do sítio onde cai.
 - **O parasita com duas casas.** Um ajudante está a fazê-lo.
 
 ## As próximas, por ordem
