@@ -2081,3 +2081,16 @@ Fica um palpite, visto só depois e sem critério. Onde a forma conta, todos des
 As cinco diferenças foram para cima, mas em duas ilhas foi quase nada. O que mais se viu, só como descrição, foi outra saída: um fígado que resiste ao veneno partiu de zero e chegou a entre 0,44 e 0,97 nas dez ilhas.
 
 Para a árvore não encontrei primeiro degrau. Com um gene pequeno e livre, em duas ilhas e dez anos, as mães das árvores novas tinham quase o mesmo veneno do que a média das vivas: mais 0,009 e mais 0,005, com erros-padrão de 0,007 e 0,004. Por isso, na experiência, o veneno das árvores foi posto por mim.
+
+## Agir à vez favorece quem está primeiro na lista?
+
+**Sim, mas pouco.** O [critério, a previsão, a lista do que se disputa e os números](experiencias/2026-12-27-juntos.md) estão à parte. Os bichos viviam à vez, do mais velho para o mais novo, e quem agia primeiro ficava com a fruta que dois alcançavam. Em cinco ilhas (sementes 1861 a 1865), 25 anos cada, tirei uma cópia de dois em dois dias e vivi nela o mesmo dia com todos a decidir ao mesmo tempo. À vez, a primeira metade da lista comeu mais 1,6% do que a segunda, já descontado o que comia a mais na cópia. O erro-padrão é 0,48 pontos. São 3,39 erros-padrão, e o limite era 2,78. Foi para o mesmo lado nas cinco ilhas.
+
+Disputa-se pouca coisa: 1,8 em cada cem que se comem. À vez, quem está atrás perde praticamente sempre. Ao mesmo tempo ganha metade, porque a lista deixou de contar. Os bichos e as espécies não mudaram de forma que se distinga do acaso.
+
+Decidir leva 54% do tempo de um instante, e é a única parte que se pode repartir por processadores. No melhor dos casos, um instante ficava em cerca de metade do tempo.
+
+```bash
+./dev.sh server node src/elders.ts 1861 25 vez > ilhas/1861-vez.json # semente, anos; «juntos» é o mundo com a regra
+./dev.sh server node src/elders.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

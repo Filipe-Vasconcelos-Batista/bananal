@@ -397,6 +397,10 @@ export const DISCOVERIES: readonly Discovery[] = [
     number: ['0,163 e 0,044', 'quanto o corpo de quem vive na água desliza a mais do que o de quem vive em terra, quando a forma conta e quando não conta'],
     seen: 'O corpo passou a poder ficar comprido ou largo, com cauda ou barbatanas, e a nadar e a virar-se conforme a sua forma. Em três ilhas de cinco a diferença entre a água e a terra foi para o lado esperado, e em duas para o outro. As formas mudaram em todas.',
     unknown: 'Que a forma não se ajuste. As ilhas saíram muito diferentes umas das outras, e a água pode ter mudado o corpo de todos, também os de terra.', source: 'A forma do corpo ajusta-se ao sítio onde se vive?' },
+  { key: 'juntos', theme: 'comer', question: 'Agir à vez favorece quem está primeiro na lista?', answer: 'Sim',
+    number: ['1,6%', 'comida a mais para a metade mais velha dos bichos, só por agir primeiro'],
+    seen: 'Em cada instante os bichos agiam um a seguir ao outro, do mais velho para o mais novo. Em cinco ilhas vivi os mesmos dias de duas maneiras: à vez, e com todos a decidir ao mesmo tempo. À vez os mais velhos comeram um pouco mais, nas cinco. Quando dois queriam a mesma fruta, o mais novo perdia praticamente sempre.',
+    unknown: 'Que os mais velhos vivam mais ou deixem mais crias por isso. Só contei o que comeram em cada dia.', source: 'Agir à vez favorece quem está primeiro na lista?' },
 ];
 /** Quantas perguntas há de cada resposta. */
 export const tally = (list: readonly Discovery[] = DISCOVERIES) => Object.fromEntries(ANSWERS.map((a) => [a, list.filter((d) => d.answer === a).length])) as Record<Answer, number>;
