@@ -15,7 +15,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 2. **O alarme dos outros,** agora que já há gritos.
 3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
 4. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
-5. **Há mais árvores onde há caçadores?** Quando as dentadas deixaram de ferir, no mundo do vulcão, houve menos árvores nas cinco voltas. Só foi visto, e merece uma experiência própria, em ilhas diferentes. Fui ver, e na maior parte dos mundos a floresta está encostada ao máximo que eu lhe pus: primeiro é preciso que o limite esteja no sítio (clareiras), senão não há nada para medir.
 
 ## Que nunca chegaram a ser feitas
 
