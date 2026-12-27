@@ -52,6 +52,7 @@ const RULES: [string, [string, string][]][] = [
     ['disfarce', 'Quem está quieto e tem a cor do chão vê-se mal, e quem se mostra parece maior'],
     ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
     ['grito', 'Voz: podem gritar, custa energia e ouve-se longe'],
+    ['clareira', 'Clareiras: as sementes pegam onde há luz, sem um máximo de árvores'],
     ['travo', 'Fruta verde dura: há árvores que não a deixam comer antes de tempo'],
     ['festa', 'Festas da fruta: há árvores que a guardam e a dão toda de uma vez'],
     ['fogo', 'Fogo: caem raios, e o mato seco arde'],
