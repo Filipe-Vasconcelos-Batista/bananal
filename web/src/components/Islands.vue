@@ -52,6 +52,7 @@ const RULES: [string, [string, string][]][] = [
     ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
     ['grito', 'Voz: podem gritar, custa energia e ouve-se longe'],
     ['barulho', 'Barulho: quem se mexe ouve-se, também no mato e às escuras'],
+    ['forma', 'Corpos que mudam de forma: compridos, largos, com cauda ou barbatanas'],
     ['emboscada', 'Emboscadas: quem está escondido numa toca pode morder quem passa (com tocas)'],
     ['cheiro', 'Cada um deixa o seu cheiro na terra'],
     ['limpeza', 'Carraças, e quem as tira aos outros'],

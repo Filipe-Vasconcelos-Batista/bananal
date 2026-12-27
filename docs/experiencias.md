@@ -2049,3 +2049,14 @@ A terra já tem sítios bons e maus, e isso pesa muito mais. O que se viu, só c
 Mais de metade da diferença vem de os que ouviam o sítio errado terem virado para o lado contrário, o que só pode ser acaso. Ninguém passou a andar mais devagar nem a parar mais. Para não faltarem caçadores, as ilhas foram abastecidas deles, da mesma maneira nos dois braços.
 
 Antes de ligar a regra contou-se se o ouvido podia servir. A quem caça, sim: em 21% e 47% do tempo com fome, em duas ilhas, havia uma presa que não se via e se teria ouvido. A quem é caçado, quase nunca.
+
+## A forma do corpo ajusta-se ao sítio onde se vive?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-forma.md) estão à parte. A silhueta passou a herdar-se, e o que ela faz ao nadar, ao virar e ao guardar o calor mede-se no próprio contorno. Em cinco ilhas por braço (sementes 1821 a 1825), 25 anos cada, vi se quem vive na água tem uma forma que desliza melhor do que a de quem vive em terra. Teve, mais 0,163 com a física da sua forma, e mais 0,044 onde cada um vive com a física da forma de outro. A diferença foi de 0,120, com um erro-padrão de 0,088. São 1,36 erros-padrão, e o limite era 2,78. Em três ilhas foi para cima e em duas para baixo.
+
+Fica um palpite, visto só depois e sem critério. Onde a forma conta, todos deslizam melhor, os da água e também os de terra, nas cinco ilhas. Se for verdade, a comparação entre os dois meios escondia parte do efeito. Só outra experiência, com outras sementes, o pode dizer.
+
+```bash
+./dev.sh server node src/silhouettes.ts 1821 25 certo > ilhas/1821-certo.json # semente, anos; «trocado» é o controlo
+./dev.sh server node src/silhouettes.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

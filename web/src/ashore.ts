@@ -11,7 +11,7 @@ export function walks(o: Walker): string {
   return `${legs} ${o.share === null ? 'Ainda não comeu nada.' : o.share < 0.005 ? 'Do que já comeu, quase nada veio das árvores.' : `Do que já comeu, ${pct(o.share)} da energia veio das árvores.`}`;
 }
 /** Patas do tamanho do gene, duas de cada lado, que se mexem ao andar. Pouco mais do que barbatanas quando são pequenas. Desenham-se antes do corpo. */
-export function drawLegs(g: CanvasRenderingContext2D, legs: number, r: number, wide: number, wag: number, dark: string): void {
+export function drawLegs(g: CanvasRenderingContext2D, legs: number, r: number, wide: number, wag: number, dark: string, at = (x: number) => x, k = (_: number) => 1): void {
   if (legs < TOED) return; const out = r * (0.16 + 0.34 * legs), thick = r * (0.13 + 0.09 * legs); g.fillStyle = dark;
-  for (const s of [-1, 1]) for (const p of [-0.42, 0.4]) { g.save(); g.translate(r * p, s * r * wide * 0.86); g.rotate(s * (0.5 - 0.4 * legs) * -1 + Math.sin(wag * 1.4 + p * 4 + s) * 0.35); g.beginPath(); g.ellipse(0, s * out * 0.55, thick, out, 0, 0, 7); g.fill(); g.restore(); }
+  for (const s of [-1, 1]) for (const p of [-0.42, 0.4]) { g.save(); g.translate(r * at(p), s * r * wide * 0.86 * k(p)); g.rotate(s * (0.5 - 0.4 * legs) * -1 + Math.sin(wag * 1.4 + p * 4 + s) * 0.35); g.beginPath(); g.ellipse(0, s * out * 0.55, thick, out, 0, 0, 7); g.fill(); g.restore(); }
 }

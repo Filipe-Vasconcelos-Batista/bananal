@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { fights } from '../attacks';
-import { GENE, GENE_AT, genesOf } from '../genes';
+import { barOf, GENE, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
 import { burrows } from '../burrows';
 import { infested } from '../cleaning';
@@ -12,6 +12,7 @@ import { covered } from '../brush';
 import { footing } from '../dung';
 import { earful } from '../noise';
 import { voiced } from '../shout';
+import { formed } from '../shape';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -39,7 +40,7 @@ import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NO = 7;
-const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, ...(bicho.value!.display && { mane: bicho.value!.display.mane, shown: Math.max(0, bicho.value!.outputs[4]!) }), dig: bicho.value!.burrow?.claws ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck, legs: bicho.value!.sea?.legs }; });
+const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, ...(bicho.value!.display && { mane: bicho.value!.display.mane, shown: Math.max(0, bicho.value!.outputs[4]!) }), dig: bicho.value!.burrow?.claws ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck, legs: bicho.value!.sea?.legs, shape: bicho.value!.shape?.v }; });
 /** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
 const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
 /** Os neurónios do meio, os que tiver: ao centro, e mais juntos quanto mais forem. */
@@ -129,7 +130,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       </svg>
       <BrainLab :key="bicho.id" :b="bicho" />
       <h2>Corpo</h2>
-      <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(bicho.genes[GENE_AT[i]!]!) }" /></dd></div></dl>
+      <dl class="bars"><div v-for="i in genesOf(state.hello)" :key="i"><dt>{{ GENE[i] }}</dt><dd><i :style="{ width: pct(barOf(bicho.genes, i)) }" /></dd></div></dl>
       <p v-if="bicho.breath" class="facts">{{ gait }}</p>
       <p v-if="bicho.flight" class="facts">{{ wings }}</p>
       <template v-if="bicho.taste"><h2>O que aprendeu</h2><dl class="bars"><div v-for="(t, i) in TINTS" :key="t"><dt>Fruta {{ t }}</dt><dd class="both"><i :class="{ bad: bicho.taste.likes[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.taste.likes[i]!) / 2), width: pct(Math.abs(bicho.taste.likes[i]!) / 2) }" /></dd></div></dl>
@@ -139,6 +140,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.guise" class="facts">{{ hides(bicho.guise, !!bicho.display) }}</p>
       <p v-if="bicho.display" class="facts">{{ shows(bicho.display) }}</p>
       <p v-if="bicho.dung" class="facts">{{ footing(bicho.dung) }}</p>
+      <p v-if="bicho.shape" class="facts">{{ formed(bicho.shape, state.hello?.warmth) }}</p>
       <p v-if="bicho.brush" class="facts">{{ covered(bicho.brush) }}</p>
       <p v-if="bicho.noise" class="facts">{{ earful(bicho.noise) }}</p>
       <p v-if="bicho.shout" class="facts">{{ voiced(bicho.shout) }}</p>

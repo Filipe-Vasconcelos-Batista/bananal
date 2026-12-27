@@ -13,6 +13,7 @@ export const NEWCOMERS: Readonly<Record<string, Newcomer>> = {
   barulho: { has: (w) => !!w.noise, join: (w) => w.hark(), title: 'Já se ouvem uns aos outros', text: 'Até aqui eram todos surdos. Agora quem se mexe faz barulho, mais quanto mais pesado e mais depressa for, e os outros ouvem-no, também de noite e no mato. Não sabem de quem é. Nenhum nasce a saber o que fazer com isso.' },
   grito: { has: (w) => !!w.shout, join: (w) => w.speak(), title: 'Já têm voz', text: 'Agora cada um pode gritar. Custa energia, ouve-se longe, e quem caça também ouve. Um grito não quer dizer nada: ninguém nasce a saber porque é que o outro grita.' },
   emboscada: { has: (w) => !!w.ambush, join: (w) => w.lurk(), title: 'Já se pode atacar de dentro da toca', text: 'Até aqui quem estava numa toca não mordia ninguém cá fora. Agora pode, e fica à vista quando o faz.' },
+  forma: { has: (w) => !!w.shape, join: (w) => w.sculpt(), title: 'A forma do corpo já se herda', text: 'Até aqui todos tinham a mesma silhueta. Agora as crias podem sair mais compridas, mais largas de um lado, com cauda ou com barbatanas, sempre com a mesma área. Todos começam com o corpo de sempre.' },
   juba: { has: (w) => !!w.display, join: (w) => w.flaunt(), title: 'Já se pode parecer maior', text: 'Há um gene novo, a juba, que começa a zero em todos. Quem a tiver pode eriçá-la e parecer maior do que é.' },
 };
 /** O que falta juntar a esta ilha, pela ordem pedida. Um nome que não existe é um engano de quem pediu, e diz-se logo. */

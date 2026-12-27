@@ -6,7 +6,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **A forma do corpo.** Uma silhueta que evolui: comprida ou redonda, mais larga à frente ou atrás, mais ou menos flexível. Cada uma com ganho e preço: o fino nada bem e entra em tocas, mas arrefece; o redondo guarda calor.
 - **A fruta venenosa.** Custa fruta à árvore e afasta quem lhe estraga a semente. Quem resiste fica com ela só para si, a cor pode avisar ou mentir, e quem guarda o veneno no corpo fica perigoso para quem o caça.
 
 ## As próximas, por ordem

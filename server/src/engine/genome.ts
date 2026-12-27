@@ -3,12 +3,12 @@ import { BORN, DUPLICATE, LOSE, SLOTS } from './mind.ts';
 import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
-/** Genes do corpo, todos em [0,1]. A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33 } as const;
+/** Genes do corpo, em [0,1], menos três da forma (ver `lowest`). A ordem faz parte do formato guardado. */
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar', 'comprido', 'frente', 'cauda', 'barbatanas', 'lugar'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33, long: 34, front: 35, tail: 36, fins: 37, place: 38 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga, o pelo, a juba e o paladar vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga, o pelo, a juba, o paladar e a forma do corpo vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -33,6 +33,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.fur, 0],
   [G.mane, 0],
   [G.palate, 0],
+  [G.long, 0], [G.front, 0], [G.tail, 0], [G.fins, 0], [G.place, 0],
 ];
 
 export const INPUTS = [
@@ -133,6 +134,9 @@ export function randomGenome(rng: Rng, growing = false): Genome {
   return g;
 }
 
+/** O menor valor de um gene do corpo. Três dos que fazem a forma (ver shape.ts) contam para dois lados, de −1 a 1, com o corpo de sempre a meio, e mudam por passos do dobro do tamanho. */
+export const lowest = (gene: number): number => gene === G.long || gene === G.front || gene === G.place ? -1 : 0;
+
 /** Onde nenhuma cópia é perfeita, as crias mudam pelo menos como se o gene da mutação valesse isto. */
 export const SLIP = 0.5;
 /** Com que frequência e em quanto muda cada gene do corpo. */
@@ -140,8 +144,8 @@ const BODY_CHANCE = 0.25, bodyStep = (m: number) => 0.02 + 0.05 * m;
 /** Os genes à parte herdam-se e mudam como os outros do corpo: metade das vezes vêm do par, se o houver. */
 export function inherit(gene: number, child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void {
   let v = mate && rng.chance(0.5) ? mate[gene]! : mother[gene]!;
-  if (rng.chance(BODY_CHANCE)) v += rng.gauss() * bodyStep(mother[G.mutation]!);
-  child[gene] = gene === G.fancy || gene === G.palate ? v - Math.floor(v) : Math.max(0, Math.min(1, v));
+  const low = lowest(gene); if (rng.chance(BODY_CHANCE)) v += rng.gauss() * bodyStep(mother[G.mutation]!) * (1 - low);
+  child[gene] = gene === G.fancy || gene === G.palate ? v - Math.floor(v) : Math.max(low, Math.min(1, v));
 }
 export const inheritCare = (child: Genome, mother: Genome, mate: Genome | null, rng: Rng): void => inherit(G.care, child, mother, mate, rng);
 
@@ -263,7 +267,7 @@ export function foreignGenome(s: string): Genome | null {
   let g: Genome;
   try { g = decodeGenome(s); } catch { return null; }
   const marked = grows(g), U = unitOf(g), last = g.length - tail(extrasOf(g)), seen = new Set<number>();
-  for (let i = 0; i < g.length; i++) { const v = g[i]!; if (!Number.isFinite(v) || i < last && !(marked && i >= HEAD && (i - HEAD) % U < 2) && (i < NG ? v < 0 || v > 1 : Math.abs(v) > 4)) return null; }
+  for (let i = 0; i < g.length; i++) { const v = g[i]!; if (!Number.isFinite(v) || i < last && !(marked && i >= HEAD && (i - HEAD) % U < 2) && (i < NG ? v < lowest(i) || v > 1 : Math.abs(v) > 4)) return null; }
   // Cada número só aparece uma vez, e uma cópia é sempre mais nova do que o original.
   if (marked) for (let o = HEAD; o + U <= g.length; o += U) { const n = g[o]!, from = g[o + 1]!; if (!Number.isInteger(n) || !Number.isInteger(from) || n < 1 || n > LAST || from < 0 || from >= n || seen.has(n)) return null; seen.add(n); }
   return g;
