@@ -38,6 +38,7 @@ import { Night } from './night';
 import { bytes, land as soil, stale, type Relief } from './land';
 import { Realms } from './marks';
 import { live, state, type Critter, type Frame, type Hello } from './net';
+import { drawRocks } from './rocks';
 import { Bubbles, drawCatch, drawShoal } from './shoals';
 import { spentOnMap } from './stamina';
 import { drawSting, drawSwarm, Hives } from './swarms';
@@ -371,6 +372,7 @@ export class IslandMap {
 
     // As fontes veem-se de longe: ao afastar, não encolhem abaixo de um certo tamanho.
     if (hello.springs?.length) hello.springs.forEach((p, k) => { if (!seen(p.x, p.y)) return; const big = Math.max(1, 0.42 / this.zoom); g.save(); g.translate(p.x, p.y); g.scale(big, big); drawSpring(g, k, this.still ? 0 : now / 1000); g.restore(); });
+    if (hello.fish && live.rocks.length && !this.film) drawRocks(g, live.rocks, hello.tw, hello.tile, this.zoom, seen);
     if (hello.deep && !this.film) {
       const t = this.still ? 0 : now / 1000; for (const s of live.shoals) { const p = this.schools.place(live.shoals, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); }
     }

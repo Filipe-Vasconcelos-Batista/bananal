@@ -239,7 +239,7 @@ const server = createServer(async (req, res) => {
 });
 
 // ---------- WebSocket ----------
-interface Client { ws: WebSocket; alive: boolean; follow: number; trees: number; rivers: number; land: number; lawn: number; woods: number; tufts: number; /** o último recado sobre o vulcão, e sobre os que nascem e morrem */ fire: string; vents: string; tremor: string; tokens: number }
+interface Client { ws: WebSocket; alive: boolean; follow: number; trees: number; rivers: number; land: number; /** de que terra são as rochas do mar que já tem */ rocks: number; lawn: number; woods: number; tufts: number; /** o último recado sobre o vulcão, e sobre os que nascem e morrem */ fire: string; vents: string; tremor: string; tokens: number }
 const clients = new Set<Client>();
 const wss = new WebSocketServer({ noServer: true, maxPayload: 8192 });
 server.on('upgrade', (req, socket, head) => {
@@ -255,7 +255,7 @@ const broadcast = (v: unknown) => { const s = JSON.stringify(v); for (const c of
 setInterval(() => { for (const c of clients) { if (!c.alive) { c.ws.terminate(); continue; } c.alive = false; c.ws.ping(); } }, 30_000).unref();
 
 function join_(ws: WebSocket): void {
-  const c: Client = { ws, alive: true, follow: 0, trees: -1, rivers: -1, land: 0, lawn: 0, woods: 0, tufts: 0, fire: '', vents: '', tremor: '', tokens: 20 };
+  const c: Client = { ws, alive: true, follow: 0, trees: -1, rivers: -1, land: 0, rocks: -1, lawn: 0, woods: 0, tufts: 0, fire: '', vents: '', tremor: '', tokens: 20 };
   clients.add(c);
   ws.on('pong', () => { c.alive = true; });
   ws.on('close', () => clients.delete(c));
@@ -436,6 +436,7 @@ const timer = setInterval(() => {
     if (world.geo && landRev !== world.landRev || world.verdure && loops % 48 === 0) { landRev = world.landRev; ground.look(world); }
     for (const c of clients) {
       if (!ready(c)) continue;
+      if (world.depths?.fish && c.rocks !== world.landRev) { c.rocks = world.landRev; const v: number[] = []; world.rocksNow().forEach((on, i) => { if (on) v.push(i); }); send(c, { t: 'rochas', v }); }
       if ((world.geo || world.verdure) && c.land !== ground.rev) { const v = ground.since(c.land); c.land = ground.rev; if (v.length) send(c, { t: 'terra', v }); }
       // Numa seca as copas gastam mais, e as contas das árvores mudam sem nascer nem morrer nenhuma.
       const trees = world.standRev * 2 + (world.thicket && world.weather === 'seca' ? 1 : 0); if (c.trees !== trees) { c.trees = trees; send(c, { t: 'arvores', arvores: world.trees.flatMap((t) => [Math.round(t.x), Math.round(t.y)]), adn: world.flora ? world.trees.flatMap((t) => (t.genes ?? MEAN).map((v) => Math.round(v * 100))) : null, pais: world.pollen ? world.trees.map((t) => t.kin ?? 0) : null, cores: world.taste ? world.trees.map((t) => t.tint ?? 0) : null, luz: encodeLight(world), tamanhos: encodeSizes(world), copas: encodeWinter(world), pinhas: encodeCones(world), altos: world.leaves || world.thicket ? world.trees.map((t) => Math.round(t.tall! * 100)) : null, folhas: world.leaves ? encodeLeaves(world).v : null }); }
