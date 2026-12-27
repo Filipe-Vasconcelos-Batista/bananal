@@ -2299,3 +2299,16 @@ Há uma ajuda, igual nos dois braços: todos os enxames vivem só de néctar. À
 ./dev.sh server node src/matchmakers.ts 2061 28 cruza > ilhas/2061-cruza.json # semente, anos; o outro braço é «sozinha»
 ./dev.sh server node src/matchmakers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Onde há fogo, compensa a uma árvore guardar sementes à espera dele?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-brasas.md) estão à parte. As árvores passaram a ter um gene, a espera, que diz que parte das sementes fecham em pinhas, em vez de as deixar cair. Só um fogo as abre, e sem ele morrem ao fim de três anos. Em cinco ilhas por braço (sementes 2091 a 2095), 25 anos cada, a espera média das árvores nos últimos cinco foi 0,184 onde cada uma vive com a sua, e 0,174 onde vive com a de outra. A diferença é 0,010, com um erro-padrão de 0,020: são 0,51, e o limite era 2,78. Foi para cima em duas ilhas e para baixo em três.
+
+O gene subiu nos dois lados, de 0,153, também onde não faz nada a quem o tem. Quem nasceu de uma pinha tinha mais espera do que os outros, 0,225 contra 0,155, mas isso só diz que a mãe já a tinha. Cerca de 28 em cada cem árvores de pé tinham vindo de pinhas.
+
+Há três ajudas, iguais nos dois braços: três vezes mais secas, um mato que não se gasta quando o comem, e as primeiras árvores com uma espera ao acaso, de 0 a 0,3, em vez de zero. O começo escolhi-o na afinação, depois de ver que a partir de meio o gene pouco mudava.
+
+```bash
+./dev.sh server node src/serotiny.ts 2091 25 sua > ilhas/2091-sua.json # semente, anos; o outro braço é «trocada»
+./dev.sh server node src/serotiny.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
