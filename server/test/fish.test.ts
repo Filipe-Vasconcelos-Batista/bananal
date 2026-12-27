@@ -4,11 +4,12 @@ import { H, TH, TW, W } from '../src/engine/config.ts';
 import { THIN } from '../src/engine/brine.ts';
 import { BEAT, TOP, type Depths } from '../src/engine/depths.ts';
 import { ARRIVES, FISH, hits, isLiving, LEAST, leftOver, live, MOST, newcomer, settle, shoaling, SPLIT, WEAN, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
+import { outside, ROCKY, ROOM, SLIPS, STUCK } from '../src/engine/rocks.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { narrate } from '../src/chronicle.ts';
 import { World } from '../src/engine/world.ts';
 
-const water = (v: number, tick = 0): Sea => ({ tick, beat: BEAT, algae: new Float32Array(TW * TH).fill(v), wet: () => true, shore: [TW * 5 + 5], due: false });
+const water = (v: number, tick = 0): Sea => ({ tick, beat: BEAT, algae: new Float32Array(TW * TH).fill(v), rock: new Uint8Array(TW * TH), wet: () => true, shore: [TW * 5 + 5], due: false });
 const fish = (genes: FishGenes = [0, 0, 0]): Living => { const s = { ...newcomer(1, W / 2, H / 2, 0), genes }; settle(s); return s; };
 const total = (s: Living) => s.top + s.low, weigh = (sea: Sea) => sea.algae.reduce((a, v) => a + v, 0) * THIN;
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
@@ -50,4 +51,12 @@ test('num mundo que já tinha cardumes, os antigos apagam-se aos poucos ao lado 
   const w = new World(5, false); w.spring(); w.deepen(); run(w, 40); const n = w.depths!.shoals.length; w.school(); const old = () => w.depths!.shoals.filter((s) => !isLiving(s)); assert.equal(old().length, n); assert.ok(w.depths!.shoals.length > n);
   run(w, 40); assert.equal(old().length, n); assert.ok(old().every((s) => s.top <= TOP)); const again = World.load(JSON.parse(JSON.stringify(w.save()))); run(w, 100); run(again, 100); assert.equal(JSON.stringify(again.save()), JSON.stringify(w.save()));
   w.depths!.fish!.until = w.tick; run(w, 40); assert.equal(old().length, 0); assert.equal(w.depths!.fish!.until, undefined);
+});
+test('as rochas estão onde o fundo é íngreme, e nas fendas só entra quem é pequeno', () => {
+  const w = born(), rock = w.rocksNow(), n = rock.reduce((a, v) => a + v, 0), all = w.terrain.shallow.length; assert.ok(n > all * ROCKY * 0.8 && n < all * ROCKY * 1.3, `${n} em ${all}`); assert.ok(w.terrain.shallow.some((i) => !rock[i]));
+  assert.equal(outside(100, true, STUCK), 100 - ROOM); assert.equal(outside(20, true, 12), 0); assert.equal(outside(20, true, SLIPS), 20); assert.equal(outside(20, false, 12), 20);
+  assert.equal(new World(5, false).rocksNow().some((v) => v), false);
+});
+test('quem foge vai para as rochas, se as vir, e lá fica', () => {
+  const s = fish([1, 0, 0]), sea = water(0.8, 10), rng = new Rng(7); sea.rock.fill(1); s.bt = 0; const { x, y } = s; live(s, sea, rng); assert.deepEqual([s.x, s.y], [x, y]);
 });

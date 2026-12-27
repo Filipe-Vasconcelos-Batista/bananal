@@ -101,6 +101,7 @@ import { CHOICE, doubt, impression, LIMIT, parted, PATIENCE, type Couple, type C
 import { copyNights, darkShare, eye, isNight, lamp, nocturnal, noNights, OWL_DAYS, OWLS, rest, SHINE, shine, type Hours, type Nights } from './night.ts';
 import { FISH, leftOver, hits, isLiving, meanFish, newcomer, SCHOOLS, SEEDED, SHOWS, shoaling, WEAN, type Living } from './fish.ts';
 import { salted, LOOSE, Salts, STIRS, type SavedSalts } from './salts.ts';
+import { outside, rocksOf, SHADE as REEF_SHADE } from './rocks.ts';
 import { airAfter, BEAT, breed, BREED, CLUMSY, copyDepths, deepAt, deepTiles, drift, KEEP as DIVE_KEEP, LOW, partOf, POD, POD_DAYS, SCHOOL, seafarer, sip, TOP, wildShoals, WORTH, type Depths, type Haul, type Shoal } from './depths.ts';
 import { APART, CAVES_IN, copyBurrows, CLIMB, digs, FITS, FRUIT as ROOTED, gallery, middle, MOST, MOUTH, NAP, OLD, partOf as shareIn, PEEK, ROOM, rootCaps, SETTLES, SLOWER, SPROUTS, STARCH, STILL, unearth, WORK, type Burrows, type Hole, type Part } from './burrows.ts';
 import { allAt, BEAT as WAFT, dryPatches, elsewhere, felt, leave as scentOf, noMarks, owner, packScent, patchAt, realms, REALM, unpackScent, wane, type Marks } from './marks.ts';
@@ -680,6 +681,7 @@ export class World {
   legsMutate = false;
   legsNumb = false;
   /** O mar baixo, uma marca por casa, e as casas dele encostadas a terra. Vêm da terra e do mar: não se guardam. */
+  private rocks: Uint8Array = new Uint8Array(0); private rocksKey = -1;
   private shoals: Uint8Array = new Uint8Array(0); private coast: number[] = []; private shoalsKey = '';
   /** As sementes que andam em barrigas, pela ordem em que foram comidas, ou null se caem logo. Escolhe-se quando a ilha nasce, com `swallow`, e guarda-se com ela. */
   seeds: Seed[] | null = null;
@@ -1202,7 +1204,7 @@ export class World {
   /** A partir daqui os cardumes são vivos: comem algas, passam fome, dividem-se e herdam. Num mundo a nascer há só um. Os que já houver ficam, e apagam-se aos poucos. Têm o dado do fundo do mar. */
   school(): void {
     if (!this.brine) throw new Error('os cardumes vivos precisam das algas do mar'); if (!this.depths) this.deepen(); const d = this.depths!, next = d.shoals.reduce((a, s) => Math.max(a, s.id), 0) + 1;
-    d.fish = { next, told: [] }; if (this.tick) d.fish.until = this.tick + WEAN; else d.shoals = [];
+    d.fish = { next, told: [] }; this.rocksKey = -1; if (this.tick) d.fish.until = this.tick + WEAN; else d.shoals = [];
     const rng = new Rng(d.rng), on = this.shoalNow(), shore = this.terrain.shallow.filter((k) => on[k]), many = Math.max(1, Math.round(d.shoals.length / SEEDED));
     for (let k = 0; k < many; k++) { const i = rng.pick(shore); d.shoals.push(newcomer(d.fish.next++, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, rng.next() * 6.2832)); } d.rng = rng.s;
   }
@@ -1217,7 +1219,7 @@ export class World {
     if (d.fish) {
       const rng = new Rng(d.rng), e = this.terrain.elevation, on = this.tick % DAY || d.shoals.some(isLiving) ? null : this.shoalNow(), free = leftOver(d.fish, this.tick); if (!free && d.fish.until) { d.shoals = d.shoals.filter(isLiving); delete d.fish.until; }
       for (const s of d.shoals) if (!isLiving(s)) { this.adriftShoal(s, d, rng); s.top = Math.min(TOP * free, breed(s.top, TOP, BREED * free)); s.low = Math.min(LOW * free, breed(s.low, LOW, BREED * free)); }
-      shoaling(d, d.fish, { tick: this.tick, beat: BEAT, algae: this.brine!.algae, back: this.salts ? (i, n) => this.salts!.back(i, n) : null, wet: (i) => e[i]! <= this.sea, shore: on ? this.terrain.shallow.filter((i) => on[i]) : [], due: this.tick % DAY === 0 }, rng); d.rng = rng.s;
+      shoaling(d, d.fish, { tick: this.tick, beat: BEAT, algae: this.brine!.algae, rock: this.rocksNow(), back: this.salts ? (i, n) => this.salts!.back(i, n) : null, wet: (i) => e[i]! <= this.sea, shore: on ? this.terrain.shallow.filter((i) => on[i]) : [], due: this.tick % DAY === 0 }, rng); d.rng = rng.s;
       if (this.tick % DAY === 0) this.lookForSchooling(d); return;
     }
     const rng = new Rng(d.rng); for (const s of d.shoals) { this.adriftShoal(s, d, rng); s.top = breed(s.top, TOP, BREED); s.low = breed(s.low, LOW, BREED); }
@@ -1225,7 +1227,7 @@ export class World {
   }
   private spot(c: Creature, range: number, cos: number, sin: number, d: Depths): void {
     let best = range * range, at: Shoal | null = null; this.glint[0] = this.glint[1] = 0;
-    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > range || dx < -range) continue; const dy = s.y - c.y, far = dx * dx + dy * dy; if (far < best && (s.top >= WORTH || c.dive > 0 && s.low >= WORTH)) { best = far; at = s; } }
+    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > range || dx < -range) continue; const dy = s.y - c.y, far = dx * dx + dy * dy; if (far < best && (this.loose(c, s) >= WORTH || c.dive > 0 && s.low >= WORTH)) { best = far; at = s; } }
     if (at) { const far = Math.sqrt(best) + 1e-6; this.glint[0] = 1 - far / range; this.glint[1] = ((at.y - c.y) * cos - (at.x - c.x) * sin) / far; }
   }
   /** A partir daqui a água segura o peso. */
@@ -1265,7 +1267,7 @@ export class World {
   /** Quem está no ar por cima de um cardume apanha de raspão um pouco do que anda à superfície, e continua no ar. */
   private swoop(c: Creature, d: Depths, saved: number): void {
     if (!this.hungry(c)) return; const at = this.schoolAt(c, d); if (!at) return;
-    const gain = Math.min(this.space(c, PROTEIN), snatch(c.r, at.top) * (1 - SWOOP) * c.tempo * hits(at, this.coverAt(at))); if (isLiving(at)) this.nipped(at, c); if (this.atOnce) this.atOnce.owe(at, 'top', gain / (1 - SWOOP)); else at.top -= gain / (1 - SWOOP);
+    const gain = Math.min(this.space(c, PROTEIN), snatch(c.r, this.loose(c, at)) * (1 - SWOOP) * c.tempo * hits(at, this.coverAt(at))); if (isLiving(at)) this.nipped(at, c); if (this.atOnce) this.atOnce.owe(at, 'top', gain / (1 - SWOOP)); else at.top -= gain / (1 - SWOOP);
     this.bank(c, gain, saved); c.haul[0] += gain; c.caught += gain; c.swooped = this.tick; d.year[0] += gain; this.fed(c, gain, PROTEIN); this.netted?.(c, gain);
   }
   /** Uma vez por dia. A primeira espécie que vive sobretudo do que apanha no mar a voar é notícia uma só vez, e só se durar um ano. */
@@ -1564,6 +1566,10 @@ export class World {
     this.level(); this.legsMutate = true; this.brine = { eve: null, kin: 0, left: 0, tries: 0, algae: new Float32Array(this.terrain.elevation.length), told: { land: false, fruit: false, back: false }, days: 0, ...(bare && { bare: true as const }) };
     this.brine.algae.set(this.shoalNow());
   }
+  /** As rochas do fundo, uma marca por casa. Só há onde os cardumes são vivos, e refazem-se quando a terra muda. */
+  rocksNow(): Uint8Array { if (this.rocksKey !== this.landRev) { this.rocksKey = this.landRev; this.rocks = this.depths?.fish ? rocksOf(this.terrain.elevation, this.terrain.shallow) : new Uint8Array(this.terrain.elevation.length); } return this.rocks; }
+  /** O que este corpo pode apanhar da camada de cima de um cardume. O que está nas fendas não conta. */
+  private loose(c: Creature, s: Shoal): number { return isLiving(s) ? outside(s.top, !!this.rocksNow()[tileAt(s.x, s.y)], c.r) : s.top; }
   /** O mar baixo de agora, uma marca por casa. */
   shoalNow(): Uint8Array {
     const key = `${this.landRev} ${this.sea}`; if (key === this.shoalsKey) return this.shoals;
@@ -1592,6 +1598,7 @@ export class World {
   private inSea(i: number): boolean { return this.terrain.elevation[i]! <= this.sea; }
   /** As algas de uma casa crescem. Onde precisam de sais, conforme os que há, e gastam-nos. */
   private sprouting(algae: Float32Array, i: number, pace: number): void {
+    if (this.depths?.fish && this.rocksNow()[i]) pace *= REEF_SHADE;
     const v = algae[i]!, salts = this.salts; if (!salts) { algae[i] = regrow(v, 1, pace); return; }
     const now = algae[i] = regrow(v, 1, pace * salted(salts.water[i]!)); if (now > v) salts.spend(i, (now - v) * THIN); else salts.back(i, (v - now) * THIN);
   }
@@ -2014,7 +2021,7 @@ export class World {
   private forage(c: Creature, d: Depths, swims: boolean, swim: number, /** o que estava a poupar por descansar: quem come não descansa */ saved: number): void {
     const at = swims && this.hungry(c) ? this.schoolAt(c, d) : null;
     c.under = !!at && c.dive > 0 && (c.under ? c.lung > 0 : c.lung >= 1 && at.low >= WORTH); c.lung = airAfter(c.lung, c.dive, c.under); if (!at) return;
-    const miss = hits(at, this.coverAt(at)), top = swim * sip(c.r, at.top) * c.tempo * miss, low = c.under ? swim * sip(c.r, at.low) * c.tempo * miss : 0, gain = Math.min(this.space(c, PROTEIN), top + low), part = gain / (top + low || 1); if (isLiving(at)) this.nipped(at, c);
+    const miss = hits(at, this.coverAt(at)), top = swim * sip(c.r, this.loose(c, at)) * c.tempo * miss, low = c.under ? swim * sip(c.r, at.low) * c.tempo * miss : 0, gain = Math.min(this.space(c, PROTEIN), top + low), part = gain / (top + low || 1); if (isLiving(at)) this.nipped(at, c);
     if (this.atOnce) { this.atOnce.owe(at, 'top', top * part); this.atOnce.owe(at, 'low', low * part); } else { at.top -= top * part; at.low -= low * part; } this.bank(c, gain, saved); c.haul[0] += gain; d.year[0] += gain; this.fed(c, gain, PROTEIN); this.netted?.(c, gain);
   }
   /** Uma vez por dia. A primeira espécie que vive sobretudo do fundo é notícia uma só vez, e só se durar um ano. */
