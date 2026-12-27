@@ -17,10 +17,10 @@ export function gaitOf(gene: number): Gait {
   const k = 1 - gene;
   return { fast: 0.97 + 0.43 * k * k, slow: 0.95 - 0.35 * k * k * k, lasts: 90 * (40 / 3) ** gene };
 }
-/** Fôlego que resta depois de um instante a andar com esta força (0 a 1). */
-export function breathe(wind: number, force: number, lasts: number): number {
+/** Fôlego que resta depois de um instante a andar com esta força (0 a 1). `tempo` é o ritmo do corpo (ver pace.ts). */
+export function breathe(wind: number, force: number, lasts: number, tempo = 1): number {
   const d = (force - WALK) / WALK;
-  return Math.max(0, Math.min(1, wind - (d > 0 ? d / lasts : d / REST)));
+  return Math.max(0, Math.min(1, wind - (d > 0 ? d / lasts : d / REST) * tempo));
 }
 /** Quantas vezes a velocidade do corpo se consegue correr com este fôlego. */
 export const paceOf = (g: Gait, wind: number): number => g.slow + (g.fast - g.slow) * wind;

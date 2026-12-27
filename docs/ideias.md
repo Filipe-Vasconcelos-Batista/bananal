@@ -8,7 +8,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 - **Uma erva que evolua.** As árvores têm genes, a erva não. Um gene que começa a zero, a rijeza: custa a crescer e perde menos quando a comem. Vê-se se aparece onde há quem paste.
-- **Viver mais devagar.** Um corpo que gasta menos e faz tudo mais tarde: crescer, ter crias, envelhecer. Vê-se se aparece onde há menos comida.
 
 ## As próximas, por ordem
 
@@ -21,7 +20,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## Que nunca chegaram a ser feitas
 
 - **Um mundo grande que nunca pára de mudar.** Em cinco ilhas pequenas pareceu que a mudança repetida guarda variedade, mas não chegou para o dizer. Merece ilhas novas, e um mundo com espaço para as espécies fugirem.
-- **Viver mais tempo.** Esticar a vida quase não muda nada: nos mundos de hoje só cerca de 1% morre de velho, e os outros morrem antes, quase todos de fome. O que falta experimentar é viver mais devagar, a gastar menos e a ter menos crias.
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.

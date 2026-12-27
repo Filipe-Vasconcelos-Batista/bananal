@@ -15,8 +15,8 @@ function finds(c: Creature, tires: boolean): boolean {
       if (d < c.range && (dx * cos + dy * sin) / d > c.cosFov) { inp[4] = 1 - d / c.range; inp[5] = (dy * cos - dx * sin) / d; inp[6] = (dx * cos + dy * sin) / d; inp[7] = wet ? -1 : 0.5; }
       think(g, inp, out);
     }
-    const force = Math.max(0, out[0]!), pace = tires ? paceOf(c.gait, wind) : 1; if (tires) wind = breathe(wind, force, c.gait.lasts);
-    a += out[1]! * 0.16; v += (force * c.vmax * medium * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v;
+    const force = Math.max(0, out[0]!), pace = tires ? paceOf(c.gait, wind) : 1; if (tires) wind = breathe(wind, force, c.gait.lasts, c.tempo);
+    a += out[1]! * 0.16 * c.tempo; v += (force * c.vmax * medium * pace - v) * 0.2; x += Math.cos(a) * v; y += Math.sin(a) * v;
     if (Math.hypot(fx - x, fy - y) < c.r + 5) return true;
   }
   return false;
