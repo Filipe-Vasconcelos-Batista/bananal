@@ -41,8 +41,10 @@ export const OPENED = 0.1, OPEN_CLAN = 12, OPEN_DAYS = 12;
 
 export interface Tuning { told: boolean; days: number; /** Só para experiências, e não se guarda: quem paga as ligações abertas e não muda nenhuma. */ stuck?: (id: number) => boolean }
 /** `at` diz onde estão no cérebro as ligações de cada sentido aberto: a entrada, o grupo, a primeira e o passo até à do neurónio seguinte. */
-export interface Tuned { mind: Genome; at: Int32Array; /** a marca de cada ligação aberta */ e: Float32Array; /** o que cada neurónio costuma responder; nada, antes do primeiro pensamento */ usual: Float32Array; hope: number; joy: number; health: number; shut: boolean }
-export type SavedTuned = [w: string, e: string, usual: string, hope: number, joy: number, health: number, shut: 0 | 1];
+export interface Tuned { mind: Genome; at: Int32Array; /** a marca de cada ligação aberta */ e: Float32Array; /** o que cada neurónio costuma responder; nada, antes do primeiro pensamento */ usual: Float32Array; hope: number; joy: number; health: number; shut: boolean; /** o que lhe veio de quem o gerou, só onde se aprende com ele (ver parents.ts) */ taught?: Taught }
+/** `plain` é o cérebro que teria se nem ele nem ninguém antes dele tivesse aprendido nada a viver. `lore` é o cérebro com que nasceu, mais o que outros aprenderam a viver e lhe chegou. `old` é o mesmo, mas só com o que já tinha chegado a quem o gerou: aprendeu-o quem gerou esse, ou alguém antes. */
+export interface Taught { plain: Genome; lore: Genome; old: Genome }
+export type SavedTuned = [w: string, e: string, usual: string, hope: number, joy: number, health: number, shut: 0 | 1, plain?: string, lore?: string, old?: string];
 
 /**
  * A idade em que as ligações acabam de fechar, em instantes: de um quinquagésimo da vida que o corpo aguenta até à vida toda. Quase ninguém lá chega: metade
@@ -70,7 +72,7 @@ function places(g: Genome, extra: readonly Extra[]): Int32Array {
 const blank = (g: Genome, at: Int32Array) => ({ e: new Float32Array(at.length / 4 * neuronsOf(g)), usual: new Float32Array(neuronsOf(g)).fill(NaN) });
 export const newTuned = (g: Genome, extra: readonly Extra[], health: number): Tuned => { const at = places(g, extra); return { mind: g.slice(), at, ...blank(g, at), hope: 0, joy: 0, health, shut: false }; };
 /** Chegaram sentidos novos à ilha: guarda-se o que se aprendeu, e as marcas dos últimos instantes perdem-se. */
-export function refit(t: Tuned, g: Genome, extra: readonly Extra[]): Tuned { const at = places(g, extra); return { ...t, mind: fit(t.mind, extrasOf(g)), at, ...(t.shut ? { e: new Float32Array(0), usual: new Float32Array(0) } : blank(g, at)) }; }
+export function refit(t: Tuned, g: Genome, extra: readonly Extra[]): Tuned { const at = places(g, extra), on = (v: Genome) => fit(v, extrasOf(g)); return { ...t, mind: on(t.mind), ...(t.taught && { taught: { plain: on(t.taught.plain), lore: on(t.taught.lore), old: on(t.taught.old) } }), at, ...(t.shut ? { e: new Float32Array(0), usual: new Float32Array(0) } : blank(g, at)) }; }
 
 /**
  * Tira a lição do que aconteceu desde o último pensamento, e toma nota do que agora se sentiu e de como os neurónios responderam. `open` é quanto a idade ainda deixa mudar.
@@ -102,12 +104,13 @@ export function changed(t: Tuned | null, g: Genome): number {
   return all ? moved / all : 0;
 }
 export function packTuned(t: Tuned, g: Genome): SavedTuned {
-  const n = neuronsOf(g), w = new Float32Array(t.at.length / 4 * n); for (let i = 0, a = 0; i < t.at.length; i += 4) for (let h = 0, p = t.at[i + 2]!; h < n; h++, p += t.at[i + 3]!) w[a++] = t.mind[p]!;
-  return [packRelief(w), packRelief(t.e), packRelief(t.usual), t.hope, t.joy, t.health, t.shut ? 1 : 0];
+  // Só se guardam as ligações abertas: as outras são as dos genes.
+  const n = neuronsOf(g), open = (v: Genome) => { const w = new Float32Array(t.at.length / 4 * n); for (let i = 0, a = 0; i < t.at.length; i += 4) for (let h = 0, p = t.at[i + 2]!; h < n; h++, p += t.at[i + 3]!) w[a++] = v[p]!; return packRelief(w); };
+  return [open(t.mind), packRelief(t.e), packRelief(t.usual), t.hope, t.joy, t.health, t.shut ? 1 : 0, ...(t.taught ? [open(t.taught.plain), open(t.taught.lore), open(t.taught.old)] : [])] as SavedTuned;
 }
-export function unpackTuned([w, e, usual, hope, joy, health, shut]: SavedTuned, g: Genome, extra: readonly Extra[]): Tuned {
-  const at = places(g, extra), mind = g.slice(), n = neuronsOf(g), v = unpackRelief(w); for (let i = 0, a = 0; i < at.length; i += 4) for (let h = 0, p = at[i + 2]!; h < n; h++, p += at[i + 3]!) mind[p] = v[a++]!;
-  return { mind, at, e: unpackRelief(e), usual: unpackRelief(usual), hope, joy, health, shut: !!shut };
+export function unpackTuned([w, e, usual, hope, joy, health, shut, plain, lore, old]: SavedTuned, g: Genome, extra: readonly Extra[]): Tuned {
+  const at = places(g, extra), n = neuronsOf(g), whole = (s: string) => { const g2 = g.slice(), v = unpackRelief(s); for (let i = 0, a = 0; i < at.length; i += 4) for (let h = 0, p = at[i + 2]!; h < n; h++, p += at[i + 3]!) g2[p] = v[a++]!; return g2; };
+  return { mind: whole(w), at, e: unpackRelief(e), usual: unpackRelief(usual), hope, joy, health, shut: !!shut, ...(plain && lore && old && { taught: { plain: whole(plain), lore: whole(lore), old: whole(old) } }) };
 }
 /** Os grupos que este corpo deixou por fechar, e com quanta força. */
 export const opened = (g: Genome): { sense: string; gene: number }[] => OPENS.map((k, i) => ({ sense: SENSES[i]!, gene: g[k]! })).filter((x) => x.gene >= DULL);

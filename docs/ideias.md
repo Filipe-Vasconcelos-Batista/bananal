@@ -23,8 +23,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Das conversas de 27 de dezembro
 
-- **Aprender com os pais.** Enquanto cresce, a cria vai ficando com ligações parecidas com as que os pais têm nesse dia, já mudadas pela vida. O que passa assim não está nos genes. Compara-se com quem copia um adulto qualquer da mesma espécie.
-- **As órfãs.** Uma cria só aprende com quem a gerou, e se ele morre a lição pára ali. Um hábito que só ele tinha pode acabar com ele, mesmo que os genes continuem. Na natureza há quem aprenda com uma tia ou com o grupo. Pergunta: das crias que ficam sem quem as gerou, safam-se melhor as que têm outros da família por perto? Vem depois de se saber se aprender com os pais serve de alguma coisa.
+- **As órfãs.** Uma cria só aprende com quem a gerou, e se ele morre a lição pára ali. Um hábito que só ele tinha pode acabar com ele, mesmo que os genes continuem. Na natureza há quem aprenda com uma tia ou com o grupo. Pergunta: das crias que ficam sem quem as gerou, safam-se melhor as que têm outros da família por perto?
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.
 - **Quanto se vive, por herança.** Hoje depende só do tamanho. Um corpo que dura mais gastaria energia a reparar-se. Por agora só três mortes em cada mil são de velhice, por isso vem depois da infância.
 
