@@ -1971,6 +1971,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/savours.ts 1751 25 sabores > ilhas/1751-sabores.json # semente, anos; «trocados» é o controlo, em que cada fruta vale como se tivesse o sabor de outra árvore, «sem» a ilha sem a regra, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/overgrown.ts 1761 25 tapa > ilhas/1761-tapa.json # semente, anos; «vidro» é o controlo, em que se vê através do mato, «sem» a ilha sem mato, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/eavesdroppers.ts 1791 25 certo > ilhas/1791-certo.json # semente, anos; «trocado» é o controlo, em que cada um ouve o que se ouve ao pé de outro, «degrau» só conta quando o ouvido teria servido, numa ilha de surdos, e uma pasta só com os dois primeiros em vez da semente junta tudo
+./dev.sh server node src/tasters.ts 1841 25 certo > ilhas/1841-certo.json # semente, anos; «trocado» é o controlo, em que cada fruta tem o veneno de outra árvore, «degrau» segue genes pequenos em árvores e bichos livres, «sem» é a ilha sem a regra, e uma pasta só com os dois primeiros em vez da semente junta tudo
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
@@ -2049,3 +2050,11 @@ A terra já tem sítios bons e maus, e isso pesa muito mais. O que se viu, só c
 Mais de metade da diferença vem de os que ouviam o sítio errado terem virado para o lado contrário, o que só pode ser acaso. Ninguém passou a andar mais devagar nem a parar mais. Para não faltarem caçadores, as ilhas foram abastecidas deles, da mesma maneira nos dois braços.
 
 Antes de ligar a regra contou-se se o ouvido podia servir. A quem caça, sim: em 21% e 47% do tempo com fome, em duas ilhas, havia uma presa que não se via e se teria ouvido. A quem é caçado, quase nunca.
+
+## Aprendem a evitar a fruta que faz mal?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-veneno.md) estão à parte. A fruta pode agora ter veneno, que fica algum tempo no corpo de quem a come. Em cinco ilhas por braço (sementes 1841 a 1845), 25 anos cada, com os primeiros cinco iguais nos dois, três das seis cores de árvore davam fruta venenosa. Mediu-se quanto a opinião que cada bicho tem de uma cor o puxa para a fruta: 0 é não ligar. Deu 0,122 onde a cor diz a verdade e 0,022 onde cada fruta tem o veneno de outra árvore. A diferença foi de 0,100, com um erro-padrão de 0,040, e são 2,50 erros-padrão quando o limite era 2,78.
+
+As cinco diferenças foram para cima, mas em duas ilhas foi quase nada. O que mais se viu, só como descrição, foi outra saída: um fígado que resiste ao veneno partiu de zero e chegou a entre 0,44 e 0,97 nas dez ilhas.
+
+Para a árvore não encontrei primeiro degrau. Com um gene pequeno e livre, em duas ilhas e dez anos, as mães das árvores novas tinham quase o mesmo veneno do que a média das vivas: mais 0,009 e mais 0,005, com erros-padrão de 0,007 e 0,004. Por isso, na experiência, o veneno das árvores foi posto por mim.
