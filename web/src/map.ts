@@ -25,6 +25,7 @@ import { ahead } from './shape';
 import { cries, drawCry } from './outcry';
 import { brews, drawPoison } from './poison';
 import { drawPerfume, scent } from './perfume';
+import { drawSap, oozes, within } from './guards';
 import { drawBrowse, drawTall, fronds, grownTo, STEPS, tree } from './leaves';
 import { Hunts } from './hunts';
 import { Night } from './night';
@@ -248,9 +249,9 @@ export class IslandMap {
   /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor, cheiro a folha roída ou veneno. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings || this.hello.mangroves ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings || this.hello.mangroves || this.hello.guards ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
       const shape = t.tall === null ? '' : t.size < 1 ? young(t.size, t.sun?.light ?? 1, t.sun?.fruit ?? 0) + (this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim cresce mais devagar.' : '') : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
-      return [shape, this.hello.gloom && t.size === 1 && t.sun && t.sun.fruit + t.sun.seeds < 0.005 ? 'Vive das reservas, e se a luz não voltar morre.' : '', dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : '', dna && this.hello.saplings ? timber(dna[13] ?? 0.5) : '', dna && this.hello.mangroves ? wades(dna[14] ?? 0, this.atSea(live.trees[i]!, live.trees[i + 1]!)) : ''].filter(Boolean).join(' ');
+      return [shape, this.hello.gloom && t.size === 1 && t.sun && t.sun.fruit + t.sun.seeds < 0.005 ? 'Vive das reservas, e se a luz não voltar morre.' : '', dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : '', dna && this.hello.saplings ? timber(dna[13] ?? 0.5) : '', dna && this.hello.mangroves ? wades(dna[14] ?? 0, this.atSea(live.trees[i]!, live.trees[i + 1]!)) : '', dna && this.hello.guards ? oozes(dna[15] ?? 0, within(live.swarms, live.trees[i]!, live.trees[i + 1]!)) : ''].filter(Boolean).join(' ');
     }
     return null;
   }
@@ -401,6 +402,7 @@ export class IslandMap {
       g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
       if (hello.flavours) drawFlavour(g, dna[7]!, x, y, s);
       if (hello.perfume && this.zoom > 1.2) drawPerfume(g, dna[6] ?? 0, x, y, s, this.still ? 0 : now / 1000);
+      if (hello.guards && this.zoom > 0.8) drawSap(g, dna[15] ?? 0, x, y, s);
       if (hello.poison && this.zoom > 0.8) drawPoison(g, dna[10]!, x, y, s);
     }
     g.globalAlpha = 1;

@@ -8,7 +8,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 - **Árvores de inverno.** Folhas que caem com o frio e rebentam na primavera, com o que isso muda para quem vive delas.
-- **Insetos que guardam uma árvore.** A árvore dá néctar fora das flores, e um enxame que lá viva pica quem a vier comer.
+- **Pólen que mistura duas árvores.** Hoje cada semente vem de uma árvore só. Um inseto que anda de flor em flor podia levar genes de uma para a outra, e uma floresta passava a poder juntar duas invenções.
 
 ## As próximas, por ordem
 
@@ -22,8 +22,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.
-- **Pólen que mistura duas árvores.** Hoje cada semente vem de uma árvore só. Um inseto que anda de flor em flor podia levar genes de uma para a outra, e uma floresta passava a poder juntar duas invenções.
-- **Insetos com ofícios.** Hoje um enxame é de um só género, com quatro genes. Faltam aranhas com teia, formigas que guardam uma árvore, escaravelhos do estrume.
+- **Insetos com ofícios.** Hoje um enxame é de um só género, com quatro genes. Faltam aranhas com teia, escaravelhos do estrume.
 - **Migrações com o clima.** Já aprenderam a seguir a fruta. Três experiências não chegaram para dizer que seguem as faixas de calor. Num mundo, a Semana, a crónica viu-o duas vezes, e isso não chega para saber se foi sorte.
 - **A cortiça espalha-se onde há mais fogo?** Numa experiência sobre outra coisa pareceu que sim. O gene já existe, falta fazer a pergunta a sério.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
