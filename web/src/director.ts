@@ -199,8 +199,8 @@ export class Director {
   /** `travel` diz quanto demora a câmara a chegar a um plano novo, em milissegundos. */
   constructor(random: () => number, travel: (shot: Shot, s: Scene) => number) { this.random = random; this.travel = travel; }
 
-  /** Desde quando está cada um na água ou em seco, e quem acabou de sair do mar. */
-  private shore = new Map<number, { wet: boolean; since: number; was: number }>(); private landed: { id: number; at: number }[] = [];
+  /** Só quem está na água ou acabou de sair: desde quando lá está, e quando saiu, ou 0. E quem já se viu desembarcar. */
+  private shore = new Map<number, { since: number; out: number }>(); private landed: { id: number; at: number }[] = [];
   /** Depois de uma falha na ligação não se sabe o que aconteceu: começa um plano novo. */
   reset(): void { this.shot = null; this.caption = null; this.line = null; this.last = null; this.maxId = 0; this.newborn = []; this.lastTick = -1; this.shore.clear(); this.landed = []; }
   /** Chama-se algumas vezes por segundo. Atualiza `shot` e `caption`. */
@@ -220,10 +220,13 @@ export class Director {
     if (this.newborn.length > 12) this.newborn = this.newborn.slice(-12);
     // Sair do mar só conta para quem lá estava há um bocado e já anda em seco há algum tempo: à beira de água entra-se e sai-se a toda a hora.
     if (pace1(s)) for (const c of s.frame.critters.values()) {
-      const wet = s.wet(c.x, c.y), o = this.shore.get(c.id); if (!o || c.aloft) { this.shore.set(c.id, { wet, since: s.now, was: 0 }); continue; }
-      if (o.wet !== wet) { o.was = s.now - o.since; o.wet = wet; o.since = s.now; } else if (!wet && o.was > 12_000 && s.now - o.since > 2500) { o.was = 0; this.landed.push({ id: c.id, at: s.now }); }
+      const o = this.shore.get(c.id);
+      if (c.aloft) this.shore.delete(c.id);
+      else if (s.wet(c.x, c.y)) { if (!o || o.out) this.shore.set(c.id, { since: s.now, out: 0 }); }
+      else if (o && !o.out) { if (s.now - o.since > 12_000) o.out = s.now; else this.shore.delete(c.id); }
+      else if (o && s.now - o.out > 2500) { this.shore.delete(c.id); this.landed.push({ id: c.id, at: s.now }); }
     } else this.shore.clear();
-    if (this.shore.size > 2 * s.frame.critters.size + 50) for (const id of this.shore.keys()) if (!s.frame.critters.has(id)) this.shore.delete(id);
+    for (const id of this.shore.keys()) if (!s.frame.critters.has(id)) this.shore.delete(id);
     this.landed = this.landed.filter((l) => s.now - l.at < 9000).slice(-12);
     if (!s.entries.length) return;
     if (this.read >= 0) for (const e of s.entries) { if (e.id <= this.read) break; if (!(e.type === 'morte' && e.title === this.mourned)) this.news.push({ e, at: s.now }); }
