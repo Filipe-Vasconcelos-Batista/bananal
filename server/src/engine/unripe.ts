@@ -9,7 +9,7 @@
  * Quem vai a uma fruta verde não sabe que ela é dura. Fica ali a tentar, e às vezes consegue.
  */
 /** Quanto pesa o gene todo numa fruta acabada de nascer. O preço está em flora.ts. */
-export const HARD = 8;
+export const HARD = 30;
 /** A probabilidade de a abrir em cada instante em que se lhe toca. `ripe` é 0 acabada de nascer e 1 no ponto. */
 export const yields = (gene: number, ripe: number): number => gene && ripe < 1 ? Math.exp(-HARD * gene * (1 - ripe)) : 1;
 export interface Unripe { /** Num ano: frutos comidos, e a soma de quão maduros estavam, com 1 para os que estavam no ponto ou passados. */ year: [eaten: number, ripe: number]; last: Unripe['year'] | null }

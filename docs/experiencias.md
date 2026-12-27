@@ -2051,6 +2051,12 @@ Mais de metade da diferença vem de os que ouviam o sítio errado terem virado p
 
 Antes de ligar a regra contou-se se o ouvido podia servir. A quem caça, sim: em 21% e 47% do tempo com fome, em duas ilhas, havia uma presa que não se via e se teria ouvido. A quem é caçado, quase nunca.
 
+## Quem come o mato protege as árvores do fogo?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-fogo.md) estão à parte. Caem raios, e o mato seco arde. Em cinco ilhas por braço (sementes 1871 a 1875), 25 anos cada, com três vezes mais secas do que é costume, contei as árvores que morreram queimadas. Foram 2,95 em cada cem por ano onde o mato que se come e se pisa desaparece, e 12,66 onde os bichos fazem o mesmo mas o mato fica. A diferença foi de 9,71, com um erro-padrão de 1,89. São 5,14 erros-padrão, e o limite era 2,78.
+
+Foi assim nas cinco ilhas, mas numa delas por pouco: os bichos não deram conta do mato, e o fogo passou na mesma. Nenhum bicho sabe que protege as árvores. Come porque tem fome.
+
 ## Vale a pena gritar?
 
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-grito.md) estão à parte. Os bichos ganharam uma voz que custa energia, se ouve longe e não quer dizer nada. Em cinco ilhas por braço (sementes 1851 a 1855), 25 anos cada, mediu-se a força média com que se gritava nos últimos dez. Deu 0,098 onde se ouve o que se grita ali e 0,181 onde cada um ouve o que se grita ao pé de outro. A diferença foi de −0,083, com um erro-padrão de 0,037. São 2,27 erros-padrão, e o limite era 2,78.

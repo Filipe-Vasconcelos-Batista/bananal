@@ -11,7 +11,7 @@ function island(seed: number, gene: number, astray = false): World { const w = n
 const ripe = (w: World, ticks: number): number => { for (let k = 0; k < ticks; k++) w.step(); const [n, r] = w.unripe!.year; assert.ok(n > 50); return r / n; };
 
 test('a dureza perde-se à medida que amadurece, e madura não há diferença', () => {
-  assert.equal(yields(0, 0), 1); assert.equal(yields(1, 1), 1); assert.equal(yields(1, 1.7), 1); assert.ok(yields(0.1, 0) < 0.5 && yields(0.1, 0) > 0.4); assert.ok(yields(0.5, 0.2) < yields(0.5, 0.8)); assert.ok(yields(0.6, 0) < yields(0.3, 0));
+  assert.equal(yields(0, 0), 1); assert.equal(yields(1, 1), 1); assert.equal(yields(1, 1.7), 1); assert.ok(yields(0.05, 0) < 0.3 && yields(0.05, 0) > 0.1); assert.ok(yields(0.5, 0.2) < yields(0.5, 0.8)); assert.ok(yields(0.6, 0) < yields(0.3, 0));
 });
 test('onde a fruta verde é dura, come-se mais madura', () => { const n = YEAR / 3; assert.ok(ripe(island(5, 1), n) > ripe(island(5, 0), n) + 0.1); });
 test('paga-se em fruta', () => { const g = Array.from({ length: 13 }, () => 0.5); g[F.green] = 0; const h = [...g]; h[F.green] = 1; assert.ok(yieldOf(h, false) < yieldOf(g, false)); assert.ok(yieldOf(h, false) > yieldOf(g, false) * 0.85); });

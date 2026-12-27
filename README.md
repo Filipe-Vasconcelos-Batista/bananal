@@ -280,6 +280,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | São os caçadores que encurtam a vida das espécies? | Sim, no mundo do vulcão. Cinco anos depois de terem nome ainda viviam 2,0% das espécies com dentadas e 9,4% quando elas não feriam |
 | Com caçadores, as espécies que acabam morrem mesmo, ou mudam de nome? | Não sei. Acabaram depressa sem deixar ninguém 50,5% com dentadas e 54,0% sem elas. Os números sugerem que a caça as faz mudar mais do que as apaga, mas não era essa a pergunta |
 | Usam o ouvido? | Não sei. Os caçadores viraram um pouco mais para o lado do barulho do que onde ouviam o de outro sítio, mas a diferença não passou o limite |
+| Quem come o mato protege as árvores do fogo? | Sim. Morreram queimadas 2,95 árvores em cada cem por ano onde os bichos abrem o mato, e 12,66 onde ele fica como estava. Nenhum o faz por isso |
 | Vale a pena gritar? | Não sei. Em quatro ilhas de cinco gritou-se menos onde a voz se ouvia no sítio certo, como se ser ouvido fizesse mal, mas a diferença não passou o limite |
 | A forma do corpo ajusta-se ao sítio onde se vive? | Não sei. Em três ilhas de cinco quem vive na água ficou com um corpo que desliza melhor do que onde a forma não conta, e em duas foi ao contrário. As formas mudam, mas não se viu que cada uma seja a do seu sítio |
 | Aprendem a evitar a fruta que faz mal? | Não sei. Onde a cor da árvore diz qual é a venenosa, os bichos ligaram mais à opinião que tinham dela, nas cinco ilhas, mas a diferença não passou o limite. Em todas subiu um fígado que resiste ao veneno |
