@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onUnmounted, ref } from 'vue';
 import { fights } from '../attacks';
 import { barOf, GENE, genesOf } from '../genes';
 import { readPassport, savePassport } from '../passport';
@@ -22,7 +22,7 @@ import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
 import { feels } from '../warmth';
-import { bicho, follow, send, state } from '../net';
+import { bicho, follow, notify, send, state } from '../net';
 import { sees } from '../eyes';
 import { courts, said } from '../glances';
 import { feeds } from '../grass';
@@ -43,8 +43,13 @@ import BrainLab from './BrainLab.vue';
 import Family from './Family.vue';
 import Notables from './Notables.vue';
 import Sticker from './Sticker.vue';
+import { gated, Remote } from '../remote';
 const emit = defineEmits<{ bicho: [id: number] }>();
 const name = ref(''), YEAR = 14400, NO = 7;
+/** Só há televisão a quem pedir quando se entra pelo porteiro. */
+const tv = gated(); let remote: Remote | null = null, there = false;
+function onTv() { there = false; remote ??= new Remote((m) => { if (m.t === 'tv') there = true; }); remote.send({ t: 'mostrar', id: bicho.value!.id }); window.setTimeout(() => notify(there ? 'A câmara da TV vai a caminho.' : 'Não encontrei nenhuma TV com este mundo aberto.'), 2500); }
+onUnmounted(() => remote?.close());
 const look = computed(() => { const g = bicho.value!.genes; return { size: g[0]!, diet: g[4]!, aqua: g[5]!, hue: g[8]!, pattern: g[9]!, wings: bicho.value!.flight ? g[12]! : 0, shell: bicho.value!.armour?.shell ?? 0, teeth: bicho.value!.armour?.teeth ?? 0, dive: bicho.value!.depths?.dive ?? 0, ...(bicho.value!.display && { mane: bicho.value!.display.mane, shown: Math.max(0, bicho.value!.outputs[4]!) }), dig: bicho.value!.burrow?.claws ?? 0, kit: bicho.value!.attacks?.genes, night: bicho.value!.night?.gene, neck: bicho.value!.leaves?.neck, legs: bicho.value!.sea?.legs, shape: bicho.value!.shape?.v }; });
 /** As entradas são 22, ou mais onde uma regra pede outros sentidos: cabem sempre na mesma altura. */
 const rows = computed(() => Math.min(14.2, 306 / (bicho.value!.inputs.length - 1))), yi = (i: number) => 9 + i * rows.value, yo = (o: number) => 50 + o * 40;
@@ -122,7 +127,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.childhood" class="facts">{{ grows(bicho.childhood) }}</p>
       <p v-if="bicho.ill && !state.lost" class="facts"><strong>Está doente.</strong> Tem um parasita que prefere a cor {{ bicho.ill.colour }} e lhe rouba energia. Se aguentar, sara em cerca de {{ days(bicho.ill.left) }}.</p>
       <p v-else-if="bicho.immune && !state.lost" class="facts">Já venceu um parasita da cor {{ bicho.immune.colour }}. Resiste a outros parecidos durante mais {{ days(bicho.immune.left) }}.</p>
-      <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button class="plain" @click="savePassport(bicho)">Guardar passaporte</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
+      <div class="actions"><button v-if="bicho.parentAlive" class="plain" @click="follow(bicho.parent)">Ir ter com quem o gerou</button><button v-if="tv && !state.lost" class="plain" @click="onTv">Mostrar na TV</button><button class="plain" @click="savePassport(bicho)">Guardar passaporte</button><button class="plain" @click="follow(0)">Deixar de seguir</button></div>
       <form v-if="!bicho.baptised && !state.lost" class="baptise" @submit.prevent="baptise"><label for="nome">Dá-lhe um nome e ele entra na crónica</label><div><input id="nome" v-model="name" maxlength="24" autocomplete="off" /><button class="solid">Batizar</button></div></form>
       <Family :id="bicho.id" @bicho="(id) => emit('bicho', id)" />
       <h2>Cérebro</h2>

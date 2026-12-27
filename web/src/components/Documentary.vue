@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { Camera, inside, type Pose } from '../camera';
-import { Director, type Caption, type Scene, type Shot } from '../director';
+import { Director, pace, type Caption, type Scene, type Shot } from '../director';
 import { bytes } from '../land';
 import type { IslandMap } from '../map';
 import { SEA } from '../tide';
@@ -38,7 +38,7 @@ function step(now: number): void {
   const frame = live.cur, status = state.status; if (!frame || !status) return;
   if (now - asked > 6000) { asked = now; api<Scene['notables']>('notaveis').then((n) => { notables = n; }, () => { /* tenta outra vez a seguir */ }); }
   const was = director.shot;
-  director.step({ now, frame, status, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: state.hello?.taste, volcano: live.volcano });
+  director.step({ now, frame, status: { ...status, speed: pace(status) }, w: hello.w, h: hello.h, fights: live.fights, glances: live.glances, nameOf: (id) => status.species.find((x) => x.id === id)?.name, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: state.hello?.taste, volcano: live.volcano });
   const t = director.shot!, c = director.caption, o = caption.value;
   if (t !== was) { shot.value = t.n; if (t.id !== state.followId) follow(t.id); }
   if (c?.key !== o?.key || c?.text !== o?.text || c?.title !== o?.title || c?.sub !== o?.sub) caption.value = c;
@@ -49,7 +49,7 @@ function pilot(now: number, at: (c: Critter) => { x: number; y: number }): void 
   if (state.online !== online) { online = state.online; if (online) director.reset(); }
   if (online && now - stepped > 120) { stepped = now; step(now); }
   const t = director.shot; if (!t) return;
-  const to = target(t, now, at), [vw, vh] = size(), speed = state.status?.speed ?? 1;
+  const to = target(t, now, at), [vw, vh] = size(), speed = state.status ? pace(state.status) : 1;
   if (!still) camera.move(to, now, vw, speed > 16 ? 1.8 : speed > 4 ? 0.8 : 0.35);
   else {
     const off = Math.max(Math.abs(to.x - camera.pose.x) / vw, Math.abs(to.y - camera.pose.y) / vh) * camera.pose.zoom;

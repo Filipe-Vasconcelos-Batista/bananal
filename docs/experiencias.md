@@ -2313,3 +2313,18 @@ Nestas ilhas todos eram construtores, com o gene preso a meio, para haver sempre
 ./dev.sh server node src/builders.ts 9121 25 prende 5 solto # o mesmo com o gene solto, a partir do ano 5
 ./dev.sh server node src/builders.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Quem já sabe viver em terra fica onde quase ninguém sai do mar?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-emigrantes.md) estão à parte. Na Semana a terra nasceu nua, e trezentos anos depois quase todos os bichos continuavam na água. Numa cópia desse mundo pus sessenta bichos vindos da Alvorada, de espécies que lá vivem em terra, ao pé das árvores. Noutra cópia pus, nos mesmos sítios, sessenta da própria Semana. Repeti com cinco sortes, 4 anos cada. No último ano havia em média 41,8 descendentes dos de fora em terra, e 2,2 dos da casa: uma diferença de 39,65, a 3,78 erros-padrão.
+
+A terra dava para viver. O que faltava era quem lá soubesse andar. Os de fora não se instalaram sossegados: numa das sortes foram de 241 a 41, noutra chegaram a ser só 3.
+
+Isto veio de uma ideia que ficou pelo caminho, a de que [quem chega tarde à terra já não sai do mar](experiencias/2026-12-27-tarde.md).
+
+```bash
+# as cópias dos mundos são instantes guardados, e cada uma abre com o tamanho e a terra dela (MUNDO e TERRA)
+./dev.sh server node src/emigrants.ts colher alvorada.gz > genes.json # tira sessenta que vivem em terra
+./dev.sh server node src/emigrants.ts semana.gz genes.json vindos 11 4 > ilhas/11-vindos.json # sorte, anos; o outro braço é «daqui»
+./dev.sh server node src/emigrants.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

@@ -28,7 +28,7 @@ import { asked, welcome } from './newcomers.ts';
 import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
-import { birthMap, courses, encodeDams, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeLunges, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeLines, encodeLodged, encodeShapes, encodeSprings, lineStats, encodeLight, encodeSizes, encodeWinter, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, lightStats, nightStats, oldBeds, swarmStats, Tufts, Woods } from './frame.ts';
+import { birthMap, courses, encodeDams, encodeFights, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeLunges, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeLines, encodeLodged, encodeShapes, encodeSprings, lineStats, encodeLight, encodeSizes, encodeWinter, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, lightStats, nightStats, oldBeds, swarmStats, Tufts, Woods } from './frame.ts';
 import { progress } from './progress.ts';
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
@@ -212,7 +212,7 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/historico') return json(store.stats());
     if (url.pathname === '/api/decadas') return json(store.decades());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' || url.pathname === '/comando' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));
@@ -375,7 +375,9 @@ const timer = setInterval(() => {
     // Os enxames quase não se mexem: chega quatro vezes por segundo, em mensagem à parte.
     const frame = encodeFrame(world), swarms = world.insects && loops % 6 === 0 ? JSON.stringify({ t: 'enxames', v: encodeSwarms(world) }) : null;
     // Quem se vira para outro ou se desvia dele. Mais depressa do que 4× não se conseguia ler.
-    const glances = (world.encounters || world.courtship) && loops % 6 === 0 && speed <= 4 ? JSON.stringify({ t: 'olhares', v: encodeGlances(world) }) : null;
+    // Um mundo pesado pedido a 64× pode andar, de verdade, quase a 1×: conta o que anda, e não o que se pediu.
+    const slow = speed <= 4 || tps > 0 && tps <= 130;
+    const glances = (world.encounters || world.courtship) && loops % 6 === 0 && slow ? JSON.stringify({ t: 'olhares', v: encodeGlances(world) }) : null;
     // A erva muda devagar: só vão as casas que mudaram, quatro vezes por segundo, com quem está a pastar.
     const busy = (world.grass || world.brine) && loops % 6 === 0 ? (lawn.look(world), grazing(world)) : null;
     // O mato ainda muda mais devagar.
@@ -383,7 +385,8 @@ const timer = setInterval(() => {
     const coarse = !!world.tussock && loops % 60 === 0; if (coarse) tufts.look(world);
     // As casas a arder, só enquanto as houver, e uma vez vazia para se apagarem na página.
     const blaze = world.fire && loops % 6 === 0 && (world.fire.burning.size || burning) ? JSON.stringify({ t: 'fogo', v: [...world.fire.burning.keys()] }) : null; if (blaze) burning = world.fire!.burning.size > 0;
-    const hunts = world.company && loops % 6 === 0 && speed <= 4 ? JSON.stringify({ t: 'caçadas', v: encodeHunts(world) }) : null;
+    const hunts = world.company && loops % 6 === 0 && slow ? JSON.stringify({ t: 'caçadas', v: encodeHunts(world) }) : null;
+    const fights = world.encounters && loops % 6 === 0 && slow ? JSON.stringify({ t: 'lutas', v: encodeFights(world) }) : null;
     // Os cardumes andam ainda mais devagar do que os enxames.
     const shoals = world.depths && loops % 6 === 0 ? JSON.stringify({ t: 'cardumes', v: encodeShoals(world), ...(world.seabirds && { quem: encodeFishing(world) }) }) : null;
     const leaves = world.leaves && loops % 6 === 0 ? JSON.stringify({ t: 'folhas', ...encodeLeaves(world) }) : null;
@@ -419,6 +422,7 @@ const timer = setInterval(() => {
       if (busy) { send(c, { t: 'erva', v: lawn.since(c.lawn), quem: busy }); c.lawn = lawn.rev; }
       if (blaze) c.ws.send(blaze);
       if (hunts) c.ws.send(hunts);
+      if (fights) c.ws.send(fights);
       if (shoals) c.ws.send(shoals);
       if (leaves) c.ws.send(leaves);
       if (holes) c.ws.send(holes);

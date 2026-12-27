@@ -89,7 +89,7 @@ export class Night {
 
   /** Cobre o mapa com a luz da hora e acende os brilhos. Recebe e devolve a tela em coordenadas da ilha. */
   over(g: CanvasRenderingContext2D, v: Scene): void {
-    const { sheet, light: { dark, west, east } } = this, m = g.getTransform(), W = g.canvas.width, H = g.canvas.height, d = Math.min(2, devicePixelRatio || 1);
+    const { sheet, light: { dark, west, east } } = this, m = g.getTransform(), W = g.canvas.width, H = g.canvas.height, d = W / (g.canvas.clientWidth || W);
     const k = 1 - Math.exp(-Math.min(200, v.now - this.then) / (this.light.fast ? 1500 : 260)), old = this.lit, lights: Light[] = [], bodies: number[] = [];
     // Ao longe as manchas não encolhem com o mapa: os bichos são pontos, e tem de se continuar a ver onde estão e quem brilha.
     const night = Math.min(...west, ...east) < 253, deep = clamp((dark - 0.35) / 0.65), far = 6.5 * d / m.a, small = 2.2 * d / m.a;

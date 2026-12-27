@@ -98,8 +98,10 @@ export class IslandMap {
   private meadow = new Meadow(); private kingdoms = new Realms();
   private hello: Hello;
 
-  constructor(canvas: HTMLCanvasElement, hello: Hello) {
-    this.canvas = canvas; this.hello = hello;
+  /** Pontos do ecrã por ponto da página, no máximo: uma televisão desenha devagar e vê-se de longe. */
+  private sharp: number;
+  constructor(canvas: HTMLCanvasElement, hello: Hello, sharp = 2) {
+    this.sharp = sharp; this.canvas = canvas; this.hello = hello;
     this.g = canvas.getContext('2d')!;
     this.palms = [0, 1].map((t) => this.paintPalm(undefined, t));
     this.fx = new Effects(hello, this.still);
@@ -110,7 +112,7 @@ export class IslandMap {
   destroy(): void { cancelAnimationFrame(this.raf); }
   get minZoom(): number { return Math.min(this.canvas.clientWidth / this.hello.w, this.canvas.clientHeight / this.hello.h) * 0.95; }
   resize(): void {
-    const d = Math.min(2, devicePixelRatio || 1);
+    const d = Math.min(this.sharp, devicePixelRatio || 1);
     this.canvas.width = Math.round(this.canvas.clientWidth * d); this.canvas.height = Math.round(this.canvas.clientHeight * d);
     if (!this.fitted && this.canvas.clientWidth) this.fit();
     this.bound();

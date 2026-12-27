@@ -246,6 +246,16 @@ export const HUNT = 7;
 export function encodeHunts(w: World): number[] {
   return [...w.hunts.values()].flatMap((h) => [h.id, Math.round(h.x), Math.round(h.y), Math.round(h.r * 10) / 10, h.who.length, ...h.who.slice(-2)]);
 }
+/** Números por luta em `encodeFights`. */
+export const FIGHT = 3;
+/** Quem está agora a morder quem, para a câmara da TV: quem morde, quem é mordido, e 1 se o mordido também morde de volta. Só conta a dentada de há menos de um segundo, com os dois ainda encostados. Lido em web/src/fights.ts. */
+export function encodeFights(w: World): number[] {
+  if (!w.encounters) return []; const fresh = (t: number) => t > 0 && w.tick - t < 30, out: number[] = [];
+  for (const o of w.creatures) {
+    if (!o.attacker) continue; const c = w.byId.get(o.attacker);
+    if (c && fresh(c.struck) && Math.hypot(c.x - o.x, c.y - o.y) < c.r + o.r + 25) out.push(c.id, o.id, c.attacker === o.id && fresh(o.struck) ? 1 : 0);
+  } return out;
+}
 /** As medidas dos enxames para o painel Números. */
 export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null } {
   const v = w.insects?.swarms, mean = (gene: number) => v?.length ? Math.round(v.reduce((a, s) => a + s.genes[gene]!, 0) / v.length * 100) : null, restos = v ? v.filter((s) => s.genes[BUG.diet] >= 0.5).length : null;
