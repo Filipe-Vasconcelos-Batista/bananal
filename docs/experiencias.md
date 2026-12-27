@@ -2094,3 +2094,16 @@ Decidir leva 54% do tempo de um instante, e é a única parte que se pode repart
 ./dev.sh server node src/elders.ts 1861 25 vez > ilhas/1861-vez.json # semente, anos; «juntos» é o mundo com a regra
 ./dev.sh server node src/elders.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## O parasita aprende a mexer na presa?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-hospedes.md) estão à parte. Há um parasita que vive primeiro num bicho e só se reproduz na barriga de quem o comer. Tem um gene, que começa a zero: quanto a larva enfraquece o bicho onde está, com as dentadas a entrarem mais fundo. Em cinco ilhas por braço (sementes 1901 a 1905), 25 anos cada, mediu-se esse gene, de 0 a 1, nas larvas que entraram num bicho nos últimos dez. Deu 0,561 onde a larva enfraquece mesmo o corpo e 0,250 onde o gene custa o mesmo e não faz nada. A diferença foi de 0,311, com um erro-padrão de 0,028. São 11,29 erros-padrão, e o limite era 2,78. Foi para o mesmo lado nas cinco ilhas.
+
+Ninguém lhe deu um prémio por isso. As larvas que mexem mais acabam mais vezes na barriga de alguém, e deixam mais filhas. Para a ilha não se viu diferença: nem mais caça, nem menos bichos. Numa das cinco o parasita acabou-se duas vezes, depois de o gene ter subido muito.
+
+A primeira maneira de mexer que experimentei não servia. Uma larva que deixava o bicho lento e quase cego não fazia com que fosse mais caçado.
+
+```bash
+./dev.sh server node src/tenants.ts 1901 25 muda > ilhas/1901-muda.json # semente, anos; «finge» é o controlo, em que o gene custa e não faz nada, «degrau» e «degrau-finge» dão um gene à sorte a cada ovo, «sem» é a ilha sem a regra
+./dev.sh server node src/tenants.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
