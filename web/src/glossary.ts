@@ -58,4 +58,5 @@ export const MEANS = [
   'Dá da sua energia às próprias crias se estiverem perto e com mais fome, e sente quem as morde. Estar atento gasta energia todos os dias.',
   'Sangue que agarra o ar da água mesmo quando há pouco. Gasta energia todos os dias.',
   'Quanto o corpo se repara. Quem o faz mais pode viver mais anos, até ao dobro, e gasta mais energia todos os dias.',
+  'Quanto lhe sabe bem ter perto uma cria sua que ainda cresce. Só muda o que aprende, se tiver o cérebro por fechar. Gasta um pouco de energia todos os dias.',
 ];

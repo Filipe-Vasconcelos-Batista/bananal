@@ -11,6 +11,7 @@ import { packRelief, unpackRelief } from './geography.ts';
  * O que uma ligação faz é o que se conhece de uma sinapse:
  * - Lembra-se por uns instantes de quando o sentido estava aceso e o neurónio se afastou do costume. Um neurónio que responde sempre o mesmo não deixa marca nenhuma.
  * - Quando o bicho come mais ou menos do que esperava para aquele tempo, ou se magoa, as ligações com marca ficam mais fortes ou mais fracas. O sinal é um só para o cérebro todo.
+ * - Onde se pode gostar das crias (ver fondness.ts), ter uma por perto é outro sinal bom, somado a estes.
  * - Muda na medida da força com que nasceu. Nunca troca de sinal e nunca passa do dobro: afina-se o que há, não se inventa uma ligação nova.
  *
  * Uma ligação aberta gasta energia, aprenda-se com ela ou não. Nada disto diz o que se deve aprender, nem dá nada a quem aprende.
@@ -79,9 +80,9 @@ export function refit(t: Tuned, g: Genome, extra: readonly Extra[]): Tuned { con
  * Quando não vem nada também conta: a comida que se esperava e não veio enfraquece um pouco o que se andava a fazer. Sem isso, comida que calhasse por sorte
  * reforçava tudo o que estivesse aceso.
  */
-export function tune(t: Tuned, g: Genome, inp: Float64Array, hidden: Float32Array, health: number, open: number): void {
+export function tune(t: Tuned, g: Genome, inp: Float64Array, hidden: Float32Array, health: number, open: number, /** o que sabe bem agora sem ser comida */ sweet = 0): void {
   const { at, e, usual, mind } = t, senses = at.length / 4, n = usual.length;
-  const felt = Math.min(1, t.joy * FEAST) - Math.min(1, Math.max(0, t.health - health) * ACHE), more = felt - t.hope; t.hope += HOPING * more; t.joy = 0; t.health = health;
+  let felt = Math.min(1, t.joy * FEAST) - Math.min(1, Math.max(0, t.health - health) * ACHE); if (sweet) felt += sweet; const more = felt - t.hope; t.hope += HOPING * more; t.joy = 0; t.health = health;
   // Ao primeiro pensamento o costume é o que respondem agora: quem acaba de nascer não estranha tudo.
   if (Number.isNaN(usual[0]!)) { usual.set(hidden.subarray(0, n)); return; }
   for (let h = 0; h < n; h++) { const was = usual[h]!, off = hidden[h]! - was; usual[h] = was + HABIT * off; away[h] = off * (1 - FADING); }
