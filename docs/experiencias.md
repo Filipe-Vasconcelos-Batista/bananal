@@ -2383,4 +2383,14 @@ As árvores foram mesmo para o mar, nos cinco mundos: 43 em média, ao fim de ci
 # cada cópia abre com o tamanho e a terra do mundo dela (MUNDO e TERRA)
 ./dev.sh server node src/tidewood.ts mundo.gz 20 mangal 10 > vidas/mundo-mangal.json # o outro braço é «cortado»
 ./dev.sh server node src/tidewood.ts vidas # junta uma pasta só com estes ficheiros e responde à pergunta
+
+## Onde a terra treme escava-se menos?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-sismos.md) estão à parte. A terra passou a tremer nas bordas das placas: as tocas podem desabar, as árvores tombar e as encostas escorregar. Em cinco ilhas por braço (sementes 2121 a 2125), 30 anos cada, vi quanto do tempo se passa a escavar perto das bordas e longe delas, nos últimos dez. No outro braço a terra tremeu nos mesmos dias, com a mesma força, mas nada caiu. Com 0,5 escava-se tanto num lado como no outro. Deu 0,530 com terramotos e 0,502 onde nada cai. A diferença é 0,028, com um erro-padrão de 0,015: são 1,81, e o limite era 2,78. Foi para cima em três ilhas, para baixo numa, e na outra ficou igual.
+
+Eu previa «não sei». Em 30 anos houve em média 20 terramotos por ilha, que mataram 4,8 bichos e deitaram abaixo 6,4 tocas. É pouco para mudar uma maneira de viver. E numa ilha pequena metade da vida em terra passa-se perto de uma borda, por isso quase não há um longe.
+
+```bash
+./dev.sh server node src/diggers.ts 2121 30 treme > ilhas/2121-treme.json # semente, anos; o outro braço é «oco»
+./dev.sh server node src/diggers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
