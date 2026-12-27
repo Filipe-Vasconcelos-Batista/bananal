@@ -2012,8 +2012,8 @@ export class World {
     if (!this.craters) throw new Error('para a água ter ar é preciso que haja vulcões que nascem e morrem: é a cinza deles que a aduba'); if (!this.brine) throw new Error('para a água ter ar é preciso que a vida comece no mar: são as algas de lá que lho dão');
     const had = this.extras; this.seaAir = new SeaAir(); this.seaAir.fill(this); this.wake(); this.adjust(had);
   }
-  /** Se vai pelo ar. */
-  flies(c: Creature): boolean { return !!this.wings && this.aloft(c); }
+  /** Se está dentro da água do mar, com a maré como está agora. Rios e lagos não contam, nem quem vai pelo ar. */
+  atSea(c: Creature): boolean { return this.bathing(c) && !this.now?.fresh[tileAt(c.x, c.y)]; }
   /** O que há para comer caído no mar, e a energia que ainda tem. */
   litter(each: (x: number, y: number, kind: number, energy: number) => void): void { for (let i = 0; i < this.nf; i++) if (this.fk[i] && this.terrain.elevation[tileAt(this.fx[i]!, this.fy[i]!)]! <= this.sea) each(this.fx[i]!, this.fy[i]!, this.fk[i]!, this.foodEnergy(i)); }
   /** O que um terramoto faz ao mundo. As tocas que desabam: quantas foram, e quem lá estava, que fica cá fora. */
@@ -3524,7 +3524,7 @@ export class World {
       /** Onde o ritmo se herda: a que ritmo vive, o que gasta parado por dia em partes do que lhe cabe, quanto falta até poder ter uma cria, em dias, e quantos anos pode viver. */ pace: this.paced ? { tempo: c.tempo, spends: c.upkeep * DAY / c.emax, waits: BIRTH_COOLDOWN / c.tempo / DAY, lives: c.life / YEAR } : null,
       /** Onde as ligações podem ficar por fechar: que sentidos este corpo deixou abertos, quanto ainda o estão, de 1 a 0, quanto já mudaram, em parte da força com que nasceram, e a idade em que fecham, em dias. */ tuning: this.tuning ? { open: opened(c.genome), left: ajar(this.tick - c.born, shutAge(c.genome, c.life)), changed: changed(c.tuned, c.genome), shuts: inDays(shutAge(c.genome, c.life)) } : null,
       /** Onde há represas: o gene, se está a pôr paus, e as casas do charco onde está, se estiver num. */ dams: this.dams ? { gene: c.genome[G.dam]!, laying: this.tick - (this.dams.hands.get(c.id) ?? -9) < 3, pond: this.dams.pools.get(this.dams.of.get(tileAt(c.x, c.y)) ?? -1)?.length ?? 0 } : null,
-      /** Onde a água tem ar: o gene, e, para quem lá está, quanto ar há ali e quanto lhe falta. */ air: this.seaAir ? { gene: c.genome[G.blood]!, ...(this.bathing(c) && !this.now?.fresh[tileAt(c.x, c.y)] && { here: this.seaAir.at(c), lack: this.seaAir.lack(c, Math.max(0, c.out[0]!)) * c.genome[G.aqua]! }) } : null,
+      /** Onde a água tem ar: o gene, e, para quem lá está, quanto ar há ali e quanto lhe falta. */ air: this.seaAir ? { gene: c.genome[G.blood]!, ...(this.atSea(c) && { here: this.seaAir.at(c), lack: this.seaAir.lack(c, Math.max(0, c.out[0]!)) * c.genome[G.aqua]! }) } : null,
       /** Onde há mós: o gene, a parte da rijeza da erva que sente, o que elas somam ao gasto parado, e a parte da dentada que lhe fica. */ mills: this.mills ? { gene: c.genome[G.mill]!, feels: c.gritty, upkeep: MILL_KEEP * c.genome[G.mill]!, bite: dulled(c.genome[G.mill]!) } : null,
       /** Onde há o parasita de duas casas: quanto mexe a larva que tem, ou nada, quantos adultos, quantas vezes o mal de sempre lhe faz uma dentada, e o que gasta a mais. */ lodging: this.lodgers ? this.lodging(c, this.lodgers) : null,
       encounters: this.encounters ? { views: [...c.memory.views], known: [...c.memory.known] } : null,

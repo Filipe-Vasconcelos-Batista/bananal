@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { DAY, MEAT, TH, TILE, TW, YEAR } from '../src/engine/config.ts';
+import { REACH, TURN } from '../src/engine/ebb.ts';
 import { blankInputs, extrasOf, G, GENOME_LEN, NG, NH, NI, NO, think, type Genome } from '../src/engine/genome.ts';
 import { CW, EVERY, GONE, HALFWAY, holdsAt, HURTS, KEEP, needs, plotAt, PLOT, SeaAir } from '../src/engine/seaair.ts';
 import { World, type Creature } from '../src/engine/world.ts';
@@ -61,6 +62,16 @@ test('quem morre disso conta como morto por falta de ar, e deixa carne', () => {
 test('na água sente-se quanto falta e de que lado há mais, e fora dela nada', () => {
   const w = born(), a = w.seaAir!, o = open(w), c = one(w, o.x, o.y); c.a = 0; assert.equal(a.short(w, c), 0); a.air.fill(0); near(a.short(w, c), 1); a.air[plotAt(o.x, o.y + PLOT * TILE)] = 0.5; near(a.side(w, c), 0.5); c.a = Math.PI; near(a.side(w, c), -0.5);
   [c.x, c.y] = at(w.terrain.land.find((i) => { const y = Math.floor(i / TW); return y > PLOT && y < TH - PLOT; })!); assert.equal(a.short(w, c), 0); assert.equal(a.side(w, c), 0); near(w.inspect(c.id)!.air!.gene, 0);
+});
+test('o ar é o do mar: num rio ou lago ao pé da costa ninguém sufoca, e com marés conta a água como está agora', () => {
+  const w = born(), a = w.seaAir!; w.irrigate(); const { fresh } = w.now!, e = w.terrain.elevation, hurt = (i: number) => { const c = one(w, ...at(i)); c.energy = 1; c.health = 0.9; const feels = a.short(w, c), told = w.inspect(c.id)!.air!.lack ?? 0; w['index'](); w['live'](c); w.creatures.length = 0; return [0.9 - c.health, feels, told] as const; }, plot = (i: number) => plotAt(...at(i));
+  // Um rio e o mar na mesma mancha de água, sem ar nenhum.
+  const river = fresh.findIndex((v, i) => !!v && e.some((h, j) => h <= w.sea && !fresh[j] && plot(j) === plot(i))), sea = e.findIndex((h, j) => h <= w.sea && !fresh[j] && plot(j) === plot(river)); assert.ok(river >= 0 && sea >= 0); a.air.fill(0);
+  for (const v of hurt(river)) near(v, 0); const [harm, feels, told] = hurt(sea); near(harm, HURTS); near(feels, 1); near(told, 1);
+  // Na maré cheia a praia coberta é mar. Na vazia a que ficou à mostra não é.
+  w.swash(); const beach = (from: number, to: number) => e.findIndex((h, i) => h > from && h <= to && !fresh[i]);
+  w.tick = TURN / 4; const wet = hurt(beach(w.sea, w.sea + REACH / 2)); near(wet[0], HURTS); near(wet[1], 1); near(wet[2], 1);
+  w.tick = 3 * TURN / 4; for (const v of hurt(beach(w.sea - REACH / 2, w.sea))) near(v, 0);
 });
 test('guarda-se e volta igual a meio de um mar sem ar, e olhar não muda nada', () => {
   for (const together of [false, true]) {

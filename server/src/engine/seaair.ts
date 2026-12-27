@@ -111,7 +111,7 @@ export class SeaAir {
   private carrion(w: World): void {
     w.litter((x, y, kind, energy) => { if (kind === MEAT || kind === ALGA) this.rot[plotAt(x, y)]! += energy * CORPSE * EVERY / (kind === MEAT ? MEAT_LIFE : ALGA_LIFE); });
   }
-  private breathing(w: World): void { for (const c of w.creatures) { if (!(w.terrain.elevation[w.tileOf(c)]! <= w.sea) || w.flies(c)) continue; const k = plotAt(c.x, c.y); this.air[k] = Math.max(0, this.air[k]! - DRAWS * (c.r / 9) ** 1.5 * c.genome[G.aqua]! * c.tempo); } }
+  private breathing(w: World): void { for (const c of w.creatures) { if (!w.atSea(c)) continue; const k = plotAt(c.x, c.y); this.air[k] = Math.max(0, this.air[k]! - DRAWS * (c.r / 9) ** 1.5 * c.genome[G.aqua]! * c.tempo); } }
   /** A corrente: cada mancha troca um pouco com as do lado, tanto mais quanto mais mar houver entre as duas. */
   private stir(v: Float32Array): Float32Array {
     const { sea } = this, out = v.slice(); const swap = (i: number, j: number): void => { const most = Math.min(sea[i]!, sea[j]!); if (!most) return; const q = DRIFTS * most * (v[i]! - v[j]!); out[i]! -= q; out[j]! += q; };
@@ -137,15 +137,14 @@ export class SeaAir {
   at(c: Creature): number { return this.air[plotAt(c.x, c.y)]!; }
   /** Quanto falta a este corpo, de 0 a 1, se estiver na água a fazer esta força. */
   lack(c: Creature, force: number): number { return Math.max(0, 1 - this.at(c) / needs(c.size, force, c.tempo, c.genome[G.blood]!)); }
-  /** Um instante dentro de água. Diz se morreu. */
+  /** Um instante dentro da água do mar (quem chama vê se lá está, com a conta de `atSea`). Diz se morreu. */
   choke(w: World, c: Creature, force: number): boolean {
     if (this.harmless) return false; const lack = this.lack(c, force); if (!lack || !w.bruise(c, lack * c.genome[G.aqua]! * HURTS, 'ar')) return false;
     if (this.now) this.now.dead++; return true;
   }
-  private soaked(w: World, c: Creature): boolean { return w.terrain.elevation[w.tileOf(c)]! <= w.sea && !w.flies(c); }
   /** O que sente quem está na água: quanto lhe falta, parado, e de que lado há mais ar. */
-  short(w: World, c: Creature): number { return this.soaked(w, c) ? this.lack(c, 0) * c.genome[G.aqua]! : 0; }
+  short(w: World, c: Creature): number { return w.atSea(c) ? this.lack(c, 0) * c.genome[G.aqua]! : 0; }
   side(w: World, c: Creature): number {
-    if (!this.soaked(w, c)) return 0; const far = PLOT * TILE, dx = -Math.sin(c.a) * far, dy = Math.cos(c.a) * far; return this.air[plotAt(c.x + dx, c.y + dy)]! - this.air[plotAt(c.x - dx, c.y - dy)]!;
+    if (!w.atSea(c)) return 0; const far = PLOT * TILE, dx = -Math.sin(c.a) * far, dy = Math.cos(c.a) * far; return this.air[plotAt(c.x + dx, c.y + dy)]! - this.air[plotAt(c.x - dx, c.y - dy)]!;
   }
 }
