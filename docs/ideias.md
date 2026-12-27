@@ -17,7 +17,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 5. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
 6. **Há mais árvores onde há caçadores?** Quando as dentadas deixaram de ferir, no mundo do vulcão, houve menos árvores nas cinco voltas. Só foi visto, e merece uma experiência própria, em ilhas diferentes. Fui ver, e na maior parte dos mundos a floresta está encostada ao máximo que eu lhe pus: primeiro é preciso que o limite esteja no sítio (clareiras), senão não há nada para medir.
 7. **A pressa compensa onde há fogo?** As árvores já crescem, e podem ter madeira leve ou densa. Em cinco ilhas ganhou a densa. O fogo abre clareiras, e é nelas que a leve cresce mais.
-8. **Morrer à sombra depois de grande.** Uma árvore feita a que uma vizinha tapa a luz deixa de dar fruta, mas vive até à idade dela. Na natureza acaba por morrer.
 
 ## Que nunca chegaram a ser feitas
 
@@ -29,7 +28,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Insetos com ofícios.** Hoje um enxame é de um só género, com quatro genes. Faltam aranhas com teia, formigas que guardam uma árvore, escaravelhos do estrume.
 - **Árvores de inverno.** Folhas que caem com o frio e rebentam na primavera, com o que isso muda para quem vive delas.
 - **Uma erva que evolua.** As árvores têm genes, a erva não.
-- **Migrações com o clima.** Já aprenderam a seguir a fruta. Nunca se viu seguirem as faixas de calor, e três experiências não chegaram para o dizer.
+- **Migrações com o clima.** Já aprenderam a seguir a fruta. Três experiências não chegaram para dizer que seguem as faixas de calor. Num mundo, a Semana, a crónica viu-o duas vezes, e isso não chega para saber se foi sorte.
 - **A cortiça espalha-se onde há mais fogo?** Numa experiência sobre outra coisa pareceu que sim. O gene já existe, falta fazer a pergunta a sério.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
 - **O alarme dos outros.** Uma espécie que se aproveita do aviso de outra. O grito já existe.

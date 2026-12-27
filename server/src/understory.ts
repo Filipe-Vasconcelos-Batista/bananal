@@ -24,7 +24,7 @@ function run(seed: number, years: number): void {
   const differ = () => mean([...GENES.map((k) => sd(w.trees.map((t) => t.genes![k]!))), sd(w.trees.map((t) => t.full?.[0] ?? t.tall!)), sd(w.trees.map((t) => t.full?.[1] ?? t.crown!))]);
   for (let t = 1; t <= years * YEAR; t++) {
     if (t === TWINS * YEAR + 1) { w.overshade(arm === 'sorte'); split = `${w.creatures.length} ${w.nextId} ${w.rng.s.join(' ')}`; }
-    w.step(); const y = w.events.find((e) => e.type === 'ano'); if (y && t > (years - LAST) * YEAR) hunger.push(+y.data.fome! / (+y.data.fome! + +y.data.predacao! + +y.data.velhice!)); w.events.length = 0; if (t > (years - LAST) * YEAR && t % YEAR === 0) fell.push(w.gloom!.last ?? 0);
+    w.step(); const y = w.events.find((e) => e.type === 'ano'); if (y && t > (years - LAST) * YEAR) hunger.push(+y.data.fome! / (+y.data.fome! + +y.data.predacao! + +y.data.velhice!)); w.events.length = 0; if (t > (years - LAST) * YEAR && t % YEAR === 0) fell.push(w.gloom?.last ?? 0);
     if (t > (years - LAST) * YEAR && t % DAY === 0) { apart.push(differ()); tall.push(mean(w.trees.map((x) => x.full?.[0] ?? x.tall!))); haste.push(mean(w.trees.map((x) => x.genes![F.haste]!))); trees.push(w.trees.length); ways.push(waysOfLife(w.creatures)); n.push(w.creatures.length); kinds.push([...w.species.values()].filter((s) => s.recognised).length); }
     if (t % YEAR === 0) path.push([neat(differ()), w.trees.length, w.creatures.length, w.gloom?.last ?? 0]);
   }
