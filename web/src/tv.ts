@@ -13,7 +13,7 @@ export const SCENES: Record<Kind, [string, string]> = {
   encontro: ['Encontro', 'Um balão com «!» é quem se desvia. Com «?» ou uma seta, é quem se vira para o outro.'],
   par: ['Escolher par', 'Um coração quer dizer que tiveram uma cria. Riscado, que um recusou o outro.'],
   nascimento: ['Nascimento', 'Sai parecido com quem o gerou, com alguns erros de cópia. É desses erros que tudo isto é feito.'],
-  cria: ['Atrás de quem a gerou', 'Ninguém a manda seguir. Sente de que lado ele está, e o resto é com ela.'],
+  cria: ['Atrás de quem a gerou', 'Ninguém a manda. Ou o segue, ou vão os dois para o mesmo sítio.'],
   linhagem: ['Espécie nova', 'Descendem de outra espécie, e já são diferentes de mais para terem o nome dela.'],
   espécie: ['Espécie', 'Uma das que têm mais gente neste momento.'],
   crónica: ['Notícia', 'O cronista escreve sozinho o que vai acontecendo no mundo.'],

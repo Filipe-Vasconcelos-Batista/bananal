@@ -15,6 +15,7 @@ test('só anda atrás quem sai do sítio com quem o gerou, virado para ele', () 
   assert.deepEqual(walk((_, px) => ({ x: px - 40, y: 100, a: Math.PI })), [], 'de costas para ele não o segue');
   assert.deepEqual(walk(() => ({ x: 90, y: 100, a: 0 })), [], 'ficou para trás');
   assert.deepEqual(walk(() => ({ x: 60, y: 100, a: 0 }), 12, 0), [], 'dois parados lado a lado não são um a seguir o outro');
+  const f = new Following(); for (let i = 0; i < 60; i++) { const px = 100 + Math.min(i, 12) * 10; f.look([...pair], (id) => ({ x: id === 1 ? px : px - 40, y: 100, a: 0 })); if (i === 12) assert.deepEqual(f.now(), pair); } assert.deepEqual(f.now(), [], 'pararam os dois há muito');
   assert.deepEqual(walk((i, px) => ({ x: px - (i === 11 ? LOST + 10 : 40), y: 100, a: 0 })), [], 'perdeu-o no fim');
 });
 test('o servidor só diz quem é cria e tem quem a gerou por perto, e nada onde a regra não existe', () => {

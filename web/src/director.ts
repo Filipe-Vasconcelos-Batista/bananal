@@ -254,6 +254,8 @@ export class Director {
     if (t.kind === 'tempo' && s.status.weather !== t.why && since > 0) return true;
     // Uma luta acaba depressa. Fica-se um pouco a ver o que sobrou dela.
     if (t.kind === 'luta') { if (s.fights?.some((f) => f.by === t.id && f.to === t.prey || f.by === t.prey && f.to === t.id)) this.hot = s.now; else if (since > 0 && s.now - Math.max(this.hot, t.arrive) > 4500) return true; }
+    // O mesmo com quem ia atrás de quem o gerou: se o perdeu, ou pararam os dois, muda-se.
+    if (t.kind === 'cria') { if (this.after.now().some((p) => p.kid === t.id)) this.hot = s.now; else if (since > 0 && s.now - Math.max(this.hot, t.arrive) > 4500) return true; }
     if (t.waiting && since > 4000 && (this.focus === 'lutas' ? s.fights?.length : this.focus === 'encontros' && s.glances?.length)) return true;
     return since > t.hold || !t.site && (this.focus === 'tudo' || this.focus === 'ilha') && since > 9000 && this.news.some((n) => n.e.weight === 3 && t.kind !== 'crónica');
   }
