@@ -2016,6 +2016,7 @@ export class World {
   newLand(x: number, y: number): boolean { const i = tileAt(x, y); return !!this.volcano?.laid.has(i) && this.terrain.elevation[i]! > this.sea; }
   /** A terra onde a ilha põe alguém vindo do nada ou de fora: nunca a do vulcão. */
   private ground(): number[] {
+    if (!this.terrain.land.length) return this.terrain.shallow;
     const v = this.volcano?.land ? this.volcano.laid : null, k = this.craters?.laid; if (!v && !k?.size) return this.terrain.land;
     if (this.mainlandRev !== this.landRev) { this.mainlandRev = this.landRev; this.mainland = this.terrain.land.filter((i) => !v?.has(i) && !k?.has(i));
       // Num mundo que nasceu só com mar toda a terra é de vulcões, e não há outra.
