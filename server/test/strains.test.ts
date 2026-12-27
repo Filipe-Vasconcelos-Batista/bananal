@@ -6,7 +6,7 @@ import { salted } from '../src/engine/salts.ts';
 import { World } from '../src/engine/world.ts';
 
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
-const born = () => { const w = new World(5, true); w.spring(); w.brew(); w.pasture(); w.frost(); return w; };
+const born = () => { const w = new World(5, true); w.spring(); w.brew(); w.pasture(); w.tropics(); w.frost(); return w; };
 
 test('sem gelo ninguém morre, com gelo morre quem não aguenta, e cada gene tem o seu preço', () => {
   assert.equal(survives(0, 0), 1); assert.ok(survives(0.3, 0) < 1); assert.equal(survives(0.3, 1), 1); assert.ok(survives(HARDY + 0.1, 1) < 1);
