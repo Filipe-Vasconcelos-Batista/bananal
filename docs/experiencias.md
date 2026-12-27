@@ -2162,3 +2162,16 @@ A primeira maneira de mexer que experimentei não servia. Uma larva que deixava 
 ./dev.sh server node src/tenants.ts 1901 25 muda > ilhas/1901-muda.json # semente, anos; «finge» é o controlo, em que o gene custa e não faz nada, «degrau» e «degrau-finge» dão um gene à sorte a cada ovo, «sem» é a ilha sem a regra
 ./dev.sh server node src/tenants.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Onde há menos comida, vive-se mais devagar?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-ritmo.md) estão à parte. Há um gene, que começa a zero, para viver mais devagar: gasta-se menos, mas também se anda, come, digere, cresce e sara mais devagar, e as crias vêm mais espaçadas. Em cinco ilhas por braço (sementes 1961 a 1965), 25 anos cada, comparei ilhas onde a comida cresce a metade com ilhas onde cresce ao dobro. Nos últimos dez anos o gene, de 0 a 1, ia em 0,0720 com pouca comida e em 0,0622 com muita. A diferença é de 0,0098, com um erro-padrão de 0,0236. São 0,41 erros-padrão, e o limite era 2,78.
+
+Um gene igual mas sem efeito nenhum subiu o mesmo ou mais, 0,0990 e 0,0596. O que se vê cabe no acaso.
+
+Dar mais comida a uma ilha não dá mais comida a cada bicho, porque nascem mais. Para os comparar tive de pôr um limite de 200 bichos nos dois lados. Só assim cada um ficou com mais: morreram de fome 31% dos que morreram, em vez de 90%. Nas ilhas com pouca comida podem ter aparecido bichos do nada, com o gene a zero, porque é o que acontece abaixo dos 60. Não os contei, e isso pode ter escondido uma diferença pequena.
+
+```bash
+./dev.sh server node src/idlers.ts 1961 25 escassa > ilhas/1961-escassa.json # semente, anos; o outro braço é «farta», e «cega» e «cega-farta» são os mesmos com um gene que não faz nada
+./dev.sh server node src/idlers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
