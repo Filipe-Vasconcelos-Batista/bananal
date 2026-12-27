@@ -5,7 +5,7 @@
  * Uma linha que anda ao sabor do acaso, e que se lembra do ano anterior, também parece ter fases. Por isso cada fronteira compete com mundos a fingir:
  * têm as mesmas medidas, a mesma inércia e os mesmos anos, com as mudanças de cada ano tiradas à sorte. Só fica se quase nenhum deles tiver uma tão marcada.
  *
- * O nome vem daquilo em que a era foi mais diferente do resto. Só o tem quando já acabou há uns anos, e depois não muda mais. A de agora não tem nome.
+ * O nome vem daquilo em que a era foi mais diferente do resto. Só o tem meio século depois de ter acabado, e a partir daí não muda mais. Até lá quem lá vive está na era moderna, como toda a gente em todas as épocas.
  */
 import { YEAR } from './engine/config.ts';
 import { Rng } from './engine/rng.ts';
@@ -13,7 +13,7 @@ import type { Entry } from './chronicle.ts';
 import type { SpeciesRow, StatRow, Store } from './store.ts';
 
 /** Anos que se comparam de cada lado de uma fronteira, que é também o mais curto que uma era pode ser, o mínimo nas pontas da história, e há quanto tempo uma era tem de ter acabado para ter nome. */
-export const REACH = 10, SHORTEST = 5, SETTLED = 10;
+export const REACH = 10, SHORTEST = 5, SETTLED = 50;
 /** O mais que conta uma medida sozinha. */
 export const MOST = 9;
 /** Mundos a fingir, e em que parte deles se deixava que o acaso inventasse uma fronteira. */
@@ -128,7 +128,7 @@ export function ages(rows: Row[], lineages: Lineage[], rules: { tick: number; ti
 const span = (a: Age): string => { const n = a.to - a.from; return n === 1 ? 'um ano' : `${n} anos`; }, list = (l: string[]): string => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} e ${l.at(-1)}`;
 /** A notícia de que uma era acabou. Dá-se com anos de atraso, porque só então se sabe. */
 export function farewell(a: Age, tick: number): Entry {
-  return { tick, type: 'idade', title: `Já acabou: ${a.name}`, text: `Foi do ano ${a.from + 1} ao ano ${a.to}, e durou ${span(a)}. Só agora se vê que o mundo mudou nessa altura e não voltou ao que era. ${a.traits.length ? `Naquele tempo, comparado com os outros, ${list(a.traits.slice(0, 3))}. ` : ''}A era em que se vive ainda não tem nome.`, weight: 3, ref: a.stars[0]?.id ?? 0 };
+  return { tick, type: 'idade', title: `Já acabou: ${a.name}`, text: `Foi do ano ${a.from + 1} ao ano ${a.to}, e durou ${span(a)}. Foi preciso meio século para se ver que o mundo tinha mudado nessa altura. ${a.traits.length ? `Naquele tempo, comparado com os outros, ${list(a.traits.slice(0, 3))}. ` : ''}A que veio a seguir continua a ser a Era Moderna.`, weight: 3, ref: a.stars[0]?.id ?? 0 };
 }
 /** Procura eras que tenham acabado e escreve-as. Devolve as notícias; quando se procura pela primeira vez num mundo já velho não há nenhuma, porque não é novidade. */
 export function dig(store: Store, tick: number): Entry[] {

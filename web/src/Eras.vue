@@ -6,14 +6,14 @@ interface Age { from: number; to: number; name: string; traits: string[]; people
 const eras = ref<Age[] | null>(null), ilha = ref(''), failed = ref(false);
 const load = async () => { try { const r = await api<{ ilha: string; eras: Age[] }>('eras'); eras.value = r.eras; ilha.value = r.ilha; failed.value = false; } catch { failed.value = true; } };
 onMounted(() => { document.documentElement.classList.add('reading'); document.title = 'As eras do mundo'; void load(); });
-const list = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} e ${a.at(-1)}`, called = (a: Age) => a.name || 'Agora, ainda sem nome', years = (a: Age) => a.to - a.from === 1 ? 'um ano' : `${a.to - a.from} anos`;
+const list = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} e ${a.at(-1)}`, called = (a: Age) => a.name || 'Era Moderna', years = (a: Age) => a.to - a.from === 1 ? 'um ano' : `${a.to - a.from} anos`;
 const total = computed(() => eras.value?.at(-1)?.to || 1), fresh = computed(() => (eras.value ?? []).slice().reverse());
 </script>
 <template>
   <nav class="bar"><a href="/">Voltar à ilha</a><a href="/livro">Livro</a><a href="/gazeta">Gazeta</a></nav>
   <main class="ages">
     <h1>As eras</h1><p v-if="ilha" class="quiet">Mundo: {{ ilha }}</p>
-    <p>Ninguém as marcou. Procuram-se no que ficou guardado: uma era começa quando muita coisa mudou ao mesmo tempo, mais depressa do que é costume neste mundo. O nome vem daquilo em que ela foi mais diferente do resto. Só o tem quando já acabou há dez anos, porque ninguém sabe em que era vive.</p>
+    <p>Ninguém as marcou. Procuram-se no que ficou guardado: uma era começa quando muita coisa mudou ao mesmo tempo, mais depressa do que é costume neste mundo. O nome vem daquilo em que ela foi mais diferente do resto. Só o tem meio século depois de acabar. Até lá é a Era Moderna, porque ninguém dá por uma era a mudar enquanto a vive.</p>
     <p v-if="failed" role="status">Não consegui ler as eras. <button class="link" @click="load">Tentar outra vez</button></p><p v-else-if="!eras" role="status">A ler os anos…</p>
     <template v-else>
       <div class="age-tape" aria-hidden="true"><i v-for="(a, i) in eras" :key="a.from" :class="[`c${i % 4}`, { living: !a.name }]" :style="{ flexGrow: a.to - a.from }"></i></div>
