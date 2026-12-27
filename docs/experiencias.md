@@ -1516,6 +1516,8 @@ Na [fruta que engana](#aprender-durante-a-vida-compensa) aprender compensava mui
 
 A regra ficou no motor, para se poder repetir, e nenhuma ilha a usa.
 
+Mais tarde voltei a isto com outra regra, em que [só algumas ligações ficam por fechar](#ficar-com-ligações-por-fechar-compensa-a-quem-as-tem). Lá a superstição já foi posta à prova, em duas ilhas de ensaio.
+
 ## Quando se nasce pequeno e se cresce com o que se come, dá-se mais a cada cria?
 
 **Não sei.** Uma cria nascia com o corpo todo. Com esta regra nasce pequena, cresce com o que recebe e só tem crias quando é adulta, por isso dar-lhe mais ao nascer passa a poupar-lhe tempo. O [critério](experiencias/2026-12-26-infancia.md) e a previsão, «não sei», ficaram escritos antes de validar. Foram cinco ilhas por braço (sementes 1431 a 1435), 25 anos cada, com as regras de um mundo novo e com o cuidado ligado.
@@ -2325,6 +2327,22 @@ Nestas ilhas todos eram construtores, com o gene preso a meio, para haver sempre
 ./dev.sh server node src/builders.ts 2081 25 prende > ilhas/2081-prende.json # semente, anos; o outro braço é «leva»
 ./dev.sh server node src/builders.ts 9121 25 prende 5 solto # o mesmo com o gene solto, a partir do ano 5
 ./dev.sh server node src/builders.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
+
+## Ficar com ligações por fechar compensa a quem as tem?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-afinar.md) estão à parte. Um bicho nasce com instinto, e pode agora nascer com alguns sentidos por fechar: as ligações deles ainda ficam mais fortes ou mais fracas com o que ele come e com o que lhe dói, até uma idade que se herda. Nunca trocam de sinal nem passam do dobro, e gastam energia enquanto estiverem abertas.
+
+Em cinco ilhas (sementes 2111 a 2115) pus metade dos bichos a afinar, tirados à sorte. A outra metade pagava o mesmo e não mudava nada. Meio ano depois contei quem ficou, em 40 cópias de cada ilha. Quem afina ficou com 51,6%. Nas mesmas ilhas sem ninguém a afinar, em que os lados são só nomes, esse lado ficou com 49,6%. A diferença é 2,1 pontos, com um erro-padrão de 2,1: são 0,97, e o limite era 2,78. Foi para cima em três ilhas e para baixo em duas. Era o que eu previa.
+
+A [primeira tentativa](#aprender-com-o-que-acontece-compensa) quase acabava com quem aprendia, e isso aqui não se viu. Nas ilhas da afinação, que não contam para a resposta, vi uma razão. Se só a comida que vem conta, uma refeição que calha por sorte reforça tudo o que estava aceso, e quem aprendia ficava com 30,2% e 31,8% da ilha. Bastou contar também a comida que se esperava e não veio, com a mesma força, para passar a 45,5% e 49,9%. É a superstição de que eu desconfiava, vista em duas ilhas só.
+
+Porque é que não se ganha mais, não sei. Um palpite: metade dos bichos morre antes de fazer um dia, com umas oito refeições na vida, e é pouco para distinguir a causa da sorte. Em quem viveu até as fechar, as ligações mudaram em média 2,5%, e com lições mais fortes ficava pior. Também não sei se a evolução abriria algum sentido sozinha: aqui os genes estavam parados e abriam-se todos.
+
+```bash
+./dev.sh server node src/tuners.ts 2111 25 afinam todos 0.5 > ilhas/2111-afinam.json # semente, anos; o outro braço é «presos»
+./dev.sh server node src/tuners.ts 9151 25 preço todos 0.5 # só o que custam ligações abertas que nunca mudam
+./dev.sh server node src/tuners.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
 
 ## Quem já sabe viver em terra fica onde quase ninguém sai do mar?
