@@ -2236,3 +2236,16 @@ Também aqui a manada é artificial: todos nasceram com corpo de quem vive de er
 ./dev.sh server node src/millers.ts 2031 30 moem > ilhas/2031-moem.json # semente, anos; o outro braço é «cortado»
 ./dev.sh server node src/millers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Há mais árvores onde há caçadores?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-cascata.md) estão à parte. Quem caça segura quem come plantas, e as plantas deviam respirar. Em cinco ilhas por braço (sementes 2021 a 2025), 25 anos cada, contei as árvores feitas nos últimos dez. Foram 159,4 onde se caça e 145,8 na mesma ilha com dentadas que não tiram saúde a ninguém. A diferença é 13,7, com um erro-padrão de 7,9: são 1,73, e o limite era 2,78. Foi para cima em quatro das cinco.
+
+Não faltou caça: foi 25% das mortes. Mas foi preciso ajudá-la. Sozinhas, algumas ilhas ficam anos quase sem ninguém a caçar, e por isso chegavam 80 caçadores de fora por ano, iguais nos dois braços.
+
+Só como descrição, com caça houve menos bichos, 188 em vez de 232. As folhas quase não se comeram em nenhum dos lados: ficaram em pé 98% com caça e 92% sem ela. E a floresta sobe e desce tanto de ano para ano que cinco ilhas só mostrariam uma diferença de umas 22 árvores.
+
+```bash
+./dev.sh server node src/cascade.ts 2021 25 dentes > ilhas/2021-dentes.json # semente, anos; o outro braço é «brandas»
+./dev.sh server node src/cascade.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
