@@ -2165,7 +2165,7 @@ A primeira maneira de mexer que experimentei não servia. Uma larva que deixava 
 
 ## Se a mudança se repetir, a variedade fica?
 
-**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-vaivem.md) estão à parte. Em cinco ilhas (sementes 1951 a 1955) a fruta passou de mole a dura e voltou atrás, de cinco em cinco anos. Nas mesmas ilhas, sem mais mudanças, ficou sempre dura. Nos últimos 20 anos houve em média 4,524 modos de vida onde a mudança não parou, contra 3,657. A diferença é 0,867, com um erro-padrão de 0,431: são 2,01, e o limite era 2,78.
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-vaivem.md) estão à parte. Em cinco ilhas (sementes 1951 a 1955) a fruta passou de mole a dura e voltou atrás, de cinco em cinco anos, durante 25 anos. Nas mesmas ilhas, sem mais mudanças, ficou sempre dura. Nos últimos 20 anos houve em média 4,524 modos de vida onde a mudança não parou, contra 3,657. A diferença é 0,867, com um erro-padrão de 0,431: são 2,01, e o limite era 2,78.
 
 Aponta para o sim em quatro das cinco, e não é por haver mais bichos: foram 257 contra 247. Mas uma das ilhas deu o contrário, e com cinco não chega para dizer.
 
