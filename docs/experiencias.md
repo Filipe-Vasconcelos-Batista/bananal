@@ -2028,3 +2028,14 @@ O mato cobriu perto de um terço da terra e nunca ficou preso, nem todo fechado 
 Em cinco ilhas por braço (sementes 1771 a 1775), 25 anos cada, vi para que lado viram os que já mataram alguém, quando cheiram folha roída. Viraram para o lado certo 50,6% das vezes com o cheiro certo, e 51,3% com o cheiro a sair de outra árvore. A diferença foi de −0,7 pontos, com um erro-padrão de 0,8. São 0,89 erros-padrão, e o limite era 2,78. Só quatro dos cinco pares contam, porque numa ilha houve 380 casos e eram precisos 1000.
 
 Nas pontas da cadeia também não se viu nada: roeram-se 7,1 casas de folhas por árvore e por ano com o cheiro certo e 6,4 com o trocado, com diferenças enormes de ilha para ilha. O passo existe e ninguém mostrou tê-lo descoberto. As árvores começaram com meio gene, por isso não perguntei se ele aparece sozinho.
+
+## A forma do corpo ajusta-se ao sítio onde se vive?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-forma.md) estão à parte. A silhueta passou a herdar-se, e o que ela faz ao nadar, ao virar e ao guardar o calor mede-se no próprio contorno. Em cinco ilhas por braço (sementes 1821 a 1825), 25 anos cada, vi se quem vive na água tem uma forma que desliza melhor do que a de quem vive em terra. Teve, mais 0,163 com a física da sua forma, e mais 0,044 onde cada um vive com a física da forma de outro. A diferença foi de 0,120, com um erro-padrão de 0,088. São 1,36 erros-padrão, e o limite era 2,78. Em três ilhas foi para cima e em duas para baixo.
+
+Fica um palpite, visto só depois e sem critério. Onde a forma conta, todos deslizam melhor, os da água e também os de terra, nas cinco ilhas. Se for verdade, a comparação entre os dois meios escondia parte do efeito. Só outra experiência, com outras sementes, o pode dizer.
+
+```bash
+./dev.sh server node src/silhouettes.ts 1821 25 certo > ilhas/1821-certo.json # semente, anos; «trocado» é o controlo
+./dev.sh server node src/silhouettes.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

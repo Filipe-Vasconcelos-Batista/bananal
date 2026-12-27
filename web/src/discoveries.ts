@@ -369,6 +369,10 @@ export const DISCOVERIES: readonly Discovery[] = [
     number: ['80% e 95%', 'dos sonos foram escolhidos, por quem sente o seu cansaço e por quem sente o de outro'],
     seen: 'Em cinco ilhas os bichos passaram a ter sono. A diferença foi para o lado contrário ao que se esperaria, e metade dela vem de uma só ilha. O que mudou de certeza foi o tempo parados: agora dormem perto de um quarto dele.',
     unknown: 'Que tenham aprendido a descansar. Param porque o corpo os obriga.', source: 'Sentir o cansaço serve para escolher quando dormir?' },
+  { key: 'forma', theme: 'corpo', question: 'A forma do corpo ajusta-se ao sítio onde se vive?', answer: 'Não sei',
+    number: ['0,163 e 0,044', 'quanto o corpo de quem vive na água desliza a mais do que o de quem vive em terra, quando a forma conta e quando não conta'],
+    seen: 'O corpo passou a poder ficar comprido ou largo, com cauda ou barbatanas, e a nadar e a virar-se conforme a sua forma. Em três ilhas de cinco a diferença entre a água e a terra foi para o lado esperado, e em duas para o outro. As formas mudaram em todas.',
+    unknown: 'Que a forma não se ajuste. As ilhas saíram muito diferentes umas das outras, e a água pode ter mudado o corpo de todos, também os de terra.', source: 'A forma do corpo ajusta-se ao sítio onde se vive?' },
 ];
 /** Quantas perguntas há de cada resposta. */
 export const tally = (list: readonly Discovery[] = DISCOVERIES) => Object.fromEntries(ANSWERS.map((a) => [a, list.filter((d) => d.answer === a).length])) as Record<Answer, number>;
