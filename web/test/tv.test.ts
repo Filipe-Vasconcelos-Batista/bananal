@@ -48,3 +48,9 @@ test('diz o que mudou de uma espécie para outra, do maior para o menor', () => 
   const a = { hue: 0, size: 0.3, diet: 0.2, aqua: 0.5, pattern: 0 }; assert.deepEqual(changed(a, { ...a, size: 0.5, diet: 0.9, aqua: 0.48 }), ['comem mais carne', 'maiores']); assert.deepEqual(changed(a, a), []);
 });
 test('cada ângulo e cada cena têm nome e explicação', () => { assert.equal(new Set(ANGLES.map((a) => a[1])).size, 6); for (const [n, t] of Object.values(SCENES)) assert.ok(n && t.endsWith('.')); });
+test('uma cria que anda atrás de quem a gerou dá uma cena, e só enquanto andar', () => {
+  const d = director('encontros'), pairs = (n: number) => [{ kid: 2, parent: 1 }].slice(0, n); let x = 100;
+  const at = (now: number, n = 1): Scene => { const s = scene(now, { brood: pairs(n) }); s.frame.critters = new Map([critter(1, x += 10), critter(2, x - 40, 1, { r: 5, stage: 0.65 }), critter(3, 5000, 3)].map((c) => [c.id, c])); return s; };
+  for (let i = 0; i < 12; i++) d.step(at(i * 200)); d.next(); d.step(at(2600)); assert.deepEqual([d.shot!.kind, d.shot!.id, d.shot!.prey], ['cria', 2, 1]);
+  d.next(); d.step(at(2800, 0)); assert.notEqual(d.shot!.kind, 'cria');
+});

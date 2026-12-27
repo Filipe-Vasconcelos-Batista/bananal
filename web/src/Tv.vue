@@ -48,7 +48,7 @@ function step(now: number): void {
   const frame = live.cur, status = state.status, h = state.hello; if (!frame || !status || !h) return;
   if (now - asked > 6000) { asked = now; api<Scene['notables']>('notaveis').then((n) => { notables = n; }, () => { /* tenta outra vez a seguir */ }); }
   const was = director.shot, burning = [...fire.burning].map((i) => ({ x: (i % h.tw + 0.5) * h.tile, y: (Math.floor(i / h.tw) + 0.5) * h.tile }));
-  director.step({ now, frame, status: { ...status, speed: pace(status) }, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: h.taste, quake: onFault(live.tremor, frame.tick, pace(status)), volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters), w: h.w, h: h.h, fights: live.fights, glances: live.glances, burning, nameOf });
+  director.step({ now, frame, status: { ...status, speed: pace(status) }, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: h.taste, quake: onFault(live.tremor, frame.tick, pace(status)), volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters), w: h.w, h: h.h, fights: live.fights, brood: live.brood, glances: live.glances, burning, nameOf });
   if (happen.feed(going(frame.tick, burning), now)) report();
   // Quem pediu um fogo fica com ele, e atrás dele, até acabar.
   const held = was?.site?.passing && was.site, lasts = held && happen.list(now).find((x) => x.k === held.k); if (lasts) seen = { x: lasts.x, y: lasts.y }; else if (held) director.done();
