@@ -2116,3 +2116,14 @@ Nas ilhas dos dois braços a fruta passou a ser comida mais madura, de 0,142 da 
 ./dev.sh server node src/patience.ts 1891 25 certo > ilhas/1891-certo.json # semente, anos; o outro braço é «trocado»
 ./dev.sh server node src/patience.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Com fruta que amadurece há mais maneiras de viver?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-folga.md) estão à parte. Em cinco ilhas por braço (sementes 1911 a 1915), 25 anos cada, comparei ilhas em que a fruta verde é dura, e por isso quase só se come madura, com ilhas em que se abre à primeira. Nos últimos dez anos contaram-se 3,645 modos de vida contra 3,713. A diferença é −0,068, com um erro-padrão de 0,337: são −0,20, e o limite era 2,78.
+
+Come-se melhor, mas não vivem mais bichos nem há mais maneiras de viver. Nos primeiros cinco anos depois da mudança pareceu haver mais, 5,48 contra 3,40, e depois passou. Só o vi nos números já feitos, e fica para uma experiência própria.
+
+```bash
+./dev.sh server node src/slack.ts 1911 25 dura > ilhas/1911-dura.json # semente, anos; o outro braço é «mole»
+./dev.sh server node src/slack.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

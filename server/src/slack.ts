@@ -1,10 +1,10 @@
 /**
- * Com fruta que amadurece há mais maneiras de viver? Uma linha de JSON por ilha. Uso: slack [semente] [anos] [braço]
+ * Com fruta que amadurece há mais maneiras de viver? Uma linha de JSON por ilha. Uso: slack [semente] [anos] [braço] [últimos anos que contam, 10 por omissão]
  *   braço: «dura» (a fruta verde é dura, e quase só se come perto do ponto) ou «mole» (as árvores têm o mesmo gene e pagam o mesmo, mas ela abre-se à primeira).
  * Com uma pasta em vez da semente, junta o que lá estiver e compara os braços, semente a semente.
  *
  * O gene está seguro em 0,3 em todas as árvores, nos dois braços. Nos primeiros cinco anos os dois são o mole, por isso a ilha é a mesma, bicho a bicho.
- * A medida: quantos modos de vida há (ver ways.ts), contados todos os dias dos últimos dez anos.
+ * A medida: quantos modos de vida há (ver ways.ts), contados todos os dias dos últimos anos.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { DAY, YEAR } from './engine/config.ts';
@@ -13,7 +13,7 @@ import { RAIN } from './engine/rain.ts';
 import { World } from './engine/world.ts';
 import { waysOfLife } from './ways.ts';
 
-const [what = '1911', years = '25', arm = 'dura'] = process.argv.slice(2), TWINS = 5, LAST = 10, HELD = 0.3, LIMIT = 2.78, PAIRS = 5, ARMS = ['dura', 'mole'];
+const [what = '1911', years = '25', arm = 'dura', last = '10'] = process.argv.slice(2), TWINS = 5, LAST = +last, HELD = 0.3, LIMIT = 2.78, PAIRS = 5, ARMS = ['dura', 'mole'];
 const mean = (v: number[]) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN, neat = (v: number) => Math.round(v * 1e4) / 1e4;
 if (Number.isInteger(+what)) run(+what, +years); else table(what);
 

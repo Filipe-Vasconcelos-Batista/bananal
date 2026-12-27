@@ -12,7 +12,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## As próximas, por ordem
 
-1. **Com fruta que amadurece há mais maneiras de viver?** As árvores já podem tornar dura a fruta verde. Falta comparar com ilhas sem dureza nenhuma: mais folga, mais espécies que duram?
+1. **Uma mudança abre espaço por uns anos?** Quando a fruta passou a comer-se madura, a variedade pareceu subir muito durante cinco anos e depois voltar atrás. Primeiro confirmar em ilhas novas. Depois, a pergunta que interessa: se o mundo nunca parar de mudar, a variedade fica?
 1. **Haver sobras.** Nas ilhas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
 2. **O alarme dos outros,** agora que já há gritos.
 3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
