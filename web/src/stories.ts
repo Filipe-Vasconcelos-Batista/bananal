@@ -14,6 +14,18 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'praia-semana', title: 'Doze na praia', lead: 'Passaram 143 anos até uma espécie viver mais em terra do que no mar. Já só restavam dezoito.', where: 'Mundo «semana», anos 136 a 182',
+    body: [
+      'Neste mundo a vida começou no mar, e em terra não havia nada. Primeiro veio o verde, no ano 3. No ano 18 veio a primeira árvore. Passou a haver fruta fora da água.',
+      'Os Selaria marinus apareceram no ano 136. Eram miúdos, pastavam algas junto à costa e tinham mais patas do que a espécie de que vinham. Chegaram a ser 122. No ano 141 separou-se deles um ramo, os Guarinella algivorus.',
+      'No ano 144, já só havia dezoito Selaria. Doze andavam em terra firme, e há cerca de um ano que era assim com a maior parte deles. Foi a primeira vez que uma espécie deste mundo viveu mais em terra do que na água. A crónica escreveu: «Ninguém os chamou: a fruta estava lá.»',
+      'Oito meses depois tinham acabado.',
+      'Os primos ficaram. Dos Guarinella vieram, de mãe para filha, mais oito espécies. A última ainda vive, e o nome dela quer dizer que come algas. No ano 182, todos os 419 bichos deste mundo nadavam bem.',
+    ],
+    figures: [{ kind: 'momentos', title: 'Da água à praia', list: [[3, 'O primeiro verde na rocha'], [18, 'A primeira árvore'], [136, 'Aparecem os Selaria marinus'], [141, 'Um ramo separa-se: os Guarinella algivorus'], [144, 'Doze em dezoito vivem em terra'], [144, 'Morre o último Selaria'], [177, 'Nasce a espécie que ainda resta dos primos']] }],
+    unknown: 'Se saíram do mar e por isso acabaram, ou se já estavam a acabar e os últimos eram os que tinham ficado na praia. Dezoito bichos é pouco para uma espécie, em terra ou no mar.',
+  },
+  {
     key: 'fontes', title: 'As nove fontes', lead: 'Nove começos sem nada em comum. Uma das fontes tentou seis vezes, e outra acertou à primeira.', where: 'Mundo «novena», anos 1 a 23',
     body: [
       'Este mundo tem nove ilhas, e ao pé de cada uma há uma fonte de água quente no mar baixo. No primeiro dia só ali havia algas, e só ali havia vida: um antepassado em cada fonte, e quarenta cópias dele. O resto do mar estava vazio.',
