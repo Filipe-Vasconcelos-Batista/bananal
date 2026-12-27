@@ -1,4 +1,5 @@
-import { grows, moreOf, neuronsOf, samePieces, type Genome } from './genome.ts';
+import { G, grows, moreOf, neuronsOf, samePieces, type Genome } from './genome.ts';
+import { learnFromKin } from './kinfolk.ts';
 import { NEARBY } from './raising.ts';
 import { ajar, OPENS, shutAge, type Tuned } from './tuning.ts';
 import type { Creature, World } from './world.ts';
@@ -30,10 +31,11 @@ export interface Parents { /** se já foi notícia um hábito que passou por tr�
 export function teachKids(w: World, by: Parents): void {
   for (const c of w.creatures) {
     if (!c.tuned || c.tuned.shut || c.health <= 0 || !w.suckles(c)) continue;
-    const p = w.byId.get(c.parent); if (!p || p.health <= 0 || w.suckles(p)) continue;
-    const near = 1 - Math.hypot(p.x - c.x, p.y - c.y) / NEARBY; if (near <= 0) continue;
+    const p = w.byId.get(c.parent), near = !p || p.health <= 0 || w.suckles(p) ? 0 : 1 - Math.hypot(p.x - c.x, p.y - c.y) / NEARBY, kin = w.kinfolk && c.genome[G.clan]! > 0 ? w.kinfolk : null; if (near <= 0 && !kin) continue;
     const open = ajar(w.tick - c.born, shutAge(c.genome, c.life)); if (!open) continue;
-    const from = by.instead ? by.instead(c, p) : p; if (from) follow(c.tuned, c.genome, from, near * open);
+    // Sem quem a gerou por perto, pode aprender com outro da família (ver kinfolk.ts).
+    if (near <= 0) { learnFromKin(w, kin!, c, open); continue; }
+    const from = by.instead ? by.instead(c, p!) : p!; if (from) follow(c.tuned, c.genome, from, near * open);
   }
 }
 /** Aproxima as ligações abertas das de `from`. `force` é quanto se aprende desta vez, de 0 a 1, antes do gene. */
