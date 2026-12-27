@@ -2426,9 +2426,22 @@ Era o que eu previa. O mar ficou sem ar em 13 a 17 dias, no pior dia em perto de
 
 Eu previa «não sei». O que passa e não estava nos genes é pouco, uns 2% da força das ligações, mas junta-se de geração em geração. Entre 2,1% e 14,8% dos novos adultos que aprendiam assim traziam um hábito que já tinha passado por três.
 
-A pergunta foi trocada antes de se correr qualquer ilha. A primeira comparava com aprender com outro adulto da mesma espécie, e aí a diferença era quase toda de genes. Isto não diz se aprender com alguém é melhor do que não aprender, porque as duas metades aprendiam. E os cérebros vinham todos abertos: num mundo vivo os genes que os abrem começam a zero.
+A pergunta foi trocada antes de se correr qualquer ilha. A primeira comparava com aprender com outro adulto da mesma espécie, e aí a diferença era quase toda de genes. Isto não diz se aprender com alguém é melhor do que não aprender, porque as duas metades aprendiam. Essa é a pergunta da secção seguinte. E os cérebros vinham todos abertos: num mundo vivo os genes que os abrem começam a zero.
 
 ```bash
 ./dev.sh server node src/heirs.ts 2161 30 genes > ilhas/2161.json # semente, anos; as duas metades vivem na mesma ilha
+./dev.sh server node src/heirs.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
+
+## Aprender com quem nos gerou é melhor do que não aprender com ninguém?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-pais-nada.md) estão à parte. É a mesma regra da secção anterior, em cinco ilhas novas (sementes 2171 a 2175, 30 anos). Atirou-se uma moeda a cada cria: umas aproximavam-se do cérebro que quem as gerou tem hoje, e as outras não copiavam ninguém. Todas tinham o cérebro aberto e mudavam com o que viviam. Chegaram a adultas 32,7% das que aprendiam e 31,3% das outras, com a diferença para o mesmo lado nas cinco ilhas. São 1,38 pontos, com um erro-padrão de 0,15: 9,43 erros-padrão, e o limite era 2,78. Era o que eu previa.
+
+E as crias que ficam órfãs? Foram perto de 15%. Guardam o que já tinham aprendido, e ninguém substitui quem morreu. Chegaram a adultas 13,4% das que tinham podido aprender e 13,1% das outras. Isto é só descrição, sem critério.
+
+Não se sabe se a ajuda vem mais dos genes copiados ou do que se aprendeu a viver, porque aqui passou tudo junto. Nem se a evolução abriria os cérebros sozinha: aqui vinham todos abertos.
+
+```bash
+./dev.sh server node src/heirs.ts 2171 30 nada > ilhas/2171.json # semente, anos; as duas metades vivem na mesma ilha
 ./dev.sh server node src/heirs.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
