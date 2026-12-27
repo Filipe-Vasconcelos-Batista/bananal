@@ -69,4 +69,8 @@ export const EXTRA: readonly Extra[] = [
   { name: 'barulho: quanto', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[0] },
   { name: 'barulho: lado', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[1] },
   { name: 'barulho: frente', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[2] },
+  // Quanto se grita à volta, de que lado, e que parte são vozes da minha cor. Não diz porquê.
+  { name: 'grito: quanto', on: (w) => !!w.shout, feel: (w) => w.shout!.heard[0] },
+  { name: 'grito: lado', on: (w) => !!w.shout, feel: (w) => w.shout!.heard[1] },
+  { name: 'grito: da minha cor', on: (w) => !!w.shout, feel: (w) => w.shout!.heard[2] },
 ];

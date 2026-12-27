@@ -12,9 +12,8 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## As próximas, por ordem
 
 1. **Decidir ao mesmo tempo.** Todos escolhem primeiro e só depois todos agem, sem ninguém saber o que os outros escolheram. É mais justo do que agir à vez, e deixa repartir as contas por vários processadores. Só para mundos novos, porque muda a história. Quando dois vão à mesma coisa ganha quem lá chega primeiro: conta o caminho que falta e a velocidade de cada um. Num empate certo, reparte-se ou tira-se à sorte do mundo.
-2. **O grito.** Custa energia, ouve-se longe e não quer dizer nada à partida. Só quando houver quem ouça.
-3. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
-4. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
+2. **A fruta em festa.** Árvores que dão tudo de uma vez, muito e longe, para valer a pena procurar.
+3. **O fogo.** Um raio numa seca queima o mato velho. Param-no a água, a humidade, o que já ardeu e os sítios onde se pastou.
 
 ## Que nunca chegaram a ser feitas
 
@@ -27,7 +26,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Uma erva que evolua.** As árvores têm genes, a erva não.
 - **Migrações com o clima.** Já aprenderam a seguir a fruta. Nunca se viu seguirem as faixas de calor, e três experiências não chegaram para o dizer.
 - **O parasita com duas casas.** Vive na presa, e só se multiplica se um caçador a comer.
-- **O alarme dos outros.** Uma espécie que se aproveita do aviso de outra. Depende do grito.
+- **O alarme dos outros.** Uma espécie que se aproveita do aviso de outra. O grito já existe.
 - **O construtor.** Alguém que muda o sítio, como um castor faz um lago, e muitos que passam a viver dele.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
 - **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
