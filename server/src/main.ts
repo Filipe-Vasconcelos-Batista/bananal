@@ -89,6 +89,8 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   if (!saved && rules.burrows) nextWorld.burrow();
   if (!saved && rules.marks) nextWorld.mark();
   if (!saved && rules.volcano) nextWorld.kindle();
+  // Um mundo que nasce só mar tem o chão partido em placas: são elas que dizem onde a terra há de aparecer.
+  if (!saved && OPEN) nextWorld.shatter();
   if (!saved && rules.craters) nextWorld.crack();
   if (!saved && rules.cleaning) nextWorld.infest();
   if (!saved && rules.origin) nextWorld.level();

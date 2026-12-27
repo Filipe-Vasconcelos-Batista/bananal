@@ -1,4 +1,5 @@
 import { AREA, H, TH, TILE, TW, W } from './config.ts';
+import { fold } from './plates.ts';
 import { Rng } from './rng.ts';
 
 /**
@@ -18,19 +19,20 @@ export const PEAK = 0.42, WIDE = 3.2, LONG = 34;
 export const lift = (year: number): number => (RAISED - SUNK) / 2 - (RAISED + SUNK) / 2 * Math.cos(year / CYCLE * 2 * Math.PI);
 export interface Range { /** a quantas começou, desde o princípio do mundo */ k: number; start: number; x: number; y: number; turn: number; bend: number; long: number }
 const every = EVERY / AREA;
-/** A serra número `k` desta semente. */
-export function rangeOf(seed: number, k: number): Range {
+/** A serra número `k` desta semente. Num mundo com placas nasce onde duas chocam; se nenhuma chocar, não chega a ter altura. */
+export function rangeOf(seed: number, k: number, plates = false): Range {
   const rng = new Rng(seed ^ 0x2c1b3c6d ^ Math.imul(k + 1, 0x9e3779b1));
-  return { k, start: (k + rng.range(0.1, 0.6)) * every, x: rng.range(0.15, 0.85) * TW, y: rng.range(0.15, 0.85) * TH, turn: rng.range(0, Math.PI), bend: rng.range(-0.6, 0.6), long: LONG * rng.range(0.6, 1.3) };
+  const r = { k, start: (k + rng.range(0.1, 0.6)) * every, x: rng.range(0.15, 0.85) * TW, y: rng.range(0.15, 0.85) * TH, turn: rng.range(0, Math.PI), bend: rng.range(-0.6, 0.6), long: LONG * rng.range(0.6, 1.3) };
+  if (!plates) return r; const at = fold(seed, rng.next(), rng.next()); return at ? { ...r, ...at } : { ...r, start: Infinity };
 }
 /** De 0 a 1: cresce, e depois gasta-se devagar. */
 export function stature(age: number): number { return age <= 0 || age >= LASTS ? 0 : age < GROWS ? Math.sin(age / GROWS * Math.PI / 2) ** 2 : Math.cos((age - GROWS) / (LASTS - GROWS) * Math.PI / 2) ** 2; }
 /** As serras que há nesse ano, das mais antigas para as mais novas. */
-export function ranges(seed: number, year: number): Range[] { const out: Range[] = []; for (let k = Math.max(0, Math.floor((year - LASTS) / every) - 1); k * every <= year; k++) { const r = rangeOf(seed, k); if (stature(year - r.start) > 0) out.push(r); } return out; }
+export function ranges(seed: number, year: number, plates = false): Range[] { const out: Range[] = []; for (let k = Math.max(0, Math.floor((year - LASTS) / every) - 1); k * every <= year; k++) { const r = rangeOf(seed, k, plates); if (stature(year - r.start) > 0) out.push(r); } return out; }
 /** A altura que cabe a cada sítio nesse ano: a de nascença, com o mar onde estiver e as serras que houver. */
-export function resting(root: Float32Array, seed: number, year: number): Float32Array {
+export function resting(root: Float32Array, seed: number, year: number, plates = false): Float32Array {
   const up = lift(year), out = Float32Array.from(root, (v) => v + up);
-  for (const r of ranges(seed, year)) {
+  for (const r of ranges(seed, year, plates)) {
     const tall = PEAK * stature(year - r.start), cos = Math.cos(r.turn), sin = Math.sin(r.turn), reach = Math.ceil(r.long / 2 + WIDE * 3);
     for (let y = Math.max(0, Math.floor(r.y) - reach); y <= Math.min(TH - 1, r.y + reach); y++) for (let x = Math.max(0, Math.floor(r.x) - reach); x <= Math.min(TW - 1, r.x + reach); x++) {
       const dx = x - r.x, dy = y - r.y, along = (dx * cos + dy * sin) / (r.long / 2), across = (dy * cos - dx * sin - r.bend * WIDE * 3 * (1 - along * along)) / WIDE; if (Math.abs(along) >= 1) continue;
@@ -41,8 +43,8 @@ export function resting(root: Float32Array, seed: number, year: number): Float32
   return out;
 }
 /** O que é notícia entre um ano e o seguinte: uma serra a meio de crescer, ou o mar a virar. */
-export function news(seed: number, year: number): { type: 'serra' | 'mar baixo' | 'mar alto'; x: number; y: number }[] {
+export function news(seed: number, year: number, plates = false): { type: 'serra' | 'mar baixo' | 'mar alto'; x: number; y: number }[] {
   const out: ReturnType<typeof news> = [], at = year % CYCLE; if (year && at === CYCLE / 2) out.push({ type: 'mar baixo', x: W / 2, y: H / 2 }); if (year && !at) out.push({ type: 'mar alto', x: W / 2, y: H / 2 });
-  for (const r of ranges(seed, year)) if (Math.floor(r.start + GROWS / 2) === year) out.push({ type: 'serra', x: r.x * TILE, y: r.y * TILE });
+  for (const r of ranges(seed, year, plates)) if (Math.floor(r.start + GROWS / 2) === year) out.push({ type: 'serra', x: r.x * TILE, y: r.y * TILE });
   return out;
 }

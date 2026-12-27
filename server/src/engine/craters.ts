@@ -1,5 +1,6 @@
 import { DAY, SEA, SEASON, SIZE, TH, TW, YEAR } from './config.ts';
 import { packRelief, seasonOf, unpackRelief } from './geography.ts';
+import { pick, veins, type Vein } from './plates.ts';
 import { Rng } from './rng.ts';
 import { FLANK, HOLLOW, PIT, SLOPE, WIDEST } from './volcano.ts';
 import type { World } from './world.ts';
@@ -119,6 +120,8 @@ function disc(x: number, y: number, r: number): number[] { const out: number[] =
 
 export class Craters {
   readonly lines: number[][];
+  /** Só num mundo com placas: a sorte de cada linha, e quanto lá dormem os vulcões (ver plates.ts). */
+  readonly veins: Vein[] | null;
   all: Crater[] = []; skies: Sky[] = [];
   /** A rocha nova: de que instante é a de cada casa. As casas a arder, e até quando. */
   laid = new Map<number, number>(); hot = new Map<number, number>();
@@ -129,13 +132,13 @@ export class Craters {
   /** Quando nasce o próximo. */
   next = 0;
   private rng: Rng; private nextId = 1; private hearths: Hearth[]; private strewn = false;
-  constructor(seed: number, tick = 0) {
-    this.lines = faults(seed); this.rng = new Rng(seed ^ 0x3b9aca07); this.dust = new Float32Array(TW * TH); this.feed = new Float32Array(TW * TH);
+  constructor(seed: number, tick = 0, plates = false) {
+    this.veins = plates ? veins(seed, faults(seed)) : null; this.lines = this.veins?.map((v) => v.tiles) ?? faults(seed); this.rng = new Rng(seed ^ 0x3b9aca07); this.dust = new Float32Array(TW * TH); this.feed = new Float32Array(TW * TH);
     this.hearths = this.lines.map((l) => ({ at: this.rng.int(l.length), way: this.rng.chance(0.5) ? 1 : -1 })); this.next = tick + Math.round(this.rng.range(...FIRST) * YEAR);
   }
   save(): SavedCraters { const { next, nextId } = this, pack = (a: Float32Array) => this.strewn ? packRelief(a) : ''; return { rng: [...this.rng.s], next, nextId, hearths: this.hearths.map((h) => ({ ...h })), all: this.all.map((v) => ({ ...v, bends: [...v.bends], streams: v.streams.map((s) => [...s]) })), laid: [...this.laid], hot: [...this.hot], dust: pack(this.dust), feed: pack(this.feed), skies: this.skies.map((s) => ({ ...s })) }; }
-  static load(s: SavedCraters, seed: number): Craters {
-    const c = new Craters(seed); c.rng = new Rng(s.rng); c.next = s.next; c.nextId = s.nextId; c.hearths = s.hearths.map((h) => ({ ...h })); c.all = s.all.map((v) => ({ ...v, bends: [...v.bends], streams: v.streams.map((x) => [...x]) }));
+  static load(s: SavedCraters, seed: number, plates = false): Craters {
+    const c = new Craters(seed, 0, plates); c.rng = new Rng(s.rng); c.next = s.next; c.nextId = s.nextId; c.hearths = s.hearths.map((h) => ({ ...h })); c.all = s.all.map((v) => ({ ...v, bends: [...v.bends], streams: v.streams.map((x) => [...x]) }));
     c.laid = new Map(s.laid); c.hot = new Map(s.hot); c.skies = s.skies.map((x) => ({ ...x })); if (s.dust) { c.strewn = true; c.dust = unpackRelief(s.dust); c.feed = unpackRelief(s.feed); } return c;
   }
 
@@ -165,7 +168,7 @@ export class Craters {
   }
   /** Abre-se uma boca nova. O foco de uma das linhas andou um pouco, e é aí. */
   open(w: World): Crater | null {
-    const { rng } = this, line = rng.int(this.lines.length), l = this.lines[line]!, h = this.hearths[line]!;
+    const { rng } = this, line = this.veins ? pick(this.veins.map((v) => v.share), rng.next()) : rng.int(this.lines.length), l = this.lines[line]!, h = this.hearths[line]!;
     for (let tries = 0; tries < 8; tries++) {
       h.at += h.way * Math.round(rng.range(...STRIDE)); if (h.at < 0 || h.at >= l.length) { h.way *= -1; h.at = Math.max(0, Math.min(l.length - 1, h.at)); }
       const i = l[h.at]!, x = i % TW, y = Math.floor(i / TW); if (this.all.some((v) => v.dead < 0 && Math.hypot(v.x - x, v.y - y) < APART) || w.volcano && Math.hypot(w.volcano.x - x, w.volcano.y - y) < w.volcano.most + ASIDE) continue;
@@ -216,7 +219,7 @@ export class Craters {
     if (land) w.reland(e); else w.resilt(e);
     v.left--; if (!v.dry) { let n = 0; for (const i of ground(v)) if (e[i]! > w.sea && this.laid.has(i)) n++; if (n >= ISLET) { v.dry = true; w.report('terra de fogo', { vulcao: v.name, vez: v.count, ha: w.tick - v.born }, v.x, v.y); } }
     if (!last) return;
-    v.quiet = w.tick; v.streams = []; v.next = w.tick + Math.round(Math.max(SHORTEST, Math.min(LONGEST, DOZE * Math.exp(VARIES * this.rng.gauss()))) * YEAR);
+    v.quiet = w.tick; v.streams = []; v.next = w.tick + Math.round(Math.max(SHORTEST, Math.min(LONGEST, DOZE * (this.veins?.[v.line]?.doze ?? 1) * Math.exp(VARIES * this.rng.gauss()))) * YEAR);
     w.report('vulcão sossega', { vulcao: v.name, mortos: v.burnt, vez: v.count, mar: v.dry ? 0 : 1, lago: w.now!.fresh[v.y * TW + v.x] === 2 ? 1 : 0 }, v.x, v.y);
   }
   private lay(w: World, i: number): void { this.laid.set(i, w.tick); this.dust[i] = this.feed[i] = 0; if (w.verdure) w.verdure.film[i] = w.verdure.soil[i] = 0; }
