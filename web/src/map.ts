@@ -1,5 +1,6 @@
 import { drawShout } from './shout-draw.ts';
 import { hoards, tough } from './feast.ts';
+import { drawStilts, wades } from './mangrove.ts';
 import { shrunk, timber, young } from './sapling.ts';
 import { corky, drawAsh, drawFire } from './fire.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
@@ -247,9 +248,9 @@ export class IslandMap {
   /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor, cheiro a folha roída ou veneno. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings || this.hello.mangroves ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
       const shape = t.tall === null ? '' : t.size < 1 ? young(t.size, t.sun?.light ?? 1, t.sun?.fruit ?? 0) + (this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim cresce mais devagar.' : '') : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
-      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : '', dna && this.hello.saplings ? timber(dna[13] ?? 0.5) : ''].filter(Boolean).join(' ');
+      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : '', dna && this.hello.saplings ? timber(dna[13] ?? 0.5) : '', dna && this.hello.mangroves ? wades(dna[14] ?? 0, this.atSea(live.trees[i]!, live.trees[i + 1]!)) : ''].filter(Boolean).join(' ');
     }
     return null;
   }
@@ -391,6 +392,7 @@ export class IslandMap {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
       const dna = this.dna(i);
       if (!dna) { this.fx.palm(g, this.palms[this.red(i)]!, x, y, now, this.season, z); continue; }
+      const steeped = hello.mangroves && this.atSea(x, y); if (steeped) drawStilts(g, x, y, Math.max(9, crownSize(dna[2]!) * this.stand(i).by * this.stand(i).wide / 2.6));
       if (this.herb(g, i, dna, x, y)) continue; const t = this.stand(i), s = crownSize(dna[2]!) * t.by * t.wide, b = 28 * fullness(dna, cur.tick) * t.by * t.fruit;
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, dna, x, y, s);
       this.fx.palm(g, this.crown(dna[3]!, t.left, t.thick), x, y, now, this.season, z, s);

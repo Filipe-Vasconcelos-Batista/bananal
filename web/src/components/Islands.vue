@@ -53,6 +53,7 @@ const RULES: [string, [string, string][]][] = [
     ['mostrar', 'Jubas que se eriçam: quem as tem parece maior do que é'],
     ['grito', 'Voz: podem gritar, custa energia e ouve-se longe'],
     ['clareira', 'Clareiras: as sementes pegam onde há luz, sem um máximo de árvores'],
+    ['mangal', 'Mangal: há árvores que podem pegar no mar baixo, e a fruta que lá cai fica a boiar'],
     ['crescer', 'Árvores que crescem: nascem rasteiras, e umas têm pressa e outras duram'],
     ['travo', 'Fruta verde dura: há árvores que não a deixam comer antes de tempo'],
     ['festa', 'Festas da fruta: há árvores que a guardam e a dão toda de uma vez'],

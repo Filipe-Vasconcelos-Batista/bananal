@@ -36,9 +36,12 @@ import type { Rng } from './rng.ts';
  *
  * E as das ilhas em que as árvores crescem (ver sapling.ts) têm ainda outro, que começa a meio em todas, porque aqui os dois lados são um modo de vida:
  * - pressa: madeira leve, que cresce depressa e dura pouco, ou densa. Não se paga em fruta: paga-se em anos de vida.
+ *
+ * E as das ilhas com mangal (ver mangrove.ts) têm ainda outro, a zero no princípio:
+ * - lodo: até que fundura do mar aguentam ter as raízes. Paga-se em fruta.
  */
-export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça', 'veneno', 'festa', 'travo', 'pressa'] as const;
-export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9, poison: 10, feast: 11, green: 12, haste: 13 } as const;
+export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça', 'veneno', 'festa', 'travo', 'pressa', 'lodo'] as const;
+export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9, poison: 10, feast: 11, green: 12, haste: 13, mud: 14 } as const;
 /** A versão pertence à ilha e guarda-se com ela: diz quantos genes tem cada árvore e cada fruto. */
 export type FloraVersion = 1 | 2;
 /** Genes da primeira versão. */
@@ -67,9 +70,11 @@ export const CORK_COST = 0.12;
 export const POISON_COST = 0.15;
 /** Parte dos frutos que se perde por ter o travo todo. */
 export const GREEN_COST = 0.1;
+/** Parte dos frutos que se perde por aguentar o sal todo. */
+export const MUD_COST = 0.15;
 /** Quantas vezes o ritmo de sempre dá esta árvore, com este tempo. */
 export const yieldOf = (g: Flora, dry: boolean): number =>
-  (1 - HUSK_COST * (2 * g[F.husk]! - 1)) * (1 + (dry ? 1 : -ROOT_COST) * (2 * g[F.root]! - 1)) * (1 - PERFUME_COST * (g[F.perfume] ?? 0)) * (1 - CORK_COST * (g[F.cork] ?? 0)) * (1 - POISON_COST * (g[F.poison] ?? 0)) * (1 - GREEN_COST * (g[F.green] ?? 0)) / pulpOf(g[F.pulp]!);
+  (1 - HUSK_COST * (2 * g[F.husk]! - 1)) * (1 + (dry ? 1 : -ROOT_COST) * (2 * g[F.root]! - 1)) * (1 - PERFUME_COST * (g[F.perfume] ?? 0)) * (1 - CORK_COST * (g[F.cork] ?? 0)) * (1 - POISON_COST * (g[F.poison] ?? 0)) * (1 - GREEN_COST * (g[F.green] ?? 0)) * (1 - MUD_COST * (g[F.mud] ?? 0)) / pulpOf(g[F.pulp]!);
 /** Probabilidade de uma árvore secar quando começa uma seca: só quem tem a raiz mais curta do que a média. */
 export const WITHER = 0.5;
 export const withers = (root: number): number => WITHER * Math.max(0, 1 - 2 * root);
