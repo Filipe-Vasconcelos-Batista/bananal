@@ -2054,7 +2054,7 @@ Antes de ligar a regra contou-se se o ouvido podia servir. A quem caça, sim: em
 
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-grito.md) estão à parte. Os bichos ganharam uma voz que custa energia, se ouve longe e não quer dizer nada. Em cinco ilhas por braço (sementes 1851 a 1855), 25 anos cada, mediu-se a força média com que se gritava nos últimos dez. Deu 0,098 onde se ouve o que se grita ali e 0,181 onde cada um ouve o que se grita ao pé de outro. A diferença foi de −0,083, com um erro-padrão de 0,037. São 2,27 erros-padrão, e o limite era 2,78.
 
-Se for mais do que sorte, é ao contrário do que se esperaria de uma voz útil: ser ouvido fez calar. Gritar diz a todos onde se está, e quem caça também ouve. Em nenhuma ilha apareceu um chamamento que eu conseguisse reconhecer.
+Se for mais do que sorte, é ao contrário do que se esperaria de uma voz útil: ser ouvido fez calar. Gritar diz a todos onde se está, e quem caça também ouve. Não procurei gritos com significado: aqui só se mediu a força.
 
 ## A forma do corpo ajusta-se ao sítio onde se vive?
 
