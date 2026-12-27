@@ -127,6 +127,8 @@ export class Store {
   entries(before: number, limit: number, minWeight: number): (Entry & { id: number })[] {
     return this.db.prepare('SELECT * FROM entries WHERE id < ? AND weight >= ? ORDER BY id DESC LIMIT ?').all(before, minWeight, limit) as never;
   }
+  /** A primeira notícia deste género, se já houve alguma. */
+  first(type: string): (Entry & { id: number }) | undefined { return this.db.prepare('SELECT * FROM entries WHERE type = ? ORDER BY id LIMIT 1').get(type) as never; }
   /** Procura no título e no texto; % e _ são letras como as outras. */
   search(text: string, limit = 100): (Entry & { id: number })[] {
     const like = `%${text.replace(/[\\%_]/g, '\\$&')}%`;

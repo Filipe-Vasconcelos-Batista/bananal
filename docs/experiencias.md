@@ -2094,3 +2094,14 @@ Decidir leva 54% do tempo de um instante, e é a única parte que se pode repart
 ./dev.sh server node src/elders.ts 1861 25 vez > ilhas/1861-vez.json # semente, anos; «juntos» é o mundo com a regra
 ./dev.sh server node src/elders.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Com a fruta em festa, os bichos passam por mais altos e baixos?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-festa.md) estão à parte. As árvores guardam fruta e largam-na depois de uma seca ou de um frio a sério. Em cinco ilhas por braço (sementes 1881 a 1885), 25 anos cada, comparei árvores que a largam todas na mesma estação com árvores que fazem o mesmo, cada uma com o seu atraso. Medi quanto oscila o número de bichos: 0,578 com elas juntas e 0,305 com elas desencontradas. A diferença é 0,273, com um erro-padrão de 0,073: são 3,76, e o limite era 2,78.
+
+Nenhuma árvore sabe das outras. Ficam a par porque o mau tempo é o mesmo para todas. Vem a festa, nascem crias por todo o lado, e no ano a seguir há bocas a mais: numa das ilhas passou-se de 847 bichos em média para 114. Onde elas largam juntas houve também mais árvores e mais fruta ao todo, e parte da oscilação pode vir daí.
+
+```bash
+./dev.sh server node src/revelry.ts 1881 25 juntas > ilhas/1881-juntas.json # semente, anos; o outro braço é «desencontradas»
+./dev.sh server node src/revelry.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

@@ -29,6 +29,7 @@ import { Islands, slug } from './islands.ts';
 import { hashSeed } from './engine/rng.ts';
 import { CLIMATE, World, type Command } from './engine/world.ts';
 import { birthMap, courses, encodeFilm, encodeFishing, encodeFrame, encodeGlances, encodeHeat, encodeHoles, encodeLunges, encodeMarks, encodeMounds, encodeHunts, encodeShoals, encodeLeaves, encodeLines, encodeShapes, encodeSprings, lineStats, encodeLight, encodeSwarms, encodeVolcano, GRAIN, grassStats, grazing, Ground, Lawn, leafStats, lightStats, nightStats, oldBeds, swarmStats, Woods } from './frame.ts';
+import { progress } from './progress.ts';
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
@@ -181,6 +182,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/museu') return json(museum(store, world));
     if (url.pathname === '/api/arvore') return json(descent(store, world, q('anos', 0, 2 ** 30), q('ate', 1200, 3000)));
     if (url.pathname === '/api/invencoes') return json(inventions(store, world));
+    if (url.pathname === '/api/passos') return json({ ilha: islands.current, ...progress(store, world) });
     if (url.pathname === '/api/gazeta') return json({ ilha: islands.current, ...gazette(store, world, q('decada', 0, 2 ** 30)) });
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
@@ -198,7 +200,7 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/historico') return json(store.stats());
     if (url.pathname === '/api/decadas') return json(store.decades());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/descobertas' || url.pathname === '/filme' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));
