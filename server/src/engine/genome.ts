@@ -263,12 +263,14 @@ export function renumber(g: Genome, mint: () => number): Genome {
   return v;
 }
 
+/** Nenhum peso é tão pequeno sem ser zero: abaixo disto só há números que dizem os sentidos. Um deles no lugar de um peso é sinal de que o fim se estragou. */
+const SPECK = 2 ** (TINY + 1);
 /** Aceita um genoma vindo de fora: tamanho certo, sem valores impossíveis. */
 export function foreignGenome(s: string): Genome | null {
   let g: Genome;
   try { g = decodeGenome(s); } catch { return null; }
   const marked = grows(g), U = unitOf(g), last = g.length - tail(extrasOf(g)), seen = new Set<number>();
-  for (let i = 0; i < g.length; i++) { const v = g[i]!; if (!Number.isFinite(v) || i < last && !(marked && i >= HEAD && (i - HEAD) % U < 2) && (i < NG ? v < lowest(i) || v > 1 : Math.abs(v) > 4)) return null; }
+  for (let i = 0; i < g.length; i++) { const v = g[i]!; if (!Number.isFinite(v) || i < last && !(marked && i >= HEAD && (i - HEAD) % U < 2) && (i < NG ? v < lowest(i) || v > 1 : Math.abs(v) > 4 || v !== 0 && Math.abs(v) < SPECK)) return null; }
   // Cada número só aparece uma vez, e uma cópia é sempre mais nova do que o original.
   if (marked) for (let o = HEAD; o + U <= g.length; o += U) { const n = g[o]!, from = g[o + 1]!; if (!Number.isInteger(n) || !Number.isInteger(from) || n < 1 || n > LAST || from < 0 || from >= n || seen.has(n)) return null; seen.add(n); }
   return g;
