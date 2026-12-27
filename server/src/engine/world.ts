@@ -2578,6 +2578,7 @@ export class World {
     if (!home.recognised && home.count >= RECOGNISED_AT) {
       home.recognised = true;
       this.emit('espécie', {
+        ...(this.sunken && { so_mar: 1 }),
         id: home.id, nome: home.name, pai: home.root, paiNome: this.species.get(home.root)?.name ?? null, nasceu: home.born,
         dieta: home.founder[G.diet]!, agua: home.founder[G.aqua]!, tamanho: home.founder[G.size]!, genoma: encodeGenome(home.founder), ...(home.root && this.species.has(home.root) && { antes: encodeGenome(this.species.get(home.root)!.founder) }), ...((this.grass || this.leaves) && { verde: 1 }), ...(home.raft && { mar: 1 }), ...(this.brine && !home.raft && !home.foreign && { berco: 1 }), ...(this.springs && c.well && { fonte: this.springs.wells[c.well - 1]!.name }), ...(this.brine && this.fruity(home.id) && { fruta: 1 }),
       });
@@ -3309,7 +3310,7 @@ export class World {
       if (this.trees.length < n) this.treesRev++;
     }
     if (this.wings) this.shed();
-    if (this.weather !== 'normal' && this.weather !== 'praga') this.emit('clima', { tipo: this.weather, repetido: before === this.weather ? 1 : 0 });
+    if (this.weather !== 'normal' && this.weather !== 'praga') this.emit('clima', { tipo: this.weather, repetido: before === this.weather ? 1 : 0, ...(this.sunken && { so_mar: 1 }) });
   }
 
   // ---------- a mão do visitante ----------

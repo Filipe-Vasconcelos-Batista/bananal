@@ -42,7 +42,7 @@ function shift(now: Genome, was: Genome): string {
 function portrait(d: WorldEvent['data']): string {
   const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!, g = d.genoma ? decodeGenome(String(d.genoma)) : null;
   const body = size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
-  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? d.fruta ? 'nadam bem, mas vivem do que as árvores dão' : 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
+  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? d.fruta ? 'nadam bem, mas vivem do que as árvores dão' : d.so_mar ? 'pastam algas onde o fundo é baixo' : 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
   const own = g ? GIFTS.filter(([k, from]) => g[k]! >= from).sort((a, b) => g[b[0]]! - b[1] - g[a[0]]! + a[1]).slice(0, 2).map(([, , w]) => w) : [];
   return `São ${body} e ${food}.${own.length ? ` Têm ${own.join(' e ')}.` : ''}${g && d.antes && d.paiNome ? shift(g, decodeGenome(String(d.antes))) : ''}`;
 }
@@ -79,9 +79,10 @@ function tell(e: WorldEvent): Entry | null {
       : d.fonte ? `Descendem do primeiro bicho da ${d.fonte}, no mar baixo.` : d.berco ? 'Descendem do primeiro bicho de todos, o que nasceu no mar.'
       : pick('Apareceram sem antepassados conhecidos e ficaram.', 'Ninguém sabe de onde vieram. Já são uma dúzia.', 'De entre tantos que nasceram ao acaso, estes souberam continuar.')} ${portrait(d)}${d.outra ? ` Não são os mesmos que acabaram no ano ${Math.floor(+d.outra / YEAR) + 1}: só repetem o nome.` : ''}`, 2, +d.id!);
     case 'extinção': return entry(`Fim de ${d.nome}`, `${pick('Morreu o último.', 'Já não se encontra nenhum.', 'A ilha ficou sem eles.')} Duraram ${years(+d.viveu!)} e chegaram a ser ${d.pico}.`, +d.pico! > 80 ? 3 : 1, +d.id!);
-    case 'clima': return d.tipo === 'seca' ? entry('Seca', `${turn('A chuva não veio.', 'O céu ficou limpo a estação inteira.', 'A terra abriu fendas.')} As bananeiras dão menos de metade da fruta.`, 2)
+    case 'clima': if (d.so_mar && (d.tipo === 'seca' || d.tipo === 'abundância')) return d.tipo === 'seca' ? entry('Seca', 'A chuva não veio. Ainda não há terra que a sinta, mas no mar também crescem menos algas.', 2) : entry('Estação de fartura', 'As algas cresceram mais do que é costume, e nota-se.', 1);
+      return d.tipo === 'seca' ? entry('Seca', `${turn('A chuva não veio.', 'O céu ficou limpo a estação inteira.', 'A terra abriu fendas.')} As bananeiras dão menos de metade da fruta.`, 2)
       : d.tipo === 'abundância' ? entry('Estação de fartura', turn('Choveu na altura certa e há fruta por todo o lado.', 'As bananeiras estão carregadas. Desta vez chega para quase todos.', 'Há mais fruta do que é costume, e nota-se.'), 1)
-      : d.tipo === 'rigor' ? entry('Inverno rigoroso', turn('O frio obriga cada corpo a gastar mais para se manter vivo.', 'Gela junto à costa. Só para se manterem quentes, todos precisam de comer mais.', 'Veio um frio dos que ficam na memória. Cada passo custa mais energia.'), 2)
+      : d.tipo === 'rigor' ? entry('Inverno rigoroso', turn('O frio obriga cada corpo a gastar mais para se manter vivo.', d.so_mar ? 'O mar arrefeceu. Só para se manterem quentes, todos precisam de comer mais.' : 'Gela junto à costa. Só para se manterem quentes, todos precisam de comer mais.', 'Veio um frio dos que ficam na memória. Cada passo custa mais energia.'), 2)
       : entry('Praga nas bananeiras', `Um fungo levou ${plural(+d.arvores!, 'bananeira', 'bananeiras')} numa só estação.`, 3);
     case 'ano': {
       const deaths = [[+d.fome!, 'fome'], [+d.predacao!, 'dentes alheios'], [+d.velhice!, 'velhice'], [+(d.sede ?? 0), 'sede'], [+(d.lava ?? 0), 'lava'], [+(d.frio ?? 0), 'frio'], [+(d.calor ?? 0), 'calor'], [+(d.fogo ?? 0), 'fogo'], [+(d.veneno ?? 0), 'veneno'], [+(d.terramoto ?? 0), 'terramoto']] as [number, string][];

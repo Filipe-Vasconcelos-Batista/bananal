@@ -48,3 +48,6 @@ test('ninguém nasce num sítio que não existe por não haver terra', () => {
   for (const sea of [false, true]) { const w = born(); if (sea) { w.spring(true); w.well(); } for (let i = 0; i < 2400; i++) { w.step(); w.events.length = 0; } assert.ok(sea || w.creatures.length); for (const c of w.creatures) assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.energy)); for (const t of w.trees) assert.ok(Number.isFinite(t.x)); }
 });
 test('sem terra o equador conta o mundo todo, e o calor não fica só numa risca', () => { const w = born(); w.tropics(); assert.ok(w.climate!.equator! > 0.9); });
+test('enquanto não há terra, a crónica não fala de bananeiras nem de costa', () => {
+  for (const tipo of ['seca', 'abundância', 'rigor']) for (let k = 0; k < 6; k++) { const n = narrate({ tick: k * SEASON, type: 'clima', data: { tipo, repetido: 0, so_mar: 1 } })!; assert.doesNotMatch(n.title + n.text, /bananeira|fruta|costa/); }
+});
