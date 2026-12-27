@@ -112,6 +112,11 @@ export const neuronsOf = (g: Genome): number => grows(g) ? Math.floor((g.length 
 const extraAt = (growing: boolean, x: number, h: number, j: number): number => growing ? HEAD + h * (UNIT + x) + UNIT + j : GENOME_LEN + h * x + j;
 /** Onde começa o neurónio com este número, ou −1. */
 const find = (g: Genome, origin: number): number => { for (let o = HEAD, U = unitOf(g); o + U <= g.length; o += U) if (g[o] === origin) return o; return -1; };
+/** Para cada neurónio de `g`, qual é o mesmo em `other`, ou −1. Uma cópia acabada de fazer, que o outro não tem, vale pelo original. */
+export function samePieces(g: Genome, other: Genome): number[] {
+  if (!grows(g)) return Array.from({ length: NH }, (_, h) => h); const U = unitOf(g);
+  return Array.from({ length: neuronsOf(g) }, (_, h) => { const o = HEAD + h * U, own = find(other, g[o]!), j = own < 0 && g[o + 1] ? find(other, g[o + 1]!) : own; return j < 0 ? -1 : (j - HEAD) / U; });
+}
 /** O mesmo genoma com outros sentidos a mais. Os que faltam entram sem peso nenhum, e pensa-se o mesmo, ou com pesos ao acaso, se vier um dado. */
 export function fit(g: Genome, extras: number, rng?: Rng): Genome {
   const had = extrasOf(g); if (had === extras) return g;
