@@ -99,6 +99,7 @@ import { COIL, copyFoes, CRUSH, DOSE, HOLD, KIT, kitGenes, kitKeep, kitOf, lets,
 import { BITING, copyCompany, FIRST, GIANT, lately, noCompany, noteBite, PERIL, SHOWN, type Bites, type Company, type Hunt } from './company.ts';
 import { CHOICE, doubt, impression, LIMIT, parted, PATIENCE, type Couple, type Court } from './courtship.ts';
 import { copyNights, darkShare, eye, isNight, lamp, nocturnal, noNights, OWL_DAYS, OWLS, rest, SHINE, shine, type Hours, type Nights } from './night.ts';
+import { enliven, FISH, hits, isLiving, meanFish, newcomer, SCHOOLS, SHOWS, shoaling, type Living } from './fish.ts';
 import { airAfter, BEAT, breed, BREED, CLUMSY, copyDepths, deepAt, deepTiles, drift, KEEP as DIVE_KEEP, LOW, partOf, POD, POD_DAYS, SCHOOL, seafarer, sip, TOP, wildShoals, WORTH, type Depths, type Haul, type Shoal } from './depths.ts';
 import { APART, CAVES_IN, copyBurrows, CLIMB, digs, FITS, FRUIT as ROOTED, gallery, middle, MOST, MOUTH, NAP, OLD, partOf as shareIn, PEEK, ROOM, rootCaps, SETTLES, SLOWER, SPROUTS, STARCH, STILL, unearth, WORK, type Burrows, type Hole, type Part } from './burrows.ts';
 import { allAt, BEAT as WAFT, dryPatches, elsewhere, felt, leave as scentOf, noMarks, owner, packScent, patchAt, realms, REALM, unpackScent, wane, type Marks } from './marks.ts';
@@ -1195,9 +1196,24 @@ export class World {
     const rng = new Rng(this.seed ^ 0x5f356495), shoals = barren ? [] : wildShoals(deepTiles(this.terrain.elevation, this.sea), rng);
     this.depths = { rng: rng.s, shoals, year: [0, 0], last: null, days: 0, told: false }; this.diveMutates = true; this.wake();
   }
+  /** A partir daqui os cardumes são vivos: comem algas, passam fome, dividem-se e herdam. Num mundo a nascer há só um; os que já houver ficam com o que têm. Têm o dado do fundo do mar. */
+  school(): void {
+    if (!this.brine) throw new Error('os cardumes vivos precisam das algas do mar'); if (!this.depths) this.deepen(); const d = this.depths!, next = d.shoals.reduce((a, s) => Math.max(a, s.id), 0) + 1;
+    d.fish = { next, told: [] }; if (this.tick) { d.shoals = d.shoals.map(enliven); return; }
+    const rng = new Rng(d.rng), on = this.shoalNow(), i = rng.pick(this.terrain.shallow.filter((k) => on[k])); d.shoals = [newcomer(d.fish.next++, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, rng.next() * 6.2832)]; d.rng = rng.s;
+  }
+  /** Notícia, uma vez por cada uma: os cardumes passaram a fugir, a apertar-se ou a descer. */
+  private lookForSchooling(d: Depths): void {
+    if (d.shoals.length < SCHOOLS) return; for (const [k, how] of [[FISH.flee, 'foge'], [FISH.tight, 'junto'], [FISH.deep, 'fundo']] as const) if (!d.fish!.told.includes(how) && meanFish(d.shoals, k) >= SHOWS) { d.fish!.told.push(how); this.emit('cardume', { como: how, quantos: d.shoals.length }); }
+  }
   private isDeep(x: number, y: number): boolean { return deepAt(this.terrain.elevation[tileAt(x, y)]!, this.sea); }
   /** De vinte em vinte instantes os cardumes andam com a corrente e crescem. No fundo não há inverno nem seca. */
   private flow(d: Depths): void {
+    if (d.fish) {
+      const rng = new Rng(d.rng), e = this.terrain.elevation, on = d.shoals.length ? null : this.shoalNow();
+      shoaling(d, d.fish, { tick: this.tick, beat: BEAT, algae: this.brine!.algae, wet: (i) => e[i]! <= this.sea, shore: on ? this.terrain.shallow.filter((i) => on[i]) : [], due: this.tick % DAY === 0 }, rng); d.rng = rng.s;
+      if (this.tick % DAY === 0) this.lookForSchooling(d); return;
+    }
     const rng = new Rng(d.rng); for (const s of d.shoals) { const at = this.isles[isleAt(this.isles, s.x, s.y)] ?? { x: W / 2, y: H / 2 }; drift(s, d.shoals, rng, at.x, at.y, (x, y) => this.isDeep(x, y)); s.top = breed(s.top, TOP, BREED); s.low = breed(s.low, LOW, BREED); }
     d.rng = rng.s;
   }
@@ -1243,7 +1259,7 @@ export class World {
   /** Quem está no ar por cima de um cardume apanha de raspão um pouco do que anda à superfície, e continua no ar. */
   private swoop(c: Creature, d: Depths, saved: number): void {
     if (!this.hungry(c)) return; const at = this.schoolAt(c, d); if (!at) return;
-    const gain = Math.min(this.space(c, PROTEIN), snatch(c.r, at.top) * (1 - SWOOP) * c.tempo); if (this.atOnce) this.atOnce.owe(at, 'top', gain / (1 - SWOOP)); else at.top -= gain / (1 - SWOOP);
+    const gain = Math.min(this.space(c, PROTEIN), snatch(c.r, at.top) * (1 - SWOOP) * c.tempo * hits(at)); if (isLiving(at)) this.nipped(at, c); if (this.atOnce) this.atOnce.owe(at, 'top', gain / (1 - SWOOP)); else at.top -= gain / (1 - SWOOP);
     this.bank(c, gain, saved); c.haul[0] += gain; c.caught += gain; c.swooped = this.tick; d.year[0] += gain; this.fed(c, gain, PROTEIN); this.netted?.(c, gain);
   }
   /** Uma vez por dia. A primeira espécie que vive sobretudo do que apanha no mar a voar é notícia uma só vez, e só se durar um ano. */
@@ -1963,9 +1979,10 @@ export class World {
     f.days = Math.max(0, f.days + (best ? 1 : -1)); if (!best || f.days < ODD_DAYS) return;
     f.told = true; this.emit('silhueta', { id: best.id, nome: best.name, forma: describe(look!), total: best.count, nadam: by.get(best.id)!.filter((c) => this.bathing(c)).length });
   }
+  private nipped(s: Living, c: Creature): void { s.bx = c.x; s.by = c.y; s.bt = this.tick; }
   /** O cardume em que está, a nadar ou por cima, se houver algum. */
   private schoolAt(c: Creature, d: Depths): Shoal | null {
-    if (!this.isDeep(c.x, c.y)) return null; let at: Shoal | null = null, best = SCHOOL * SCHOOL;
+    if (d.fish ? this.terrain.elevation[tileAt(clamp(c.x, 0, W - 1), clamp(c.y, 0, H - 1))]! > this.sea : !this.isDeep(c.x, c.y)) return null; let at: Shoal | null = null, best = SCHOOL * SCHOOL;
     for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > SCHOOL || dx < -SCHOOL) continue; const far = dx * dx + (s.y - c.y) ** 2; if (far < best) { best = far; at = s; } }
     return at;
   }
@@ -1973,7 +1990,7 @@ export class World {
   private forage(c: Creature, d: Depths, swims: boolean, swim: number, /** o que estava a poupar por descansar: quem come não descansa */ saved: number): void {
     const at = swims && this.hungry(c) ? this.schoolAt(c, d) : null;
     c.under = !!at && c.dive > 0 && (c.under ? c.lung > 0 : c.lung >= 1 && at.low >= WORTH); c.lung = airAfter(c.lung, c.dive, c.under); if (!at) return;
-    const top = swim * sip(c.r, at.top) * c.tempo, low = c.under ? swim * sip(c.r, at.low) * c.tempo : 0, gain = Math.min(this.space(c, PROTEIN), top + low), part = gain / (top + low || 1);
+    const miss = hits(at), top = swim * sip(c.r, at.top) * c.tempo * miss, low = c.under ? swim * sip(c.r, at.low) * c.tempo * miss : 0, gain = Math.min(this.space(c, PROTEIN), top + low), part = gain / (top + low || 1); if (isLiving(at)) this.nipped(at, c);
     if (this.atOnce) { this.atOnce.owe(at, 'top', top * part); this.atOnce.owe(at, 'low', low * part); } else { at.top -= top * part; at.low -= low * part; } this.bank(c, gain, saved); c.haul[0] += gain; d.year[0] += gain; this.fed(c, gain, PROTEIN); this.netted?.(c, gain);
   }
   /** Uma vez por dia. A primeira espécie que vive sobretudo do fundo é notícia uma só vez, e só se durar um ano. */
