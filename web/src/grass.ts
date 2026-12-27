@@ -7,8 +7,9 @@ const LOOKS: [dark: string, light: string, shade: string][] = [['#3f8f3a', '#cde
 const WEED = ['#0b6a63', '#17857a', '#3fae93'] as const, WEEDY = '8 92 84';
 /** O verde rasteiro, do mais escuro ao mais claro, e a sombra dele na rocha. */
 const MOSS = ['#4f7a34', '#6d9a3f', '#9cc255'] as const, MOSSY = '96 140 60';
-/** A folha do meio da erva rija, da pouco à muito. */
-const STIFF = ['#c3e39a', '#b4d8b8', '#a9cbd2'] as const;
+/** A erva rija puxa para a palha clara, seja qual for a cor da estação: `part` é quanto, de 0 a 1. */
+const STRAW = [226, 214, 164] as const;
+export const strawy = (colour: string, part: number): string => `rgb(${STRAW.map((v, k) => { const was = parseInt(colour.slice(1 + 2 * k, 3 + 2 * k), 16); return Math.round(was + (v - was) * part); }).join(' ')})`;
 const EARTH = '205 165 96', CELL = 20, /** unidades que cada desenho sai para fora da casa */ OUT = 5, VARIANTS = 8, K = 3;
 const hash = (n: number): number => { let h = Math.imul(n ^ 0x51ed270b, 0x85ebca6b); h = Math.imul(h ^ h >>> 13, 0xc2b2ae35); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 
@@ -25,8 +26,8 @@ export class Meadow {
     for (let k = 0; k < n; k++) {
       // Um tufo: três folhas em leque, a do meio mais clara.
       const x = 1.5 + r(40 + k * 3) * 17, y = 3 + r(41 + k * 3) * 16, h = high * (0.8 + r(42 + k * 3) * 0.4);
-      // A rija tem as folhas mais direitas e juntas, e a do meio puxa para o azulado da palha dura.
-      for (const [lean, colour, w] of [[-0.62 + 0.34 * stiff, dark, 1.15], [0.62 - 0.34 * stiff, dark, 1.15], [0, tough ? STIFF[tough - 1]! : light, 0.9 + 0.3 * stiff]] as const) { g.strokeStyle = colour; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * h * 0.25, y - h * 0.6, x + lean * h * 0.8, y - h * (lean ? 0.8 : 1)); g.stroke(); }
+      // A rija tem as folhas mais direitas e juntas, e a do meio puxa para a palha.
+      for (const [lean, colour, w] of [[-0.62 + 0.34 * stiff, dark, 1.15], [0.62 - 0.34 * stiff, dark, 1.15], [0, tough ? strawy(light, 0.6 * stiff) : light, 0.9 + 0.15 * stiff]] as const) { g.strokeStyle = colour; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * h * 0.25, y - h * 0.6, x + lean * h * 0.8, y - h * (lean ? 0.8 : 1)); g.stroke(); }
     }
     this.sprites.set(key, cv); return cv;
   }
