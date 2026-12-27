@@ -6,17 +6,11 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
+- **Uma erva que evolua.** As árvores têm genes, a erva não. Um gene que começa a zero, a rijeza: custa a crescer e perde menos quando a comem. Vê-se se aparece onde há quem paste.
 - **Viver mais devagar.** Um corpo que gasta menos e faz tudo mais tarde: crescer, ter crias, envelhecer. Vê-se se aparece onde há menos comida.
 
 ## As próximas, por ordem
 
-1. **O mangal.** Num mundo com 686 árvores contei, em média, 713 frutas caídas por comer, e quase todos os bichos a passar fome no mar ao lado. Metade das árvores está a mais de 11 casas da água, e quem nada bem anda em terra a um quinto da velocidade. Não há meio caminho: nem uma fruta cai na água. Na Terra há árvores que vivem com as raízes dentro dela, e peixes que comem fruta. Falta aqui um gene de árvore, a começar a zero, que lhe deixe pegar no mar baixo e lhe custe alguma coisa. Depois vê-se se alguém passa a sair da água.
-2. **Haver sobras.** Nas ilhas pequenas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
-3. **O alarme dos outros,** agora que já há gritos.
-4. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
-5. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
-6. **Há mais árvores onde há caçadores?** Quando as dentadas deixaram de ferir, no mundo do vulcão, houve menos árvores nas cinco voltas. Só foi visto, e merece uma experiência própria, em ilhas diferentes. Fui ver, e na maior parte dos mundos a floresta está encostada ao máximo que eu lhe pus: primeiro é preciso que o limite esteja no sítio (clareiras), senão não há nada para medir.
-7. **A pressa compensa onde há fogo?** As árvores já crescem, e podem ter madeira leve ou densa. Em cinco ilhas ganhou a densa. O fogo abre clareiras, e é nelas que a leve cresce mais.
 
 ## Que nunca chegaram a ser feitas
 
@@ -27,7 +21,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.
 - **Insetos com ofícios.** Hoje um enxame é de um só género, com quatro genes. Faltam aranhas com teia, formigas que guardam uma árvore, escaravelhos do estrume.
 - **Árvores de inverno.** Folhas que caem com o frio e rebentam na primavera, com o que isso muda para quem vive delas.
-- **Uma erva que evolua.** As árvores têm genes, a erva não.
 - **Migrações com o clima.** Já aprenderam a seguir a fruta. Três experiências não chegaram para dizer que seguem as faixas de calor. Num mundo, a Semana, a crónica viu-o duas vezes, e isso não chega para saber se foi sorte.
 - **A cortiça espalha-se onde há mais fogo?** Numa experiência sobre outra coisa pareceu que sim. O gene já existe, falta fazer a pergunta a sério.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
