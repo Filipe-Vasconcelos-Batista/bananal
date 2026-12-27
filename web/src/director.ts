@@ -15,7 +15,7 @@ export interface Card { id: number; name: string; species: string; why: string }
 /** O que se sabe da ilha neste instante. `now` é o relógio de quem vê, em milissegundos. */
 export interface Scene {
   now: number; frame: Frame; status: Status; bicho: Bicho | null; /** o bicho seguido já não existe */ lost: boolean;
-  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null;
+  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null; /** de que vulcão fala uma notícia, onde há mais do que um */ mouthOf?: (e: Entry) => { x: number; y: number } | null;
   /** o tamanho do mundo, se não for o de uma ilha só */ w?: number; h?: number; /** o que só se vê com o tempo devagar, e o nome de uma espécie pelo número */ fights?: readonly Fight[]; glances?: readonly Glance[]; burning?: { x: number; y: number }[]; nameOf?: (species: number) => string | undefined;
 }
 /** O que se quer ver. «tudo» é o realizador a escolher sozinho, e «seguir» fica com o mesmo bicho até ele morrer. */
@@ -42,7 +42,7 @@ const BRIEF = new Set(['natal', 'clima']);
 /** Entradas da crónica cujo `ref` é um bicho, ou uma espécie que se pode mostrar. As outras veem-se de longe. */
 const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior', 'emboscada', 'socorro', 'veneno guardado']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá']);
 /** As que se passam na ilha do vulcão, ou no mar onde ela há de estar. */
-const OF_VOLCANO = new Set(['erupção', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
+const OF_VOLCANO = new Set(['erupção', 'vulcão nasce', 'vulcão acorda', 'vulcão sossega', 'vulcão morre', 'terra de fogo', 'grande cinza', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
 
 // ---------- palavras ----------
 const num = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -290,7 +290,8 @@ export class Director {
 
     t.species.slice(0, 8).forEach((x, i) => { const c = crowd(list.filter((o) => o.species === x.id)); if (c) add({ kind: 'espécie', key: `s${x.id}`, species: x.id, x: c.x, y: c.y, span: 190 }, i ? 0.75 : 1); });
     for (const { e } of this.news) {
-      const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: W / 2, y: H / 2, span: H * 0.427, ...(s.volcano && OF_VOLCANO.has(e.type) ? { x: s.volcano.x, y: s.volcano.y, span: 330 } : {}), hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
+      const m = OF_VOLCANO.has(e.type) ? s.mouthOf ? s.mouthOf(e) : s.volcano : null;
+      const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: W / 2, y: H / 2, span: H * 0.427, ...(m ? { x: m.x, y: m.y, span: 330 } : {}), hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
       const c = e.ref && OF_BICHO.has(e.type) ? f.critters.get(e.ref) : undefined, g = e.ref && OF_SPECIES.has(e.type) ? crowd(list.filter((x) => x.species === e.ref)) : null;
       if (c) body('crónica', c, k * (wild ? 2.5 : 1), { entry: e, hold: o.hold! }); else add(g ? { ...o, species: e.ref!, x: g.x, y: g.y, span: 190 } : o, k);
     }

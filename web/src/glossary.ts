@@ -32,6 +32,7 @@ export const WORDS: [string, string][] = [
   ['Mãe', 'O bicho que gerou a cria e pagou por ela. A família conta-se sempre pela linha das mães. O outro par também pode deixar genes, mas a crónica não o segue.'],
   ['Cérebro', 'O que decide o que o bicho faz com aquilo que sente. Duas espécies podem ter o corpo igual e portar-se de maneira diferente.'],
   ['Geração', 'Quantas mães há entre um bicho e o primeiro da família.'],
+  ['Vulcão', 'Só há onde o mundo nasceu com eles, ou onde os juntei depois. Diz-se que dorme quando está calado mas ainda tem fogo por baixo, e que se apagou quando já não o tem. Um que se apagou não volta a acordar.'],
   ['Extinção', 'Quando morre o último. Uma espécie extinta não volta, mas pode ter deixado filhas com outro nome.'],
 ];
 /** O segundo nome, quando descreve o fundador (ver server/src/engine/names.ts). */

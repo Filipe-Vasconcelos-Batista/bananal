@@ -9,6 +9,15 @@ export function seaAt(t: NonNullable<Hello['tide']>, tick: number): number {
 }
 /** O que a era soma ao calor de todos os sítios. A mesma conta que o motor faz em server/src/engine/eras.ts. */
 export const driftAt = (period: number | null | undefined, tick: number): number => period ? Math.sin(Math.floor(tick / SEASON) * SEASON / YEAR / period * 2 * Math.PI) : 0;
+/** Quanta cinza há no céu, de 0 a 1, e quanto ela arrefece o mundo. As mesmas contas que o motor faz em server/src/engine/craters.ts. */
+export type Skies = readonly (readonly [at: number, much: number])[];
+const DAY = 1200;
+export function veilAt(skies: Skies | undefined, tick: number): number {
+  let v = 0; for (const [at, much] of skies ?? []) { const d = Math.floor(tick / DAY) - Math.floor(at / DAY); if (d <= 0) continue; const k = much * Math.min(1, d / 2) * Math.exp(-Math.max(0, d - 2) / 9); if (k >= 0.04) v = 1 - (1 - v) * (1 - k); } return v;
+}
+export function chillAt(skies: Skies | undefined, tick: number): number {
+  let v = 0; for (const [at, much] of skies ?? []) { const n = Math.floor(tick / SEASON) - Math.floor(at / SEASON); if (n <= 0) continue; const k = 0.9 * much * (Math.exp(-n / 5) - Math.exp(-n / 0.8)); if (k >= 0.02) v += k; } return Math.min(1, v);
+}
 /** Uma pintura que se pode fazer aos bocados. */
 export type Painting<T> = Generator<void, T>;
 export function finish<T>(p: Painting<T>): T { for (;;) { const r = p.next(); if (r.done) return r.value; } }
@@ -21,6 +30,8 @@ export class Coast<T> {
   private job: { key: string; painting: Painting<T> } | null = null;
   /** Se há uma costa nova a caminho. */
   get busy(): boolean { return !!this.job; }
+  /** Começa por esta, que já está pintada. */
+  seed(ready: T): this { this.ready ??= ready; return this; }
   at(key: string, start: () => Painting<T>, film = false): T {
     if (!this.ready) { this.key = key; return this.ready = finish(start()); }
     // Um trabalho começado acaba-se sempre: com o tempo a correr muito, recomeçar era nunca chegar ao fim.
