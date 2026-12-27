@@ -28,6 +28,8 @@ export const WORDS: [string, string][] = [
   ['Espécie com nome', 'Muitas espécies novas acabam com um ou dois bichos. O cronista só fala de uma quando chega a ter doze vivos ao mesmo tempo. É a partir daí que ela aparece nesta lista.'],
   ['Fundador', 'O primeiro bicho de uma espécie. É com ele que se comparam todos os que vêm depois.'],
   ['ADN e gene', 'O ADN é a lista de números com que um bicho nasce. Cada número é um gene. Uns fazem o corpo, como o tamanho ou as patas, e os outros fazem o cérebro. As crias herdam-nos com pequenos erros.'],
+  ['Ter crias', 'Aqui não há machos nem fêmeas. Um adulto com energia de sobra pode ter uma cria, se o cérebro dele quiser. Se estiver encostado a outro adulto com ADN parecido, a cria mistura os genes dos dois. Se não estiver, sai só da mãe, com pequenos erros. É sempre a mãe que paga, com energia sua: quem dá pouco pode ter muitas crias fracas, e quem dá muito tem poucas e mais fortes.'],
+  ['Mãe', 'O bicho que gerou a cria e pagou por ela. A família conta-se sempre pela linha das mães. O outro par também pode deixar genes, mas a crónica não o segue.'],
   ['Cérebro', 'O que decide o que o bicho faz com aquilo que sente. Duas espécies podem ter o corpo igual e portar-se de maneira diferente.'],
   ['Geração', 'Quantas mães há entre um bicho e o primeiro da família.'],
   ['Extinção', 'Quando morre o último. Uma espécie extinta não volta, mas pode ter deixado filhas com outro nome.'],
