@@ -1,5 +1,5 @@
 import { drawShout } from './shout-draw.ts';
-import { hoards } from './feast.ts';
+import { hoards, tough } from './feast.ts';
 import { corky, drawAsh, drawFire } from './fire.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
 import { Shore } from './ebb';
@@ -244,9 +244,9 @@ export class IslandMap {
   /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor, cheiro a folha roída ou veneno. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
       const shape = t.tall === null ? '' : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
-      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : ''].filter(Boolean).join(' ');
+      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : ''].filter(Boolean).join(' ');
     }
     return null;
   }
