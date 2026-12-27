@@ -2419,3 +2419,16 @@ Era o que eu previa. O mar ficou sem ar em 13 a 17 dias, no pior dia em perto de
 ./dev.sh server node src/gaspers.ts 2141 ilhas falta # semente, pasta; o outro braço é «oco», e corre depois
 ./dev.sh server node src/gaspers.ts ilhas # junta uma pasta só com os ficheiros das ilhas e responde à pergunta
 ```
+
+## O que os pais aprenderam a viver ajuda as crias a chegar a adultas?
+
+**Sim, um pouco.** O [critério, a previsão e os números](experiencias/2026-12-27-pais.md) estão à parte. Enquanto cresce perto de quem a gerou, uma cria pode ficar com ligações do cérebro mais parecidas com as dele. Em cinco ilhas (sementes 2161 a 2165, 30 anos) atirou-se uma moeda a cada cria. Umas aproximavam-se do cérebro que ele tem hoje, já mudado pelo que viveu. As outras, do cérebro com que ele nasceu. Chegaram a adultas 27,6% das primeiras e 26,9% das segundas, e a diferença foi para o mesmo lado nas cinco ilhas. São 0,75 pontos, com um erro-padrão de 0,16: 4,62 erros-padrão, e o limite era 2,78.
+
+Eu previa «não sei». O que passa e não estava nos genes é pouco, uns 2% da força das ligações, mas junta-se de geração em geração. Entre 2,1% e 14,8% dos novos adultos que aprendiam assim traziam um hábito que já tinha passado por três.
+
+A pergunta foi trocada antes de se correr qualquer ilha. A primeira comparava com aprender com outro adulto da mesma espécie, e aí a diferença era quase toda de genes. Isto não diz se aprender com alguém é melhor do que não aprender, porque as duas metades aprendiam. E os cérebros vinham todos abertos: num mundo vivo os genes que os abrem começam a zero.
+
+```bash
+./dev.sh server node src/heirs.ts 2161 30 genes > ilhas/2161.json # semente, anos; as duas metades vivem na mesma ilha
+./dev.sh server node src/heirs.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
