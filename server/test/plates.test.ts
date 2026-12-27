@@ -51,3 +51,7 @@ test('sem terra o equador conta o mundo todo, e o calor não fica só numa risca
 test('enquanto não há terra, a crónica não fala de bananeiras nem de costa', () => {
   for (const tipo of ['seca', 'abundância', 'rigor']) for (let k = 0; k < 6; k++) { const n = narrate({ tick: k * SEASON, type: 'clima', data: { tipo, repetido: 0, so_mar: 1 } })!; assert.doesNotMatch(n.title + n.text, /bananeira|fruta|costa/); }
 });
+test('o balanço de um ano sem terra não conta o que lá não aconteceu', () => {
+  const data = { ano: 3, fome: 5, predacao: 1, velhice: 0, nasceram: 9, total: 20, especies: 2, dominante: 'Moraphila caecus', dominantes: 12, arvores: 0, erva: 0, folhas: 0, noite: 50, fundo: 5, tocas: 0, territorios: 0, terra: 0, guardados: 0, seus: 0, alheios: 0, rebentos: 0, mato: 0 };
+  for (let k = 1; k < 4; k++) { const { text } = narrate({ tick: k * YEAR, type: 'ano', data })!; assert.doesNotMatch(text, /bananeiras|erva|toca|mato|enterrou/i); assert.match(text, /Em terra firme não há ninguém/); assert.match(narrate({ tick: k * YEAR, type: 'ano', data: { ...data, arvores: 2, terra: 4 } })!.text, /erva/); }
+});
