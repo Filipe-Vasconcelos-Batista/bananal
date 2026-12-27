@@ -1,4 +1,4 @@
-import { adultRadius } from './giants';
+import { adultRadius } from './giants.ts';
 
 /** Onde todos começam com o mesmo corpo: quanto este já se afastou dele. Os genes vêm pela ordem de sempre: tamanho, velocidade, visão, campo, dieta e água. */
 const SIZE = 0, SPEED = 1, VISION = 2, DIET = 4, AQUA = 5, GIANT = 56;
