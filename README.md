@@ -287,6 +287,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Com o limite das árvores no sítio, elas ficam mais diferentes umas das outras? | Não sei. Diferem 0,208 com o limite no sítio, e 0,207 com o máximo antigo |
 | Uma mudança na comida abre espaço por uns anos? | Sim. Nos cinco anos a seguir contaram-se 5,587 modos de vida, contra 4,463 onde nada mudou. Houve também mais bichos, e ao fim de dez anos já não se notava |
 | Se a mudança se repetir, a variedade fica? | Não sei. Onde a comida mudava de cinco em cinco anos houve 4,524 modos de vida, contra 3,657. Foi assim em quatro das cinco ilhas |
+| E num mundo maior, a mudança que se repete guarda variedade? | Não sei. Em cinco mundos quatro vezes maiores houve 4,969 modos de vida contra 5,340. Eu esperava um sim, e em três foi ao contrário |
 | Com fruta que amadurece há mais maneiras de viver? | Não sei. Contaram-se 3,645 modos de vida onde a fruta se come madura, e 3,713 onde se come verde |
 | As árvores passam a defender a fruta verde? | Não sei. O gene que a torna dura subiu até 0,134 onde serve a quem o paga, e 0,091 onde calha a outra árvore. Não chega para distinguir do acaso |
 | As árvores de pressa ficam ao sol, e as de paciência à sombra? | Não sei. A pressa andou um pouco mais ligada à luz do sítio, 0,055 contra −0,009, e não chega para distinguir do acaso. O que se viu foi a paciência a ganhar nas cinco ilhas |

@@ -27,3 +27,23 @@ Sim, com menos diferença do que nas pequenas. Num mundo com mais sítios os mod
 ## Afinação
 
 Nenhuma.
+
+## Resultado
+
+Escrito em 2026-12-27, depois de correr os dez mundos uma vez. Nos primeiros dez anos os dois braços foram iguais nas cinco sementes.
+
+Modos de vida de facto, em média, nos últimos 20 anos:
+
+| Semente | alterna | fica | diferença |
+| --- | --- | --- | --- |
+| 1971 | 5,105 | 4,862 | 0,243 |
+| 1972 | 4,030 | 4,568 | −0,538 |
+| 1973 | 4,700 | 4,454 | 0,246 |
+| 1974 | 5,381 | 6,661 | −1,280 |
+| 1975 | 5,630 | 6,155 | −0,525 |
+
+Em média, 4,969 contra 5,340. A diferença é −0,371, com um erro-padrão de 0,286. São −1,30 erros-padrão, e o limite era 2,78. **Não sei.**
+
+A minha previsão era sim, e o que se vê aponta para o outro lado, em três dos cinco mundos. A contagem do costume também: 6,298 contra 7,085 (−2,33). Onde a mudança não parava houve menos bichos nos últimos 20 anos, 822 contra 1014 (−2,99). Isto era só para descrever e não responde a nada, mas faz sentido: metade do tempo a fruta comia-se verde, quando vale menos.
+
+Nas ilhas pequenas apontava para o sim e aqui aponta para o não. O mais simples é que não haja efeito que se veja com cinco mundos.

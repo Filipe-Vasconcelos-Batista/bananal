@@ -14,6 +14,18 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'maes', title: 'Mães de um mundo inteiro', lead: 'Uma nasceu depois de tudo ter acabado, a outra no meio de uma seca. Nada nelas dizia o que vinha aí.', where: 'Mundos «genesis», anos 1 a 189, e «mundo» (Lume), anos 22 a 313',
+    body: [
+      'Ao quarto dia da Génesis havia dois bichos vivos, os dois descendentes da Olímpia. Em terra havia centenas de bananeiras com fruta, e eles eram do mar e rapavam algas. No dia seguinte morreu o último.',
+      'O mundo ficou vazio. Quando isso acontece, a regra deixa o mar tentar outra vez, com um antepassado novo. A segunda tentativa pegou, e no fim do primeiro ano havia 54 bichos.',
+      'A Graça nasceu pouco depois. No ano 189 viviam 921, e descendiam todos dela, de mãe para cria.',
+      'Em Lume foi mais devagar. No fim do ano 22 veio uma seca, e num ano morreram de sede 2004 bichos. Em poucas semanas passou-se de 478 vivos para 150. A Iria nasceu nesses dias. Foram precisos 290 anos para as famílias de todos os outros se perderem. No ano 313 os 1339 vivos eram todos dela.',
+      'Isto não quer dizer que estivessem sozinhas. A crónica só segue a linha das mães. Outros bichos do tempo delas podem ter deixado genes por serem pais, sem que a crónica o saiba. As linhas das outras mães é que foram acabando, uma a uma.',
+    ],
+    figures: [{ kind: 'par', title: 'Vivos que descendiam todos da mesma, no dia em que a crónica deu por isso', sides: [['921', 'da Graça, 188 anos depois de ela nascer'], ['1339', 'da Iria, 291 anos depois de ela nascer']] }],
+    unknown: 'Se tinham alguma coisa que as outras não tinham. Num mundo com poucos bichos, mais cedo ou mais tarde sobra uma família só, mesmo que sejam todas iguais.',
+  },
+  {
     key: 'frio', title: 'Atrás do frio', lead: 'Uma espécie dura uma dúzia de anos e o clima muda durante trinta. Ninguém viveu o bastante para fazer a viagem toda.', where: 'Mundo «semana», anos 40 a 242',
     body: [
       'Neste mundo faz calor no meio e frio nas pontas. De trinta em trinta anos o clima dá a volta, e a faixa em que cada um se sente bem muda de sítio debaixo dele.',

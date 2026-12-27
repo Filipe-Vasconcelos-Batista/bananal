@@ -2174,6 +2174,17 @@ Aponta para o sim em quatro das cinco, e não é por haver mais bichos: foram 25
 ./dev.sh server node src/flux.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
 
+## E num mundo maior, a mudança que se repete guarda variedade?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-vaivem-grande.md) estão à parte. É a mesma pergunta, com cinco mundos novos (sementes 1971 a 1975) quatro vezes maiores. Nos últimos 20 anos houve em média 4,969 modos de vida onde a fruta mudava de cinco em cinco anos, contra 5,340 onde mudou uma vez só. A diferença é −0,371, com um erro-padrão de 0,286: são −1,30, e o limite era 2,78.
+
+Eu esperava um sim. Em três dos cinco mundos foi ao contrário, e onde a mudança não parava viveram menos bichos, 822 contra 1014.
+
+```bash
+MUNDO=2 TERRA=ilhas ./dev.sh server node src/flux.ts 1971 35 alterna > ilhas/1971-alterna.json # semente, anos; o outro lado é «fica»
+./dev.sh server node src/flux.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
+
 ## As árvores de pressa ficam ao sol, e as de paciência à sombra?
 
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-crescer.md) estão à parte. As árvores passaram a nascer rasteiras e a crescer com a luz que lhes sobra. Um gene, a pressa, diz de que madeira se fazem: a leve cresce depressa ao sol e dura poucos anos, a densa demora, dura e cresce com menos luz. Em cinco ilhas por braço (sementes 1931 a 1935), 25 anos cada, a correlação entre a pressa e a luz do sítio foi 0,055 quando cada árvore vive com a sua pressa, e −0,009 quando vive com a de outra à sorte. A diferença é 0,063, com um erro-padrão de 0,037: são 1,71, e o limite era 2,78.

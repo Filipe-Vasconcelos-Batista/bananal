@@ -12,14 +12,13 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## As próximas, por ordem
 
-1. **Haver sobras.** Nas ilhas pequenas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
+1. **Haver sobras, e quem lá chegue.** Fui ver para onde vai a fruta em cópias de dois mundos, durante um ano. Na Génesis comem-se 34569 de 39136 frutas, quase todas verdes. Na Novena comem-se 811 de 12355: a floresta está cheia, e o mar está cheio de gente com fome. São dois problemas diferentes. Num falta comida, no outro falta quem saiba sair da água.
 2. **O alarme dos outros,** agora que já há gritos.
 3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
 4. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
 
 ## Que nunca chegaram a ser feitas
 
-- **Um mundo grande que nunca pára de mudar.** Em cinco ilhas pequenas pareceu que a mudança repetida guarda variedade, mas não chegou para o dizer. Merece ilhas novas, e um mundo com espaço para as espécies fugirem.
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.
