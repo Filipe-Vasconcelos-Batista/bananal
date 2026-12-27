@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { lived, type Census } from './census.ts';
+import type { Reading } from './instincts.ts';
 import type { Entry } from './chronicle.ts';
 import { DAY, YEAR } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
@@ -67,7 +68,8 @@ export class Store {
       CREATE TABLE IF NOT EXISTS pedigree(id INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS album(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);
-      CREATE TABLE IF NOT EXISTS ages(since INTEGER PRIMARY KEY, body TEXT);`);
+      CREATE TABLE IF NOT EXISTS ages(since INTEGER PRIMARY KEY, body TEXT);
+      CREATE TABLE IF NOT EXISTS instincts(tick INTEGER PRIMARY KEY, body TEXT);`);
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
     for (const c of LATER) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
     // O Natal vem todos os anos e chegou a encher um terço das notícias importantes: passou a notícia pequena.
@@ -83,6 +85,7 @@ export class Store {
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM atlas WHERE tick > ?').run(tick); this.mapped = this.charted().length > 0;
     this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM instincts WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM album WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM ranges WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
@@ -223,6 +226,11 @@ export class Store {
     const start = Math.max(a, from), stride = stretchOf(b - start, points);
     const rows = this.db.prepare('SELECT tick, body FROM ranges WHERE tick >= ? AND (tick % ? = 0 OR tick = ? OR tick = ?) ORDER BY tick').all(start, stride, a, b) as { tick: number; body: string }[];
     return { since: a, rows: rows.map((r) => ({ tick: r.tick, ranges: JSON.parse(r.body) as Range[] })) };
+  }
+  /** Guarda a prova dos instintos deste ano (ver instincts.ts) e devolve todas, da mais antiga à mais nova. */
+  asked(tick: number, r: Reading): { tick: number; read: Reading }[] {
+    this.db.prepare('INSERT OR REPLACE INTO instincts VALUES(?, ?)').run(tick, JSON.stringify(r));
+    return (this.db.prepare('SELECT tick, body FROM instincts ORDER BY tick').all() as { tick: number; body: string }[]).map((x) => ({ tick: x.tick, read: JSON.parse(x.body) as Reading }));
   }
   /** Uma vez por ano, sempre no primeiro instante da primavera. Ao fim de 1000 anos fica um em cada três, como no rio, e o primeiro nunca se apaga. */
   remember(tick: number, c: Census): void {

@@ -24,6 +24,7 @@ import { bodyOf, glossary } from './glossary.ts';
 import { FIRST } from './engine/origin.ts';
 import { descent } from './descent.ts';
 import { dig, timeline } from './ages.ts';
+import { ask, due, newsOf } from './instincts.ts';
 import { gazette } from './gazette.ts';
 import { asked, welcome } from './newcomers.ts';
 import { Islands, slug } from './islands.ts';
@@ -371,6 +372,7 @@ const timer = setInterval(() => {
     if (world.climate?.equator && world.tick % SEASON === 0) store.roam(world.tick, ranges(world));
     if (world.tick % YEAR === 0 || !store.mapped) { store.chart(world.tick, encodeSheet(world)); store.mapped = true; }
     if (world.tick % YEAR === 0) store.remember(world.tick, census(world));
+    if (due(world.tick)) { const read = ask(world), n = read && newsOf(store.asked(world.tick, read)); if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(world.tick) } }); }
     if (world.tick % STAT_EVERY !== 0) continue;
     const [polpa, casca, raiz] = world.flora && world.trees.length ? meanFlora(world.trees).map((v) => Math.round(v * 100)) as [number, number, number] : [null, null, null];
     store.stat({
