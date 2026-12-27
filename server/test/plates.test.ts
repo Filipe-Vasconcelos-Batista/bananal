@@ -6,6 +6,7 @@ const { DEEP, SEASON, TH, TW, YEAR } = await import('../src/engine/config.ts');
 const { fold, NATURE, pick, platesOf, SHORT, veins } = await import('../src/engine/plates.ts');
 const { faults } = await import('../src/engine/craters.ts');
 const { ranges, rangeOf } = await import('../src/engine/crust.ts');
+const { narrate } = await import('../src/chronicle.ts');
 const { World } = await import('../src/engine/world.ts');
 const SEEDS = Array.from({ length: 40 }, (_, k) => k + 1);
 
@@ -37,6 +38,7 @@ const born = (): InstanceType<typeof World> => { const w = new World(3, true, 2)
 test('nasce só mar, com fundos altos e baixos, e o mar que desce mostra terra', () => {
   const w = born(); assert.equal(w.terrain.land.length, 0); assert.ok(w.terrain.shallow.length > 0.05 * TW * TH); assert.ok(w.terrain.elevation.some((e) => e < DEEP));
   w.trees = []; w.spontaneous = false; w.creatures = []; w.tick = 60 * YEAR; for (let k = 0; k < 40; k++) { for (let s = 0; s < 8; s++) { w['reshape'](w.geo!, s); w.tick++; } w.tick += SEASON - 8; } assert.ok(w.terrain.land.length > 0);
+  const told = w.events.filter((e) => e.type === 'primeira terra'); assert.equal(told.length, 1); assert.equal(w.sunken, false); const n = narrate(told[0]!)!; assert.doesNotMatch(n.title + n.text, /undefined|NaN/);
 });
 test('as placas escolhem-se no princípio, guardam-se, e o mundo continua igual depois de carregado', () => {
   const w = born(); assert.throws(() => w.shatter(), /antes das serras/); for (let i = 0; i < 1500; i++) w.step(); const s = JSON.stringify(w.save()), b = World.load(JSON.parse(s)); assert.equal(b.plates, true); assert.deepEqual(b.craters!.veins, w.craters!.veins); assert.equal(JSON.stringify(b.save()), s);
@@ -45,3 +47,4 @@ test('as placas escolhem-se no princípio, guardam-se, e o mundo continua igual 
 test('ninguém nasce num sítio que não existe por não haver terra', () => {
   for (const sea of [false, true]) { const w = born(); if (sea) { w.spring(true); w.well(); } for (let i = 0; i < 2400; i++) { w.step(); w.events.length = 0; } assert.ok(sea || w.creatures.length); for (const c of w.creatures) assert.ok(Number.isFinite(c.x) && Number.isFinite(c.y) && Number.isFinite(c.energy)); for (const t of w.trees) assert.ok(Number.isFinite(t.x)); }
 });
+test('sem terra o equador conta o mundo todo, e o calor não fica só numa risca', () => { const w = born(); w.tropics(); assert.ok(w.climate!.equator! > 0.9); });
