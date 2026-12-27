@@ -19,6 +19,7 @@ import { shareOf } from './engine/grass.ts';
 import { darkShare } from './engine/night.ts';
 import { LOW, TOP } from './engine/depths.ts';
 import { felt } from './engine/marks.ts';
+import { ROUGH } from './engine/moon.ts';
 import { COOLS } from './engine/volcano.ts';
 import { World, type Creature } from './engine/world.ts';
 import { shares } from './engine/springs.ts';
@@ -71,7 +72,7 @@ export class Lawn {
   look(w: World): this {
     if (!w.grass && !w.brine) return this; const sea = w.brine && w.shoalNow(), algae = w.brine?.algae, cap = w.grass ? w.lawnCaps() : new Float32Array(w.terrain.elevation.length), lawn = w.grass?.lawn ?? cap, film = w.verdure?.film, first = !this.v.length; if (first) { this.v = new Uint8Array(cap.length); this.at = new Uint32Array(cap.length); }
     this.rev++; const step = (old: number, now: number) => !first && Math.abs(now - old) < 0.7 ? old : Math.round(now);
-    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : film?.[i] && !(lawn[i]! > 0.1) ? 128 | step(old >> 3 & 7, film[i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    for (let i = 0; i < cap.length; i++) { const old = this.v[i]!, v = sea?.[i] || algae?.[i] && w.pooled(i) ? 64 | step(old >> 3 & 7, algae![i]! * 7) << 3 : film?.[i] && !(lawn[i]! > 0.1) ? 128 | step(old >> 3 & 7, film[i]! * 7) << 3 : cap[i] ? step(old >> 3 & 7, lawn[i]! * 7) << 3 | step(old & 7, Math.max(0, 1 - lawn[i]! / cap[i]!) * 7) : 0; if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
     return this;
   }
   /** O que mudou depois desta volta, dois números por casa: qual é, e a altura e a falta juntas. */
@@ -255,6 +256,8 @@ export function encodeTremor(w: World): { at: number; force: number; wave: numbe
 const THIN = 0.3;
 /** Onde falta o ar no mar, dois a dois: a mancha e quanto falta, de 1 a 9. Só as manchas que são quase todas de mar. Lido em web/src/seaair.ts. */
 export function encodeSeaAir(w: World): number[] { const a = w.seaAir, out: number[] = []; if (a) a.air.forEach((v, k) => { if (a.sea[k]! >= 0.8 && v < THIN) out.push(k, Math.max(1, Math.round((1 - v / THIN) * 9))); }); return out; }
+/** As poças que a maré deixou à mostra, duas a duas: a casa e quanta água tem, de 1 a 9. Lido em web/src/ebb.ts. */
+export function encodePools(w: World): number[] { const m = w.moon, out: number[] = []; if (m) for (const i of m.cells) if (m.deep[i]! > 0 && !w.covered(i)) out.push(i, Math.min(9, Math.ceil(m.deep[i]! / ROUGH * 9))); return out; }
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;
 /** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Onde se escolhe o par, à frente destes: 5 teve uma cria com o outro, 6 recusou-o. Lido em web/src/glances.ts. */

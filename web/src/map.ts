@@ -6,7 +6,7 @@ import { bald, drawDrop, drawFrond, drawLitter, falls, partOf, PARTS, seasons, S
 import { bides, drawCones, drawShoots, readCones } from './cones.ts';
 import { corky, drawAsh, drawFire } from './fire.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
-import { Shore } from './ebb';
+import { drawPools, Shore } from './ebb';
 import { drawCrest } from './guise';
 import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
@@ -157,8 +157,8 @@ export class IslandMap {
   private shore = new Shore(); private shrubs = new Shrubs();
   /** A faixa entre marés. No filme anda depressa demais para se ver. */
   private tides(g: CanvasRenderingContext2D): void {
-    const { ebb, elevation, tw, th, tile, sea } = this.hello; if (!ebb || this.film || this.old || !live.cur) return;
-    if (this.relief !== elevation) this.heights = bytes(this.relief = elevation); this.shore.draw(g, this.heights, tw, th, tile, state.status?.sea ?? sea ?? SEA, live.cur.tick, soil.rev);
+    const { ebb, moon, elevation, tw, th, tile, sea } = this.hello; if (!ebb || this.film || this.old || !live.cur) return;
+    if (this.relief !== elevation) this.heights = bytes(this.relief = elevation); this.shore.draw(g, this.heights, tw, th, tile, state.status?.sea ?? sea ?? SEA, live.cur.tick, soil.rev, moon);
   }
   /** A erva e as algas de agora: no filme e no mapa antigo não se sabe como estava. */
   private grass(g: CanvasRenderingContext2D, zoom: number, a: { x: number; y: number }, b: { x: number; y: number }): void {
@@ -350,7 +350,7 @@ export class IslandMap {
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
     if (this.old || !this.coast.busy && !this.patch || !this.shown || this.film) this.shown = this.film || this.old ? land : this.fx.land(land, this.season, soil.rev);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60), seen0 = (v: { x: number; y: number; reach: number }) => v.x > a.x - v.reach && v.x < b.x + v.reach && v.y > a.y - v.reach && v.y < b.y + v.reach;
-    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b);
+    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.tides(g); if (live.pools.length && !this.film && !this.old) drawPools(g, live.pools, hello.tw, hello.tile, (x, y) => seen0({ x, y, reach: 20 })); this.grass(g, this.zoom, a, b);
     if (this.realms && live.marks && !this.film && !this.old) this.kingdoms.draw(g, live.marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still);
     const vents = !this.film && !this.old && hello.craters ? live.craters?.all ?? [] : []; for (const v of vents) if (worn(v) > 0.08 && seen0(v)) drawVent(g, v);
     this.water(g, now);

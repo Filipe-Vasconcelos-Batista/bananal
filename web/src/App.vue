@@ -18,6 +18,7 @@ import River from './components/River.vue';
 import SpeciesTree from './components/SpeciesTree.vue';
 import { IslandSound } from './sound';
 import { savePoster } from './poster';
+import { moonWord } from './ebb';
 import { ATTACKS, PEACEFUL } from './attacks';
 import { heatColor, scaleColor } from './draw';
 import { IslandMap } from './map';
@@ -100,7 +101,7 @@ function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp
   <div :class="['app', { watching: documentary }]" @click="unfocus">
     <main>
       <canvas ref="canvas" :class="['map', tool]" role="img" aria-label="Mapa da ilha ao vivo" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel" />
-      <div class="brand"><h1>Bananal</h1><p v-if="old">A terra no dia em que a ilha nasceu</p><p v-else-if="realms && !film">A cor que mais se cheira em cada sítio</p><p v-else-if="state.status && !film">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template></p></div>
+      <div class="brand"><h1>Bananal</h1><p v-if="old">A terra no dia em que a ilha nasceu</p><p v-else-if="realms && !film">A cor que mais se cheira em cada sítio</p><p v-else-if="state.status && !film">{{ state.status.date }}<template v-if="WEATHER[state.status.weather]">, {{ WEATHER[state.status.weather] }}</template><template v-if="state.hello?.moon && moonWord(state.status.tick)">, {{ moonWord(state.status.tick) }}</template></p></div>
       <div v-if="!film" class="tint"><label>Colorir por <select v-model="tint"><template v-for="(t, k) in TINTS" :key="k"><option v-if="(k !== 'care' || state.hello?.care) && (k !== 'breath' || state.hello?.breath) && (k !== 'wings' || state.hello?.wings) && (k !== 'learn' || state.hello?.taste) && (k !== 'attack' || state.hello?.attacks) && (k !== 'night' || state.hello?.nights) && (k !== 'dive' || state.hello?.deep) && (k !== 'neck' || state.hello?.leaves) && (k !== 'dig' || state.hello?.burrows) && (k !== 'mites' || state.hello?.cleaning) && (k !== 'legs' || state.hello?.brine) && (k !== 'hoard' || state.hello?.larder) && (k !== 'gut' || state.hello?.stomach) && (k !== 'warm' && k !== 'fur' || state.hello?.warmth) && (k !== 'mane' || state.hello?.display) && (k !== 'line' || state.hello?.springs?.length) && (k !== 'shell' && k !== 'teeth' || state.hello?.armour)" :value="k">{{ t[0] }}</option></template></select></label>
         <p v-if="tint === 'attack'" class="kinds"><span v-for="a in ATTACKS" :key="a[0]"><i :style="{ background: a[1] }" />{{ a[2] }}</span><span><i :style="{ background: PEACEFUL }" />não caça</span></p>
         <p v-else-if="tint === 'line'" class="kinds"><span v-for="(s, i) in state.hello?.springs" :key="s.name"><i :style="{ background: LINES[i] }" />{{ s.name }}<b>{{ lines[i] ?? 0 }}</b></span><span v-if="lines.at(-1)"><i :style="{ background: OUTSIDE }" />de fora<b>{{ lines.at(-1) }}</b></span></p>
