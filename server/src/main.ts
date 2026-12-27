@@ -23,6 +23,7 @@ import { SWIMMER } from './engine/brine.ts';
 import { bodyOf, glossary } from './glossary.ts';
 import { FIRST } from './engine/origin.ts';
 import { descent } from './descent.ts';
+import { dig, timeline } from './ages.ts';
 import { gazette } from './gazette.ts';
 import { asked, welcome } from './newcomers.ts';
 import { Islands, slug } from './islands.ts';
@@ -145,6 +146,7 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   // Um século que ninguém contou, por a ilha ser mais velha do que este costume, conta-se à chegada.
   const due = Math.floor(world.tick / YEAR / 100) * 100;
   if (due && (store.lastOf('século') ?? -1) < due * YEAR) century(due);
+  if (!store.ages().length && world.tick > 30 * YEAR) dig(store, world.tick);
   drain(); keep();
   console.log(`Ilha "${name}": ${saved ? `retomada no ${dateOf(world.tick)}` : 'criada agora'}, ${world.creatures.length} habitantes.`);
 }
@@ -196,6 +198,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/arvore') return json(descent(store, world, q('anos', 0, 2 ** 30), q('ate', 1200, 3000)));
     if (url.pathname === '/api/invencoes') return json(inventions(store, world));
     if (url.pathname === '/api/passos') return json({ ilha: islands.current, ...progress(store, world) });
+    if (url.pathname === '/api/eras') return json({ ilha: islands.current, eras: timeline(store, world.tick) });
     if (url.pathname === '/api/gazeta') return json({ ilha: islands.current, ...gazette(store, world, q('decada', 0, 2 ** 30)) });
     if (url.pathname === '/api/livro') {
       const now = Math.floor(world.tick / YEAR) + 1, to = Math.max(1, q('ate', now, now)), from = Math.max(1, to - 29, Math.min(to, q('de', Math.max(1, to - 9), now)));
@@ -213,7 +216,7 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/historico') return json(store.stats());
     if (url.pathname === '/api/decadas') return json(store.decades());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' || url.pathname === '/comando' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/eras' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' || url.pathname === '/comando' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));
@@ -341,6 +344,7 @@ function drain(): void {
     if (e.type === 'jangada') e.data.vezes = store.told('jangada', String(e.data.modo), e.tick - 10 * YEAR) + 1;
     store.track(e);
     if (e.type === 'ano' && +e.data.ano! % 100 === 0) century(+e.data.ano!);
+    if (e.type === 'ano' && +e.data.ano! % 10 === 0) for (const n of dig(store, e.tick)) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
     const n = narrate(e);
     if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
   }
