@@ -189,8 +189,10 @@ export class Director {
   look(f: Focus): void { this.focus = f; this.pin = 0; this.site = null; if (f === 'seguir' && this.shot?.id && !this.shot.died) this.shot.hold = 1e9; else this.skip = true; }
   /** Vai ter com um bicho e fica com ele. */
   show(id: number): void { this.focus = 'seguir'; this.pin = id; this.site = null; this.skip = true; }
-  /** Vai a um sítio do mapa e fica lá, até alguém pedir outra coisa. */
-  visit(p: Site): void { this.focus = 'ilha'; this.pin = 0; this.site = p; this.skip = true; }
+  /** Vai a um sítio do mapa e fica lá até alguém pedir outra coisa, ou aquilo acabar. */
+  visit(p: Site): void { this.focus = p.passing ? 'tudo' : 'ilha'; this.pin = 0; this.site = p; this.skip = true; }
+  /** Acabou o que se estava a ver. */
+  done(): void { if (this.shot?.site) this.shot.hold = 0; }
   /** Passa à cena seguinte. */
   next(): void { this.skip = true; }
   caption: Caption | null = null;
@@ -208,7 +210,7 @@ export class Director {
   /** Só quem está na água ou acabou de sair: desde quando lá está, e quando saiu, ou 0. E quem já se viu desembarcar. */
   private shore = new Map<number, { since: number; out: number }>(); private landed: { id: number; at: number }[] = [];
   /** Depois de uma falha na ligação não se sabe o que aconteceu: começa um plano novo. */
-  reset(): void { this.shot = null; this.caption = null; this.line = null; this.last = null; this.maxId = 0; this.newborn = []; this.lastTick = -1; this.shore.clear(); this.landed = []; }
+  reset(): void { if (this.shot?.site && !this.skip) this.site = this.shot.site; this.shot = null; this.caption = null; this.line = null; this.last = null; this.maxId = 0; this.newborn = []; this.lastTick = -1; this.shore.clear(); this.landed = []; }
   /** Chama-se algumas vezes por segundo. Atualiza `shot` e `caption`. */
   step(s: Scene): void {
     this.scene = s; this.watch(s);

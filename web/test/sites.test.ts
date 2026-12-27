@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mood, sitesOf } from '../src/sites.ts';
+import { Happenings, LINGERS, mood, sitesOf, type Going } from '../src/sites.ts';
 
 const vent = (id: number, more: object = {}) => ({ id, label: `V${id}`, x: 10, y: 20, most: 100, reach: 40, pit: 0, on: false, quiet: 28, name: '', dead: -1, dry: true, hot: [], ...more });
 test('de um vulcão diz-se se está acordado, a dormir ou apagado', () => {
@@ -10,4 +10,11 @@ test('de um vulcão diz-se se está acordado, a dormir ou apagado', () => {
 test('primeiro os vulcões, com os acordados à frente e os apagados atrás, e depois as ilhas', () => {
   const l = sitesOf([{ name: 'Canela', x: 1, y: 2 }], null, { all: [vent(1, { dead: 2 }), vent(2), vent(3, { on: true })], skies: [] }); assert.deepEqual(l.map((s) => s.k), ['v3', 'v2', 'v1', 'i0']); assert.equal(l[3]!.note, 'ilha');
   assert.deepEqual(sitesOf(null, null, null), []); assert.equal(sitesOf(null, { x: 0, y: 0, most: 9, reach: 9, on: false, quiet: 4, name: 'Ilha Nova', hot: [] }, null)[0]!.k, 'v');
+});
+test('o que acontece aparece logo, fica enquanto durar, e não se repete', () => {
+  const h = new Happenings(), fire = (x: number): Going => ({ kind: 'fogo', x, y: 0, span: 9, name: 'Fogo', text: '' }); assert.deepEqual(h.list(0), []); assert.equal(h.feed([fire(0)], 0), true); const k = h.list(0)[0]!.k;
+  // Arde muito tempo e muda de sítio devagar: é sempre o mesmo fogo.
+  for (let t = 200; t <= 90_000; t += 200) assert.equal(h.feed([fire(t / 60)], t), false); assert.deepEqual(h.list(90_000).map((s) => [s.k, s.x]), [[k, 1500]]);
+  assert.equal(h.feed([], 90_000 + LINGERS - 1), false); assert.equal(h.feed([], 90_000 + LINGERS), true); assert.deepEqual(h.list(90_000 + LINGERS), []);
+  h.feed([fire(0)], 100_000); h.feed([fire(2000)], 101_000); h.feed([fire(4000)], 102_000); assert.deepEqual(h.list(102_000).map((s) => s.x), [4000, 2000]);
 });

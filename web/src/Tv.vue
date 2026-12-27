@@ -4,14 +4,14 @@ import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import Sticker from './components/Sticker.vue';
 import { mouthOf, onStage } from './craters';
 import { Camera, inside, type Pose } from './camera';
-import { Director, pace, type Caption, type Focus, type Scene, type Shot } from './director';
+import { crowd, Director, pace, type Caption, type Focus, type Scene, type Shot } from './director';
 import { fire } from './fire';
 import { onFault } from './quakes';
 import { bytes } from './land';
 import { IslandMap } from './map';
 import { SEA } from './tide';
 import { gated, Remote } from './remote';
-import { sitesOf } from './sites';
+import { afar, FAR, Happenings, sitesOf, type Going } from './sites';
 import { ANGLES, changed, SCENES } from './tv';
 import { api, bicho, connect, follow, live, state, type Critter, type Look, type SpeciesRow } from './net';
 
@@ -27,17 +27,31 @@ const wet = (x: number, y: number) => { const h = state.hello!; if (relief !== h
 function target(t: Shot, now: number, where: (c: Critter) => { x: number; y: number }): Pose {
   const [vw, vh] = size(), h = state.hello!, c = t.id ? live.cur?.critters.get(t.id) : undefined, p = t.prey ? live.cur?.critters.get(t.prey) : undefined, held = still ? 0 : Math.max(0, now - t.arrive);
   if (c) { const a = where(c), b = p && Math.hypot(p.x - c.x, p.y - c.y) < 170 ? where(p) : a; seen = { x: a.x * 0.6 + b.x * 0.4, y: a.y * 0.6 + b.y * 0.4 }; }
+  if (t.site?.k === FAR) return { x: h.w / 2, y: h.h / 2, zoom: Math.min(vw / h.w, vh / h.h) };
   const slide = t.id ? 0 : Math.min(held, 25_000) / 1000 * t.span * 0.014 * (t.n % 2 ? 1 : -1), zoom = Math.sqrt(vw * vh) / 2.6 / t.span * (1 + 0.08 * Math.min(1, held / Math.min(t.hold, 15_000)));
   return inside({ x: seen.x + slide, y: seen.y + slide * 0.3, zoom }, vw, vh, h.w, h.h);
 }
 const director = new Director(Math.random, (t, s) => { seen = { x: t.x, y: t.y }; if (still) { swap = s.now + 450; return 900; } return camera.go(target(t, s.now, place), s.now, size()[0], t.kind === 'luta' || t.kind === 'encontro' || t.kind === 'par' ? 0.55 : 1); });
 const nameOf = (id: number) => rows.value.get(id)?.name ?? state.status?.species.find((x) => x.id === id)?.name;
 
+/** O que se vê agora e não dura: fogos, vulcões acordados, terramotos e caçadas a muitos. */
+function going(tick: number, burning: { x: number; y: number }[]): Going[] {
+  const out: Going[] = [], pyre = crowd(burning), fault = onFault(live.tremor, tick, state.status ? pace(state.status) : 1);
+  if (pyre) out.push({ kind: 'fogo', x: pyre.x, y: pyre.y, span: 260, name: 'Fogo', text: 'O mato está a arder. O fogo passa de casa em casa com o vento, e para na água, na terra húmida e onde já ardeu.' });
+  for (const v of [...(live.volcano?.on ? [{ ...live.volcano, label: live.volcano.name || 'O vulcão' }] : []), ...(live.craters?.all.filter((x) => x.on) ?? [])]) out.push({ kind: 'vulcão', x: v.x, y: v.y, span: Math.max(200, v.reach * 2.2), name: `Erupção: ${v.label}`, text: 'O vulcão acordou. A lava mata quem estiver no caminho, e faz terra nova.' });
+  if (fault) out.push({ kind: 'terramoto', x: fault.x, y: fault.y, span: 330, name: 'Terramoto', text: fault.wave ? 'Tremeu no fundo do mar, e a água entrou pela terra baixa.' : 'A terra tremeu aqui, na borda entre duas placas.' });
+  const hunt = live.hunts.reduce<(typeof live.hunts)[number] | null>((a, h) => h.n >= 4 && h.n > (a?.n ?? 0) ? h : a, null);
+  if (hunt) out.push({ kind: 'caçada', x: hunt.x, y: hunt.y, span: 190, name: `Caçada: ${hunt.n} contra um`, text: `${hunt.n} bichos morderam a mesma presa. Ninguém os mandou juntar-se.` });
+  return out;
+}
 function step(now: number): void {
   const frame = live.cur, status = state.status, h = state.hello; if (!frame || !status || !h) return;
   if (now - asked > 6000) { asked = now; api<Scene['notables']>('notaveis').then((n) => { notables = n; }, () => { /* tenta outra vez a seguir */ }); }
   const was = director.shot, burning = [...fire.burning].map((i) => ({ x: (i % h.tw + 0.5) * h.tile, y: (Math.floor(i / h.tw) + 0.5) * h.tile }));
   director.step({ now, frame, status: { ...status, speed: pace(status) }, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: h.taste, quake: onFault(live.tremor, frame.tick, pace(status)), volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters), w: h.w, h: h.h, fights: live.fights, glances: live.glances, burning, nameOf });
+  if (happen.feed(going(frame.tick, burning), now)) report();
+  // Quem pediu um fogo fica com ele, e atrás dele, até acabar.
+  const held = was?.site?.passing && was.site, lasts = held && happen.list(now).find((x) => x.k === held.k); if (lasts) seen = { x: lasts.x, y: lasts.y }; else if (held) director.done();
   const t = director.shot!, c = director.caption, o = caption.value;
   if (t !== was) { scene.value = { n: t.n, kind: t.kind, species: t.species, waiting: !!t.waiting, prey: t.prey, preySpecies: frame.critters.get(t.prey)?.species ?? 0 }; if (t.id !== state.followId) follow(t.id); }
   if (c?.key !== o?.key || c?.text !== o?.text || c?.title !== o?.title || c?.sub !== o?.sub) caption.value = c;
@@ -70,22 +84,23 @@ const words = computed(() => scene.value ? SCENES[scene.value.kind] : null);
 const load = async () => { try { rows.value = new Map((await api<{ rows: SpeciesRow[] }>('especies')).rows.map((r) => [r.id, r])); } catch { /* tenta outra vez a seguir */ } };
 
 // ---------- o comando ----------
-const sites = () => sitesOf(state.hello?.isles, live.volcano, live.craters);
+const happen = new Happenings(), sites = () => [...happen.list(performance.now()), ...sitesOf(state.hello?.isles, live.volcano, live.craters)];
 let remote: Remote | null = null, beat = 0; const phone = ref('');
 const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: words.value?.[0] ?? '', nome: c?.title ?? '', sub: c?.sub ?? '', texto: c?.text ?? '', id: state.followId }); remote?.send({ t: 'sitios', v: sites().map(({ k, name, note }) => ({ k, name, note })) }); };
 watch([caption, scene, at], report);
 function link(): void {
   if (!gated()) return; phone.value = `${location.hostname}:${document.querySelector<HTMLElement>('script[data-porta]')!.dataset.porta}/comando`; beat = window.setInterval(report, 5000);
-  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') director.next(); else if (m.t === 'sitio') { const s = sites().find((x) => x.k === m.k); if (s) { director.visit(s); at.value = ANGLES.findIndex((a) => a[0] === 'ilha'); wake(); } }
+  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') director.next(); else if (m.t === 'sitio') visit(m.k);
     else if (m.t === 'mundo') location.href = `http://${location.hostname}:${m.porta}/tv`; else if (m.t === 'mostrar') { director.show(m.id); at.value = ANGLES.length - 1; wake(); } }, (on) => { if (on) report(); });
 }
+function visit(k: string): void { const h = state.hello, s = k === FAR ? h && afar(h.w, h.h) : sites().find((x) => x.k === k); if (s) { director.visit(s); at.value = s.passing ? 0 : ANGLES.findIndex((a) => a[0] === 'ilha'); wake(); } }
 function wake(): void { shown.value = true; clearTimeout(hide); hide = window.setTimeout(() => { shown.value = false; }, 7000); }
 function choose(i: number): void { at.value = (i + ANGLES.length) % ANGLES.length; const f = ANGLES[at.value]![0]; director.look(f as Focus); try { history.replaceState(null, '', `?angulo=${at.value + 1}`); } catch { /* sem isso também funciona */ } wake(); }
 const whole = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => { /* a televisão não deixou */ }); };
 function key(e: KeyboardEvent): void {
   const n = Number(e.key); let used = true;
   if (e.key === 'ArrowRight' || e.key === 'ArrowDown') choose(at.value + 1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') choose(at.value - 1);
-  else if (n >= 1 && n <= ANGLES.length) choose(n - 1); else if (e.key === 'Enter' || e.key === ' ') { director.next(); whole(); wake(); } else used = false;
+  else if (e.key === '0') visit(FAR); else if (n >= 1 && n <= ANGLES.length) choose(n - 1); else if (e.key === 'Enter' || e.key === ' ') { director.next(); whole(); wake(); } else used = false;
   if (used) e.preventDefault();
 }
 async function awake(): Promise<void> { if (document.visibilityState !== 'visible') return; try { lock = await navigator.wakeLock.request('screen'); } catch { /* sem isso também funciona */ } }

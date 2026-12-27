@@ -20,7 +20,7 @@ test('entre o telemóvel e a televisão só passa o que é para ver', () => {
   assert.equal(JSON.parse(relayed(JSON.stringify({ t: 'tv', angulo: 'tudo', texto: 'a'.repeat(3000) }))!).texto.length, 900);
 });
 test('do telemóvel escolhe-se o sítio e o mundo, e só os que há', () => {
-  assert.equal(relayed('{"t":"sitio","k":"v12","x":1}'), '{"t":"sitio","k":"v12"}'); assert.equal(relayed('{"t":"sitio","k":"i0"}'), '{"t":"sitio","k":"i0"}'); for (const k of ['"x1"', '7', '"v<b>"']) assert.equal(relayed(`{"t":"sitio","k":${k}}`), null);
+  assert.equal(relayed('{"t":"sitio","k":"v12","x":1}'), '{"t":"sitio","k":"v12"}'); assert.equal(relayed('{"t":"sitio","k":"i0"}'), '{"t":"sitio","k":"i0"}'); assert.equal(relayed('{"t":"sitio","k":"longe"}'), '{"t":"sitio","k":"longe"}'); assert.equal(relayed('{"t":"sitio","k":"a7"}'), '{"t":"sitio","k":"a7"}'); for (const k of ['"x1"', '"longe2"', '7', '"v<b>"']) assert.equal(relayed(`{"t":"sitio","k":${k}}`), null);
   assert.equal(relayed('{"t":"mundo","porta":8807}', [8806, 8807]), '{"t":"mundo","porta":8807}'); assert.equal(relayed('{"t":"mundo","porta":22}', [8806]), null); assert.equal(relayed('{"t":"mundo","porta":"8806"}', [8806]), null); assert.equal(relayed('{"t":"mundo","porta":8806}'), null);
   const l = JSON.parse(relayed(JSON.stringify({ t: 'sitios', v: [...Array(50).fill({ k: 'v1', name: 'a'.repeat(99), note: 'n', x: 1 }), null] }))!); assert.equal(l.v.length, 32); assert.deepEqual(Object.keys(l.v[0]), ['k', 'name', 'note']); assert.equal(l.v[0].name.length, 40); assert.equal(relayed('{"t":"sitios","v":1}'), null);
 });
