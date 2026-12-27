@@ -23,7 +23,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Das conversas de 27 de dezembro
 
-- **Nascer pronto ou por acabar, com instinto ou por aprender.** São traços separados. O corpo nasce pronto ou pequeno; a cabeça nasce com tudo sabido ou com uma parte aberta; os pais vão-se embora ou ficam. Um bacalhau nasce pronto, com instinto e sozinho; um pinto nasce pronto mas aprende quem é a mãe; um elefante nasce por acabar, aprende e tem a mãe ao pé. Cada um seria um gene, a começar no modo do bacalhau, que é o de hoje. Nascer por acabar sai mais barato à mãe, mas leva tempo.
 - **Aprender com os pais.** Enquanto cresce, a cria vai ficando com ligações parecidas com as que os pais têm nesse dia, já mudadas pela vida. O que passa assim não está nos genes. Compara-se com quem copia um adulto qualquer da mesma espécie.
 - **Marés vivas e marés mortas.** As marés de hoje são todas iguais. Com uma lua, umas semanas a água iria mais longe do que noutras, e a praia ficava com poças que secam devagar. Quem lá ficasse tinha de aguentar, ou de sair a pé. Pergunta: há mais quem viva nas duas coisas ao pé de poças que secam?
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.

@@ -2395,3 +2395,16 @@ Eu previa «não sei». Em 30 anos houve em média 20 terramotos por ilha, que m
 ./dev.sh server node src/diggers.ts 2121 30 treme > ilhas/2121-treme.json # semente, anos; o outro braço é «oco»
 ./dev.sh server node src/diggers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Nascer por acabar espalha-se, se cada um puder?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-criar.md) estão à parte. Nascer feito ou por acabar passou a ser um gene, a zero em todos ao princípio. Quem nasce por acabar custa menos à mãe, mas tem de fazer o resto do corpo com o que come. Em cinco ilhas (sementes 2131 a 2135) o corpo com que cada um nasce foi o do seu gene, e noutras cinco foi o do gene de outro bicho ao acaso. Nos anos 31 a 40 o gene estava em 0,055 onde conta e em 0,185 onde não conta, e ficou mais baixo nas cinco. A diferença é −0,130, com um erro-padrão de 0,059: são −2,20, e o limite era 2,78.
+
+Parece que nascer por acabar não compensa aqui, e foi o que previ, mas uma das ilhas saiu tão diferente das outras que a conta não o garante.
+
+Há outro gene, o de ficar com as crias. Não se mediu se compensa.
+
+```bash
+./dev.sh server node src/broods.ts 2131 40 seu > ilhas/2131-seu-terra.json # semente, anos; o outro braço é «alheio»
+./dev.sh server node src/broods.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
