@@ -30,9 +30,11 @@ export function allowed(raw: string): string | null {
 }
 const ANGLES = new Set(['tudo', 'lutas', 'encontros', 'evolução', 'ilha', 'seguir']), short = (v: unknown, n: number) => typeof v === 'string' ? v.slice(0, n) : '';
 /** O que passa entre um telemóvel e uma televisão que mostram o mesmo mundo. Fica-se pelo porteiro: o mundo nem sabe. */
-export function relayed(raw: string): string | null {
+export function relayed(raw: string, ports: readonly number[] = []): string | null {
   try {
-    const m = JSON.parse(raw); if (m?.t === 'cena') return '{"t":"cena"}'; if (m?.t === 'angulo') return ANGLES.has(m.v) ? JSON.stringify({ t: 'angulo', v: m.v }) : null; if (m?.t === 'mostrar') return Number.isInteger(m.id) ? JSON.stringify({ t: 'mostrar', id: m.id }) : null;
+    const m = JSON.parse(raw); if (m?.t === 'cena') return '{"t":"cena"}'; if (m?.t === 'sitio') return typeof m.k === 'string' && /^[vi]\d{0,6}$/.test(m.k) ? JSON.stringify({ t: 'sitio', k: m.k }) : null;
+    if (m?.t === 'mundo') return ports.includes(m.porta) ? JSON.stringify({ t: 'mundo', porta: m.porta }) : null;
+    if (m?.t === 'sitios') return Array.isArray(m.v) ? JSON.stringify({ t: 'sitios', v: m.v.slice(0, 32).map((s: Record<string, unknown> | null) => ({ k: short(s?.k, 8), name: short(s?.name, 40), note: short(s?.note, 40) })) }) : null; if (m?.t === 'angulo') return ANGLES.has(m.v) ? JSON.stringify({ t: 'angulo', v: m.v }) : null; if (m?.t === 'mostrar') return Number.isInteger(m.id) ? JSON.stringify({ t: 'mostrar', id: m.id }) : null;
     return m?.t === 'tv' && ANGLES.has(m.angulo) ? JSON.stringify({ t: 'tv', angulo: m.angulo, cena: short(m.cena, 40), nome: short(m.nome, 90), sub: short(m.sub, 90), texto: short(m.texto, 900), id: Number.isInteger(m.id) ? m.id : 0 }) : null;
   } catch { return null; }
 }
@@ -85,6 +87,8 @@ export function openGate(places: Place[], first: number, names: string[], web: s
   })];
   places.forEach((p, k) => {
     const server = start(first + 1 + k, async (_req, res, url) => {
+      // Os mundos que há, para o telemóvel escolher o que a televisão mostra.
+      if (url.pathname === '/mundos') { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(places.map((q, i) => ({ nome: q.nome, porta: first + 1 + i })))); return; }
       if (url.pathname === '/casa.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); res.end(BACK); return; }
       const r = await fetchFrom(p.url + url.pathname + url.search, 20_000); let { body } = r;
       if (r.type.startsWith('text/html')) body = Buffer.from(body.toString().replace('</head>', () => `${guest(first)}</head>`));
@@ -96,7 +100,7 @@ export function openGate(places: Place[], first: number, names: string[], web: s
       if (req.url === '/comando') {
         if (room.clients.size >= CROWD) { socket.destroy(); return; }
         room.handleUpgrade(req, socket, head, (one) => {
-          one.on('error', () => one.terminate()); one.on('message', (raw) => { const m = relayed(raw.toString()); if (m) for (const o of room.clients) if (o !== one && o.readyState === 1 && o.bufferedAmount < 50_000) o.send(m); });
+          one.on('error', () => one.terminate()); one.on('message', (raw) => { const m = relayed(raw.toString(), places.map((_, i) => first + 1 + i)); if (m) for (const o of room.clients) if (o !== one && o.readyState === 1 && o.bufferedAmount < 50_000) o.send(m); });
           let alive = true; const beat = setInterval(() => { if (!alive) { one.terminate(); return; } alive = false; one.ping(); }, 30_000); one.on('pong', () => { alive = true; }); one.on('close', () => clearInterval(beat));
         }); return;
       }

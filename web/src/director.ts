@@ -2,6 +2,7 @@
  * O realizador do documentário: escolhe o que filmar e escreve as legendas. Não desenha, não pede nada à rede
  * e não sabe que horas são: recebe tudo em `step`. As legendas só dizem o que os dados dizem.
  */
+import type { Site } from './sites.ts';
 import { mainOf } from './attacks.ts';
 import { MANED } from './display.ts';
 import type { Fight } from './fights.ts';
@@ -27,7 +28,7 @@ export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 
 export interface Shot {
   n: number; kind: Kind; key: string; /** bicho a filmar, ou 0 */ id: number; prey: number; species: number; entry: Entry | null; why: string;
   x: number; y: number; /** raio da ilha a mostrar, em unidades do mapa */ span: number; /** não havia nada do que se pediu, e mostra-se outra coisa entretanto */ waiting?: boolean;
-  arrive: number; hold: number; died: number;
+  arrive: number; hold: number; died: number; /** foi alguém que pediu para ver este sítio */ site?: Site;
 }
 export interface Caption { key: string; title: string; sub: string; text: string }
 type Pick = Pick0 & { score: number }; type Pick0 = { kind: Kind; key: string } & Partial<Shot>;
@@ -183,11 +184,13 @@ const REST = 7, MEMORY = 12;
 const pace1 = (s: Scene) => s.status.speed > 0 && s.status.speed <= 4;
 export class Director {
   shot: Shot | null = null;
-  focus: Focus = 'tudo'; private skip = false; private pin = 0;
+  focus: Focus = 'tudo'; private skip = false; private pin = 0; private site: Site | null = null;
   /** Muda o que se quer ver. Quem pede para seguir fica com o bicho que já está à frente, se houver um. */
-  look(f: Focus): void { this.focus = f; this.pin = 0; if (f === 'seguir' && this.shot?.id && !this.shot.died) this.shot.hold = 1e9; else this.skip = true; }
+  look(f: Focus): void { this.focus = f; this.pin = 0; this.site = null; if (f === 'seguir' && this.shot?.id && !this.shot.died) this.shot.hold = 1e9; else this.skip = true; }
   /** Vai ter com um bicho e fica com ele. */
-  show(id: number): void { this.focus = 'seguir'; this.pin = id; this.skip = true; }
+  show(id: number): void { this.focus = 'seguir'; this.pin = id; this.site = null; this.skip = true; }
+  /** Vai a um sítio do mapa e fica lá, até alguém pedir outra coisa. */
+  visit(p: Site): void { this.focus = 'ilha'; this.pin = 0; this.site = p; this.skip = true; }
   /** Passa à cena seguinte. */
   next(): void { this.skip = true; }
   caption: Caption | null = null;
@@ -248,7 +251,7 @@ export class Director {
     // Uma luta acaba depressa. Fica-se um pouco a ver o que sobrou dela.
     if (t.kind === 'luta') { if (s.fights?.some((f) => f.by === t.id && f.to === t.prey || f.by === t.prey && f.to === t.id)) this.hot = s.now; else if (since > 0 && s.now - Math.max(this.hot, t.arrive) > 4500) return true; }
     if (t.waiting && since > 4000 && (this.focus === 'lutas' ? s.fights?.length : this.focus === 'encontros' && s.glances?.length)) return true;
-    return since > t.hold || (this.focus === 'tudo' || this.focus === 'ilha') && since > 9000 && this.news.some((n) => n.e.weight === 3 && t.kind !== 'crónica');
+    return since > t.hold || !t.site && (this.focus === 'tudo' || this.focus === 'ilha') && since > 9000 && this.news.some((n) => n.e.weight === 3 && t.kind !== 'crónica');
   }
 
   // ---------- escolher ----------
@@ -282,6 +285,7 @@ export class Director {
 
     // Alguém pediu este, e mais nenhum serve. Se entretanto morreu, escolhe-se outro.
     const pinned = this.pin ? f.critters.get(this.pin) : undefined; this.pin = 0; if (pinned) { body('bicho', pinned); return out; }
+    const site = this.site; this.site = null; if (site) { add({ kind: site.fire ? 'vulcão' : 'paisagem', key: `sítio-${site.k}`, x: site.x, y: site.y, span: site.span, hold: 1e9, site }); return out; }
     // Longe do centro só se vê mar, por isso a câmara passeia pelo meio.
     const W = s.w ?? 2400, H = s.h ?? 1500, big = W > 2400;
     if (!this.shots && this.focus === 'tudo') return [{ kind: 'paisagem', key: 'ilha', x: W / 2, y: H / 2, span: H / 2, hold: 10_000, score: 1 }];
@@ -358,6 +362,7 @@ export class Director {
     if (!shown) { this.caption = null; return; }
     if (t.entry) { this.caption = { key: `e${t.entry.id}`, title: t.entry.title, sub: t.entry.date, text: t.entry.text }; return; }
     if (t.id) { this.about(s); return; }
+    if (t.site?.text) { this.caption = { key: `${t.n}`, title: t.site.name, sub: this.date(s.status), text: t.site.text }; return; }
 
     const say = <C>(l: Topic<C>[], c: () => C) => {
       if (this.stale(s)) { const x = this.topic(l, c); if (x) this.say(x, c, s.now); }
@@ -376,6 +381,7 @@ export class Director {
     else if (t.kind === 'incêndio') { say([{ key: 'arde', say: ['O mato está a arder. O fogo passa de casa em casa com o vento.', 'O fogo para na água, na terra húmida e onde já ardeu.'].map((x) => () => x) }], cur); show('Fogo', this.date(st)); }
     else if (t.kind === 'terramoto') { say([{ key: 'treme', say: [...(s.quake?.wave ? ['Tremeu no fundo do mar, e a água entrou pela terra baixa.'] : []), 'A terra tremeu aqui, na borda entre duas placas.', 'As placas andam sempre. Nas bordas a rocha prende-se, e um dia cede.'].map((x) => () => x) }], cur); show('Terramoto', this.date(st)); }
     else if (t.kind === 'vulcão') { say(FIRE, cur); show(s.volcano?.name || 'O vulcão', this.date(st)); }
+    else if (t.site) { say(LAND, cur); show(t.site.name, this.date(st)); }
     else { say(LAND, cur); show(st.speed > 16 ? `Ano ${Math.floor(st.tick / YEAR) + 1}` : st.date.split(',')[0]!, st.speed > 16 ? '' : this.date(st)); }
   }
   /** Com o tempo a correr, o dia muda depressa demais para se ler. */

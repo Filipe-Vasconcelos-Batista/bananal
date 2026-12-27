@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { mood, sitesOf } from '../src/sites.ts';
+
+const vent = (id: number, more: object = {}) => ({ id, label: `V${id}`, x: 10, y: 20, most: 100, reach: 40, pit: 0, on: false, quiet: 28, name: '', dead: -1, dry: true, hot: [], ...more });
+test('de um vulcão diz-se se está acordado, a dormir ou apagado', () => {
+  assert.equal(mood({ on: true, quiet: -1 })[0], 'acordado'); assert.equal(mood({ on: false, quiet: 28 })[0], 'a dormir há 7 anos'); assert.equal(mood({ on: false, quiet: 4 })[0], 'a dormir há um ano'); assert.equal(mood({ on: false, quiet: 1 })[0], 'a dormir há menos de um ano');
+  assert.equal(mood({ on: false, quiet: 9, dead: 3 })[0], 'apagado'); assert.match(mood({ on: false, quiet: 9, dry: false })[1], /debaixo de água/);
+});
+test('primeiro os vulcões, com os acordados à frente e os apagados atrás, e depois as ilhas', () => {
+  const l = sitesOf([{ name: 'Canela', x: 1, y: 2 }], null, { all: [vent(1, { dead: 2 }), vent(2), vent(3, { on: true })], skies: [] }); assert.deepEqual(l.map((s) => s.k), ['v3', 'v2', 'v1', 'i0']); assert.equal(l[3]!.note, 'ilha');
+  assert.deepEqual(sitesOf(null, null, null), []); assert.equal(sitesOf(null, { x: 0, y: 0, most: 9, reach: 9, on: false, quiet: 4, name: 'Ilha Nova', hot: [] }, null)[0]!.k, 'v');
+});

@@ -11,6 +11,7 @@ import { bytes } from './land';
 import { IslandMap } from './map';
 import { SEA } from './tide';
 import { gated, Remote } from './remote';
+import { sitesOf } from './sites';
 import { ANGLES, changed, SCENES } from './tv';
 import { api, bicho, connect, follow, live, state, type Critter, type Look, type SpeciesRow } from './net';
 
@@ -69,12 +70,14 @@ const words = computed(() => scene.value ? SCENES[scene.value.kind] : null);
 const load = async () => { try { rows.value = new Map((await api<{ rows: SpeciesRow[] }>('especies')).rows.map((r) => [r.id, r])); } catch { /* tenta outra vez a seguir */ } };
 
 // ---------- o comando ----------
+const sites = () => sitesOf(state.hello?.isles, live.volcano, live.craters);
 let remote: Remote | null = null, beat = 0; const phone = ref('');
-const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: words.value?.[0] ?? '', nome: c?.title ?? '', sub: c?.sub ?? '', texto: c?.text ?? '', id: state.followId }); };
+const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: words.value?.[0] ?? '', nome: c?.title ?? '', sub: c?.sub ?? '', texto: c?.text ?? '', id: state.followId }); remote?.send({ t: 'sitios', v: sites().map(({ k, name, note }) => ({ k, name, note })) }); };
 watch([caption, scene, at], report);
 function link(): void {
   if (!gated()) return; phone.value = `${location.hostname}:${document.querySelector<HTMLElement>('script[data-porta]')!.dataset.porta}/comando`; beat = window.setInterval(report, 5000);
-  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') director.next(); else if (m.t === 'mostrar') { director.show(m.id); at.value = ANGLES.length - 1; wake(); } }, (on) => { if (on) report(); });
+  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') director.next(); else if (m.t === 'sitio') { const s = sites().find((x) => x.k === m.k); if (s) { director.visit(s); at.value = ANGLES.findIndex((a) => a[0] === 'ilha'); wake(); } }
+    else if (m.t === 'mundo') location.href = `http://${location.hostname}:${m.porta}/tv`; else if (m.t === 'mostrar') { director.show(m.id); at.value = ANGLES.length - 1; wake(); } }, (on) => { if (on) report(); });
 }
 function wake(): void { shown.value = true; clearTimeout(hide); hide = window.setTimeout(() => { shown.value = false; }, 7000); }
 function choose(i: number): void { at.value = (i + ANGLES.length) % ANGLES.length; const f = ANGLES[at.value]![0]; director.look(f as Focus); try { history.replaceState(null, '', `?angulo=${at.value + 1}`); } catch { /* sem isso também funciona */ } wake(); }
