@@ -1,3 +1,4 @@
+import { CARE_AGE } from './care.ts';
 import { G } from './genome.ts';
 import { NEARBY } from './raising.ts';
 import { HOPING } from './tuning.ts';
@@ -16,6 +17,11 @@ import type { Creature, World } from './world.ts';
  * O preço são duas coisas. Uma está escrita: reconhecer as crias e ligar-lhes é trabalho do cérebro, e o cérebro gasta sempre, servindo ou não. Na maior parte dos animais com espinha, o cérebro
  * todo leva entre 2 e 8 centésimos do que o corpo gasta parado. Isto é um pedaço dele: conta-se um centésimo, com o gene no máximo, haja crias ou não. A outra ninguém a escreveu: quem aprende a
  * querer estar com a cria pode aprender menos bem a procurar comida.
+ *
+ * Reabrir. O gene `gostar` serviria a pouca gente, porque as ligações costumam fechar-se por volta da idade em que se têm crias. Na natureza, a gravidez e o nascimento voltam a mexer no cérebro das mães.
+ * O gene `reabrir`, também a zero em todos, diz quanto as ligações voltam a abrir quando nasce uma cria sua. Vão fechando a direito durante o tempo de uma infância, e outra cria volta ao princípio, sem somar.
+ * Só abre o que nasceu aberto, e nunca mais do que estava ao nascer. O que se sabia fica, mas pode desaprender-se. O preço é o que já havia: ligações abertas gastam energia (ver tuning.ts).
+ * Abre só a quem gerou a cria e a pagou. Em algumas espécies também muda o cérebro dos pais que cuidam, mas aqui o outro par só deixa genes: não fica ligado à cria, não a alimenta nem a sente.
  */
 /** Parte do gasto parado que custa ter o gene no máximo. */
 export const DOTES = 0.01;
@@ -45,6 +51,8 @@ export class Fondness {
     let best = 0; const look = (l: readonly Creature[]): void => { for (const k of l) if (k !== c && k.health > 0) best = Math.max(best, 1 - Math.hypot(k.x - c.x, k.y - c.y) / NEARBY); };
     if (this.astray) { for (const [p, l] of this.broods) if (p !== c.id) look(l); } else look(this.broods.get(c.id) ?? []); return best;
   }
+  /** Quanto as ligações deste corpo estão outra vez abertas por ter tido uma cria, de 0 a 1. Conta-se em tempo, e não pela cria: se ela morrer, fecham-se na mesma devagar. */
+  again(w: World, c: Creature): number { return c.bore === undefined ? 0 : c.genome[G.reopen]! * Math.max(0, 1 - (w.tick - c.bore) * c.tempo / CARE_AGE); }
   /** O sinal bom deste pensamento. */
   sweet(w: World, c: Creature): number { const g = c.genome[G.fond]!; return g ? SWEET * g * this.near(w, c) : 0; }
 }

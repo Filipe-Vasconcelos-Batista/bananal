@@ -43,7 +43,7 @@ import { blank, bruise, FIERCE, linger, LOOK, NEAR, SWAYED, verdict, type Memory
 import { dawn, driftAt, heatAt, thinner, latitude, stretch, zoneOf } from './eras.ts';
 import { copyTrail, follower, herds, peaks, shifts, type Trail } from './trail.ts';
 import { drought, rainAt } from './rain.ts';
-import { ajar, changed, close, countSenses, inDays, newTuned, OPEN_CLAN, OPEN_DAYS, openCost, OPENED, opened, openMinded, OPENS, packTuned, refit, SENSES, shutAge, tune, unpackTuned, type SavedTuned, type Tuned, type Tuning } from './tuning.ts';
+import { ajar, changed, close, countSenses, inDays, newTuned, OPEN_CLAN, OPEN_DAYS, openCost, OPENED, opened, openMinded, OPENS, packTuned, refit, reopen, SENSES, shutAge, tune, unpackTuned, type SavedTuned, type Tuned, type Tuning } from './tuning.ts';
 import { apply, DULL, learnFrom, learned, LESSON_COST, newLore, packLore, unpackLore, type Lore, type SavedLore } from './lessons.ts';
 import { airAt, airborne, blow, FLIGHT, GUST, musk, reek, SETS, sniffed, stillAir, TAKES, windAt, type Air, type Wind } from './breeze.ts';
 import { alive, cones as noCones, COOLS as ASHEN, copyCones, FLUSH, held, shut, type Cone, type Cones } from './cones.ts';
@@ -129,6 +129,8 @@ export interface Creature {
   gave: number; got: number;
   /** Tudo o que recebeu na vida, da mãe e da boca. Só onde o corpo se faz do que se come. */
   grown?: number;
+  /** Quando teve a última cria, só em quem as ligações do cérebro voltam a abrir por isso (ver fondness.ts). */
+  bore?: number;
   /** A carne que já fez, só em quem nasceu por acabar e ainda não acabou (ver raising.ts). */
   made?: number;
   /** Em que degrau do crescimento está, e o tamanho que tem agora, na medida do gene: o de adulto, onde não se cresce. */
@@ -1951,7 +1953,7 @@ export class World {
   attune(stuck?: (id: number) => boolean): void { this.tuning = { told: false, days: 0, ...(stuck && { stuck }) }; }
   /** A partir daqui as ligações abertas de uma cria aproximam-se das de quem a gerou. Traz as ligações por fechar e as crias por acabar, se ainda não as houver, e não gasta a sorte da ilha. */
   apprentice(instead?: Parents['instead']): void { if (!this.raising) this.foster(); if (!this.tuning) this.attune(); this.upbringing = { told: false, ...(instead && { instead }) }; }
-  /** A partir daqui cada um herda quanto lhe sabe bem ter perto uma cria sua. Começa a zero em todos. Traz as ligações por fechar e as crias por acabar, se ainda não as houver, e não gasta a sorte da ilha. */
+  /** A partir daqui cada um herda quanto lhe sabe bem ter perto uma cria sua, e quanto o cérebro lhe volta a abrir quando tem uma. Começam os dois a zero em todos. Traz as ligações por fechar e as crias por acabar, se ainda não as houver, e não gasta a sorte da ilha. */
   cherish(astray = false): void { if (!this.raising) this.foster(); if (!this.tuning) this.attune(); this.fondness = new Fondness(astray); }
   /** Uma vez por dia. É notícia uma só vez, quando mais de metade de uma espécie gosta de ter as crias perto, e só se durar. */
   private lookForFond(f: Fondness): void {
@@ -1967,15 +1969,17 @@ export class World {
       const s = this.species.get(c.species); this.emit('hábito', { id: c.id, especie: c.species, nome: s?.name ?? '', sentido: SENSES[h.sense]!, mudou: Math.round(100 * h.by) }); return;
     }
   }
+  /** Quanto estão agora abertas as ligações que nasceram por fechar, de 1 a 0: pela idade ou, se for mais, por ter tido uma cria há pouco. */
+  private unshut(c: Creature): number { const young = ajar(this.tick - c.born, shutAge(c.genome, c.life)); return this.fondness ? Math.max(young, this.fondness.again(this, c)) : young; }
   /** O que as ligações por fechar custam agora a este bicho. */
   private openness(c: Creature): number {
-    if (!openMinded(c.genome)) return 0; const left = ajar(this.tick - c.born, shutAge(c.genome, c.life));
+    if (!openMinded(c.genome)) return 0; const left = this.unshut(c);
     return left && left * openCost(c.genome, this.kinds ??= countSenses(this.extra), c.neurons);
   }
   /** Afina as ligações que ainda não fecharam. O que daqui sai só conta no pensamento seguinte. `hidden` é o que os neurónios responderam agora. */
   private hone(c: Creature, by: Tuning): void {
-    if (c.tuned?.shut || !openMinded(c.genome) || by.stuck?.(c.id)) return; const open = ajar(this.tick - c.born, shutAge(c.genome, c.life));
-    if (!open) { if (c.tuned) close(c.tuned); return; }
+    if (c.tuned?.shut && !this.fondness || !openMinded(c.genome) || by.stuck?.(c.id)) return; const open = this.unshut(c);
+    if (!open) { if (c.tuned && !c.tuned.shut) close(c.tuned); return; } if (c.tuned?.shut) reopen(c.tuned, c.genome, c.health);
     if (!c.tuned) { c.tuned = newTuned(c.genome, this.extra, c.health); c.mind = c.tuned.mind; } tune(c.tuned, c.genome, this.inp, this.hidden, c.health, open, this.fondness ? this.fondness.sweet(this, c) : 0);
   }
   /** Uma vez por dia. É notícia uma só vez, quando mais de metade de uma espécie nasce com ligações por fechar, e só se durar. */
@@ -2789,7 +2793,7 @@ export class World {
       }
     }
   }
-  /** Uma cria de `mother`. O cuidado, o fôlego, o aprender, as asas, a carapaça, os dentes, o cantil, os sentidos a mais, os ataques, a escolha de par, os olhos de noite, o pescoço, o mergulho, o escavar, o guardar, a barriga, o pelo, a juba, o paladar, a forma do corpo, o fígado, o ritmo, o durar, o gostar e os neurónios a mais ou a menos sorteiam-se com dados próprios, tirados do número da cria. */
+  /** Uma cria de `mother`. O cuidado, o fôlego, o aprender, as asas, a carapaça, os dentes, o cantil, os sentidos a mais, os ataques, a escolha de par, os olhos de noite, o pescoço, o mergulho, o escavar, o guardar, a barriga, o pelo, a juba, o paladar, a forma do corpo, o fígado, o ritmo, o durar, o gostar, o reabrir e os neurónios a mais ou a menos sorteiam-se com dados próprios, tirados do número da cria. */
   private child(mother: Genome, mate: Genome | null): Genome {
     const bud = mate ? crossover(mother, mate, this.rng) : mother, least = this.slips ? Math.max(SLIP, bud[G.mutation]!) : undefined;
     const g = mutate(bud, this.rng, this.fixedSteps[0] ?? least, this.fixedSteps[1] ?? least);
@@ -2824,7 +2828,7 @@ export class World {
     if (this.dams) inherit(G.dam, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x1d8e4e27, 31) + this.nextId));
     if (this.seaAir) inherit(G.blood, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x3f6a2c95, 31) + this.nextId));
     if (this.lasting) inherit(G.last, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x7c15e2d9, 31) + this.nextId));
-    if (this.fondness) inherit(G.fond, g, mother, mate, new Rng(Math.imul(this.seed ^ 0x2e94d3a7, 31) + this.nextId));
+    if (this.fondness) { const rng = new Rng(Math.imul(this.seed ^ 0x2e94d3a7, 31) + this.nextId); inherit(G.fond, g, mother, mate, rng); inherit(G.reopen, g, mother, mate, rng); }
     return this.mindsMutate ? rewire(g, new Rng(Math.imul(this.seed ^ 0x6a09e667, 31) + this.nextId), () => this.nextPiece++, !this.express) : g;
   }
   /** Quem gerou `c` dá-lhe de comer, se estiver perto, tiver o gene e menos fome do que a cria. */
@@ -3331,7 +3335,7 @@ export class World {
       // Quem nasce com menos corpo custa menos a quem o faz, na mesma medida.
       const cost = give * part; c.energy -= cost; if (this.quality) c.stuff -= cost;
       c.cooldown = Math.round(BIRTH_COOLDOWN / c.tempo);
-      c.kids++;
+      c.kids++; if (this.fondness && g[G.reopen]! > 0) c.bore = this.tick;
       this.year.births++;
       const kid = this.spawn(genome, c.x + this.rng.range(-8, 8), c.y + this.rng.range(-8, 8), c, cost * 0.9, undefined, part), h = c.den ? this.burrows!.holes.find((x) => x.id === c.den) : null;
       // Quem nasce numa toca começa lá dentro, se ainda houver lugar.
@@ -3682,10 +3686,10 @@ export class World {
       /** Onde a fruta tem sabores: o paladar, o nome dele, e quantas das árvores vivas lhe dão mais do que o normal. */ flavour: this.flavours ? { palate: c.genome[G.palate]!, name: flavourName(c.genome[G.palate]!), good: this.trees.filter((t) => match(gap(t.genes![F.flavour]!, c.genome[G.palate]!)) >= scaleOf(this.flavours!.owed)).length, trees: this.trees.length } : null,
       /** Onde a fruta pode ser venenosa: o fígado, o que ele custa e quanto do mal tira, o veneno que tem no corpo, a saúde que lhe tira num dia se ficasse na mesma, a parte que veio de outros corpos, e o que pensa de cada cor de fruta. */ poison: this.poison ? this.sickly(c, this.poison) : null,
       /** Onde o ritmo se herda: a que ritmo vive, o que gasta parado por dia em partes do que lhe cabe, quanto falta até poder ter uma cria, em dias, e quantos anos pode viver. */ pace: this.paced ? { tempo: c.tempo, spends: c.upkeep * DAY / c.emax, waits: BIRTH_COOLDOWN / c.tempo / DAY, lives: c.life / YEAR } : null,
-      /** Onde as ligações podem ficar por fechar: que sentidos este corpo deixou abertos, quanto ainda o estão, de 1 a 0, quanto já mudaram, em parte da força com que nasceram, e a idade em que fecham, em dias. */ tuning: this.tuning ? { open: opened(c.genome), left: ajar(this.tick - c.born, shutAge(c.genome, c.life)), changed: changed(c.tuned, c.genome), shuts: inDays(shutAge(c.genome, c.life)), /** o que veio de quem o gerou: ao todo, e só o que alguém aprendeu a viver */ ...(this.upbringing && { handed: handed(c.tuned, c.genome) }) } : null,
+      /** Onde as ligações podem ficar por fechar: que sentidos este corpo deixou abertos, quanto ainda o estão, de 1 a 0, quanto já mudaram, em parte da força com que nasceram, e a idade em que fecham, em dias. */ tuning: this.tuning ? { open: opened(c.genome), left: ajar(this.tick - c.born, shutAge(c.genome, c.life)), changed: changed(c.tuned, c.genome), shuts: inDays(shutAge(c.genome, c.life)), ...(this.fondness && { again: this.fondness.again(this, c) }), /** o que veio de quem o gerou: ao todo, e só o que alguém aprendeu a viver */ ...(this.upbringing && { handed: handed(c.tuned, c.genome) }) } : null,
       /** Onde se pode nascer por acabar: a parte da carne que o gene manda ter ao nascer, a que tem agora, o comprimento, o gene de ficar, quantas crias tem que ainda o são, a que distância está quem o gerou, se ainda for cria e ele viver, e se sente que lhe mordem uma. */ raising: this.raising ? { born: this.raising.born(c.genome[G.undone]!), made: c.made === undefined ? 1 : c.made / whole(c.genome[G.size]!), length: c.stage / GROWN, stay: c.genome[G.stay]!, kids: this.creatures.filter((k) => k.parent === c.id && this.suckles(k)).length, away: this.suckles(c) && this.byId.has(c.parent) ? Math.hypot(this.byId.get(c.parent)!.x - c.x, this.byId.get(c.parent)!.y - c.y) : null, alarm: this.raising.threat[0] > 0 } : null,
       /** Onde quanto se vive se herda: o gene, os anos que pode viver, os que podia sem ele, e o que gasta a mais por isso. */ lasting: this.lasting ? { gene: this.lasting.of(this, c), lives: c.life / YEAR, usual: c.life / lastsOf(this.lasting.of(this, c)) / YEAR, costs: keepOf(this.lasting.of(this, c)) - 1 } : null,
-      /** Onde se pode gostar das crias: o gene, quantas tem a crescer, quão perto está a que conta, e se o cérebro dele ainda muda. */ fondness: this.fondness ? { gene: c.genome[G.fond]!, kids: this.creatures.filter((k) => k.parent === c.id && this.suckles(k)).length, near: this.fondness.near(this, c), open: openMinded(c.genome) && ajar(this.tick - c.born, shutAge(c.genome, c.life)) > 0 } : null,
+      /** Onde se pode gostar das crias: os dois genes, quantas tem a crescer, quão perto está a que conta, se o cérebro dele nasceu com alguma coisa aberta, e se agora muda. */ fondness: this.fondness ? { gene: c.genome[G.fond]!, reopens: c.genome[G.reopen]!, able: openMinded(c.genome), kids: this.creatures.filter((k) => k.parent === c.id && this.suckles(k)).length, near: this.fondness.near(this, c), open: openMinded(c.genome) && this.unshut(c) > 0 } : null,
       /** Onde há represas: o gene, se está a pôr paus, e as casas do charco onde está, se estiver num. */ dams: this.dams ? { gene: c.genome[G.dam]!, laying: this.tick - (this.dams.hands.get(c.id) ?? -9) < 3, pond: this.dams.pools.get(this.dams.of.get(tileAt(c.x, c.y)) ?? -1)?.length ?? 0 } : null,
       /** Onde a água tem ar: o gene, e, para quem lá está, quanto ar há ali e quanto lhe falta. */ air: this.seaAir ? { gene: c.genome[G.blood]!, ...(this.atSea(c) && { here: this.seaAir.at(c), lack: this.seaAir.lack(c, Math.max(0, c.out[0]!)) * c.genome[G.aqua]! }) } : null,
       /** Onde há mós: o gene, a parte da rijeza da erva que sente, o que elas somam ao gasto parado, e a parte da dentada que lhe fica. */ mills: this.mills ? { gene: c.genome[G.mill]!, feels: c.gritty, upkeep: MILL_KEEP * c.genome[G.mill]!, bite: dulled(c.genome[G.mill]!) } : null,

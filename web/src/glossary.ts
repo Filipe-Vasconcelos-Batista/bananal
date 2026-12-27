@@ -59,4 +59,5 @@ export const MEANS = [
   'Sangue que agarra o ar da água mesmo quando há pouco. Gasta energia todos os dias.',
   'Quanto o corpo se repara. Quem o faz mais pode viver mais anos, até ao dobro, e gasta mais energia todos os dias.',
   'Quanto lhe sabe bem ter perto uma cria sua que ainda cresce. Só muda o que aprende, se tiver o cérebro por fechar. Gasta um pouco de energia todos os dias.',
+  'Quanto o cérebro lhe volta a abrir quando tem uma cria. Só reabre o que nasceu aberto, e enquanto estiver aberto gasta energia.',
 ];

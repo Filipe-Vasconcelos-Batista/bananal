@@ -98,6 +98,9 @@ const away = new Float64Array(64);
 /** Fecharam-se: fica o que se aprendeu e deixa de se gastar memória com o resto. */
 export function close(t: Tuned): void { t.shut = true; t.e = new Float32Array(0); t.usual = new Float32Array(0); }
 
+/** Voltam a abrir-se as que nasceram abertas: fica o que se aprendeu, e as marcas começam do nada. O que se perdeu ou sarou entretanto não conta como dor nem como alívio. */
+export function reopen(t: Tuned, g: Genome, health: number): void { Object.assign(t, blank(g, t.at)); t.shut = false; t.joy = 0; t.health = health; }
+
 /** Quanto mudaram as ligações que nasceram abertas, em parte da força com que nasceram. */
 export function changed(t: Tuned | null, g: Genome): number {
   if (!t) return 0; const n = neuronsOf(g); let moved = 0, all = 0;
