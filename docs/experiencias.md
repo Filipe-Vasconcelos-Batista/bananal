@@ -2328,3 +2328,16 @@ Isto veio de uma ideia que ficou pelo caminho, a de que [quem chega tarde à ter
 ./dev.sh server node src/emigrants.ts semana.gz genes.json vindos 11 4 > ilhas/11-vindos.json # sorte, anos; o outro braço é «daqui»
 ./dev.sh server node src/emigrants.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Depois de a cinza tapar o sol há mais espécies?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-vulcoes.md) estão à parte. Os vulcões passaram a poder nascer, dormir e morrer, e muito raramente um deles rebenta com tanta força que a cinza tapa o sol do mundo inteiro. Em cinco ilhas por braço (sementes 2101 a 2105) houve uma erupção dessas ao fim de 10 anos, sempre a mesma nos dois braços. Num a cinza chegou ao céu, com 28 dias de menos luz e depois frio. No outro o céu ficou limpo. De 15 a 20 anos depois havia em média 7,84 espécies com nome onde o sol foi tapado, e 7,95 onde não foi. A diferença é −0,11, com um erro-padrão de 0,78: são −0,14, e o limite era 2,78. Houve mais em três ilhas e menos em duas.
+
+Nos dois anos a seguir viveram menos bichos nas cinco ilhas onde a cinza tapou o sol: 126,7 em vez de 141,6. Não era a pergunta, e fica como suspeita. Eu esperava uma mortandade maior.
+
+Das espécies que tinham nome no dia da erupção não restava nenhuma ao fim de 20 anos, com cinza ou sem ela. Em ilhas tão pequenas é difícil ver o que uma catástrofe muda.
+
+```bash
+./dev.sh server node src/ashfall.ts 2101 30 tapa > ilhas/2101-tapa.json # semente, anos; o outro braço é «limpo»
+./dev.sh server node src/ashfall.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
