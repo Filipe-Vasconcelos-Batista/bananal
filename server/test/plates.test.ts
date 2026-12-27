@@ -53,5 +53,5 @@ test('enquanto não há terra, a crónica não fala de bananeiras nem de costa',
 });
 test('o balanço de um ano sem terra não conta o que lá não aconteceu', () => {
   const data = { ano: 3, fome: 5, predacao: 1, velhice: 0, nasceram: 9, total: 20, especies: 2, dominante: 'Moraphila caecus', dominantes: 12, arvores: 0, erva: 0, folhas: 0, noite: 50, fundo: 5, tocas: 0, territorios: 0, terra: 0, guardados: 0, seus: 0, alheios: 0, rebentos: 0, mato: 0 };
-  for (let k = 1; k < 4; k++) { const { text } = narrate({ tick: k * YEAR, type: 'ano', data })!; assert.doesNotMatch(text, /bananeiras|erva|toca|mato|enterrou/i); assert.match(text, /Em terra firme não há ninguém/); assert.match(narrate({ tick: k * YEAR, type: 'ano', data: { ...data, arvores: 2, terra: 4 } })!.text, /erva/); }
+  for (let k = 1; k < 4; k++) { const { text } = narrate({ tick: k * YEAR, type: 'ano', data })!; assert.doesNotMatch(text, /bananeiras|erva|toca|mato|enterrou/i); assert.match(text, /Em terra firme não há ninguém/); assert.match(narrate({ tick: k * YEAR, type: 'ano', data: { ...data, arvores: 2, terra: 4 } })!.text, /4% dos bichos/); }
 });
