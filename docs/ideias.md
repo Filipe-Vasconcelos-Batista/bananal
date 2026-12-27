@@ -6,11 +6,17 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
+- **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 - **Uma erva que evolua.** As árvores têm genes, a erva não. Um gene que começa a zero, a rijeza: custa a crescer e perde menos quando a comem. Vê-se se aparece onde há quem paste.
 - **Viver mais devagar.** Um corpo que gasta menos e faz tudo mais tarde: crescer, ter crias, envelhecer. Vê-se se aparece onde há menos comida.
 
 ## As próximas, por ordem
 
+1. **Haver sobras.** Nas ilhas pequenas come-se quase tudo o que cai, e quase todos morrem de fome. Sem nada a sobrar, uma árvore não ganha nada em dar muito de uma vez, e um bicho não tem folga para experimentar um modo de vida novo. Falta perceber porquê, e o que faria com que houvesse anos bons.
+2. **O alarme dos outros,** agora que já há gritos.
+3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
+4. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
+5. **Há mais árvores onde há caçadores?** Quando as dentadas deixaram de ferir, no mundo do vulcão, houve menos árvores nas cinco voltas. Só foi visto, e merece uma experiência própria, em ilhas diferentes. Fui ver, e na maior parte dos mundos a floresta está encostada ao máximo que eu lhe pus: primeiro é preciso que o limite esteja no sítio (clareiras), senão não há nada para medir.
 
 ## Que nunca chegaram a ser feitas
 
