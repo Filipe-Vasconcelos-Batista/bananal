@@ -31,6 +31,7 @@ const RULES: [string, [string, string][]][] = [
     ['tocas', 'Raízes debaixo da terra, e tocas de quem escava'],
     ['perfume', 'Fruta perfumada, e um cheiro que diz de onde vem'],
     ['sabores', 'Fruta de vários sabores, e bichos com paladar: rende mais a quem combina com ela'],
+    ['veneno', 'Fruta que pode ter veneno, que passa de quem a come para quem o caça'],
     ['despensa', 'Fruta que se enterra para depois, e que às vezes dá uma árvore'],
   ]],
   ['Os corpos', [

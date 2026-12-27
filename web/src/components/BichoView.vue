@@ -13,6 +13,7 @@ import { footing } from '../dung';
 import { earful } from '../noise';
 import { voiced } from '../shout';
 import { formed } from '../shape';
+import { carriesPoison, reckons, TONES } from '../poison';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -137,6 +138,8 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
         <p class="facts">{{ learned(bicho.taste.likes) }} Neste momento a boa é a {{ TINTS[bicho.taste.good] }}.{{ bicho.genes[13] ? '' : ' Não tem o gene de aprender.' }}</p></template>
       <template v-if="bicho.insects"><h2>O que aprendeu dos enxames</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.insects.hunch[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.insects.hunch[i]!) / 2), width: pct(Math.abs(bicho.insects.hunch[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ heard(bicho.insects.hunch) }}</p></template>
+      <template v-if="bicho.poison"><h2>O que aprendeu da cor da fruta</h2><dl class="bars"><div v-for="(t, i) in TONES" :key="t"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ t[0]!.toUpperCase() + t.slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.poison.views[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.poison.views[i]!) / 2), width: pct(Math.abs(bicho.poison.views[i]!) / 2) }" /></dd></div></dl>
+        <p class="facts">{{ reckons(bicho.poison.views) }}</p><p v-if="!state.lost" class="facts">{{ carriesPoison(bicho.poison) }}</p></template>
       <p v-if="bicho.guise" class="facts">{{ hides(bicho.guise, !!bicho.display) }}</p>
       <p v-if="bicho.display" class="facts">{{ shows(bicho.display) }}</p>
       <p v-if="bicho.dung" class="facts">{{ footing(bicho.dung) }}</p>
