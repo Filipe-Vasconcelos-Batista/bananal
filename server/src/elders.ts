@@ -30,6 +30,8 @@ function run(seed: number, years: number): void {
   // Cada coisa comida num instante, e por quem. O resto vê-se quando ele acaba. Só perdeu a sério quem a alcançava, tinha fome, a abria à primeira,
   // não apanhou mais nada nesse instante e ficou sem outra ao alcance: com um monte de fruta à frente ninguém perde nada.
   const within = (c: Creature, x: number, y: number, high: number) => (c.x - x) ** 2 + (c.y - y) ** 2 <= (c.r + 5) ** 2 && c.reach >= high;
+  /** Onde estava no princípio do instante. Quem nasceu do nada já dentro dele não andou antes disso. */
+  const start = (c: Creature): [x: number, y: number, full: number] => from.get(c.id) ?? [c.x, c.y, c.energy / c.emax];
   const left = (c: Creature) => { for (let i = 0; i < w.nf; i++) if (w.fk[i] && within(c, w.fx[i]!, w.fy[i]!, 0)) return true; return false; };
   const eat = w.eat.bind(w); let bites: { i: number; x: number; y: number; kind: number; high: number; husk: number; who: Creature[] }[] = [];
   w.eat = (c, i, lands, slice) => { const had = bites.find((b) => b.i === i); if (had) had.who.push(c); else bites.push({ i, x: w.fx[i]!, y: w.fy[i]!, kind: w.fk[i]!, high: w.wings && w.hangs(i) ? w.fv[i]! : 0, husk: w.fk[i] === BANANA ? w.fg[i * w.ng + F.husk]! : -1, who: [c] }); return eat(c, i, lands, slice); };
@@ -42,8 +44,8 @@ function run(seed: number, years: number): void {
     const fed = new Set(bites.flatMap((b) => b.who));
     for (const b of bites) {
       met.comidas++; const all = [...b.who]; for (const c of w.creatures) if (!fed.has(c) && from.has(c.id) && within(c, b.x, b.y, b.high) && w['hungry'](c) && (b.husk < 0 || opens(b.husk, c.size) >= 1) && !left(c)) all.push(c);
-      if (all.length < 2) continue; met.disputas++; if (b.kind === BANANA) met.deFruta++; if (all.length > 2) continue; met.aDois++; if (all.every((c) => from.get(c.id)![2] > SATED)) met.fartos++; if (b.who.length === 2) { met.empates++; met.atras += 0.5; met.rapido += 0.5; met.primeiro += 0.5; continue; }
-      const [won, lost] = [b.who[0]!, all.find((c) => c !== b.who[0])!], gone = (c: Creature) => { const [x, y] = from.get(c.id)!; return Math.hypot(c.x - x, c.y - y); }, due = (c: Creature) => { const [x, y] = from.get(c.id)!; return arrival(Math.hypot(b.x - x, b.y - y) - c.r - 5, gone(c)); }, half = (a: number, b: number) => a > b ? 1 : a === b ? 0.5 : 0;
+      if (all.length < 2) continue; met.disputas++; if (b.kind === BANANA) met.deFruta++; if (all.length > 2) continue; met.aDois++; if (all.every((c) => start(c)[2] > SATED)) met.fartos++; if (b.who.length === 2) { met.empates++; met.atras += 0.5; met.rapido += 0.5; met.primeiro += 0.5; continue; }
+      const [won, lost] = [b.who[0]!, all.find((c) => c !== b.who[0])!], gone = (c: Creature) => { const [x, y] = start(c); return Math.hypot(c.x - x, c.y - y); }, due = (c: Creature) => { const [x, y] = start(c); return arrival(Math.hypot(b.x - x, b.y - y) - c.r - 5, gone(c)); }, half = (a: number, b: number) => a > b ? 1 : a === b ? 0.5 : 0;
       met.atras += half(won.id, lost.id); met.rapido += half(gone(won), gone(lost)); met.primeiro += half(due(lost), due(won));
     }
     if (arm === 'vez' && ate && t % (EVERY * DAY) === DAY) { if (ids.length >= FEW) { const pair = [lead(ids, ate), lead(ids, plate!)] as [number, number]; if (pair.every(Number.isFinite)) leads.push(pair); } w.dined = ate = twin = plate = null; }
