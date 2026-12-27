@@ -2408,3 +2408,14 @@ Há outro gene, o de ficar com as crias. Não se mediu se compensa.
 ./dev.sh server node src/broods.ts 2131 40 seu > ilhas/2131-seu-terra.json # semente, anos; o outro braço é «alheio»
 ./dev.sh server node src/broods.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Se o mar ficar sem ar, vai mais gente viver para terra?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-ar.md) estão à parte. A água passou a ter ar, que se gasta com o que apodrece e volta devagar. Em cinco ilhas por braço (sementes 2141 a 2145, 30 anos) pus um vulcão a tapar o céu com cinza. Numa cópia a falta de ar matava, na outra só se sentia. Nos últimos dez anos viviam em terra 128,0 bichos onde matava e 152,9 onde não. A diferença ficou a 1,88 erros-padrão, abaixo do limite.
+
+Era o que eu previa. O mar ficou sem ar em 13 a 17 dias, no pior dia em perto de um quarto dele, e morreram 70 bichos em média. Mas quem sobrou voltou a enchê-lo, e logo a seguir não havia mais gente em terra do que na outra cópia.
+
+```bash
+./dev.sh server node src/gaspers.ts 2141 ilhas falta # semente, pasta; o outro braço é «oco», e corre depois
+./dev.sh server node src/gaspers.ts ilhas # junta uma pasta só com os ficheiros das ilhas e responde à pergunta
+```
