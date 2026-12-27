@@ -79,4 +79,11 @@ export const EXTRA: readonly Extra[] = [
   { name: 'fogo: frente', on: (w) => !!w.fire, feel: (w) => w.fire!.felt[2] },
   // O que aprendeu da cor da fruta mais próxima, de −1 (fez-lhe mal) a 1. Nenhum outro sentido fala da cor da fruta.
   { name: 'fruta: opinião', on: (w) => !!w.poison, feel: (w) => w.poison!.opinion },
+  // Quem me gerou, enquanto sou cria, e quem me está a morder uma cria, tanto mais forte quanto maior for o gene de ficar. Não dizem o que fazer.
+  { name: 'bicho: quem me gerou, perto', on: (w) => !!w.raising, feel: (w) => w.raising!.parent[0] },
+  { name: 'bicho: quem me gerou, lado', on: (w) => !!w.raising, feel: (w) => w.raising!.parent[1] },
+  { name: 'bicho: quem me gerou, frente', on: (w) => !!w.raising, feel: (w) => w.raising!.parent[2] },
+  { name: 'bicho: morde-me a cria, perto', on: (w) => !!w.raising, feel: (w) => w.raising!.threat[0] },
+  { name: 'bicho: morde-me a cria, lado', on: (w) => !!w.raising, feel: (w) => w.raising!.threat[1] },
+  { name: 'bicho: morde-me a cria, frente', on: (w) => !!w.raising, feel: (w) => w.raising!.threat[2] },
 ];
