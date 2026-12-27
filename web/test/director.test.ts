@@ -127,3 +127,9 @@ test('a câmara nunca dá saltos, mesmo atrás de quem corre, e não filma fora 
   const same = path({ x: 1, y: 1, zoom: 1 }, { x: 1, y: 1, zoom: 2 }, vw); assert.ok(Math.abs(same.at(1).zoom - 2) < 1e-9);
   assert.equal(TW * TILE, W); assert.equal(TH * TILE, H);
 });
+test('quem pede um sítio fica lá até pedir outra coisa', () => {
+  const i = new Island(new World(3), 16), d = new Director(() => 0.5, () => 500), go = (ms: number) => { for (let t = 0; t < ms; t += BEAT) { i.beat(); d.step(i.scene()); } }; go(2000);
+  d.visit({ k: 'v1', name: 'Fornalha', note: 'a dormir', text: 'Está a dormir.', x: 700, y: 600, span: 170, fire: true }); go(3000); const n = d.shot!.n; assert.deepEqual([d.shot!.kind, d.shot!.x, d.caption!.title, d.caption!.text], ['vulcão', 700, 'Fornalha', 'Está a dormir.']);
+  i.add({ type: 'extinção', title: 'Fim', text: 'Fim.', weight: 3, ref: null }); go(60_000); assert.equal(d.shot!.n, n); d.next(); go(1000); assert.notEqual(d.shot!.key, 'sítio-v1');
+  d.visit({ k: 'i0', name: 'Canela', note: 'ilha', text: '', x: 300, y: 300, span: 420 }); go(3000); assert.equal(d.caption!.title, 'Canela'); assert.ok(d.caption!.text); d.look('tudo'); go(1000); assert.notEqual(d.shot!.key, 'sítio-i0');
+});

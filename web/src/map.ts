@@ -471,6 +471,6 @@ export class IslandMap {
     if (!this.film && hello.isles?.length) this.names(g, z, d);
     if (hello.springs?.length && (this.zoom > 0.3 || this.tint === 'line')) this.wells(g, hello.springs, z, d);
     if (!this.film && fire?.name && this.zoom < 1.9) this.islet(g, fire, z, d);
-    if (this.zoom < 1.9) for (const v of vents) if (v.on || v.name) this.islet(g, { ...v, name: v.label }, z, d);
+    if (this.zoom < 1.9) for (const v of vents) if (v.on || v.name || v.dry && v.dead < 0) this.islet(g, { ...v, name: v.label }, z, d);
   };
 }

@@ -19,6 +19,11 @@ test('entre o telemóvel e a televisão só passa o que é para ver', () => {
   for (const m of ['{"t":"angulo","v":"x"}', '{"t":"mostrar","id":"3"}', '{"t":"velocidade","v":0}', '{"t":"plague","x":1,"y":1}', 'nada', 'null']) assert.equal(relayed(m), null, m);
   assert.equal(JSON.parse(relayed(JSON.stringify({ t: 'tv', angulo: 'tudo', texto: 'a'.repeat(3000) }))!).texto.length, 900);
 });
+test('do telemóvel escolhe-se o sítio e o mundo, e só os que há', () => {
+  assert.equal(relayed('{"t":"sitio","k":"v12","x":1}'), '{"t":"sitio","k":"v12"}'); assert.equal(relayed('{"t":"sitio","k":"i0"}'), '{"t":"sitio","k":"i0"}'); for (const k of ['"x1"', '7', '"v<b>"']) assert.equal(relayed(`{"t":"sitio","k":${k}}`), null);
+  assert.equal(relayed('{"t":"mundo","porta":8807}', [8806, 8807]), '{"t":"mundo","porta":8807}'); assert.equal(relayed('{"t":"mundo","porta":22}', [8806]), null); assert.equal(relayed('{"t":"mundo","porta":"8806"}', [8806]), null); assert.equal(relayed('{"t":"mundo","porta":8806}'), null);
+  const l = JSON.parse(relayed(JSON.stringify({ t: 'sitios', v: [...Array(50).fill({ k: 'v1', name: 'a'.repeat(99), note: 'n', x: 1 }), null] }))!); assert.equal(l.v.length, 32); assert.deepEqual(Object.keys(l.v[0]), ['k', 'name', 'note']); assert.equal(l.v[0].name.length, 40); assert.equal(relayed('{"t":"sitios","v":1}'), null);
+});
 test('o porteiro mostra os mundos, não deixa mandar neles, e só abre a quem entra pelo nome certo', async () => {
   const heard: string[] = [], asked: string[] = [], hosts = new Set<string | undefined>(), world = createServer((q, r) => { hosts.add(q.headers.host); asked.push(`${q.method} ${q.url}`); const page = q.url === '/' || q.url === '/filme'; r.setHeader('content-type', page ? 'text/html' : 'application/json'); r.end(page ? '<head></head><body></body>' : q.url === '/api/decadas' ? '{"agora":1,"decadas":[]}' : q.url!.startsWith('/api/ilhas') ? '{"atual":"a","ilhas":[{"nome":"a","quando":"Ano 3","bichos":9,"especies":2}]}' : '[{"type":"ano","date":"d","title":"Balanço","text":"t"}]'); }).listen(0);
   const inner = new WebSocketServer({ server: world }); inner.on('connection', (w) => { w.send('{"t":"ola"}'); w.on('message', (m) => heard.push(m.toString())); }); await once(world, 'listening');
@@ -37,6 +42,7 @@ test('o porteiro mostra os mundos, não deixa mandar neles, e só abre a quem en
     for (const path of ['/api/decadas', '/api/especies', '/api/ilhas']) assert.equal((await fetch(home + path)).status, 404, `${path} não se pede à primeira porta`);
     assert.equal((await fetch(`${home}/..%2f..%2fetc/passwd`)).status, 404);
     assert.match(await (await fetch(there)).text(), /casa\.js/); assert.equal((await fetch(there, { method: 'POST' })).status, 405); assert.deepEqual([...hosts], ['localhost']);
+    assert.deepEqual(await (await fetch(`${there}/mundos`)).json(), [{ nome: 'A', porta: base + 1 }, { nome: 'B', porta: base + 2 }]);
     const film = await fetch(`${there}/filme`); assert.equal(film.status, 200); assert.match(await film.text(), /casa\.js/); assert.equal((await fetch(`${there}/api/atlas/folha?quando=5`)).status, 200); assert.equal((await fetch(`${there}/api/filme/antes`)).status, 200);
     const count = asked.length; for (const path of ['/filme', '/api/atlas/folha?quando=5', '/api/filme/antes']) for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) assert.equal((await fetch(there + path, { method })).status, 405, `${method} ${path}`); assert.equal(asked.length, count, 'nada disto chega ao mundo'); assert.ok(asked.every((x) => x.startsWith('GET ')));
     for (const path of ['/filme', '/glossario', '/livro']) assert.equal((await fetch(home + path)).status, 404, `${path} é de um mundo, e não da primeira porta`);
