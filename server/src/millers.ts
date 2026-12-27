@@ -3,7 +3,8 @@
  *   braço: «moem» (as mós tiram rijeza à erva que se come) ou «cortado» (o gene herda-se, muda e custa o mesmo, mas a erva parece tão rija como sem ele).
  * Com uma pasta em vez da semente, junta o que lá estiver e compara os braços, semente a semente.
  *
- * A manada é artificial, a mesma de bristles.ts: nos dois braços todos nascem com o corpo de quem vive de erva, e as árvores dão um terço da fruta. O resto deles muda como sempre.
+ * A manada é artificial, a de bristles.ts: nos dois braços todos nascem com o corpo de quem vive de erva, e as árvores dão um terço da fruta. O resto deles muda como sempre.
+ * Há mais uma ajuda, também nos dois: quem a ilha faz nascer do nada, quando há poucos, traz as mós de um dos vivos, à sorte.
  * Até entrarem as mós a ilha é a mesma nos dois braços, bicho a bicho e casa a casa, já com a erva a poder ser rija.
  * A medida: a rijeza média, pesada pela erva que há em cada casa, vista todos os dias dos últimos dez anos.
  */
@@ -39,12 +40,14 @@ function run(seed: number, years: number, stiffens: number, twins: number): void
     if (t % YEAR === 0) { path.push([neat(tough ? toughness(lawn, tough) : 0), neat(mills), neat(v / room), c.length, Math.round(year)]); year = 0; }
   }
   const span = years - late / YEAR;
-  console.log(JSON.stringify({ seed, arm, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, mean(v)])), daErva: energy / all, energia: energy / span, /** quantas vezes por ano muda a erva de uma casa */ trocas: turns / w.lawnCaps().filter((v) => v > 0).length / span, /** a parte dos que nasceram que veio do nada, e por isso sem mós */ doNada: born[0]! / Math.max(1, born[0]! + born[1]!), nascem: (born[0]! + born[1]!) / span, anos: path, noticias: news, partida: split, ms: (performance.now() - t0) / (years * YEAR) }));
+  console.log(JSON.stringify({ seed, arm, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, mean(v)])), daErva: energy / all, energia: energy / span, /** quantas vezes por ano muda a erva de uma casa */ trocas: turns / w.lawnCaps().filter((v) => v > 0).length / span, /** a parte dos que nasceram que veio do nada, com as mós de um vivo à sorte */ doNada: born[0]! / Math.max(1, born[0]! + born[1]!), nascem: (born[0]! + born[1]!) / span, anos: path, noticias: news, partida: split, ms: (performance.now() - t0) / (years * YEAR) }));
 }
-/** Todos os que nascem são grandes, de terra e de verduras, e só uma em cada três frutas chega a cair. Conta os que vêm do nada e os que têm mãe. */
+/**
+ * Todos os que nascem são grandes, de terra e de verduras, e só uma em cada três frutas chega a cair. Conta os que vêm do nada e os que têm mãe.
+ * Abaixo de 60 a ilha faz nascer bichos do nada, e sem mós: apagava o gene sem ninguém o ter escolhido. Aqui cada um desses traz as mós de um dos vivos, à sorte, nos dois braços. */
 function herd(w: World): number[] {
   const spawn = w.spawn.bind(w), bear = w['bear'].bind(w), born = [0, 0]; let n = 0; w['bear'] = (...a: Parameters<typeof bear>) => { if (n++ % SCARCE === 0) bear(...a); };
-  w.spawn = (g, x, y, parent, ...rest) => { born[parent ? 1 : 0]!++; g = g.slice(); g[G.size] = 0.9; g[G.diet] = 0.05; g[G.aqua] = 0.1; return spawn(g, x, y, parent, ...rest); }; for (const c of w.creatures.splice(0)) w.spawn(c.genome, c.x, c.y, null, 200); return born;
+  w.spawn = (g, x, y, parent, ...rest) => { born[parent ? 1 : 0]!++; g = g.slice(); if (!parent && w.mills && w.creatures.length) g[G.mill] = w.creatures[(Math.imul(w.nextId, 0x9e3779b1) >>> 0) % w.creatures.length]!.genome[G.mill]!; g[G.size] = 0.9; g[G.diet] = 0.05; g[G.aqua] = 0.1; return spawn(g, x, y, parent, ...rest); }; for (const c of w.creatures.splice(0)) w.spawn(c.genome, c.x, c.y, null, 200); return born;
 }
 function table(dir: string): void {
   type Row = Record<string, number> & { arm: string; partida: string; anos: number[][]; noticias: string[] };
