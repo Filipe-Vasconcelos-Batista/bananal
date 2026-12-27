@@ -28,7 +28,7 @@ test('cada nome só se usa outra vez se não houver mais nada a dizer', () => {
   const only = r.slice(0, 1); assert.equal(christen(only, [first]), `Segunda ${first}`); assert.equal(christen(only, [first, `Segunda ${first}`]), `Terceira ${first}`); assert.equal(new Set(MEASURES.flatMap((m) => [m.more[0], m.less[0]])).size, 2 * MEASURES.length);
 });
 test('o que está escrito não muda, e num mundo já velho não se dá como novidade', () => {
-  const s = new Store(':memory:'); for (const r of world(120, 60)) s.stat({ food: 0, gen: 0, skill: null, muta: null, neuronios: null, ...r } as never);
+  const s = new Store(':memory:'); for (const r of world(120, 60)) s.stat({ food: 0, gen: 0, skill: null, muta: null, neuronios: null, ...(r as object) } as never);
   const news = dig(s, 120 * YEAR); assert.equal(news.length, 1); assert.equal(news[0]!.type, 'idade'); const kept = s.ages(); assert.equal(kept.length, 1);
   assert.deepEqual(dig(s, 120 * YEAR), []); assert.deepEqual(s.ages(), kept); assert.equal(timeline(s, 120 * YEAR).length, 2); s.close();
   const text = farewell({ from: 8, to: 22, name: 'Era do Mel', traits: ['a', 'b'], people: 1, kinds: 1, stars: [], mine: [] }, 1).text; assert.match(text, /Foi do ano 9 ao ano 22, e durou 14 anos\./); assert.match(text, /a e b\./);
