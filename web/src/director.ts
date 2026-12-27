@@ -15,15 +15,15 @@ export interface Card { id: number; name: string; species: string; why: string }
 /** O que se sabe da ilha neste instante. `now` é o relógio de quem vê, em milissegundos. */
 export interface Scene {
   now: number; frame: Frame; status: Status; bicho: Bicho | null; /** o bicho seguido já não existe */ lost: boolean;
-  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null; /** de que vulcão fala uma notícia, onde há mais do que um */ mouthOf?: (e: Entry) => { x: number; y: number } | null;
+  entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null; /** o último terramoto, enquanto é novo */ quake?: { x: number; y: number; force: number; wave: number } | null; /** de que vulcão fala uma notícia, onde há mais do que um */ mouthOf?: (e: Entry) => { x: number; y: number } | null;
   /** o tamanho do mundo, se não for o de uma ilha só */ w?: number; h?: number; /** o que só se vê com o tempo devagar, e o nome de uma espécie pelo número */ fights?: readonly Fight[]; glances?: readonly Glance[]; burning?: { x: number; y: number }[]; nameOf?: (species: number) => string | undefined;
 }
 /** O que se quer ver. «tudo» é o realizador a escolher sozinho, e «seguir» fica com o mesmo bicho até ele morrer. */
 export type Focus = 'tudo' | 'lutas' | 'encontros' | 'evolução' | 'ilha' | 'seguir';
-const ONLY: Record<Exclude<Focus, 'tudo'>, readonly Kind[]> = { lutas: ['luta', 'caça'], encontros: ['encontro', 'par', 'nascimento'], evolução: ['linhagem', 'espécie'], ilha: ['desembarque', 'paisagem', 'bananal', 'vulcão', 'incêndio', 'tempo', 'noite', 'crónica'], seguir: ['notável', 'batizado', 'bicho'] };
+const ONLY: Record<Exclude<Focus, 'tudo'>, readonly Kind[]> = { lutas: ['luta', 'caça'], encontros: ['encontro', 'par', 'nascimento'], evolução: ['linhagem', 'espécie'], ilha: ['desembarque', 'paisagem', 'bananal', 'vulcão', 'terramoto', 'incêndio', 'tempo', 'noite', 'crónica'], seguir: ['notável', 'batizado', 'bicho'] };
 /** A que velocidade o mundo anda de verdade: um mundo pesado pedido a 64× pode ir quase a 1×. */
 export function pace(s: { speed: number; tps: number }): number { if (!s.speed || !s.tps) return s.speed; const real = s.tps / 30; return Math.min(s.speed, [1, 4, 16, 64].find((v) => real <= v * 1.3) ?? 64); }
-export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho' | 'luta' | 'encontro' | 'par' | 'incêndio' | 'linhagem' | 'desembarque';
+export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho' | 'luta' | 'encontro' | 'par' | 'incêndio' | 'terramoto' | 'linhagem' | 'desembarque';
 export interface Shot {
   n: number; kind: Kind; key: string; /** bicho a filmar, ou 0 */ id: number; prey: number; species: number; entry: Entry | null; why: string;
   x: number; y: number; /** raio da ilha a mostrar, em unidades do mapa */ span: number; /** não havia nada do que se pediu, e mostra-se outra coisa entretanto */ waiting?: boolean;
@@ -43,6 +43,9 @@ const BRIEF = new Set(['natal', 'clima']);
 const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior', 'emboscada', 'socorro', 'veneno guardado']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá']);
 /** As que se passam na ilha do vulcão, ou no mar onde ela há de estar. */
 const OF_VOLCANO = new Set(['erupção', 'vulcão nasce', 'vulcão acorda', 'vulcão sossega', 'vulcão morre', 'terra de fogo', 'grande cinza', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
+
+/** As de um terramoto: a câmara vai aonde ele foi, enquanto ainda se sabe. */
+const OF_QUAKE = new Set(['terramoto', 'onda', 'barragem']);
 
 // ---------- palavras ----------
 const num = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
@@ -174,7 +177,7 @@ export function crowd(points: { x: number; y: number }[], cell = 260): { x: numb
 }
 
 /** Quanto interessa cada tipo de plano, antes de descontar os que se viram há pouco. */
-const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6, luta: 5, encontro: 3.4, par: 3.6, incêndio: 5, linhagem: 3, desembarque: 4.4 };
+const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6, luta: 5, encontro: 3.4, par: 3.6, incêndio: 5, terramoto: 5.2, linhagem: 3, desembarque: 4.4 };
 const REST = 7, MEMORY = 12;
 
 const pace1 = (s: Scene) => s.status.speed > 0 && s.status.speed <= 4;
@@ -290,12 +293,13 @@ export class Director {
 
     t.species.slice(0, 8).forEach((x, i) => { const c = crowd(list.filter((o) => o.species === x.id)); if (c) add({ kind: 'espécie', key: `s${x.id}`, species: x.id, x: c.x, y: c.y, span: 190 }, i ? 0.75 : 1); });
     for (const { e } of this.news) {
-      const m = OF_VOLCANO.has(e.type) ? s.mouthOf ? s.mouthOf(e) : s.volcano : null;
+      const m = OF_VOLCANO.has(e.type) ? s.mouthOf ? s.mouthOf(e) : s.volcano : OF_QUAKE.has(e.type) ? s.quake : null;
       const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: W / 2, y: H / 2, span: H * 0.427, ...(m ? { x: m.x, y: m.y, span: 330 } : {}), hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
       const c = e.ref && OF_BICHO.has(e.type) ? f.critters.get(e.ref) : undefined, g = e.ref && OF_SPECIES.has(e.type) ? crowd(list.filter((x) => x.species === e.ref)) : null;
       if (c) body('crónica', c, k * (wild ? 2.5 : 1), { entry: e, hold: o.hold! }); else add(g ? { ...o, species: e.ref!, x: g.x, y: g.y, span: 190 } : o, k);
     }
     const v = s.volcano; if (v && (v.on || v.name)) add({ kind: 'vulcão', key: 'vulcão', x: v.x, y: v.y, span: 260 }, v.on ? 2 : 1);
+    if (s.quake) add({ kind: 'terramoto', key: 'terramoto', x: s.quake.x, y: s.quake.y, span: 330 });
     if (WEATHER[t.weather] && !fast) add({ kind: 'tempo', key: `t-${t.weather}`, why: t.weather, x: spot?.x ?? W * (0.33 + r() * 0.33), y: spot?.y ?? H * (0.37 + r() * 0.27), span: 420 });
     // A 4× uma noite dura três segundos: só se filma a noite quando ela dura um plano inteiro.
     if (t.speed <= 1 && t.light < 0.35 && (!t.speed || f.tick % DAY > DAY * 0.8 || f.tick % DAY < 60)) {
@@ -370,6 +374,7 @@ export class Director {
       say([{ key: 'brilho', ok: () => this.scene.status.light < 0.5, say: [() => 'É noite, e alguns destes bichos brilham.', () => 'É noite. Estes trazem luz própria.'] }, lines('escuro', ['De noite, todos veem menos.', 'Brilhar gasta energia.']), LAND[0]!], cur); show('Noite', this.date(st));
     } else if (t.kind === 'bananal') { say(GROVE, cur); show('Bananal', this.date(st)); }
     else if (t.kind === 'incêndio') { say([{ key: 'arde', say: ['O mato está a arder. O fogo passa de casa em casa com o vento.', 'O fogo para na água, na terra húmida e onde já ardeu.'].map((x) => () => x) }], cur); show('Fogo', this.date(st)); }
+    else if (t.kind === 'terramoto') { say([{ key: 'treme', say: [...(s.quake?.wave ? ['Tremeu no fundo do mar, e a água entrou pela terra baixa.'] : []), 'A terra tremeu aqui, na borda entre duas placas.', 'As placas andam sempre. Nas bordas a rocha prende-se, e um dia cede.'].map((x) => () => x) }], cur); show('Terramoto', this.date(st)); }
     else if (t.kind === 'vulcão') { say(FIRE, cur); show(s.volcano?.name || 'O vulcão', this.date(st)); }
     else { say(LAND, cur); show(st.speed > 16 ? `Ano ${Math.floor(st.tick / YEAR) + 1}` : st.date.split(',')[0]!, st.speed > 16 ? '' : this.date(st)); }
   }

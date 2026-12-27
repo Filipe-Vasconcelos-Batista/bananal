@@ -44,6 +44,7 @@ import { BUNCH } from './taste';
 import { Rivers } from './water';
 import { Eruption, extent, rock } from './volcano';
 import { drawAshSky, drawVent, worn } from './craters';
+import { drawRings, Edges, Shock } from './quakes';
 import { drawWake, Spouts, whale } from './whales';
 import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
 import { chillAt, Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, veilAt, type Painting } from './tide';
@@ -73,6 +74,9 @@ export class IslandMap {
   old = false;
   /** Mostra de que cor é cada pedaço de terra, pelo cheiro que lá ficou. */
   realms = false;
+  /** Mostra as bordas das placas. */
+  seams = false;
+  private edges = new Edges(); private shock = new Shock(matchMedia('(prefers-reduced-motion: reduce)').matches);
   vision: { range: number; fov: number } | null = null;
   /** Quem conduz a câmara no documentário, chamado antes de cada imagem. */
   pilot: ((now: number, at: (c: Critter) => { x: number; y: number }) => void) | null = null;
@@ -338,7 +342,8 @@ export class IslandMap {
     const target = this.followId && !this.film && !this.pilot ? cur.critters.get(this.followId) : undefined;
     if (target) { const p = at(target); this.x += (p.x - this.x) * 0.12; this.y += (p.y - this.y) * 0.12; }
     const z = this.zoom * d;
-    g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z, canvas.height / 2 - this.y * z);
+    const quake = this.film || this.old ? null : live.tremor, shaken = this.shock.look(quake, cur.tick, state.status?.speed ?? 1, now), inView = shaken >= 0 && quake!.spots.some((x, i) => i % 3 === 0 && Math.abs(x - this.x) * z < canvas.width && Math.abs(quake!.spots[i + 1]! - this.y) * z < canvas.height), off = shaken < 0 ? { x: 0, y: 0 } : this.shock.shift(quake!, shaken, inView);
+    g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z + off.x * d, canvas.height / 2 - this.y * z + off.y * d);
     g.imageSmoothingEnabled = true;
     const land = this.ground();
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
@@ -349,6 +354,7 @@ export class IslandMap {
     const vents = !this.film && !this.old && hello.craters ? live.craters?.all ?? [] : []; for (const v of vents) if (worn(v) > 0.08 && seen0(v)) drawVent(g, v);
     this.water(g, now);
     if (hello.fire && !this.film && !this.old) drawAsh(g, hello.tw, hello.tile);
+    if (this.seams && hello.seams && !this.film && !this.old) this.edges.draw(g, hello.seams, hello.tw, hello.tile, this.zoom);
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
@@ -458,6 +464,7 @@ export class IslandMap {
     if (hello.fire && !this.film && !this.old) drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6);
     // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
     if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z, c.shape === undefined ? 0 : ahead(c.shape, c.aqua)); }
+    if (shaken >= 0) drawRings(g, quake!, shaken, this.zoom, this.still);
     if (!this.film) this.fx.top(g);
     if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
     if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });

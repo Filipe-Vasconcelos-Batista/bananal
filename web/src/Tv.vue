@@ -6,6 +6,7 @@ import { mouthOf, onStage } from './craters';
 import { Camera, inside, type Pose } from './camera';
 import { Director, pace, type Caption, type Focus, type Scene, type Shot } from './director';
 import { fire } from './fire';
+import { onFault } from './quakes';
 import { bytes } from './land';
 import { IslandMap } from './map';
 import { SEA } from './tide';
@@ -35,7 +36,7 @@ function step(now: number): void {
   const frame = live.cur, status = state.status, h = state.hello; if (!frame || !status || !h) return;
   if (now - asked > 6000) { asked = now; api<Scene['notables']>('notaveis').then((n) => { notables = n; }, () => { /* tenta outra vez a seguir */ }); }
   const was = director.shot, burning = [...fire.burning].map((i) => ({ x: (i % h.tw + 0.5) * h.tile, y: (Math.floor(i / h.tw) + 0.5) * h.tile }));
-  director.step({ now, frame, status: { ...status, speed: pace(status) }, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: h.taste, volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters), w: h.w, h: h.h, fights: live.fights, glances: live.glances, burning, nameOf });
+  director.step({ now, frame, status: { ...status, speed: pace(status) }, bicho: bicho.value, lost: state.lost, entries: state.entries, trees: live.trees, notables, wet, taste: h.taste, quake: onFault(live.tremor, frame.tick, pace(status)), volcano: onStage(live.volcano, live.craters), mouthOf: (e) => mouthOf(e, live.volcano, live.craters), w: h.w, h: h.h, fights: live.fights, glances: live.glances, burning, nameOf });
   const t = director.shot!, c = director.caption, o = caption.value;
   if (t !== was) { scene.value = { n: t.n, kind: t.kind, species: t.species, waiting: !!t.waiting, prey: t.prey, preySpecies: frame.critters.get(t.prey)?.species ?? 0 }; if (t.id !== state.followId) follow(t.id); }
   if (c?.key !== o?.key || c?.text !== o?.text || c?.title !== o?.title || c?.sub !== o?.sub) caption.value = c;
