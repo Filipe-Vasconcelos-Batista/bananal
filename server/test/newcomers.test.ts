@@ -10,7 +10,7 @@ const old = (light = false, grass = false, water = false, sea = false, ebb = fal
 test('só se junta à ilha que se pediu, e um nome errado dá logo erro', () => {
   assert.deepEqual(asked('grande: sabores, juba', 'grande'), ['sabores', 'juba']); assert.deepEqual(asked('grande:sabores', 'pequena'), []);
   for (const none of [undefined, '', 'sabores', 'grande:']) assert.deepEqual(asked(none, 'grande'), []);
-  for (const bad of ['gelo', 'toString']) assert.throws(() => asked(`grande:${bad}`, 'grande'), /desconhecida/);
+  for (const bad of ['granizo', 'toString']) assert.throws(() => asked(`grande:${bad}`, 'grande'), /desconhecida/);
 });
 test('sem nada pedido, a ilha vive a mesma história', () => { const a = old(), b = old(); assert.deepEqual(welcome(b, []), []); assert.equal(print(go(a, 400)), print(go(b, 400))); });
 test('cada regra chega uma vez, fica gravada, e a ilha continua a viver', () => {
