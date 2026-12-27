@@ -4,6 +4,8 @@
  */
 import { mainOf } from './attacks.ts';
 import { MANED } from './display.ts';
+import type { Fight } from './fights.ts';
+import type { Glance } from './glances.ts';
 import type { Bicho, Critter, Entry, Frame, Status } from './net';
 import { FAMILIES } from './swarms.ts';
 import { opinion } from './taste.ts';
@@ -14,11 +16,17 @@ export interface Card { id: number; name: string; species: string; why: string }
 export interface Scene {
   now: number; frame: Frame; status: Status; bicho: Bicho | null; /** o bicho seguido já não existe */ lost: boolean;
   entries: Entry[]; trees: number[]; notables: { mine: Card[]; best: Card[] } | null; wet: (x: number, y: number) => boolean; /** há fruta de duas cores e uma faz mal */ taste?: boolean; /** o vulcão, onde há um */ volcano?: Fire | null;
+  /** o tamanho do mundo, se não for o de uma ilha só */ w?: number; h?: number; /** o que só se vê com o tempo devagar, e o nome de uma espécie pelo número */ fights?: readonly Fight[]; glances?: readonly Glance[]; burning?: { x: number; y: number }[]; nameOf?: (species: number) => string | undefined;
 }
-export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho';
+/** O que se quer ver. «tudo» é o realizador a escolher sozinho, e «seguir» fica com o mesmo bicho até ele morrer. */
+export type Focus = 'tudo' | 'lutas' | 'encontros' | 'evolução' | 'ilha' | 'seguir';
+const ONLY: Record<Exclude<Focus, 'tudo'>, readonly Kind[]> = { lutas: ['luta', 'caça'], encontros: ['encontro', 'par', 'nascimento'], evolução: ['linhagem', 'espécie'], ilha: ['desembarque', 'paisagem', 'bananal', 'vulcão', 'incêndio', 'tempo', 'noite', 'crónica'], seguir: ['notável', 'batizado', 'bicho'] };
+/** A que velocidade o mundo anda de verdade: um mundo pesado pedido a 64× pode ir quase a 1×. */
+export function pace(s: { speed: number; tps: number }): number { if (!s.speed || !s.tps) return s.speed; const real = s.tps / 30; return Math.min(s.speed, [1, 4, 16, 64].find((v) => real <= v * 1.3) ?? 64); }
+export type Kind = 'paisagem' | 'bananal' | 'espécie' | 'crónica' | 'tempo' | 'noite' | 'nascimento' | 'caça' | 'batizado' | 'notável' | 'fome' | 'mar' | 'vulcão' | 'bicho' | 'luta' | 'encontro' | 'par' | 'incêndio' | 'linhagem' | 'desembarque';
 export interface Shot {
   n: number; kind: Kind; key: string; /** bicho a filmar, ou 0 */ id: number; prey: number; species: number; entry: Entry | null; why: string;
-  x: number; y: number; /** raio da ilha a mostrar, em unidades do mapa */ span: number;
+  x: number; y: number; /** raio da ilha a mostrar, em unidades do mapa */ span: number; /** não havia nada do que se pediu, e mostra-se outra coisa entretanto */ waiting?: boolean;
   arrive: number; hold: number; died: number;
 }
 export interface Caption { key: string; title: string; sub: string; text: string }
@@ -166,14 +174,22 @@ export function crowd(points: { x: number; y: number }[], cell = 260): { x: numb
 }
 
 /** Quanto interessa cada tipo de plano, antes de descontar os que se viram há pouco. */
-const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6 };
+const BASE: Record<Kind, number> = { crónica: 4, caça: 4.5, batizado: 4, nascimento: 3.5, notável: 3.2, noite: 3.2, tempo: 3, espécie: 2.6, fome: 1.5, mar: 2.2, vulcão: 2.4, bananal: 1.8, paisagem: 1.8, bicho: 1.6, luta: 5, encontro: 3.4, par: 3.6, incêndio: 5, linhagem: 3, desembarque: 4.4 };
 const REST = 7, MEMORY = 12;
 
+const pace1 = (s: Scene) => s.status.speed > 0 && s.status.speed <= 4;
 export class Director {
   shot: Shot | null = null;
+  focus: Focus = 'tudo'; private skip = false; private pin = 0;
+  /** Muda o que se quer ver. Quem pede para seguir fica com o bicho que já está à frente, se houver um. */
+  look(f: Focus): void { this.focus = f; this.pin = 0; if (f === 'seguir' && this.shot?.id && !this.shot.died) this.shot.hold = 1e9; else this.skip = true; }
+  /** Vai ter com um bicho e fica com ele. */
+  show(id: number): void { this.focus = 'seguir'; this.pin = id; this.skip = true; }
+  /** Passa à cena seguinte. */
+  next(): void { this.skip = true; }
   caption: Caption | null = null;
   private random: () => number; private travel: (shot: Shot, s: Scene) => number;
-  private scene!: Scene; private shots = 0; private seen = new Map<Kind, number>(); private recent: string[] = [];
+  private hot = 0; private scene!: Scene; private shots = 0; private seen = new Map<Kind, number>(); private recent: string[] = [];
   /** De cada conjunto de frases, qual foi a última: só se repete uma depois de passarem todas. */
   private turns = new Map<string, number>(); private told = new Map<string, number>(); private tells = 0;
   private maxId = 0; private newborn: { id: number; at: number }[] = []; private lastTick = -1;
@@ -183,12 +199,14 @@ export class Director {
   /** `travel` diz quanto demora a câmara a chegar a um plano novo, em milissegundos. */
   constructor(random: () => number, travel: (shot: Shot, s: Scene) => number) { this.random = random; this.travel = travel; }
 
+  /** Só quem está na água ou acabou de sair: desde quando lá está, e quando saiu, ou 0. E quem já se viu desembarcar. */
+  private shore = new Map<number, { since: number; out: number }>(); private landed: { id: number; at: number }[] = [];
   /** Depois de uma falha na ligação não se sabe o que aconteceu: começa um plano novo. */
-  reset(): void { this.shot = null; this.caption = null; this.line = null; this.last = null; this.maxId = 0; this.newborn = []; this.lastTick = -1; }
+  reset(): void { this.shot = null; this.caption = null; this.line = null; this.last = null; this.maxId = 0; this.newborn = []; this.lastTick = -1; this.shore.clear(); this.landed = []; }
   /** Chama-se algumas vezes por segundo. Atualiza `shot` e `caption`. */
   step(s: Scene): void {
     this.scene = s; this.watch(s);
-    if (!this.shot || this.over(s)) this.cut(s);
+    if (!this.shot || this.skip || this.over(s)) this.cut(s);
     this.speak(s);
   }
 
@@ -200,6 +218,16 @@ export class Director {
     for (const id of s.frame.critters.keys()) if (id > this.maxId) { if (this.maxId) this.newborn.push({ id, at: s.now }); if (id > top) top = id; }
     this.maxId = top;
     if (this.newborn.length > 12) this.newborn = this.newborn.slice(-12);
+    // Sair do mar só conta para quem lá estava há um bocado e já anda em seco há algum tempo: à beira de água entra-se e sai-se a toda a hora.
+    if (pace1(s)) for (const c of s.frame.critters.values()) {
+      const o = this.shore.get(c.id);
+      if (c.aloft) this.shore.delete(c.id);
+      else if (s.wet(c.x, c.y)) { if (!o || o.out) this.shore.set(c.id, { since: s.now, out: 0 }); }
+      else if (o && !o.out) { if (s.now - o.since > 12_000) o.out = s.now; else this.shore.delete(c.id); }
+      else if (o && s.now - o.out > 2500) { this.shore.delete(c.id); this.landed.push({ id: c.id, at: s.now }); }
+    } else this.shore.clear();
+    for (const id of this.shore.keys()) if (!s.frame.critters.has(id)) this.shore.delete(id);
+    this.landed = this.landed.filter((l) => s.now - l.at < 9000).slice(-12);
     if (!s.entries.length) return;
     if (this.read >= 0) for (const e of s.entries) { if (e.id <= this.read) break; if (!(e.type === 'morte' && e.title === this.mourned)) this.news.push({ e, at: s.now }); }
     this.read = s.entries[0]!.id;
@@ -214,14 +242,19 @@ export class Director {
     }
     if (t.kind === 'espécie' && !s.status.species.some((x) => x.id === t.species)) return true;
     if (t.kind === 'tempo' && s.status.weather !== t.why && since > 0) return true;
-    return since > t.hold || since > 9000 && this.news.some((n) => n.e.weight === 3 && t.kind !== 'crónica');
+    // Uma luta acaba depressa. Fica-se um pouco a ver o que sobrou dela.
+    if (t.kind === 'luta') { if (s.fights?.some((f) => f.by === t.id && f.to === t.prey || f.by === t.prey && f.to === t.id)) this.hot = s.now; else if (since > 0 && s.now - Math.max(this.hot, t.arrive) > 4500) return true; }
+    if (t.waiting && since > 4000 && (this.focus === 'lutas' ? s.fights?.length : this.focus === 'encontros' && s.glances?.length)) return true;
+    return since > t.hold || (this.focus === 'tudo' || this.focus === 'ilha') && since > 9000 && this.news.some((n) => n.e.weight === 3 && t.kind !== 'crónica');
   }
 
   // ---------- escolher ----------
   private cut(s: Scene): void {
-    const all = this.options(s), last = this.shot, fresh = all.filter((o) => o.kind !== last?.kind && o.key !== last?.key && !(o.id && o.id === last?.id));
+    this.skip = false; const any = this.options(s), only = this.focus === 'tudo' ? null : ONLY[this.focus], asked = only ? any.filter((o) => only.includes(o.kind)) : any, all = asked.length ? asked : any;
+    // Com um assunto pedido, dois planos seguidos podem ser do mesmo género. Do mesmo bicho, só se não houver mais nenhum.
+    const last = this.shot, fresh = all.filter((o) => (only || o.kind !== last?.kind) && o.key !== last?.key && !(o.id && o.id === last?.id));
     const p = (fresh.length ? fresh : all).reduce((a, b) => b.score > a.score ? b : a);
-    const shot: Shot = { id: 0, prey: 0, species: 0, entry: null, why: '', x: 0, y: 0, span: 750, ...p, n: ++this.shots, arrive: 0, hold: p.hold ?? (p.id && s.status.speed > 1 ? 10_500 : 13_000) + this.random() * 4000, died: 0 };
+    const shot: Shot = { id: 0, prey: 0, species: 0, entry: null, why: '', x: 0, y: 0, span: 750, ...p, n: ++this.shots, waiting: !asked.length, arrive: 0, hold: this.focus === 'seguir' && p.id ? 1e9 : p.hold ?? (p.id && s.status.speed > 1 ? 10_500 : 13_000) + this.random() * 4000, died: 0 };
     this.shot = shot; this.caption = null; this.line = null; this.last = null; this.act = { said: '', next: '', since: 0 };
     this.seen.set(shot.kind, shot.n);
     if (shot.entry) { this.news = this.news.filter((n) => n.e !== shot.entry); if (shot.entry.type === 'clima') this.seen.set('tempo', shot.n); }
@@ -244,20 +277,25 @@ export class Director {
     const sturdy = (c: Critter) => c.energy + 1.5 * (this.maxId - c.id) / Math.max(1, this.maxId - first);
     const any = (l: Critter[]) => { let best: Critter | undefined; for (let i = 0; i < 6 && l.length; i++) { const c = l[Math.floor(r() * l.length)]!; if (!best || sturdy(c) > sturdy(best)) best = c; } return best; };
 
+    // Alguém pediu este, e mais nenhum serve. Se entretanto morreu, escolhe-se outro.
+    const pinned = this.pin ? f.critters.get(this.pin) : undefined; this.pin = 0; if (pinned) { body('bicho', pinned); return out; }
     // Longe do centro só se vê mar, por isso a câmara passeia pelo meio.
-    if (!this.shots) return [{ kind: 'paisagem', key: 'ilha', x: 1200, y: 750, span: 750, hold: 10_000, score: 1 }];
-    add({ kind: 'paisagem', key: `p${this.shots}`, x: 700 + r() * 1000, y: 500 + r() * 500, span: 380 + r() * 250 });
-    const trees: { x: number; y: number }[] = []; for (let i = 0; i < s.trees.length; i += 2) trees.push({ x: s.trees[i]!, y: s.trees[i + 1]! });
+    const W = s.w ?? 2400, H = s.h ?? 1500, big = W > 2400;
+    if (!this.shots && this.focus === 'tudo') return [{ kind: 'paisagem', key: 'ilha', x: W / 2, y: H / 2, span: H / 2, hold: 10_000, score: 1 }];
+        const trees: { x: number; y: number }[] = []; for (let i = 0; i < s.trees.length; i += 2) trees.push({ x: s.trees[i]!, y: s.trees[i + 1]! });
+    // Num mundo de muitas ilhas, um sítio tirado à sorte é quase sempre mar: passeia-se por onde há árvores ou bichos.
+    const some = <T>(l: T[]) => l[Math.floor(r() * l.length)], spot = big ? some(r() < 0.5 && trees.length ? trees : list) : undefined;
+    add({ kind: 'paisagem', key: `p${this.shots}`, x: spot?.x ?? W * (0.29 + r() * 0.42), y: spot?.y ?? H * (0.33 + r() * 0.33), span: 380 + r() * 250 });
     const grove = crowd(trees); if (grove) add({ kind: 'bananal', key: 'bananal', x: grove.x, y: grove.y, span: 210 });
 
     t.species.slice(0, 8).forEach((x, i) => { const c = crowd(list.filter((o) => o.species === x.id)); if (c) add({ kind: 'espécie', key: `s${x.id}`, species: x.id, x: c.x, y: c.y, span: 190 }, i ? 0.75 : 1); });
     for (const { e } of this.news) {
-      const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: 1200, y: 750, span: 640, ...(s.volcano && OF_VOLCANO.has(e.type) ? { x: s.volcano.x, y: s.volcano.y, span: 330 } : {}), hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
+      const o: Pick0 = { kind: 'crónica', key: `c-${e.type}`, entry: e, x: W / 2, y: H / 2, span: H * 0.427, ...(s.volcano && OF_VOLCANO.has(e.type) ? { x: s.volcano.x, y: s.volcano.y, span: 330 } : {}), hold: Math.min(17_000, 9000 + e.text.length * 45) }, k = 0.5 + e.weight * 0.35;
       const c = e.ref && OF_BICHO.has(e.type) ? f.critters.get(e.ref) : undefined, g = e.ref && OF_SPECIES.has(e.type) ? crowd(list.filter((x) => x.species === e.ref)) : null;
       if (c) body('crónica', c, k * (wild ? 2.5 : 1), { entry: e, hold: o.hold! }); else add(g ? { ...o, species: e.ref!, x: g.x, y: g.y, span: 190 } : o, k);
     }
     const v = s.volcano; if (v && (v.on || v.name)) add({ kind: 'vulcão', key: 'vulcão', x: v.x, y: v.y, span: 260 }, v.on ? 2 : 1);
-    if (WEATHER[t.weather] && !fast) add({ kind: 'tempo', key: `t-${t.weather}`, why: t.weather, x: 800 + r() * 800, y: 550 + r() * 400, span: 420 });
+    if (WEATHER[t.weather] && !fast) add({ kind: 'tempo', key: `t-${t.weather}`, why: t.weather, x: spot?.x ?? W * (0.33 + r() * 0.33), y: spot?.y ?? H * (0.37 + r() * 0.27), span: 420 });
     // A 4× uma noite dura três segundos: só se filma a noite quando ela dura um plano inteiro.
     if (t.speed <= 1 && t.light < 0.35 && (!t.speed || f.tick % DAY > DAY * 0.8 || f.tick % DAY < 60)) {
       const g = crowd(list.filter((c) => c.glow >= 0.3)); if (g) add({ kind: 'noite', key: 'noite', x: g.x, y: g.y, span: 170 });
@@ -266,7 +304,21 @@ export class Director {
     if (s.notables) {
       for (const [kind, cards] of [['batizado', s.notables.mine], ['notável', s.notables.best]] as const) for (const n of cards.slice(0, 40)) { const c = f.critters.get(n.id); if (c && !(wild && n.why.startsWith('O mais velho'))) body(kind, c, 1, { why: n.why }); }
     }
+    const ashore = this.landed.map((l) => f.critters.get(l.id)).filter((c): c is Critter => !!c && !s.wet(c.x, c.y)); if (ashore.length) body('desembarque', some(ashore)!, 1, { span: 130 });
+    const blaze = s.burning?.length ? crowd(s.burning) : null; if (blaze) add({ kind: 'incêndio', key: 'incêndio', x: blaze.x, y: blaze.y, span: 230 });
+    // As espécies mais novas de que ainda há gente, com o que a crónica disse quando se separaram.
+    const young = s.entries.filter((e) => e.type === 'espécie' && e.ref).slice(0, 12); for (let i = 0; i < 4 && young.length; i++) {
+      const e = young.splice(Math.floor(r() * young.length), 1)[0]!, kin = list.filter((x) => x.species === e.ref), c = crowd(kin);
+      // Filma-se um deles, o mais perto do meio do grupo: de longe não se sabia quais eram.
+      if (c) body('linhagem', kin.reduce((p, q) => Math.hypot(q.x - c.x, q.y - c.y) < Math.hypot(p.x - c.x, p.y - c.y) ? q : p), 1, { key: `l${e.ref}`, species: e.ref!, entry: e, hold: 15_000, span: 120 });
+    }
     if (!fast) {
+      // Quando a câmara chega, uma luta sozinha já acabou. Vai-se aonde há mais, e a mais demorada costuma ser entre dois que se mordem.
+      const fights = (s.fights ?? []).flatMap((x) => { const a = f.critters.get(x.by), b = f.critters.get(x.to); return a && b ? [{ a, b, both: x.both }] : []; });
+      const worth = (x: (typeof fights)[number]) => fights.filter((o) => Math.hypot(o.a.x - x.a.x, o.a.y - x.a.y) < 200).length + (x.both ? 2 : 0) + r();
+      const fight = fights.map((x) => [worth(x), x] as const).sort((p, q) => q[0] - p[0]).slice(0, 3); for (const [, x] of fight) body('luta', x.a, 1, { prey: x.b.id, why: this.bout(x.a, x.b, x.both), span: 110 + x.a.r * 4, hold: 14_000 });
+      const meet = (kinds: number[]) => some((s.glances ?? []).filter((g) => kinds.includes(g.kind) && f.critters.has(g.id) && f.critters.has(g.other)));
+      for (const [kind, g] of [['encontro', meet([1, 2, 3, 4])], ['par', meet([5, 6])]] as const) if (g) body(kind, f.critters.get(g.id)!, 1, { prey: g.other, why: String(g.kind), span: 130 });
       const hunt = this.hunt(list); if (hunt) body('caça', hunt[0], 1, { prey: hunt[1].id, span: 130 });
       const thin = any(list.filter((c) => c.energy < 0.2)); if (thin) body('fome', thin);
     }
@@ -316,6 +368,7 @@ export class Director {
     } else if (t.kind === 'noite') {
       say([{ key: 'brilho', ok: () => this.scene.status.light < 0.5, say: [() => 'É noite, e alguns destes bichos brilham.', () => 'É noite. Estes trazem luz própria.'] }, lines('escuro', ['De noite, todos veem menos.', 'Brilhar gasta energia.']), LAND[0]!], cur); show('Noite', this.date(st));
     } else if (t.kind === 'bananal') { say(GROVE, cur); show('Bananal', this.date(st)); }
+    else if (t.kind === 'incêndio') { say([{ key: 'arde', say: ['O mato está a arder. O fogo passa de casa em casa com o vento.', 'O fogo para na água, na terra húmida e onde já ardeu.'].map((x) => () => x) }], cur); show('Fogo', this.date(st)); }
     else if (t.kind === 'vulcão') { say(FIRE, cur); show(s.volcano?.name || 'O vulcão', this.date(st)); }
     else { say(LAND, cur); show(st.speed > 16 ? `Ano ${Math.floor(st.tick / YEAR) + 1}` : st.date.split(',')[0]!, st.speed > 16 ? '' : this.date(st)); }
   }
@@ -358,6 +411,11 @@ export class Director {
     }
     this.caption = { key: this.line?.key ?? `${t.n}`, title: b.name, sub: b.species, text: this.line?.ok() ? this.line.text() : '' };
   }
+  private bout(a: Critter, b: Critter, both: boolean): string {
+    const same = a.species === b.species, size = b.r < a.r * 0.85 ? ', mais pequeno' : b.r > a.r * 1.15 ? ', maior do que ele' : '';
+    return `${both ? 'Mordeu e foi mordido por' : 'Mordeu'} ${same ? 'outro da própria espécie' : this.called(b.species)}${size}.`;
+  }
+  private called(species: number): string { const n = this.scene.nameOf?.(species); return n ? `um ${n}` : 'um bicho sem nome de espécie'; }
   private opening(t: Shot, s: Scene): Topic<Ctx> | null {
     if (t.kind === 'notável') { const k = t.why.split(':')[0]!; return { key: `n-${k}`, say: WHY[k] ?? [() => `${t.why}.`] }; }
     if (t.kind === 'caça') {
@@ -367,6 +425,13 @@ export class Director {
         ? [() => `Gosta de carne. A poucos passos está um ${name}, mais pequeno.`, () => `Tem por perto um ${name}, mais pequeno, e gosta de carne.`, () => `Um caçador, com um ${name} a poucos passos.`]
         : [() => 'Gosta de carne, e tem por perto um bicho mais pequeno.', () => 'A poucos passos está um bicho mais pequeno, de outra espécie.'] } : null;
     }
+    // Fica escrito o que se viu ao escolher a cena: a luta pode acabar antes de a câmara lá chegar.
+    if (t.kind === 'luta') return { key: 'luta', say: [() => t.why] };
+    if (t.kind === 'encontro' || t.kind === 'par') {
+      const o = s.frame.critters.get(t.prey), who = o ? o.species === s.frame.critters.get(t.id)?.species ? 'outro da mesma espécie' : this.called(o.species) : 'outro bicho';
+      return { key: `olhar-${t.why}`, say: [() => ({ 1: `Desvia-se de ${who}. Bichos daquela cor já o morderam.`, 2: `Desvia-se de ${who}.`, 3: `Vira-se para ${who}, de uma cor que mal conhece.`, 4: `Vira-se para ${who}.`, 5: 'Escolheu outro para terem uma cria.', 6: 'Recusou outro que podia ser par dele.' })[t.why] ?? ''] };
+    }
+    if (t.kind === 'desembarque') return { key: 'desembarque', say: [() => 'Estava na água e acabou de sair para terra.', () => 'Saiu do mar há pouco e anda agora em seco.'] };
     if (t.kind === 'fome') return TOPICS.find((x) => x.key === 'energia' && x.ok!(this.ctx()())) ?? null;
     if (t.kind === 'mar') return TOPICS.find((x) => x.key === 'nadar')!;
     return OPENING[t.kind] ?? null;

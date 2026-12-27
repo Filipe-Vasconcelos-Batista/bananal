@@ -12,6 +12,7 @@ import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
 import { drawLodged } from './lodgers';
 import { drawMound } from './larder';
+import { drawDam, drawPondShine } from './dams';
 import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
 import { YEAR } from './river';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
@@ -98,8 +99,10 @@ export class IslandMap {
   private meadow = new Meadow(); private kingdoms = new Realms();
   private hello: Hello;
 
-  constructor(canvas: HTMLCanvasElement, hello: Hello) {
-    this.canvas = canvas; this.hello = hello;
+  /** Pontos do ecrã por ponto da página, no máximo: uma televisão desenha devagar e vê-se de longe. */
+  private sharp: number;
+  constructor(canvas: HTMLCanvasElement, hello: Hello, sharp = 2) {
+    this.sharp = sharp; this.canvas = canvas; this.hello = hello;
     this.g = canvas.getContext('2d')!;
     this.palms = [0, 1].map((t) => this.paintPalm(undefined, t));
     this.fx = new Effects(hello, this.still);
@@ -110,7 +113,7 @@ export class IslandMap {
   destroy(): void { cancelAnimationFrame(this.raf); }
   get minZoom(): number { return Math.min(this.canvas.clientWidth / this.hello.w, this.canvas.clientHeight / this.hello.h) * 0.95; }
   resize(): void {
-    const d = Math.min(2, devicePixelRatio || 1);
+    const d = Math.min(this.sharp, devicePixelRatio || 1);
     this.canvas.width = Math.round(this.canvas.clientWidth * d); this.canvas.height = Math.round(this.canvas.clientHeight * d);
     if (!this.fitted && this.canvas.clientWidth) this.fit();
     this.bound();
@@ -342,6 +345,7 @@ export class IslandMap {
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
     if (hello.cones && !this.film) for (let i = 0; i < live.trees.length; i += 2) if (readCones(live.treeCones[i / 2]).fresh && seen(live.trees[i]!, live.trees[i + 1]!)) drawShoots(g, live.trees[i]!, live.trees[i + 1]!, this.still ? 0 : now / 1000, this.zoom);
+    if (hello.dams && !this.film) { if (this.zoom > 0.6) drawPondShine(g, live.ponds, hello.tw, hello.tile, this.still ? null : now / 1000, seen); for (const d of live.dams) if (seen((d.at % hello.tw + 0.5) * hello.tile, (Math.floor(d.at / hello.tw) + 0.5) * hello.tile)) drawDam(g, d, hello.tw, hello.tile, this.zoom); }
     if (!this.film) this.night.under(g, now, cur.tick);
     if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 

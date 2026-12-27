@@ -38,7 +38,11 @@ export const basin = (elevation: Float32Array, sea: number, rain: number, equato
 /** O que há nesta estação: `fresh` 1 rio e 2 lago, `bank` 1 onde se bebe, `near` a água doce mais próxima de cada casa, a direito. Os lagos nunca secam. */
 export interface Fresh { fresh: Uint8Array; bank: Uint8Array; near: Int32Array; /** lagos fora do que já era mar baixo: também têm algas */ ponds: number[] }
 export function freshNow(b: Waters, elevation: Float32Array, sea: number, k: number): Fresh {
-  const fresh = b.fresh.map((f, i) => f === 2 ? 2 : b.down[i]! >= 0 && b.flow[i]! * k >= SPRING ? 1 : 0), bank = new Uint8Array(fresh.length), ponds: number[] = [];
+  return edged(b.fresh.map((f, i) => f === 2 ? 2 : b.down[i]! >= 0 && b.flow[i]! * k >= SPRING ? 1 : 0), elevation, sea);
+}
+/** O mesmo, quando já se sabe que casas têm água doce: as margens, e onde fica a mais próxima. */
+export function edged(fresh: Uint8Array, elevation: Float32Array, sea: number): Fresh {
+  const bank = new Uint8Array(fresh.length), ponds: number[] = [];
   for (let i = 0; i < fresh.length; i++) {
     if (!fresh[i]) continue; if (fresh[i] === 2 && elevation[i]! > sea + 0.01) ponds.push(i);
     const x = i % TW, y = i / TW | 0; for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(TW - 1, x + 1); u++) bank[v * TW + u] = 1;

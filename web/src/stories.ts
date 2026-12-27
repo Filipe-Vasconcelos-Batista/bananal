@@ -14,6 +14,18 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'veneno', title: 'O veneno que andou de boca em boca', lead: 'Umas bananeiras passaram a ter veneno na fruta. Quem morreu disso foi uma caçadora.', where: 'Mundo «novena», anos 47 a 65',
+    body: [
+      'No ano 47 dei às bananeiras deste mundo um gene novo, que começava a zero em todas. A que o tiver põe veneno na fruta, e paga-o dando menos. O veneno não desaparece logo: fica algum tempo no corpo de quem comeu, e passa para quem o morder ou lhe comer a carne.',
+      'Nenhum bicho nasce a saber qual é a fruta má. Durante quase seis anos ninguém morreu dela.',
+      'Doze anos depois morreu a Olímpia, em Tâmara. Era uma Nanivagus marinus, vivia da caça e já tinha matado um bicho. Tinha o corpo cheio de veneno, e 64 partes em cada cem não vinham de fruta que ela tivesse comido. Vinham de outros corpos. O último que mordeu e o trazia era da espécie dela.',
+      'Foi a primeira vez que o cronista viu uma árvore matar assim, através de outros. Pelo caminho houve pelo menos três: a árvore que fez o veneno, quem lhe comeu a fruta e quem o comeu a ele. A árvore não ganhou nada com esta morte.',
+      'No ano 65 havia 917 bananeiras de pé, e 381 já tinham algum veneno que se notasse.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Mortos por veneno que comeram, em cada ano', low: '0', high: '10', top: 10, series: [{ name: 'mortos', colour: RED, above: true, points: [[48, 0, ''], [49, 0, ''], [50, 0, ''], [51, 0, ''], [52, 0, ''], [53, 1, ''], [54, 0, ''], [55, 0, ''], [56, 0, ''], [57, 0, ''], [58, 2, ''], [59, 3, ''], [60, 1, ''], [61, 9, ''], [62, 3, ''], [63, 3, ''], [64, 4, ''], [65, 3, '']] }] }],
+    unknown: 'Se o veneno serve às árvores. Noutras ilhas fiz essa pergunta e não deu para saber. Aqui espalhou-se, mas pode ter sido sorte. E são poucos mortos: neste mundo morrem perto de seis mil bichos por ano, quase todos de fome.',
+  },
+  {
     key: 'maes', title: 'Mães de um mundo inteiro', lead: 'Uma nasceu depois de tudo ter acabado, a outra no meio de uma seca. Nada nelas dizia o que vinha aí.', where: 'Mundos «genesis», anos 1 a 189, e «mundo» (Lume), anos 22 a 313',
     body: [
       'Ao quarto dia da Génesis havia dois bichos vivos, os dois descendentes da Olímpia. Em terra havia centenas de bananeiras com fruta, e eles eram do mar e rapavam algas. No dia seguinte morreu o último.',
