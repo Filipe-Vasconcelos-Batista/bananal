@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { BANANA, DAY, MEAT, SEASON } from '../src/engine/config.ts';
 import { G, GENOME_LEN } from '../src/engine/genome.ts';
-import { DIMS, FRESH, HOSTS, KEEPS, LARVA, LAYS, LIVES, Lodgers, MEDDLES, ROOM, SLOWS, WORM } from '../src/engine/lodgers.ts';
+import { FRESH, HOSTS, KEEPS, LARVA, LAYS, LIVES, Lodgers, MEDDLES, ROOM, SOFTENS, WORM } from '../src/engine/lodgers.ts';
 import { tileAt } from '../src/engine/terrain.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 import { encodeLodged } from '../src/frame.ts';
@@ -26,8 +26,8 @@ test('o gene começa a zero, muda um pouco de cada vez, e nunca sai de 0 a 1', (
   l.frozen = true; l.lay(1, 0.4, 0); assert.equal(l.eggs.get(1)![0], 0.4);
 });
 test('mexer custa sempre o mesmo, e só muda o corpo onde a ligação não está cortada', () => {
-  for (const idle of [false, true]) { const l = new Lodgers(1, idle); l.larvae.set(1, 1); l.arrive(2, 0, 0); assert.equal(l.toll(1), LARVA + MEDDLES); assert.equal(l.toll(2), WORM); assert.equal(l.toll(3), 0); assert.equal(l.legs(1), idle ? 1 : 1 - SLOWS); assert.equal(l.eyes(1), idle ? 1 : 1 - DIMS); assert.equal(l.legs(2), 1); }
-  const w = empty(), c = put(w, 500, 500), far = w.senses(c); w.lodgers!.larvae.set(c.id, 1); assert.ok(Math.abs(w.senses(c) / far - 1 + DIMS) < 1e-9);
+  for (const idle of [false, true]) { const l = new Lodgers(1, idle); l.larvae.set(1, 1); l.arrive(2, 0, 0); assert.equal(l.toll(1), LARVA + MEDDLES); assert.equal(l.toll(2), WORM); assert.equal(l.toll(3), 0); assert.equal(l.flesh(1), idle ? 1 : 1 + SOFTENS); assert.equal(l.flesh(2), 1); }
+  const w = empty(), c = put(w, 500, 500), o = put(w, 505, 500), lost = () => { o.health = 1; w.wound(c, o, 0.05, 0.05, false, false, 1); return 1 - o.health; }, plain = lost(); w.lodgers!.larvae.set(o.id, 1); assert.ok(Math.abs(lost() / plain - 1 - SOFTENS) < 1e-9);
 });
 test('de quem come plantas para a carne dele, e daí para quem a comer enquanto está fresca', () => {
   const w = empty(), l = w.lodgers!, a = put(w, 500, 500); l.eggs.set(tileAt(500, 500), [0.7, 1e9]); for (let k = 0; k < 60 && !l.larvae.size; k++) { w.tick++; a.energy = 1; w['addFood'](BANANA, 500, 500, 0, w.tick - 900); w.eat(a, w['nf'] - 1, false); } assert.equal(l.larvae.get(a.id), 0.7);

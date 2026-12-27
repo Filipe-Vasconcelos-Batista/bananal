@@ -14,12 +14,12 @@ export function drawLodged(g: CanvasRenderingContext2D, [larva, worms]: Lodged, 
   if (worms) for (const [w, ink] of [[0.24, '#10213f'], [0.12, '#ffd9d0']] as const) { g.lineWidth = r * w; g.strokeStyle = ink; g.beginPath(); g.moveTo(-r * 0.55, -r * 0.3); g.bezierCurveTo(-r * 0.95, -r * 0.1, -r * 0.35, r * 0.1, -r * 0.8, r * 0.34); g.stroke(); }
   g.restore();
 }
-export interface Lodging { larva: number | null; worms: number; /** o que lhe resta da velocidade e da vista */ legs: number; eyes: number; /** o que gasta a mais, parado */ keep: number }
+export interface Lodging { larva: number | null; worms: number; /** quantas vezes o mal de sempre lhe faz uma dentada */ flesh: number; /** o que gasta a mais, parado */ keep: number }
 const pct = (v: number): string => `${Math.max(1, Math.round(v * 100))}%`;
 /** Que hóspedes tem e o que lhe fazem, em palavras. */
 export function lodges(o: Lodging): string {
   if (o.larva === null && !o.worms) return 'Não tem hóspedes: nem larva, nem adultos.';
-  const larva = o.larva === null ? '' : `Engoliu um ovo com a comida, e tem uma larva no corpo. ${o.larva < 0.03 ? 'Ela quase não mexe nele.' : o.legs > 0.995 && o.eyes > 0.995 ? 'Ela tenta mexer nele, mas não lhe muda nada.' : `Ela mexe nele: anda ${pct(1 - o.legs)} mais devagar e vê ${pct(1 - o.eyes)} menos longe.`} Só se reproduz se alguém o comer.`;
+  const larva = o.larva === null ? '' : `Engoliu um ovo com a comida, e tem uma larva no corpo. ${o.larva < 0.03 ? 'Ela quase não mexe nele.' : o.flesh < 1.005 ? 'Ela tenta mexer nele, mas não lhe muda nada.' : `Ela enfraquece-o: cada dentada que leva faz-lhe mais ${pct(o.flesh - 1)} de mal.`} Só se reproduz se alguém o comer.`;
   const worms = o.worms ? `Comeu carne com larvas, e tem ${o.worms === 1 ? 'um parasita adulto' : `${o.worms} parasitas adultos`} na barriga. Vai largando ovos deles por onde passa.` : '';
   return [larva, worms, `Por causa disto gasta mais ${pct(o.keep)} parado.`].filter(Boolean).join(' ');
 }

@@ -1030,7 +1030,7 @@ export class World {
   /** Até onde vê agora, já com o mato em que está metido. Quem voa anda por cima dele. */
   sees(c: Creature, far = this.senses(c)): number { return this.brush && !this.brushClear && !(this.wings && this.aloft(c)) ? through(far, this.brush.wood[tileAt(c.x, c.y)]!) : far; }
   /** Até onde chegam os sentidos, sem contar com o mato. De dentro de uma toca vê-se pouco. */
-  senses(c: Creature): number { let far = c.range * this.sight(c); if (this.lodgers) far *= this.lodgers.eyes(c.id); return c.hid ? Math.min(PEEK, far) : far; }
+  senses(c: Creature): number { const far = c.range * this.sight(c); return c.hid ? Math.min(PEEK, far) : far; }
   /** A partir daqui há cardumes no mar fundo. Só para as experiências, `barren` deixa-o vazio. */
   deepen(barren = false): void {
     const rng = new Rng(this.seed ^ 0x5f356495), shoals = barren ? [] : wildShoals(deepTiles(this.terrain.elevation, this.sea), rng);
@@ -1170,7 +1170,7 @@ export class World {
     this.emit('hóspedes', { bichos: l.larvae.size, mexe: Math.round(l.mean() * 100), em: first.name, para: then.name });
   }
   /** O que leva de hóspedes, e o que lhe fazem. */
-  private lodging(c: Creature, l: Lodgers) { return { larva: l.larvae.get(c.id) ?? null, worms: l.worms.get(c.id)?.length ?? 0, legs: l.legs(c.id), eyes: l.eyes(c.id), keep: l.toll(c.id) }; }
+  private lodging(c: Creature, l: Lodgers) { return { larva: l.larvae.get(c.id) ?? null, worms: l.worms.get(c.id)?.length ?? 0, flesh: l.flesh(c.id), keep: l.toll(c.id) }; }
   /** Acabou uma estação. Se foi de festa e saiu muita fruta guardada, é notícia. */
   private endFeast(f: Feast, harsh: boolean): void {
     if (this.trees.length && f.given >= PLENTY * this.trees.length && this.tick - f.told >= FEAST_QUIET * YEAR) { f.told = this.tick; this.emit('festa', { frutos: f.given, arvores: this.trees.length, guardam: Math.round(100 * this.trees.reduce((s, t) => s + t.genes![F.feast]!, 0) / this.trees.length) }); }
@@ -2571,7 +2571,6 @@ export class World {
     const force = Math.max(0, out[0]!); let pace = 1, { upkeep, vmax } = c;
     if (this.buoy && this.weight && (wet || ford) && c.size > 0.5) { const [keep, quick] = this.borne(c, swim); upkeep *= keep; vmax *= quick; }
     if (this.brine && !air && !wet && !ford) upkeep *= 1 + TOIL * (1 - c.legs);
-    if (this.lodgers) vmax *= this.lodgers.legs(c.id);
     if (this.sleep) { vmax *= unsteady(c.tired); if (c.asleep) upkeep *= SAVES; }
     if (this.breath) { pace = paceOf(c.gait, c.wind); c.wind = breathe(c.wind, force, c.gait.lasts); }
     const burying = !!this.larder && this.tick < c.busy; if (burying) pace *= SLOWED;
@@ -2704,7 +2703,7 @@ export class World {
   wound(c: Creature, o: Creature, grip: number, even: number, inside: boolean, first: boolean, worth: number): void {
     if (this.atOnce) { if (o.health <= 0) { if (this.company) this.join(c, o); return; } if (inside) this.reveal(c, o, first); }
     // O veneno que entrou agora também conta como dor, embora só se sinta depois.
-    const had = o.health - o.dose, whole = o.health;
+    const had = o.health - o.dose, whole = o.health; if (this.lodgers) grip *= this.lodgers.flesh(o.id);
     if (!worth) { /* só nas experiências: de dentro da toca não magoa */ } else if (this.attacks) this.strike(c, o, grip, even); else o.health -= grip;
     if (inside) this.tally(c, o, whole - Math.max(0, o.health)); if (this.poison) this.lick(c, o, this.poison, whole - Math.max(0, o.health));
     o.attacker = c.id; if (o.asleep) { o.asleep = false; o.out[0] = 1; } if (this.company) this.join(c, o);
@@ -3027,7 +3026,7 @@ export class World {
       /** Onde há jubas: o gene, quanto cresce agora à vista, quanto cresce com ela toda eriçada, e o que gasta por a ter, em partes de um. */ display: this.display ? { mane: c.genome[G.mane]!, now: swollen(c.genome[G.mane]!, c.out[4]!), most: swollen(c.genome[G.mane]!, 1), upkeep: MANE_KEEP * c.genome[G.mane]! } : null,
       /** Onde a fruta tem sabores: o paladar, o nome dele, e quantas das árvores vivas lhe dão mais do que o normal. */ flavour: this.flavours ? { palate: c.genome[G.palate]!, name: flavourName(c.genome[G.palate]!), good: this.trees.filter((t) => match(gap(t.genes![F.flavour]!, c.genome[G.palate]!)) >= scaleOf(this.flavours!.owed)).length, trees: this.trees.length } : null,
       /** Onde a fruta pode ser venenosa: o fígado, o que ele custa e quanto do mal tira, o veneno que tem no corpo, a saúde que lhe tira num dia se ficasse na mesma, a parte que veio de outros corpos, e o que pensa de cada cor de fruta. */ poison: this.poison ? this.sickly(c, this.poison) : null,
-      /** Onde há o parasita de duas casas: quanto mexe a larva que tem, ou nada, quantos adultos, o que lhe resta da velocidade e da vista, e o que gasta a mais. */ lodging: this.lodgers ? this.lodging(c, this.lodgers) : null,
+      /** Onde há o parasita de duas casas: quanto mexe a larva que tem, ou nada, quantos adultos, quantas vezes o mal de sempre lhe faz uma dentada, e o que gasta a mais. */ lodging: this.lodgers ? this.lodging(c, this.lodgers) : null,
       encounters: this.encounters ? { views: [...c.memory.views], known: [...c.memory.known] } : null,
       courtship: this.courtship ? { choosy: c.genome[G.choosy]!, fancy: c.genome[G.fancy]!, /** instantes que pode esperar por um par, e os que já esperou */ patience: PATIENCE * c.genome[G.choosy]!, waited: c.wait } : null,
       company: this.company ? { shared: c.shared } : null,

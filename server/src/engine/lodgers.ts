@@ -10,27 +10,29 @@ import { Rng } from './rng.ts';
  *    dentro dele. Se ninguém a comer, acaba ali.
  * 4. Um adulto também gasta energia de quem o leva, e enquanto vive larga ovos onde ele estiver. Num bicho cabem vários.
  *
- * O parasita tem um gene só, `mexe`, de 0 a 1, que começa a zero: quanto a larva altera o corpo onde está. Altera-o para pior: fica com as pernas mais lentas
- * e vê menos longe. E custa: uma larva que mexe mais gasta mais do hospedeiro, que pode morrer de fome num sítio onde ninguém o come a tempo.
- * Nada aqui diz que um bicho assim é mais caçado. Pode ser, ou pode só morrer mais cedo.
+ * O parasita tem um gene só, `mexe`, de 0 a 1, que começa a zero: quanto a larva altera o corpo onde está. Rói-lhe a pele
+ * e o músculo, e cada dentada que ele leva entra mais fundo. E custa: uma larva que mexe mais gasta mais do hospedeiro, que pode morrer de fome num sítio onde
+ * ninguém o come a tempo. Nada aqui diz que um bicho assim é mais comido. Pode ser, ou pode só morrer mais cedo.
+ *
+ * A primeira versão deixava-o mais lento e com a vista mais curta. Medi-a em duas ilhas, e esses não eram mais caçados: quem mal anda também encontra menos gente.
  *
  * Os bichos não o sentem, nem a larva nem os ovos, e não há gene nenhum que lhe resista. Não é a doença que passa de uns para os outros (ver parasites.ts),
  * nem as carraças (ver cleaning.ts).
  */
 /** Quanto a larva soma ao que o corpo gasta parado: só por lá estar, e por mexer o mais que pode. */
-export const LARVA = 0.05, MEDDLES = 0.3;
-/** Parte da velocidade e parte da vista que tira a larva que mexe o mais que pode. */
-export const SLOWS = 0.5, DIMS = 0.5;
+export const LARVA = 0.05, MEDDLES = 0.6;
+/** Quanto mais fundo entra uma dentada em quem tem a larva que mexe o mais que pode: com 2, faz três vezes o mal de sempre. */
+export const SOFTENS = 2;
 /** Quanto cada adulto soma ao que o corpo gasta parado, e quantos cabem num bicho. */
 export const WORM = 0.05, ROOM = 4;
 /** Quanto dura um adulto, um ovo no chão, e uma larva na carne de um morto. */
-export const LIVES = DAY * 4, KEEPS = DAY * 3, FRESH = DAY / 4;
+export const LIVES = DAY * 4, KEEPS = DAY * 3, FRESH = DAY / 12;
 /** De quantos em quantos instantes cada adulto larga ovos. */
 export const LAYS = 40;
 /** Probabilidade de engolir um ovo, por unidade de energia comida onde os há: com uma banana madura é perto de metade. */
 export const SWALLOWS = 0.01;
 /** De uma geração para a outra, com que probabilidade muda o gene, e quanto. */
-export const CHANCE = 0.5, STEP = 0.06;
+export const CHANCE = 0.5, STEP = 0.12;
 /** Quantos ovos chegam de fora, e com que probabilidade por dia, depois de se acabar. Vêm todos com o gene a zero. */
 export const COME = 80 * AREA, RETURNS = 0.1;
 /** Notícia: quanto mexem em média as larvas, e em quantos bichos têm de estar. */
@@ -54,9 +56,8 @@ export class Lodgers {
   idle: boolean; frozen = false;
   constructor(seed: number, idle = false) { this.rng = new Rng(seed ^ 0x5bd1e995); this.idle = idle; }
 
-  /** O que resta da velocidade e da vista. */
-  legs(id: number): number { return this.idle ? 1 : 1 - SLOWS * (this.larvae.get(id) ?? 0); }
-  eyes(id: number): number { return this.idle ? 1 : 1 - DIMS * (this.larvae.get(id) ?? 0); }
+  /** Quantas vezes o mal de sempre lhe faz uma dentada. */
+  flesh(id: number): number { return this.idle ? 1 : 1 + SOFTENS * (this.larvae.get(id) ?? 0); }
   /** O que somam ao que o corpo gasta parado, em partes disso. */
   toll(id: number): number { const m = this.larvae.get(id); return (m === undefined ? 0 : LARVA + MEDDLES * m) + WORM * (this.worms.get(id)?.length ?? 0); }
 
