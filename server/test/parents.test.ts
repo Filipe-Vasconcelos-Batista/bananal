@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { decodeGenome, encodeGenome, G, NG, NH, NI, randomGenome, samePieces, widen, type Genome } from '../src/engine/genome.ts';
-import { COPY, follow, handed } from '../src/engine/parents.ts';
+import { COPY, follow, handed, passed } from '../src/engine/parents.ts';
 import { Rng } from '../src/engine/rng.ts';
-import { changed, newTuned, OPENS, packTuned, unpackTuned } from '../src/engine/tuning.ts';
+import { changed, newTuned, OPENS, packTuned, SENSES, unpackTuned } from '../src/engine/tuning.ts';
+import { narrate } from '../src/chronicle.ts';
 import { World } from '../src/engine/world.ts';
 import { NEWCOMERS, welcome } from '../src/newcomers.ts';
 
@@ -35,7 +36,7 @@ test('uma peça copiada há pouco aprende com o original', () => {
 });
 test('desligada não deixa rasto, ligá-la não gasta a sorte da ilha, e sem ligações abertas não muda nada', () => {
   const off = island(() => {}, false); assert.doesNotMatch(print(off), /upbringing/); assert.equal(off.inspect(off.creatures[0]!.id)!.tuning!.handed, undefined);
-  const plain = (on: boolean) => { const w = new World(12, true, 2), spawn = w.spawn.bind(w); w.spawn = (g, ...rest) => { const v = g.slice(); for (const k of OPENS) v[k] = 0; return spawn(v, ...rest); }; w.irrigate(); w.attune(); w.belittle(); run(w, 1500); if (on) assert.deepEqual(welcome(w, ['pais']), ['pais']); w.events.length = 0; return print(run(w, 800)).replace('"upbringing":true,', ''); };
+  const plain = (on: boolean) => { const w = new World(12, true, 2), spawn = w.spawn.bind(w); w.spawn = (g, ...rest) => { const v = g.slice(); for (const k of OPENS) v[k] = 0; return spawn(v, ...rest); }; w.irrigate(); w.attune(); w.belittle(); run(w, 1500); if (on) assert.deepEqual(welcome(w, ['pais']), ['pais']); w.events.length = 0; return print(run(w, 800)).replace('"upbringing":{"told":false},', ''); };
   assert.equal(plain(true), plain(false));
   const w = new World(12, true, 2); assert.equal(NEWCOMERS.pais!.has(w), false); w.apprentice(); assert.ok(w.tuning && w.raising && w.upbringing);
 });
@@ -48,4 +49,12 @@ test('guarda-se e volta igual a meio do que se está a aprender, e olhar não mu
     const w = island(more); run(w, 900); assert.ok(w.creatures.some((c) => c.tuned?.taught)); const b = World.load(JSON.parse(print(w))); assert.equal(print(b), print(w));
     for (let i = 0; i < 600; i++) { w.step(); b.step(); w.events.length = b.events.length = 0; if (i % 50 === 0) for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); } assert.equal(print(b), print(w));
   }
+});
+test('é notícia o hábito que passou por três, e só esse', () => {
+  const g = open(randomGenome(new Rng(3))), wise = newTuned(g, [], 1), pupil = newTuned(g, [], 1), last = newTuned(g, [], 1); for (let i = 0; i < wise.at.length; i += 4) for (let h = 0; h < NH; h++) { const p = wise.at[i + 2]! + h * wise.at[i + 3]!; wise.mind[p] = g[p]! * 1.6; }
+  for (let i = 0; i < 40; i++) follow(pupil, g, { mind: wise.mind, genome: g, tuned: wise }, 1); assert.equal(passed(pupil, g), null, 'só passou por dois'); assert.ok(handed(pupil, g).lived > 0.3);
+  for (let i = 0; i < 40; i++) follow(last, g, { mind: pupil.mind, genome: g, tuned: pupil }, 1); const h = passed(last, g)!; assert.ok(h.by > 0.1); assert.ok(SENSES[h.sense]);
+  const undone = { ...last, mind: g }; assert.equal(passed(undone, g), null, 'o que viveu desfê-lo');
+  const w = island(), c = w.creatures.find((x) => !w.suckles(x) || !x.parent)!; c.born = -9999; delete c.made; w['derive'](c); c.genome = g; c.tuned = last; w['lookForHabit'](w.upbringing!); const e = w.events.filter((x) => x.type === 'hábito'); assert.equal(e.length, 1); assert.match(narrate(e[0]!)!.text, /passou por três.*mais forte do que os genes mandavam/);
+  assert.equal(World.load(JSON.parse(print(w))).upbringing!.told, true);
 });
