@@ -20,6 +20,7 @@ const years = (ticks: number): string => {
 };
 /** «a, b e c», com os que lá estiverem. */
 const listed = (all: unknown[]): string => { const v = all.filter(Boolean); return v.length > 1 ? `${v.slice(0, -1).join(', ')} e ${v.at(-1)}` : String(v[0] ?? ''); };
+const died = (n: number): string => n === 1 ? 'morreu um' : `morreram ${n}`;
 const plural = (n: number, one: string, many: string) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
 
 /** O que uma espécie tem de seu, além do tamanho e do que come, e a partir de quanto se diz. São genes que só existem onde há a regra deles. */
@@ -93,7 +94,7 @@ function tell(e: WorldEvent): Entry | null {
       const people = plural(+d.total!, 'habitante', 'habitantes'), kinds = plural(+d.especies!, 'espécie', 'espécies');
       const alone = +d.especies! === 1 ? `Só têm nome os ${d.dominante}, que são ${d.dominantes}.` : null;
       const weather = d.frio === undefined ? '' : !+d.frio! && !+d.calor! ? ' Ninguém morreu de frio nem de calor.' : ` ${listed([+d.frio! && `${d.frio} de frio`, +d.calor! && `${d.calor} de calor`]).replace(/^/, +d.frio! + +d.calor! === 1 ? 'Morreu ' : 'Morreram ')}.`;
-      const parched = (+(d.sede ?? 0)! ? ` De sede morreram ${d.sede}.` : '') + (+(d.lava ?? 0)! ? ` A lava apanhou ${plural(+d.lava!, 'bicho', 'bichos')}.` : '') + weather;
+      const parched = (+(d.sede ?? 0)! ? ` De sede ${died(+d.sede!)}.` : '') + (+(d.lava ?? 0)! ? ` A lava apanhou ${plural(+d.lava!, 'bicho', 'bichos')}.` : '') + weather;
       const grass = d.erva === undefined ? '' : +d.erva! ? ` Da erva veio ${d.erva}% do que se comeu.` : ' Da erva quase ninguém tirou nada.', leaves = d.folhas === undefined ? '' : +d.folhas! ? ` Das folhas das árvores veio ${d.folhas}%${d.erva === undefined ? ' do que se comeu' : ''}.` : ' Nas folhas das árvores quase ninguém tocou.', night = d.noite === undefined ? '' : ` De noite comeu-se ${d.noite}% de tudo.`;
       const deep = d.fundo === undefined ? '' : +d.fundo! ? ` Do mar fundo veio ${d.fundo}%${d.erva === undefined ? ' do que se comeu' : ''}.` : ' Do mar fundo quase ninguém tirou nada.';
       const burrow = d.tocas === undefined ? '' : +d.tocas! ? ` Em cada dia, ${d.tocas}% dos bichos dormiram numa toca.` : ' Quase ninguém dormiu numa toca.', marks = d.territorios === undefined ? '' : ` Em ${d.territorios}% da terra cheira sobretudo a uma só cor.`;
