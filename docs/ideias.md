@@ -6,7 +6,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **Se o mundo nunca parar de mudar, a variedade fica?** Uma mudança na comida abre espaço por uns anos, e depois fecha-se. Falta ver o que acontece se ela se repetir.
+- **Viver mais devagar.** Um corpo que gasta menos e faz tudo mais tarde: crescer, ter crias, envelhecer. Vê-se se aparece onde há menos comida.
 - **Árvores que crescem.** Hoje nascem já adultas. Hão de nascer rasteiras e crescer com a luz que apanham, umas com pressa e madeira fraca, outras devagar e para durar.
 
 ## As próximas, por ordem
@@ -19,6 +19,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Que nunca chegaram a ser feitas
 
+- **Um mundo grande que nunca pára de mudar.** Em cinco ilhas pequenas pareceu que a mudança repetida guarda variedade, mas não chegou para o dizer. Merece ilhas novas, e um mundo com espaço para as espécies fugirem.
 - **Viver mais tempo.** Esticar a vida quase não muda nada: nos mundos de hoje só cerca de 1% morre de velho, e os outros morrem antes, quase todos de fome. O que falta experimentar é viver mais devagar, a gastar menos e a ter menos crias.
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.

@@ -285,6 +285,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Quem come o mato protege as árvores do fogo? | Sim. Morreram queimadas 2,95 árvores em cada cem por ano onde os bichos abrem o mato, e 12,66 onde ele fica como estava. Nenhum o faz por isso |
 | Com o limite das árvores no sítio, elas ficam mais diferentes umas das outras? | Não sei. Diferem 0,208 com o limite no sítio, e 0,207 com o máximo antigo |
 | Uma mudança na comida abre espaço por uns anos? | Sim. Nos cinco anos a seguir contaram-se 5,587 modos de vida, contra 4,463 onde nada mudou. Houve também mais bichos, e ao fim de dez anos já não se notava |
+| Se a mudança se repetir, a variedade fica? | Não sei. Onde a comida mudava de cinco em cinco anos houve 4,524 modos de vida, contra 3,657. Foi assim em quatro das cinco ilhas |
 | Com fruta que amadurece há mais maneiras de viver? | Não sei. Contaram-se 3,645 modos de vida onde a fruta se come madura, e 3,713 onde se come verde |
 | As árvores passam a defender a fruta verde? | Não sei. O gene que a torna dura subiu até 0,134 onde serve a quem o paga, e 0,091 onde calha a outra árvore. Não chega para distinguir do acaso |
 | Com a fruta em festa, os bichos passam por mais altos e baixos? | Sim. O número de bichos oscilou 0,578 onde as árvores largam a fruta guardada todas juntas, e 0,305 onde cada uma larga na sua altura |

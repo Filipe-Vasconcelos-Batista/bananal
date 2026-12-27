@@ -2162,3 +2162,14 @@ A primeira maneira de mexer que experimentei não servia. Uma larva que deixava 
 ./dev.sh server node src/tenants.ts 1901 25 muda > ilhas/1901-muda.json # semente, anos; «finge» é o controlo, em que o gene custa e não faz nada, «degrau» e «degrau-finge» dão um gene à sorte a cada ovo, «sem» é a ilha sem a regra
 ./dev.sh server node src/tenants.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Se a mudança se repetir, a variedade fica?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-vaivem.md) estão à parte. Em cinco ilhas (sementes 1951 a 1955) a fruta passou de mole a dura e voltou atrás, de cinco em cinco anos. Nas mesmas ilhas, sem mais mudanças, ficou sempre dura. Nos últimos 20 anos houve em média 4,524 modos de vida onde a mudança não parou, contra 3,657. A diferença é 0,867, com um erro-padrão de 0,431: são 2,01, e o limite era 2,78.
+
+Aponta para o sim em quatro das cinco, e não é por haver mais bichos: foram 257 contra 247. Mas uma das ilhas deu o contrário, e com cinco não chega para dizer.
+
+```bash
+./dev.sh server node src/flux.ts 1951 35 alterna > ilhas/1951-alterna.json # semente, anos; o outro braço é «fica»
+./dev.sh server node src/flux.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
