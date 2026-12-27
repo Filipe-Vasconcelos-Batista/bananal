@@ -37,6 +37,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## Das conversas de 27 de dezembro
 
 - **O mar sem ar.** Um aquecimento ou uma cinza muito grande tira o ar à água, e quem só vive no mar fica sem lugar. Tem de vir como consequência, não como castigo solto.
-- **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia.
+- **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.
 - **Pais que defendem, com infância.** O cuidado que há só dá comida, e está desligado em todos os mundos. Experimentar infância e cuidado juntos, com os pais a afastar quem ameaça a cria.
 - **Quanto se vive, por herança.** Hoje depende só do tamanho. Um corpo que dura mais gastaria energia a reparar-se. Por agora só três mortes em cada mil são de velhice, por isso vem depois da infância.
