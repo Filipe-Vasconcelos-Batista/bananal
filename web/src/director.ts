@@ -52,6 +52,8 @@ const OF_QUAKE = new Set(['terramoto', 'onda', 'barragem']);
 // ---------- palavras ----------
 const num = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
 const plural = (n: number, one: string, many: string) => n === 1 ? one : `${num(n)} ${many}`;
+/** De dez em dez, para a legenda não fazer contagem decrescente. */
+const tens = (v: number): string => `${Math.round(v * 10) * 10}%`, left = (v: number): string => v < 0.05 ? 'já quase não tem energia.' : `só lhe resta ${tens(v)} da energia.`;
 const kids = (n: number) => plural(n, 'uma cria', 'crias'), preys = (n: number) => plural(n, 'uma presa', 'presas'), meals = (n: number) => plural(n, 'uma refeição', 'refeições');
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 const cap = (s: string) => s[0]!.toUpperCase() + s.slice(1);
@@ -86,7 +88,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'nadar', ok: ({ b }) => b.genes[5]! > 0.65 || b.genes[5]! < 0.2, say: [({ b }) => b.genes[5]! > 0.65 ? 'É bom nadador.' : 'Tem pouco jeito para nadar.', ({ b }) => b.genes[5]! > 0.65 ? 'Mexe-se melhor na água do que em terra.' : 'Mexe-se melhor em terra do que na água.'] },
   { key: 'cuidado', ok: ({ b }) => b.genes[6]! > 0.7 || b.genes[6]! < 0.2, say: [({ b }) => b.genes[6]! > 0.7 ? 'Dá muita da sua energia a cada cria.' : 'Dá pouca da sua energia a cada cria.'] },
   { key: 'agora', ok: (c) => slow(c) && c.act !== '', say: [(c) => `Neste momento ${c.act}.`, (c) => `Agora ${c.act}.`, (c) => `${cap(c.act)}.`] },
-  { key: 'energia', ok: (c) => slow(c) && (c.b.energy < (c.held ? 0.35 : 0.25) || c.b.energy > (c.held ? 0.78 : 0.88)), say: [({ b }) => b.energy < 0.4 ? `Está com fome: a energia vai em ${pct(b.energy)}.` : `Está saciado: a energia vai em ${pct(b.energy)}.`, ({ b }) => b.energy < 0.4 ? `Só lhe resta ${pct(b.energy)} da energia. Tem fome.` : `Tem a energia a ${pct(b.energy)}.`] },
+  { key: 'energia', ok: (c) => slow(c) && (c.b.energy < (c.held ? 0.35 : 0.25) || c.b.energy > (c.held ? 0.78 : 0.88)), say: [({ b }) => b.energy < 0.4 ? `Está com fome: ${left(b.energy)}` : `Está saciado: a energia vai em ${tens(b.energy)}.`, ({ b }) => b.energy < 0.4 ? `Tem fome: ${left(b.energy)}` : `Tem a energia a ${tens(b.energy)}.`] },
   { key: 'saúde', ok: (c) => slow(c) && c.b.health > 0 && c.b.health < (c.held ? 0.9 : 0.75), say: [({ b }) => `A saúde vai em ${pct(b.health)}.`, ({ b }) => `Já não está inteiro: tem a saúde a ${pct(b.health)}.`] },
   { key: 'fôlego', ok: (c) => slow(c) && !!c.b.breath && c.b.breath.left < 0.05 && c.b.breath.slow < 0.75 * c.b.breath.fast, say: [() => 'Está esfalfado, e por isso corre mais devagar.', () => 'Ficou sem fôlego. Só o recupera se abrandar.'] },
   { key: 'opinião', ok: ({ b }) => !!b.taste && Math.max(...b.taste.likes.map(Math.abs)) >= 0.5, say: [({ b }) => `Do que já comeu, ${lesson(b.taste!.likes)}.`, ({ b }) => `Ao longo da vida, ${lesson(b.taste!.likes)}.`] },

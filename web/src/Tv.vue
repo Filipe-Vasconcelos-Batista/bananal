@@ -125,7 +125,7 @@ watch(() => state.status?.season, (s) => { if (map) map.season = s ?? 0; });
         <h2>{{ words[0] }}</h2>
         <p v-if="scene.waiting" class="tv-wait">Agora não encontro nada para «{{ ANGLES[at]![1] }}». Mostro-te isto enquanto espero.</p>
         <div v-if="mine" class="tv-faces"><Sticker :look="mine" :size="150" :grow="1.5" /><template v-if="other"><span>{{ scene.kind === 'luta' ? 'contra' : 'e' }}</span><Sticker :look="other.look" :size="150" :grow="1.5" /></template></div>
-        <template v-if="caption"><h3>{{ caption.title }}</h3><p v-if="caption.sub" class="tv-sub">{{ caption.sub }}</p><p class="tv-said">{{ caption.text }}</p></template>
+        <template v-if="caption"><h3>{{ caption.title }}</h3><p v-if="caption.sub" class="tv-sub">{{ caption.sub }}</p><p class="tv-said">{{ caption.text }}</p></template><p v-else class="tv-wait">A câmara vai a caminho.</p>
         <dl v-if="bars.length"><div v-for="b in bars" :key="b.name"><dt>{{ b.name }}</dt><dd><i :class="{ low: b.v < 0.3 }" :style="{ width: `${b.v * 100}%` }" /></dd></div></dl>
         <p v-if="!(kin && bars.length)" class="tv-note">{{ words[1] }}</p>
       </section>
