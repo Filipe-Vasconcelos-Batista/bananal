@@ -79,4 +79,7 @@ export const EXTRA: readonly Extra[] = [
   { name: 'fogo: frente', on: (w) => !!w.fire, feel: (w) => w.fire!.felt[2] },
   // O que aprendeu da cor da fruta mais próxima, de −1 (fez-lhe mal) a 1. Nenhum outro sentido fala da cor da fruta.
   { name: 'fruta: opinião', on: (w) => !!w.poison, feel: (w) => w.poison!.opinion },
+  // Quanto ar lhe falta, a quem está no mar, e de que lado há mais: positivo é o lado para onde vira a saída `virar` quando é positiva.
+  { name: 'ar na água: falta', on: (w) => !!w.seaAir, feel: (w, c) => w.seaAir!.short(w, c) },
+  { name: 'ar na água: lado', on: (w) => !!w.seaAir, feel: (w, c) => w.seaAir!.side(w, c) },
 ];

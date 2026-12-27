@@ -17,7 +17,7 @@ import { packRelief, unpackRelief } from './geography.ts';
  */
 /** Os grupos de sentidos, pela ordem dos genes, e o que cada um tem. A constante e o acaso não são sentidos e nunca ficam abertos. */
 export const SENSES = ['corpo', 'comida', 'bichos', 'sítio', 'cheiro', 'ouvido'] as const;
-const KINDS: readonly RegExp[] = [/^(energia|saúde|memória \d|sede|carraças: minhas|barriga: cheia|o meu calor)$/, /^(planta|carne|erva|cardume|despensa|fruta): /, /^(bicho|caçada): /, /^(luz|água aqui|água à frente|(água doce|toca|fogo): .*)$/, /^(cheiro|no vento|cheiro da comida): /, /^(barulho|grito): /];
+const KINDS: readonly RegExp[] = [/^(energia|saúde|memória \d|sede|carraças: minhas|barriga: cheia|o meu calor)$/, /^(planta|carne|erva|cardume|despensa|fruta): /, /^(bicho|caçada): /, /^(luz|água aqui|água à frente|(água doce|toca|fogo|ar na água): .*)$/, /^(cheiro|no vento|cheiro da comida): /, /^(barulho|grito): /];
 export const kindOf = (name: string): number => KINDS.findIndex((k) => k.test(name));
 export const OPENS = [G.openBody, G.openFood, G.openOthers, G.openPlace, G.openSmell, G.openSound] as const;
 const PLAIN = INPUTS.map(kindOf);
