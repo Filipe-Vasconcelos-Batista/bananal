@@ -62,6 +62,8 @@ export class Noise {
       const dx = (this.east[k]! - own * o.x) / l - o.x, dy = (this.south[k]! - own * o.y) / l - o.y, d = Math.hypot(dx, dy) + 1e-6, e = l * carries(d);
       all += e; side += e * (dy * cos - dx * sin) / d; ahead += e * (dx * cos + dy * sin) / d;
     }
+    // O chão a tremer ouve-se como qualquer outro barulho, e mais longe.
+    const q = w.quakes?.roar(w.tick, o.x, o.y); if (q) { const [e, dx, dy] = q; all += e; side += dy * cos - dx * sin; ahead += dx * cos + dy * sin; }
     const much = fills(all, this.made.get(c) ?? 0), h = this.heard; h[0] = much; h[1] = all ? much * side / all : 0; h[2] = all ? much * ahead / all : 0;
   }
   /** Escolhe-se sem gastar a sorte da ilha. */
