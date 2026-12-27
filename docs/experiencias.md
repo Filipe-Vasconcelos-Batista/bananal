@@ -2223,3 +2223,16 @@ Numa ilha pequena quase ninguém pasta. Para haver quem o fizesse, nos dois bra�
 ./dev.sh server node src/bristles.ts 2011 30 rija > ilhas/2011-rija.json # semente, anos; o outro braço é «cortado»
 ./dev.sh server node src/bristles.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Se quem pasta puder responder, a erva fica ainda mais rija?
+
+**Ao contrário: ficou menos rija.** O [critério, a previsão e os números](experiencias/2026-12-27-mos.md) estão à parte. Os bichos passaram a ter um gene, as mós, que começa a zero: dentes de moer, com que a erva rija se arranca e se aproveita melhor. Pagam-se em energia todos os dias e numa dentada mais fraca. Em cinco ilhas por braço (sementes 2031 a 2035), 30 anos cada, a rijeza média da erva nos últimos dez foi 0,188, contra 0,232 na mesma ilha com o gene a mudar e a custar o mesmo, mas sem ajudar em nada. A diferença é −0,044, com um erro-padrão de 0,012: são −3,63, e o limite era 2,78. Foi para baixo nas cinco.
+
+A rijeza não desceu: subiu nas duas, e mais devagar onde havia quem a moesse. O gene das mós chegou a 0,220 onde servia e a 0,098 onde não servia de nada. Isso só foi visto, não era a pergunta.
+
+Também aqui a manada é artificial: todos nasceram com corpo de quem vive de erva, e caiu só um terço da fruta. Quem a ilha fez nascer do nada trouxe as mós de um dos vivos, para o gene não se apagar. E as mós tiram sempre uma parte da rijeza, qualquer que ela seja. Com outra conta a resposta podia ser outra.
+
+```bash
+./dev.sh server node src/millers.ts 2031 30 moem > ilhas/2031-moem.json # semente, anos; o outro braço é «cortado»
+./dev.sh server node src/millers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

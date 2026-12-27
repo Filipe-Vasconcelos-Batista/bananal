@@ -29,7 +29,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
 - **O alarme dos outros.** Uma espécie que se aproveita do aviso de outra. O grito já existe.
 - **O construtor.** Alguém que muda o sítio, como um castor faz um lago, e muitos que passam a viver dele.
-- **Dentes para a erva rija.** A erva já se pode fazer rija onde a comem. Falta quem pasta poder responder, com uma barriga ou uns dentes que a aproveitem melhor e que se paguem noutro lado.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
 - **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
 - **Um arquipélago apressado.** Cada ilha no seu processador, com alguém a passar de vez em quando de uma para outra, só para ver milhares de anos. Perde-se o mar entre elas.
