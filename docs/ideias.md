@@ -7,7 +7,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## A ser feitas agora
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
-- **Árvores de inverno.** Folhas que caem com o frio e rebentam na primavera, com o que isso muda para quem vive delas.
 - **Pólen que mistura duas árvores.** Hoje cada semente vem de uma árvore só. Um inseto que anda de flor em flor podia levar genes de uma para a outra, e uma floresta passava a poder juntar duas invenções.
 
 ## As próximas, por ordem

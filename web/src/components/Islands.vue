@@ -56,6 +56,7 @@ const RULES: [string, [string, string][]][] = [
     ['clareira', 'Clareiras: as sementes pegam onde há luz, sem um máximo de árvores'],
     ['mangal', 'Mangal: há árvores que podem pegar no mar baixo, e a fruta que lá cai fica a boiar'],
     ['sombra', 'Morrer à sombra: uma árvore feita a que as vizinhas tapam o sol acaba por morrer'],
+    ['inverno', 'Árvores de inverno: onde gela o frio estraga as folhas, e há árvores que as largam antes'],
     ['rijeza', 'Erva rija: a erva ganha um gene, e pode ficar dura de comer mas lenta a crescer'],
     ['mos', 'Mós: dentes para a erva rija, que gastam e mordem mal (traz a erva rija)'],
     ['crescer', 'Árvores que crescem: nascem rasteiras, e umas têm pressa e outras duram'],
