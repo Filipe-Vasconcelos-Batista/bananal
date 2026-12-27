@@ -1,6 +1,11 @@
-import { DEEP, ISLES, SEA, SIZE, TH, TILE, TW } from './config.ts';
+import { DEEP, ISLES, OPEN, SEA, SIZE, TH, TILE, TW } from './config.ts';
 import { islesOf } from './isles.ts';
 import { Rng } from './rng.ts';
+
+/** Num mundo só de mar, os montes mais altos do fundo ficam a esta distância da superfície, e o mais fundo tem esta altura. */
+export const DROWNED = 0.012, PLAIN = 0.03;
+/** O relevo de uma ilha qualquer, espalmado até caber todo debaixo de água. */
+export const drown = (e: number): number => PLAIN + Math.max(0, Math.min(1, (e - 0.35) / 0.55)) * (SEA - DROWNED - PLAIN);
 
 export interface Terrain { elevation: Float32Array; fertility: Float32Array; shallow: number[]; land: number[]; /** a humidade de cada sítio, que não muda com o relevo */ moist: Float64Array }
 
@@ -37,8 +42,8 @@ export function makeTerrain(seed: number): Terrain {
     const i = y * TW + x;
     let e = 0, amp = 0.55, f = 0.055;
     for (let o = 0; o < 4; o++) { e += amp * n1(x * f + o * 17, y * f + o * 9); amp *= 0.5; f *= 2.1; }
-    const edge = edgeAt(x, y);
-    e = Math.max(0, Math.min(1, e * 1.05 + 0.08 - edge * 0.62));
+    const edge = OPEN ? 0 : edgeAt(x, y);
+    e = Math.max(0, Math.min(1, e * 1.05 + 0.08 - edge * 0.62)); if (OPEN) e = drown(e);
     elevation[i] = e;
     const m = moist[i] = n2(x * 0.09, y * 0.09) * 0.7 + n2(x * 0.24 + 5, y * 0.24) * 0.3;
     fertility[i] = e > SEA ? richness(m, e) : 0;

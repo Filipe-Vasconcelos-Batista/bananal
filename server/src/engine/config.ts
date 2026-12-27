@@ -5,7 +5,9 @@
  */
 export const SIZE = [1, 2, 3].includes(Number(process.env.MUNDO)) ? Number(process.env.MUNDO) : 1, AREA = SIZE * SIZE;
 /** Num mundo maior: uma ilha do tamanho de sempre em cada quadrado, com mar entre elas, ou um só continente. */
-export const ISLES = process.env.TERRA !== 'continente';
+export const ISLES = process.env.TERRA !== 'continente' && process.env.TERRA !== 'mar';
+/** Um mundo que começa só com mar: o fundo tem altos e baixos, e nenhum chega à superfície. A terra que houver há de fazer-se depois. */
+export const OPEN = process.env.TERRA === 'mar';
 export const W = 2400 * SIZE;
 export const H = 1500 * SIZE;
 export const TILE = 20;
