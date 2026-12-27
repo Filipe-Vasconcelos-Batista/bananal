@@ -2249,3 +2249,16 @@ A ilha é muito ajudada, igual nos dois braços. Todos os bichos nasceram com co
 ./dev.sh server node src/patrons.ts 2041 30 picam > ilhas/2041-picam.json # semente, anos; o outro braço é «cortado»
 ./dev.sh server node src/patrons.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Uma floresta que se cruza ajusta-se mais depressa ao clima?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-polen.md) estão à parte. Uma semente passou a poder ter mãe e pai: um enxame que anda nas flores de duas árvores leva pólen de uma para a outra, e cada gene da semente vem de uma das duas. Em cinco ilhas por braço (sementes 2061 a 2065), as árvores tiveram oito anos para se ajeitar ao clima. Depois aqueceu em toda a parte, e nesse instante entrou o pólen. Nos 20 anos seguintes, a distância média entre o gene do clima de cada árvore e o calor do sítio foi 0,215 onde se cruzam, e 0,228 na mesma ilha com o pai trocado pela própria mãe. A diferença é −0,014, com um erro-padrão de 0,017: são −0,81, e o limite era 2,78. Cruzar-se foi melhor em duas ilhas, quase igual em duas e pior numa.
+
+Eu previa o contrário, porque nos dois pares da afinação tinha sido pior. A previsão falhou.
+
+Há uma ajuda, igual nos dois braços: todos os enxames vivem só de néctar. À vontade, quase todos passam a comer restos. Num ensaio só 4% das sementes tinham então pai, e aqui foram 54%.
+
+```bash
+./dev.sh server node src/matchmakers.ts 2061 28 cruza > ilhas/2061-cruza.json # semente, anos; o outro braço é «sozinha»
+./dev.sh server node src/matchmakers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
