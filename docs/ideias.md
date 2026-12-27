@@ -8,7 +8,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 - **Uma era aberta por vulcões.** Já há vulcões que nascem, dormem e morrem, e erupções que tapam o sol por umas estações. Falta o que dura: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há.
-- **Terramotos.** A tensão junta-se nas bordas presas e solta-se de uma vez: tocas que caem, encostas que deslizam e tapam rios, uma onda na costa baixa.
 
 ## As próximas, por ordem
 
