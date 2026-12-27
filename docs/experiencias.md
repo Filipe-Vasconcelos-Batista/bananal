@@ -2236,3 +2236,16 @@ Também aqui a manada é artificial: todos nasceram com corpo de quem vive de er
 ./dev.sh server node src/millers.ts 2031 30 moem > ilhas/2031-moem.json # semente, anos; o outro braço é «cortado»
 ./dev.sh server node src/millers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## As árvores que perdem a folha aparecem mais nas terras frias?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-inverno.md) estão à parte. O frio passou a chegar às folhas de todas as árvores: onde gela apanham menos luz, parte delas queima-se, e as novas pagam-se. Há um gene, a queda, para as largar quando começa a gelar. Em cinco ilhas por braço (sementes 2051 a 2055), 30 anos cada, comparei a queda média no terço mais frio da terra com a do terço mais quente. Nos últimos dez anos o frio teve menos 0,070 do que o quente, numa escala de 0 a 1. Na mesma ilha, com cada árvore a viver com a queda de outra, teve menos 0,008. A diferença é −0,062, com um erro-padrão de 0,053: são −1,17, e o limite era 2,78. Foi para baixo em quatro ilhas de cinco.
+
+O gene das primeiras árvores foi ao acaso, para haver do que escolher. No terço quente ele não faz nada, e mesmo assim, onde cada árvore vive com a sua, andou entre 0,378 e 0,765 conforme a ilha. É muito acaso para uma diferença pequena se ver.
+
+O frio e o preço das folhas foram escolhidos numa conta à parte, para que largar tudo compensasse só nas pontas mais frias. O terço frio junta essas pontas com sítios onde gela pouco, e ali a conta diz o contrário. Com outros números a resposta podia ser outra.
+
+```bash
+./dev.sh server node src/leaffall.ts 2051 30 sua > ilhas/2051-sua.json # semente, anos; o outro braço é «trocada»
+./dev.sh server node src/leaffall.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
