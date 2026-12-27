@@ -16,6 +16,7 @@ import { Shrubs } from './shrubs';
 import { budget, frondsOf, laden, MIDDLING, readLight, spread, thickness, type Sunlit } from './light';
 import { drawFlavour, tasting } from './flavours';
 import { cries, drawCry } from './outcry';
+import { brews, drawPoison } from './poison';
 import { drawPerfume, scent } from './perfume';
 import { drawBrowse, drawTall, fronds, grownTo, STEPS, tree } from './leaves';
 import { Hunts } from './hunts';
@@ -236,12 +237,12 @@ export class IslandMap {
     const t = live.treeTall?.[i / 2], sun = readLight(live.treeLight, i / 2), more = { wide: sun ? spread(sun.crown) : 1, thick: sun ? thickness(sun.crown) : MIDDLING, fruit: sun ? laden(sun.fruit) : 1, sun };
     return t === undefined ? { tall: null, by: 1, left: STEPS, ...more } : { tall: t / 100, by: grownTo(t / 100), left: fronds(+(live.treeLeaves[i / 2] ?? 9) / 9), ...more };
   }
-  /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor ou cheiro a folha roída. */
+  /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor, cheiro a folha roída ou veneno. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.poison ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
       const shape = t.tall === null ? '' : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
-      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : ''].filter(Boolean).join(' ');
+      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.poison ? brews(dna[9]!) : ''].filter(Boolean).join(' ');
     }
     return null;
   }
@@ -386,6 +387,7 @@ export class IslandMap {
       g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
       if (hello.flavours) drawFlavour(g, dna[7]!, x, y, s);
       if (hello.perfume && this.zoom > 1.2) drawPerfume(g, dna[6] ?? 0, x, y, s, this.still ? 0 : now / 1000);
+      if (hello.poison && this.zoom > 0.8) drawPoison(g, dna[9]!, x, y, s);
       if (hello.outcry && this.zoom > 0.8 && live.crying.has(i / 2)) drawCry(g, x, y, s, this.still ? 0 : now / 1000);
     }
     g.globalAlpha = 1;

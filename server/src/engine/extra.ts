@@ -69,4 +69,6 @@ export const EXTRA: readonly Extra[] = [
   { name: 'barulho: quanto', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[0] },
   { name: 'barulho: lado', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[1] },
   { name: 'barulho: frente', on: (w) => !!w.noise, feel: (w) => w.noise!.heard[2] },
+  // O que aprendeu da cor da fruta mais próxima, de −1 (fez-lhe mal) a 1. Nenhum outro sentido fala da cor da fruta.
+  { name: 'fruta: opinião', on: (w) => !!w.poison, feel: (w) => w.poison!.opinion },
 ];
