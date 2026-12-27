@@ -2236,3 +2236,16 @@ Também aqui a manada é artificial: todos nasceram com corpo de quem vive de er
 ./dev.sh server node src/millers.ts 2031 30 moem > ilhas/2031-moem.json # semente, anos; o outro braço é «cortado»
 ./dev.sh server node src/millers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Compensa a uma árvore pagar a quem a guarde?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-guardas.md) estão à parte. As árvores passaram a ter um gene que começa a zero: néctar fora das flores, todo o ano, que os enxames bebem e que elas pagam em fruta. Quem lhes rói as folhas pode ser picado pelas operárias que lá andam a comer. Em cinco ilhas por braço (sementes 2041 a 2045), 30 anos cada, o gene ia em média, nos últimos dez, em 0,074 onde a picada se sente, e em 0,067 na mesma ilha com tudo igual menos isso. A diferença é 0,007, com um erro-padrão de 0,006: são 1,24, e o limite era 2,78. Foi para cima em três das cinco.
+
+As picadas serviram à floresta: as árvores tinham 87% das folhas onde se sentiam, e 69% onde não. Mas as árvores com mais seiva não tinham mais folhas do que as vizinhas com menos. Isso só foi visto, não era a pergunta.
+
+A ilha é muito ajudada, igual nos dois braços. Todos os bichos nasceram com corpo de quem rói folhas, caiu só um terço da fruta, e todos os enxames viviam de néctar e picavam a meia força, sem isso poder mudar. Na afinação, com o ferrão solto, ele desceu de 0,15 para 0,03 em doze anos: quem não pica bebe o mesmo e gasta menos.
+
+```bash
+./dev.sh server node src/patrons.ts 2041 30 picam > ilhas/2041-picam.json # semente, anos; o outro braço é «cortado»
+./dev.sh server node src/patrons.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
