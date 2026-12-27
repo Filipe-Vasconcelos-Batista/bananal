@@ -7,7 +7,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## A ser feitas agora
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
-- **Uma erva que evolua.** As árvores têm genes, a erva não. Um gene que começa a zero, a rijeza: custa a crescer e perde menos quando a comem. Vê-se se aparece onde há quem paste.
 - **Viver mais devagar.** Um corpo que gasta menos e faz tudo mais tarde: crescer, ter crias, envelhecer. Vê-se se aparece onde há menos comida.
 
 ## As próximas, por ordem
@@ -32,6 +31,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
 - **O alarme dos outros.** Uma espécie que se aproveita do aviso de outra. O grito já existe.
 - **O construtor.** Alguém que muda o sítio, como um castor faz um lago, e muitos que passam a viver dele.
+- **Dentes para a erva rija.** A erva já se pode fazer rija onde a comem. Falta quem pasta poder responder, com uma barriga ou uns dentes que a aproveitem melhor e que se paguem noutro lado.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
 - **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
 - **Um arquipélago apressado.** Cada ilha no seu processador, com alguém a passar de vez em quando de uma para outra, só para ver milhares de anos. Perde-se o mar entre elas.
