@@ -7,7 +7,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## A ser feitas agora
 
 - **Viver mais devagar.** Um corpo que gasta menos e faz tudo mais tarde: crescer, ter crias, envelhecer. Vê-se se aparece onde há menos comida.
-- **Árvores que crescem.** Hoje nascem já adultas. Hão de nascer rasteiras e crescer com a luz que apanham, umas com pressa e madeira fraca, outras devagar e para durar.
 
 ## As próximas, por ordem
 
