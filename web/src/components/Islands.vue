@@ -60,6 +60,7 @@ const RULES: [string, [string, string][]][] = [
     ['qualidade', 'Nem toda a comida serve para fazer crias: a fruta traz pouco'],
     ['calor', 'Frio e calor que matam, noites frias, abrigos e pelo'],
     ['par', 'Escolhem com quem têm crias'],
+    ['juntos', 'Decidem todos ao mesmo tempo, e o que dois querem é de quem lá chega primeiro'],
     ['bando', 'Notam quem caça, e quem ajuda come primeiro'],
     ['noite', 'Olhos de noite, e luzes que se veem ao longe'],
   ]],

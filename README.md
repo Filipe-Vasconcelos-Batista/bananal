@@ -110,6 +110,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo n
 | | Cérebros que crescem |
 | **Os outros** | Memória das cores de quem os mordeu |
 | | Escolher com quem têm crias |
+| | Decidir todos ao mesmo tempo, sem que o mais velho aja sempre primeiro |
 | | Notar quem caça, e quem ajuda come primeiro |
 | | Um cheiro que cada um deixa na terra, e que os outros sentem |
 | | O sono: cansam-se, e têm de escolher onde e quando dormir |
