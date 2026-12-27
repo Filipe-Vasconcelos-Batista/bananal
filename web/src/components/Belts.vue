@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue';
 import { across, frame, names, nearest, trace, up, walked, warm, ZONE, zones, type BeltsData, type Line } from '../belts';
 import { bodyColor } from '../draw';
-import { api } from '../net';
+import { api, live } from '../net';
 import { dateOf, YEAR, yearOf, years } from '../river';
 const emit = defineEmits<{ close: []; species: [id: number] }>();
 const box = ref<HTMLDialogElement>(), plot = ref<HTMLDivElement>(), data = shallowRef<BeltsData | null>(null), failed = ref(false), busy = ref(false), table = ref(false), range = ref(0), size = ref({ w: 0, h: 0 }), at = ref<{ id: number; k: number } | null>(null);
@@ -25,7 +25,7 @@ const pad = computed(() => small.value ? { l: 20, t: 6, r: 6, b: 202 } : { l: 26
 const inner = computed(() => ({ w: Math.max(10, size.value.w - pad.value.l - pad.value.r), h: Math.max(10, size.value.h - pad.value.t - pad.value.b) }));
 const f = computed(() => enough.value && size.value.w ? frame(data.value!, inner.value.w, inner.value.h) : null);
 const by = computed(() => new Map(data.value?.lines.map((l) => [l.id, l])));
-const mild = computed(() => f.value ? warm(f.value, data.value!, -ZONE) : ''), hot = computed(() => f.value ? warm(f.value, data.value!, ZONE) : '');
+const mild = computed(() => f.value ? warm(f.value, data.value!, -ZONE, live.craters?.skies) : ''), hot = computed(() => f.value ? warm(f.value, data.value!, ZONE, live.craters?.skies) : '');
 // Primeiro as que já acabaram, para as vivas ficarem por cima.
 const drawn = computed(() => f.value ? [...data.value!.lines].sort((a, b) => +(a.died === null) - +(b.died === null) || a.now - b.now).map((l) => ({ l, d: trace(f.value!, data.value!, l, by.value.get(l.parent)) })) : []);
 const marks = computed(() => f.value ? years(f.value.from, f.value.to, f.value.w, small.value ? 56 : 80) : []);

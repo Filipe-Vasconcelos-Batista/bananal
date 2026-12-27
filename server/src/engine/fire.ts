@@ -79,6 +79,10 @@ export class Fire {
   }
   /** Começa um fogo nesta casa. */
   strike(w: World, i: number): void { this.year[0]++; this.blaze ??= { size: 0, at: i, since: w.tick, trees: 0, dead: 0 }; this.light(w, [i]); }
+  /** Há lava nestas casas: ao lado, o que estiver seco pode pegar. */
+  touch(w: World, b: Brush, lava: ReadonlySet<number>): void {
+    for (const i of lava) for (const [dx, dy] of SIDES) { const x = i % TW + dx, k = i + dx + dy * TW; if (x < 0 || x >= TW || k < 0 || k >= b.wood.length || lava.has(k) || this.burning.has(k)) continue; const t = this.tinderAt(w, b, k); if (t > 0 && this.rng.chance(t * 0.5)) this.strike(w, k); }
+  }
   /** Se este bicho está em cima do lume. */
   burns(w: World, c: Creature): boolean { return !c.hid && this.burning.has(tileAt(c.x, c.y)) && !(w.wings && w.aloft(c)); }
   private spread(w: World, b: Brush): void {
@@ -102,10 +106,10 @@ export class Fire {
     const b = this.blaze; this.blaze = null; if (!b || b.size < BIG || b.size < this.told[0] * BIGGER && w.tick - this.told[1] < AGO * YEAR) return;
     this.told = [Math.max(b.size, this.told[0]), w.tick]; w.burnedDown(b);
   }
-  /** O calor que `c` sente, em `felt`. Soma-se tudo o que arde à volta, mais quanto mais perto. */
-  feel(c: Creature): void {
-    const f = this.felt; f[0] = f[1] = f[2] = 0; if (!this.burning.size) return; const cos = Math.cos(c.a), sin = Math.sin(c.a); let all = 0, side = 0, ahead = 0;
-    for (const i of this.burning.keys()) {
+  /** O calor que `c` sente, em `felt`. Soma-se tudo o que arde à volta, e a lava, mais quanto mais perto. */
+  feel(c: Creature, lava?: ReadonlyMap<number, number>): void {
+    const f = this.felt; f[0] = f[1] = f[2] = 0; if (!this.burning.size && !lava?.size) return; const cos = Math.cos(c.a), sin = Math.sin(c.a); let all = 0, side = 0, ahead = 0;
+    for (const hot of lava?.size ? [this.burning, lava] : [this.burning]) for (const i of hot.keys()) {
       const dx = (i % TW + 0.5) * TILE - c.x, dy = (Math.floor(i / TW) + 0.5) * TILE - c.y; if (Math.abs(dx) >= WARM || Math.abs(dy) >= WARM) continue;
       const d = Math.hypot(dx, dy) + 1e-6; if (d >= WARM) continue; const e = (1 - d / WARM) ** 2; all += e; side += e * (dy * cos - dx * sin) / d; ahead += e * (dx * cos + dy * sin) / d;
     }
