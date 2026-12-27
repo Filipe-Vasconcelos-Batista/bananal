@@ -226,7 +226,7 @@ export class Craters {
   /** A cinza cai para onde sopra o vento, mais perto da boca. Quando o monte rebenta, a mais fina sobe e tapa o sol. */
   private fall(w: World, v: Crater, bursts: boolean): void {
     const { angle } = w.wind, cos = Math.cos(angle), sin = Math.sin(angle), k = across(v.force), long = 5 + 7 * k, wide = 2 + 2.2 * k, much = Math.min(1, 0.5 * k), e = w.terrain.elevation, reach = Math.ceil(long * 2); let any = false;
-    const strew = (i: number, q: number): void => { if (q < 0.01 || e[i]! <= w.sea) return; this.dust[i] = Math.min(1, this.dust[i]! + q); if (w.verdure && this.dust[i]! > 0.5) w.verdure.film[i] = 0; any = true; };
+    const strew = (i: number, q: number): void => { if (q < 0.01) return; if (e[i]! <= w.sea) { w.seaAir?.ash(i, q); return; } this.dust[i] = Math.min(1, this.dust[i]! + q); if (w.verdure && this.dust[i]! > 0.5) w.verdure.film[i] = 0; any = true; };
     for (let b = -reach; b <= reach; b++) for (let a = -reach; a <= reach; a++) { if (!inside(v.x + a, v.y + b)) continue; const on = a * cos + b * sin, off = b * cos - a * sin; if (on < -wide) continue; strew((v.y + b) * TW + v.x + a, much / Math.max(2, v.left) * Math.exp(-Math.max(0, on) / long - (off / (wide + Math.max(0, on) * 0.3)) ** 2) * (on < 0 ? 1 + on / wide : 1)); }
     if (bursts) {
       const s: Sky = { at: w.tick, much: covers(v.force), alive: w.creatures.length, over: false }; this.skies.push(s); for (let i = 0; i < e.length; i++) strew(i, 0.25 * s.much);

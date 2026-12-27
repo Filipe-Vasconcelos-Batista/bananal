@@ -18,6 +18,7 @@ import { lodges } from '../lodgers';
 import { paces } from '../pace';
 import { grinds } from '../mills';
 import { builds as dammer } from '../dams';
+import { breathes } from '../seaair';
 import { tells as tuner } from '../tuning';
 import { raised } from '../raising';
 import { fancies, flavourColor } from '../flavours';
@@ -169,6 +170,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
       <p v-if="bicho.mills" class="facts">{{ grinds(bicho.mills) }}</p>
+      <p v-if="bicho.air && breathes(bicho.air)" class="facts">{{ breathes(bicho.air) }}</p>
       <p v-if="bicho.dams" class="facts">{{ dammer(bicho.dams) }}</p>
       <p v-if="bicho.tuning" class="facts">{{ tuner(bicho.tuning) }}</p>
       <p v-if="bicho.raising" class="facts">{{ raised(bicho.raising) }}</p>

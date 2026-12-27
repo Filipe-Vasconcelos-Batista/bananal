@@ -13,6 +13,7 @@ import { drawShine, drawTicks } from './cleaning';
 import { drawLodged } from './lodgers';
 import { drawMound } from './larder';
 import { drawDam, drawPondShine } from './dams';
+import { drawStale } from './seaair';
 import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
 import { YEAR } from './river';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
@@ -357,6 +358,7 @@ export class IslandMap {
     if (this.seams && hello.seams && !this.film && !this.old) this.edges.draw(g, hello.seams, hello.tw, hello.tile, this.zoom);
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
+    if (live.stale.length && !this.film) drawStale(g, live.stale, hello.tw, hello.tile, (x, y) => x > a.x - 100 && x < b.x + 100 && y > a.y - 100 && y < b.y + 100);
 
     if (hello.cones && !this.film) for (let i = 0; i < live.trees.length; i += 2) if (readCones(live.treeCones[i / 2]).fresh && seen(live.trees[i]!, live.trees[i + 1]!)) drawShoots(g, live.trees[i]!, live.trees[i + 1]!, this.still ? 0 : now / 1000, this.zoom);
     if (hello.dams && !this.film) { if (this.zoom > 0.6) drawPondShine(g, live.ponds, hello.tw, hello.tile, this.still ? null : now / 1000, seen); for (const d of live.dams) if (seen((d.at % hello.tw + 0.5) * hello.tile, (Math.floor(d.at / hello.tw) + 0.5) * hello.tile)) drawDam(g, d, hello.tw, hello.tile, this.zoom); }

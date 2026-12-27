@@ -250,6 +250,10 @@ export function encodeTremor(w: World): { at: number; force: number; wave: numbe
   const q = w.quakes, t = q?.last; if (!q || !t) return null;
   return { at: t.at, force: Math.round(t.force * 100) / 100, wave: t.wave, spots: t.broke.flatMap(([k, v]) => { const { tiles } = q.patches[k]!, i = tiles[tiles.length >> 1]!; return [(i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, Math.round(v * 100)]; }) };
 }
+/** Com menos ar do que isto a água vê-se turva. */
+const THIN = 0.3;
+/** Onde falta o ar no mar, dois a dois: a mancha e quanto falta, de 1 a 9. Só as manchas que são quase todas de mar. Lido em web/src/seaair.ts. */
+export function encodeSeaAir(w: World): number[] { const a = w.seaAir, out: number[] = []; if (a) a.air.forEach((v, k) => { if (a.sea[k]! >= 0.8 && v < THIN) out.push(k, Math.max(1, Math.round((1 - v / THIN) * 9))); }); return out; }
 /** Números por olhar em `encodeGlances`. */
 export const GLANCE = 3;
 /** Quem se desvia de outro ou se vira para ele, os mais fortes primeiro: o bicho, o outro, e porquê. 1 desvia-se de uma cor que já o mordeu, 2 desvia-se, 3 vira-se para uma cor que mal conhece, 4 vira-se. Onde se escolhe o par, à frente destes: 5 teve uma cria com o outro, 6 recusou-o. Lido em web/src/glances.ts. */

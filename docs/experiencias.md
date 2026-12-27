@@ -2383,6 +2383,7 @@ As árvores foram mesmo para o mar, nos cinco mundos: 43 em média, ao fim de ci
 # cada cópia abre com o tamanho e a terra do mundo dela (MUNDO e TERRA)
 ./dev.sh server node src/tidewood.ts mundo.gz 20 mangal 10 > vidas/mundo-mangal.json # o outro braço é «cortado»
 ./dev.sh server node src/tidewood.ts vidas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
 
 ## Onde a terra treme escava-se menos?
 

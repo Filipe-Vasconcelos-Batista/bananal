@@ -86,4 +86,7 @@ export const EXTRA: readonly Extra[] = [
   { name: 'bicho: morde-me a cria, perto', on: (w) => !!w.raising, feel: (w) => w.raising!.threat[0] },
   { name: 'bicho: morde-me a cria, lado', on: (w) => !!w.raising, feel: (w) => w.raising!.threat[1] },
   { name: 'bicho: morde-me a cria, frente', on: (w) => !!w.raising, feel: (w) => w.raising!.threat[2] },
+  // Quanto ar lhe falta, a quem está no mar, e de que lado há mais: positivo é o lado para onde vira a saída `virar` quando é positiva.
+  { name: 'ar na água: falta', on: (w) => !!w.seaAir, feel: (w, c) => w.seaAir!.short(w, c) },
+  { name: 'ar na água: lado', on: (w) => !!w.seaAir, feel: (w, c) => w.seaAir!.side(w, c) },
 ];
