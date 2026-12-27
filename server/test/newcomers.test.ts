@@ -15,7 +15,7 @@ test('só se junta à ilha que se pediu, e um nome errado dá logo erro', () => 
 test('sem nada pedido, a ilha vive a mesma história', () => { const a = old(), b = old(); assert.deepEqual(welcome(b, []), []); assert.equal(print(go(a, 400)), print(go(b, 400))); });
 test('cada regra chega uma vez, fica gravada, e a ilha continua a viver', () => {
   for (const r of Object.keys(NEWCOMERS)) {
-    const w = old(r === 'crescer' || r === 'sombra' || r === 'inverno', r === 'rijeza' || r === 'mos', r === 'represas', r === 'ar' || r === 'peixe', r === 'luas'), alive = w.creatures.length; assert.equal(NEWCOMERS[r]!.has(w), false, r); assert.deepEqual(welcome(w, [r]), [r]); assert.equal(w.creatures.length, alive);
+    const w = old(r === 'crescer' || r === 'sombra' || r === 'inverno', r === 'rijeza' || r === 'mos', r === 'represas', r === 'ar' || r === 'peixe' || r === 'sais', r === 'luas'), alive = w.creatures.length; assert.equal(NEWCOMERS[r]!.has(w), false, r); assert.deepEqual(welcome(w, [r]), [r]); assert.equal(w.creatures.length, alive);
     const e = w.events.filter((x) => x.type === 'regra nova'); assert.equal(e.length, 1); const told = narrate(e[0]!)!; assert.equal(told.title, NEWCOMERS[r]!.title); assert.match(told.text, /Fui eu que o juntei/);
     go(w, 300); const again = World.load(JSON.parse(print(w))); assert.equal(NEWCOMERS[r]!.has(again), true, r); assert.deepEqual(welcome(again, [r]), []); assert.equal(again.events.length, 0); assert.equal(print(go(again, 100)), print(go(w, 100)));
   }
