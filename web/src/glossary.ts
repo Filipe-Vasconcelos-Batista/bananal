@@ -54,5 +54,7 @@ export const MEANS = [
   'Quanto ainda mudam em vida as ligações dos cheiros. Gasta energia.',
   'Quanto ainda mudam em vida as ligações do que ouve. Gasta energia.',
   'Até que idade mudam as ligações que nasceram abertas.',
+  'Quanto do corpo falta ao nascer. A mãe gasta menos, e a cria tem de fazer o resto com o que come.',
+  'Dá da sua energia às próprias crias se estiverem perto e com mais fome, e sente quem as morde. Estar atento gasta energia todos os dias.',
   'Sangue que agarra o ar da água mesmo quando há pouco. Gasta energia todos os dias.',
 ];

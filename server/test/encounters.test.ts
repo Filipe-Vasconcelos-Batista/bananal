@@ -53,7 +53,7 @@ for (const [name, more] of [['sozinha', () => {}], ['com todas as outras', (w: W
   const other = name !== 'sozinha', first = new World(other ? 12 : 11, true, other ? 2 : false, other); more(first); first.acquaint(); const a = run(first, 3 * SEASON + DAY);
   // Com a vida a começar no mar pode não haver, neste dia, um vivo que já tenha sido mordido: põe-se a lembrança a um, que é o que se quer ver guardado.
   if (other) a.creatures[0]!.memory.views[0] = -0.4;
-  const b = World.load(JSON.parse(print(a))); assert.equal(b.extras, other ? EXTRA.reduce((m, e, k) => /^ar na água/.test(e.name) ? m : m + 2 ** k, 0) : MASK); assert.equal(print(b), print(a));
+  const b = World.load(JSON.parse(print(a))); assert.equal(b.extras, other ? EXTRA.reduce((m, e, k) => /^ar na água|quem me gerou|morde-me a cria/.test(e.name) ? m : m + 2 ** k, 0) : MASK); assert.equal(print(b), print(a));
   assert.ok(a.creatures.some((c) => c.memory.views.some((v) => v < 0))); assert.ok(other || a.encounters!.size > 0); const told: string[][] = [[], []];
   for (let i = 0; i < SEASON + DAY; i++) { a.step(); b.step(); [a, b].forEach((w, k) => { for (const e of w.events) told[k]!.push(JSON.stringify(e)); w.events.length = 0; }); if (i % 50 === 0) { for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); encodeFrame(b); encodeGlances(b); } }
   assert.equal(print(b), print(a)); assert.deepEqual(told[1], told[0]);
