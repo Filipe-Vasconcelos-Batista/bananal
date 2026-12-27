@@ -1,5 +1,6 @@
 import { drawShout } from './shout-draw.ts';
 import { hoards, tough } from './feast.ts';
+import { shrunk, timber, young } from './sapling.ts';
 import { corky, drawAsh, drawFire } from './fire.ts';
 import { creeping, herbText, paintHerb, patch } from './herb.ts';
 import { Shore } from './ebb';
@@ -133,6 +134,7 @@ export class IslandMap {
       const x = live.trees[i]!, y = live.trees[i + 1]!, d = this.dna(i); if (d && this.herb(g, i, d, x, y)) continue; const t = this.stand(i), s = (d ? crownSize(d[2]!) : 54) * t.by * t.wide, b = 28 * fullness(d, live.cur?.tick) * t.by * t.fruit;
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, d, x, y, s);
       g.drawImage(d ? this.crown(d[3]!, t.left, t.thick) : this.palms[this.red(i)]!, x - s / 2, y - s / 2, s, s);
+      if (t.size < 1) continue; // ainda não tem fruta de que falar
       if (d) g.drawImage(bunches(d[0]!, d[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, d, x, y, s);
     }
     g.restore();
@@ -234,20 +236,20 @@ export class IslandMap {
   /** Uma planta rasteira, se esta o é, já desenhada. */
   private herb(g: CanvasRenderingContext2D, i: number, dna: number[], x: number, y: number): boolean {
     const t = this.stand(i); if (!creeping(t.tall, this.hello.pioneer)) return false; const k = Math.floor(dna[3]! * 8) % 8, s = patch(t.tall, t.wide);
-    g.drawImage(this.herbs[t.left * 8 + k] ??= paintHerb(leafColors(k / 8), t.left), x - s / 2, y - s / 2, s, s); if (t.sun && t.sun.fruit > 0.05) g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - s / 5, y - s / 5, s / 2.5, s / 2.5); return true;
+    g.drawImage(this.herbs[t.left * 8 + k] ??= paintHerb(leafColors(k / 8), t.left), x - s / 2, y - s / 2, s, s); if (t.sun && t.size === 1 && t.sun.fruit > 0.05) g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - s / 5, y - s / 5, s / 2.5, s / 2.5); return true;
   }
   private crown(hue: number, left = STEPS, thick = MIDDLING): HTMLCanvasElement { const k = Math.floor(hue * 8) % 8, j = (thick * (STEPS + 1) + left) * 8 + k; return this.crowns[j] ??= this.paintPalm(leafColors(k / 8), 0, left, frondsOf(thick)); }
   /** Onde as árvores têm altura: qual é a da que está em `live.trees[i]`, o tamanho do desenho, quantas folhas lhe restam, e onde disputam a luz a copa e os cachos. */
-  private stand(i: number): { tall: number | null; by: number; left: number; wide: number; thick: number; fruit: number; sun: Sunlit | null } {
-    const t = live.treeTall?.[i / 2], sun = readLight(live.treeLight, i / 2), more = { wide: sun ? spread(sun.crown) : 1, thick: sun ? thickness(sun.crown) : MIDDLING, fruit: sun ? laden(sun.fruit) : 1, sun };
-    return t === undefined ? { tall: null, by: 1, left: STEPS, ...more } : { tall: t / 100, by: grownTo(t / 100), left: fronds(+(live.treeLeaves[i / 2] ?? 9) / 9), ...more };
+  private stand(i: number): { tall: number | null; by: number; left: number; wide: number; thick: number; fruit: number; /** o tamanho de agora, de 0 a 1: 1 numa árvore feita */ size: number; sun: Sunlit | null } {
+    const size = (live.treeSizes?.[i / 2] ?? 100) / 100, t = live.treeTall?.[i / 2], sun = readLight(live.treeLight, i / 2), more = { wide: sun ? spread(sun.crown) : 1, thick: sun ? thickness(sun.crown) : MIDDLING, size, fruit: size < 1 ? 0 : sun ? laden(sun.fruit) : 1, sun };
+    return t === undefined ? { tall: null, by: 1, left: STEPS, ...more } : { tall: t / 100, by: grownTo(t / 100) * shrunk(size), left: fronds(+(live.treeLeaves[i / 2] ?? 9) / 9), ...more };
   }
   /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor, cheiro a folha roída ou veneno. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= 27 * t.by) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
-      const shape = t.tall === null ? '' : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
-      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : ''].filter(Boolean).join(' ');
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const shape = t.tall === null ? '' : t.size < 1 ? young(t.size, t.sun?.light ?? 1, t.sun?.fruit ?? 0) + (this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim cresce mais devagar.' : '') : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
+      return [shape, dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : '', dna && this.hello.saplings ? timber(dna[13] ?? 0.5) : ''].filter(Boolean).join(' ');
     }
     return null;
   }
@@ -392,11 +394,12 @@ export class IslandMap {
       if (this.herb(g, i, dna, x, y)) continue; const t = this.stand(i), s = crownSize(dna[2]!) * t.by * t.wide, b = 28 * fullness(dna, cur.tick) * t.by * t.fruit;
       if (t.tall !== null) drawTall(g, x, y, t.tall, s); drawClime(g, dna, x, y, s);
       this.fx.palm(g, this.crown(dna[3]!, t.left, t.thick), x, y, now, this.season, z, s);
+      if (hello.outcry && this.zoom > 0.8 && live.crying.has(i / 2)) drawCry(g, x, y, s, this.still ? 0 : now / 1000);
+      if (t.size < 1) continue; // ainda não tem fruta de que falar
       g.drawImage(bunches(dna[0]!, dna[1]!, BUNCH[this.red(i)]), x - b / 2, y - b / 2, b, b); drawEpoch(g, dna, x, y, s);
       if (hello.flavours) drawFlavour(g, dna[7]!, x, y, s);
       if (hello.perfume && this.zoom > 1.2) drawPerfume(g, dna[6] ?? 0, x, y, s, this.still ? 0 : now / 1000);
       if (hello.poison && this.zoom > 0.8) drawPoison(g, dna[10]!, x, y, s);
-      if (hello.outcry && this.zoom > 0.8 && live.crying.has(i / 2)) drawCry(g, x, y, s, this.still ? 0 : now / 1000);
     }
     g.globalAlpha = 1;
     for (const i of high) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1);

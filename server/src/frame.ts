@@ -101,6 +101,8 @@ export function nightStats(w: World): { noite: number | null; olhos: number | nu
 }
 /** As folhas de cada árvore, uma letra por árvore, de 0 a 9, e quem as está a comer. Lido em web/src/net.ts. */
 export const encodeLeaves = (w: World): { v: string; quem: number[]; /** as árvores que largaram cheiro há pouco, pela ordem delas */ cheiram?: number[] } => ({ ...(w.outcry && { cheiram: w.trees.flatMap((t, i) => t.cried !== undefined && w.tick - t.cried <= SHOWN && t.genes![F.outcry]! >= 0.02 ? [i] : []) }), v: w.trees.map((t) => Math.round((t.leaves ?? 1) * 9)).join(''), quem: w.creatures.filter((c) => c.browsed >= 0 && w.tick - c.browsed < 3 && c.out[0]! < 0.5 && c.fodder[0] > 1).map((c) => c.id) });
+/** O tamanho de cada árvore, em centésimos do que há de ter, onde elas crescem. */
+export const encodeSizes = (w: World): number[] | null => w.saplings ? w.trees.map((t) => t.full ? Math.min(99, Math.round(t.size! * 100)) : 100) : null;
 /** Números por árvore em `encodeLight`. */
 export const LIGHT = 6;
 /** As contas de cada árvore, em centésimos: a densidade da copa, a parte da luz que lhe chega, e, da que apanha, as partes do tronco, da copa, da fruta e das sementes leves. Lido em web/src/light.ts. */
@@ -109,7 +111,7 @@ export function encodeLight(w: World): number[] | null {
 }
 /** Para o painel Números: a altura e a densidade médias das árvores, em centésimos, e a parte da luz apanhada na ilha que acaba em fruta. */
 export function lightStats(w: World): { tronco: number | null; densa: number | null; emFruta: number | null } {
-  const n = w.trees.length; if (!w.thicket || !n) return { tronco: null, densa: null, emFruta: null }; let caught = 0, fruit = 0; for (let i = 0; i < n; i++) { const b = w.ledger(i)!; caught += b.caught; fruit += b.left - b.seeds; }
+  const n = w.trees.length; if (!w.thicket || !n) return { tronco: null, densa: null, emFruta: null }; let caught = 0, fruit = 0; for (let i = 0; i < n; i++) { const b = w.ledger(i)!; caught += b.caught; if (!w.trees[i]!.full) fruit += b.left - b.seeds; }
   const mean = (of: 'tall' | 'crown') => Math.round(w.trees.reduce((s, t) => s + t[of]!, 0) / n * 100); return { tronco: mean('tall'), densa: mean('crown'), emFruta: caught ? Math.round(fruit / caught * 100) : null };
 }
 /** Para o painel Números: a altura média das árvores e o pescoço médio dos bichos, em centésimos. */

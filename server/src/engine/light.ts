@@ -32,8 +32,8 @@ export const TRUNK = 0.3, LEAFY = 0.5;
 export const THIRSTY = 0.5;
 export interface Spent { /** a luz que apanha, em vezes a de uma copa do meio ao sol */ caught: number; trunk: number; crown: number; /** o que sobra para fruta e sementes */ left: number }
 /** As contas de uma árvore a que chega a parte `light` da luz. O que não chega para o tronco e para a copa não dá fruta nenhuma. */
-export function spend(tall: number, crown: number, light: number, dry: boolean): Spent {
-  const caught = catches(crown) * light, trunk = TRUNK * tall, leafy = LEAFY * crown * (dry ? 1 + THIRSTY : 1);
+export function spend(tall: number, crown: number, light: number, dry: boolean, /** quantas vezes mais custa manter o que tem: só nas que ainda crescem (ver sapling.ts) */ keep = 1): Spent {
+  const caught = catches(crown) * light, trunk = TRUNK * tall * keep, leafy = LEAFY * crown * (dry ? 1 + THIRSTY : 1) * keep;
   return { caught, trunk, crown: leafy, left: Math.max(0, caught - trunk - leafy) };
 }
 /** Parte do que sobra à nascença que fica por árvore: a ilha enche-se logo no primeiro ano, umas tapam as outras, há sementes que vão no vento e fruta que gela. Com isto, nos primeiros dois anos há perto de 18% mais fruta por gelar do que sem a regra: acertou-se antes de as sementes leves passarem a ser menos. */

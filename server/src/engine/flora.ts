@@ -33,9 +33,12 @@ import type { Rng } from './rng.ts';
  *
  * E as das ilhas em que a fruta verde pode ser dura (ver unripe.ts) têm ainda outro, também a zero no princípio:
  * - travo: quanto custa abrir a fruta enquanto está verde. Paga-se em fruta.
+ *
+ * E as das ilhas em que as árvores crescem (ver sapling.ts) têm ainda outro, que começa a meio em todas, porque aqui os dois lados são um modo de vida:
+ * - pressa: madeira leve, que cresce depressa e dura pouco, ou densa. Não se paga em fruta: paga-se em anos de vida.
  */
-export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça', 'veneno', 'festa', 'travo'] as const;
-export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9, poison: 10, feast: 11, green: 12 } as const;
+export const FLORA = ['polpa', 'casca', 'raiz', 'cor', 'clima', 'época', 'perfume', 'sabor', 'socorro', 'cortiça', 'veneno', 'festa', 'travo', 'pressa'] as const;
+export const F = { pulp: 0, husk: 1, root: 2, hue: 3, clime: 4, epoch: 5, perfume: 6, flavour: 7, outcry: 8, cork: 9, poison: 10, feast: 11, green: 12, haste: 13 } as const;
 /** A versão pertence à ilha e guarda-se com ela: diz quantos genes tem cada árvore e cada fruto. */
 export type FloraVersion = 1 | 2;
 /** Genes da primeira versão. */
