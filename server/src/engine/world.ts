@@ -283,6 +283,8 @@ export class World {
   dung: Dung | null = null; private dungAstray = false;
   /** Só para as experiências: o mato é o mesmo mas não tapa a vista a ninguém. Não faz parte do estado guardado. */
   brushClear = false;
+  /** Só para as experiências: quem come o mato ou o pisa ganha e gasta o mesmo, mas ele fica como estava. */
+  brushIdle = false;
   /** Para as experiências: a mesma ilha, com a terra nua, e quem mediu quer saber de cada bocado de erva. Não fazem parte do estado guardado. */
   bare = false;
   munched: ((c: Creature, gain: number) => void) | null = null;
@@ -793,12 +795,12 @@ export class World {
     b.wood = now;
   }
   /** Um corpo a andar no mato: o que é pesado parte-o. */
-  private tread(c: Creature, b: Brush, walked: number): void { const i = tileAt(c.x, c.y), broke = crushed(c.r, b.wood[i]!, walked); if (broke > 0) { b.wood[i]! -= broke; b.year[1] += broke; } }
+  private tread(c: Creature, b: Brush, walked: number): void { const i = tileAt(c.x, c.y), broke = crushed(c.r, b.wood[i]!, walked); if (broke > 0 && !this.brushIdle) { b.wood[i]! -= broke; b.year[1] += broke; } }
   /** Um instante de cabeça baixa: com a erva, ou sem ela, vão também uns rebentos. Devolve o que ganhou. */
   private nipShoots(c: Creature, b: Brush, force: number, diet: number, saved: number): number {
     const i = tileAt(c.x, c.y), v = b.wood[i]!; if (v <= 0 || force >= 1) return 0;
     let took = nip(c.r, v, 1 - force); took *= this.fits(c, took * WOODY, GREENS); const gain = Math.min(this.spare(c), took * chew(c.r, diet) * (1 - CHEW * c.teeth));
-    b.wood[i] = v - took; b.year[0] += took; this.bank(c, gain, saved); this.fed(c, gain, GREENS, took * WOODY); return gain;
+    if (!this.brushIdle) { b.wood[i] = v - took; b.year[0] += took; } this.bank(c, gain, saved); this.fed(c, gain, GREENS, took * WOODY); return gain;
   }
   /** Uma vez por ano: algum pedaço de terra que esteve fechado anos seguidos ficou aberto, ou o contrário? Conta-se o que se viu, e não porquê. */
   private lookAtBrush(b: Brush): void {
