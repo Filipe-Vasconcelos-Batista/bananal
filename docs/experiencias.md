@@ -2372,3 +2372,15 @@ Das espécies que tinham nome no dia da erupção não restava nenhuma ao fim de
 ./dev.sh server node src/ashfall.ts 2101 30 tapa > ilhas/2101-tapa.json # semente, anos; o outro braço é «limpo»
 ./dev.sh server node src/ashfall.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Se houver árvores no mar baixo, vive mais gente em terra?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-mangal.md) estão à parte. Uma semente passou a poder pegar no mar baixo, com raízes que aguentam o sal. Abri duas cópias de cada um de cinco mundos: numa as árvores podiam ir para o mar, na outra não. No fim viviam em terra 24,9% dos bichos com mangal e 24,6% sem ele. A diferença é de 0,3 pontos, com um erro-padrão de 1,5. São 0,21 erros-padrão, e o limite era 2,78.
+
+As árvores foram mesmo para o mar, nos cinco mundos: 43 em média, ao fim de cinco a sete anos já eram notícia. Comeu-se mais na água baixa em quatro deles. Mas o que lá caiu alimentou sobretudo quem já lá vivia.
+
+```bash
+# cada cópia abre com o tamanho e a terra do mundo dela (MUNDO e TERRA)
+./dev.sh server node src/tidewood.ts mundo.gz 20 mangal 10 > vidas/mundo-mangal.json # o outro braço é «cortado»
+./dev.sh server node src/tidewood.ts vidas # junta uma pasta só com estes ficheiros e responde à pergunta
+```

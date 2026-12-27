@@ -12,7 +12,7 @@ const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w
 const print = (w: World) => JSON.stringify(w.save()), near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} e ${b}`);
 /** Tudo menos os genomas e o que só existe com a regra. */
 const strict = (w: World) => print(w).replace(/"genome":"[^"]+"|"founder":"[^"]+"|"genoma":"[^"]+"/g, '').replace(/"nights":\{[^}]*\},|"hours":\[[^\]]*\],/g, '');
-const LIGHT = Array.from({ length: DAY }, (_, t) => { const w = Object.create(World.prototype) as World; w.tick = t; return w.light; });
+const LIGHT = Array.from({ length: DAY }, (_, t) => { const w = Object.create(World.prototype) as World; w.tick = t; w['dim'] = 1; return w.light; });
 /** Bichos parados numa ilha vazia. O primeiro está ao centro, virado para os outros. */
 function still(tick: number, ...set: { x: number; night?: number }[]): { w: World; c: Creature[] } {
   const w = new World(3, false); w.spontaneous = false; w.darken(); w.tick = tick; let first: Creature | null = null;
