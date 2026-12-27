@@ -9,7 +9,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 
 - **O construtor.** Alguém que muda o sítio, como um castor faz um lago, e muitos que passam a viver dele.
-- **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
 - **Emigrantes.** Levar gente que sabe viver em terra para uma cópia de um mundo onde quase ninguém sai do mar, e ver se fica.
 
 ## As próximas, por ordem

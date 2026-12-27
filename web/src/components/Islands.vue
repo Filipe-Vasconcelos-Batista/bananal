@@ -64,6 +64,7 @@ const RULES: [string, [string, string][]][] = [
     ['travo', 'Fruta verde dura: há árvores que não a deixam comer antes de tempo'],
     ['festa', 'Festas da fruta: há árvores que a guardam e a dão toda de uma vez'],
     ['fogo', 'Fogo: caem raios, e o mato seco arde'],
+    ['pinhas', 'Pinhas: há árvores que fecham sementes na copa, e só um fogo as abre (traz o fogo)'],
     ['barulho', 'Barulho: quem se mexe ouve-se, também no mato e às escuras'],
     ['forma', 'Corpos que mudam de forma: compridos, largos, com cauda ou barbatanas'],
     ['emboscada', 'Emboscadas: quem está escondido numa toca pode morder quem passa (com tocas)'],

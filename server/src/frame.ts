@@ -4,6 +4,7 @@ import { BANANA, H, SIZE, TILE, TW, W } from './engine/config.ts';
 import { STAGES } from './engine/childhood.ts';
 import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
+import { FRESH, held } from './engine/cones.ts';
 import { code, shapeOf } from './engine/shape.ts';
 import { SHOWN } from './engine/outcry.ts';
 import { FULLEST } from './engine/thirst.ts';
@@ -113,6 +114,8 @@ export function nightStats(w: World): { noite: number | null; olhos: number | nu
 }
 /** As folhas de cada árvore, uma letra por árvore, de 0 a 9, e quem as está a comer. Lido em web/src/net.ts. */
 export const encodeLeaves = (w: World): { v: string; quem: number[]; /** as árvores que largaram cheiro há pouco, pela ordem delas */ cheiram?: number[] } => ({ ...(w.outcry && { cheiram: w.trees.flatMap((t, i) => t.cried !== undefined && w.tick - t.cried <= SHOWN && t.genes![F.outcry]! >= 0.02 ? [i] : []) }), v: w.trees.map((t) => Math.round((t.leaves ?? 1) * 9)).join(''), quem: w.creatures.filter((c) => c.browsed >= 0 && w.tick - c.browsed < 3 && c.out[0]! < 0.5 && c.fodder[0] > 1).map((c) => c.id) });
+/** Onde há pinhas, uma letra por árvore: de `0` a `9` quantas tem fechadas na copa (cada degrau são dez sementes), ou `r` se nasceu há pouco de uma que o fogo abriu. Lido em web/src/cones.ts. */
+export const encodeCones = (w: World): string | null => w.cones ? w.trees.map((t) => t.risen !== undefined && w.tick - t.risen < FRESH ? 'r' : String(Math.min(9, Math.ceil(held(t.cones) / 10)))).join('') : null;
 /** Onde há árvores de inverno, uma letra por árvore: `0` com a copa toda, de `1` a `9` quanto já caiu do que ela larga, e de `a` a `i` o mesmo, mas já a rebentar. */
 export const encodeWinter = (w: World): string | null => w.winter ? w.trees.map((t) => { const n = Math.ceil((t.bare ?? 0) * 9 - 1e-9); return !n ? '0' : t.cold ? String(n) : 'abcdefghi'[n - 1]!; }).join('') : null;
 /** O tamanho de cada árvore, em centésimos do que há de ter, onde elas crescem. */

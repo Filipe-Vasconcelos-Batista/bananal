@@ -95,7 +95,7 @@ export class Fire {
     const now = new Set(tiles); for (const i of tiles) this.burning.set(i, w.tick + LASTS); this.year[1] += tiles.length; if (this.blaze) this.blaze.size += tiles.length;
     w.scorchFruit(now);
     const since = this.blaze?.since ?? w.tick, by = (t: Tree): boolean => { const x = Math.floor(t.x / TILE), y = Math.floor(t.y / TILE); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (now.has((y + dy) * TW + x + dx) && Math.hypot((x + dx + 0.5) * TILE - t.x, (y + dy + 0.5) * TILE - t.y) <= EDGE) return true; return false; };
-    for (const t of w.trees) { if (t.dies < w.tick || t.singed === since || !by(t)) continue; t.singed = since; if (t.leaves !== undefined) t.leaves = 0; this.year[2]++; if (this.rng.chance(perishes(this.corkOf(w.trees, t)))) { t.dies = w.tick - 1; this.year[3]++; if (this.blaze) this.blaze.trees++; } }
+    for (const t of w.trees) { if (t.dies < w.tick || t.singed === since || !by(t)) continue; t.singed = since; w.unseal(t, since); if (t.leaves !== undefined) t.leaves = 0; this.year[2]++; if (this.rng.chance(perishes(this.corkOf(w.trees, t)))) { t.dies = w.tick - 1; this.year[3]++; if (this.blaze) this.blaze.trees++; } }
   }
   private corkOf(trees: readonly Tree[], t: Tree): number { return (this.astray ? this.rng.pick(trees) : t).genes?.[F.cork] ?? 0; }
   private out(w: World): void {
