@@ -1964,7 +1964,10 @@ export class World {
   /** A terra onde a ilha põe alguém vindo do nada ou de fora: nunca a do vulcão. */
   private ground(): number[] {
     const v = this.volcano?.land ? this.volcano.laid : null, k = this.craters?.laid; if (!v && !k?.size) return this.terrain.land;
-    if (this.mainlandRev !== this.landRev) { this.mainlandRev = this.landRev; this.mainland = this.terrain.land.filter((i) => !v?.has(i) && !k?.has(i)); } return this.mainland;
+    if (this.mainlandRev !== this.landRev) { this.mainlandRev = this.landRev; this.mainland = this.terrain.land.filter((i) => !v?.has(i) && !k?.has(i));
+      // Num mundo que nasceu só com mar toda a terra é de vulcões, e não há outra.
+      if (!this.mainland.length) this.mainland = this.terrain.land;
+    } return this.mainland;
   }
   /** Um instante do vulcão. A dormir quase não custa nada. */
   private smoulder(v: Volcano): void {

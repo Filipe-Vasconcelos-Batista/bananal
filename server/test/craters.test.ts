@@ -78,3 +78,11 @@ test('cada acontecimento tem a sua notícia, sem buracos', () => {
   assert.match(narrate({ tick: 5, type: 'vulcão acorda', data: { ...base, mar: 0 } })!.title, /ao fim de 40 anos/);
 });
 test('todas as casas ficam dentro do mapa', () => { const { w, c, v } = vent(); v.x = 6; v.y = TH - 7; c.wake(w, v, 60); while (v.left) ages(w, BEAT); for (const i of [...c.laid.keys(), ...c.hot.keys()]) assert.ok(i >= 0 && i < TW * TH); });
+test('num mundo sem terra nenhuma são os vulcões que fazem as ilhas: de vários tamanhos, com mar baixo à volta, rios e sítio para árvores', () => {
+  const w = new World(31, false, 2); w.spontaneous = false; w.trees = []; const floor = w.terrain.elevation.map((v, i) => 0.12 + 0.08 * v + 0.01 * Math.sin(i)); w.mould(); w.geo!.root = floor; w.reland(floor.slice()); assert.equal(w.terrain.land.length, 0); assert.equal(w.terrain.shallow.length, 0);
+  w.crack(); const news = ages(w, 400 * YEAR), c = w.craters!, isles = w.waters!; assert.ok(isles); assert.ok(news.filter((e) => e.type === 'terra de fogo').length >= 2); assert.ok(news.every((e) => { const n = narrate(e); return !n || !/undefined|NaN/.test(n.title + n.text); }));
+  // As ilhas, contadas por terra seguida.
+  const e = w.terrain.elevation, seen = new Set<number>(), sizes: number[] = []; for (let i = 0; i < e.length; i++) { if (e[i]! <= w.sea || seen.has(i)) continue; const l = [i]; seen.add(i); for (const j of l) for (const k of [j - 1, j + 1, j - TW, j + TW]) if (e[k]! > w.sea && !seen.has(k)) { seen.add(k); l.push(k); } sizes.push(l.length); } sizes.sort((a, b) => b - a);
+  assert.ok(sizes[0]! > 300, `${sizes}`); assert.ok(w.terrain.shallow.length > 200, `${w.terrain.shallow.length}`); assert.ok(w.now!.fresh.some((f) => f === 1)); assert.ok(c.all.some((v) => v.reach > 9));
+  for (let k = 0; k < 40; k++) w['sproutAnywhere'](); assert.ok(w.trees.length > 5, `${w.trees.length}`); assert.equal(print(copy(w)), print(w));
+});

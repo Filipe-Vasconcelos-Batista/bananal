@@ -39,19 +39,25 @@ export const DARK = 0.8, COLD = 0.9, COMES = 0.8, GOES = 5;
 export const STRIDE = [6, 16] as const, APART = 7;
 /** Casas entre a beira da ilha do vulcão antigo (volcano.ts), onde o há, e uma boca nova: debaixo dele o fogo já tem por onde sair. */
 export const ASIDE = 10;
-/** Quanto do cone o fundo ainda segura, e anos que o de um morto demora a baixar para um terço. Abaixo de `FLAT` já não se distingue. */
+/** Quanto do cone o fundo ainda segura, e anos que o de um morto demora a baixar para um terço (os mais largos demoram mais, na medida do raio). Abaixo de `FLAT` já não se distingue. */
 export const HOLDS = 0.8, WEARS = 150, FLAT = 0.04;
 /** Quanto tempo uma casa queima depois de a lava lá passar, e o que ela sobe de cada vez. */
 export const COOLS = DAY / 3, SHEET = 0.003;
 /** Parte da cinza no chão que se desfaz por estação, parte do adubo que se gasta, e quanto ele aproxima a terra da melhor que há. */
 export const ROTS = 0.35, SPENT = 0.025, FEEDS = 0.5;
+/** O raio, em casas, até onde pode crescer um vulcão nascido no mar: cada um tem o seu, e por isso as ilhas saem de tamanhos diferentes. Debaixo de água a lava gela logo e amontoa-se à volta da boca, e o monte cresce `HEAPS` vezes mais depressa. */
+export const OCEAN = [6, 20] as const, HEAPS = 2;
+/** À volta de uma ilha destas o fundo é baixo: em casas, por cada uma do raio dela, e o que desce em cada casa. Daí para fora cai a pique. */
+export const SHELF = 0.6, GENTLE = 0.012;
+/** Uma ilha feita no mar tem as encostas aos barrancos, que juntam a água da chuva: quanto da altura tiram no fundo, e quantas casas de raio são precisas para os haver por inteiro. */
+export const GULLY = 0.65, FULL = 9;
 /** Casas fora de água que fazem de um vulcão do mar uma ilha. */
 const ISLET = 8;
 
 export interface Crater {
   id: number; name: string; /** a boca, em casas */ x: number; y: number; /** em que linha está */ line: number; born: number;
   /** a altura do chão onde abriu, antes de haver cone (a do mar, se foi debaixo de água), sem contar com o que a crosta sobe e desce */ foot: number; /** se abriu no mar, e se já fez terra */ sea: boolean; dry: boolean;
-  /** o raio do cone à altura do pé, em casas: negativo enquanto não chega à tona */ reach: number; /** raio da cratera, ou 0 */ pit: number; bends: [number, number, number];
+  /** o raio do cone à altura do pé, em casas: negativo enquanto não chega à tona */ reach: number; /** e o maior que pode ter */ most: number; /** raio da cratera, ou 0 */ pit: number; bends: [number, number, number];
   /** quando volta a acordar, quantas vezes já o fez, quando se calou, quando se lhe apaga o fogo, e quando morreu, ou −1 */ next: number; count: number; quiet: number; ends: number; dead: number;
   /** nesta erupção: a força, as vezes que o relevo ainda há de mudar, por onde já correu cada rio de lava, e quem ela matou */ force: number; left: number; streams: number[][]; burnt: number;
 }
@@ -95,13 +101,20 @@ export function chillAt(skies: readonly Pick<Sky, 'at' | 'much'>[], tick: number
 }
 /** O raio do cone nesta direção, em vezes o médio. */
 const bend = (v: Crater, turn: number): number => 1 + 0.12 * Math.sin(2 * turn + TAU * v.bends[0]) + 0.08 * Math.sin(3 * turn + TAU * v.bends[1]) + 0.05 * Math.sin(5 * turn + TAU * v.bends[2]);
+/** Quantas casas de mar baixo tem à volta. */
+const shelfOf = (v: Crater): number => v.sea ? Math.max(0, v.reach) * SHELF : 0;
+/** O que um barranco tira à altura da encosta nesta direção: são dois ou três, e descem às curvas. */
+function ravine(v: Crater, turn: number, d: number): number {
+  if (!v.sea || v.reach <= 0) return 0; const n = 2 + Math.floor(v.bends[0] * 2), k = (turn + 0.25 * Math.sin(d * 0.35 + TAU * v.bends[1])) * n / TAU + v.bends[2], off = Math.abs(k - Math.round(k)) * 2; return GULLY * Math.min(1, v.reach / FULL) * (1 - off);
+}
 /** A altura que este vulcão dá a uma casa, e se ela é da cratera. */
 export function shapeOf(v: Crater, i: number): [height: number, pit: boolean] {
   const dx = i % TW - v.x, dy = Math.floor(i / TW) - v.y, d = Math.hypot(dx, dy); if (v.pit && d <= v.pit) return [v.foot + (v.reach - v.pit) * SLOPE - PIT * Math.min(1.8, v.pit / 1.5), true];
-  const up = Math.max(0, v.reach) * bend(v, Math.atan2(dy, dx)) - d; return [v.foot + up * (up > 0 ? SLOPE : FLANK) + Math.min(0, v.reach) * FLANK, false];
+  const up = Math.max(0, v.reach) * bend(v, Math.atan2(dy, dx)) - d; if (up > 0) return [v.foot + up * SLOPE * (1 - ravine(v, Math.atan2(dy, dx), d)), false];
+  const shelf = Math.min(-up, shelfOf(v)); return [v.foot - shelf * GENTLE + (up + shelf) * FLANK + Math.min(0, v.reach) * FLANK, false];
 }
 /** As casas a que ele chega. */
-export function ground(v: Crater): number[] { return disc(v.x, v.y, Math.ceil(Math.max(0, v.reach) * 1.25 + SEA / FLANK)); }
+export function ground(v: Crater): number[] { return disc(v.x, v.y, Math.ceil(Math.max(0, v.reach) * 1.25 + shelfOf(v) + SEA / FLANK)); }
 function disc(x: number, y: number, r: number): number[] { const out: number[] = [], n = Math.floor(r); for (let b = -n; b <= n; b++) for (let a = -n; a <= n; a++) if (inside(x + a, y + b) && Math.hypot(a, b) <= r) out.push((y + b) * TW + x + a); return out; }
 
 export class Craters {
@@ -136,7 +149,7 @@ export class Craters {
     for (const v of this.all) { const hold = v === whole ? 1 : this.hold(v, now); for (const i of ground(v)) { const [z, pit] = shapeOf(v, i); if (pit || z > out[i]!) out[i] = out[i]! + (z - out[i]!) * hold; } }
     return out;
   }
-  private hold(v: Crater, now: number): number { return v.dead < 0 ? HOLDS : HOLDS * Math.exp(-Math.max(0, now - v.dead) / YEAR / WEARS); }
+  private hold(v: Crater, now: number): number { return v.dead < 0 ? HOLDS : HOLDS * Math.exp(-Math.max(0, now - v.dead) / YEAR / (WEARS * Math.max(1, v.reach / WIDEST))); }
 
   /** Um instante. Com todos a dormir não custa nada que se meça. */
   step(w: World): void {
@@ -158,7 +171,7 @@ export class Craters {
       const i = l[h.at]!, x = i % TW, y = Math.floor(i / TW); if (this.all.some((v) => v.dead < 0 && Math.hypot(v.x - x, v.y - y) < APART) || w.volcano && Math.hypot(w.volcano.x - x, w.volcano.y - y) < w.volcano.most + ASIDE) continue;
       const e = w.terrain.elevation[i]!, sea = e <= w.sea, up = w.crustLift(i), foot = (sea ? w.sea + 0.01 : e) - up, used = new Set(this.all.map((v) => v.name)), start = rng.int(NAMES.length);
       const name = ROMAN.flatMap((r) => NAMES.map((_, k) => NAMES[(k + start) % NAMES.length]! + r)).find((n) => !used.has(n)) ?? `Vulcão ${this.nextId}`;
-      const v: Crater = { id: this.nextId++, name, x, y, line, born: w.tick, foot, sea, dry: !sea, reach: sea ? Math.max(-8, -(w.sea + 0.01 - e) / FLANK) : 0, pit: 0, bends: [rng.next(), rng.next(), rng.next()], next: w.tick, count: 0, quiet: -1, ends: w.tick + Math.round((AT_LEAST - Math.log(1 - rng.next()) * MORE) * YEAR), dead: -1, force: 0, left: 0, streams: [], burnt: 0 };
+      const v: Crater = { id: this.nextId++, name, x, y, line, born: w.tick, foot, sea, dry: !sea, reach: sea ? Math.max(-8, -(w.sea + 0.01 - e) / FLANK) : 0, most: sea ? rng.range(...OCEAN) : WIDEST, pit: 0, bends: [rng.next(), rng.next(), rng.next()], next: w.tick, count: 0, quiet: -1, ends: w.tick + Math.round((AT_LEAST - Math.log(1 - rng.next()) * MORE) * YEAR), dead: -1, force: 0, left: 0, streams: [], burnt: 0 };
       this.all.push(v); return v;
     }
     return null;
@@ -166,7 +179,7 @@ export class Craters {
   /** Acorda. A força vem do tempo que esteve calado e da sorte. `force` só a dizem os testes e as experiências. */
   wake(w: World, v: Crater, force?: number): void {
     const { rng } = this, slept = v.quiet < 0 ? LOADED : (w.tick - v.quiet) / YEAR, load = Math.max(0.3, Math.min(5, slept / LOADED)), luck = (1 - rng.next()) ** -RARE; v.force = force ?? Math.min(MAXED, PLAIN * load * luck); v.count++; v.burnt = 0;
-    v.reach = Math.min(WIDEST, v.reach + 1.5 * across(v.force)); v.left = pulses(v.force);
+    v.reach = Math.min(v.most, v.reach + 1.5 * (v.dry ? 1 : HEAPS) * across(v.force)); v.left = pulses(v.force);
     v.streams = Array.from({ length: 1 + rng.int(3) }, () => []);
     w.report(v.count === 1 ? 'vulcão nasce' : 'vulcão acorda', { vulcao: v.name, vez: v.count, ha: v.quiet < 0 ? 0 : w.tick - v.quiet, forca: Math.round(v.force * 10) / 10, mar: v.dry ? 0 : 1, ilha: v.sea && v.dry ? 1 : 0 }, v.x, v.y);
   }
