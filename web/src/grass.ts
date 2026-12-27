@@ -7,6 +7,8 @@ const LOOKS: [dark: string, light: string, shade: string][] = [['#3f8f3a', '#cde
 const WEED = ['#0b6a63', '#17857a', '#3fae93'] as const, WEEDY = '8 92 84';
 /** O verde rasteiro, do mais escuro ao mais claro, e a sombra dele na rocha. */
 const MOSS = ['#4f7a34', '#6d9a3f', '#9cc255'] as const, MOSSY = '96 140 60';
+/** A folha do meio da erva rija, da pouco à muito. */
+const STIFF = ['#c3e39a', '#b4d8b8', '#a9cbd2'] as const;
 const EARTH = '205 165 96', CELL = 20, /** unidades que cada desenho sai para fora da casa */ OUT = 5, VARIANTS = 8, K = 3;
 const hash = (n: number): number => { let h = Math.imul(n ^ 0x51ed270b, 0x85ebca6b); h = Math.imul(h ^ h >>> 13, 0xc2b2ae35); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 
@@ -16,14 +18,15 @@ export class Meadow {
   private turning = 0;
   /** O tom do chão, um ponto por casa: verde onde está alta, terra onde foi comida. Esticado, fica sem arestas. */
   private tone: CanvasRenderingContext2D | null = null;
-  private sprite(tall: number, variant: number): HTMLCanvasElement {
-    const key = tall << 3 | variant, had = this.sprites.get(key); if (had) return had;
-    const cv = document.createElement('canvas'), g = cv.getContext('2d')!, side = CELL + 2 * OUT, [dark, light] = LOOKS[this.look]!, r = (k: number) => hash(variant * 97 + k); cv.width = cv.height = side * K; g.scale(K, K); g.translate(OUT, OUT);
+  private sprite(tall: number, variant: number, tough = 0): HTMLCanvasElement {
+    const key = tough << 8 | tall << 3 | variant, had = this.sprites.get(key); if (had) return had;
+    const cv = document.createElement('canvas'), g = cv.getContext('2d')!, side = CELL + 2 * OUT, [dark, light] = LOOKS[this.look]!, stiff = tough / 3, r = (k: number) => hash(variant * 97 + k); cv.width = cv.height = side * K; g.scale(K, K); g.translate(OUT, OUT);
     const n = tall ? 1 + tall : 0, high = 1.8 + tall * 0.72; g.lineCap = 'round';
     for (let k = 0; k < n; k++) {
       // Um tufo: três folhas em leque, a do meio mais clara.
       const x = 1.5 + r(40 + k * 3) * 17, y = 3 + r(41 + k * 3) * 16, h = high * (0.8 + r(42 + k * 3) * 0.4);
-      for (const [lean, colour, w] of [[-0.62, dark, 1.15], [0.62, dark, 1.15], [0, light, 0.9]] as const) { g.strokeStyle = colour; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * h * 0.25, y - h * 0.6, x + lean * h * 0.8, y - h * (lean ? 0.8 : 1)); g.stroke(); }
+      // A rija tem as folhas mais direitas e juntas, e a do meio puxa para o azulado da palha dura.
+      for (const [lean, colour, w] of [[-0.62 + 0.34 * stiff, dark, 1.15], [0.62 - 0.34 * stiff, dark, 1.15], [0, tough ? STIFF[tough - 1]! : light, 0.9 + 0.3 * stiff]] as const) { g.strokeStyle = colour; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + lean * h * 0.25, y - h * 0.6, x + lean * h * 0.8, y - h * (lean ? 0.8 : 1)); g.stroke(); }
     }
     this.sprites.set(key, cv); return cv;
   }
@@ -43,7 +46,7 @@ export class Meadow {
   }
   private stamp(g: CanvasRenderingContext2D, i: number, tw: number): void {
     const tall = lawn.tall[i]!; if (!tall) return;
-    g.drawImage((lawn.sea[i] === 2 ? this.moss(tall, Math.floor(hash(i) * VARIANTS)) : lawn.sea[i] ? this.weed(tall, Math.floor(hash(i) * VARIANTS)) : this.sprite(tall, Math.floor(hash(i) * VARIANTS))), i % tw * CELL - OUT, Math.floor(i / tw) * CELL - OUT, CELL + 2 * OUT, CELL + 2 * OUT);
+    g.drawImage((lawn.sea[i] === 2 ? this.moss(tall, Math.floor(hash(i) * VARIANTS)) : lawn.sea[i] ? this.weed(tall, Math.floor(hash(i) * VARIANTS)) : this.sprite(tall, Math.floor(hash(i) * VARIANTS), lawn.tough[i] ?? 0)), i % tw * CELL - OUT, Math.floor(i / tw) * CELL - OUT, CELL + 2 * OUT, CELL + 2 * OUT);
   }
   private shade(i: number, tw: number): void {
     const t = this.tone!, x = i % tw, y = Math.floor(i / tw), tall = lawn.tall[i]!, worn = lawn.worn[i]!; t.clearRect(x, y, 1, 1);
@@ -79,7 +82,7 @@ export function drawMunch(g: CanvasRenderingContext2D, r: number, wag: number): 
   g.restore();
 }
 /** Do que vive e o que a erva lhe rende, em palavras. */
-export function feeds(o: { share: number | null; worth: number; here: number }): string {
+export function feeds(o: { share: number | null; worth: number; here: number; /** quanto é rija, só onde isso existe */ rija?: number }): string {
   const pct = (v: number) => `${Math.round(v * 100)}%`, gut = o.worth >= 1.6 ? 'Num prado cheio, parado, tira da erva mais do que gasta: pode viver dela' : o.worth >= 1 ? 'Num prado cheio, parado, a erva dá-lhe à justa para o que gasta' : o.worth >= 0.35 ? `Num prado cheio, parado, a erva paga-lhe ${pct(o.worth)} do que gasta` : 'É pequeno de mais, ou gosta demais de carne, para tirar grande coisa da erva';
-  return `${o.share === null ? 'Ainda não comeu nada.' : o.share < 0.005 ? 'Do que já comeu, quase nada foi erva.' : `Do que já comeu, ${pct(o.share)} da energia veio da erva.`} ${gut}. ${o.here < 0.02 ? 'Aqui não há erva.' : `Aqui a erva vai em ${pct(o.here)} da mais alta que pode haver.`}`;
+  return `${o.share === null ? 'Ainda não comeu nada.' : o.share < 0.005 ? 'Do que já comeu, quase nada foi erva.' : `Do que já comeu, ${pct(o.share)} da energia veio da erva.`} ${gut}. ${o.here < 0.02 ? 'Aqui não há erva.' : `Aqui a erva vai em ${pct(o.here)} da mais alta que pode haver.${(o.rija ?? 0) < 0.1 ? '' : o.rija! < 0.4 ? ' É um pouco rija.' : ' É rija: arranca-se menos e alimenta menos.'}`}`;
 }

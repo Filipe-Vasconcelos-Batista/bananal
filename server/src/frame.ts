@@ -87,6 +87,18 @@ export class Woods {
   since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.v[i]!); }); return out; }
   pack(): string { return Buffer.from(this.v.map((v) => v + 48)).toString('latin1'); }
 }
+/** Quanto é rija a erva de cada casa, de 0 a 3, com zero onde não a há. Muda devagar, e lembra-se de quando mudou, como `Lawn`. Lido em web/src/lawn.ts. */
+export class Tufts {
+  rev = 0; private v = new Uint8Array(0); private at = new Uint32Array(0);
+  constructor(w: World) { this.look(w); }
+  look(w: World): this {
+    if (!w.tussock || !w.grass) return this; const { tough } = w.tussock, { lawn } = w.grass, first = !this.v.length; if (first) { this.v = new Uint8Array(tough.length); this.at = new Uint32Array(tough.length); } this.rev++;
+    for (let i = 0; i < tough.length; i++) { const old = this.v[i]!, now = tough[i]! * 4, v = lawn[i]! < 0.03 ? 0 : !first && Math.abs(now - old) < 0.7 ? old : Math.min(3, Math.round(now)); if (v !== old) { this.v[i] = v; this.at[i] = this.rev; } }
+    return this;
+  }
+  since(rev: number): number[] { const out: number[] = []; this.at.forEach((v, i) => { if (v > rev) out.push(i, this.v[i]!); }); return out; }
+  pack(): string { return Buffer.from(this.v.map((v) => v + 48)).toString('latin1'); }
+}
 /** Quem está a pastar, erva ou algas. */
 export const grazing = (w: World): number[] => w.grass || w.brine ? w.creatures.filter((c) => c.out[0]! < 0.5 && (c.grazed >= 0 && w.tick - c.grazed < 3 && c.menu[0] > 1 || c.scraped >= 0 && w.tick - c.scraped < 3)).map((c) => c.id) : [];
 /** Para o painel Números: em cada cem partes do que se comeu no último ano completo, as que vieram da erva, e quanto do prado está de pé. */
