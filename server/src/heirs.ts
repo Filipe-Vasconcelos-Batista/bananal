@@ -1,7 +1,8 @@
 /**
  * O que alguém aprendeu a viver ajuda as crias que crescem perto dele a chegar a adultas? Uma linha de JSON por ilha. Uso: heirs [semente] [anos] [braço]
  *   braço: «genes» é a experiência. Cada cria, à sorte, aproxima-se do cérebro que quem a gerou tem hoje ou daquele com que ele nasceu, e o resto é igual para as duas.
- *     Só para descrever: «outro» (a outra metade aprende com outro adulto da mesma espécie), «nada» (a outra metade não aprende) e «nomes» (as duas aprendem com quem as gerou).
+ *     «nada» é a segunda experiência: a outra metade não aprende com ninguém, e só muda com o que ela própria vive.
+ *     Só para descrever: «outro» (a outra metade aprende com outro adulto da mesma espécie) e «nomes» (as duas aprendem com quem as gerou).
  * Com uma pasta em vez da semente, junta as ilhas que lá estiverem e responde à pergunta.
  *
  * A ilha vive cinco anos sem a regra. Depois todos ficam com as ligações abertas a 0,5, as crias nascem pequenas, e em cada nascimento atira-se uma moeda.
@@ -37,13 +38,16 @@ function run(seed: number, years: number): void {
     const o = other(c, p); if (!o) { alone++; return null; } given[s]++; far[s] += Math.abs(Math.hypot(o.x - c.x, o.y - c.y) - Math.hypot(p.x - c.x, p.y - c.y)); return s ? o : p;
   });
   const spawn = w.spawn.bind(w); w.spawn = (g, ...rest) => spawn(wear(g), ...rest); for (const c of w.creatures) { c.genome = wear(c.genome); w['derive'](c); }
-  const lot = () => ({ nasceram: 0, adultos: 0, veio: [] as number[], vivido: [] as number[], mudou: [] as number[], vida: [] as number[], tres: 0 }), sides = [lot(), lot()], young = new Set<number>(), grown = new Map<number, number>(), pop: number[] = []; let known = first, news: number | null = null;
+  const lot = () => ({ nasceram: 0, adultos: 0, veio: [] as number[], vivido: [] as number[], mudou: [] as number[], vida: [] as number[], tres: 0, orfas: 0, criadas: 0, perda: [] as number[] }), sides = [lot(), lot()], young = new Set<number>(), grown = new Map<number, number>(), pop: number[] = []; let known = first; const lost = new Set<number>(); let news: number | null = null;
   for (let t = 1; t <= (years - BASE) * YEAR; t++) {
     w.step(); if (w.events.some((e) => e.type === 'hábito')) news = neat(t / YEAR); w.events.length = 0;
     if (w.nextId > known) { for (let i = w.creatures.length - 1; i >= 0 && w.creatures[i]!.id >= known; i--) if (w.creatures[i]!.parent) young.add(w.creatures[i]!.id); known = w.nextId; }
     if (t % 10 === 0) {
       for (const id of young) {
-        const c = w.byId.get(id), l = sides[side(id)]!; if (c && w.suckles(c)) continue; young.delete(id); others.delete(id); l.nasceram++; if (!c) continue;
+        const c = w.byId.get(id), l = sides[side(id)]!;
+        // Órfã: ainda é cria e está viva quando quem a gerou já morreu.
+        if (c && w.suckles(c)) { if (!lost.has(id) && !w.byId.has(c.parent)) { lost.add(id); l.perda.push((w.tick - c.born) / DAY); } continue; }
+        young.delete(id); others.delete(id); l.nasceram++; if (lost.delete(id)) { l.orfas++; if (c) l.criadas++; } if (!c) continue;
         l.adultos++; const h = handed(c.tuned, c.genome); l.veio.push(h.all); l.vivido.push(h.lived); l.mudou.push(changed(c.tuned, c.genome)); if (passed(c.tuned, c.genome)) l.tres++; grown.set(id, w.tick);
       }
       for (const [id, at] of grown) if (!w.byId.has(id)) { sides[side(id)]!.vida.push((w.tick - at) / DAY); grown.delete(id); }
@@ -51,13 +55,13 @@ function run(seed: number, years: number): void {
     if (t % DAY === 0) pop.push(w.creatures.length);
   }
   const rate = sides.map((l) => l.adultos / l.nasceram);
-  console.log(JSON.stringify({ seed, anos: years, arm, /** quantas das crias chegaram a adultas: com o cérebro de hoje de quem as gerou, e a outra metade */ chegam: rate, diferenca: rate[0]! - rate[1]!, nasceram: sides.map((l) => l.nasceram), /** o que veio de outro quando acabaram de crescer, em parte da força das ligações, e só o que alguém aprendeu a viver */ veio: sides.map((l) => neat(mean(l.veio))), vivido: sides.map((l) => neat(mean(l.vivido))), mudou: sides.map((l) => neat(mean(l.mudou))), /** dias que ainda viveram depois de adultas */ vida: sides.map((l) => neat(mean(l.vida))), /** parte dos novos adultos com um hábito que passou por três, e em que ano da regra isso foi notícia */ tres: sides.map((l) => neat(l.tres / l.adultos)), noticia: news, licoes: given, desvio: far.map((v, i) => neat(v / given[i]!)), sem_outro: neat(alone / (alone + given[0]! + given[1]!)), partida: start, bichos: neat(mean(pop)), ms: neat((performance.now() - t0) / (years * YEAR)) }));
+  console.log(JSON.stringify({ seed, anos: years, arm, /** quantas das crias chegaram a adultas: com o cérebro de hoje de quem as gerou, e a outra metade */ chegam: rate, diferenca: rate[0]! - rate[1]!, nasceram: sides.map((l) => l.nasceram), /** o que veio de outro quando acabaram de crescer, em parte da força das ligações, e só o que alguém aprendeu a viver */ veio: sides.map((l) => neat(mean(l.veio))), vivido: sides.map((l) => neat(mean(l.vivido))), mudou: sides.map((l) => neat(mean(l.mudou))), /** dias que ainda viveram depois de adultas */ vida: sides.map((l) => neat(mean(l.vida))), /** parte dos novos adultos com um hábito que passou por três, e em que ano da regra isso foi notícia */ tres: sides.map((l) => neat(l.tres / l.adultos)), noticia: news, /** só para descrever: as que ficaram órfãs, a parte delas que chegou a adulta, e a idade em dias em que o ficaram */ orfas: sides.map((l) => l.orfas), criadas: sides.map((l) => neat(l.criadas / l.orfas)), perda: sides.map((l) => neat(mean(l.perda))), licoes: given, desvio: far.map((v, i) => neat(v / given[i]!)), sem_outro: neat(alone / (alone + given[0]! + given[1]!)), partida: start, bichos: neat(mean(pop)), ms: neat((performance.now() - t0) / (years * YEAR)) }));
 }
 function table(dir: string): void {
-  interface Row { seed: number; anos: number; arm: string; chegam: [number, number]; diferenca: number; nasceram: number[]; veio: number[]; vivido: number[]; vida: number[]; tres: number[]; bichos: number }
+  interface Row { seed: number; anos: number; arm: string; chegam: [number, number]; diferenca: number; nasceram: number[]; veio: number[]; vivido: number[]; vida: number[]; tres: number[]; bichos: number; orfas?: number[]; criadas?: number[]; perda?: number[] }
   const rows = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as Row).sort((a, b) => a.seed - b.seed);
-  if (rows.some((r) => r.arm !== 'genes') || new Set(rows.map((r) => r.seed)).size !== rows.length || new Set(rows.map((r) => r.anos)).size > 1) throw new Error('esta pasta mistura braços, anos ou sementes repetidas');
-  for (const r of rows) console.log(`${r.seed}: com o cérebro de hoje ${r.chegam[0].toFixed(4)}, com o de nascença ${r.chegam[1].toFixed(4)}, diferença ${r.diferenca.toFixed(4)} | nasceram ${r.nasceram.join(' e ')} | veio de outro ${r.veio.join(' e ')}, do que se viveu ${r.vivido.join(' e ')} | com um hábito que passou por três ${r.tres.join(' e ')} | dias de adulto ${r.vida.join(' e ')} | bichos ${r.bichos}`);
+  const kind = rows[0]?.arm ?? '', what = ({ genes: 'com o de nascença', nada: 'sem aprender com ninguém' } as Record<string, string>)[kind]; if (!what || rows.some((r) => r.arm !== kind) || new Set(rows.map((r) => r.seed)).size !== rows.length || new Set(rows.map((r) => r.anos)).size > 1) throw new Error('esta pasta mistura braços, anos ou sementes repetidas');
+  for (const r of rows) console.log(`${r.seed}: com o cérebro de hoje ${r.chegam[0].toFixed(4)}, ${what} ${r.chegam[1].toFixed(4)}, diferença ${r.diferenca.toFixed(4)} | nasceram ${r.nasceram.join(' e ')} | veio de outro ${r.veio.join(' e ')}, do que se viveu ${r.vivido.join(' e ')} | com um hábito que passou por três ${r.tres.join(' e ')} | dias de adulto ${r.vida.join(' e ')} | bichos ${r.bichos}${r.orfas ? ` | órfãs ${r.orfas.join(' e ')}, chegaram a adultas ${r.criadas!.join(' e ')}, ficaram-no com ${r.perda!.join(' e ')} dias` : ''}`);
   const d = rows.map((r) => r.diferenca), m = mean(d), se = Math.sqrt(d.reduce((t, x) => t + (x - m) ** 2, 0) / (d.length - 1) / d.length), z = m / se;
   console.log(`diferença ${m.toFixed(4)} (erro-padrão ${se.toFixed(4)}, ${z.toFixed(2)}) → ${d.length} pares: ${d.length < PAIRS ? 'são poucos' : z > LIMIT ? 'sim' : z < -LIMIT ? 'ao contrário' : 'não sei'}`);
 }
