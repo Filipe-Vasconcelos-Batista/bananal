@@ -132,4 +132,5 @@ test('quem pede um sítio fica lá até pedir outra coisa', () => {
   d.visit({ k: 'v1', name: 'Fornalha', note: 'a dormir', text: 'Está a dormir.', x: 700, y: 600, span: 170, fire: true }); go(3000); const n = d.shot!.n; assert.deepEqual([d.shot!.kind, d.shot!.x, d.caption!.title, d.caption!.text], ['vulcão', 700, 'Fornalha', 'Está a dormir.']);
   i.add({ type: 'extinção', title: 'Fim', text: 'Fim.', weight: 3, ref: null }); go(60_000); assert.equal(d.shot!.n, n); d.next(); go(1000); assert.notEqual(d.shot!.key, 'sítio-v1');
   d.visit({ k: 'i0', name: 'Canela', note: 'ilha', text: '', x: 300, y: 300, span: 420 }); go(3000); assert.equal(d.caption!.title, 'Canela'); assert.ok(d.caption!.text); d.look('tudo'); go(1000); assert.notEqual(d.shot!.key, 'sítio-i0');
+  d.visit({ k: 'a1', name: 'Fogo', note: '', text: 'Arde.', x: 500, y: 500, span: 260, passing: true }); go(40_000); assert.equal(d.shot!.key, 'sítio-a1'); d.reset(); go(1000); assert.equal(d.shot!.key, 'sítio-a1'); assert.equal(d.focus, 'tudo'); d.done(); go(1000); assert.notEqual(d.shot!.key, 'sítio-a1');
 });
