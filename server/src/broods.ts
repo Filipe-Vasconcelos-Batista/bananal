@@ -1,8 +1,9 @@
 /**
- * Alguma família troca crias prontas por crias por acabar? Uma linha de JSON por ilha. Uso: broods [semente] [anos] [braço] [mundo]
+ * Alguma família troca crias prontas por crias por acabar? Uma linha de JSON por ilha. Uso: broods [semente] [anos] [braço] [mundo] [sorte]
  *   braço: «seu» (o corpo com que cada um nasce é o que manda o gene dele) ou «alheio» (o gene herda-se e muda igual, mas o corpo é o que manda o gene de outro bicho ao acaso).
  *     Há ainda «sem», a ilha sem a regra, só para afinar.
  *   mundo: «terra» (a ilha de um mundo novo) ou «mar» (o mesmo, com a vida a começar no mar), só para ver se a vida pega.
+ *   sorte: quantos números da sorte da ilha se deitam fora antes de começar, para viver outra história na mesma terra. Só para afinar.
  * Com uma pasta em vez da semente, junta o que lá estiver e compara os braços, semente a semente. Contam os últimos dez anos.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -13,13 +14,13 @@ import { partBorn, STAYS, UNDONE } from './engine/raising.ts';
 import { World, type Creature } from './engine/world.ts';
 import { waysOfLife } from './ways.ts';
 
-const [what = '9171', years = '40', arm = 'seu', where = 'terra'] = process.argv.slice(2), LAST = 10, LIMIT = 2.78, PAIRS = 5;
+const [what = '9171', years = '40', arm = 'seu', where = 'terra', luck = '0'] = process.argv.slice(2), LAST = 10, LIMIT = 2.78, PAIRS = 5;
 const mean = (v: number[]) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0, neat = (v: number) => Math.round(v * 1e4) / 1e4;
 if (Number.isInteger(+what)) run(+what, +years); else table(what);
 
 function run(seed: number, years: number): void {
   if (!['seu', 'alheio', 'sem'].includes(arm) || !['terra', 'mar'].includes(where)) throw new Error(`não conheço: ${arm} ${where}`);
-  const w = new World(seed, true, 2), t0 = performance.now(); w.climate = { force: 0.6, years: 0, told: false }; w.weight = w.slips = w.breath = w.breathMutates = true; w.irrigate(); w.salty = true; w.swallow(); w.gale(); w.level(); w.thrift(); if (where === 'mar') w.spring(); if (arm !== 'sem') w.foster(arm === 'alheio');
+  const w = new World(seed, true, 2), t0 = performance.now(); w.climate = { force: 0.6, years: 0, told: false }; w.weight = w.slips = w.breath = w.breathMutates = true; w.irrigate(); w.salty = true; w.swallow(); w.gale(); w.level(); w.thrift(); if (where === 'mar') w.spring(); if (arm !== 'sem') w.foster(arm === 'alheio'); for (let i = 0; i < +luck; i++) w.rng.next();
   const from = years - Math.min(LAST, years / 2), day: Record<string, number[]> = {}, path: number[][] = [], news: string[] = [], out = (c: Creature) => w['bathing'](c) ? 1 : 0; let on = false, sprung = 0, fed = 0, kidTicks = 0;
   const done = (c: Creature) => c.stage >= STAGES && w.tick - c.born >= MATURITY / c.tempo;
   /** Dos que morreram nos anos que contam, em terra e no mar: todos, os que chegaram a adultos, as crias desses, a idade de todos e a dos adultos, em dias. */
@@ -38,7 +39,7 @@ function run(seed: number, years: number): void {
   }
   // A espécie com nome que nasce mais por acabar, e a que mais fica com as crias, no último dia.
   const kinds = [...w.species.values()].filter((s) => s.recognised && s.count >= 12).map((s) => { const kin = w.creatures.filter((c) => c.species === s.id); return [neat(mean(kin.map((c) => c.genome[G.undone]!))), neat(mean(kin.map((c) => c.genome[G.stay]!))), neat(mean(kin.map((c) => c.genome[G.invest]!))), kin.length]; }).sort((a, b) => b[0]! - a[0]!);
-  console.log(JSON.stringify({ seed, arm, where, anos: years, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, neat(mean(v))])), alimentadas: neat(fed / (kidTicks || 1)), doNada: sprung, mortes: dead, especies: kinds, noticias: news, caminho: path, ms: neat((performance.now() - t0) / (years * YEAR)) }));
+  console.log(JSON.stringify({ seed, arm, where, sorte: +luck, anos: years, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, neat(mean(v))])), alimentadas: neat(fed / (kidTicks || 1)), doNada: sprung, mortes: dead, especies: kinds, noticias: news, caminho: path, ms: neat((performance.now() - t0) / (years * YEAR)) }));
 }
 function table(dir: string): void {
   type Dead = { todos: number; adultos: number; maes: number; crias: number; idade: number; idadeAdulta: number }; type Row = Record<string, number> & { arm: string; mortes: Dead[]; caminho: number[][] };
