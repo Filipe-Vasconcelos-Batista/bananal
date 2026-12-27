@@ -13,6 +13,7 @@ const RULES: [string, [string, string][]][] = [
     ['chuva', 'Um norte chuvoso e um sul seco ou, com equador, duas faixas secas'],
     ['mar', 'Um mar que sobe e desce'],
     ['fundo', 'Cardumes no mar fundo, e bichos que mergulham'],
+    ['peixe', 'Cardumes vivos, que comem algas, passam fome e podem passar a fugir com as gerações (traz o mar fundo e a vida a começar no mar)'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
     ['serras', 'Serras que nascem, e um mar que sobe e desce com os séculos (com terra que muda)'],
     ['cumes', 'Mais frio quanto mais alto, com neve nos cimos'],
@@ -91,7 +92,7 @@ const RULES: [string, [string, string][]][] = [
   ]],
 ], picked = ref<string[]>([]), turn = ref(20);
 /** O que cada uma destas traz consigo. */
-const NEEDS = [['pequenos', 'criar'], ['pais', 'afinar'], ['pais', 'criar'], ['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas'], ['socorro', 'folhas'], ['ar', 'vulcoes'], ['ar', 'berco'], ['luas', 'mares']] as const;
+const NEEDS = [['pequenos', 'criar'], ['pais', 'afinar'], ['pais', 'criar'], ['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas'], ['socorro', 'folhas'], ['ar', 'vulcoes'], ['ar', 'berco'], ['luas', 'mares'], ['peixe', 'fundo'], ['peixe', 'berco']] as const;
 /** Com a vida a começar no mar e as crias a nascer pequenas, em quatro ensaios a vida não pegou em nenhum: não se escolhem juntas, nem com uma regra nem com a outra. Os vulcões e os terramotos trazem a terra que muda. Nenhum deles se junta com o mar que sobe e desce. */
 const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || (picked.value.includes('vulcao') || picked.value.includes('vulcoes') || picked.value.includes('sismos') || picked.value.includes('serras')) && key === 'geografia' || (picked.value.includes('berco') || picked.value.includes('criar')) && key === 'infancia' || picked.value.includes('berco') && key === 'pequenos' || NEEDS.some(([a, b]) => key === b && picked.value.includes(a));
 watch(picked, (now, was) => { if (now.includes('berco') && now.includes('pequenos')) { picked.value = now.filter((k) => k !== 'pequenos'); return; } const lacks = NEEDS.find(([a, b]) => now.includes(a) && !now.includes(b)); if (lacks) { picked.value = [...now, lacks[1]]; return; } if ((now.includes('berco') || now.includes('criar')) && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if ((now.includes('vulcao') || now.includes('vulcoes') || now.includes('sismos') || now.includes('serras')) && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });

@@ -5,6 +5,7 @@ import { THIN } from '../src/engine/brine.ts';
 import { BEAT, type Depths } from '../src/engine/depths.ts';
 import { ARRIVES, FISH, hits, LEAST, live, MOST, newcomer, settle, shoaling, SPLIT, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
 import { Rng } from '../src/engine/rng.ts';
+import { narrate } from '../src/chronicle.ts';
 import { World } from '../src/engine/world.ts';
 
 const water = (v: number, tick = 0): Sea => ({ tick, beat: BEAT, algae: new Float32Array(TW * TH).fill(v), wet: () => true, shore: [TW * 5 + 5], due: false });
@@ -39,3 +40,7 @@ test('o mundo nasce com um só cardume, e gravar e voltar a abrir não muda nada
   const b = World.load(JSON.parse(JSON.stringify(a.save()))); run(a, 400); run(b, 400); assert.equal(JSON.stringify(b.save()), JSON.stringify(a.save()));
 });
 test('precisa das algas do mar', () => { assert.throws(() => new World(5, false).school(), /algas/); });
+test('a crónica diz o que mudou nos cardumes, uma vez por cada coisa', () => {
+  const w = born(), d = w.depths!; d.shoals = Array.from({ length: 9 }, (_, i) => ({ ...fish([0.5, 0, 0]), id: i + 1 })); w.events.length = 0; w['lookForSchooling'](d); w['lookForSchooling'](d);
+  assert.equal(w.events.length, 1); assert.match(narrate(w.events[0]!)!.text, /afastam/);
+});
