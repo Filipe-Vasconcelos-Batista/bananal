@@ -28,6 +28,14 @@ export function allowed(raw: string): string | null {
     return m.t === 'name' && typeof m.name === 'string' && m.name.length <= 40 ? JSON.stringify({ t: 'name', id: m.id, name: m.name }) : null;
   } catch { return null; }
 }
+const ANGLES = new Set(['tudo', 'lutas', 'encontros', 'evolução', 'ilha', 'seguir']), short = (v: unknown, n: number) => typeof v === 'string' ? v.slice(0, n) : '';
+/** O que passa entre um telemóvel e uma televisão que mostram o mesmo mundo. Fica-se pelo porteiro: o mundo nem sabe. */
+export function relayed(raw: string): string | null {
+  try {
+    const m = JSON.parse(raw); if (m?.t === 'cena') return '{"t":"cena"}'; if (m?.t === 'angulo') return ANGLES.has(m.v) ? JSON.stringify({ t: 'angulo', v: m.v }) : null; if (m?.t === 'mostrar') return Number.isInteger(m.id) ? JSON.stringify({ t: 'mostrar', id: m.id }) : null;
+    return m?.t === 'tv' && ANGLES.has(m.angulo) ? JSON.stringify({ t: 'tv', angulo: m.angulo, cena: short(m.cena, 40), nome: short(m.nome, 90), sub: short(m.sub, 90), texto: short(m.texto, 900), id: Number.isInteger(m.id) ? m.id : 0 }) : null;
+  } catch { return null; }
+}
 const HUSH = JSON.stringify({ t: 'aviso', texto: 'Daqui só se vê, e dá-se nome aos bichos. O resto é com eles.' });
 /** O que é notícia grande sem ser o fim de mais uma espécie. */
 const DULL = new Set(['extinção', 'espécie', 'jangada', 'ano', 'século']);
@@ -68,7 +76,7 @@ export function openGate(places: Place[], first: number, names: string[], web: s
   const out = [start(first, async (req, res, url) => {
     if (url.pathname === '/') { res.writeHead(302, { location: '/casa' }); res.end(); return; }
     // Um endereço curto, que se escreve bem com um comando de televisão: /tv abre a Novena, ou o último mundo se ela não estiver cá.
-    if (url.pathname === '/tv') { const k = places.findIndex((p) => p.nome === 'Novena'); res.writeHead(302, { location: `http://${req.headers.host!.replace(/:\d+$/, '')}:${first + 1 + (k < 0 ? places.length - 1 : k)}/tv` }); res.end(); return; }
+    if (url.pathname === '/tv' || url.pathname === '/comando') { const k = places.findIndex((p) => p.nome === 'Novena'); res.writeHead(302, { location: `http://${req.headers.host!.replace(/:\d+$/, '')}:${first + 1 + (k < 0 ? places.length - 1 : k)}${url.pathname}` }); res.end(); return; }
     if (url.pathname === '/api/casa') { if (Date.now() - last.at > 15_000) last = { at: Date.now(), body: summary() }; const body = await last.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
     if (url.pathname === '/api/lado-a-lado') { if (Date.now() > side.until) side = { until: Date.now() + 60_000, body: compare() }; const body = await side.body; res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(body); return; }
     const path = PAGES.has(url.pathname) ? '/index.html' : normalize(decodeURIComponent(url.pathname)); let body: Buffer;
@@ -81,10 +89,17 @@ export function openGate(places: Place[], first: number, names: string[], web: s
       const r = await fetchFrom(p.url + url.pathname + url.search, 20_000); let { body } = r;
       if (r.type.startsWith('text/html')) body = Buffer.from(body.toString().replace('</head>', () => `${guest(first)}</head>`));
       res.writeHead(r.status, { 'content-type': r.type, 'cache-control': r.cache }); res.end(body);
-    }), wss = new WebSocketServer({ noServer: true, maxPayload: 1024 });
+    }), wss = new WebSocketServer({ noServer: true, maxPayload: 1024 }), room = new WebSocketServer({ noServer: true, maxPayload: 6000 });
     server.on('upgrade', (req, socket, head) => {
       let same = false; try { same = new URL(req.headers.origin ?? '').host === req.headers.host; } catch { /* origem inválida */ }
       if (!known(req) || !same || wss.clients.size >= CROWD) { socket.destroy(); return; }
+      if (req.url === '/comando') {
+        if (room.clients.size >= CROWD) { socket.destroy(); return; }
+        room.handleUpgrade(req, socket, head, (one) => {
+          one.on('error', () => one.terminate()); one.on('message', (raw) => { const m = relayed(raw.toString()); if (m) for (const o of room.clients) if (o !== one && o.readyState === 1 && o.bufferedAmount < 50_000) o.send(m); });
+          let alive = true; const beat = setInterval(() => { if (!alive) { one.terminate(); return; } alive = false; one.ping(); }, 30_000); one.on('pong', () => { alive = true; }); one.on('close', () => clearInterval(beat));
+        }); return;
+      }
       wss.handleUpgrade(req, socket, head, (seen) => {
         const world = new WebSocket(`${p.url.replace(/^http/, 'ws')}/ao-vivo`, { headers: { host: 'localhost', origin: 'http://localhost' } });
         // Um telemóvel lento perde fotogramas, em vez de encher a memória. Os recados em texto têm de chegar todos: se nem esses couberem, desliga-se e ele volta a entrar.

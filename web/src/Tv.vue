@@ -8,6 +8,7 @@ import { fire } from './fire';
 import { bytes } from './land';
 import { IslandMap } from './map';
 import { SEA } from './tide';
+import { gated, Remote } from './remote';
 import { ANGLES, changed, SCENES } from './tv';
 import { api, bicho, connect, follow, live, state, type Critter, type Look, type SpeciesRow } from './net';
 
@@ -66,6 +67,13 @@ const words = computed(() => scene.value ? SCENES[scene.value.kind] : null);
 const load = async () => { try { rows.value = new Map((await api<{ rows: SpeciesRow[] }>('especies')).rows.map((r) => [r.id, r])); } catch { /* tenta outra vez a seguir */ } };
 
 // ---------- o comando ----------
+let remote: Remote | null = null, beat = 0; const phone = ref('');
+const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: words.value?.[0] ?? '', nome: c?.title ?? '', sub: c?.sub ?? '', texto: c?.text ?? '', id: state.followId }); };
+watch([caption, scene, at], report);
+function link(): void {
+  if (!gated()) return; phone.value = `${location.hostname}:${document.querySelector<HTMLElement>('script[data-porta]')!.dataset.porta}/comando`; beat = window.setInterval(report, 5000);
+  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') director.next(); else if (m.t === 'mostrar') { director.show(m.id); at.value = ANGLES.length - 1; wake(); } }, (on) => { if (on) report(); });
+}
 function wake(): void { shown.value = true; clearTimeout(hide); hide = window.setTimeout(() => { shown.value = false; }, 7000); }
 function choose(i: number): void { at.value = (i + ANGLES.length) % ANGLES.length; const f = ANGLES[at.value]![0]; director.look(f as Focus); try { history.replaceState(null, '', `?angulo=${at.value + 1}`); } catch { /* sem isso também funciona */ } wake(); }
 const whole = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => { /* a televisão não deixou */ }); };
@@ -76,8 +84,8 @@ function key(e: KeyboardEvent): void {
   if (used) e.preventDefault();
 }
 async function awake(): Promise<void> { if (document.visibilityState !== 'visible') return; try { lock = await navigator.wakeLock.request('screen'); } catch { /* sem isso também funciona */ } }
-onMounted(() => { connect(); void load(); timer = window.setInterval(load, 20_000); void awake(); wake(); addEventListener('keydown', key); addEventListener('pointermove', wake); document.addEventListener('visibilitychange', awake); });
-onUnmounted(() => { clearInterval(timer); clearTimeout(hide); map?.destroy(); ro?.disconnect(); void lock?.release(); removeEventListener('keydown', key); removeEventListener('pointermove', wake); document.removeEventListener('visibilitychange', awake); });
+onMounted(() => { connect(); link(); void load(); timer = window.setInterval(load, 20_000); void awake(); wake(); addEventListener('keydown', key); addEventListener('pointermove', wake); document.addEventListener('visibilitychange', awake); });
+onUnmounted(() => { remote?.close(); clearInterval(beat); clearInterval(timer); clearTimeout(hide); map?.destroy(); ro?.disconnect(); void lock?.release(); removeEventListener('keydown', key); removeEventListener('pointermove', wake); document.removeEventListener('visibilitychange', awake); });
 watch(() => state.hello, (h) => {
   if (!h || !canvas.value || map) return; map = new IslandMap(canvas.value, h, 1.25); map.season = state.status?.season ?? 0; camera = new Camera({ x: map.x, y: map.y, zoom: map.zoom });
   ro = new ResizeObserver(() => map?.resize()); ro.observe(canvas.value); map.pilot = pilot; if (Number(one) >= 1 && Number(one) <= ANGLES.length) choose(Number(one) - 1);
@@ -99,19 +107,19 @@ watch(() => state.status?.season, (s) => { if (map) map.season = s ?? 0; });
         <div v-if="mine" class="tv-faces"><Sticker :look="mine" :size="150" :grow="1.5" /><template v-if="other"><span>{{ scene.kind === 'luta' ? 'contra' : 'e' }}</span><Sticker :look="other.look" :size="150" :grow="1.5" /></template></div>
         <template v-if="caption"><h3>{{ caption.title }}</h3><p v-if="caption.sub" class="tv-sub">{{ caption.sub }}</p><p class="tv-said">{{ caption.text }}</p></template>
         <dl v-if="bars.length"><div v-for="b in bars" :key="b.name"><dt>{{ b.name }}</dt><dd><i :class="{ low: b.v < 0.3 }" :style="{ width: `${b.v * 100}%` }" /></dd></div></dl>
-        <p class="tv-note">{{ words[1] }}</p>
+        <p v-if="!(kin && bars.length)" class="tv-note">{{ words[1] }}</p>
       </section>
       <section v-if="kin" class="tv-kin"><h2>De onde vêm</h2>
         <div><figure><Sticker :look="kin.mother.look" :size="120" :grow="1.5" /><figcaption>{{ kin.mother.name }}</figcaption></figure><span aria-hidden="true">→</span><figure><Sticker :look="kin.child.look" :size="120" :grow="1.5" /><figcaption>{{ kin.child.name }}</figcaption></figure></div>
         <p v-if="kin.diff.length">O que mudou: {{ kin.diff.join(', ') }}.</p><p v-else>Separaram-se em muitas coisas pequenas. Nenhuma se nota sozinha.</p>
       </section>
       <section v-if="news.length && !(kin && bars.length)" class="tv-news"><h2>Há pouco</h2><ul><li v-for="e in news" :key="e.id"><b>{{ e.title }}</b><span>{{ e.date }}</span></li></ul></section>
-      <footer><b>{{ ANGLES[at]![1] }}</b> {{ ANGLES[at]![2] }}<span>Setas: outro ângulo. OK: outra cena.</span></footer>
+      <footer><b>{{ ANGLES[at]![1] }}</b> {{ ANGLES[at]![2] }}<span>Setas: outro ângulo. OK: outra cena.</span><span v-if="phone">Comando no telemóvel: {{ phone }}</span></footer>
     </aside>
   </div>
 </template>
 <style>
-html.tv { font-size: clamp(12px, 1.04vw, 42px); } html.tv, html.tv body, html.tv #app { height: 100%; margin: 0; overflow: hidden; background: var(--ink); } html.tv #casa { display: none !important; }
+html.tv { font-size: clamp(8px, 1.04vw, 42px); } html.tv, html.tv body, html.tv #app { height: 100%; margin: 0; overflow: hidden; background: var(--ink); } html.tv #casa { display: none !important; }
 .tv-page { display: flex; height: 100%; color: var(--white); background: var(--ink); } .tv-page.idle { cursor: none; } .tv-page main { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; } .tv-map { display: block; width: 100%; height: 100%; }
 .tv-page aside { flex: 0 0 27%; box-sizing: border-box; height: 100%; overflow: hidden; background: var(--ink); color: var(--white); padding: 1.3rem 1.6rem 1.2rem; display: flex; flex-direction: column; }
 .tv-page aside > * + * { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid rgba(255, 253, 245, .28); } .tv-page p, .tv-page h1, .tv-page h2, .tv-page h3 { margin: 0; }

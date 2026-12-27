@@ -211,7 +211,7 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/historico') return json(store.stats());
     if (url.pathname === '/api/decadas') return json(store.decades());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' || url.pathname === '/comando' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));

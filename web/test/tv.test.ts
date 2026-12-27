@@ -15,6 +15,13 @@ const director = (f: Focus) => { const d = new Director(() => 0.5, () => 1000); 
 test('conta a velocidade a que o mundo anda, e não a que se pediu', () => {
   assert.deepEqual([[64, 31], [64, 100], [64, 1500], [4, 2000], [0, 30], [16, 0]].map(([speed, tps]) => pace({ speed: speed!, tps: tps! })), [1, 4, 64, 4, 0, 16]);
 });
+test('dá por quem sai do mar, mas não por quem só molhou os pés', () => {
+  const run = (sea: number) => { const d = director('ilha'); let wet = true; for (let t = 0; t <= sea + 3000; t += 500) { wet = t < sea; d.step(scene(t, { wet: (x) => x === 100 ? wet : false })); } d.next(); const kinds = new Set<string>(); for (let i = 0; i < 6; i++) { d.next(); d.step(scene(sea + 3100 + i * 100)); kinds.add(d.shot!.kind); } return kinds.has('desembarque'); };
+  assert.equal(run(14_000), true); assert.equal(run(4000), false);
+});
+test('mostrar um bicho vai ter com ele, e o realizador volta quando lho pedem', () => {
+  const d = director('tudo'); d.step(scene(0)); d.show(3); d.step(scene(100)); assert.equal(d.shot!.id, 3); d.look('tudo'); d.step(scene(200)); assert.equal(d.focus, 'tudo'); assert.notEqual(d.shot!.id, 3);
+});
 test('quem pede lutas vê a luta que houver, e a legenda diz o que se passou', () => {
   const d = director('lutas'); d.step(scene(0, { fights: readFights([1, 2, 1]) })); assert.equal(d.shot!.kind, 'luta'); assert.deepEqual([d.shot!.id, d.shot!.prey, d.shot!.waiting], [1, 2, false]);
   assert.equal(d.shot!.why, 'Mordeu e foi mordido por um Moramys ferox, mais pequeno.');

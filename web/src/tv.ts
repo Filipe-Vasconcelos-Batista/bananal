@@ -4,7 +4,7 @@ import type { Look } from './net';
 
 export const ANGLES: [Focus, string, string][] = [
   ['tudo', 'Realizador', 'Escolho eu, conforme o que vai acontecendo.'], ['lutas', 'Lutas', 'Quem morde quem, e quem anda atrás de quem.'], ['encontros', 'Encontros', 'Quem foge, quem se aproxima, pares e crias.'],
-  ['evolução', 'Evolução', 'As espécies mais novas, e em que mudaram.'], ['ilha', 'Mundo', 'Ilhas, árvores, fogo, tempo e as notícias.'], ['seguir', 'Seguir um', 'Fica com o mesmo bicho até ele morrer.'],
+  ['evolução', 'Evolução', 'As espécies mais novas, e em que mudaram.'], ['ilha', 'Mundo', 'Quem sai do mar, as árvores, o fogo e as notícias.'], ['seguir', 'Seguir um', 'Fica com o mesmo bicho até ele morrer.'],
 ];
 /** O nome de cada cena e o que se deve procurar nela. */
 export const SCENES: Record<Kind, [string, string]> = {
@@ -14,14 +14,15 @@ export const SCENES: Record<Kind, [string, string]> = {
   par: ['Escolher par', 'Um coração quer dizer que tiveram uma cria. Riscado, que um recusou o outro.'],
   nascimento: ['Nascimento', 'Sai parecido com quem o gerou, com alguns erros de cópia. É desses erros que tudo isto é feito.'],
   linhagem: ['Espécie nova', 'Descendem de outra espécie, e já são diferentes de mais para terem o nome dela.'],
-  espécie: ['Espécie', 'São os que têm mais parentes vivos por perto.'],
+  espécie: ['Espécie', 'Uma das que têm mais gente neste momento.'],
   crónica: ['Notícia', 'O cronista escreve sozinho o que vai acontecendo no mundo.'],
+  desembarque: ['Entrada em terra', 'Aqui a vida começou no mar. Quem sai dele precisa de patas, e de encontrar o que comer.'],
   incêndio: ['Fogo', 'Mata quem não foge, e abre clareiras onde o mato tapava tudo.'],
   vulcão: ['Vulcão', 'A lava mata e faz terra nova.'],
   bananal: ['Floresta', 'As árvores também evoluem: na fruta, na casca, na altura.'],
   paisagem: ['O mundo', 'Cada ponto que se mexe é um bicho.'], tempo: ['O tempo que faz', 'Uma estação má muda quem consegue viver.'], noite: ['Noite', 'De noite vê-se menos, e caça-se de outra maneira.'],
   notável: ['Figura do mundo', 'Um dos que mais se destacam entre os vivos.'], batizado: ['Com nome dado', 'Alguém cá de casa deu-lhe este nome.'],
-  fome: ['Com fome', 'A maior parte dos que morrem neste mundo morre assim, e quase sempre cedo.'], mar: ['No mar', 'Foi aqui que tudo começou.'], bicho: ['Um bicho', 'Um entre muitos, escolhido ao acaso.'],
+  fome: ['Com fome', 'A maior parte dos que morrem neste mundo morre assim, e quase sempre cedo.'], mar: ['No mar', 'Foi aqui que tudo começou.'], bicho: ['Um bicho', 'Um entre muitos. Nenhum sabe que o estão a ver.'],
 };
 const TRAITS: [keyof Look, string, string][] = [
   ['size', 'maiores', 'mais pequenos'], ['diet', 'comem mais carne', 'comem menos carne'], ['aqua', 'nadam melhor', 'nadam pior'], ['legs', 'melhores patas', 'piores patas'], ['wings', 'asas maiores', 'asas mais pequenas'], ['shell', 'mais carapaça', 'menos carapaça'],
