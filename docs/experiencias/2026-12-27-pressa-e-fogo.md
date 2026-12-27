@@ -44,3 +44,44 @@ Sim. Com fogo, em duas ilhas, morre perto de uma árvore em cada cinco por ano, 
 Sementes 9041 e 9042, fora da validação. Mudei uma coisa só: o mato. Primeiro deixei os bichos comê-lo e parti-lo, e quase nada ardeu. Nos últimos 10 anos o fogo matou 9,4 e 0,8 árvores por ano, em 350 e 275. Com o mato intacto matou 28,9 e 38,9 por ano, em 129 e 183.
 
 Vi a medida antes de escrever isto. Com o mato comido deu 0,334 e 0,427 com fogo, contra 0,339 e 0,238 sem ele. Com o mato intacto só corri o braço com fogo, para ver se ardia, e deu 0,488 e 0,421. A medida e o limite já estavam escolhidos, e nenhum destes números conta para a resposta.
+
+## Resultado
+
+Escrito em 2026-12-27, depois de correr as dez ilhas uma vez. Os dois braços partiram da mesma ilha nas cinco sementes.
+
+Pressa média das árvores crescidas, nos últimos 10 anos:
+
+| Semente | fogo | sem | diferença |
+| --- | --- | --- | --- |
+| 1981 | 0,523 | 0,403 | 0,120 |
+| 1982 | 0,361 | 0,305 | 0,056 |
+| 1983 | 0,247 | 0,184 | 0,063 |
+| 1984 | 0,491 | 0,310 | 0,181 |
+| 1985 | 0,323 | 0,336 | −0,013 |
+
+Em média, 0,389 contra 0,308. A diferença é 0,082, com um erro-padrão de 0,032. São 2,52 erros-padrão, e o limite era 2,78. **Não sei.** A previsão era sim, e não chegou. Foi para cima em quatro ilhas das cinco.
+
+**A armadilha.** Nas que pegaram, vistas nesse dia, a pressa foi 0,408 com fogo e 0,361 sem ele. A diferença é 0,047, pouco mais de metade da outra, com um erro-padrão de 0,038: são 1,23. O resto, 0,035, aparece só entre pegar e estar crescida. Sem fogo as crescidas têm menos 0,053 de pressa do que as que pegam, porque as densas se acumulam, e com fogo só menos 0,018. As crescidas têm em média 4,0 anos com fogo e 5,6 sem ele. Uma boa parte do que se viu pode ser, portanto, só uma floresta mais nova, e não se mostrou que a pressa passe a deixar mais filhas.
+
+O fogo mata sem olhar à madeira: as crescidas que ele matou tinham 0,383 de pressa, quase o mesmo que as 0,389 das que estavam de pé.
+
+Só para descrever, em médias dos últimos 10 anos:
+
+| | fogo | sem | diferença | em erros-padrão |
+| --- | --- | --- | --- | --- |
+| árvores que o fogo apanhou, por ano | 48,9 | 0 | 48,9 | 7,47 |
+| dessas, as que morreram | 36,0 | 0 | 36,0 | 7,45 |
+| árvores vivas | 228 | 294 | −66 | −4,26 |
+| dessas, as crescidas | 125 | 177 | −52 | −4,28 |
+| pressa das que pegaram | 0,408 | 0,361 | 0,047 | 1,23 |
+| luz onde pegaram | 0,632 | 0,525 | 0,107 | 4,01 |
+| cortiça | 0,102 | 0,071 | 0,031 | 1,85 |
+| terra tapada pelo mato, em cada cem | 39 | 53 | −14 | −12,87 |
+| bichos | 220 | 290 | −70 | −2,64 |
+| espécies | 7,0 | 11,1 | −4,1 | −3,97 |
+
+- **Houve fogo que chegasse.** Morreram queimadas 36 árvores por ano, em 228, e a luz onde as novas pegam subiu.
+- **A paciência não deixou de ganhar em todo o lado.** Ao fim do quinto ano, quando o fogo começou, a pressa andava entre 0,443 e 0,528. Com fogo, em três ilhas ficou bem abaixo disso, em 0,361, 0,247 e 0,323.
+- **Com fogo houve menos espécies de bichos**, nas cinco ilhas. Não era a pergunta, vi muitas medidas ao mesmo tempo, e com menos bichos também se esperam menos espécies.
+
+O que isto não diz: que o fogo não conte para a pressa. A diferença ficou perto do limite, e cinco ilhas podem não chegar. Também não se pode juntar mais ilhas agora até passar: seria preciso outra experiência, com sementes novas e o número delas decidido antes. E a pergunta melhor para essa é a pressa das que pegam, onde a idade não engana.

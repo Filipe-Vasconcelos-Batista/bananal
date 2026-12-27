@@ -2184,3 +2184,16 @@ O que se viu, e não era a pergunta, foi a paciência a ganhar nas cinco ilhas: 
 ./dev.sh server node src/haste.ts 1931 25 certo > ilhas/1931-certo.json # semente, anos; o outro braço é «trocado»
 ./dev.sh server node src/haste.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## A pressa compensa onde há fogo?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-pressa-e-fogo.md) estão à parte. O fogo abre clareiras, onde a madeira leve cresce mais, e mata cedo, o que tira valor a durar muito. Em cinco ilhas por braço (sementes 1981 a 1985), 30 anos cada, a pressa média das árvores crescidas nos últimos dez foi 0,389 com fogo e 0,308 na mesma ilha sem raios. A diferença é 0,082, com um erro-padrão de 0,032: são 2,52, e o limite era 2,78. Foi para cima em quatro das cinco.
+
+Não faltou fogo: morreram queimadas 36 árvores por ano, em 228. Mas uma parte da diferença pode ser só a floresta ser mais nova. Sem fogo as árvores densas vivem muito e acumulam-se entre as crescidas. Vista no dia em que cada árvore pega, a diferença é menor, 0,408 contra 0,361, e são só 1,23 erros-padrão.
+
+Para haver o que arder, o mato que os bichos comem e pisam fica como estava, nos dois braços. Com ele a desaparecer quase nada ardia.
+
+```bash
+./dev.sh server node src/tinder.ts 1981 30 fogo > ilhas/1981-fogo.json # semente, anos; o outro braço é «sem». Com «comido» no fim, o mato que se come desaparece
+./dev.sh server node src/tinder.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
