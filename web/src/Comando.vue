@@ -7,16 +7,17 @@ import { Remote, type OnAir } from './remote';
 import { ANGLES } from './tv';
 interface Card { id: number; name: string; species: string; why: string }
 document.documentElement.classList.add('reading'); document.title = 'Comando da TV';
-const air = ref<OnAir | null>(null), linked = ref(false), cards = ref<Card[]>([]), said = ref(''); let remote: Remote | null = null, last = 0, timer = 0, slow = 0, hush = 0;
+const air = ref<OnAir | null>(null), linked = ref(false), cards = ref<Card[]>([]), said = ref(''); let remote: Remote | null = null, last = 0, timer = 0, slow = 0, hush = 0, check = 0;
 const load = async () => { try { const n = await api<{ mine: Card[]; best: Card[] }>('notaveis'); const seen = new Set<number>(); cards.value = [...n.mine.slice(0, 12), ...n.best].filter((c) => !seen.has(c.id) && seen.add(c.id)); } catch { /* tenta outra vez a seguir */ } };
-const say = (s: string) => { said.value = s; clearTimeout(hush); hush = window.setTimeout(() => { said.value = ''; }, 2500); };
-const angle = (v: Focus) => { remote?.send({ t: 'angulo', v }); if (air.value) air.value = { ...air.value, angulo: v }; };
-const show = (c: Card) => { remote?.send({ t: 'mostrar', id: c.id }); say(`A câmara vai ter com ${c.name}.`); };
+const say = (s: string, ms = 5000) => { said.value = s; clearTimeout(hush); hush = window.setTimeout(() => { said.value = ''; }, ms); };
+const angle = (v: Focus) => { clearTimeout(check); remote?.send({ t: 'angulo', v }); if (air.value) air.value = { ...air.value, angulo: v }; };
+const show = (c: Card) => { remote?.send({ t: 'mostrar', id: c.id }); say(`A câmara vai ter com ${c.name}.`); clearTimeout(check); check = window.setTimeout(() => { if (air.value && air.value.id !== c.id) { say(`${c.name} já não está cá. A câmara escolheu outro.`, 6000); void load(); } }, 6000); };
+const skip = () => { clearTimeout(check); remote?.send({ t: 'cena' }); };
 onMounted(() => {
   remote = new Remote((m) => { if (m.t === 'tv') { air.value = m; last = Date.now(); } }, (on) => { linked.value = on; });
-  void load(); slow = window.setInterval(load, 10_000); timer = window.setInterval(() => { if (Date.now() - last > 12_000) air.value = null; }, 2000);
+  void load(); slow = window.setInterval(load, 10_000); timer = window.setInterval(() => { if (Date.now() - last > 25_000) air.value = null; }, 2000);
 });
-onUnmounted(() => { remote?.close(); clearInterval(timer); clearInterval(slow); clearTimeout(hush); });
+onUnmounted(() => { remote?.close(); clearInterval(timer); clearInterval(slow); clearTimeout(hush); clearTimeout(check); });
 </script>
 <template>
   <main class="remote">
@@ -24,10 +25,10 @@ onUnmounted(() => { remote?.close(); clearInterval(timer); clearInterval(slow); 
     <section v-if="air" class="on-air"><h2>{{ air.cena }}</h2><h3 v-if="air.nome">{{ air.nome }}</h3><p v-if="air.sub" class="quiet">{{ air.sub }}</p><p>{{ air.texto || 'A câmara vai a caminho…' }}</p></section>
     <section v-else class="on-air"><h2>Sem televisão</h2><p>{{ linked ? 'Abre na televisão o mesmo endereço, acabado em /tv em vez de /comando. Aparece aqui sozinha.' : 'A ligar…' }}</p></section>
     <div class="angles"><button v-for="a in ANGLES" :key="a[0]" :aria-pressed="air?.angulo === a[0]" :disabled="!air" @click="angle(a[0])">{{ a[1] }}</button></div>
-    <button class="next" :disabled="!air" @click="remote?.send({ t: 'cena' })">Outra cena</button>
+    <button class="next" :disabled="!air" @click="skip">Outra cena</button>
     <p class="told" role="status">{{ said }}</p>
     <h2>Mostrar alguém</h2><p class="quiet">Também podes abrir o mundo no telemóvel, tocar num bicho e pedir «Mostrar na TV».</p>
-    <ul><li v-for="c in cards" :key="c.id"><button :disabled="!air" @click="show(c)"><b>{{ c.name }}</b><span>{{ c.why }}</span></button></li></ul>
+    <ul><li v-for="c in cards" :key="c.id"><button :disabled="!air" @click="show(c)"><b>{{ c.name }}</b><span>{{ c.why }}</span><i>{{ c.species }}</i></button></li></ul>
     <p><a class="plain open" href="/">Abrir o mundo aqui</a></p>
   </main>
 </template>
