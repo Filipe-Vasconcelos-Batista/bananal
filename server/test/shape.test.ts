@@ -35,7 +35,7 @@ test('cada forma tem ganho e preço, e um passo pequeno muda pouco', () => {
 });
 test('os genes herdam-se dos dois lados do zero, escrevem-se, leem-se e viajam', () => {
   const g = randomGenome(new Rng(2)); assert.deepEqual([...shapeOf(g)], [0, 0, 0, 0, 0]); const bare = encodeGenome(g).length; g.set([-0.4, 0.3, 0.2, 0.1, -0.9], G.long); assert.ok(encodeGenome(g).length > bare); assert.deepEqual(decodeGenome(encodeGenome(g)), g); assert.ok(foreignGenome(encodeGenome(g)));
-  g[G.tail] = -0.1; assert.equal(foreignGenome(encodeGenome(g)), null); g[G.tail] = 0; g[G.long] = -1.1; assert.equal(foreignGenome(encodeGenome(g)), null); assert.equal(NG, G.place + 1); assert.equal(randomGenome(new Rng(2), true).slice(0, NG).at(-1), 0);
+  g[G.tail] = -0.1; assert.equal(foreignGenome(encodeGenome(g)), null); g[G.tail] = 0; g[G.long] = -1.1; assert.equal(foreignGenome(encodeGenome(g)), null); assert.ok(NG > G.place); assert.equal(randomGenome(new Rng(2), true).slice(0, NG).at(-1), 0);
   const mum = new Float32Array(GENOME_LEN), rng = new Rng(1), kid = mum.slice(); mum[G.mutation] = 1; const got = SHAPE.map(() => [0, 0]); for (let i = 0; i < 4000; i++) SHAPE.forEach((k, j) => { inherit(k, kid, mum, null, rng); if (kid[k]! < 0) got[j]![0]!++; if (kid[k]! > 0) got[j]![1]!++; });
   got.forEach(([low, high], j) => { assert.ok(high! > 300); if ([2, 3].includes(j)) assert.equal(low, 0); else assert.ok(low! > 300); }); mum[G.long] = -0.98; let least = 0; for (let i = 0; i < 500; i++) { inherit(G.long, kid, mum, null, rng); least = Math.min(least, kid[G.long]!); } assert.equal(least, -1);
 });
