@@ -47,6 +47,7 @@ watch([page, trail, chosen, cv], draw, { flush: 'post' });
         <canvas ref="cv" role="img" :aria-label="`Mapa do ano ${yearOf(page.tick)}: ${land}% de terra, ${page.who.length} bichos e ${page.trees.length} árvores`" />
         <div class="side">
           <p class="sum"><b>{{ land }}%</b> de terra, <b>{{ page.who.length }}</b> bichos, <b>{{ page.trees.length }}</b> árvores</p>
+          <p v-if="page.partial" class="quiet">Nesta folha não ficou guardado o verde rasteiro, e a terra parece mais nua do que era.</p>
           <template v-if="page.kinds.length"><h3>Quem vivia</h3>
             <ul><li v-for="k in page.kinds" :key="k.id"><button :aria-pressed="chosen === k.id" @click="pick(k.id)"><i :style="{ background: bodyColor(k.hue / 255) }" />{{ k.name }}<span>{{ k.count }}</span></button></li></ul>
             <p class="quiet">{{ own || 'Escolhe uma espécie para veres por onde andou ao longo dos anos.' }}</p>

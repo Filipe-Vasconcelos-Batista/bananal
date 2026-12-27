@@ -1,7 +1,7 @@
 /** O atlas: a terra e quem lá vivia, ano a ano. */
 import { stone } from './springs.ts';
 
-export interface Sheet { tick: number; tw: number; th: number; tile: number; sea: number; relief: string; /** quanto do chão estava coberto, de 0 a 7, onde a terra começou nua */ cover?: string; trees: number[]; who: [tile: number, hue: number, diet: number, species: number][]; kinds: { id: number; count: number; name: string; hue: number }[]; news: { tick: number; title: string }[] }
+export interface Sheet { tick: number; tw: number; th: number; tile: number; sea: number; relief: string; /** quanto do chão estava coberto, de 0 a 7, onde a terra começou nua */ cover?: string; /** a folha é de antes de se guardar o verde rasteiro */ partial?: true; trees: number[]; who: [tile: number, hue: number, diet: number, species: number][]; kinds: { id: number; count: number; name: string; hue: number }[]; news: { tick: number; title: string }[] }
 export type Trail = [tick: number, x: number, y: number, n: number][];
 const SEA = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND: [number, string][] = [[0.02, '#f3dc9a'], [0.09, '#b7d071'], [0.18, '#8dbd5a'], [0.27, '#66a64c'], [0.34, '#8f9a55'], [0.42, '#a88d63'], [0.52, '#8c7359'], [9, '#f4f1ea']];
 const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));

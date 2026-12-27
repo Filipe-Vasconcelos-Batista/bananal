@@ -53,5 +53,5 @@ test('no maior dos mundos o número da casa não cabe em dois bytes, e a folha g
 test('onde a terra começou nua, a página recebe o que a cobria, e nas folhas que não o têm recebe a erva', () => {
   const store = new Store(':memory:'), w = new World(5, true, 2); w.pasture(); const n = TW * TH; store.chart(YEAR, encodeSheet(w));
   w.verdure = { film: new Float32Array(n).fill(1), soil: new Float32Array(n) } as World['verdure']; store.chart(2 * YEAR, encodeSheet(w)); const s = decodeSheet(store.sheet(2 * YEAR)!), read = (y: number) => [...Buffer.from(sheet(store, y * YEAR, true)!.cover!, 'base64')];
-  assert.deepEqual(read(2), [...s.cover!]); assert.ok(read(2).includes(4)); assert.deepEqual(read(1), [...decodeSheet(store.sheet(YEAR)!).grass!]); assert.ok(!('cover' in sheet(store, YEAR)!));
+  assert.deepEqual(read(2), [...s.cover!]); assert.ok(read(2).includes(4)); assert.deepEqual([1, 2].map((y) => sheet(store, y * YEAR, true)!.partial), [true, undefined]); assert.deepEqual(read(1), [...decodeSheet(store.sheet(YEAR)!).grass!]); assert.ok(!('cover' in sheet(store, YEAR)!));
 });

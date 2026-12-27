@@ -36,7 +36,7 @@ export function decodeSheet(body: Uint8Array): Sheet {
 export function sheet(store: Store, tick: number, naked = false) {
   const body = store.sheet(tick); if (!body) return null; const { grass, cover, ...s } = decodeSheet(body), clad = naked ? cover ?? grass : null, n = new Map<number, number>(); for (const [, , , id] of s.who) if (id) n.set(id, (n.get(id) ?? 0) + 1);
   const top = [...n].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 8), names = store.namesOf(top.map(([id]) => id));
-  return { ...s, tile: TILE, relief: Buffer.from(s.relief).toString('base64'), ...(clad && { cover: Buffer.from(clad).toString('base64') }), kinds: top.map(([id, count]) => ({ id, count, name: names.get(id) ?? 'sem nome', hue: s.who.find((x) => x[3] === id)![1] })), news: store.headlines(s.tick - YEAR, s.tick, 4) };
+  return { ...s, tile: TILE, relief: Buffer.from(s.relief).toString('base64'), ...(clad && { cover: Buffer.from(clad).toString('base64') }), ...(naked && !cover && { partial: true }), kinds: top.map(([id, count]) => ({ id, count, name: names.get(id) ?? 'sem nome', hue: s.who.find((x) => x[3] === id)![1] })), news: store.headlines(s.tick - YEAR, s.tick, 4) };
 }
 /** Por onde andou uma espécie: o meio dos seus bichos em cada folha onde havia pelo menos três. */
 export function trail(store: Store, id: number): [tick: number, x: number, y: number, n: number][] {
