@@ -17,6 +17,7 @@ import { carriesPoison, reckons, TONES } from '../poison';
 import { lodges } from '../lodgers';
 import { paces } from '../pace';
 import { grinds } from '../mills';
+import { builds as dammer } from '../dams';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -161,6 +162,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.night" class="facts">{{ sees(bicho.night) }}</p>
       <p v-if="bicho.grass" class="facts">{{ feeds(bicho.grass) }}</p>
       <p v-if="bicho.mills" class="facts">{{ grinds(bicho.mills) }}</p>
+      <p v-if="bicho.dams" class="facts">{{ dammer(bicho.dams) }}</p>
       <p v-if="typeof bicho.well === 'string'" class="facts">{{ comes(bicho.well) }}</p>
       <p v-if="bicho.sea" class="facts">{{ walks(bicho.sea) }}</p>
       <p v-if="state.hello?.origin" class="facts">{{ strays(bicho.genes, state.hello.origin) }}</p>

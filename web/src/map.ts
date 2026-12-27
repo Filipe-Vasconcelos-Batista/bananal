@@ -11,6 +11,7 @@ import { attackColor } from './attacks';
 import { drawShine, drawTicks } from './cleaning';
 import { drawLodged } from './lodgers';
 import { drawMound } from './larder';
+import { drawDam, drawPondShine } from './dams';
 import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
 import { YEAR } from './river';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
@@ -340,6 +341,7 @@ export class IslandMap {
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
     const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
 
+    if (hello.dams && !this.film) { if (this.zoom > 0.6) drawPondShine(g, live.ponds, hello.tw, hello.tile, this.still ? null : now / 1000, seen); for (const d of live.dams) if (seen((d.at % hello.tw + 0.5) * hello.tile, (Math.floor(d.at / hello.tw) + 0.5) * hello.tile)) drawDam(g, d, hello.tw, hello.tile, this.zoom); }
     if (!this.film) this.night.under(g, now, cur.tick);
     if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 

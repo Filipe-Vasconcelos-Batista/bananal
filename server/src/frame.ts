@@ -6,6 +6,7 @@ import { KIT } from './engine/attacks.ts';
 import { F } from './engine/flora.ts';
 import { code, shapeOf } from './engine/shape.ts';
 import { SHOWN } from './engine/outcry.ts';
+import { LEAST as HOLDS } from './engine/dams.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
 import { BUG, FAMILIES, familyOf, LEAST } from './engine/insects.ts';
@@ -202,6 +203,8 @@ export const SHOAL = 5;
 export const encodeShoals = (w: World): number[] => (w.depths?.shoals ?? []).flatMap((s) => [s.id, Math.round(s.x), Math.round(s.y), Math.round(s.top / TOP * 100), Math.round(s.low / LOW * 100)]);
 /** Quem apanhou alguma coisa no mar a voar há menos de um terço de segundo, para se ver no mapa. Vai com os cardumes. */
 export const encodeFishing = (w: World): number[] => w.seabirds ? w.creatures.filter((c) => c.swooped >= 0 && w.tick - c.swooped < 10).map((c) => c.id) : [];
+/** As represas, cinco números por cada uma: a casa, para onde segue a água, as casas de terra que para ali escorrem, os paus que tem, em centésimos, e as casas do charco. Lido em web/src/dams.ts. */
+export const encodeDams = (w: World): number[] => { const d = w.dams, b = w.waters, out: number[] = []; if (d && b) d.heap.forEach((v, i) => { if (v >= HOLDS) out.push(i, b.down[i]!, Math.round(b.flow[i]!), Math.round(Math.min(1, v) * 100), d.pools.get(i)?.length ?? 0); }); return out; };
 /** Números por toca em `encodeHoles`. */
 export const HOLE = 4;
 /** As tocas: número, x, y, e quantos lá estão. Lido em web/src/burrows.ts. */
