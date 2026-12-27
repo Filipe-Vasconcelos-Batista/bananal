@@ -17,6 +17,7 @@ const RULES: [string, [string, string][]][] = [
     ['serras', 'Serras que nascem, e um mar que sobe e desce com os séculos (com terra que muda)'],
     ['cumes', 'Mais frio quanto mais alto, com neve nos cimos'],
     ['mares', 'Marés duas vezes por dia, e uma praia que fica a seco'],
+    ['luas', 'Uma lua: marés vivas e marés mortas, e poças que secam na praia (traz as marés)'],
     ['vulcao', 'Um vulcão no mar, que faz uma ilha nova (com terra que muda)'],
     ['vulcoes', 'Vulcões que nascem, dormem e morrem, em terra ou no mar (com terra que muda)'],
     ['sismos', 'Terramotos nas bordas das placas, com derrocadas e ondas (com terra que muda)'],
@@ -88,7 +89,7 @@ const RULES: [string, [string, string][]][] = [
   ]],
 ], picked = ref<string[]>([]), turn = ref(20);
 /** O que cada uma destas traz consigo. */
-const NEEDS = [['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas'], ['socorro', 'folhas'], ['ar', 'vulcoes'], ['ar', 'berco']] as const;
+const NEEDS = [['nua', 'fontes'], ['fontes', 'berco'], ['celula', 'berco'], ['emboscada', 'tocas'], ['socorro', 'folhas'], ['ar', 'vulcoes'], ['ar', 'berco'], ['luas', 'mares']] as const;
 /** Com a vida a começar no mar e as crias a nascer pequenas, em quatro ensaios a vida não pegou em nenhum: não se escolhem juntas. Os vulcões e os terramotos trazem a terra que muda. Nenhum deles se junta com o mar que sobe e desce. */
 const fixed = (key: string) => picked.value.includes('geografia') && (key === 'mar') || (picked.value.includes('vulcao') || picked.value.includes('vulcoes') || picked.value.includes('sismos') || picked.value.includes('serras')) && key === 'geografia' || (picked.value.includes('berco') || picked.value.includes('criar')) && key === 'infancia' || NEEDS.some(([a, b]) => key === b && picked.value.includes(a));
 watch(picked, (now, was) => { const lacks = NEEDS.find(([a, b]) => now.includes(a) && !now.includes(b)); if (lacks) { picked.value = [...now, lacks[1]]; return; } if ((now.includes('berco') || now.includes('criar')) && now.includes('infancia')) { picked.value = now.filter((k) => k !== 'infancia'); return; } if ((now.includes('vulcao') || now.includes('vulcoes') || now.includes('sismos') || now.includes('serras')) && !now.includes('geografia')) { picked.value = [...now, 'geografia']; return; } if (now.includes('geografia') && !was.includes('geografia')) picked.value = now.filter((k) => k !== 'mar'); });
