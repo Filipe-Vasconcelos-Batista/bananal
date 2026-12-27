@@ -5,7 +5,7 @@
  * Com uma pasta em vez da semente, junta o que lá estiver e compara os braços, semente a semente.
  *
  * A ilha é a da experiência da pressa e do fogo (ver tinder.ts), com o mato que se come a ficar como estava, para haver o que arder. A espera das primeiras árvores
- * é ao acaso, baixa em quase todas e alta em algumas. Nos primeiros anos, os TWINS, os dois braços são o trocado, por isso a ilha é a mesma, bicho a bicho.
+ * é ao acaso, de 0 a 0,3. Nos primeiros anos, os TWINS, os dois braços são o trocado, por isso a ilha é a mesma, bicho a bicho.
  * A medida: a espera média de todas as árvores, vista todos os dias dos últimos cinco anos.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { RAIN } from './engine/rain.ts';
 import { Rng } from './engine/rng.ts';
 import { World, type Tree } from './engine/world.ts';
 
-const [what = '2091', years = '25', arm = 'sua'] = process.argv.slice(2), TWINS = 3, LAST = 5, LIMIT = 2.78, PAIRS = 5, ARMS = ['sua', 'trocada'];
+const [what = '2091', years = '25', arm = 'sua'] = process.argv.slice(2), TWINS = 3, START = 0.3, LAST = 5, LIMIT = 2.78, PAIRS = 5, ARMS = ['sua', 'trocada'];
 const mean = (v: number[]) => v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN, neat = (v: number) => Math.round(v * 1e4) / 1e4, bide = (t: Tree) => t.genes![F.bide]!;
 if (Number.isInteger(+what)) run(+what, +years); else table(what);
 
@@ -40,12 +40,10 @@ function run(seed: number, years: number): void {
   }
   console.log(JSON.stringify({ seed, arm, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, mean(v)])), ...sum, antes: before, nasceram: born / (years - TWINS), esperaDasPinhas: mean(own), esperaDasOutras: mean(other), sempre: all, terra: w.terrain.land.length, anos: path, noticias: news, partida: split, ms: (performance.now() - t0) / (years * YEAR) }));
 }
-/** A espera de uma árvore da partida: vai de 0 a 1, metade tem menos de 0,125 e a média é 0,25. */
-function first(rng: Rng): number { return Math.round(rng.next() ** 3 * 1000) / 1000; }
-/** A começar todas a zero, em tão poucos anos quase não havia do que escolher. */
+/** As esperas de partida, ao acaso e baixas: a começar todas a zero, em tão poucos anos quase não havia do que escolher. */
 function spread(w: World, seed: number): void {
-  const rng = new Rng(seed ^ 0x71c94a2b); for (const t of w.trees) t.genes = t.genes!.map((v, k) => k === F.bide ? first(rng) : v);
-  for (let i = 0; i < w.nf; i++) w.fg[i * w.ng + F.bide] = first(rng); w['lendBides']();
+  const rng = new Rng(seed ^ 0x71c94a2b); for (const t of w.trees) t.genes = t.genes!.map((v, k) => k === F.bide ? Math.round(rng.next() * START * 1000) / 1000 : v);
+  for (let i = 0; i < w.nf; i++) w.fg[i * w.ng + F.bide] = Math.round(rng.next() * START * 1000) / 1000; w['lendBides']();
 }
 function table(dir: string): void {
   type Row = Record<string, number> & { arm: string; partida: string; anos: number[][]; noticias: string[] };
