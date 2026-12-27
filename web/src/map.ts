@@ -42,9 +42,10 @@ import { drawSting, drawSwarm, Hives } from './swarms';
 import { BUNCH } from './taste';
 import { Rivers } from './water';
 import { Eruption, extent, rock } from './volcano';
+import { drawAshSky, drawVent, worn } from './craters';
 import { drawWake, Spouts, whale } from './whales';
 import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
-import { Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, type Painting } from './tide';
+import { chillAt, Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, veilAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -78,7 +79,7 @@ export class IslandMap {
   private lands: (HTMLCanvasElement | undefined)[] = [];
   /** Onde a terra muda: até que volta está pintada cada estação, o que se está a pintar, e a terra de quando a ilha nasceu. */
   private revs: number[] = []; private patch: Painting<void> | null = null; private births: (HTMLCanvasElement | undefined)[] = [];
-  private coast = new Coast<HTMLCanvasElement>();
+  private coast = new Coast<HTMLCanvasElement>(); private chilled = false;
   private shown: HTMLCanvasElement | null = null;
   season = 0;
   /** Bananeira de sempre, e a de frutos vermelhos. */
@@ -94,7 +95,7 @@ export class IslandMap {
   private glances = new Glances();
   private hunts = new Hunts();
   private schools = new Hives(); private bubbles = new Bubbles(); private spouts = new Spouts(); private heights = new Uint8Array(0); private relief = '';
-  private rivers = new Rivers(); private fire: Eruption;
+  private rivers = new Rivers(); private fire: Eruption; private vents = new Map<number, Eruption>();
   private meadow = new Meadow(); private kingdoms = new Realms();
   private hello: Hello;
 
@@ -167,9 +168,13 @@ export class IslandMap {
   private ground(): HTMLCanvasElement {
     const { sea: first, tide, eras, geography, born } = this.hello, season = this.season;
     if (this.old && born) return this.births[season] ??= finish(this.paintLand(season, SEA, 0, born));
-    if ((geography || this.hello.naked) && !tide && !eras) return this.mended(season);
-    if ((first === null || !tide) && !eras) return this.lands[season] ??= finish(this.paintLand(season));
-    const drift = driftAt(eras, this.film?.tick ?? live.cur?.tick ?? 0), sea = first === null || !tide ? SEA : this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
+    const now = this.film?.tick ?? live.cur?.tick ?? 0, chill = this.hello.climate ? chillAt(live.craters?.skies, now) : 0;
+    if (!chill) this.chilled = false;
+    // Um frio de cinza só dura umas estações: a pintura com ele parte da que lá estava.
+    else if (!tide && !eras && !this.chilled) { this.chilled = true; this.coast = new Coast<HTMLCanvasElement>().seed(this.mended(season)); }
+    if ((geography || this.hello.naked) && !tide && !eras && !chill) return this.mended(season);
+    if ((first === null || !tide) && !eras && !chill) return this.lands[season] ??= finish(this.paintLand(season));
+    const drift = driftAt(eras, now) - chill, sea = first === null || !tide ? SEA : this.film ? seaAt(tide, this.film.tick) : state.status?.sea ?? first;
     return this.coast.at(`${season} ${sea} ${drift} ${soil.rev}`, () => this.paintLand(season, sea, drift), !!this.film);
   }
   /** O chão de uma ilha em que a terra muda: pintam-se outra vez, aos bocados e no mesmo sítio, só as casas que mudaram. */
@@ -216,6 +221,8 @@ export class IslandMap {
     const { tw, th, w, h, tile, equator } = this.hello, raw = bytes(from.fertility), naked = !!this.hello.naked, e = bytes(from.elevation), f = naked ? raw.map(richOf) : raw, cover = naked ? raw.map(coverOf) : raw, up = sea0 - SEA;
     const rgb = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
     const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE), fire = from === this.hello ? live.volcano : null, wide = fire ? extent(fire, tile) : 0;
+    // Terra que não dá mesmo nada só a há onde caiu lava há pouco, ou cinza muito grossa.
+    const bare = from === this.hello && this.hello.craters && !naked ? raw.map((q, i) => !q && e[i]! > 0.37 * 255 ? 255 : 0) : null;
     const sample = (a: Uint8Array, x: number, y: number) => {
       const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
       return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
@@ -226,7 +233,7 @@ export class IslandMap {
       const heat = heatAt(x * S, y * S, w, h, 0, equator), lush = this.hello.rain ? 1.5 - 1.15 * (equator ? 1 - Math.abs(heat) : y * S / h) : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
       let c: readonly number[] = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
       const green = !wet && naked ? sample(cover, x * S, y * S) : 1;
-      if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
+      if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && bare && sample(bare, x * S, y * S) > 0.5) c = rock(c, v, 0, false, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
       if (this.hello.climate) {
         // Do sítio mais frio ao mais quente em degraus, com as margens a seguir o relevo.
         const k = heat + drift - (this.hello.peaks && !wet ? thinner(v) : 0) + (v - 0.45) * 0.5 + Math.sin((equator ? x : y) * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
@@ -335,9 +342,10 @@ export class IslandMap {
     const land = this.ground();
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
     if (this.old || !this.coast.busy && !this.patch || !this.shown || this.film) this.shown = this.film || this.old ? land : this.fx.land(land, this.season, soil.rev);
-    const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60);
+    const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60), seen0 = (v: { x: number; y: number; reach: number }) => v.x > a.x - v.reach && v.x < b.x + v.reach && v.y > a.y - v.reach && v.y < b.y + v.reach;
     g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.grass(g, this.zoom, a, b);
     if (this.realms && live.marks && !this.film && !this.old) this.kingdoms.draw(g, live.marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still);
+    const vents = !this.film && !this.old && hello.craters ? live.craters?.all ?? [] : []; for (const v of vents) if (worn(v) > 0.08 && seen0(v)) drawVent(g, v);
     this.water(g, now);
     if (hello.fire && !this.film && !this.old) drawAsh(g, hello.tw, hello.tile);
     if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
@@ -348,6 +356,8 @@ export class IslandMap {
     if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
 
     const fire = live.volcano, sight = { now, zoom: this.zoom, dark: this.night.dark, seen }, burns = !this.film && this.fire.look(fire, now); if (burns) this.fire.ground(g, fire!, sight, hello);
+    // Cada vulcão acordado acende-se e apaga-se por si.
+    const hot = vents.flatMap((v) => { if (!v.on && !v.hot.length && !this.vents.has(v.id)) return []; let x = this.vents.get(v.id); if (!x) this.vents.set(v.id, x = new Eruption(this.still)); const burns: boolean = x.look(v, now); if (burns) return [[v, x] as const]; if (!v.on) this.vents.delete(v.id); return []; }); for (const [v, x] of hot) x.ground(g, v, sight, hello);
 
     // As fontes veem-se de longe: ao afastar, não encolhem abaixo de um certo tamanho.
     if (hello.springs?.length) hello.springs.forEach((p, k) => { if (!seen(p.x, p.y)) return; const big = Math.max(1, 0.42 / this.zoom); g.save(); g.translate(p.x, p.y); g.scale(big, big); drawSpring(g, k, this.still ? 0 : now / 1000); g.restore(); });
@@ -438,9 +448,10 @@ export class IslandMap {
     }
     // Quem está no ar passa por cima das árvores.
     if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
-    if (burns) this.fire.sky(g, fire!, sight);
+    if (burns) this.fire.sky(g, fire!, sight); for (const [v, x] of hot) x.sky(g, v, sight);
+    const veil = hello.craters && !this.old ? veilAt(live.craters?.skies, cur.tick) : 0; if (veil) drawAshSky(g, canvas.width, canvas.height, veil, this.still || this.film ? null : now / 1000, d);
     if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
-    if (burns) this.fire.glow(g, fire!, sight, hello);
+    if (burns) this.fire.glow(g, fire!, sight, hello); for (const [v, x] of hot) x.glow(g, v, sight, hello);
     if (hello.fire && !this.film && !this.old) drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6);
     // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
     if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z, c.shape === undefined ? 0 : ahead(c.shape, c.aqua)); }
@@ -450,5 +461,6 @@ export class IslandMap {
     if (!this.film && hello.isles?.length) this.names(g, z, d);
     if (hello.springs?.length && (this.zoom > 0.3 || this.tint === 'line')) this.wells(g, hello.springs, z, d);
     if (!this.film && fire?.name && this.zoom < 1.9) this.islet(g, fire, z, d);
+    if (this.zoom < 1.9) for (const v of vents) if (v.on || v.name) this.islet(g, { ...v, name: v.label }, z, d);
   };
 }

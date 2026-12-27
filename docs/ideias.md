@@ -8,7 +8,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O mangal.** Árvores que podem pegar no mar baixo. A regra está feita, falta saber se traz mais bichos para terra em cinco mundos.
 - **Sementes que esperam pelo fogo.** Uma árvore que só larga as sementes depois de arder, quando o chão está limpo e com cinza.
-- **Vulcões que nascem, dormem e morrem.** Hoje só o Lume tem um, sempre no mesmo sítio, que dorme e acorda. Falta poderem abrir noutro lado, ficar calados durante gerações, apagar-se de vez, e uma erupção muito grande que tape o sol do mundo todo. Uma sequência destas podia abrir uma era: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há. Matam quem lá está e deixam terra nova para quem chegar primeiro. A Novena é o sítio certo.
+- **Uma era aberta por vulcões.** Já há vulcões que nascem, dormem e morrem, e erupções que tapam o sol por umas estações. Falta o que dura: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há.
 
 ## As próximas, por ordem
 

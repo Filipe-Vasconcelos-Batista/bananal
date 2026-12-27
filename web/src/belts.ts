@@ -1,6 +1,6 @@
 /** As faixas do calor: geometria do desenho e o que se diz dele. O tempo corre para a direita, e para cima é mais longe do equador. */
 import { YEAR } from './river.ts';
-import { bandAt, driftAt } from './tide.ts';
+import { bandAt, chillAt, driftAt, type Skies } from './tide.ts';
 
 /** [medida, quantos, distância ao equador, calor, no frio, no calor, andado], tudo em centésimos (ver server/src/ranges.ts). */
 export type Point = [i: number, count: number, away: number, heat: number, cold: number, hot: number, walked: number];
@@ -19,9 +19,9 @@ export function frame(d: BeltsData, w: number, h: number): Frame {
 export const across = (f: Frame, tick: number): number => (tick - f.from) / (f.to - f.from) * f.w;
 export const up = (f: Frame, away: number): number => f.h - Math.min(1, away / f.top) * f.h;
 /** A mancha onde faz pelo menos este calor, do equador para cima. As eras só dependem da data: também se sabe de antes de haver medidas. */
-export function warm(f: Frame, d: Pick<BeltsData, 'equator' | 'eras'>, heat: number): string {
+export function warm(f: Frame, d: Pick<BeltsData, 'equator' | 'eras'>, heat: number, /** as cinzas que taparam o sol */ skies?: Skies): string {
   const n = Math.max(2, Math.min(400, Math.round((f.to - f.from) / SEASON))); let s = `M0 ${f.h}`;
-  for (let i = 0; i <= n; i++) { const t = f.from + (f.to - f.from) * i / n; s += `L${across(f, t).toFixed(1)} ${up(f, bandAt(heat, driftAt(d.eras, t), d.equator)).toFixed(1)}`; }
+  for (let i = 0; i <= n; i++) { const t = f.from + (f.to - f.from) * i / n; s += `L${across(f, t).toFixed(1)} ${up(f, bandAt(heat, driftAt(d.eras, t) - chillAt(skies, t), d.equator)).toFixed(1)}`; }
   return `${s}L${f.w} ${f.h}Z`;
 }
 /** O traço de uma espécie, a sair de onde estava aquela de que descende. */
