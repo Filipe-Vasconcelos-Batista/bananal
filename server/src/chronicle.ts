@@ -105,7 +105,7 @@ function tell(e: WorldEvent): Entry | null {
       const larder = d.guardados === undefined ? '' : !had ? ' Ninguém enterrou comida.' : ` ${had === 1 ? 'Enterrou-se um fruto' : `Enterraram-se ${had} frutos`}. ${own + stolen ? `Dos desenterrados, ${own} ${own === 1 ? 'foi comido' : 'foram comidos'} por quem os guardou e ${stolen} por outros.` : 'Ninguém desenterrou nenhum.'}${born ? ` Dos esquecidos ${born === 1 ? 'nasceu uma bananeira' : `nasceram ${born} bananeiras`}.` : ''}`;
       const brush = d.mato === undefined ? '' : ` De mato, a terra tem ${d.mato}% do que teria se estivesse toda fechada.`;
       // Sem árvores nem ninguém em terra, não se diz uma a uma tudo o que lá não aconteceu.
-      const bare = d.terra !== undefined && !+d.terra && !+d.arvores!, stood = bare ? '' : ` Bananeiras de pé: ${d.arvores}.`;
+      const bare = d.terra !== undefined && !+d.terra! && !+d.arvores!, stood = bare ? '' : ` Bananeiras de pé: ${d.arvores}.`;
       return entry(`Balanço do ano ${d.ano}`, turn(
         `Nasceram ${d.nasceram} e a ilha fecha o ano com ${people} de ${kinds}.${cause}${d.dominante ? ` ${alone ?? `Os mais numerosos são os ${d.dominante}, ${d.dominantes} ao todo.`}` : ''}`,
         `Contas feitas: ${d.nasceram} nascimentos, ${all} mortes e ${people}.${d.dominante ? ` ${alone ?? `Entre ${kinds}, ninguém é mais numeroso do que os ${d.dominante}, que são ${d.dominantes}.`}` : ''}${stood}`,
