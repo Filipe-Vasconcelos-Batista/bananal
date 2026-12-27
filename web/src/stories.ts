@@ -14,6 +14,18 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'frio', title: 'Atrás do frio', lead: 'Uma espécie dura uma dúzia de anos e o clima muda durante trinta. Ninguém viveu o bastante para fazer a viagem toda.', where: 'Mundo «semana», anos 40 a 242',
+    body: [
+      'Neste mundo faz calor no meio e frio nas pontas. De trinta em trinta anos o clima dá a volta, e a faixa em que cada um se sente bem muda de sítio debaixo dele.',
+      'No ano 45, com o frio no máximo, os Frugitheca paciens viviam em média a 39% do caminho entre o equador e as pontas. Acabaram no ano seguinte, e deixaram descendentes. Depois aqueceu durante trinta anos. No ano 75 os descendentes eram 277, e viviam a 65% do caminho. Tinham ido a andar, de mães para crias, um pouco de cada vez. Nenhum fez a viagem, e a família fez.',
+      'Cento e vinte anos depois voltou a acontecer, com outra família. Os Frugiceros insularis viviam a 38% do caminho no auge do frio, e trinta anos mais tarde os descendentes estavam a 52%. Desta vez uma parte não foi andar: morreu-se mais de um lado e nasceu-se mais do outro.',
+      'Nenhum apanhou o frio. Das duas vezes, a faixa de que as avós gostavam tinha ido até às pontas.',
+      'No ano 242 vivem cá 24 espécies. Onze descendem dos primeiros e doze dos segundos.',
+    ],
+    figures: [{ kind: 'par', title: 'A que parte do caminho para as pontas viviam os descendentes, em média', sides: [['39% → 65%', 'a família dos Frugitheca paciens, até ao ano 75'], ['38% → 52%', 'a família dos Frugiceros insularis, até ao ano 195']] }],
+    unknown: 'Se foi por seguirem o frio que ainda cá estão. Ao fim de duzentos anos quase todos descendem de poucas avós, e podiam ser estas só por sorte. E o cronista só conta quem se mexeu mais: nas outras vezes em que o clima deu a volta não encontrou ninguém.',
+  },
+  {
     key: 'praia-semana', title: 'Doze na praia', lead: 'Passaram 143 anos até uma espécie viver mais em terra do que no mar. Já só restavam dezoito.', where: 'Mundo «semana», anos 136 a 182',
     body: [
       'Neste mundo a vida começou no mar, e em terra não havia nada. Primeiro veio o verde, no ano 3. No ano 18 veio a primeira árvore. Passou a haver fruta fora da água.',
