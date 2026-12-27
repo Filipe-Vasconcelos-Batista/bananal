@@ -2210,3 +2210,16 @@ Dar mais comida a uma ilha não dá mais comida a cada bicho, porque nascem mais
 ./dev.sh server node src/idlers.ts 1961 25 escassa > ilhas/1961-escassa.json # semente, anos; o outro braço é «farta», e «cega» e «cega-farta» são os mesmos com um gene que não faz nada
 ./dev.sh server node src/idlers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Onde há quem paste, a erva fica mais rija?
+
+**Sim.** O [critério, a previsão e os números](experiencias/2026-12-27-erva-viva.md) estão à parte. A erva de cada casa passou a ter um gene que começa a zero. A rija perde menos quando a comem e alimenta menos, e cresce mais devagar. Em cinco ilhas por braço (sementes 2011 a 2015), 30 anos cada, a rijeza média nos últimos dez foi 0,217, contra 0,137 na mesma ilha com o gene a mudar e a custar o mesmo, mas sem proteger. A diferença é 0,079, com um erro-padrão de 0,020: são 3,89, e o limite era 2,78. Foi para cima nas cinco.
+
+O gene cortado também sobe, porque não pode descer de zero. Por isso conta a diferença, e não o valor. Dentro da mesma ilha, a erva dos sítios mais comidos não ficou mais rija do que a dos menos comidos: 0,202 e 0,211.
+
+Numa ilha pequena quase ninguém pasta. Para haver quem o fizesse, nos dois braços todos nasceram com corpo de quem vive de erva, e caiu só um terço da fruta. O que se viu vale para uma ilha assim.
+
+```bash
+./dev.sh server node src/bristles.ts 2011 30 rija > ilhas/2011-rija.json # semente, anos; o outro braço é «cortado»
+./dev.sh server node src/bristles.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
