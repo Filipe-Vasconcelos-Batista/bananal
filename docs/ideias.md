@@ -7,30 +7,19 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## A ser feitas agora
 
 - **Uma era aberta por vulcões.** Já há vulcões que nascem, dormem e morrem, e erupções que tapam o sol por umas estações. Falta o que dura: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há.
-- **Terramotos.** A tensão junta-se nas bordas presas e solta-se de uma vez: tocas que caem, encostas que deslizam e tapam rios, uma onda na costa baixa.
 
 ## As próximas, por ordem
 
 1. **Haver sobras, e quem lá chegue.** Fui ver para onde vai a fruta em cópias de dois mundos, durante um ano. Na Génesis comem-se 34569 de 39136 frutas, quase todas verdes. Na Novena comem-se 811 de 12355: a floresta está cheia, e o mar está cheio de gente com fome. São dois problemas diferentes. Num falta comida, no outro falta quem saiba sair da água.
-2. **O alarme dos outros,** agora que já há gritos.
-3. **A festa espalha-se sozinha?** Largar a fruta toda junta faz os bichos passar por altos e baixos. Falta saber se o gene cresce sem ninguém o segurar.
-4. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
+2. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
 
 ## Que nunca chegaram a ser feitas
 
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
-- **Curiosidade.** Chegar-se a um desconhecido para ver o que ele faz, com o risco que isso tem.
 - **Viver em tribo.** Já se vê um companheiro a caçar. Falta poder dividir comida, guardar os filhos dos outros ou defender o grupo.
 - **Insetos com ofícios.** Hoje um enxame é de um só género, com quatro genes. Faltam aranhas com teia, escaravelhos do estrume.
-- **Migrações com o clima.** Já aprenderam a seguir a fruta. Três experiências não chegaram para dizer que seguem as faixas de calor. A crónica viu-o duas vezes na Semana e uma na Novena, e isso não chega para saber se foi sorte.
-- **A cortiça espalha-se onde há mais fogo?** Numa experiência sobre outra coisa pareceu que sim. O gene já existe, falta fazer a pergunta a sério.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
 - **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
-- **Um arquipélago apressado.** Cada ilha no seu processador, com alguém a passar de vez em quando de uma para outra, só para ver milhares de anos. Perde-se o mar entre elas.
-
-## Que talvez nunca deem
-
-- **Um corpo que cresce como um embrião,** com braços a sair de qualquer sítio. É possível, mas com mil bichos ao mesmo tempo o computador talvez não aguente.
 
 ## Das conversas de 27 de dezembro
 
@@ -39,3 +28,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Aprender com os pais.** Enquanto cresce, a cria vai ficando com ligações parecidas com as que os pais têm nesse dia, já mudadas pela vida. O que passa assim não está nos genes. Compara-se com quem copia um adulto qualquer da mesma espécie.
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.
 - **Quanto se vive, por herança.** Hoje depende só do tamanho. Um corpo que dura mais gastaria energia a reparar-se. Por agora só três mortes em cada mil são de velhice, por isso vem depois da infância.
+
+## Largadas de propósito
+
+A 27 de dezembro passei a lista toda com uma pergunta: isto ajuda um mundo velho a continuar a inventar? Ficaram de fora o arquipélago apressado, o corpo que cresce como um embrião, a cortiça contra o fogo, a festa que se espalha sozinha, o alarme dos outros, a curiosidade e mais uma volta às migrações. Não são más. Umas são só mais um sentido, e mais sentidos quase nunca mudaram nada que se medisse. Outras respondiam a perguntas que já ninguém fazia.
