@@ -17,7 +17,7 @@ test('a erva de fora fica com a casa tantas vezes quanto pesa ao pé da que lá 
   const lawn = new Float32Array(TW * 3), tough = new Float32Array(TW * 3), i = TW + 5; assert.equal(donor(lawn, tough, i, 0.5), -1); lawn[i] = 1; assert.equal(donor(lawn, tough, i, 0.5), -1, 'de si própria não');
   lawn[i - 1] = 0.75; lawn[i + 1] = 0.25; const from = (n: number) => { let k = 0; for (let q = 0; q < 1000; q++) if (donor(lawn, tough, i, q / 1000) === n) k++; return k; }; assert.equal(from(i - 1), 750); tough[i - 1] = 1; assert.ok(from(i - 1) < 750, 'a rija cresce mais devagar e chega menos longe');
   lawn[TW * 2 - 1] = 1; assert.equal(donor(lawn, tough, TW, 0.5), -1, 'não dá a volta ao mapa'); lawn[1] = lawn[TW + 1] = 0.5; assert.ok([1, TW + 1].includes(donor(lawn, tough, 0, 0.99)), 'nem sai por cima');
-  for (const g of [0, 0.5, 1]) for (let k = 0; k < 50; k++) { const v = altered(g, k / 50, (k * 7 % 50) / 50); assert.ok(v >= 0 && v <= 1 && Math.abs(v - g) < 0.2); }
+  for (const g of [0, 0.5, 1]) for (let k = 0; k < 50; k++) { const v = altered(g, k / 50, (k * 7 % 50) / 50); assert.ok(v >= 0 && v <= 1 && Math.abs(v - g) < 0.4); }
 });
 test('rija, volta a crescer mais devagar, e no fim fica tão alta como a outra', () => {
   const grown = (g: number, days: number) => { const { w, at } = field(); w.tussock!.tough.fill(g); w['seedIn'] = () => {}; w.grass!.lawn[at] = 0.05; run(w, days * DAY); return w.grass!.lawn[at]! / w.lawnCaps()[at]!; };

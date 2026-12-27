@@ -17,8 +17,8 @@ import { ROOTS } from './grass.ts';
  */
 /** Com o gene todo: a parte do que se arrancaria que fica no pé, a do alimento que se perde, e a do ritmo de crescer que se paga. */
 export const GRIP = 0.6, POOR = 0.3, SLOW = 0.3;
-/** Quanto muda o gene, por alto, cada vez que passa de uma casa para outra. */
-export const STEP = 0.04;
+/** Quanto muda o gene, por alto, cada vez que passa de uma casa para outra: o mesmo que os das árvores de mãe para filha. */
+export const STEP = 0.08;
 /** O que se arranca, o que alimenta e quanto cresce erva com esta rijeza, em vezes a de sempre. */
 export const torn = (tough: number): number => 1 - GRIP * tough;
 export const feeds = (tough: number): number => 1 - POOR * tough;

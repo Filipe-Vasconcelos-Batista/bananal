@@ -26,12 +26,12 @@ function run(seed: number, years: number): void {
   if (!ARMS.includes(arm)) throw new Error(`braço desconhecido: ${arm}`);
   const w = new World(seed, true, 2), t0 = performance.now(); w.climate = { force: 0.6, years: 0, told: false }; w.rain = RAIN; w.weight = w.slips = w.breath = w.breathMutates = true; w.swallow(); w.gale(); w.pasture(); herd(w);
   const late = Math.max(TWINS, years - LAST) * YEAR, day: Record<string, number[]> = { rija: [], casas: [], comida: [], intacta: [], dePe: [], bichos: [], pastam: [], tamanho: [], especies: [], arvores: [] }, path: number[][] = [], news: string[] = [];
-  let split = '', energy = 0, all = 0, year = 0; const eaten = new Float32Array(w.terrain.elevation.length), tough = new Float32Array(eaten.length); let lately = new Float32Array(eaten.length);
+  let split = '', turns = 0, energy = 0, all = 0, year = 0; const eaten = new Float32Array(w.terrain.elevation.length), tough = new Float32Array(eaten.length); let lately = new Float32Array(eaten.length);
   // Onde se pastou no último ano: serve para ver, dentro da mesma ilha, a erva que tem quem a coma e a que não tem.
   w.munched = (c, gain) => { const i = tileAt(c.x, c.y); year += gain; lately[i]! += gain; if (w.tick > late) { eaten[i]! += gain; energy += gain; } };
   w.dined = (_c, gain) => { if (w.tick > late) all += gain; };
   for (let t = 1; t <= years * YEAR; t++) {
-    if (t === TWINS * YEAR + 1) { split = `${w.creatures.length} ${w.nextId} ${w.rng.s.join(' ')}`; w.bristle(arm === 'cortado'); }
+    if (t === TWINS * YEAR + 1) { split = `${w.creatures.length} ${w.nextId} ${w.rng.s.join(' ')}`; w.bristle(arm === 'cortado'); const seed = w['seedIn'].bind(w); w['seedIn'] = (g, lawn, i, pace) => { const was = g.tough[i]; seed(g, lawn, i, pace); if (g.tough[i] !== was) turns++; }; }
     w.step(); for (const e of w.events) if (e.type === 'rijeza') news.push(`${neat(t / YEAR)} ${e.data.rija}`); w.events.length = 0; if (t % DAY) continue;
     const lawn = w.grass!.lawn, gene = w.tussock?.tough, cap = w.lawnCaps();
     if (t > late && gene) {
@@ -43,7 +43,7 @@ function run(seed: number, years: number): void {
     if (t % YEAR === 0) { let a = 0, b = 0; cap.forEach((v, i) => { a += lawn[i]!; b += v; }); path.push([neat(gene ? toughness(lawn, gene) : 0), neat(a / b), w.creatures.length, Math.round(year)]); year = 0; lately = new Float32Array(lately.length); }
   }
   const cap = w.lawnCaps(), a = plots(eaten, cap), b = plots(tough, cap), pairs = a.map((v, i) => [v, b[i]!] as const).filter((p) => p[0] >= 0 && p[1] >= 0);
-  console.log(JSON.stringify({ seed, arm, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, mean(v)])), ligada: link(pairs), daErva: energy / all, energia: energy / LAST, anos: path, noticias: news, partida: split, ms: (performance.now() - t0) / (years * YEAR) }));
+  console.log(JSON.stringify({ seed, arm, ...Object.fromEntries(Object.entries(day).map(([k, v]) => [k, mean(v)])), ligada: link(pairs), daErva: energy / all, energia: energy / LAST, /** quantas vezes por ano muda a erva de uma casa, desde que há gene */ trocas: turns / cap.filter((v) => v > 0).length / (years - TWINS), anos: path, noticias: news, partida: split, ms: (performance.now() - t0) / (years * YEAR) }));
 }
 /** Todos os que nascem são grandes, de terra e de verduras, e só uma em cada três frutas chega a cair. */
 function herd(w: World): void {
@@ -55,7 +55,7 @@ function table(dir: string): void {
   const rows = readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as Row), seeds = [...new Set(rows.map((r) => r.seed!))];
   for (const r of rows) console.log(r.seed, r.arm, 'notícias', r.noticias.join('; ') || 'nenhuma', '| rijeza/de pé/bichos/energia pastada por ano', r.anos.map((a) => a.join('/')).join(' '));
   for (const r of rows) if (rows.some((q) => q.seed === r.seed && q.partida !== r.partida)) throw new Error(`os dois braços de ${r.seed} não partiram da mesma ilha`);
-  for (const k of ['rija', 'casas', 'comida', 'intacta', 'ligada', 'dePe', 'daErva', 'energia', 'pastam', 'bichos', 'tamanho', 'especies', 'arvores', 'ms']) {
+  for (const k of ['rija', 'casas', 'comida', 'intacta', 'ligada', 'trocas', 'dePe', 'daErva', 'energia', 'pastam', 'bichos', 'tamanho', 'especies', 'arvores', 'ms']) {
     const pairs = seeds.map((s) => ARMS.map((a) => rows.find((r) => r.seed === s && r.arm === a)?.[k])).filter((p): p is [number, number] => p[0] !== undefined && p[1] !== undefined), d = pairs.map(([a, b]) => a - b); if (!d.length) continue;
     const m = mean(d), se = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1) / d.length), z = m / se;
     console.log(`${k}: rija ${mean(pairs.map((p) => p[0])).toFixed(3)}, cortado ${mean(pairs.map((p) => p[1])).toFixed(3)}, diferença ${m.toFixed(3)} (erro-padrão ${se.toFixed(3)}, ${z.toFixed(2)}) por semente ${pairs.map((p) => `${p[0].toFixed(3)}/${p[1].toFixed(3)}`).join(' ')}`);
