@@ -37,5 +37,5 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O mar sem ar.** Um aquecimento ou uma cinza muito grande tira o ar à água, e quem só vive no mar fica sem lugar. Tem de vir como consequência, não como castigo solto.
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia.
-- **Pais que defendem, com infância.** O cuidado que há só dá comida, e está desligado em todos os mundos. Experimentar infância e cuidado juntos, com os pais a afastar quem ameaça a cria.
+- **Pais que defendem.** Já há um gene para ficar com as crias: dá-lhes comida e sente quem as morde. Falta ver se alguém faz alguma coisa com isso, e se compensa, com um controlo só para esse gene. Falta também ver se a vida pega quando começa no mar com esta regra.
 - **Quanto se vive, por herança.** Hoje depende só do tamanho. Um corpo que dura mais gastaria energia a reparar-se. Por agora só três mortes em cada mil são de velhice, por isso vem depois da infância.
