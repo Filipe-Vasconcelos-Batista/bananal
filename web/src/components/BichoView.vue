@@ -10,6 +10,7 @@ import { hides } from '../guise';
 import { MANED, shows } from '../display';
 import { covered } from '../brush';
 import { footing } from '../dung';
+import { earful } from '../noise';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -138,6 +139,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.display" class="facts">{{ shows(bicho.display) }}</p>
       <p v-if="bicho.dung" class="facts">{{ footing(bicho.dung) }}</p>
       <p v-if="bicho.brush" class="facts">{{ covered(bicho.brush) }}</p>
+      <p v-if="bicho.noise" class="facts">{{ earful(bicho.noise) }}</p>
       <p v-if="bicho.flavour" class="facts"><i class="swatch" :style="{ background: flavourColor(bicho.flavour.palate) }" />{{ fancies(bicho.flavour) }}</p>
       <template v-if="bicho.encounters"><h2>O que pensa dos outros</h2><dl class="bars"><div v-for="(f, i) in FAMILIES" :key="f[0]"><dt><i class="swatch" :style="{ background: familyColor(i) }" />{{ f[0][0]!.toUpperCase() + f[0].slice(1) }}</dt><dd class="both"><i :class="{ bad: bicho.encounters.views[i]! < 0 }" :style="{ left: pct(0.5 + Math.min(0, bicho.encounters.views[i]!) / 2), width: pct(Math.abs(bicho.encounters.views[i]!) / 2) }" /></dd></div></dl>
         <p class="facts">{{ said(bicho.encounters) }}</p></template>

@@ -1970,6 +1970,7 @@ DOCKER_ARGS="-e MUNDO=2" ./dev.sh server node src/asteroid.ts mundo.db 1 12 inve
 ./dev.sh server node src/ambushers.ts 1721 15 morde > ilhas/1721-morde.json # semente, anos; «inofensiva» é o controlo, em que de dentro da toca se morde sem magoar, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/savours.ts 1751 25 sabores > ilhas/1751-sabores.json # semente, anos; «trocados» é o controlo, em que cada fruta vale como se tivesse o sabor de outra árvore, «sem» a ilha sem a regra, e uma pasta só com estes ficheiros em vez da semente junta tudo
 ./dev.sh server node src/overgrown.ts 1761 25 tapa > ilhas/1761-tapa.json # semente, anos; «vidro» é o controlo, em que se vê através do mato, «sem» a ilha sem mato, e uma pasta só com estes ficheiros em vez da semente junta tudo
+./dev.sh server node src/eavesdroppers.ts 1791 25 certo > ilhas/1791-certo.json # semente, anos; «trocado» é o controlo, em que cada um ouve o que se ouve ao pé de outro, «degrau» só conta quando o ouvido teria servido, numa ilha de surdos, e uma pasta só com os dois primeiros em vez da semente junta tudo
 ./dev.sh server node src/settlers.ts 1251 40 > ilhas/1251.json # semente, anos
 ./dev.sh server node src/settlers.ts ilhas       # junta uma pasta só com estes ficheiros e responde à pergunta
 ./dev.sh server node src/senses.ts 831 10 6 0.5 # que sentido faz menos falta: semente, anos, provas, anos de cada uma
@@ -2040,3 +2041,11 @@ Nas pontas da cadeia também não se viu nada: roeram-se 7,1 casas de folhas por
 **Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-estrume.md) estão à parte. Comer uma planta passou a tirar alimento ao chão, e o estrume devolve-o onde cair. Em cinco ilhas por braço (sementes 1831 a 1835), 25 anos cada, vi se os sítios onde se come num ano são os mesmos cinco anos depois. A ligação foi 0,581 com o estrume a cair onde o bicho está, e 0,561 com ele a cair onde está outro. A diferença é de 0,020, com um erro-padrão de 0,030, e são 0,65 erros-padrão quando o limite era 2,78.
 
 A terra já tem sítios bons e maus, e isso pesa muito mais. O que se viu, só como descrição, foi o chão ficar mais igual quando cada um larga onde come: devolve-se perto do sítio de onde se tirou. O número de bichos foi o mesmo, 113 nos dois lados.
+
+## Usam o ouvido?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-26-barulho.md) estão à parte. Em cinco ilhas por braço (sementes 1791 a 1795), 25 anos cada, com os primeiros cinco iguais nos dois, mediu-se quanto os caçadores viram para o lado de onde vem o barulho: 0 é não ligar, 1 é o máximo. Deu 0,043 onde ouvem o que há à sua volta e −0,050 onde cada um ouve o que se ouve ao pé de outro. A diferença foi de 0,093, com um erro-padrão de 0,044, e são 2,09 erros-padrão quando o limite era 2,78.
+
+Mais de metade da diferença vem de os que ouviam o sítio errado terem virado para o lado contrário, o que só pode ser acaso. Ninguém passou a andar mais devagar nem a parar mais. Para não faltarem caçadores, as ilhas foram abastecidas deles, da mesma maneira nos dois braços.
+
+Antes de ligar a regra contou-se se o ouvido podia servir. A quem caça, sim: em 21% e 47% do tempo com fome, em duas ilhas, havia uma presa que não se via e se teria ouvido. A quem é caçado, quase nunca.
