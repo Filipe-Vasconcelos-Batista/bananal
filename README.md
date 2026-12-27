@@ -68,6 +68,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo n
 | | Serras que nascem, e um mar que sobe e desce com os séculos |
 | | Mais frio quanto mais alto |
 | | Marés duas vezes por dia |
+| | Uma lua, com marés vivas, marés mortas e poças que secam |
 | | Um vulcão no mar, que faz uma ilha nova e vazia |
 | | Vulcões que nascem, dormem e morrem, em terra ou no mar |
 | | Terramotos nas bordas das placas, com derrocadas e ondas |
@@ -433,6 +434,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **O frio dos cimos** (só nas ilhas que nascem com esta regra). Quanto mais alta é a terra, mais frio faz, e uma serra a meio do calor pode ter o cimo gelado. Os bichos, as árvores e a geada sentem-no; a erva não, por enquanto. Como a altura se conta a partir da água, quando o mar desce o mundo fica com mais terra fria. Se as serras chegam a guardar espécies de frio longe das pontas do mapa, ainda não perguntei.
 
 **As marés** (só nas ilhas que nascem com esta regra). Duas vezes por dia a água sobe e desce um pouco, e cerca de uma casa em cada vinte ora é praia, ora é fundo. Só conta para quem lá anda: as árvores e os rios seguem o mar médio. Se ajudam a sair do mar, não sei: em cinco ilhas a diferença nas patas foi mais pequena do que a sorte de o primeiro antepassado pegar ([contas](docs/experiencias/2026-12-26-mares.md)).
+
+**A lua e as poças** (só nos mundos com esta regra, que precisa das marés). A lua dá a volta em dez dias, e por isso há marés vivas de cinco em cinco: a água vai 1,46 vezes mais longe do que na maré do meio, e nas marés mortas só 0,54. Com a lua de verdade, doze voltas por ano, neste ano de doze dias não havia tempo para uma maré ser diferente da outra. O chão da praia tem covas, umas do relevo e outras pequenas de mais para o mapa. A água que lá fica seca ao ritmo do calor. As poças de baixo enchem-se todas as marés, e as de cima só nas vivas. Uma poça é água do mar para quem lá está dentro ou a tem à frente, e mais nada: quem é da água e lá ficar passa a estar em seco quando ela secar. Ninguém sabe que vai secar.
 
 **O vulcão** (só nas ilhas que nascem com ele, e traz sempre a terra que muda). Há uma boca no fundo do mar, longe de qualquer costa. Acorda entre os anos 6 e 12, por três a seis dias, e volta a acordar 10 a 20 anos depois. A terra à volta sobe um pouco de cada vez, e a ilha vai crescendo de erupção em erupção, no máximo até perto de um vigésimo da terra que já havia, enquanto o mar a gasta. A lava mata quem estiver nas casas por onde passa e queima o que lá houver; as outras ficam como estavam. A rocha não dá nada durante um ano, e ao fim de cinco é a melhor terra que há. Quando a erupção acaba a boca abate e a chuva enche a cratera, que é a única água doce dali. Ninguém é posto lá e nenhum bicho sabe que a ilha existe: chega quem voar, nadar ou for pelos baixios. As sementes vão na barriga de quem as comeu. Como quase nenhum bicho leva uma semente tão longe, o mar traz um fruto por ano, em média, mas só enquanto lá não houver nenhuma árvore.
 
