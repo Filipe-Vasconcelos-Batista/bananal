@@ -281,6 +281,8 @@ export class World {
   unripe: Unripe | null = null;
   /** Só para as experiências: a dureza de cada fruta é a de outra árvore à sorte. O preço paga-o a dona. */
   unripeAstray = false;
+  /** Só para experiências: as árvores têm o gene e pagam-no, mas a fruta verde abre-se à primeira. */
+  unripeSoft = false;
   /** As festas da fruta (ver feast.ts), ou null. Liga-se com `revel`, também numa ilha já viva, e guarda-se com ela. */
   feast: Feast | null = null;
   /** O fogo (ver fire.ts), ou null. Liga-se com `ignite`, também numa ilha já viva, e guarda-se com ela. */
@@ -1148,6 +1150,7 @@ export class World {
   }
   /** Quanto custa abrir a banana `i` agora. */
   private stiff(i: number): number {
+    if (this.unripeSoft) return 1;
     return opensGreen(this.unripeAstray && this.trees.length ? this.trees[lot(this.seed, this.fb[i]!, this.fx[i]!, this.fy[i]!, this.trees.length)]!.genes![F.green]! : this.fg[i * this.ng + F.green]!, this.ripeness(i));
   }
   /** Acabou uma estação. Se foi de festa e saiu muita fruta guardada, é notícia. */
