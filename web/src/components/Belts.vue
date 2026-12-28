@@ -66,7 +66,7 @@ const from = (l: Line) => by.value.get(l.parent)?.name;
       </div>
       <button class="solid" @click="box!.close()">Voltar à ilha</button>
       <template v-if="enough">
-        <p>Cada linha é uma espécie que vive hoje, ou uma de que ela descende. Quanto mais acima, mais longe do equador vivem, para norte ou para sul.{{ data!.eras ? ' As manchas do fundo são o clima, que aquece e arrefece.' : '' }}</p>
+        <p>Cada linha é uma espécie que vive hoje, ou uma de que ela descende. Quanto mais acima, mais longe do equador vivem, para norte ou para sul.{{ data!.eras || live.craters?.gas ? ' As manchas do fundo são o clima, que aquece e arrefece.' : '' }}</p>
         <p class="how"><span><i class="cold" />frio</span><span><i class="mild" />ameno</span><span><i class="hot" />quente</span></p>
       </template>
     </header>
