@@ -65,4 +65,5 @@ export const MEANS = [
   'Quanto a boca coa a água e fica com o plâncton, como a das baleias. Trava quem nada e rapa pior as algas do fundo.',
   'Quanto da sua energia passa a quem está encostado a ele e mais vazio. Quem dá fica com menos.',
   'O quão parecido com ele tem de ser quem recebe. A zero, dá a qualquer um.',
+  'Quanto se agarra ao fundo do mar baixo, como um mexilhão. Preso gasta menos e a corrente traz-lhe água para coar, mas não foge, e o pé trava-o quando nada.',
 ];

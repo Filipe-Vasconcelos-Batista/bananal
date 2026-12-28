@@ -75,6 +75,7 @@ const RULES: [string, [string, string][]][] = [
     ['ferida', 'O sangue cheira: uma dentada abre uma ferida, e enquanto não fecha ela cheira a carne (traz o vento)'],
     ['coar', 'Coar a água: uma boca pode ficar com o plâncton, como a das baleias (traz os cardumes que comem)'],
     ['engolir', 'Engolir inteiro: uma boca que coa leva também quem for muito mais pequeno do que ela (traz a regra de coar)'],
+    ['prender', 'Prender-se ao fundo: um bicho pode ficar agarrado à rocha, como um mexilhão, e a corrente passa por ele'],
     ['repartir', 'Repartir: um bicho pode dar da sua energia a quem está encostado a ele, seja ou não da família'],
     ['familia', 'Aprender com a família: a avó, um irmão ou uma tia podem ensinar uma cria que não tem perto quem a gerou (traz a regra de aprender com ele)'],
     ['gostar', 'Gostar das crias: a alguns pode saber bem tê-las por perto, e o cérebro voltar a abrir-se quando nascem (traz as regras de afinar e de criar)'],
