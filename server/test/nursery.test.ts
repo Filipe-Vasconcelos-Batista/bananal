@@ -24,6 +24,11 @@ test('sem o gene nasce-se da mãe a seu tempo, e se ela morrer perdem-se as duas
 test('o ovo sai cedo, é comida, perde-se se o morderem, e abre-se mesmo sem a mãe', () => {
   const s = mother(1); s.pass(20); assert.equal(s.w.nf, 1); assert.equal(s.w.fk[0], MEAT); assert.ok(s.x.laid && s.c.cooldown > 0); s.w['die'](s.c, 'fome'); s.w.creatures.length = 0; assert.ok(s.w.species.has(s.x.species), 'a espécie ainda não acabou'); s.pass(s.x.due - s.w.tick + 20); assert.equal(s.w.creatures.length, 1); assert.equal(s.w.creatures[0]!.species, s.x.species); assert.equal(s.w.nursery!.count[2], 1);
   const b = mother(1); b.pass(20); b.w.fl[0] = 0.5; b.pass(1000); assert.equal(b.w.creatures.length, 1); assert.equal(b.w.nursery!.count[3], 1); assert.equal(b.w.fe[0], 0);
+  // Uma boca aberta em cima do ovo: a de quem o pôs não lhe toca, e a de outro come-o.
+  for (const own of [true, false]) {
+    const e = mother(1); e.w.spontaneous = false; e.pass(20); const o = e.w.spawn(e.c.genome.slice(), e.c.x, e.c.y, null, 60), eat = e.w.eat.bind(e.w), act = e.w.act.bind(e.w); let bites = 0; e.w.creatures.splice(0, 2, own ? e.c : o); e.w['index']();
+    e.w.eat = (...a) => { if (e.w.fe[a[1]]) bites++; return eat(...a); }; e.w.act = (c, t) => { c.out[2] = 1; c.energy = c.emax * 0.3; c.x = e.w.fx[0]!; c.y = e.w.fy[0]!; act(c, t); }; for (let k = 0; k < 5; k++) e.w.step(); assert.equal(bites > 0, !own, `própria ${own}, dentadas ${bites}, comida ${e.w.nf}, ovo ${e.w.fe[0]}, vivos ${e.w.creatures.length}`);
+  }
   const last = mother(1); last.pass(20); last.w['die'](last.c, 'fome'); last.w.fk[0] = 0; last.pass(10); assert.equal(last.w.species.has(last.x.species), false);
 });
 test('um ovo passa o inverno à espera e nasce com menos, e sem fim à vista acaba', () => {

@@ -6,7 +6,8 @@ import type { Genome } from './genome.ts';
  * corpo tiver de trazer mais tempo leva. Isso é igual para todos: não é um gene, é o que as coisas são. A mãe paga a energia logo no princípio, e se morrer entretanto perdem-se as duas.
  *
  * O ovo é que é de cada um (regra `ovos`). O gene `ovo` diz que parte desse tempo se passa cá fora. A zero nasce-se da mãe, como até aqui. No máximo o ovo sai logo, e ela fica livre para
- * outro. O preço é o que toda a gente sabe: um ovo não foge. É comida, cheira a comida, e come-o quem o encontrar, a própria mãe incluída. Quem o comer só em parte mata-o na mesma.
+ * outro. O preço é o que toda a gente sabe: um ovo não foge. É comida, cheira a comida, e come-o quem o encontrar. Só quem o pôs o reconhece e não lhe toca. Sem isso, sai mesmo
+ * por baixo da boca dela, e nos primeiros dias desta regra as mães engoliram quase todos os que puseram. Quem o comer só em parte mata-o na mesma.
  *
  * E um ovo pode esperar. O gene `esperar` diz quanto calor e luz têm de haver para ele se abrir, depois de estar pronto. O ovo não sabe que é inverno nem quando acaba: sente o frio.
  * Enquanto espera gasta muito pouco, mas gasta, e quem nasce depois de muita espera nasce com menos. Se se acabar, não nasce ninguém.

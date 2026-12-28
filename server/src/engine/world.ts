@@ -397,7 +397,7 @@ export class World {
   /** Se se repara em quem dá e em quem leva (ver fame.ts), ou null. Liga-se com `heed`, também numa ilha já viva, e guarda-se com ela. */
   fame: Fame | null = null;
   /** Se uma cria leva tempo a formar-se (ver nursery.ts), ou null. Liga-se com `gestate`, e os ovos com `layEggs`, também numa ilha já viva, e guarda-se com ela. */
-  nursery: Nursery | null = null; private carried = new Map<number, Unborn>(); private eggAt = new Map<number, number>();
+  nursery: Nursery | null = null; private carried = new Map<number, Unborn>(); private eggAt = new Map<number, number>(); /** De quem é cada ovo. */ private layer = new Map<number, number>();
   /** Se uns se podem atirar a quem morde os outros (ver defend.ts), ou null. Liga-se com `standUp`, também numa ilha já viva, e guarda-se com ela. */
   defending: Defending | null = null; private muggings: Mugging[] = [];
   /** Se se pode dormir fundo (ver torpor.ts), ou null. Liga-se com `numbDown`, também numa ilha já viva, e guarda-se com ela. */
@@ -1503,7 +1503,7 @@ export class World {
   private miscarry(c: Creature): number { const x = this.carried.get(c.id); if (!x) return 0; this.carried.delete(c.id); this.nursery!.all.splice(this.nursery!.all.indexOf(x), 1); return x.energy; }
   /** Sai da mãe, feita ou em ovo. Só com ela viva. */
   private birth(v: Nursery, c: Creature, x: Unborn): boolean {
-    if (x.out < x.due) { const i = this.nf; this.addFood(MEAT, c.x + (fate(this.seed, x.id, 0, 0x0e66) - 0.5) * c.r, c.y + (fate(this.seed, x.id, 1, 0x0e66) - 0.5) * c.r, x.energy); if (this.nf === i) return false; this.fe[i] = x.id; x.laid = true; v.count[1]++; }
+    if (x.out < x.due) { const i = this.nf; this.addFood(MEAT, c.x + (fate(this.seed, x.id, 0, 0x0e66) - 0.5) * c.r, c.y + (fate(this.seed, x.id, 1, 0x0e66) - 0.5) * c.r, x.energy); if (this.nf === i) return false; this.fe[i] = x.id; this.layer.set(x.id, x.mother); x.laid = true; v.count[1]++; }
     else { if (this.creatures.length >= MAX_CREATURES) return false; this.deliver(x, c, c.x + this.rng.range(-8, 8), c.y + this.rng.range(-8, 8)); v.count[0]++; }
     this.carried.delete(c.id); c.cooldown = Math.round(BIRTH_COOLDOWN / c.tempo); return true;
   }
@@ -1523,7 +1523,7 @@ export class World {
       const px = this.fx[i]!, py = this.fy[i]!, held = this.tick - x.due, c = this.byId.get(x.mother) ?? null; this.fk[i] = 0; this.fe[i] = 0; this.deliver(x, c, px, py); gone.add(x); v.count[2]++;
       if (!v.told.waited && held >= AGES) { v.told.waited = true; const k = this.creatures.at(-1)!; this.emit('ovo que esperou', { id: k.id, nome: personName(k.id), especie: this.species.get(k.species)!.name, dias: Math.round(held / DAY), viva: c ? 1 : 0, estacao: this.season }); }
     }
-    if (!gone.size) return; v.all = v.all.filter((x) => !gone.has(x));
+    if (!gone.size) return; v.all = v.all.filter((x) => !gone.has(x)); for (const x of gone) this.layer.delete(x.id);
     // Uma espécie que só já existia em ovos acaba com o último.
     for (const s of [...this.species.values()]) if (s.count === 0 && !v.all.some((x) => x.species === s.id)) { this.species.delete(s.id); if (s.recognised) this.emit('extinção', { id: s.id, nome: s.name, viveu: this.tick - s.born, pico: s.peak }); }
   }
@@ -3641,7 +3641,7 @@ export class World {
       if (mouth && !c.hid && !burying && (stores || this.hungry(c))) for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
         const kind = this.fk[i]!;
         if (!kind || (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2 > (c.r + 5) ** 2) continue;
-        if (this.company && kind === MEAT && this.claimed(i, c.id)) continue;
+        if (this.company && kind === MEAT && this.claimed(i, c.id)) continue; if (this.fe[i] && this.layer.get(this.fe[i]!) === c.id) continue;
         const high = this.wings && this.hangs(i); if (high && c.reach < this.fv[i]!) continue;
         if (stores && !high && kind === BANANA && this.ripeness(i) >= RIPE && !this.soaked(this.fx[i]!, this.fy[i]!)) { if (this.atOnce) { const d = (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2; if (d < nearest) { nearest = d; pick = i; keep = true; } continue; } this.hide(c, i, this.larder!); stores = false; break; } if (stores && !this.hungry(c)) continue;
         if (this.flora && kind === BANANA) { const p = opens(this.fg[i * this.ng + F.husk]!, c.size); if (p < 1 && !(this.atOnce ? fate(this.seed, c.id, this.tick, i + 2) < p : this.floraRng.chance(p))) continue; if (this.unripe) { const q = this.stiff(i); if (q < 1 && !(this.atOnce ? fate(this.seed, c.id, this.tick, -i - 3) < q : this.floraRng.chance(q))) continue; } }
@@ -3960,7 +3960,7 @@ export class World {
     if (s.gas) w.gas = Gas.load(s.gas); if (s.soup) w.soup = unpackRelief(s.soup); if (s.volcano) w.volcano = unpackVolcano(s.volcano); if (s.craters) { w.craters = Craters.load(s.craters, s.seed, !!s.plates); w.shade(w.craters); } if (s.quakes) w.quakes = Quakes.load(s.quakes, s.seed);
     if (s.verdure) { w.verdure = { film: unpackRelief(s.verdure.film), soil: unpackRelief(s.verdure.soil), rng: [...s.verdure.rng], told: { ...s.verdure.told }, ...(s.verdure.first && { first: { ...s.verdure.first } }) }; if (!s.geo) w.enrich(); } w.crust = !!s.crust; w.plates = !!s.plates; w.sunken = !!s.sunken; if (s.sleep) w.sleep = copySleep(s.sleep); w.ebb = !!s.ebb; if (s.moon) w.moon = Moon.load(s.moon); w.peaks = !!s.peaks;
     if (s.geo) { const e = unpackRelief(s.geo.relief); w.geo = { root: w.terrain.elevation, beds: [...s.geo.beds], was: unpackChart(s.geo.was, e.length), since: s.geo.since, next: null, waters: null }; w.setRelief(e); }
-    if (s.giants) w.giants = { ...s.giants }; if (s.kinfolk) w.kinfolk = { ...s.kinfolk }; if (s.sieve) w.sieve = { ...s.sieve }; if (s.sharing) w.sharing = { ...s.sharing }; if (s.gulp) w.gulp = { ...s.gulp }; if (s.anchors) w.anchors = { ...s.anchors }; if (s.reef) w.reef = Reef.load(s.reef); if (s.repaying) w.repaying = { ...s.repaying }; if (s.fame) w.fame = { ...s.fame }; if (s.nursery) { w.nursery = { ...s.nursery, count: [...s.nursery.count], told: { ...s.nursery.told }, all: s.nursery.all.map((x) => ({ ...x, genome: decodeGenome(x.genome) })) }; for (const x of w.nursery.all) if (!x.laid) w.carried.set(x.mother, x); } if (s.defending) w.defending = { ...s.defending }; if (s.beetles) w.beetles = { ...s.beetles }; if (s.webs) w.webs = { ...s.webs }; if (s.torpor) w.torpor = { ...s.torpor }; if (s.rasp) w.rasp = { ...s.rasp }; if (s.gore) w.gore = { ...s.gore }; if (s.lasting) w.lasting = Lasting.load(s.lasting); if (s.fondness) w.fondness = Fondness.load(s.fondness); if (s.upbringing) w.upbringing = { ...s.upbringing }; if (s.tuning) w.tuning = { ...s.tuning }; if (s.raising) { w.raising = Raising.load(s.raising); w.wake(); }
+    if (s.giants) w.giants = { ...s.giants }; if (s.kinfolk) w.kinfolk = { ...s.kinfolk }; if (s.sieve) w.sieve = { ...s.sieve }; if (s.sharing) w.sharing = { ...s.sharing }; if (s.gulp) w.gulp = { ...s.gulp }; if (s.anchors) w.anchors = { ...s.anchors }; if (s.reef) w.reef = Reef.load(s.reef); if (s.repaying) w.repaying = { ...s.repaying }; if (s.fame) w.fame = { ...s.fame }; if (s.nursery) { w.nursery = { ...s.nursery, count: [...s.nursery.count], told: { ...s.nursery.told }, all: s.nursery.all.map((x) => ({ ...x, genome: decodeGenome(x.genome) })) }; for (const x of w.nursery.all) if (x.laid) w.layer.set(x.id, x.mother); else w.carried.set(x.mother, x); } if (s.defending) w.defending = { ...s.defending }; if (s.beetles) w.beetles = { ...s.beetles }; if (s.webs) w.webs = { ...s.webs }; if (s.torpor) w.torpor = { ...s.torpor }; if (s.rasp) w.rasp = { ...s.rasp }; if (s.gore) w.gore = { ...s.gore }; if (s.lasting) w.lasting = Lasting.load(s.lasting); if (s.fondness) w.fondness = Fondness.load(s.fondness); if (s.upbringing) w.upbringing = { ...s.upbringing }; if (s.tuning) w.tuning = { ...s.tuning }; if (s.raising) { w.raising = Raising.load(s.raising); w.wake(); }
     if (s.dams) w.dams = Dams.load(s.dams, w.terrain.elevation.length);
     if (s.rivers) { w.rivers = w.flaskMutates = true; w.wake(); w.flood(); }
     if (s.encounters) { w.encounters = new Map(s.encounters.map(([k, p]) => [k, { ...p, n: [...p.n], away: [...p.away] }])); w.wake(); }
