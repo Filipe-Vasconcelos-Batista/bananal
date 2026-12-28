@@ -3582,7 +3582,7 @@ export class World {
       if (this.trees.length < n) this.treesRev++;
     }
     if (this.wings) this.shed();
-    if (this.weather !== 'normal' && this.weather !== 'praga') this.emit('clima', { tipo: this.weather, repetido: before === this.weather ? 1 : 0, ...(this.sunken && { so_mar: 1 }) });
+    if (this.weather !== 'normal' && this.weather !== 'praga') this.emit('clima', { tipo: this.weather, repetido: before === this.weather ? 1 : 0, ...(this.sunken ? { so_mar: 1 } : !this.trees.length && this.brine && { sem_arvores: 1 }) });
   }
 
   // ---------- a mão do visitante ----------
