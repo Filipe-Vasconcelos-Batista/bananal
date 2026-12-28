@@ -11,7 +11,7 @@ import type { Sides } from './sides.ts';
 
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; genome: string }
 export interface StatRow extends Sides { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** gene da mutação, em média, em centésimos */ muta: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null; /** neurónios de cada bicho, em média, com uma casa decimal; vazio onde o cérebro não cresce */ neuronios: number | null;
-  /** Enxames que vivem das flores e dos restos, e o ferrão e o mel médios, em centésimos; vazios sem insetos. */ flores?: number | null; restos?: number | null; ferrao?: number | null; mel?: number | null;
+  /** Enxames que vivem das flores e dos restos, e o ferrão e o mel médios, em centésimos; vazios sem insetos. */ flores?: number | null; restos?: number | null; ferrao?: number | null; mel?: number | null; /** o jeito para o estrume e para fiar, em média; vazios onde não os há */ estrume?: number | null; teias?: number | null;
   /** Percentagem das mortes por dentada que coube a cada ataque no último ano completo; vazias onde só há um. */ agarrar?: number | null; apertar?: number | null; veneno?: number | null;
   /** Percentagem das mortes por dentada do último ano completo em que morderam pelo menos dois; vazia onde não se caça em companhia. */ juntos?: number | null;
   /** Percentagem da energia do último ano completo que veio do mar fundo; vazia onde lá não há nada. */ fundo?: number | null;
@@ -37,7 +37,7 @@ const LASTING = 5 * YEAR;
 export interface Decade { de: number; nomes: number; duraram: number; cedo: number; bichos: number | null; especies: number | null }
 export interface Decades { agora: number; decadas: Decade[] }
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados', 'tronco', 'densa', 'emFruta', 'perfume', 'linha1', 'linha2', 'linha3', 'linha4', 'linha5', 'linha6', 'linha7', 'linha8', 'linha9', 'algas', 'verde'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados', 'tronco', 'densa', 'emFruta', 'perfume', 'linha1', 'linha2', 'linha3', 'linha4', 'linha5', 'linha6', 'linha7', 'linha8', 'linha9', 'algas', 'verde', 'estrume', 'teias'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** De quanto em quanto tempo se guarda uma cópia inteira do mundo, e quantas se guardam ao todo. Cada uma ocupa entre 1 e 2 MB. */

@@ -39,6 +39,8 @@ const plots = computed<Plot[]>(() => {
       note: 'Quantos há de cada modo de vida. Encolhem no inverno. Menos enxames das flores quer dizer menos fruta, mas uma descida não diz se foi o frio ou se foram comidos.' },
     { title: 'Ferrão e mel dos enxames', top: 100, lines: [{ key: 'ferrao', label: 'ferrão' }, { key: 'mel', label: 'mel', hint: 'quanto guardam' }],
       note: 'Médias dos genes de todos os enxames. Uma subida do ferrão não prova que os bichos os deixem em paz: com poucos enxames, o acaso mexe muito.' },
+    { title: 'Ofícios dos enxames', top: 100, lines: [...(h?.beetles ? [{ key: 'estrume', label: 'estrume', hint: 'escaravelhos' } as const] : []), ...(h?.webs ? [{ key: 'teias', label: 'teia', hint: 'aranhas' } as const] : [])],
+      note: 'Médias dos dois genes em todos os enxames. Começaram a zero. O que um enxame ganha aqui perde nas flores e nos restos.' },
     { title: 'De que morrem as presas', top: 100, lines: [{ key: 'agarrar', label: 'agarradas' }, { key: 'apertar', label: 'apertadas' }, { key: 'veneno', label: 'veneno' }],
       note: 'Em cada 100 mortes por dentada, quantas couberam a cada ataque no último ano completo. Só muda uma vez por ano. Uma linha que sobe não diz se há mais caçadores desses ou se os outros caçam pior.' },
     { title: 'Erva', top: 100, lines: [{ key: 'pasto', label: 'comida', hint: 'do que se comeu no último ano' }, { key: 'erva', label: 'prado', hint: 'de pé agora' }],

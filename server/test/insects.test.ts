@@ -27,7 +27,7 @@ function robber(size: number, s: Partial<Swarm> & { genes: BugGenes }): { w: Wor
 }
 
 test('sem insetos a ilha é a de sempre, letra a letra, e nada deles se guarda', () => {
-  const w = run(new World(12), 6000); assert.equal(w.insects, null); assert.doesNotMatch(print(w), /"insects"|"hunch"|"bees"/); assert.deepEqual(encodeSwarms(w), []); assert.deepEqual(swarmStats(w), { flores: null, restos: null, ferrao: null, mel: null });
+  const w = run(new World(12), 6000); assert.equal(w.insects, null); assert.doesNotMatch(print(w), /"insects"|"hunch"|"bees"/); assert.deepEqual(encodeSwarms(w), []); assert.deepEqual(swarmStats(w), { flores: null, restos: null, ferrao: null, mel: null, estrume: null, teias: null });
   // Ligar a regra não gasta a sorte da ilha: até à primeira diferença no mundo, o dado é o mesmo.
   const a = new World(12), b = buzzing(new World(12)); assert.deepEqual(a.rng.s, b.rng.s); assert.deepEqual(a.save().food, b.save().food);
 });

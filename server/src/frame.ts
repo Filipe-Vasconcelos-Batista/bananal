@@ -12,7 +12,7 @@ import { LEAST as HOLDS } from './engine/dams.ts';
 import { NEARBY } from './engine/raising.ts';
 import { FULLEST } from './engine/thirst.ts';
 import { G } from './engine/genome.ts';
-import { BUG, FAMILIES, familyOf, LEAST } from './engine/insects.ts';
+import { BUG, FAMILIES, familyOf, LEAST, type Swarm } from './engine/insects.ts';
 import { platesOf } from './engine/plates.ts';
 import { SPRING } from './engine/rivers.ts';
 import { seasonOf } from './engine/geography.ts';
@@ -289,7 +289,8 @@ export function encodeFights(w: World): number[] {
   } return out;
 }
 /** As medidas dos enxames para o painel Números. */
-export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null } {
+export function swarmStats(w: World): { flores: number | null; restos: number | null; ferrao: number | null; mel: number | null; estrume: number | null; teias: number | null } {
   const v = w.insects?.swarms, mean = (gene: number) => v?.length ? Math.round(v.reduce((a, s) => a + s.genes[gene]!, 0) / v.length * 100) : null, restos = v ? v.filter((s) => s.genes[BUG.diet] >= 0.5).length : null;
-  return { flores: v ? v.length - restos! : null, restos, ferrao: mean(BUG.sting), mel: mean(BUG.hoard) };
+  const craft = (of: (s: Swarm) => number | undefined) => v?.length ? Math.round(v.reduce((a, s) => a + (of(s) ?? 0), 0) / v.length * 100) : null;
+  return { flores: v ? v.length - restos! : null, restos, ferrao: mean(BUG.sting), mel: mean(BUG.hoard), estrume: w.beetles ? craft((s) => s.roll) : null, teias: w.webs ? craft((s) => s.web) : null };
 }
