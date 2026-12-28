@@ -1,24 +1,23 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { H, TH, TW, W } from '../src/engine/config.ts';
-import { THIN } from '../src/engine/brine.ts';
-import { BEAT, TOP, type Depths } from '../src/engine/depths.ts';
-import { ARRIVES, FISH, hits, isLiving, LEAST, leftOver, live, MOST, SCATTERED, newcomer, settle, shoaling, SPLIT, WEAN, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
+import { BEAT, type Depths } from '../src/engine/depths.ts';
+import { ARRIVES, FISH, hits, isLiving, LEAST, live, MOST, SCATTERED, newcomer, settle, shoaling, SPLIT, type FishGenes, type Fishery, type Living, type Sea, SOUP } from '../src/engine/fish.ts';
 import { outside, ROCKY, ROOM, SLIPS, STUCK } from '../src/engine/rocks.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { narrate } from '../src/chronicle.ts';
 import { World } from '../src/engine/world.ts';
 
-const water = (v: number, tick = 0): Sea => ({ tick, beat: BEAT, algae: new Float32Array(TW * TH).fill(v), rock: new Uint8Array(TW * TH), wet: () => true, shore: [TW * 5 + 5], due: false });
+const water = (v: number, tick = 0): Sea => ({ tick, beat: BEAT, soup: new Float32Array(TW * TH).fill(v), rock: new Uint8Array(TW * TH), wet: () => true, shore: [TW * 5 + 5], due: false });
 const fish = (genes: FishGenes = [0, 0, 0]): Living => { const s = { ...newcomer(1, W / 2, H / 2, 0), genes }; settle(s); return s; };
-const total = (s: Living) => s.top + s.low, weigh = (sea: Sea) => sea.algae.reduce((a, v) => a + v, 0) * THIN;
+const total = (s: Living) => s.top + s.low, weigh = (sea: Sea) => sea.soup.reduce((a, v) => a + v, 0) * SOUP;
 const run = (w: World, n: number) => { for (let i = 0; i < n; i++) { w.step(); w.events.length = 0; } return w; };
 const born = () => { const w = new World(5, false); w.spring(); w.school(); return w; };
 
-test('um cardume não cresce do nada: sem algas passa fome e acaba', () => {
+test('um cardume não cresce do nada: sem plâncton passa fome e acaba', () => {
   const s = fish(), sea = water(0), rng = new Rng(1); let n = 0, was = total(s); while (live(s, sea, rng)) { assert.ok(total(s) < was); was = total(s); assert.ok(++n < 2000); } assert.ok(total(s) < LEAST);
 });
-test('o que ganha sai das algas, e nunca é mais do que elas perderam', () => {
+test('o que ganha sai do plâncton, e nunca é mais do que ele perdeu', () => {
   const s = fish(), sea = water(0.8), rng = new Rng(2); for (let i = 0; i < 40; i++) { const a = weigh(sea), t = total(s); live(s, sea, rng); assert.ok(total(s) - t <= a - weigh(sea) + 1e-3); } assert.ok(total(s) > ARRIVES);
 });
 test('grande, parte-se em dois, com a mesma energia ao todo', () => {
@@ -47,11 +46,12 @@ test('a crónica diz o que mudou nos cardumes, uma vez por cada coisa', () => {
   assert.equal(w.events.length, 1); assert.match(narrate(w.events[0]!)!.text, /afastam/);
 });
 test('no meio das algas é mais difícil de apanhar, e os antigos são o que eram', () => { assert.ok(hits(fish(), 1) < 0.5 * hits(fish())); assert.equal(hits({ id: 1, x: 0, y: 0, a: 0, top: 9, low: 0 }, 1), 1); });
-test('num mundo que já tinha cardumes, os antigos apagam-se aos poucos ao lado dos vivos', () => {
-  const f: Fishery = { next: 2, told: [], until: WEAN }; assert.equal(leftOver(f, 0), 1); assert.equal(leftOver(f, WEAN / 2), 0.5); assert.equal(leftOver(f, WEAN), 0); assert.equal(leftOver({ next: 1, told: [] }, 0), 0);
-  const w = new World(5, false); w.spring(); w.deepen(); run(w, 40); const n = w.depths!.shoals.length; w.school(); const old = () => w.depths!.shoals.filter((s) => !isLiving(s)); assert.equal(old().length, n); assert.ok(w.depths!.shoals.length > n);
-  run(w, 40); assert.equal(old().length, n); assert.ok(old().every((s) => s.top <= TOP)); const again = World.load(JSON.parse(JSON.stringify(w.save()))); run(w, 100); run(again, 100); assert.equal(JSON.stringify(again.save()), JSON.stringify(w.save()));
-  w.depths!.fish!.until = w.tick; run(w, 40); assert.equal(old().length, 0); assert.equal(w.depths!.fish!.until, undefined);
+test('no mar largo vive-se de plâncton, que cresce com o sol, só no mar, e se gasta ao ser comido', () => {
+  const w = born(), sum = () => w.soup!.reduce((a, v) => a + v, 0), n = sum(); run(w, 600); assert.ok(sum() > n); assert.ok(w.soup!.every((v, i) => v <= 1 && (w.terrain.elevation[i]! <= w.sea || v === 0)));
+});
+test('num mundo que já tinha cardumes, eles ficam onde estão e passam a ter de comer', () => {
+  const w = new World(5, false); w.spring(); w.deepen(); run(w, 40); const was = w.depths!.shoals.map((s) => [s.id, s.x, s.y]); assert.ok(was.length > 3); w.school(); const now = w.depths!.shoals; for (const [id, x, y] of was) { const s = now.find((s) => s.id === id)!; assert.deepEqual([s.x, s.y], [x, y]); } assert.equal(now.length, was.length); assert.ok(now.every((s) => isLiving(s) && s.top + s.low < SPLIT));
+  const b = World.load(JSON.parse(JSON.stringify(w.save()))); run(w, 300); run(b, 300); assert.equal(JSON.stringify(b.save()), JSON.stringify(w.save()));
 });
 test('as rochas estão onde o fundo é íngreme, e nas fendas só entra quem é pequeno', () => {
   const w = born(), rock = w.rocksNow(), n = rock.reduce((a, v) => a + v, 0), all = w.terrain.shallow.length; assert.ok(n > all * ROCKY * 0.8 && n < all * ROCKY * 1.3, `${n} em ${all}`); assert.ok(w.terrain.shallow.some((i) => !rock[i]));
