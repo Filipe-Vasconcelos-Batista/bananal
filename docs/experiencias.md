@@ -2476,3 +2476,16 @@ Não passaram a caçar: morreram. As espécies também ficaram menos, no Pélago
 Tentei depois, em cópias do Pélago, dar tempo a quem vivia disso. Apagar o peixe grátis ao longo de vinte anos, com os cardumes vivos a comer algas, não chegou: ao dia 192 restavam 13 dos que vivem de carne, e 15 espécies. Faltava o plâncton, que é onde a luz do mar largo entra. Com ele o mar aguentou-se: ao dia 102 havia perto de 370 bichos, estáveis, e os cardumes cheios. Mas ficaram 15 espécies em vez de 45, e ninguém a viver só de carne. Por isso não liguei a regra no Pélago. Serve melhor a um mundo que nasça com ela.
 
 O que isto não mostra: se com mais tempo a caça apareceria, e se noutros mundos seria igual.
+## A evolução abre o cérebro sozinha, onde se pode aprender com quem nos gerou?
+
+**Não sei.** O [critério, a previsão e os números](experiencias/2026-12-27-abrir.md) estão à parte. Nas duas secções anteriores fui eu que abri o cérebro a todos. Aqui os seis genes que o abrem começaram a zero e ficaram soltos. Em cinco pares de ilhas quatro vezes maiores (sementes 2191 a 2195, 60 anos), numa as crias aprendiam com quem as gerou, e na outra não aprendiam com ninguém. Nos últimos dez anos a média desses genes era 0,208 onde se aprendia e 0,226 onde não. A diferença é −0,018, com um erro-padrão de 0,010: são −1,86, e o limite era 2,78.
+
+Eu previa «não sei», mas esperava o gene mais alto onde se aprende, e ficou mais baixo em quatro das cinco. Subiu nos dois lados, e isso não prova nada: um gene que não pode descer de zero sobe só por acaso. Como assim quase todos acabam com algum sentido aberto, os hábitos passam na mesma. Nas cinco ilhas onde se aprende houve um que passou por três, entre o ano 9 e o 24.
+
+Ficou uma suspeita, sem critério: onde se aprende com quem nos gerou, o cérebro parece fechar mais cedo.
+
+```bash
+# cada ilha corre com MUNDO=2 e TERRA=continente, e demora umas duas horas e meia
+DOCKER_ARGS="-e MUNDO=2 -e TERRA=continente" ./dev.sh server node src/openers.ts 2191 60 pais > ilhas/2191-pais.json # o outro braço é «sem»
+./dev.sh server node src/openers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
+```
