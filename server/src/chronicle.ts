@@ -1,6 +1,7 @@
 /** O cronista: transforma acontecimentos do motor em português. Não conhece o mundo, só o que lhe contam. */
 import { DAY, SEASON, SEASONS, SIZE, YEAR } from './engine/config.ts';
 import { F } from './engine/flora.ts';
+import { adultOf } from './engine/giants.ts';
 import { decodeGenome, G, type Genome } from './engine/genome.ts';
 import type { WorldEvent } from './engine/world.ts';
 import { NEWCOMERS } from './newcomers.ts';
@@ -42,9 +43,9 @@ function shift(now: Genome, was: Genome): string {
   let most = NOTED, words = ''; for (const [g, up, down] of SHIFTS) { const d = now[g]! - was[g]!; if (Math.abs(d) >= most) { most = Math.abs(d); words = d > 0 ? up : down; } } return words && ` Comparados com eles, ${words}.`;
 }
 function portrait(d: WorldEvent['data']): string {
-  const size = +d.tamanho!, diet = +d.dieta!, aqua = +d.agua!, g = d.genoma ? decodeGenome(String(d.genoma)) : null;
-  const body = size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
-  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 ? d.fruta ? 'nadam bem, mas vivem do que as árvores dão' : d.so_mar ? 'pastam algas onde o fundo é baixo' : 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
+  const diet = +d.dieta!, aqua = +d.agua!, g = d.genoma ? decodeGenome(String(d.genoma)) : null, size = g ? adultOf(+d.tamanho!, g[G.giant]!) : +d.tamanho!;
+  const body = size > 1 ? 'maiores do que qualquer bicho de antigamente' : size > 0.7 ? 'corpulentos' : size < 0.25 ? 'miúdos' : 'de porte médio';
+  const food = diet > 0.75 ? 'vivem sobretudo de carne' : diet > 0.6 ? 'preferem carne' : diet > 0.35 ? 'comem de tudo um pouco' : aqua > 0.6 && g && g[G.sieve]! >= 0.25 ? 'comem algas e o plâncton que a água traz' : aqua > 0.6 ? d.fruta ? 'nadam bem, mas vivem do que as árvores dão' : d.so_mar ? 'pastam algas onde o fundo é baixo' : 'pastam algas junto à costa' : d.verde ? 'vivem de plantas' : 'vivem de fruta';
   const own = g ? GIFTS.filter(([k, from]) => g[k]! >= from).sort((a, b) => g[b[0]]! - b[1] - g[a[0]]! + a[1]).slice(0, 2).map(([, , w]) => w) : [];
   return `São ${body} e ${food}.${own.length ? ` Têm ${own.join(' e ')}.` : ''}${g && d.antes && d.paiNome ? shift(g, decodeGenome(String(d.antes))) : ''}`;
 }

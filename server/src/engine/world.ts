@@ -3672,14 +3672,14 @@ export class World {
     return true;
   }
   /** Aspeto médio dos membros vivos: a espécie muda, e o seu retrato também. */
-  portrait(id: number): { hue: number; size: number; diet: number; aqua: number; pattern: number; wings?: number; shell?: number; teeth?: number; dive?: number; dig?: number; kit?: number[]; night?: number; neck?: number; legs?: number; mane?: number; shape?: number[] } {
-    const kit = KIT.map(() => 0); let mane = 0, legs = 0, neck = 0, night = 0, dig = 0, shell = 0, teeth = 0, wings = 0, dive = 0, n = 0, sx = 0, sy = 0, size = 0, diet = 0, aqua = 0, pattern = 0;
+  portrait(id: number): { hue: number; size: number; diet: number; aqua: number; pattern: number; wings?: number; shell?: number; teeth?: number; dive?: number; dig?: number; kit?: number[]; night?: number; neck?: number; legs?: number; mane?: number; shape?: number[]; sift?: number } {
+    const kit = KIT.map(() => 0); let sift = 0, mane = 0, legs = 0, neck = 0, night = 0, dig = 0, shell = 0, teeth = 0, wings = 0, dive = 0, n = 0, sx = 0, sy = 0, size = 0, diet = 0, aqua = 0, pattern = 0;
     for (const c of this.creatures) if (c.species === id) {
       const g = c.genome, a = g[G.hue]! * 2 * Math.PI; n++;
-      sx += Math.cos(a); sy += Math.sin(a); size += Math.min(1, this.adult(g)); diet += g[G.diet]!; aqua += g[G.aqua]!; pattern += g[G.pattern]!; wings += g[G.wings]!; dive += g[G.dive]!; dig += g[G.dig]!; shell += g[G.shell]!; teeth += g[G.teeth]!; night += g[G.night]!; neck += g[G.neck]!; legs += g[G.legs]!; mane += g[G.mane]!; if (this.attacks) KIT.forEach((k, i) => { kit[i]! += g[k]!; });
+      sx += Math.cos(a); sy += Math.sin(a); size += Math.min(1, this.adult(g)); diet += g[G.diet]!; aqua += g[G.aqua]!; pattern += g[G.pattern]!; wings += g[G.wings]!; dive += g[G.dive]!; dig += g[G.dig]!; shell += g[G.shell]!; teeth += g[G.teeth]!; night += g[G.night]!; neck += g[G.neck]!; legs += g[G.legs]!; mane += g[G.mane]!; sift += g[G.sieve]!; if (this.attacks) KIT.forEach((k, i) => { kit[i]! += g[k]!; });
     }
     n ||= 1;
-    return { hue: (Math.atan2(sy, sx) / (2 * Math.PI) + 1) % 1, size: size / n, diet: diet / n, aqua: aqua / n, pattern: pattern / n, ...(this.wings && { wings: wings / n }), ...(this.depths && { dive: dive / n }), ...(this.burrows && { dig: dig / n }), ...(this.armour && { shell: shell / n, teeth: teeth / n }), ...(this.attacks && { kit: kit.map((v) => v / n) }), ...(this.nights && { night: night / n }), ...(this.leaves && { neck: neck / n }), ...(this.brine && { legs: legs / n }), ...(this.display && { mane: mane / n }), ...(this.shape && { shape: [...meanShape(this.creatures.filter((c) => c.species === id))] }) };
+    return { hue: (Math.atan2(sy, sx) / (2 * Math.PI) + 1) % 1, size: size / n, diet: diet / n, aqua: aqua / n, pattern: pattern / n, ...(this.wings && { wings: wings / n }), ...(this.depths && { dive: dive / n }), ...(this.burrows && { dig: dig / n }), ...(this.armour && { shell: shell / n, teeth: teeth / n }), ...(this.attacks && { kit: kit.map((v) => v / n) }), ...(this.nights && { night: night / n }), ...(this.leaves && { neck: neck / n }), ...(this.brine && { legs: legs / n }), ...(this.display && { mane: mane / n }), ...(this.sieve && { sift: sift / n }), ...(this.shape && { shape: [...meanShape(this.creatures.filter((c) => c.species === id))] }) };
   }
 
   // ---------- guardar e recuperar ----------

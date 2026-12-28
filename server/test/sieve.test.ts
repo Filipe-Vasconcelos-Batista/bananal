@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { TILE, TW } from '../src/engine/config.ts';
-import { G, randomGenome } from '../src/engine/genome.ts';
+import { encodeGenome, G, randomGenome } from '../src/engine/genome.ts';
 import { SWIMMER } from '../src/engine/brine.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { SIFTERS, strainOut } from '../src/engine/sieve.ts';
@@ -32,4 +32,8 @@ test('precisa de plâncton, liga-se num mundo vivo, herda-se e guarda-se', () =>
 test('é notícia uma só vez, na primeira espécie que o faz', () => {
   const w = sea(); w.sift(); const first = put(w, 0.5).c; for (let i = 1; i < SIFTERS; i++) { const c = put(w, 0.5).c; c.species = first.species; } w.species.get(first.species)!.recognised = true; w.events.length = 0; w['lookForSieve'](w.sieve!);
   const e = w.events.find((x) => x.type === 'coar')!; assert.ok(e && w.sieve!.told); const said = narrate(e)!; assert.match(said.text, /coa a água/); assert.doesNotMatch(said.text, /undefined|NaN/);
+});
+test('a crónica diz o tamanho que têm e do que vivem', () => {
+  const g = randomGenome(new Rng(2)); g.fill(0); g.set(SWIMMER); g[G.size] = 0.1; const tell = () => narrate({ tick: 0, type: 'espécie', data: { id: 1, nome: 'A b', paiNome: null, berco: 1, dieta: 0, agua: 1, tamanho: 0.1, genoma: encodeGenome(g) } })!.text;
+  assert.match(tell(), /miúdos e pastam algas/); g[G.sieve] = 0.6; g[G.giant] = 0.6; assert.match(tell(), /maiores do que qualquer bicho de antigamente e comem algas e o plâncton/);
 });
