@@ -235,6 +235,17 @@ export const STORIES: Story[] = [
     unknown: 'Quanto tempo durou cada separação: a crónica diz quando começaram, e não quando acabaram. Também não sei se foi a ilha a escolher ou só o acaso, porque nunca comparei com uma ilha em que não pudesse acontecer.',
   },
   {
+    key: 'baleias', title: 'Quem aprendeu a coar o mar', lead: 'O mar largo estava cheio de comida pequena de mais para qualquer boca. Alguém arranjou outra boca.', where: 'Maresia, anos 29 a 47',
+    body: [
+      'A Maresia nasceu só mar, e nasceu pobre. Durante os primeiros trinta anos nunca fechou um ano com mais de 171 bichos, quase todos a rapar algas nas zonas baixas. No mar largo havia plâncton, mas só os cardumes o comiam.',
+      'No ano 29 juntei um gene para coar a água, a zero em todos. Traz um preço: trava quem nada e rapa pior o fundo. Seis anos depois o cronista encontrou a primeira espécie que o fazia, os Tropilopus algivorus.',
+      'No ano 44 a média do gene ia em 0,60. Quase metade da energia que se comia vinha de coar, metade dos bichos vivia no mar largo e havia 361, mais do dobro do costume. Alguns tinham crescido para lá do maior corpo que ali cabia antes: uma boca larga apanha mais água.',
+      'Não foi só bom. Quem coava ficou com o lugar dos outros. No fim desse ano acabou-se a gente da penúltima fonte, e desde então todos descendem de um só bicho, o Júlio. No ano seguinte chegaram o frio e o calor, e ao fim de mais um ano restavam 171.',
+    ],
+    figures: [{ kind: 'momentos', title: 'Como lá se chegou', list: [[29, 'O gene de coar chega, a zero em todos.'], [35, 'A primeira espécie que coa a água.'], [44, 'Há 361 vivos, e quase metade da comida é coada.'], [46, 'Um ano de frio e fome: restam 171.']] }],
+    unknown: 'Se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
+  },
+  {
     key: 'toca', title: 'A casa que ninguém deixou vazia', lead: 'Alguém cavou uma toca. Doze anos depois ainda lá dormia gente que nunca o conheceu.', where: 'Ilha «eterna», anos 31 a 43',
     body: [
       'No nordeste da ilha alguém escavou um buraco para se abrigar. Aqui um bicho vive um ou dois anos. A toca esteve doze sem ficar vazia dois dias seguidos.',
