@@ -73,4 +73,5 @@ export const MEANS = [
   'Que parte do tempo de se formar a cria passa num ovo, cá fora. A mãe fica livre mais cedo, mas o ovo não foge e qualquer um o pode comer.',
   'Quanto calor tem de haver para um ovo pronto se abrir. Pode esperar que o inverno passe, mas vai gastando o que tem.',
   'Quanto se atira a quem se chegar à fruta que enterrou ou ao ovo que pôs. Só o pode fazer se estiver por perto. Cada golpe gasta energia, e um corpo maior magoa-o de volta.',
+  'Quanto sente onde estão os seus ovos e as suas crias. Encostado a um ovo, aquece-o, e ele abre-se mais cedo. Gasta energia, e enquanto lá está não come.',
 ];
