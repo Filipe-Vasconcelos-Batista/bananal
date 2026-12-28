@@ -73,6 +73,6 @@ for (const [name, flora, more] of [['sozinha', false, () => {}], ['com todas as 
 test('os enxames vão numa mensagem à parte, e os fotogramas não mudam', () => {
   const w = run(buzzing(new World(5)), 3000), v = encodeSwarms(w), n = w.insects!.swarms.filter((s) => s.size >= LEAST).length; assert.equal(v.length, n * SWARM); assert.ok(v.every(Number.isInteger));
   assert.equal(encodeFrame(w).length, 12 + w.creatures.length * BODY + w.nf * 6); const m = swarmStats(w); assert.equal(m.flores! + m.restos!, w.insects!.swarms.length); assert.ok(m.ferrao! >= 0 && m.ferrao! <= 100);
-  const s = w.insects!.swarms[0]!; s.genes[BUG.sting] = 0.5; s.size = 30; s.hit = { id: 77, tick: w.tick - 5 }; assert.equal(encodeSwarms(w)[SWARM - 1], 77); s.hit.tick = w.tick - 60; assert.equal(encodeSwarms(w)[SWARM - 1], 0); assert.doesNotMatch(print(w), /"hit"/);
+  const s = w.insects!.swarms[0]!; s.genes[BUG.sting] = 0.5; s.size = 30; s.hit = { id: 77, tick: w.tick - 5 }; assert.equal(encodeSwarms(w)[8], 77); s.hit.tick = w.tick - 60; assert.equal(encodeSwarms(w)[8], 0); assert.doesNotMatch(print(w), /"hit"/);
   assert.equal(w.inspect(w.creatures[0]!.id)!.insects!.hunch.length, FAMILIES); assert.equal(new World(5).insects, null);
 });

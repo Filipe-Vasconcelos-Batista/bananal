@@ -197,11 +197,11 @@ export function encodeFrame(w: World): Buffer {
 }
 
 /** Números por enxame em `encodeSwarms`. */
-export const SWARM = 9;
-/** Os enxames que se veem, tudo seguido: número, x, y, operárias, mel, cor (0 a 255), ferrão e dieta (0 a 100), e o bicho que acabou de picar, ou 0. Lido em web/src/swarms.ts. */
+export const SWARM = 10;
+/** Os enxames que se veem, tudo seguido: número, x, y, operárias, mel, cor (0 a 255), ferrão e dieta (0 a 100), o bicho que acabou de picar, ou 0, e o jeito para o estrume (0 a 100). Lido em web/src/swarms.ts. */
 export function encodeSwarms(w: World): number[] {
   const out: number[] = [], n = Math.round; if (!w.insects) return out;
-  for (const s of w.insects.swarms) if (s.size >= LEAST) out.push(s.id, n(s.x), n(s.y), n(s.size), n(s.honey), n(s.genes[BUG.colour] * 255), n(s.genes[BUG.sting] * 100), n(s.genes[BUG.diet] * 100), s.hit && w.tick - s.hit.tick < 40 && s.genes[BUG.sting] > 0.05 ? s.hit.id : 0);
+  for (const s of w.insects.swarms) if (s.size >= LEAST) out.push(s.id, n(s.x), n(s.y), n(s.size), n(s.honey), n(s.genes[BUG.colour] * 255), n(s.genes[BUG.sting] * 100), n(s.genes[BUG.diet] * 100), s.hit && w.tick - s.hit.tick < 40 && s.genes[BUG.sting] > 0.05 ? s.hit.id : 0, n((s.roll ?? 0) * 100));
   return out;
 }
 /** Números por cardume em `encodeShoals`. */

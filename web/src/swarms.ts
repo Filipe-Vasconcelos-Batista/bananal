@@ -2,11 +2,11 @@
 import { opinion } from './taste.ts';
 
 /** Números por enxame, na ordem em que o servidor os manda. */
-export const SWARM = 9;
-export interface Swarm { id: number; x: number; y: number; size: number; honey: number; hue: number; sting: number; diet: number; /** bicho que acabou de picar, ou 0 */ victim: number }
+export const SWARM = 10;
+export interface Swarm { id: number; x: number; y: number; size: number; honey: number; hue: number; sting: number; diet: number; /** bicho que acabou de picar, ou 0 */ victim: number; /** jeito para o estrume, de 0 a 1 */ roll: number }
 export function readSwarms(v: readonly number[]): Swarm[] {
   const out: Swarm[] = [];
-  for (let i = 0; i + SWARM <= v.length; i += SWARM) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, size: v[i + 3]!, honey: v[i + 4]!, hue: v[i + 5]! / 255, sting: v[i + 6]! / 100, diet: v[i + 7]! / 100, victim: v[i + 8]! });
+  for (let i = 0; i + SWARM <= v.length; i += SWARM) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, size: v[i + 3]!, honey: v[i + 4]!, hue: v[i + 5]! / 255, sting: v[i + 6]! / 100, diet: v[i + 7]! / 100, victim: v[i + 8]!, roll: v[i + 9]! / 100 });
   return out;
 }
 
@@ -38,6 +38,8 @@ export function drawSwarm(g: CanvasRenderingContext2D, s: Swarm, t: number, zoom
   g.fillStyle = `hsl(${Math.round(s.hue * 360)} 85% 56%)`; g.strokeStyle = INK; g.lineWidth = near ? 0.5 : dot * 0.3; g.beginPath();
   for (const [x, y, a] of at) if (near) { g.moveTo(x + Math.cos(a) * dot * 1.25, y + Math.sin(a) * dot * 1.25); g.ellipse(x, y, dot * 1.25, dot * 0.85, a, 0, 6.2832); } else { g.moveTo(x + dot, y); g.arc(x, y, dot, 0, 6.2832); }
   g.stroke(); g.fill();
+  // Quem vive do estrume leva a bola: vê-se só de perto, e só em metade deles.
+  if (near && s.roll >= 0.5) { g.fillStyle = '#6b4a2b'; g.strokeStyle = INK; g.lineWidth = 0.5; g.beginPath(); at.forEach(([x, y, a], i) => { if (i % 2) return; const px = x + Math.cos(a) * 3.4, py = y + Math.sin(a) * 3.4; g.moveTo(px + 1.9, py); g.arc(px, py, 1.9, 0, 6.2832); }); g.fill(); g.stroke(); }
 }
 /** Uma picada, ao pé do bicho que a levou: quatro riscos vermelhos à volta do corpo. */
 export function drawSting(g: CanvasRenderingContext2D, x: number, y: number, r: number, t: number): void {
