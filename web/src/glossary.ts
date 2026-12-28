@@ -68,4 +68,5 @@ export const MEANS = [
   'Quanto se agarra ao fundo do mar baixo, como um mexilhão. Preso gasta menos e a corrente traz-lhe água para coar, mas não foge, e o pé trava-o quando nada.',
   'Quanto se lembra de quem lhe deu comida. Dá sempre a um desconhecido, e vai dando menos a quem só leva. Lembrar-se gasta energia.',
   'Quanto abranda o corpo quando adormece com fome, como um ouriço no inverno. Gasta muito menos, mas dorme durante dias, não come nem foge, e acordar custa energia.',
+  'Quanto repara em quem dá e em quem leva à sua volta. A quem viu só levar dá menos, mesmo que nunca tenha tido nada com ele. Reparar gasta energia, e às vezes engana-se.',
 ];
