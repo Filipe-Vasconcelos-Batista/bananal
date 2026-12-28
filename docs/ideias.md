@@ -24,7 +24,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **As órfãs.** Já podem aprender com a avó, um irmão adulto ou uma tia (regra `familia`). Falta a pergunta: das crias que ficam sem quem as gerou, safam-se melhor as que têm outros da família por perto?
 - **Infância comprida ou nascer pronto.** Uma girafa põe-se de pé pouco depois de nascer; uma pessoa leva anos. Aqui a infância é meio dia numa vida que pode chegar a 13 a 21. Os genes já existem e são separados: quanto do corpo falta ao nascer, quanto do cérebro nasce aberto e quando se fecha, e ficar com as crias. Pergunta: onde se aprende com os pais, a infância vai ficando mais comprida? E aparecem no mesmo mundo famílias dos dois feitios, umas de instinto e corpo pronto, outras de aprender e corpo por fazer? Primeiro ver nos mundos vivos se estes genes andam juntos de espécie para espécie.
-- **Quem coma plâncton.** Hoje só os cardumes o comem. As baleias e os mexilhões a sério também o fazem: um corpo enorme e lento que filtra a água por onde passa, ou um que fica preso à rocha. Podia ser um gene a zero, como os outros, e mais uma razão para haver gigantes.
+- **Quem fique preso à rocha a coar.** Já há um gene para coar o plâncton, a zero em todos. Falta o outro caminho, o dos mexilhões: um corpo que se agarra ao fundo, não se cansa e vive do que a corrente traz.
 - **Caçar gigantes em grupo.** O teto do tamanho já saiu (regra `gigantes`). Falta ver se aparecem gigantes e se alguém os caça. Só com presas muito maiores do que quem as caça é que uma alcateia pode compensar.
 
 ## Largadas de propósito
