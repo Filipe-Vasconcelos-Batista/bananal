@@ -3,7 +3,7 @@ import type { Fire } from './volcano.ts';
 /** Um vulcão dos que nascem, dormem e morrem: o que tem qualquer vulcão, e mais o nome dele, o raio da cratera, há quantos anos se apagou (−1 se ainda não) e se já saiu da água. Escrito em server/src/frame.ts. */
 export interface Vent extends Fire { id: number; label: string; pit: number; dead: number; dry: boolean }
 /** Todos eles, e as cinzas que taparam o sol: quando, e quanto. */
-export interface Vents { all: Vent[]; skies: [at: number, much: number][] }
+export interface Vents { all: Vent[]; skies: [at: number, much: number][]; /** onde o gás segura o calor: quando mudou, e quanto aquece desde aí */ gas?: [tick: number, warm: number][] }
 
 /** O que a câmara filma: o vulcão de sempre, a não ser que outro esteja acordado e ele não. */
 export const onStage = (old: Fire | null, vents: Vents | null): Fire | null => { if (old?.on) return old; const v = vents?.all.find((x) => x.on); return v ? { ...v, name: v.label } : old; };

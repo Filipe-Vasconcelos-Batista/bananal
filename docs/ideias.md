@@ -6,7 +6,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **Uma era aberta por vulcões.** Já há vulcões que nascem, dormem e morrem, e erupções que tapam o sol por umas estações. Falta o que dura: muitos anos de calor ou de chuva que não voltam ao que eram, ao contrário do ciclo de clima que já há.
+- **O que uma era quente faz à vida.** O gás dos vulcões já aquece o mundo por gerações (regra `estufa`). Falta ver, nos mundos vivos, quem ganha e quem se perde quando isso acontecer.
 
 ## As próximas, por ordem
 

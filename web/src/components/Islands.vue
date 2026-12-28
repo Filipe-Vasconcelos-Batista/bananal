@@ -71,6 +71,7 @@ const RULES: [string, [string, string][]][] = [
     ['criar', 'Criar: uns podem nascer por acabar, e quem os gera pode ficar com eles (não se junta com crescer)'],
     ['pequenos', 'Crias pequenas: ninguém nasce já do tamanho de um adulto (traz a regra de criar, e não se junta com a vida a começar no mar)'],
     ['pais', 'Aprender com quem nos gerou: as crias que crescem perto dele ficam com um pouco do que ele sabe hoje (traz as regras de afinar e de criar)'],
+    ['estufa', 'O ar guarda calor: o gás dos vulcões aquece o mundo por gerações, e a chuva tira-o devagar (traz os vulcões e o clima)'],
     ['ferida', 'O sangue cheira: uma dentada abre uma ferida, e enquanto não fecha ela cheira a carne (traz o vento)'],
     ['familia', 'Aprender com a família: a avó, um irmão ou uma tia podem ensinar uma cria que não tem perto quem a gerou (traz a regra de aprender com ele)'],
     ['gostar', 'Gostar das crias: a alguns pode saber bem tê-las por perto, e o cérebro voltar a abrir-se quando nascem (traz as regras de afinar e de criar)'],

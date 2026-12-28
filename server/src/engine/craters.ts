@@ -182,7 +182,7 @@ export class Craters {
   }
   /** Acorda. A força vem do tempo que esteve calado e da sorte. `force` só a dizem os testes e as experiências. */
   wake(w: World, v: Crater, force?: number): void {
-    const { rng } = this, slept = v.quiet < 0 ? LOADED : (w.tick - v.quiet) / YEAR, load = Math.max(0.3, Math.min(5, slept / LOADED)), luck = (1 - rng.next()) ** -RARE; v.force = force ?? Math.min(MAXED, PLAIN * load * luck); v.count++; v.burnt = 0;
+    const { rng } = this, slept = v.quiet < 0 ? LOADED : (w.tick - v.quiet) / YEAR, load = Math.max(0.3, Math.min(5, slept / LOADED)), luck = (1 - rng.next()) ** -RARE; v.force = force ?? Math.min(MAXED, PLAIN * load * luck); v.count++; v.burnt = 0; w.gas?.puff(v.force);
     v.reach = Math.min(v.most, v.reach + 1.5 * (v.dry ? 1 : HEAPS) * across(v.force)); v.left = pulses(v.force);
     v.streams = Array.from({ length: 1 + rng.int(3) }, () => []);
     w.report(v.count === 1 ? 'vulcão nasce' : 'vulcão acorda', { vulcao: v.name, vez: v.count, ha: v.quiet < 0 ? 0 : w.tick - v.quiet, forca: Math.round(v.force * 10) / 10, mar: v.dry ? 0 : 1, ilha: v.sea && v.dry ? 1 : 0 }, v.x, v.y);

@@ -49,7 +49,7 @@ import { drawAshSky, drawVent, worn } from './craters';
 import { drawRings, Edges, Shock } from './quakes';
 import { drawWake, Spouts, whale } from './whales';
 import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
-import { chillAt, Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, veilAt, type Painting } from './tide';
+import { chillAt, warmAt, Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, veilAt, type Painting } from './tide';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -175,7 +175,7 @@ export class IslandMap {
   private ground(): HTMLCanvasElement {
     const { sea: first, tide, eras, geography, born } = this.hello, season = this.season;
     if (this.old && born) return this.births[season] ??= finish(this.paintLand(season, SEA, 0, born));
-    const now = this.film?.tick ?? live.cur?.tick ?? 0, chill = this.hello.climate ? chillAt(live.craters?.skies, now) : 0;
+    const now = this.film?.tick ?? live.cur?.tick ?? 0, chill = this.hello.climate ? chillAt(live.craters?.skies, now) - warmAt(live.craters?.gas, now) : 0;
     if (!chill) this.chilled = false;
     // Um frio de cinza só dura umas estações: a pintura com ele parte da que lá estava.
     else if (!tide && !eras && !this.chilled) { this.chilled = true; this.coast = new Coast<HTMLCanvasElement>().seed(this.mended(season)); }

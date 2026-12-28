@@ -18,6 +18,8 @@ export function veilAt(skies: Skies | undefined, tick: number): number {
 export function chillAt(skies: Skies | undefined, tick: number): number {
   let v = 0; for (const [at, much] of skies ?? []) { const n = Math.floor(tick / SEASON) - Math.floor(at / SEASON); if (n <= 0) continue; const k = 0.9 * much * (Math.exp(-n / 5) - Math.exp(-n / 0.8)); if (k >= 0.02) v += k; } return Math.min(1, v);
 }
+/** O que o gás dos vulcões aquece neste instante: o último degrau até aí. As mesmas contas de server/src/engine/gas.ts. */
+export const warmAt = (gas: readonly (readonly [number, number])[] | undefined, tick: number): number => gas?.findLast(([at]) => at <= tick)?.[1] ?? 0;
 /** Uma pintura que se pode fazer aos bocados. */
 export type Painting<T> = Generator<void, T>;
 export function finish<T>(p: Painting<T>): T { for (;;) { const r = p.next(); if (r.done) return r.value; } }
