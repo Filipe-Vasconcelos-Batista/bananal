@@ -104,7 +104,7 @@ import { COIL, copyFoes, CRUSH, DOSE, HOLD, KIT, kitGenes, kitKeep, kitOf, lets,
 import { BITING, copyCompany, FIRST, GIANT, lately, noCompany, noteBite, PERIL, SHOWN, type Bites, type Company, type Hunt } from './company.ts';
 import { CHOICE, doubt, impression, LIMIT, parted, PATIENCE, type Couple, type Court } from './courtship.ts';
 import { copyNights, darkShare, eye, isNight, lamp, nocturnal, noNights, OWL_DAYS, OWLS, rest, SHINE, shine, type Hours, type Nights } from './night.ts';
-import { FISH, leftOver, hits, isLiving, meanFish, newcomer, SCHOOLS, SEEDED, SHOWS, shoaling, WEAN, type Living } from './fish.ts';
+import { FISH, leftOver, hits, isLiving, meanFish, newcomer, SCHOOLS, SEEDED, STRAYS, SHOWS, shoaling, WEAN, type Living } from './fish.ts';
 import { basks, COLD_COST, glimmer, MILD, neighbour, PATCH as COLD_PATCH, sips, Strains, survives, TOUGHENED, WISP, type SavedStrains } from './strains.ts';
 import { salted, LOOSE, Salts, STIRS, type SavedSalts } from './salts.ts';
 import { outside, rocksOf, SHADE as REEF_SHADE } from './rocks.ts';
@@ -1243,7 +1243,7 @@ export class World {
   private adriftShoal(s: Shoal, d: Depths, rng: Rng): void { const at = this.isles[isleAt(this.isles, s.x, s.y)] ?? { x: W / 2, y: H / 2 }; drift(s, d.shoals, rng, at.x, at.y, (x, y) => this.isDeep(x, y)); }
   private flow(d: Depths): void {
     if (d.fish) {
-      const rng = new Rng(d.rng), e = this.terrain.elevation, on = this.tick % DAY || d.shoals.some(isLiving) ? null : this.shoalNow(), free = leftOver(d.fish, this.tick); if (!free && d.fish.until) { d.shoals = d.shoals.filter(isLiving); delete d.fish.until; }
+      const rng = new Rng(d.rng), e = this.terrain.elevation, on = this.tick % DAY || d.shoals.filter(isLiving).length >= STRAYS ? null : this.shoalNow(), free = leftOver(d.fish, this.tick); if (!free && d.fish.until) { d.shoals = d.shoals.filter(isLiving); delete d.fish.until; }
       for (const s of d.shoals) if (!isLiving(s)) { this.adriftShoal(s, d, rng); s.top = Math.min(TOP * free, breed(s.top, TOP, BREED * free)); s.low = Math.min(LOW * free, breed(s.low, LOW, BREED * free)); }
       shoaling(d, d.fish, { tick: this.tick, beat: BEAT, algae: this.brine!.algae, rock: this.rocksNow(), back: this.salts ? (i, n) => this.salts!.back(i, n) : null, wet: (i) => e[i]! <= this.sea, shore: on ? this.terrain.shallow.filter((i) => on[i]) : [], due: this.tick % DAY === 0 }, rng); d.rng = rng.s;
       if (this.tick % DAY === 0) this.lookForSchooling(d); return;

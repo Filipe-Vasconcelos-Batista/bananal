@@ -33,6 +33,10 @@ export const MOUTHS = 6;
 export const DAZZLE = 0.7, CROWDED = 0.35;
 /** Quanto falha quem o procura no meio de algas cerradas. */
 export const SHELTER = 0.7;
+/** Poucos peixes espalhados dão muito trabalho: com este valor de peixe falha-se metade das vezes, e quanto menos restam mais se falha. É por isso que quase nunca se come o último. */
+export const SCATTERED = 80;
+/** A corrente traz ovos do mar largo, um cardume por dia, enquanto houver menos do que estes. */
+export const STRAYS = 4;
 /** A parte que nunca desce, com o gene no máximo. */
 export const LEFT_UP = 0.1;
 /** Quanto anda por ronda à procura de comida, quanto anda a fugir com o gene no máximo, durante quantos instantes foge, e o que gasta então por ronda. */
@@ -50,15 +54,15 @@ export const leftOver = (f: Fishery, tick: number): number => f.until === undefi
 const STEP = 0.08, unit = (v: number): number => Math.max(0, Math.min(1, v));
 export const mutateFish = (g: FishGenes, rng: Rng): FishGenes => g.map((v) => rng.chance(0.5) ? unit(v + rng.gauss() * STEP) : v) as FishGenes;
 export const isLiving = (s: Shoal): s is Living => (s as Living).genes !== undefined;
-/** A parte da dentada que apanha alguma coisa: menos num cardume apertado, e menos no meio das algas (`cover`, de 0 a 1), que ele próprio vai comendo. */
-export const hits = (s: Shoal, cover = 0): number => isLiving(s) ? (1 - DAZZLE * s.genes[FISH.tight]) * (1 - SHELTER * cover) : 1;
+/** A parte da dentada que apanha alguma coisa: menos quando restam poucos, menos num cardume apertado, e menos no meio das algas (`cover`, de 0 a 1), que ele próprio vai comendo. */
+export const hits = (s: Shoal, cover = 0): number => isLiving(s) ? (s.top + s.low) / (s.top + s.low + SCATTERED) * (1 - DAZZLE * s.genes[FISH.tight]) * (1 - SHELTER * cover) : 1;
 /** Reparte a energia entre a superfície e o fundo, como manda o gene. */
 export function settle(s: Living): void { const all = s.top + s.low; s.low = all * s.genes[FISH.deep] * (1 - LEFT_UP); s.top = all - s.low; }
 export const newcomer = (id: number, x: number, y: number, a: number): Living => ({ id, x, y, a, top: ARRIVES, low: 0, genes: [0, 0, 0], bx: 0, by: 0, bt: -1e9 });
 
 const at = (x: number, y: number): number => Math.min(TH - 1, Math.max(0, Math.floor(y / TILE))) * TW + Math.min(TW - 1, Math.max(0, Math.floor(x / TILE)));
 const EDGE = 12;
-export interface Sea { tick: number; beat: number; algae: Float32Array; /** onde as algas precisam de sais, devolve à água os do que comeu */ back?: ((i: number, energy: number) => void) | null; /** as rochas do fundo, uma marca por casa */ rock: Uint8Array; /** se nesta casa há água do mar */ wet: (i: number) => boolean; /** onde pode começar um cardume novo */ shore: readonly number[]; /** se já é altura de a corrente trazer um, quando não há nenhum */ due: boolean }
+export interface Sea { tick: number; beat: number; algae: Float32Array; /** onde as algas precisam de sais, devolve à água os do que comeu */ back?: ((i: number, energy: number) => void) | null; /** as rochas do fundo, uma marca por casa */ rock: Uint8Array; /** se nesta casa há água do mar */ wet: (i: number) => boolean; /** onde pode começar um cardume novo */ shore: readonly number[]; /** se já é altura de a corrente trazer um, quando há poucos */ due: boolean }
 
 /** Uma ronda de um cardume. Diz se continua vivo. */
 export function live(s: Living, sea: Sea, rng: Rng): boolean {
@@ -89,6 +93,6 @@ export function shoaling(d: Depths, f: Fishery, sea: Sea, rng: Rng): void {
     return true;
   });
   d.shoals = [...old, ...alive, ...young];
-  if (n === 0 && sea.due && sea.shore.length) { const i = rng.pick(sea.shore); d.shoals.push(newcomer(f.next++, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, rng.next() * 6.2832)); }
+  if (n < STRAYS && sea.due && sea.shore.length) { const i = rng.pick(sea.shore); d.shoals.push(newcomer(f.next++, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, rng.next() * 6.2832)); }
 }
 export const meanFish = (shoals: readonly Shoal[], k: number): number => { const l = shoals.filter(isLiving); return l.length ? l.reduce((a, s) => a + s.genes[k]!, 0) / l.length : 0; };
