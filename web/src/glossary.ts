@@ -69,4 +69,5 @@ export const MEANS = [
   'Quanto se lembra de quem lhe deu comida. Dá sempre a um desconhecido, e vai dando menos a quem só leva. Lembrar-se gasta energia.',
   'Quanto abranda o corpo quando adormece com fome, como um ouriço no inverno. Gasta muito menos, mas dorme durante dias, não come nem foge, e acordar custa energia.',
   'Quanto repara em quem dá e em quem leva à sua volta. A quem viu só levar dá menos, mesmo que nunca tenha tido nada com ele. Reparar gasta energia, e às vezes engana-se.',
+  'Quanto se atira a quem estiver a morder alguém ao seu lado. Cada golpe gasta energia, e um corpo maior magoa quem se chega a ele. Vários ao mesmo tempo já metem respeito.',
 ];

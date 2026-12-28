@@ -42,7 +42,7 @@ const WEATHER: Record<string, string> = { seca: 'Seca', abundância: 'Fartura', 
 /** O que deixa de se ver depressa: ou se mostra logo, ou já não vale a pena. */
 const BRIEF = new Set(['natal', 'clima']);
 /** Entradas da crónica cujo `ref` é um bicho, ou uma espécie que se pode mostrar. As outras veem-se de longe. */
-const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior', 'emboscada', 'socorro', 'veneno guardado', 'repartir', 'retribuir', 'fama', 'engolir', 'raspar']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá', 'coar', 'presos', 'gigantes', 'recife']);
+const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior', 'emboscada', 'socorro', 'veneno guardado', 'repartir', 'retribuir', 'fama', 'defender', 'engolir', 'raspar']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá', 'coar', 'presos', 'gigantes', 'recife']);
 /** As que se passam na ilha do vulcão, ou no mar onde ela há de estar. */
 const OF_VOLCANO = new Set(['erupção', 'vulcão nasce', 'vulcão acorda', 'vulcão sossega', 'vulcão morre', 'terra de fogo', 'grande cinza', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
 
