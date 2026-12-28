@@ -125,7 +125,7 @@ import { basks, COLD_COST, glimmer, MILD, neighbour, PATCH as COLD_PATCH, sips, 
 import { salted, LOOSE, Salts, STIRS, type SavedSalts } from './salts.ts';
 import { outside, rocksOf, SHADE as REEF_SHADE } from './rocks.ts';
 import { airAfter, BEAT, breed, BREED, CLUMSY, copyDepths, deepAt, deepTiles, drift, KEEP as DIVE_KEEP, LOW, partOf, POD, POD_DAYS, SCHOOL, seafarer, sip, TOP, wildShoals, WORTH, type Depths, type Haul, type Shoal } from './depths.ts';
-import { APART, CAVES_IN, copyBurrows, CLIMB, digs, FITS, FRUIT as ROOTED, gallery, middle, MOST, MOUTH, NAP, OLD, partOf as shareIn, PEEK, ROOM, rootCaps, SETTLES, SLOWER, SPROUTS, STARCH, STILL, unearth, WORK, type Burrows, type Hole, type Part } from './burrows.ts';
+import { APART, CAVES_IN, copyBurrows, CLIMB, digs, fitOf, FITS, FRUIT as ROOTED, GRAND, widening, gallery, middle, MOST, MOUTH, NAP, OLD, partOf as shareIn, PEEK, ROOM, rootCaps, SETTLES, SLOWER, SPROUTS, STARCH, STILL, unearth, WORK, type Burrows, type Hole, type Part } from './burrows.ts';
 import { allAt, BEAT as WAFT, dryPatches, elsewhere, felt, leave as scentOf, noMarks, owner, packScent, patchAt, realms, REALM, unpackScent, wane, type Marks } from './marks.ts';
 import { AJAR, BARE, BLOOD, CLEANER_DAYS, CLEANERS, copyCleaning, DROP, gathers, ITCH, LIVING, noCleaning, picks, SEA_LICE, skin, SMALLER, toll, type Cleaning } from './cleaning.ts';
 import { AIR, AIR_BITE, CROWN, FLOCK, FLOCK_DAYS, FUEL, GROUNDED, HANG, heightAt, HOP, KEEP, liftOf, PUSH, reachOf, SEEN, SOAKED, type Flock } from './wings.ts';
@@ -1216,7 +1216,7 @@ export class World {
   }
   /** Quem está parado em cima de uma toca, cabe e tem lugar, entra. Sai quem trepar até deixar de estar em cima dela. */
   private nestle(c: Creature, force: number, s?: Stride): void {
-    if (!c.den && (c.r > FITS || force > STILL)) return; const h = this.holeBy(c);
+    if (!c.den && (c.r > FITS && !this.burrows!.wide || force > STILL)) return; const h = this.holeBy(c); if (!c.den && h && c.r > fitOf(h)) return;
     if (c.den && h?.id !== c.den) this.leaveHole(c); if (!h) return;
     if (!c.den && this.atOnce && s) { this.atOnce.enter(c, s, h, MOUTH); return; } this.moveIn(c, h);
   }
@@ -1230,9 +1230,17 @@ export class World {
       let took = unearth(c.r, v, effort); took *= this.fits(c, took * STARCH, GREENS); const gain = Math.min(this.spare(c), took * STARCH * (1 - 0.95 * diet * diet) * (1 - CHEW * c.teeth));
       if (this.atOnce) this.atOnce.owe(b.roots, from, took); else b.roots[from] = v - took; this.bank(c, gain, saved); c.tubers[0] += gain; b.dug[0] += gain; this.fed(c, gain, GREENS, took * STARCH);
     }
-    if (b.holes.length >= MOST || this.holeAt.has(at)) return; const { x, y } = middle(at), done = (b.work.get(at) ?? 0) + effort;
-    if (done < WORK || b.holes.some((h) => (h.x - x) ** 2 + (h.y - y) ** 2 < APART ** 2)) { b.work.set(at, Math.min(WORK, done)); return; }
-    const h: Hole = { id: b.next++, at, x, y, born: this.tick, used: this.tick, n: 0 }; b.holes.push(h); this.holeAt.set(at, h); b.work.delete(at);
+    const old = this.holeAt.get(at); if (old) { if (b.wide && c.r > fitOf(old)) { const more = (b.work.get(at) ?? 0) + effort; if (more < widening(fitOf(old), c.r)) b.work.set(at, more); else { b.work.delete(at); this.enlarge(b, old, c); } } return; }
+    if (b.holes.length >= MOST) return; const { x, y } = middle(at), done = (b.work.get(at) ?? 0) + effort;
+    const need = b.wide && c.r > FITS ? widening(0, c.r) : WORK; if (done < need || b.holes.some((h) => (h.x - x) ** 2 + (h.y - y) ** 2 < APART ** 2)) { b.work.set(at, Math.min(need, done)); return; }
+    const h: Hole = { id: b.next++, at, x, y, born: this.tick, used: this.tick, n: 0 }; b.holes.push(h); this.holeAt.set(at, h); b.work.delete(at); if (b.wide && c.r > FITS) this.enlarge(b, h, c);
+  }
+  /** A partir daqui cada um cava à sua medida. As tocas que já há ficam como estão, até alguém as alargar. */
+  widenHoles(): void { if (!this.burrows) throw new Error('para haver tocas largas é preciso que haja tocas'); this.burrows.wide = { told: false }; }
+  /** O raio de quem chega ao que está dentro desta toca. */
+  private roomOf(den: number): number { const h = this.burrows?.wide && this.burrows.holes.find((x) => x.id === den); return h ? fitOf(h) : FITS; }
+  private enlarge(b: Burrows, h: Hole, c: Creature): void {
+    h.fit = c.r; if (b.wide!.told || c.r < GRAND) return; b.wide!.told = true; this.emit('toca larga', { x: Math.round(h.x), y: Math.round(h.y), id: c.id, nome: c.name ?? personName(c.id), especie: this.species.get(c.species)?.name ?? '', onde: this.whereabouts(h.x, h.y), dentro: h.n, carne: c.genome[G.diet]! > 0.45 ? 1 : 0 });
   }
   /** Sente a toca mais próxima à distância da vista. Dentro de uma, é essa. */
   private nose(c: Creature, range: number, cos: number, sin: number, b: Burrows): void {
@@ -1548,7 +1556,7 @@ export class World {
   private deliver(x: Unborn, mother: Creature | null, px: number, py: number): void {
     const kin = mother ?? { id: x.mother, species: x.species, house: x.house, gen: x.gen, parent: x.granny, water: x.water } as Creature, kid = this.spawn(x.genome, px, py, kin, x.energy, undefined, x.part); this.year.births++;
     if (mother) { mother.kids++; if (this.fondness && mother.genome[G.reopen]! > 0) mother.bore = this.tick; }
-    const den = x.laid ? x.den : mother?.den, h = den ? this.burrows!.holes.find((o) => o.id === den) : null; if (h && h.n < ROOM && kid.r <= FITS) { kid.x = h.x; kid.y = h.y; this.enterHole(kid, h); }
+    const den = x.laid ? x.den : mother?.den, h = den ? this.burrows!.holes.find((o) => o.id === den) : null; if (h && h.n < ROOM && kid.r <= fitOf(h)) { kid.x = h.x; kid.y = h.y; this.enterHole(kid, h); }
   }
   /** Um ovo numa toca só o vê e só o come quem lá estiver dentro, e quem está dentro não chega ao que está cá fora. */
   private outOfReach(c: Creature, i: number): boolean { return this.nests.size > 0 && c.hid !== (this.nests.get(this.fe[i]!) ?? 0); }
@@ -3698,7 +3706,7 @@ export class World {
         const o = this.creatures[i]!;
         // De dentro de uma toca não se chega cá fora, e lá dentro só chega quem também coubesse.
         // Onde há emboscadas, quem está escondido de boca aberta morde quem passa, e quem se denunciou assim leva o troco. Mais nada passa a boca da toca.
-        const apart = o.hid !== c.hid && (c.hid > 0 || c.r > FITS);
+        const apart = o.hid !== c.hid && (c.hid > 0 || c.r > this.roomOf(o.hid));
         if (o === c || o.health <= 0 || apart && !(this.ambush && biting && (!o.hid || bared(o, this.tick)))) continue;
         const dx = o.x - c.x, dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy);
         if (cold && d <= CLOSE && o.hid === c.hid) warmers++;
@@ -3746,7 +3754,7 @@ export class World {
       this.year.births++;
       const kid = this.spawn(genome, c.x + this.rng.range(-8, 8), c.y + this.rng.range(-8, 8), c, cost * 0.9, undefined, part), h = c.den ? this.burrows!.holes.find((x) => x.id === c.den) : null;
       // Quem nasce numa toca começa lá dentro, se ainda houver lugar.
-      if (h && h.n < ROOM && kid.r <= FITS) { kid.x = h.x; kid.y = h.y; this.enterHole(kid, h); }
+      if (h && h.n < ROOM && kid.r <= fitOf(h)) { kid.x = h.x; kid.y = h.y; this.enterHole(kid, h); }
     }
   }
   /** Uma dentada de `c` em `o`, e o que vem com ela. Onde todos mordem ao mesmo tempo, a morte é de quem a acabou, e os outros também lá estavam. */
@@ -4125,7 +4133,7 @@ export class World {
       depths: this.depths ? { /** parte do que comeu na vida que veio dos cardumes */ share: partOf(c.haul), dive: c.dive, under: c.under, air: c.lung } : null,
       /** Se pode voar, a parte do que comeu na vida que apanhou no mar a voar, e se anda a pescar agora. */
       seabird: this.seabirds ? { flies: c.lift >= 1, share: partOf([c.caught, c.haul[1]]), fishing: c.swooped >= 0 && this.tick - c.swooped < 3 } : null,
-      burrow: this.burrows ? { claws: c.claws, /** se está numa toca, e com quantos outros */ inside: !!c.den, others: c.den ? this.burrows.holes.find((h) => h.id === c.den)!.n - 1 : 0, digging: c.spade >= 0 && this.tick - c.spade < 3 && c.claws > 0.02, fits: c.r <= FITS, /** parte do que comeu na vida que veio das raízes */ share: shareIn(c.tubers), /** onde se morde lá de dentro: se tem a boca aberta à espera, ou se atacou há pouco e está à vista */ ...(this.ambush && { lurks: c.hid > 0 && c.out[2]! > 0.3, bared: bared(c, this.tick) }) } : null,
+      burrow: this.burrows ? { claws: c.claws, /** se está numa toca, e com quantos outros */ inside: !!c.den, others: c.den ? this.burrows.holes.find((h) => h.id === c.den)!.n - 1 : 0, digging: c.spade >= 0 && this.tick - c.spade < 3 && c.claws > 0.02, fits: c.r <= FITS || !!this.burrows.wide && this.burrows.holes.some((h) => c.r <= fitOf(h)), /** parte do que comeu na vida que veio das raízes */ share: shareIn(c.tubers), /** onde se morde lá de dentro: se tem a boca aberta à espera, ou se atacou há pouco e está à vista */ ...(this.ambush && { lurks: c.hid > 0 && c.out[2]! > 0.3, bared: bared(c, this.tick) }) } : null,
       /** Carraças que leva, o que elas lhe tiram num dia em parte das reservas cheias, a parte do que comeu na vida que veio das que tirou aos outros, se está a limpar alguém, e quem o limpou hoje, se ainda viver. */
       cleaning: this.cleaning ? { load: c.mites, cost: ITCH * c.upkeep / c.tempo * this.itch(c) * DAY / c.emax, share: shareIn(c.gleaned), picking: c.picking >= 0 && this.tick - c.picking < 3, by: this.groomer(c) } : null,
       /** Se nasceu na ilha do vulcão, e o nome dela. */ native: this.volcano?.natives.has(c.id) ? this.volcano.name : null,

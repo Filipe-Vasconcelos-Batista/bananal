@@ -545,6 +545,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **Ninhos.** Quem põe um ovo dentro de uma toca põe-no mesmo lá dentro. De fora não se vê, e só o come quem entrar. A cria nasce na toca, se couber. Se a toca abater, o ovo fica à vista. Antes disto, um ovo posto debaixo da terra ficava ao alcance de toda a gente, e uma toca não servia a quem tinha crias.
 
+**Tocas à medida.** Todas as tocas tinham a mesma largura, e no Pélago dois em cada três bichos não cabiam em nenhuma. Com a regra `largas`, uma toca tem a largura de quem a cavou, e a terra a tirar cresce com ela. Um maior pode alargar uma que já exista. Isso serve a quem quer lá dormir e também a quem quer comer quem lá está: uma toca larga abriga mais gente e protege menos. Está em [server/src/engine/burrows.ts](server/src/engine/burrows.ts).
+
 **Quanto vivem.** O painel Números mostra a idade antes da qual morre metade dos que nascem, quantos chegam a viver uma estação e quantos morrem de fome. Nasceu de uma pergunta: para que serve um cérebro que evolui, se quase ninguém acaba a estação? A conta é do último ano completo e fica guardada por estação. Não mexe em nada do mundo. Está em [server/src/lifespan.ts](server/src/lifespan.ts).
 
 **Coar a água** (só onde os cardumes são vivos). O plâncton é pequeno de mais para uma boca o apanhar, e por isso quase toda a luz do mar largo acabava nos cardumes. O gene `coar` é uma boca que deixa sair a água e fica com o que lá vinha, como a das baleias. O que apanha é o que havia na água por onde passou: a largura da boca vezes o caminho andado. Não há prémio por o ter. Trava quem nada, rapa pior o fundo, e o plâncton que um come falta aos cardumes. Começa a zero em todos.

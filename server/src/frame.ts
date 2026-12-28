@@ -1,3 +1,4 @@
+import { FITS } from './engine/burrows.ts';
 import { radiusByte } from './engine/giants.ts';
 import { voice } from './engine/shout.ts';
 import { bared } from './engine/ambush.ts';
@@ -213,9 +214,9 @@ export const encodeFishing = (w: World): number[] => w.seabirds ? w.creatures.fi
 /** As represas, cinco números por cada uma: a casa, para onde segue a água, as casas de terra que para ali escorrem, os paus que tem, em centésimos, e as casas do charco. Lido em web/src/dams.ts. */
 export const encodeDams = (w: World): number[] => { const d = w.dams, b = w.waters, out: number[] = []; if (d && b) d.heap.forEach((v, i) => { if (v >= HOLDS) out.push(i, b.down[i]!, Math.round(b.flow[i]!), Math.round(Math.min(1, v) * 100), d.pools.get(i)?.length ?? 0); }); return out; };
 /** Números por toca em `encodeHoles`. */
-export const HOLE = 4;
-/** As tocas: número, x, y, e quantos lá estão. Lido em web/src/burrows.ts. */
-export const encodeHoles = (w: World): number[] => (w.burrows?.holes ?? []).flatMap((h) => [h.id, h.x, h.y, h.n]);
+export const HOLE = 5;
+/** As tocas: número, x, y, quantos lá estão, e a largura, em centésimos da do costume. Lido em web/src/burrows.ts. */
+export const encodeHoles = (w: World): number[] => (w.burrows?.holes ?? []).flatMap((h) => [h.id, h.x, h.y, h.n, Math.round((h.fit ?? FITS) / FITS * 100)]);
 /** Quem atacou há pouco de dentro de uma toca, e por isso está à vista. Vai com as tocas. */
 export const encodeLunges = (w: World): number[] => w.ambush ? w.creatures.filter((c) => bared(c, w.tick)).map((c) => c.id) : [];
 /** Números por fruto enterrado em `encodeMounds`. */

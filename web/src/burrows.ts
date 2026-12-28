@@ -3,14 +3,14 @@ import { drawEyes } from './eyes.ts';
 import type { Critter } from './net';
 
 /** Números por toca, na ordem em que o servidor os manda. */
-export const HOLE = 4;
-export interface Hole { id: number; x: number; y: number; /** quantos lá estão */ n: number }
+export const HOLE = 5;
+export interface Hole { id: number; x: number; y: number; /** quantos lá estão */ n: number; /** a largura, em vezes a do costume */ wide?: number }
 export function readHoles(v: readonly number[]): Hole[] {
-  const out: Hole[] = []; for (let i = 0; i + HOLE <= v.length; i += HOLE) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, n: v[i + 3]! }); return out;
+  const out: Hole[] = []; for (let i = 0; i + HOLE <= v.length; i += HOLE) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, n: v[i + 3]!, wide: v[i + 4]! / 100 }); return out;
 }
 /** Uma toca na origem: um montinho de terra remexida e a boca escura. Ao longe cresce um pouco, para não se perder. */
 export function drawHole(g: CanvasRenderingContext2D, h: Hole, zoom: number): void {
-  const k = Math.max(1, 0.6 / zoom); g.save(); g.scale(k, k); g.rotate(h.id * 2.4 % 1 - 0.5);
+  const k = Math.max(h.wide ?? 1, 0.6 / zoom); g.save(); g.scale(k, k); g.rotate(h.id * 2.4 % 1 - 0.5);
   g.fillStyle = '#9a6b3f'; g.beginPath(); g.ellipse(0, 0, 15, 12, 0, 0, 7); for (let i = 0; i < 5; i++) { const a = h.id + i * 1.3, x = Math.cos(a) * 14, y = Math.sin(a) * 11.5; g.moveTo(x + 3, y); g.arc(x, y, 3, 0, 7); } g.fill();
   g.fillStyle = '#c39560'; g.beginPath(); g.ellipse(-1, -1.5, 12.5, 9.5, 0, 0, 7); g.fill();
   g.fillStyle = '#2a1a14'; g.beginPath(); g.ellipse(0, 0, 9.5, 7, 0, 0, 7); g.fill(); g.restore();

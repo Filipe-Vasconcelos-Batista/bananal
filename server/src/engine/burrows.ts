@@ -9,6 +9,9 @@ import { SAND } from './grass.ts';
  * O gene `escavar` começa a 0 em todos: são garras em forma de pá, que se pagam a correr. Ninguém decide escavar: escava quem as tem e está
  * parado de boca fechada. O que se desenterra e o que se cava crescem com o gene em linha reta, sem degraus nem vales. Onde se cavou muito fica
  * uma toca. Não é de ninguém: entra quem cabe, se houver lugar, e ficar parado em cima dela é entrar.
+ *
+ * Onde há a regra `largas`, uma toca tem a largura de quem a cavou. Um corpo maior leva mais tempo, porque tira mais terra, e pode alargar uma que já lá esteja. Uma toca larga abriga mais
+ * gente e protege menos: por onde entra um texugo entra quem come texugos. E quem caça e escava pode ir buscar quem está lá dentro.
  */
 /** Parte de uma casa cheia que se desenterra por instante, parado, com o gene no máximo, e a energia que tem uma casa inteira. */
 export const UNEARTH = 0.04, STARCH = 15;
@@ -38,13 +41,20 @@ export const NAP = DAY / 10;
 /** Notícia: uma toca com tantos anos, sempre usada. A seguinte só é notícia com o dobro. */
 export const OLD = 3;
 
-export interface Hole { id: number; /** casa do mapa */ at: number; x: number; y: number; born: number; /** o último instante em que lá esteve alguém */ used: number; /** quantos lá estão */ n: number }
+export interface Hole { id: number; /** casa do mapa */ at: number; x: number; y: number; born: number; /** o último instante em que lá esteve alguém */ used: number; /** quantos lá estão */ n: number; /** onde cada um cava à sua medida: o raio de quem ainda cabe, se for mais do que o costume */ fit?: number }
+/** O raio de quem ainda cabe nesta toca. */
+export const fitOf = (h: Hole): number => h.fit ?? FITS;
+/** O que é preciso cavar para uma toca de raio `from` ficar com o raio `to`: é a terra que falta tirar. */
+export const widening = (from: number, to: number): number => WORK * Math.max(0, to * to - from * from) / (FITS * FITS);
+/** Notícia: a primeira toca em que cabe alguém deste raio. */
+export const GRAND = 11;
 /** Uma parte e o todo. */
 export type Part = [part: number, all: number];
 export const partOf = (p: Part | null): number | null => p && p[1] > 0 ? p[0] / p[1] : null;
 export interface Burrows {
   roots: Float32Array; /** o que já se cavou em cada casa que ainda não tem toca */ work: Map<number, number>; holes: Hole[]; next: number; /** anos que uma toca precisa de ter para ser notícia */ news: number;
   /** quem dormiu numa toca, bicho a bicho e dia a dia, e a energia que veio das raízes, neste ano e no último completo */ slept: Part; dug: Part; last: { slept: Part; dug: Part } | null;
+  /** se cada um cava à sua medida, e se a primeira toca grande já foi notícia */ wide?: { told: boolean };
 }
 /** O mais que cada casa pode ter: nada na água, nos rios nem na rocha nova, pouco na areia. */
 export const rootCaps = (elevation: Float32Array, fertility: Float32Array, sea: number, fresh: Uint8Array | undefined): Float32Array =>
@@ -58,4 +68,4 @@ export function gallery(roots: Float32Array, at: number): number {
   let best = at; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const i = at + dy * TW + dx; if (roots[i]! > roots[best]!) best = i; } return best;
 }
 export const middle = (at: number): { x: number; y: number } => ({ x: (at % TW + 0.5) * TILE, y: (Math.floor(at / TW) + 0.5) * TILE });
-export const copyBurrows = (b: Burrows): Omit<Burrows, 'roots' | 'work'> => ({ holes: b.holes.map((h) => ({ ...h })), next: b.next, news: b.news, slept: [...b.slept], dug: [...b.dug], last: b.last && { slept: [...b.last.slept], dug: [...b.last.dug] } });
+export const copyBurrows = (b: Burrows): Omit<Burrows, 'roots' | 'work'> => ({ holes: b.holes.map((h) => ({ ...h })), next: b.next, news: b.news, slept: [...b.slept], dug: [...b.dug], last: b.last && { slept: [...b.last.slept], dug: [...b.last.dug] }, ...(b.wide && { wide: { ...b.wide } }) });

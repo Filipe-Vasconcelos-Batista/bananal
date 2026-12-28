@@ -75,6 +75,12 @@ for (const [name, tide] of [['com todas as outras e o mar a mexer', true], ['com
 });
 test('a página recebe as garras, quem está dentro e as tocas; a conta dos que dormem; e uma toca antiga é notícia', () => {
   const { w, put, open } = field(), h = open(), c = put({ dig: 0.5 }), big = put({ size: 0.9 }, 300); c.born = big.born = -DAY; run(w, DAY); assert.deepEqual(w.burrows!.slept, [1, 2]); assert.ok(c.nap <= 1);
-  const f = encodeFrame(w); assert.equal(f[12 + DIG_AT], 128 | 64); assert.equal(f[12 + BODY + DIG_AT], 0); assert.deepEqual(encodeHoles(w), [h.id, h.x, h.y, 1]); assert.equal(HOLE, 4); assert.ok(w.inspect(c.id)!.burrow!.inside);
+  const f = encodeFrame(w); assert.equal(f[12 + DIG_AT], 128 | 64); assert.equal(f[12 + BODY + DIG_AT], 0); assert.deepEqual(encodeHoles(w), [h.id, h.x, h.y, 1, 100]); assert.equal(HOLE, 5); assert.ok(w.inspect(c.id)!.burrow!.inside);
   h.born = w.tick - OLD * YEAR; const news: string[] = []; for (let i = 0; i < 2 * DAY; i++) { c.energy = c.emax; w.step(); for (const e of w.events) if (e.type === 'toca antiga') news.push(narrate(e)!.text); w.events.length = 0; } assert.equal(news.length, 1); assert.match(news[0]!, new RegExp(`com ${OLD} anos.*está lá um`)); assert.equal(w.burrows!.news, 2 * OLD);
+});
+test('com «largas» um corpo grande cava uma toca à sua medida, alarga a dos outros, e já lá chega com a boca', () => {
+  const dig = (size: number, wide: boolean, open = false) => { const { w, put, open: hole } = field(); if (wide) w.widenHoles(); if (open) hole(); const c = put({ dig: 1, size }), b = w.burrows!; let n = 0; for (; n < 12 * WORK && !(open ? b.holes[0]?.fit : b.holes.length); n++) { c.energy = c.emax; c.out[2] = -1; w.step(); } return { n, w, c, h: b.holes[0] }; };
+  const small = dig(0.2, true), big = dig(0.9, true); assert.equal(small.h!.fit, undefined); near(big.h!.fit!, big.c.r, 1e-6); assert.ok(big.n > 1.5 * small.n); big.w.step(); assert.equal(big.c.den, big.h!.id); assert.equal(dig(0.9, false).c.den, 0);
+  const more = dig(0.9, true, true); near(more.h!.fit!, more.c.r, 1e-6); const again = World.load(JSON.parse(print(more.w))); assert.equal(print(again), print(more.w)); assert.equal(more.w['roomOf'](more.h!.id), more.c.r); assert.equal(more.w['roomOf'](0), FITS);
+  const e = more.w.events.filter((x) => x.type === 'toca larga'); assert.equal(e.length, 1); assert.doesNotMatch(narrate(e[0]!)!.text, /undefined|NaN/);
 });
