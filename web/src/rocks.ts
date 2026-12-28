@@ -1,11 +1,13 @@
 /** As rochas do fundo do mar, vistas através da água. Chegam como a lista das casas onde as há, e só mudam quando a terra muda. */
 const PAINT = [['#24455a', 0, 1], ['#5f7f8c', -0.16, 0.72]] as const;
+/** A pedra que é feita de conchas vê-se mais clara e mais quente. */
+export const CORAL = [['#5a4a52', 0, 1], ['#e0a48c', -0.16, 0.76]] as const;
 /** Um pouco de acaso que é sempre o mesmo em cada casa. */
 const lot = (i: number, k: number): number => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
 /** Três pedras por casa, cada uma com a sua sombra. De muito longe ficam só as maiores. */
-export function drawRocks(g: CanvasRenderingContext2D, rocks: readonly number[], tw: number, tile: number, zoom: number, seen: (x: number, y: number) => boolean): void {
+export function drawRocks(g: CanvasRenderingContext2D, rocks: readonly number[], tw: number, tile: number, zoom: number, seen: (x: number, y: number) => boolean, paint: typeof PAINT | typeof CORAL = PAINT): void {
   if (!rocks.length) return; const many = zoom < 0.35 ? 1 : 3; g.save();
-  for (const [ink, up, size] of PAINT) {
+  for (const [ink, up, size] of paint) {
     g.fillStyle = ink; g.globalAlpha = up ? 0.55 : 0.5; g.beginPath();
     for (const i of rocks) {
       const x0 = i % tw * tile, y0 = Math.floor(i / tw) * tile; if (!seen(x0 + tile / 2, y0 + tile / 2)) continue;

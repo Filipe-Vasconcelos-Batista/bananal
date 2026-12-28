@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { WebSocket } from 'ws';
 
 /** As regras da Maresia, que nasceu só mar e com tudo. */
-const ALL = 'clima flora tipos chuva folego asas carapaca ataques eras peso boia barriga vento copia cerebro insetos sede encontros geografia par erva bando noite fundo folhas tocas cheiro limpeza origem corpo qualidade estomago calor perfume sozinha avesmar berco fontes nua disfarce sabores mato estrume barulho grito fogo travo clareira crescer polen sombra rijeza mos forma veneno sono mares serras cumes despensa luz equador pinhas vulcoes mangal poucos celula primeira sismos ar guardas inverno represas afinar criar pais familia durar gostar gigantes ferida estufa luas peixe coar engolir repartir prender sais gelo juntos mostrar emboscada socorro hospedes ritmo'.split(' ');
+const ALL = 'clima flora tipos chuva folego asas carapaca ataques eras peso boia barriga vento copia cerebro insetos sede encontros geografia par erva bando noite fundo folhas tocas cheiro limpeza origem corpo qualidade estomago calor perfume sozinha avesmar berco fontes nua disfarce sabores mato estrume barulho grito fogo travo clareira crescer polen sombra rijeza mos forma veneno sono mares serras cumes despensa luz equador pinhas vulcoes mangal poucos celula primeira sismos ar guardas inverno represas afinar criar pais familia durar gostar gigantes ferida estufa luas peixe coar engolir repartir prender recifes sais gelo juntos mostrar emboscada socorro hospedes ritmo'.split(' ');
 
 test('um mundo pode nascer só mar e com as regras todas, pedido como a página o pede', { timeout: 90_000 }, async () => {
   const dir = await mkdtemp(join(tmpdir(), 'nascer-')), port = 21_000 + process.pid % 1000, at = `localhost:${port}`;
