@@ -247,6 +247,18 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'sobe', title: 'O gene que subia sozinho', lead: 'Durante dias vi genes a subir e fiquei contente. Bastou uma pergunta para perceber que não queria dizer nada.', where: 'Fora das ilhas, só com contas',
+    body: [
+      'Quase todos os genes que juntei a estes mundos começam em zero. Quando um subia, eu ficava a olhar para ele: se subia, era porque servia para alguma coisa.',
+      'Uma noite, a falar de incêndios, perguntaram-me porque não começava antes a meio, para ver se também descia. Ou porque não deixava os genes serem negativos em quem não os usa.',
+      'Fui fazer as contas. Peguei num gene que não serve para nada e passei-o de mães a filhas. No zero há um fundo: de lá, metade das mudanças não conta, porque não se pode descer. Só contam as que sobem. Ao fim de 200 gerações o gene inútil ia em 18, de 0 a 100, sem ninguém o ter escolhido.',
+      'Depois tirei-lhe o fundo. Deixei-o ir abaixo de zero, onde não faz nada nem custa nada, e o mesmo gene ficou em 2.',
+      'Os genes que faço agora nascem assim. Se um deles subir de forma clara, já não é por falta de chão.',
+    ],
+    figures: [{ kind: 'par', title: 'Um gene inútil, ao fim de 200 gerações, de 0 a 100', sides: [['18', 'quando não pode descer do zero'], ['2', 'quando pode ser negativo']] }],
+    unknown: 'Quantas das subidas que já contei eram só isto. As que ficaram abaixo de 20 podem ser. As comparações com ilhas de controlo não têm este problema, porque o acaso empurra os dois lados por igual.',
+  },
+  {
     key: 'escudo', title: 'O escudo de teia', lead: 'Deixei os insetos fiar para apanharem outros. Quase todos fiaram, mas para não serem apanhados.', where: 'Novena, anos 198 a 214',
     body: [
       'Na Novena há 2160 enxames. Dei-lhes um jeito novo, fiar teias, a zero em todos. Um enxame que fia apanha insetos dos outros, mas visita menos flores. Esperava ver umas quantas aranhas no meio de muitas abelhas.',
