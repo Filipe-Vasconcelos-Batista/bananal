@@ -191,7 +191,7 @@ export function encodeFrame(w: World): Buffer {
   }
   for (let i = 0; i < w.nf; i++) {
     b.writeUInt16LE(Math.round(w.fx[i]! * GRAIN), o); b.writeUInt16LE(Math.round(w.fy[i]! * GRAIN), o + 2);
-    b[o + 4] = (w.taste && w.fk[i] === BANANA && w.ft[i] ? 0 : w.fk[i]!) | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : 0); b[o + 5] = w.hangs(i) ? 201 + Math.round(w.fv[i]! * 54) : byte(w.ripeness(i) * 100); o += 6;
+    b[o + 4] = (w.taste && w.fk[i] === BANANA && w.ft[i] ? 0 : w.fk[i]!) | (w.flora && w.fk[i] === BANANA ? 1 + Math.round(w.fg[i * w.ng + F.pulp]! * 62) << 2 : w.fe[i] ? 4 : 0); b[o + 5] = w.hangs(i) ? 201 + Math.round(w.fv[i]! * 54) : byte(w.ripeness(i) * 100); o += 6;
   }
   return b;
 }

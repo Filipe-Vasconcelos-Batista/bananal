@@ -230,3 +230,7 @@ export function paintBeings(g: CanvasRenderingContext2D, s: Pick<Sheet, 'tw' | '
   g.lineWidth = z; g.strokeStyle = 'rgba(20,26,66,.85)';
   s.who.forEach(([t, hue, , id], i) => { const [x, y] = xy(t), far = chosen && chosen !== id, a = i * 2.4; g.globalAlpha = far ? 0.25 : 1; g.fillStyle = bodyColor(hue / 255); g.beginPath(); g.arc(x + Math.cos(a) * 1.6 * z, y + Math.sin(a) * 1.6 * z, r, 0, 7); g.fill(); if (!far) g.stroke(); }); g.globalAlpha = 1;
 }
+/** Um ovo, no chão ou no fundo do mar. */
+export function drawEgg(g: CanvasRenderingContext2D, x: number, y: number): void {
+  g.fillStyle = '#fff3d6'; g.strokeStyle = '#10213f'; g.lineWidth = 0.9; g.beginPath(); g.ellipse(x, y, 3.6, 4.8, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#b98a4e'; g.beginPath(); for (const [dx, dy] of [[-1.3, -1.4], [1.2, 0.2], [-0.4, 2.1]] as const) { g.moveTo(x + dx + 0.7, y + dy); g.arc(x + dx, y + dy, 0.7, 0, 7); } g.fill();
+}

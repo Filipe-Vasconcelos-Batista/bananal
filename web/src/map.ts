@@ -17,7 +17,7 @@ import { drawStale } from './seaair';
 import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
 import { YEAR } from './river';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
-import { bodyColor, drawCritter, drawFood, drawHanging, drawPant, drawShadow, heatColor, scaleColor } from './draw';
+import { bodyColor, drawCritter, drawFood, drawEgg, drawHanging, drawPant, drawShadow, heatColor, scaleColor } from './draw';
 import { Effects } from './effects';
 import { drawZ, drawGleam } from './eyes';
 import { Glances } from './glances';
@@ -386,6 +386,7 @@ export class IslandMap {
       if (!seen(x, y)) continue;
       if (ripe < 0) { high.push(i); continue; }
       const pulp = cur.pulp?.[i], red = cur.red?.[i] ? 1 : 0;
+      if (kind === 3 && pulp) { drawEgg(g, x, y); continue; }
       if (!pulp) { drawFood(g, kind, x, y, ripe, red); continue; }
       const s = fruitSize((pulp - 1) / 62); g.save(); g.translate(x, y); g.scale(s, s); drawFood(g, kind, 0, 0, ripe, red); g.restore();
     }

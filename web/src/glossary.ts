@@ -70,4 +70,6 @@ export const MEANS = [
   'Quanto abranda o corpo quando adormece com fome, como um ouriço no inverno. Gasta muito menos, mas dorme durante dias, não come nem foge, e acordar custa energia.',
   'Quanto repara em quem dá e em quem leva à sua volta. A quem viu só levar dá menos, mesmo que nunca tenha tido nada com ele. Reparar gasta energia, e às vezes engana-se.',
   'Quanto se atira a quem estiver a morder alguém ao seu lado. Cada golpe gasta energia, e um corpo maior magoa quem se chega a ele. Vários ao mesmo tempo já metem respeito.',
+  'Que parte do tempo de se formar a cria passa num ovo, cá fora. A mãe fica livre mais cedo, mas o ovo não foge e qualquer um o pode comer.',
+  'Quanto calor tem de haver para um ovo pronto se abrir. Pode esperar que o inverno passe, mas vai gastando o que tem.',
 ];
