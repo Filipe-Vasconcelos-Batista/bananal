@@ -24,7 +24,7 @@ test('rija, volta a crescer mais devagar, e no fim fica tão alta como a outra',
   assert.ok(grown(1, 2) < grown(0, 2) * 0.95); assert.ok(grown(1, 24) > 0.9); assert.equal(torn(0), 1); assert.equal(feeds(0), 1); assert.equal(hurry(0), 1);
 });
 test('quem pasta erva rija arranca menos e ganha ainda menos, e com a ligação cortada tira o mesmo de sempre', () => {
-  const { w, at } = field(), v = w.grass!.lawn[at]!, eat = (g: number, numb = false) => { w.tussockNumb = numb; w.tussock!.tough.fill(g); w.grass!.lawn[at] = v; const c = { r: 20, x: (at % TW + 0.5) * TILE, y: (Math.floor(at / TW) + 0.5) * TILE, energy: 0, emax: 1e9, teeth: 0, menu: [0, 0], stage: 99, tempo: 1, id: 1 } as never; w['graze'](c, w.grass!, 0, 0, 0); return [v - w.grass!.lawn[at]!, (c as { energy: number }).energy] as const; };
+  const { w, at } = field(), v = w.grass!.lawn[at]!, eat = (g: number, numb = false) => { w.tussockNumb = numb; w.tussock!.tough.fill(g); w.grass!.lawn[at] = v; const c = { r: 14, x: (at % TW + 0.5) * TILE, y: (Math.floor(at / TW) + 0.5) * TILE, energy: 0, emax: 1e9, teeth: 0, menu: [0, 0], stage: 99, tempo: 1, id: 1 } as never; w['graze'](c, w.grass!, 0, 0, 0); return [v - w.grass!.lawn[at]!, (c as { energy: number }).energy] as const; };
   const soft = eat(0), hard = eat(1), cut = eat(1, true); assert.ok(soft[0] > 0); assert.ok(Math.abs(hard[0] / soft[0] - torn(1)) < 1e-3); assert.ok(Math.abs(hard[1] / soft[1] - torn(1) * feeds(1)) < 1e-3); assert.deepEqual(cut, soft);
 });
 test('desligada não deixa rasto, ligá-la não gasta a sorte da ilha, e gravar e retomar dá o mesmo', () => {
