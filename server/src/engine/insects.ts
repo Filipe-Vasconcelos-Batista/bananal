@@ -17,7 +17,7 @@ export const FAMILIES = 6;
 /** Família da cor, de 0 a 5: o vermelho está ao meio da primeira. */
 export const familyOf = (colour: number): number => Math.floor(colour * FAMILIES + 0.5) % FAMILIES;
 
-export interface Swarm { id: number; x: number; y: number; /** operárias e mel, em energia */ size: number; honey: number; genes: BugGenes; /** Jeito para o estrume, só onde há escaravelhos (ver beetles.ts). */ roll?: number; born: number; /** Quem picou por último, e quando. Só para mostrar: não se guarda. */ hit?: { id: number; tick: number } }
+export interface Swarm { id: number; x: number; y: number; /** operárias e mel, em energia */ size: number; honey: number; genes: BugGenes; /** Jeito para o estrume, só onde há escaravelhos (ver beetles.ts). */ roll?: number; /** Jeito para fiar, só onde há teias (ver webs.ts). */ web?: number; born: number; /** Quem picou por último, e quando. Só para mostrar: não se guarda. */ hit?: { id: number; tick: number } }
 /** O dado é só desta regra. `quiet` diz, por zona da ilha, há quantos verões seguidos ninguém lá poliniza. */
 export interface Insects { rng: [number, number, number, number]; next: number; swarms: Swarm[]; quiet: number[]; /** último ano em que uma zona sem polinizadores foi notícia */ hushed: number; /** se já se contou dos mentirosos */ liars: boolean }
 
@@ -51,8 +51,8 @@ export const pollen = (served: number | undefined): number => served === undefin
 
 /** Jeito para as flores e para os restos: quem fica a meio só tem um quarto de cada. */
 export const nectarSkill = (g: BugGenes): number => (1 - g[BUG.diet]) ** 2, scrapSkill = (g: BugGenes): number => g[BUG.diet] ** 2;
-/** O jeito de um enxame para as flores e para os restos, já sem o que dá ao estrume. */
-export const nectarOf = (s: Swarm): number => nectarSkill(s.genes) * (1 - (s.roll ?? 0)), scrapOf = (s: Swarm): number => scrapSkill(s.genes) * (1 - (s.roll ?? 0));
+/** O jeito de um enxame para as flores e para os restos, já sem o que dá ao estrume e à teia. */
+export const nectarOf = (s: Swarm): number => nectarSkill(s.genes) * (1 - (s.roll ?? 0)) * (1 - (s.web ?? 0)), scrapOf = (s: Swarm): number => scrapSkill(s.genes) * (1 - (s.roll ?? 0)) * (1 - (s.web ?? 0));
 /** O que gasta numa ronda em que ganhou `got`. */
 export const spends = (s: Swarm, got: number, cold: number): number => { const all = swarmUpkeep(s) * ROUND * cold; return got < all / 4 ? all * ASLEEP : all; };
 /** No inverno das flores não vale a pena mudar de sítio à procura delas. */

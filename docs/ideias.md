@@ -16,7 +16,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **Território que valha a pena.** Já há cheiros no chão, mas ter um sítio não dá nada a ninguém. Precisa de haver o que defender.
 - **Viver em tribo.** Já se vê um companheiro a caçar, e já se pode repartir comida com quem não é cria (regra `repartir`). E já se pode lembrar de quem deu (regra `retribuir`). E já se pode reparar em quem dá e em quem só leva (regra `fama`). Falta guardar os filhos dos outros e defender o grupo.
-- **Insetos com ofícios.** Um enxame já pode viver do estrume (regra `escaravelhos`). Faltam aranhas com teia.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
 - **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
 

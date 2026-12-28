@@ -2,11 +2,11 @@
 import { opinion } from './taste.ts';
 
 /** Números por enxame, na ordem em que o servidor os manda. */
-export const SWARM = 10;
-export interface Swarm { id: number; x: number; y: number; size: number; honey: number; hue: number; sting: number; diet: number; /** bicho que acabou de picar, ou 0 */ victim: number; /** jeito para o estrume, de 0 a 1 */ roll: number }
+export const SWARM = 11;
+export interface Swarm { id: number; x: number; y: number; size: number; honey: number; hue: number; sting: number; diet: number; /** bicho que acabou de picar, ou 0 */ victim: number; /** jeito para o estrume, de 0 a 1 */ roll: number; /** jeito para fiar, de 0 a 1 */ web: number }
 export function readSwarms(v: readonly number[]): Swarm[] {
   const out: Swarm[] = [];
-  for (let i = 0; i + SWARM <= v.length; i += SWARM) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, size: v[i + 3]!, honey: v[i + 4]!, hue: v[i + 5]! / 255, sting: v[i + 6]! / 100, diet: v[i + 7]! / 100, victim: v[i + 8]!, roll: v[i + 9]! / 100 });
+  for (let i = 0; i + SWARM <= v.length; i += SWARM) out.push({ id: v[i]!, x: v[i + 1]!, y: v[i + 2]!, size: v[i + 3]!, honey: v[i + 4]!, hue: v[i + 5]! / 255, sting: v[i + 6]! / 100, diet: v[i + 7]! / 100, victim: v[i + 8]!, roll: v[i + 9]! / 100, web: v[i + 10]! / 100 });
   return out;
 }
 
@@ -30,6 +30,8 @@ export const workers = (size: number, zoom: number): number => Math.min(zoom < 0
 export function drawSwarm(g: CanvasRenderingContext2D, s: Swarm, t: number, zoom: number): void {
   const n = workers(s.size, zoom), R = 5 + Math.sqrt(s.size) * 1.7, near = zoom > 1.5, dot = near ? 1.7 : Math.max(1.5, 1.25 / zoom), at: [number, number, number][] = [];
   for (let i = 0; i < n; i++) { const way = i % 2 ? 1 : -1, a = i * 2.4 + s.id + way * t * (0.5 + i % 3 * 0.22), d = R * Math.sqrt((i + 0.6) / n) * (1 + 0.16 * Math.sin(t * 2.3 + i * 1.7)); at.push([Math.cos(a) * d, Math.sin(a) * d, a + way * 1.57]); }
+  // A teia de quem vive dela: sete fios e três voltas.
+  if (near && s.web >= 0.5) { const T = R * 1.5; g.strokeStyle = 'rgba(255,253,245,.75)'; g.lineWidth = 0.5; g.beginPath(); for (let k = 0; k < 7; k++) { const a = k * 0.8976 + s.id; g.moveTo(0, 0); g.lineTo(Math.cos(a) * T, Math.sin(a) * T); } for (const q of [0.35, 0.65, 0.95]) for (let k = 0; k <= 7; k++) { const a = k * 0.8976 + s.id, x = Math.cos(a) * T * q, y = Math.sin(a) * T * q; if (k) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); }
   if (near && s.honey >= 2) { const r = 1.5 + Math.sqrt(s.honey) * 0.42; g.fillStyle = '#f0a21a'; g.strokeStyle = INK; g.lineWidth = 0.6; g.beginPath(); g.moveTo(0, -r * 1.7); g.quadraticCurveTo(r * 1.15, -r * 0.2, r * 0.8, r * 0.45); g.arc(0, r * 0.3, r * 0.85, 0.15, Math.PI - 0.15); g.quadraticCurveTo(-r * 1.15, -r * 0.2, 0, -r * 1.7); g.fill(); g.stroke(); }
   if (near) {
     if (s.sting > 0.05) { g.strokeStyle = INK; g.lineWidth = 0.55; g.beginPath(); for (const [x, y, a] of at) { const c = Math.cos(a), q = Math.sin(a); g.moveTo(x - c * 1.6, y - q * 1.6); g.lineTo(x - c * (2 + 3.4 * s.sting), y - q * (2 + 3.4 * s.sting)); } g.stroke(); }
