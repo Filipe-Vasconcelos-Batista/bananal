@@ -247,6 +247,17 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'escudo', title: 'O escudo de teia', lead: 'Deixei os insetos fiar para apanharem outros. Quase todos fiaram, mas para não serem apanhados.', where: 'Novena, anos 199 a 206',
+    body: [
+      'Na Novena há 2160 enxames. Dei-lhes um jeito novo, fiar teias, a zero em todos. Um enxame que fia apanha insetos dos outros, mas visita menos flores. Esperava ver umas quantas aranhas no meio de muitas abelhas.',
+      'As primeiras teias apareceram no ano 199. Quatro anos depois, 2060 dos 2160 enxames fiavam a sério. Uma terra só de aranhas não faz sentido: quem é que elas comem?',
+      'O engano era meu. Eu tinha escrito que uma aranha não cai nas teias dos outros. Assim, quem fiava ficava a salvo, mesmo que não apanhasse nada. A teia tinha deixado de ser uma armadilha e era um escudo. Quanto mais enxames fiavam, mais perigoso era não fiar.',
+      'A meio do ano 204 tirei essa proteção e fiz com que cada teia apanhasse menos. Não mexi em nenhum enxame. O jeito para fiar, que só tinha subido, começou logo a descer, e em dois anos perdeu um terço.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Jeito médio dos enxames para fiar, de 0 a 100', low: '0', high: '60', top: 60, series: [{ name: 'fiar', colour: BLUE, above: true, points: [[199.2, 0, '0'], [200.2, 18, ''], [201.2, 35, ''], [202.2, 46, ''], [203.2, 51, ''], [204.2, 58, '58'], [205.2, 51, ''], [206.4, 38, '38']] }] }],
+    unknown: 'Onde vai parar: se sobram algumas aranhas ou se acabam todas. E como mudei duas coisas ao mesmo tempo, não sei qual das duas pesou mais.',
+  },
+  {
     key: 'banquete', title: 'Banquete e inverno', lead: 'Uma floresta encheu o mar de fruta. Desde então, este mundo quase acaba todos os anos.', where: 'Maresia, anos 60 a 106',
     body: [
       'No ano 60, a Maresia tinha quatro árvores, e entre o pior e o melhor dia do ano ia de 289 a 551 bichos. Comiam algas e plâncton. Era pouco, mas havia sempre.',
