@@ -1292,6 +1292,13 @@ export class World {
   moored(c: Creature): boolean { return !!this.anchors && c.genome[G.anchor]! > 0 && !c.hid && !c.under && !(this.wings && this.aloft(c)) && Math.max(0, c.out[0]!) < c.genome[G.anchor]! * (this.reef && this.rocksNow()[tileAt(c.x, c.y)] ? GRIP : 1) && this.inSea(tileAt(c.x, c.y)) && !this.isDeep(c.x, c.y); }
   /** A partir daqui as conchas de quem vive preso ficam no fundo e fazem pedra. Não gasta a sorte da ilha. */
   cement(): void { if (!this.anchors) throw new Error('para haver recifes é preciso que haja quem se prenda ao fundo'); this.reef = new Reef(); }
+  /** A partir daqui a pedra de conchas cresce para cima. Só onde a terra muda. Não gasta a sorte da ilha. */
+  reach(): void { if (!this.reef) throw new Error('para um recife subir é preciso que haja recifes'); if (!this.geo) this.mould(); this.reef.growth = { up: new Map(), top: false, land: false }; }
+  /** Uma vez por estação, depois de a terra mudar: são notícia o primeiro recife que chega à tona e a primeira terra que um fez. */
+  private lookForAtoll(v: Reef): void {
+    const g = v.growth!, [top, land] = v.heights(this.terrain.elevation, this.sea), tell = (type: string, all: number[]): void => { const i = all[0]!, [x, y] = this.middleOf(i); this.emit(type, { x: Math.round(x), y: Math.round(y), onde: this.whereabouts(x, y), casas: all.length }); };
+    if (!g.top && top.length) { g.top = true; tell('recife à tona', top); } if (!g.land && land.length) { g.land = true; tell('terra viva', land); }
+  }
   /** A concha que cada um fez neste bocado, e uma vez por dia o que o mar desfez. É notícia o primeiro recife a sério. */
   private accrete(v: Reef): void {
     for (const c of this.creatures) if (this.moored(c)) v.lay(tileAt(c.x, c.y), c.r, LAYS / YEAR);
@@ -2433,9 +2440,9 @@ export class World {
     if (!stage) { const e = g.next = this.terrain.elevation.slice(); erode(e, this.waters!, this.sea); waves(e, this.waters!, this.sea); const year = seasonOf(this.tick) * SEASON / YEAR; heave(e, g.root, this.seed, year, this.restingNow(g, year));
       // O mar leva a ilha inteira de uma vez, sem esperar que o fundo empurre: a costa anda, e a forma fica.
       if (this.crust) { const up = lift(year) - lift(year - SEASON / YEAR); for (let i = 0; i < e.length; i++) e[i] = Math.max(0, Math.min(1, e[i]! + up)); }
-      return;
+      this.reef?.rise(e, this.sea, TW); return;
     }
-    if (stage === 3) { this.lookForLand(g); if (this.crust && this.tick % YEAR < SEASON) for (const n of uplifts(this.seed, Math.floor(this.tick / YEAR), this.plates)) this.emit(n.type, { x: Math.round(n.x), y: Math.round(n.y), onde: this.whereabouts(n.x, n.y) }); return; } if (!g.next) return; if (stage === 1) { g.waters = basin(g.next, this.sea, this.rain, this.climate?.equator); return; }
+    if (stage === 3) { this.lookForLand(g); if (this.reef?.growth) this.lookForAtoll(this.reef); if (this.crust && this.tick % YEAR < SEASON) for (const n of uplifts(this.seed, Math.floor(this.tick / YEAR), this.plates)) this.emit(n.type, { x: Math.round(n.x), y: Math.round(n.y), onde: this.whereabouts(n.x, n.y) }); return; } if (!g.next) return; if (stage === 1) { g.waters = basin(g.next, this.sea, this.rain, this.climate?.equator); return; }
     const e = g.next, waters = g.waters!; g.beds = bedsAfter(g.beds, this.waters!, waters, seasonOf(this.tick)); g.next = g.waters = null; this.relay(e, waters);
   }
   /** A terra passa a ter este relevo, e tudo o que dele vem muda com ela. */
