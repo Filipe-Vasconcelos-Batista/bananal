@@ -86,12 +86,17 @@ export function live(s: Living, sea: Sea, rng: Rng): boolean {
 }
 /** Uma ronda de todos. */
 export function shoaling(d: Depths, f: Fishery, sea: Sea, rng: Rng): void {
-  const young: Living[] = [], list = d.shoals.filter(isLiving); let n = list.length;
+  const young: Living[] = [], full: Living[] = [], list = d.shoals.filter(isLiving); let n = list.length;
   const alive = list.filter((s) => {
     if (!live(s, sea, rng)) { n--; return false; }
-    if (s.top + s.low >= SPLIT && n < MOST) { n++; s.top /= 2; s.low /= 2; const k: Living = { ...s, id: f.next++, a: rng.next() * 6.2832, genes: mutateFish(s.genes, rng) }; settle(k); young.push(k); }
+    if (s.top + s.low >= SPLIT) full.push(s);
     return true;
   });
+  for (const s of full) {
+    // Não cabendo mais, o cardume mais fraco junta-se ao que ia dividir-se. Assim continuam a mudar com as gerações, mesmo com o mar cheio.
+    if (n >= MOST) { const weak = alive.reduce<Living | null>((w, o) => o !== s && o.top + o.low < (w ? w.top + w.low : SPLIT / 2) ? o : w, null); if (!weak) continue; alive.splice(alive.indexOf(weak), 1); s.top += weak.top + weak.low; n--; }
+    n++; s.top /= 2; s.low /= 2; const k: Living = { ...s, id: f.next++, a: rng.next() * 6.2832, genes: mutateFish(s.genes, rng) }; settle(k); young.push(k);
+  }
   d.shoals = [...alive, ...young];
   if (n < STRAYS && sea.due && sea.shore.length) { const i = rng.pick(sea.shore); d.shoals.push(newcomer(f.next++, (i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE, rng.next() * 6.2832)); }
 }

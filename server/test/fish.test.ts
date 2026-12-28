@@ -24,6 +24,10 @@ test('grande, parte-se em dois, com a mesma energia ao todo', () => {
   const s = { ...fish(), top: SPLIT * 1.2 }, d = { shoals: [s] } as unknown as Depths, f: Fishery = { next: 2, told: [] }; shoaling(d, f, water(0), new Rng(3));
   assert.equal(d.shoals.length, 2); assert.deepEqual(d.shoals.map((x) => x.id), [1, 2]); assert.ok(d.shoals.reduce((a, x) => a + x.top + x.low, 0) < SPLIT * 1.2); assert.ok(d.shoals.length <= MOST);
 });
+test('com o mar cheio, o cardume mais fraco junta-se ao que ia dividir-se, e nada se perde', () => {
+  const list = Array.from({ length: MOST }, (_, i) => ({ ...fish(), id: i + 1, top: i ? 100 : SPLIT + 10 })); list[7]!.top = 20; const d = { shoals: list } as unknown as Depths, sum = () => d.shoals.reduce((a, x) => a + x.top + x.low, 0), was = sum(); shoaling(d, { next: MOST + 1, told: [] }, water(0), new Rng(3));
+  assert.equal(d.shoals.length, MOST); assert.ok(!d.shoals.some((s) => s.id === 8)); assert.ok(d.shoals.some((s) => s.id === MOST + 1)); assert.ok(was - sum() < was * 0.02);
+});
 test('quem foge afasta-se de quem mordeu, e paga por isso', () => {
   const calm = fish(), shy = fish([1, 0, 0]); for (const s of [calm, shy]) { s.bx = s.x - 10; s.by = s.y; s.bt = 0; }
   const x = shy.x; live(calm, water(0.8, 10), new Rng(4)); live(shy, water(0.8, 10), new Rng(4)); assert.ok(shy.x - x > 15); assert.ok(total(shy) < total(calm));

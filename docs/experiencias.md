@@ -2471,6 +2471,8 @@ Tirei os cardumes de uma cópia de cada mundo, para ver se quem vivia deles pass
 | Pélago, com cardumes | 859 | 498 | |
 | Pélago, sem cardumes | 334 | 30 | 0 |
 
-Não passaram a caçar: morreram. As espécies também ficaram menos, no Pélago de 53 para cerca de 28. O mesmo aconteceu quando troquei de repente os cardumes antigos por outros vivos, que comem algas. É por isso que a regra nova os apaga aos poucos.
+Não passaram a caçar: morreram. As espécies também ficaram menos, no Pélago de 53 para cerca de 28. O mesmo aconteceu quando troquei de repente os cardumes antigos por outros vivos, que comem algas.
+
+Tentei depois, em cópias do Pélago, dar tempo a quem vivia disso. Apagar o peixe grátis ao longo de vinte anos, com os cardumes vivos a comer algas, não chegou: ao dia 192 restavam 13 dos que vivem de carne, e 15 espécies. Faltava o plâncton, que é onde a luz do mar largo entra. Com ele o mar aguentou-se: ao dia 102 havia perto de 370 bichos, estáveis, e os cardumes cheios. Mas ficaram 15 espécies em vez de 45, e ninguém a viver só de carne. Por isso não liguei a regra no Pélago. Serve melhor a um mundo que nasça com ela.
 
 O que isto não mostra: se com mais tempo a caça apareceria, e se noutros mundos seria igual.
