@@ -31,6 +31,13 @@ test('o ovo sai cedo, é comida, perde-se se o morderem, e abre-se mesmo sem a m
   }
   const last = mother(1); last.pass(20); last.w['die'](last.c, 'fome'); last.w.fk[0] = 0; last.pass(10); assert.equal(last.w.species.has(last.x.species), false);
 });
+test('um ovo posto numa toca só o come quem lá está dentro, e a cria nasce na toca', () => {
+  for (const where of ['dentro', 'fora', 'abatida']) {
+    const e = mother(1), { w } = e; e.x.genome[G.size] = 0.1; w.spontaneous = false; w.burrow(); const h = { id: 1, at: 0, x: e.c.x, y: e.c.y, born: 0, used: w.tick, n: 0 }; w.burrows!.holes.push(h); w['enterHole'](e.c, h); e.pass(20); assert.equal(e.x.den, 1);
+    if (where === 'abatida') { w.burrows!.holes.length = 0; e.pass(10); assert.equal(e.x.den, 0); }
+    const o = w.spawn(e.c.genome.slice(), e.c.x, e.c.y, null, 60); if (where === 'dentro') o.hid = o.den = 1; assert.equal(w['outOfReach'](o, 0), where === 'fora'); w.creatures.length = 1; e.pass(e.x.due - w.tick + 20); assert.equal(w.creatures.at(-1)!.den, where === 'abatida' ? 0 : 1);
+  }
+});
 test('um ovo passa o inverno à espera e nasce com menos, e sem fim à vista acaba', () => {
   const s = mother(1, 0.6); s.w.tick = SEASON * 3; s.x.since = s.x.out = s.w.tick; s.x.due = s.w.tick + 100; s.pass(SEASON); assert.equal(s.w.creatures.length, 1); s.pass(SEASON); assert.equal(s.w.creatures.length, 2); assert.ok(s.x.energy < s.x.whole && s.x.energy > 0.8 * s.x.whole);
   const e = s.w.events.find((x) => x.type === 'ovo que esperou')!; assert.doesNotMatch(narrate(e)!.text, /undefined|NaN/); const never = mother(1, 5); never.pass(DAY * 40); assert.equal(never.w.creatures.length, 1); assert.equal(never.w.nursery!.count[4], 1);

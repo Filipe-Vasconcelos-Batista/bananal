@@ -12,6 +12,8 @@ import type { Genome } from './genome.ts';
  * E um ovo pode esperar. O gene `esperar` diz quanto calor e luz têm de haver para ele se abrir, depois de estar pronto. O ovo não sabe que é inverno nem quando acaba: sente o frio.
  * Enquanto espera gasta muito pouco, mas gasta, e quem nasce depois de muita espera nasce com menos. Se se acabar, não nasce ninguém.
  *
+ * Quem põe um ovo dentro de uma toca põe-no mesmo lá dentro: não se vê de fora, e só o come quem lá entrar. Se a toca abater, fica à vista.
+ *
  * Os dois genes começam a zero em todos. Uma espécie sem ninguém vivo, mas com ovos por abrir, ainda não acabou.
  */
 /** O que leva a formar-se um corpo médio inteiro. Um dezasseis vezes mais pesado leva o dobro. */
@@ -28,7 +30,7 @@ export const LAYS = 0.5, LAYERS = 12, LONG = 2 * DAY;
 export interface Unborn {
   id: number; /** quem o gerou, a espécie dele, a casa, a geração e a mãe dele */ mother: number; species: number; house: number; gen: number; granny: number; water: number;
   genome: Genome; energy: number; /** a energia com que foi feito */ whole: number; /** a parte do corpo com que nasce */ part: number;
-  /** quando foi gerado, quando sai da mãe e quando está pronto */ since: number; out: number; due: number; laid: boolean;
+  /** quando foi gerado, quando sai da mãe e quando está pronto */ since: number; out: number; due: number; laid: boolean; /** a toca em que foi posto, se foi */ den?: number;
 }
 export interface Nursery { next: number; all: Unborn[]; /** se pode haver ovos */ eggs: boolean; /** nascidos da mãe, ovos postos, abertos, comidos, e acabados à espera */ count: [born: number, laid: number, hatched: number, eaten: number, spent: number]; told: { lays: boolean; waited: boolean } }
 export const noNursery = (): Nursery => ({ next: 1, all: [], eggs: false, count: [0, 0, 0, 0, 0], told: { lays: false, waited: false } });
