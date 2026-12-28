@@ -11,7 +11,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 ## As próximas, por ordem
 
 1. **Haver sobras, e quem lá chegue.** Fui ver para onde vai a fruta em cópias de dois mundos, durante um ano. Na Génesis comem-se 34569 de 39136 frutas, quase todas verdes. Na Novena comem-se 811 de 12355: a floresta está cheia, e o mar está cheio de gente com fome. São dois problemas diferentes. Num falta comida, no outro falta quem saiba sair da água.
-2. **O sangue cheira.** Uma ferida deita cheiro no vento. Ninguém o decide: é o que uma ferida é. Pode avisar as presas, ou chamar caçadores e quem come carcaças. É melhor do que inventar um alarme de propósito.
 
 ## Que nunca chegaram a ser feitas
 
