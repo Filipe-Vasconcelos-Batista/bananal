@@ -30,6 +30,7 @@ import { shares } from '../share';
 import { holds } from '../anchor';
 import { dozes } from '../torpor';
 import { expects } from '../nursery';
+import { changes } from '../moult';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -184,6 +185,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.tuning" class="facts">{{ tuner(bicho.tuning) }}</p>
       <p v-if="bicho.sleep && dozes(bicho.sleep)" class="facts">{{ dozes(bicho.sleep) }}</p>
       <p v-if="bicho.nursery && expects(bicho.nursery)" class="facts">{{ expects(bicho.nursery) }}</p>
+      <p v-if="bicho.moult && changes(bicho.moult)" class="facts">{{ changes(bicho.moult) }}</p>
       <p v-if="bicho.anchor && holds(bicho.anchor)" class="facts">{{ holds(bicho.anchor) }}</p>
       <p v-if="bicho.sharing && shares(bicho.sharing)" class="facts">{{ shares(bicho.sharing) }}</p>
       <p v-if="bicho.sieve && sifts(bicho.sieve)" class="facts">{{ sifts(bicho.sieve) }}</p>

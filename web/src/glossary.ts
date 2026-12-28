@@ -74,4 +74,5 @@ export const MEANS = [
   'Quanto calor tem de haver para um ovo pronto se abrir. Pode esperar que o inverno passe, mas vai gastando o que tem.',
   'Quanto se atira a quem se chegar à fruta que enterrou ou ao ovo que pôs. Só o pode fazer se estiver por perto. Cada golpe gasta energia, e um corpo maior magoa-o de volta.',
   'Quanto sente onde estão os seus ovos e as suas crias. Encostado a um ovo, aquece-o, e ele abre-se mais cedo. Gasta energia, e enquanto lá está não come.',
+  'Quanto o corpo muda de meio ao crescer. Acima de zero nasce mais peixe e acaba mais bicho de terra, como uma rã. Abaixo de zero é ao contrário. Refazer o corpo gasta energia.',
 ];

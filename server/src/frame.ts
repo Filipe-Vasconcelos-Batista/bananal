@@ -150,7 +150,7 @@ export function encodeFilm(w: World): Buffer {
   b.writeUInt32LE(w.tick >>> 0, 0); b.writeUInt32LE(w.creatures.length, 4);
   w.creatures.forEach((c, i) => {
     const o = 8 + i * 4;
-    b[o] = Math.min(255, c.x / W * 256); b[o + 1] = Math.min(255, c.y / H * 256); b[o + 2] = c.genome[G.hue]! * 255; b[o + 3] = Math.min(1, c.size) * 127 + (c.genome[G.aqua]! > 0.5 ? 128 : 0);
+    b[o] = Math.min(255, c.x / W * 256); b[o + 1] = Math.min(255, c.y / H * 256); b[o + 2] = c.genome[G.hue]! * 255; b[o + 3] = Math.min(1, c.size) * 127 + (w.aquaOf(c) > 0.5 ? 128 : 0);
   });
   return b;
 }
@@ -171,7 +171,7 @@ export function encodeFrame(w: World): Buffer {
     const g = c.genome, a = c.a / (2 * Math.PI);
     b.writeUInt32LE(c.id, o); b.writeUInt16LE(Math.round(c.x * GRAIN), o + 4); b.writeUInt16LE(Math.round(c.y * GRAIN), o + 6);
     b[o + 8] = byte((a - Math.floor(a)) * 255); b[o + 9] = byte(radiusByte(c.r)); b[o + 10] = byte(g[G.hue]! * 255); b[o + 11] = byte(g[G.pattern]! * 255);
-    b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(g[G.aqua]! * 255); b[o + 14] = byte(c.energy / c.emax * 255);
+    b[o + 12] = byte(g[G.diet]! * 255); b[o + 13] = byte(w.aquaOf(c) * 255); b[o + 14] = byte(c.energy / c.emax * 255);
     b[o + 15] = (c.out[2]! > 0.3 ? 1 : 0) | (c.health < 0.95 ? 2 : 0) | (c.name ? 4 : 0) | (c.plague ? 8 : 0) | (byte(Math.max(0, c.out[4]!) * 15) << 4);
     // Uma espécie nunca chega a ter um número de quatro bytes: o de cima leva o gene da barriga.
     b.writeUInt32LE(c.species, o + 16); if (w.stomach) b[o + GUT_AT] = byte(g[G.gut]! * 255); b[o + 20] = byte(g[G.care]! * 255); b[o + 21] = byte(g[G.breath]! * 255); b[o + 22] = byte(c.wind * 255); b[o + 23] = byte(g[G.learn]! * 255);

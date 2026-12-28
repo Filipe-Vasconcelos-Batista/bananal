@@ -89,6 +89,7 @@ const RULES: [string, [string, string][]][] = [
     ['ovos', 'Ovos: uma cria pode formar-se num ovo, cá fora, e o ovo pode esperar pelo calor (traz a gravidez)'],
     ['defender', 'Defender: um bicho pode atirar-se a quem estiver a morder quem está ao seu lado (traz a regra de repartir)'],
     ['vigiar', 'Vigiar: um bicho pode atirar-se a quem se chegar à fruta que enterrou ou ao ovo que pôs (traz a despensa e a regra de repartir)'],
+    ['metamorfose', 'Metamorfose: o corpo pode nascer para a água e acabar em terra, ou ao contrário'],
     ['zelar', 'Zelar: quem gerou pode sentir onde estão os seus e aquecer-lhes os ovos (traz a regra de criar)'],
     ['casal', 'O pai também conta: pode cuidar dos ovos e das crias como a mãe (traz a regra de zelar)'],
     ['largas', 'Tocas à medida de quem as cava, que os grandes podem alargar (traz as tocas)'],
