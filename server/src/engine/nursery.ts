@@ -30,7 +30,7 @@ export const LAYS = 0.5, LAYERS = 12, LONG = 2 * DAY;
 export interface Unborn {
   id: number; /** quem o gerou, a espécie dele, a casa, a geração e a mãe dele */ mother: number; species: number; house: number; gen: number; granny: number; water: number;
   genome: Genome; energy: number; /** a energia com que foi feito */ whole: number; /** a parte do corpo com que nasce */ part: number;
-  /** quando foi gerado, quando sai da mãe e quando está pronto */ since: number; out: number; due: number; laid: boolean; /** a toca em que foi posto, se foi */ den?: number; /** os instantes que passou debaixo de quem o pôs (ver tend.ts) */ sat?: number; /** o pai, onde conta */ sire?: number;
+  /** quando foi gerado, quando sai da mãe e quando está pronto */ since: number; out: number; due: number; laid: boolean; /** a toca em que foi posto, se foi */ den?: number; /** os instantes que passou debaixo de quem o pôs (ver tend.ts) */ sat?: number; /** ardeu antes de se abrir */ burnt?: boolean; /** o pai, onde conta */ sire?: number;
 }
 export interface Nursery { next: number; all: Unborn[]; /** se pode haver ovos */ eggs: boolean; /** nascidos da mãe, ovos postos, abertos, comidos, e acabados à espera */ count: [born: number, laid: number, hatched: number, eaten: number, spent: number]; told: { lays: boolean; waited: boolean } }
 export const noNursery = (): Nursery => ({ next: 1, all: [], eggs: false, count: [0, 0, 0, 0, 0], told: { lays: false, waited: false } });

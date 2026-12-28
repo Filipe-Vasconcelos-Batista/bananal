@@ -5,6 +5,7 @@ import { narrate } from '../src/chronicle.ts';
 import { G, inherit } from '../src/engine/genome.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { type Unborn } from '../src/engine/nursery.ts';
+import { tileAt } from '../src/engine/terrain.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 import { welcome } from '../src/newcomers.ts';
 
@@ -38,4 +39,9 @@ test('com «casal» o pai também sente o ovo, aquece-o, não o come e dá de co
 test('zelar e vigiar podem ser negativos: aí não fazem nada nem custam nada, e ao acaso não sobem', () => {
   const s = mother(-0.8), z = mother(0), out = [s, z].map(({ w, c, x }) => { const t0 = w.tick; while (!w.nursery!.count[2] && w.tick < t0 + 5000) { w.tick += 10; w['incubate'](w.nursery!); } assert.equal(w.dearest(c), null); assert.equal(x.sat, undefined); return [w.tick - t0, c.energy]; }); assert.deepEqual(out[0], out[1]);
   const rng = new Rng(7); for (const [gene, free] of [[G.tend, true], [G.ward, true], [G.defend, false]] as const) { let sum = 0; const n = 400; for (let k = 0; k < n; k++) { let g = s.c.genome.slice(); g[gene] = 0; for (let i = 0; i < 60; i++) { const next = g.slice(); inherit(gene, next, g, null, rng); g = next; } sum += g[gene]!; } if (free) assert.ok(Math.abs(sum / n) < 0.06, `${sum / n}`); else assert.ok(sum / n > 0.1, `${sum / n}`); }
+});
+test('o fogo queima os ovos do chão, e não os que estão numa toca', () => {
+  const burn = (den: number) => { const { w, x, pass } = mother(0); if (den) { x.den = den; w['nests'].set(x.id, den); } const eggs = w.scorchFruit(new Set([tileAt(w.fx[0]!, w.fy[0]!)])); if (!den) pass(10); return [eggs, w.nursery!.all.length, w.nursery!.count[3]]; };
+  assert.deepEqual(burn(0), [1, 0, 0]); assert.deepEqual(burn(7), [0, 1, 0]);
+  const told = (ovos: number) => narrate({ tick: 1, type: 'fogo', data: { casas: 80, onde: 'no norte', arvores: 1, mortos: 0, ...(ovos && { ovos }), horas: 9, tempo: 'sol' } } as never)!.text; assert.match(told(1), /Ardeu um ovo/); assert.match(told(3), /Arderam 3 ovos/); assert.doesNotMatch(told(0), /ovo/);
 });

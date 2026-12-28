@@ -1589,7 +1589,7 @@ export class World {
     for (const x of [...v.all]) {
       if (!x.laid) { if (this.tick < x.out) continue; const c = this.byId.get(x.mother); if (!c || c.health <= 0) continue; if (this.birth(v, c, x) && !x.laid) gone.add(x); continue; }
       if (x.den && !this.burrows!.holes.some((h) => h.id === x.den)) { x.den = 0; this.nests.delete(x.id); }
-      const i = eggAt.get(x.id); if (i === undefined || this.fl[i]! < 1) { if (i !== undefined) this.fe[i] = 0; gone.add(x); v.count[3]++; continue; }
+      const i = eggAt.get(x.id); if (i === undefined || this.fl[i]! < 1) { if (i !== undefined) this.fe[i] = 0; gone.add(x); if (!x.burnt) v.count[3]++; continue; }
       const lap = this.tending ? this.brood(this.tending, x, this.fx[i]!, this.fy[i]!) + (x.sire ? this.brood(this.tending, x, this.fx[i]!, this.fy[i]!, x.sire) : 0) : 0; if (this.tick < x.due) continue;
       if (!thaws(x.genome[G.wait]!, growth + lap) || this.creatures.length >= MAX_CREATURES) { x.energy -= x.whole * IDLES * TURNS / DAY; this.fv[i] = x.energy; if (x.energy < YOLK * x.whole) { this.fe[i] = 0; this.fb[i] = this.tick; gone.add(x); v.count[4]++; } continue; }
       const px = this.fx[i]!, py = this.fy[i]!, held = this.tick - x.due, c = this.byId.get(x.mother) ?? null; this.fk[i] = 0; this.fe[i] = 0; this.deliver(x, c, px, py); gone.add(x); v.count[2]++;
@@ -1929,10 +1929,17 @@ export class World {
   }
   /** Este bicho morreu queimado. */
   scorched(c: Creature): void { this.exposed.set(c.id, 'fogo'); }
-  /** A fruta caída nestas casas ardeu. A que ainda está na árvore também. */
-  scorchFruit(tiles: ReadonlySet<number>): void { for (let i = 0; i < this.nf; i++) if (this.fk[i] === BANANA && tiles.has(tileAt(this.fx[i]!, this.fy[i]!))) this.fk[i] = 0; }
+  /** A fruta caída nestas casas ardeu. A que ainda está na árvore também, e os ovos que não estejam numa toca. Diz quantos ovos. */
+  scorchFruit(tiles: ReadonlySet<number>): number {
+    let eggs = 0;
+    for (let i = 0; i < this.nf; i++) {
+      const egg = this.fe[i]!; if (!this.fk[i] || this.fk[i] !== BANANA && !egg || !tiles.has(tileAt(this.fx[i]!, this.fy[i]!))) continue;
+      if (egg) { const x = this.nursery?.all.find((o) => o.id === egg); if (!x || x.den) continue; x.burnt = true; eggs++; } this.fk[i] = 0;
+    }
+    return eggs;
+  }
   /** Apagou-se um fogo que merece notícia. */
-  burnedDown(b: Blaze): void { this.emit('fogo', { casas: b.size, onde: this.whereabouts((b.at % TW + 0.5) * TILE, (Math.floor(b.at / TW) + 0.5) * TILE), arvores: b.trees, mortos: b.dead, horas: Math.max(1, Math.round((this.tick - b.since) / (DAY / 24))), tempo: this.weather }); }
+  burnedDown(b: Blaze): void { this.emit('fogo', { casas: b.size, onde: this.whereabouts((b.at % TW + 0.5) * TILE, (Math.floor(b.at / TW) + 0.5) * TILE), arvores: b.trees, mortos: b.dead, ...(b.eggs && { ovos: b.eggs }), horas: Math.max(1, Math.round((this.tick - b.since) / (DAY / 24))), tempo: this.weather }); }
   speak(astray = false): void { const had = this.extras; this.shout = new Shout(astray); this.wake(); this.adjust(had); }
   /** A partir daqui todos decidem ao mesmo tempo, e só depois agem. */
   unison(): void { this.atOnce = new AtOnce(); }

@@ -13,7 +13,7 @@ import type { Creature, Tree, World } from './world.ts';
  * ardeu. Com o tempo de sempre morre quase logo. Numa seca, e com o mato fechado, vai longe.
  *
  * Quem está em cima de uma casa a arder queima-se. Quem voa ou está numa toca, não. Todos sentem o calor de perto e de que lado vem, e ninguém nasce a saber o
- * que isso é. A fruta no chão arde, e a erva e as folhas também. Fica cinza: o que a lenha tinha tirado de baixo da terra volta ao chão, onde o chão conta.
+ * que isso é. A fruta no chão arde, e a erva, as folhas e os ovos também, menos os que estão numa toca. Fica cinza: o que a lenha tinha tirado de baixo da terra volta ao chão, onde o chão conta.
  *
  * Uma árvore que apanha fogo morre muitas vezes. Há um gene novo, `cortiça`, que começa a zero em todas: quanto mais tiver, mais vezes escapa, e paga-o todos
  * os dias em fruta, haja fogo ou não.
@@ -51,7 +51,7 @@ export const perishes = (cork: number): number => KILLS - (KILLS - SPARED) * cor
 /** Um ano de fogos: quantos raios pegaram, casas que arderam, árvores apanhadas, e das apanhadas as que morreram. */
 export type Burnt = [fires: number, tiles: number, trees: number, killed: number];
 /** O fogo de agora: casas que já arderam, onde começou, árvores e bichos que matou. */
-export interface Blaze { size: number; at: number; since: number; trees: number; dead: number }
+export interface Blaze { size: number; at: number; since: number; trees: number; dead: number; /** ovos que arderam no chão */ eggs?: number }
 export interface SavedFire { rng: [number, number, number, number]; burning: [number, number][]; year: Burnt; last: Burnt | null; blaze: Blaze | null; told: [size: number, tick: number] }
 const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 
@@ -97,7 +97,7 @@ export class Fire {
   /** Pega a estas casas: a fruta que lá está perde-se, e as árvores podem morrer. */
   private light(w: World, tiles: readonly number[]): void {
     const now = new Set(tiles); for (const i of tiles) this.burning.set(i, w.tick + LASTS); this.year[1] += tiles.length; if (this.blaze) this.blaze.size += tiles.length;
-    w.scorchFruit(now);
+    const eggs = w.scorchFruit(now); if (eggs && this.blaze) this.blaze.eggs = (this.blaze.eggs ?? 0) + eggs;
     const since = this.blaze?.since ?? w.tick, by = (t: Tree): boolean => { const x = Math.floor(t.x / TILE), y = Math.floor(t.y / TILE); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (now.has((y + dy) * TW + x + dx) && Math.hypot((x + dx + 0.5) * TILE - t.x, (y + dy + 0.5) * TILE - t.y) <= EDGE) return true; return false; };
     for (const t of w.trees) { if (t.dies < w.tick || t.singed === since || !by(t)) continue; t.singed = since; w.unseal(t, since); if (t.leaves !== undefined) t.leaves = 0; this.year[2]++; if (this.rng.chance(perishes(this.corkOf(w.trees, t)))) { t.dies = w.tick - 1; this.year[3]++; if (this.blaze) this.blaze.trees++; } }
   }
