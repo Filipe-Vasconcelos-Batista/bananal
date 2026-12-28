@@ -75,7 +75,7 @@ const RULES: [string, [string, string][]][] = [
     ['familia', 'Aprender com a família: a avó, um irmão ou uma tia podem ensinar uma cria que não tem perto quem a gerou (traz a regra de aprender com ele)'],
     ['gostar', 'Gostar das crias: a alguns pode saber bem tê-las por perto, e o cérebro voltar a abrir-se quando nascem (traz as regras de afinar e de criar)'],
     ['gigantes', 'Sem tamanho máximo: um corpo pode ser muito maior do que os de sempre, e só o travam a comida, as pernas e o calor'],
-    ['durar', 'Uns podem viver mais anos: o corpo repara-se mais, e gasta mais todos os dias'],
+    ['durar', 'Uns podem viver mais ou menos anos: quem se repara mais dura mais, e gasta mais todos os dias'],
     ['represas', 'Represas: quem as fizer põe paus no rio, e nasce um charco que serve a todos'],
     ['crescer', 'Árvores que crescem: nascem rasteiras, e umas têm pressa e outras duram'],
     ['travo', 'Fruta verde dura: há árvores que não a deixam comer antes de tempo'],

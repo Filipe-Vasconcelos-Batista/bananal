@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
 import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
-import { decodeGenome, encodeGenome, G } from '../src/engine/genome.ts';
+import { decodeGenome, encodeGenome, G, inherit } from '../src/engine/genome.ts';
 import { DAYS, keepOf, lastsOf, LONGEST, MANY, REPAIR } from '../src/engine/lasting.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 import { bodyOf } from '../src/glossary.ts';
@@ -16,6 +16,10 @@ const body = (c: Creature) => [c.r, c.size, c.emax, c.vmax, c.upkeep, c.stage, c
 test('a zero é a vida de hoje sem custo, e o que se paga é um quinto do que a vida cresceu', () => {
   assert.equal(lastsOf(0), 1); assert.equal(keepOf(0), 1); assert.equal(lastsOf(1), LONGEST); near(keepOf(1), 1 + REPAIR);
   for (const g of [0.1, 0.5, 0.9]) { near(lastsOf(g + 0.1) / lastsOf(g), lastsOf(0.1)); near(keepOf(g) - 1, REPAIR * (lastsOf(g) - 1)); }
+});
+test('o outro lado é a troca ao contrário: metade da vida e menos um décimo do gasto; o gene desce abaixo de zero sozinho, e a ficha di-lo', () => {
+  assert.equal(lastsOf(-1), 1 / LONGEST); near(keepOf(-1), 1 - REPAIR / 2); assert.match(endures({ gene: -1, lives: 0.7, usual: 1.4, costs: -0.1 }), /0,7 anos, em vez de 1,4\. Em troca, gasta menos 10%/);
+  const w = new World(5); w.outlast(); run(w, 300); const m = w.creatures[0]!.genome.slice(); let low = 0; for (let i = 0; i < 200; i++) { inherit(G.last, m, m, null, w.rng); low = Math.min(low, m[G.last]!); assert.ok(m[G.last]! >= -1 && m[G.last]! <= 1); } assert.ok(low < 0); m[G.last] = -0.5; assert.equal(decodeGenome(encodeGenome(m))[G.last], -0.5);
 });
 test('muda a vida e o gasto parado, e mais nada do corpo; com o ritmo, as duas contas multiplicam-se', () => {
   const w = new World(5); w.dawdle(); w.outlast(); run(w, 300); const c = w.creatures[0]!;

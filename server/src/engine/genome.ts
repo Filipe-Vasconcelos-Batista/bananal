@@ -152,7 +152,7 @@ export function randomGenome(rng: Rng, growing = false): Genome {
 }
 
 /** O menor valor de um gene do corpo. Três dos que fazem a forma (ver shape.ts) contam para dois lados, de −1 a 1, com o corpo de sempre a meio, e mudam por passos do dobro do tamanho. */
-export const lowest = (gene: number): number => gene === G.long || gene === G.front || gene === G.place ? -1 : 0;
+export const lowest = (gene: number): number => gene === G.long || gene === G.front || gene === G.place || gene === G.last ? -1 : 0;
 
 /** Onde nenhuma cópia é perfeita, as crias mudam pelo menos como se o gene da mutação valesse isto. */
 export const SLIP = 0.5;

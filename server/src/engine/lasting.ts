@@ -6,6 +6,9 @@ import type { Creature, World } from './world.ts';
  * Durar. Um corpo estraga-se todos os dias, e o que o mantém de pé é refazer-se. Até aqui todos os do mesmo tamanho o faziam na mesma medida, e por isso duravam o mesmo.
  * O gene `durar` diz quanto trabalho a mais cada um põe nisso. Começa a zero em todos, que é a vida de sempre, sem custo nenhum.
  *
+ * O gene tem dois lados, de −1 a 1. Abaixo de zero é a troca ao contrário: um corpo que se repara menos vive no mínimo metade, e gasta parado menos um décimo. É a vida de quem quase nunca chega a
+ * velho e não ganha nada em pagar por isso.
+ *
  * Quem se repara mais aguenta mais anos antes de morrer de velho, e gasta mais parado, todos os dias, desde que nasce. Paga mesmo que morra de fome em novo e nunca chegue a usar
  * os anos que comprou. Mais nada muda: não é mais forte, não sara mais depressa, e não chega a adulto nem mais cedo nem mais tarde.
  *
@@ -22,7 +25,7 @@ import type { Creature, World } from './world.ts';
 export const LONGEST = 2;
 /** A parte do gasto parado que já hoje vai para reparar o corpo. */
 export const REPAIR = 0.2;
-/** Quantas vezes a vida de sempre dura quem tem este gene. A zero dá 1, sem erro nenhum. */
+/** Quantas vezes a vida de sempre dura quem tem este gene: de metade, a −1, ao dobro, a 1. A zero dá 1, sem erro nenhum. */
 export const lastsOf = (gene: number): number => LONGEST ** gene;
 /** Quantas vezes o de sempre gasta parado. */
 export const keepOf = (gene: number): number => 1 + REPAIR * (lastsOf(gene) - 1);
