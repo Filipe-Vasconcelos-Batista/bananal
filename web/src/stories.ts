@@ -239,7 +239,7 @@ export const STORIES: Story[] = [
     body: [
       'A Maresia nasceu só mar, e nasceu pobre. Durante os primeiros trinta anos nunca fechou um ano com mais de 171 bichos, quase todos a rapar algas nas zonas baixas. No mar largo havia plâncton, mas só os cardumes o comiam.',
       'No ano 29 juntei um gene para coar a água, a zero em todos. Traz um preço: trava quem nada e rapa pior o fundo. Seis anos depois o cronista encontrou a primeira espécie que o fazia, os Tropilopus algivorus.',
-      'No ano 44 a média do gene ia em 0,60. Quase metade da energia que se comia vinha de coar, metade dos bichos vivia no mar largo e havia 361, mais do dobro do costume. Alguns tinham crescido para lá do maior corpo que ali cabia antes: uma boca larga apanha mais água.',
+      'No ano 44 a média do gene ia em 0,60. Quase metade da energia que se comia vinha de coar, metade dos bichos vivia no mar largo e havia 361, mais do dobro do costume. Numa cópia desse ano, 86 de 333 eram maiores do que o maior corpo que ali cabia antes, e o maior de todos pesava umas três vezes isso. Uma boca larga apanha mais água.',
       'Não foi só bom. Quem coava ficou com o lugar dos outros. No fim desse ano acabou-se a gente da penúltima fonte, e desde então todos descendem de um só bicho, o Júlio. No ano seguinte chegaram o frio e o calor, e ao fim de mais um ano restavam 171.',
       'Os grandes não ficaram. No ano 65 havia 481 bichos e quase todos coavam, mas tinham encolhido para cerca de metade do comprimento. O mar largo encheu-se de gente miúda, mais parecida com sardinhas do que com baleias.',
     ],
