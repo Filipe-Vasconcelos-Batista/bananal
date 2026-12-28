@@ -37,3 +37,10 @@ test('a crónica diz o tamanho que têm e do que vivem', () => {
   const g = randomGenome(new Rng(2)); g.fill(0); g.set(SWIMMER); g[G.size] = 0.1; const tell = () => narrate({ tick: 0, type: 'espécie', data: { id: 1, nome: 'A b', paiNome: null, berco: 1, dieta: 0, agua: 1, tamanho: 0.1, genoma: encodeGenome(g) } })!.text;
   assert.match(tell(), /miúdos e pastam algas/); g[G.sieve] = 0.6; g[G.giant] = 0.6; assert.match(tell(), /maiores do que qualquer bicho de antigamente e comem algas e o plâncton/);
 });
+test('uma boca aberta engole quem lá cabe, e só quem lá cabe', () => {
+  const meet = (size: number, gene: number, v = 1.5) => { const w = sea(); w.sift(); w.gape(); const { c } = put(w, gene, 1), { c: o } = put(w, 0, size); c.genome[G.diet] = 0.5; c.r = 14; o.r = size * 10; o.x = c.x + 6; o.y = c.y; c.a = 0; c.v = v; c.energy = c.emax * 0.3; w['index']();
+    for (let i = 0; i < 200 && o.health > 0; i++) { w.tick++; w['engulf'](w.gulp!); } return { w, c, o }; };
+  const { w, c, o } = meet(0.4, 1); assert.equal(o.health, 0); assert.equal(o.attacker, c.id); const e = c.energy; w['bury'](); assert.ok(!w.byId.has(o.id)); assert.ok(c.energy > e, 'a carne foi para quem o engoliu'); assert.equal(w['gulped'].size, 0);
+  const said = narrate(w.events.find((x) => x.type === 'engolir')!)!; assert.match(said.text, /boca aberta/); assert.doesNotMatch(said.text, /undefined|NaN/);
+  assert.ok(meet(0.9, 1).o.health > 0, 'não cabe'); assert.ok(meet(0.4, 0).o.health > 0, 'não coa'); assert.ok(meet(0.4, 1, 0).o.health > 0, 'está parado'); assert.throws(() => sea().gape());
+});
