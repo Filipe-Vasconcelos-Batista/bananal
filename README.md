@@ -319,6 +319,7 @@ Ninguém lhes ensinou a virar na direção da comida. A ilha dos 55% é dominada
 | Aprendem a evitar a fruta que faz mal? | Não sei. Onde a cor da árvore diz qual é a venenosa, os bichos ligaram mais à opinião que tinham dela, nas cinco ilhas, mas a diferença não passou o limite. Em todas subiu um fígado que resiste ao veneno |
 | O que os pais aprenderam a viver ajuda as crias a chegar a adultas? | Sim, um pouco. Chegaram a adultas 27,6% das que copiavam o cérebro que quem as gerou tem hoje, e 26,9% das que copiavam aquele com que ele nasceu. Foi assim nas cinco ilhas |
 | Aprender com quem nos gerou é melhor do que não aprender com ninguém? | Sim. Chegaram a adultas 32,7% das que copiavam um pouco do cérebro de quem as gerou, e 31,3% das que não copiavam ninguém. Foi assim nas cinco ilhas |
+| A evolução abre o cérebro sozinha, onde se pode aprender com quem nos gerou? | Não sei. Os genes que o abrem subiram de zero até 0,208 onde se aprende e até 0,226 onde não, e a diferença não passou o limite |
 | Nascer por acabar espalha-se, se cada um puder? | Não sei. O gene ficou em 0,055 onde conta e em 0,185 onde não faz nada, mais baixo nas cinco ilhas, mas a diferença não passou o limite |
 | Se o mar ficar sem ar, vai mais gente viver para terra? | Não sei. Viviam em terra 128,0 bichos onde a falta de ar matava e 152,9 onde não, mas a diferença não passou o limite |
 | Onde há menos comida, vive-se mais devagar? | Não sei. O gene que abranda o corpo ficou em 0,07 com pouca comida e em 0,06 com muita, e um gene igual que não faz nada subiu o mesmo ou mais |
