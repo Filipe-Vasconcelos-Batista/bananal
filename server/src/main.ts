@@ -140,8 +140,6 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   if (!saved && rules.sleep) nextWorld.tuck();
   if (!saved && (rules.ebb || rules.moon)) nextWorld.swash();
   if (!saved && rules.moon) nextWorld.wax();
-  if (!saved && rules.fish) nextWorld.school();
-  if (!saved && rules.salts) nextWorld.brew();
   if (!saved && rules.frost) nextWorld.frost();
   if (!saved && rules.crust) nextWorld.rise();
   if (!saved && rules.peaks) nextWorld.summits();
@@ -150,6 +148,9 @@ function openIsland(name: string, rules: { climate?: boolean; flora?: boolean; s
   // A terra nua precisa das fontes, e as fontes de que a vida comece no mar.
   const wells = !!(rules.springs || rules.naked);
   if (!saved && (rules.sea || rules.bare || wells)) nextWorld.spring(!!rules.bare);
+  // Os cardumes vivos e os sais precisam das algas do mar, e por isso só vêm depois delas.
+  if (!saved && rules.fish) nextWorld.school();
+  if (!saved && rules.salts) nextWorld.brew();
   if (!saved && rules.seabirds) nextWorld.skim();
   if (!saved && rules.larder) nextWorld.hoard();
   if (!saved && wells) nextWorld.well();
