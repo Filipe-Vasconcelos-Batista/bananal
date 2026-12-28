@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { H, TH, TW, W } from '../src/engine/config.ts';
 import { THIN } from '../src/engine/brine.ts';
 import { BEAT, TOP, type Depths } from '../src/engine/depths.ts';
-import { ARRIVES, FISH, hits, isLiving, LEAST, leftOver, live, MOST, newcomer, settle, shoaling, SPLIT, WEAN, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
+import { ARRIVES, FISH, hits, isLiving, LEAST, leftOver, live, MOST, SCATTERED, newcomer, settle, shoaling, SPLIT, WEAN, type FishGenes, type Fishery, type Living, type Sea } from '../src/engine/fish.ts';
 import { outside, ROCKY, ROOM, SLIPS, STUCK } from '../src/engine/rocks.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { narrate } from '../src/chronicle.ts';
@@ -33,7 +33,7 @@ test('apertado é mais difícil de apanhar e come menos; em baixo não se come',
   assert.ok(hits(fish([0, 1, 0])) < 0.5 * hits(fish())); const grown = (g: FishGenes) => { const s = fish(g), sea = water(0.8), rng = new Rng(5); for (let i = 0; i < 20; i++) live(s, sea, rng); return total(s); };
   assert.ok(grown([0, 1, 0]) < grown([0, 0, 0])); assert.ok(grown([0, 0, 1]) < grown([0, 0, 0])); assert.ok(fish([0, 0, 1]).low > 0 && fish().low === 0); assert.equal(FISH.deep, 2);
 });
-test('quanto menos peixes restam, mais difícil é apanhar um', () => { const at = (top: number) => hits({ ...fish(), top }); assert.ok(at(80) >= 0.5); assert.ok(at(8) < 0.2 * at(80)); assert.ok(at(0) === 0); });
+test('quanto menos peixes restam, mais difícil é apanhar um', () => { const at = (top: number) => hits({ ...fish(), top }); assert.equal(at(SCATTERED), 0.5); assert.ok(at(SCATTERED / 10) < 0.2 * at(SCATTERED)); assert.ok(at(0) === 0); });
 test('com poucos, a corrente só traz outro quando é altura', () => {
   const d = { shoals: [] } as unknown as Depths, f: Fishery = { next: 7, told: [] }; shoaling(d, f, water(1), new Rng(6)); assert.equal(d.shoals.length, 0); shoaling(d, f, { ...water(1), due: true }, new Rng(6)); assert.equal(d.shoals[0]!.id, 7);
 });

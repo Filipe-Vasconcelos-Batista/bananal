@@ -22,7 +22,7 @@ export interface Fishery { next: number; told: string[]; /** Só num mundo que j
 /** Quantos cabem. Muito antes disso costumam faltar as algas. */
 export const MOST = 40 * AREA;
 /** Energia com que se divide, com que começa um trazido pela corrente, e abaixo da qual acaba. */
-export const SPLIT = 80, ARRIVES = 50, LEAST = 4;
+export const SPLIT = 40, ARRIVES = 25, LEAST = 4;
 /** O que gasta por instante cada unidade de energia, e o que lhe somam os genes no máximo. */
 export const KEEP = 0.0007, FLEE_KEEP = 0.15, TIGHT_KEEP = 0.05;
 /** Parte de si que consegue comer numa ronda, onde há muitas algas, e quanto disso fica no corpo. */
@@ -34,7 +34,7 @@ export const DAZZLE = 0.7, CROWDED = 0.35;
 /** Quanto falha quem o procura no meio de algas cerradas. */
 export const SHELTER = 0.7;
 /** Poucos peixes espalhados dão muito trabalho: com este valor de peixe falha-se metade das vezes, e quanto menos restam mais se falha. É por isso que quase nunca se come o último. */
-export const SCATTERED = 80;
+export const SCATTERED = 40;
 /** A corrente traz ovos do mar largo, um cardume por dia, enquanto houver menos do que estes. */
 export const STRAYS = 4;
 /** A parte que nunca desce, com o gene no máximo. */
