@@ -18,6 +18,9 @@ const one = (key: Key, title: string, note: string, top?: number): Plot => ({ ti
 const plots = computed<Plot[]>(() => {
   const h = state.hello, cold = !!h?.climate, belt = !!h?.equator, sea = !!h?.tide && h.tide.split !== null, all: Plot[] = [
     one('pop', 'Habitantes', 'Todos os bichos vivos. Uma subida não diz porquê: tanto pode ser mais comida como menos caçadores.'),
+    one('vida', 'Quanto vivem, em horas', 'A idade antes da qual morre metade dos que nascem, em horas deles, no último ano completo. Um dia tem 24 e uma estação 72. É tão pouco porque quase todos morrem em pequenos, como na natureza. Quem passa daí pode viver muito mais.'),
+    { title: 'Como acabam', top: 100, lines: [{ key: 'estacao', label: 'viveram', hint: 'uma estação ou mais' }, { key: 'fome', label: 'fome', hint: 'morreram dela' }],
+      note: 'Em cada 100 que morreram no último ano completo. Uma descida da fome não diz que há mais comida: podem só ter morrido de outra coisa antes.' },
     { title: 'O verde a espalhar-se', top: 100, lines: [...(h?.springs?.length ? [{ key: 'algas', label: 'mar', hint: 'mar baixo com algas' } as const] : []), ...(h?.naked ? [{ key: 'verde', label: 'terra', hint: 'terra com verde' } as const] : [])],
       note: 'Em cada 100 casas de mar baixo, as que já têm algas, e em cada 100 de terra, as que já têm verde. Conta se lá chegou, e não se há muito.' },
     { title: 'Na ilha nova', lines: [{ key: 'novos', label: 'todos', hint: 'os que lá estão' }, { key: 'nativos', label: 'de lá', hint: 'os que lá nasceram' }],

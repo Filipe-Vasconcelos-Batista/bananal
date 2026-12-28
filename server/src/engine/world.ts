@@ -694,6 +694,7 @@ export class World {
   quality = false;
   /** Se toda a comida enche a reserva por igual, e quem mediu quer saber do que cada um comeu e do que cada cria custou. Para as experiências: não fazem parte do estado guardado. */
   evenFare = false;
+  /** Avisa de cada morte, para quem as conta cá fora. */ passed: ((c: Creature, cause: Cause) => void) | null = null;
   dined: ((c: Creature, gain: number, fare: Fare, raw: number) => void) | null = null;
   /** Se o cheiro da comida diz de onde vem e as árvores têm o gene do perfume (ver perfume.ts). Escolhe-se quando a ilha nasce, com `scented`, e guarda-se com ela. */
   perfume = false;
@@ -3289,7 +3290,7 @@ export class World {
     this.emit('adaptação', { frio: Math.round(cold * 100), quente: Math.round(hot * 100), ...(this.warmth && { corpo: 1 }), ...(k.equator && { equador: 1 }) });
   }
   private die(c: Creature, cause: Cause): void {
-    this.year[cause] = (this.year[cause] ?? 0) + 1;
+    this.year[cause] = (this.year[cause] ?? 0) + 1; this.passed?.(c, cause);
     if (c.plague) this.leave(c, cause === 'fome');
     if (c.den) this.leaveHole(c); if (this.dung) { this.void(c, this.dung, 1); this.dung.guts.delete(c.id); } if (this.salts) { const i = this.squat(c); this.salts.rest(c.id, i, this.inSea(i)); }
     if (this.company) this.shareOut(this.company, c, cause === 'predação');

@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { lived, type Census } from './census.ts';
 import type { Reading } from './instincts.ts';
+import { spanOf, type Span, type Toll } from './lifespan.ts';
 import type { Entry } from './chronicle.ts';
 import { DAY, YEAR } from './engine/config.ts';
 import type { Snapshot, WorldEvent } from './engine/world.ts';
@@ -12,6 +13,7 @@ import type { Sides } from './sides.ts';
 export interface SpeciesRow { id: number; parent: number; name: string; born: number; recognised: number; died: number | null; peak: number; genome: string }
 export interface StatRow extends Sides { tick: number; pop: number; species: number; carn: number; swim: number; food: number; trees: number; gen: number; skill: number | null; /** gene da mutação, em média, em centésimos */ muta: number | null; /** médias dos genes das bananeiras, em centésimos; vazias sem flora */ polpa: number | null; casca: number | null; raiz: number | null; /** neurónios de cada bicho, em média, com uma casa decimal; vazio onde o cérebro não cresce */ neuronios: number | null;
   /** Enxames que vivem das flores e dos restos, e o ferrão e o mel médios, em centésimos; vazios sem insetos. */ flores?: number | null; restos?: number | null; ferrao?: number | null; mel?: number | null; /** o jeito para o estrume e para fiar, em média; vazios onde não os há */ estrume?: number | null; teias?: number | null;
+  /** quanto se viveu no último ano completo (ver lifespan.ts) */ vida?: number | null; estacao?: number | null; fome?: number | null;
   /** Percentagem das mortes por dentada que coube a cada ataque no último ano completo; vazias onde só há um. */ agarrar?: number | null; apertar?: number | null; veneno?: number | null;
   /** Percentagem das mortes por dentada do último ano completo em que morderam pelo menos dois; vazia onde não se caça em companhia. */ juntos?: number | null;
   /** Percentagem da energia do último ano completo que veio do mar fundo; vazia onde lá não há nada. */ fundo?: number | null;
@@ -37,7 +39,7 @@ const LASTING = 5 * YEAR;
 export interface Decade { de: number; nomes: number; duraram: number; cedo: number; bichos: number | null; especies: number | null }
 export interface Decades { agora: number; decadas: Decade[] }
 /** As medidas que vieram depois das primeiras. Uma base mais antiga ganha as colunas ao abrir, vazias no passado. */
-const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados', 'tronco', 'densa', 'emFruta', 'perfume', 'linha1', 'linha2', 'linha3', 'linha4', 'linha5', 'linha6', 'linha7', 'linha8', 'linha9', 'algas', 'verde', 'estrume', 'teias'] as const;
+const LATER = ['skill', 'polpa', 'casca', 'raiz', 'lados', 'pedacos', 'tamOeste', 'tamLeste', 'climaOeste', 'climaLeste', 'muta', 'neuronios', 'flores', 'restos', 'ferrao', 'mel', 'agarrar', 'apertar', 'veneno', 'modos', 'lugares', 'pasto', 'erva', 'juntos', 'noite', 'olhos', 'fundo', 'altura', 'pescoco', 'tocas', 'territorios', 'novos', 'nativos', 'entreCores', 'limpeza', 'guardados', 'roubados', 'tronco', 'densa', 'emFruta', 'perfume', 'linha1', 'linha2', 'linha3', 'linha4', 'linha5', 'linha6', 'linha7', 'linha8', 'linha9', 'algas', 'verde', 'estrume', 'teias', 'vida', 'estacao', 'fome'] as const;
 const COLUMNS = ['tick', 'pop', 'species', 'carn', 'swim', 'food', 'trees', 'gen', ...LATER] as const satisfies (keyof StatRow)[];
 
 /** De quanto em quanto tempo se guarda uma cópia inteira do mundo, e quantas se guardam ao todo. Cada uma ocupa entre 1 e 2 MB. */
@@ -69,6 +71,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS album(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS ages(since INTEGER PRIMARY KEY, body TEXT);
+      CREATE TABLE IF NOT EXISTS tolls(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS instincts(tick INTEGER PRIMARY KEY, body TEXT);`);
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
     for (const c of LATER) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
@@ -85,7 +88,7 @@ export class Store {
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM atlas WHERE tick > ?').run(tick); this.mapped = this.charted().length > 0;
     this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
-    this.db.prepare('DELETE FROM instincts WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM instincts WHERE tick > ?').run(tick); this.db.prepare('DELETE FROM tolls WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM album WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM ranges WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
@@ -227,6 +230,10 @@ export class Store {
     const rows = this.db.prepare('SELECT tick, body FROM ranges WHERE tick >= ? AND (tick % ? = 0 OR tick = ? OR tick = ?) ORDER BY tick').all(start, stride, a, b) as { tick: number; body: string }[];
     return { since: a, rows: rows.map((r) => ({ tick: r.tick, ranges: JSON.parse(r.body) as Range[] })) };
   }
+  /** Guarda quem morreu na estação que acaba neste instante. */
+  bury(tick: number, t: Toll): void { this.db.prepare('INSERT OR REPLACE INTO tolls VALUES(?, ?)').run(tick, JSON.stringify(t)); }
+  /** Quanto se viveu nas quatro estações que acabaram até este instante. */
+  span(tick: number): Span { return spanOf((this.db.prepare('SELECT body FROM tolls WHERE tick <= ? ORDER BY tick DESC LIMIT 4').all(tick) as { body: string }[]).map((r) => JSON.parse(r.body) as Toll)); }
   /** Guarda a prova dos instintos deste ano (ver instincts.ts) e devolve todas, da mais antiga à mais nova. */
   asked(tick: number, r: Reading): { tick: number; read: Reading }[] {
     this.db.prepare('INSERT OR REPLACE INTO instincts VALUES(?, ?)').run(tick, JSON.stringify(r));
