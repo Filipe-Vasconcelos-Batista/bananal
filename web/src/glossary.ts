@@ -72,4 +72,5 @@ export const MEANS = [
   'Quanto se atira a quem estiver a morder alguém ao seu lado. Cada golpe gasta energia, e um corpo maior magoa quem se chega a ele. Vários ao mesmo tempo já metem respeito.',
   'Que parte do tempo de se formar a cria passa num ovo, cá fora. A mãe fica livre mais cedo, mas o ovo não foge e qualquer um o pode comer.',
   'Quanto calor tem de haver para um ovo pronto se abrir. Pode esperar que o inverno passe, mas vai gastando o que tem.',
+  'Quanto se atira a quem se chegar à fruta que enterrou ou ao ovo que pôs. Só o pode fazer se estiver por perto. Cada golpe gasta energia, e um corpo maior magoa-o de volta.',
 ];
