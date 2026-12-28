@@ -63,4 +63,6 @@ export const MEANS = [
   'Quantas vezes o corpo é maior do que o tamanho dele daria. Um corpo assim pesa muito mais, e paga-o em comida, em pernas e em calor.',
   'Quanto aprende, em cria, com a avó, um irmão adulto ou uma tia, quando não tem perto quem o gerou. Só serve a quem tem o cérebro por fechar.',
   'Quanto a boca coa a água e fica com o plâncton, como a das baleias. Trava quem nada e rapa pior as algas do fundo.',
+  'Quanto da sua energia passa a quem está encostado a ele e mais vazio. Quem dá fica com menos.',
+  'O quão parecido com ele tem de ser quem recebe. A zero, dá a qualquer um.',
 ];
