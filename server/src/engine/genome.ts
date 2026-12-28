@@ -4,11 +4,11 @@ import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
 /** Genes do corpo, em [0,1], menos três da forma (ver `lowest`). A ordem faz parte do formato guardado. */
-export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar', 'comprido', 'frente', 'cauda', 'barbatanas', 'lugar', 'figado', 'ritmo', 'mos', 'obra', 'abreCorpo', 'abreComida', 'abreBichos', 'abreSitio', 'abreCheiro', 'abreOuvido', 'fecho', 'porAcabar', 'ficar', 'sangue', 'durar', 'gostar', 'reabrir', 'gigante', 'familia', 'coar', 'repartir', 'aosSeus', 'prender', 'retribuir'] as const;
-export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33, long: 34, front: 35, tail: 36, fins: 37, place: 38, liver: 39, pace: 40, mill: 41, dam: 42, openBody: 43, openFood: 44, openOthers: 45, openPlace: 46, openSmell: 47, openSound: 48, shut: 49, undone: 50, stay: 51, blood: 52, last: 53, fond: 54, reopen: 55, giant: 56, clan: 57, sieve: 58, share: 59, own: 60, anchor: 61, repay: 62 } as const;
+export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar', 'comprido', 'frente', 'cauda', 'barbatanas', 'lugar', 'figado', 'ritmo', 'mos', 'obra', 'abreCorpo', 'abreComida', 'abreBichos', 'abreSitio', 'abreCheiro', 'abreOuvido', 'fecho', 'porAcabar', 'ficar', 'sangue', 'durar', 'gostar', 'reabrir', 'gigante', 'familia', 'coar', 'repartir', 'aosSeus', 'prender', 'retribuir', 'hibernar'] as const;
+export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33, long: 34, front: 35, tail: 36, fins: 37, place: 38, liver: 39, pace: 40, mill: 41, dam: 42, openBody: 43, openFood: 44, openOthers: 45, openPlace: 46, openSmell: 47, openSound: 48, shut: 49, undone: 50, stay: 51, blood: 52, last: 53, fond: 54, reopen: 55, giant: 56, clan: 57, sieve: 58, share: 59, own: 60, anchor: 61, repay: 62, torpor: 63 } as const;
 export const NG = GENES.length;
 /**
- * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga, o pelo, a juba, o paladar, a forma do corpo, o fígado, o ritmo, as mós, a obra, os sentidos por fechar, o corpo por acabar e o ficar com as crias, o sangue, o durar, o gostar, o reabrir, o gigante, o da família, o coar, o repartir, a quem, o prender e o retribuir vieram depois e ficam à parte: não contam para separar espécies
+ * Genes que existem desde o princípio. O cuidado, o fôlego, as asas, o aprender, a carapaça, os dentes, o cantil, os ataques, as resistências, a escolha de par, os olhos de noite, o mergulho, o pescoço, o escavar, as patas, o guardar, a barriga, o pelo, a juba, o paladar, a forma do corpo, o fígado, o ritmo, as mós, a obra, os sentidos por fechar, o corpo por acabar e o ficar com as crias, o sangue, o durar, o gostar, o reabrir, o gigante, o da família, o coar, o repartir, a quem, o prender, o retribuir e o hibernar vieram depois e ficam à parte: não contam para separar espécies
  * e sorteiam-se com outro dado (ver `inherit`), para que uma ilha sem essas regras viva exatamente a mesma história.
  */
 const OLD = 10;
@@ -47,7 +47,7 @@ const LATER: readonly (readonly [gene: number, born: number])[] = [
   [G.clan, 0],
   [G.sieve, 0],
   [G.share, 0], [G.own, 0],
-  [G.anchor, 0], [G.repay, 0],
+  [G.anchor, 0], [G.repay, 0], [G.torpor, 0],
 ];
 
 export const INPUTS = [
