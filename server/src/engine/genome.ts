@@ -3,7 +3,7 @@ import { BORN, DUPLICATE, LOSE, SLOTS } from './mind.ts';
 import type { Rng } from './rng.ts';
 import { MIDDLE } from './stamina.ts';
 
-/** Genes do corpo, em [0,1], menos três da forma (ver `lowest`). A ordem faz parte do formato guardado. */
+/** Genes do corpo, em [0,1], menos os que podem ser negativos (ver `lowest`). A ordem faz parte do formato guardado. */
 export const GENES = ['tamanho', 'velocidade', 'visao', 'campo', 'dieta', 'agua', 'investimento', 'mutacao', 'cor', 'padrao', 'cuidado', 'folego', 'asas', 'aprende', 'carapaca', 'dentes', 'cantil', 'aperto', 'veneno', 'pele', 'escorrega', 'antidoto', 'exigencia', 'gosto', 'noite', 'mergulho', 'pescoco', 'escavar', 'patas', 'guarda', 'barriga', 'pelo', 'juba', 'paladar', 'comprido', 'frente', 'cauda', 'barbatanas', 'lugar', 'figado', 'ritmo', 'mos', 'obra', 'abreCorpo', 'abreComida', 'abreBichos', 'abreSitio', 'abreCheiro', 'abreOuvido', 'fecho', 'porAcabar', 'ficar', 'sangue', 'durar', 'gostar', 'reabrir', 'gigante', 'familia', 'coar', 'repartir', 'aosSeus', 'prender', 'retribuir', 'hibernar', 'fama', 'defender', 'ovo', 'esperar', 'vigiar', 'zelar'] as const;
 export const G = { size: 0, speed: 1, vision: 2, fov: 3, diet: 4, aqua: 5, invest: 6, mutation: 7, hue: 8, pattern: 9, care: 10, breath: 11, wings: 12, learn: 13, shell: 14, teeth: 15, flask: 16, squeeze: 17, venom: 18, skin: 19, slip: 20, antidote: 21, choosy: 22, fancy: 23, night: 24, dive: 25, neck: 26, dig: 27, legs: 28, hoard: 29, gut: 30, fur: 31, mane: 32, palate: 33, long: 34, front: 35, tail: 36, fins: 37, place: 38, liver: 39, pace: 40, mill: 41, dam: 42, openBody: 43, openFood: 44, openOthers: 45, openPlace: 46, openSmell: 47, openSound: 48, shut: 49, undone: 50, stay: 51, blood: 52, last: 53, fond: 54, reopen: 55, giant: 56, clan: 57, sieve: 58, share: 59, own: 60, anchor: 61, repay: 62, torpor: 63, fame: 64, defend: 65, egg: 66, wait: 67, ward: 68, tend: 69 } as const;
 export const NG = GENES.length;
@@ -155,7 +155,12 @@ export function randomGenome(rng: Rng, growing = false): Genome {
 }
 
 /** O menor valor de um gene do corpo. Três dos que fazem a forma (ver shape.ts) contam para dois lados, de −1 a 1, com o corpo de sempre a meio, e mudam por passos do dobro do tamanho. */
-export const lowest = (gene: number): number => gene === G.long || gene === G.front || gene === G.place || gene === G.last ? -1 : 0;
+/**
+ * Onde fica o fundo de um gene. Quase todos param no zero, e quem lá está só pode mudar para cima: mesmo um gene que não sirva para nada vai subindo sozinho. Nos que podem ser negativos isso não
+ * acontece. Abaixo de zero não fazem nada nem custam nada, e quem os usa pergunta sempre se são maiores do que zero. Se um gene desses for inútil, a média fica à volta de zero; se subir, é porque
+ * compensa. A ideia foi dada numa conversa. Um gene novo deve nascer assim.
+ */
+export const lowest = (gene: number): number => gene === G.ward || gene === G.tend || gene === G.long || gene === G.front || gene === G.place || gene === G.last ? -1 : 0;
 
 /** Onde nenhuma cópia é perfeita, as crias mudam pelo menos como se o gene da mutação valesse isto. */
 export const SLIP = 0.5;

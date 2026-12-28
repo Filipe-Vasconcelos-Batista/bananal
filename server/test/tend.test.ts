@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { expects } from '../../web/src/nursery.ts';
 import { narrate } from '../src/chronicle.ts';
-import { G } from '../src/engine/genome.ts';
+import { G, inherit } from '../src/engine/genome.ts';
+import { Rng } from '../src/engine/rng.ts';
 import { type Unborn } from '../src/engine/nursery.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 import { welcome } from '../src/newcomers.ts';
@@ -33,4 +34,8 @@ test('com «casal» o pai também sente o ovo, aquece-o, não o come e dá de co
   const s = mother(0), { w, c, x } = s; assert.equal(x.sire, undefined); w.pairUp(); const f = w.spawn(c.genome.slice(), c.x, c.y, null, 60); f.born = -99999; f.stage = 99; f.genome[G.tend] = 1; x.sire = f.id; w['sires'].set(x.id, f.id); w['dearsAt'] = -1; assert.ok(w.dearest(f)); assert.equal(w.dearest(c), null);
   const e0 = f.energy = f.emax; s.pass(100); assert.ok(f.energy < e0 && x.sat! >= 100); const again = World.load(JSON.parse(print(w))); assert.equal(print(again), print(w)); assert.equal(again['sires'].get(x.id), f.id); while (!w.nursery!.count[2]) s.pass(10);
   const k = w.creatures.at(-1)!; assert.equal(k.sire, f.id); assert.equal(f.kids, 1); for (const p of [c, f]) { p.x = k.x; p.y = k.y; p.energy = p.emax; p.genome[G.stay] = 0.8; } k.energy = 1; w.events.length = 0; w.nurse(k); assert.ok(c.energy < c.emax && f.energy < f.emax || w.atOnce); const e = w.events.filter((v) => v.type === 'casal'); assert.equal(e.length, 1); assert.doesNotMatch(narrate(e[0]!)!.text, /undefined|NaN/);
+});
+test('zelar e vigiar podem ser negativos: aí não fazem nada nem custam nada, e ao acaso não sobem', () => {
+  const s = mother(-0.8), z = mother(0), out = [s, z].map(({ w, c, x }) => { const t0 = w.tick; while (!w.nursery!.count[2] && w.tick < t0 + 5000) { w.tick += 10; w['incubate'](w.nursery!); } assert.equal(w.dearest(c), null); assert.equal(x.sat, undefined); return [w.tick - t0, c.energy]; }); assert.deepEqual(out[0], out[1]);
+  const rng = new Rng(7); for (const [gene, free] of [[G.tend, true], [G.ward, true], [G.defend, false]] as const) { let sum = 0; const n = 400; for (let k = 0; k < n; k++) { let g = s.c.genome.slice(); g[gene] = 0; for (let i = 0; i < 60; i++) { const next = g.slice(); inherit(gene, next, g, null, rng); g = next; } sum += g[gene]!; } if (free) assert.ok(Math.abs(sum / n) < 0.06, `${sum / n}`); else assert.ok(sum / n > 0.1, `${sum / n}`); }
 });

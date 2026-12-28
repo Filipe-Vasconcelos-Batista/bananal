@@ -10,7 +10,7 @@
  * Só a mãe, porque o outro par só deixa genes e ninguém sabe quem foi. Com a regra `casal` passa a contar também o pai: sente, aquece, alimenta e vigia com os genes que tiver, que são os
  * mesmos dos dois. Não há gene de pai nem de mãe, e nada os obriga a ficar juntos. Se os dois ficarem é porque cada um foi ter com a mesma cria. Uma cópia só tem mãe.
  * Alimentar é outro gene (`ficar`), e afastar os outros é outro (`vigiar`). Nenhum pede os outros.
- * Começa a zero em todos.
+ * Começa a zero em todos, e pode descer abaixo disso, onde não faz nada (ver `lowest` em genome.ts).
  */
 /** A que distância, além do corpo, ainda aquece. */
 export const LAP = 8;

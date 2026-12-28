@@ -1547,7 +1547,7 @@ export class World {
   /** O ovo ou a cria mais próxima deste. Quem são os de cada um conta-se uma vez por instante, e só entre quem tem o gene. */
   dearest(c: Creature): Dear | null {
     if (this.dearsAt !== this.tick) {
-      this.dearsAt = this.tick; this.dears.clear(); const put = (id: number, d: Dear) => { const p = this.byId.get(id); if (!p || !p.genome[G.tend]) return; const l = this.dears.get(id); if (l) l.push(d); else this.dears.set(id, [d]); };
+      this.dearsAt = this.tick; this.dears.clear(); const put = (id: number, d: Dear) => { const p = this.byId.get(id); if (!p || p.genome[G.tend]! <= 0) return; const l = this.dears.get(id); if (l) l.push(d); else this.dears.set(id, [d]); };
       for (const k of this.creatures) if (k.parent && k.health > 0 && this.suckles(k)) { put(k.parent, k); if (k.sire) put(k.sire, k); }
       if (this.nursery?.eggs) for (let i = 0; i < this.nf; i++) if (this.fe[i] && this.fk[i]) { const d = { x: this.fx[i]!, y: this.fy[i]! }; put(this.layer.get(this.fe[i]!) ?? 0, d); put(this.sires.get(this.fe[i]!) ?? 0, d); }
     }
@@ -3647,7 +3647,7 @@ export class World {
     const force = Math.max(0, out[0]!); let pace = 1, { upkeep, vmax } = c;
     if (this.buoy && this.weight && (wet || ford) && c.size > 0.5) { const [keep, quick] = this.borne(c, swim); upkeep *= keep; vmax *= quick; }
     if (this.brine && !air && !wet && !ford) upkeep *= 1 + TOIL * (1 - c.legs);
-    const held = this.moored(c); if (this.anchors && !air) vmax *= 1 - FOOT * g[G.anchor]!; if (this.repaying) upkeep *= 1 + RECALL * g[G.repay]!; if (this.fame) upkeep *= 1 + HEEDS * g[G.fame]!; if (this.tending) upkeep *= 1 + MINDFUL * g[G.tend]!; if (held) upkeep *= 1 - EASE * g[G.anchor]! + (this.reef ? LIME : 0);
+    const held = this.moored(c); if (this.anchors && !air) vmax *= 1 - FOOT * g[G.anchor]!; if (this.repaying) upkeep *= 1 + RECALL * g[G.repay]!; if (this.fame) upkeep *= 1 + HEEDS * g[G.fame]!; if (this.tending) upkeep *= 1 + MINDFUL * Math.max(0, g[G.tend]!); if (held) upkeep *= 1 - EASE * g[G.anchor]! + (this.reef ? LIME : 0);
     if (this.sleep) { vmax *= unsteady(c.tired); if (c.asleep) upkeep *= SAVES; }
     if (this.breath) { pace = paceOf(c.gait, c.wind); c.wind = breathe(c.wind, force, c.gait.lasts, c.tempo); }
     const burying = !!this.larder && this.tick < c.busy; if (burying) pace *= SLOWED;

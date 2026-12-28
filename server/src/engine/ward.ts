@@ -7,7 +7,7 @@
  * Quem pode chegar-se decide-o o gene `aosSeus`, o mesmo de repartir: a zero, ninguém, nem as próprias crias; com ele, só os parecidos, e quanto maior mais parecidos têm de ser.
  * Bate-se em quem lá está, e não em quem ia roubar: ninguém adivinha ao que o outro vem.
  *
- * Custa o mesmo que defender. Gasta energia em cada golpe, e quem é grande magoa quem se chega a ele. Começa a zero em todos.
+ * Custa o mesmo que defender. Gasta energia em cada golpe, e quem é grande magoa quem se chega a ele. Começa a zero em todos, e pode descer abaixo disso, onde não faz nada (ver `lowest` em genome.ts).
  */
 /** De quantos em quantos instantes se bate. */
 export const ROUND = 5;
