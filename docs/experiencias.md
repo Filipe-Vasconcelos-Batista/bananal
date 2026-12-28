@@ -2446,6 +2446,16 @@ Não se sabe se a ajuda vem mais dos genes copiados ou do que se aprendeu a vive
 ./dev.sh server node src/heirs.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
 
+## Depois de uma grande extinção, volta o mesmo mundo?
+
+**Não.** O [critério, a previsão e os números](experiencias/2026-12-27-depois.md) estão à parte. De cinco mundos que já tinham vivido muito fiz duas cópias. Numa delas o céu escureceu um ano inteiro, e quase nada cresceu. No pior dia restavam entre 7% e 49% dos bichos. Depois deixei passar 30 anos.
+
+Comparei o que se faz para viver, e não quem o faz: onde, de quê e com que tamanho. Perto de 61% dos bichos teriam de mudar de vida para o mundo ficar como era, contra 31% na cópia sem fome. Foi para o mesmo lado nos cinco: 0,302 de diferença, com o limite em 0,260. Eu tinha previsto «não sei», porque o mapa e a comida são os mesmos, e enganei-me.
+
+Em quatro dos cinco sobraram sobretudo os grandes, que levam mais reservas no corpo. Os pequenos voltaram a aparecer depois. O número de espécies não ficou claramente maior nem menor: veio outro mundo, e não um mundo mais rico.
+
+Não se sabe se mudaram pelo que se perdeu ou por quem calhou sobrar, porque com tão poucos a sorte pesa muito.
+
 ## De onde vem a carne que se come?
 
 Isto é uma medida, e não uma experiência: não tem critério fixado antes nem várias sementes. São cópias de dois mundos, a Novena no ano 121 e o Pélago no ano 66, paradas num instante e postas a andar à parte. Ficou escrita porque mudou o que vem a seguir.
