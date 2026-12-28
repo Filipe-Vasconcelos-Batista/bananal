@@ -13,7 +13,7 @@ const RULES: [string, [string, string][]][] = [
     ['chuva', 'Um norte chuvoso e um sul seco ou, com equador, duas faixas secas'],
     ['mar', 'Um mar que sobe e desce'],
     ['fundo', 'Cardumes no mar fundo, e bichos que mergulham'],
-    ['peixe', 'Cardumes vivos, que comem algas, passam fome e podem passar a fugir com as gerações (traz o mar fundo e a vida a começar no mar)'],
+    ['peixe', 'Cardumes vivos, que comem plâncton, passam fome e podem passar a fugir com as gerações (traz o mar fundo e a vida a começar no mar)'],
     ['gelo', 'Gelo que mata a erva e as algas, e linhagens que se adaptam (com clima)'],
     ['sais', 'Algas que precisam dos sais da água, e mortos que os devolvem (traz a vida a começar no mar)'],
     ['geografia', 'Terra que muda, com os rios e a costa (sem mar que sobe e desce)'],
