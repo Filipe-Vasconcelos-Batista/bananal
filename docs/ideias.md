@@ -23,7 +23,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Das conversas de 27 de dezembro
 
-- **As órfãs.** Uma cria só aprende com quem a gerou, e se ele morre a lição pára ali. Um hábito que só ele tinha pode acabar com ele, mesmo que os genes continuem. Na natureza há quem aprenda com uma tia ou com o grupo. Pergunta: das crias que ficam sem quem as gerou, safam-se melhor as que têm outros da família por perto?
+- **As órfãs.** Já podem aprender com a avó, um irmão adulto ou uma tia (regra `familia`). Falta a pergunta: das crias que ficam sem quem as gerou, safam-se melhor as que têm outros da família por perto?
 - **Infância comprida ou nascer pronto.** Uma girafa põe-se de pé pouco depois de nascer; uma pessoa leva anos. Aqui a infância é meio dia numa vida que pode chegar a 13 a 21. Os genes já existem e são separados: quanto do corpo falta ao nascer, quanto do cérebro nasce aberto e quando se fecha, e ficar com as crias. Pergunta: onde se aprende com os pais, a infância vai ficando mais comprida? E aparecem no mesmo mundo famílias dos dois feitios, umas de instinto e corpo pronto, outras de aprender e corpo por fazer? Primeiro ver nos mundos vivos se estes genes andam juntos de espécie para espécie.
 - **Depois de uma grande extinção, volta o mesmo mundo?** Quem passa por uma fome comprida, e se o que vem a seguir se parece com o que havia. Até hoje nenhum mundo passou por uma: o pior ano de todos, no Lume, ficou 42% abaixo dos dez anteriores.
 - **Viver menos, por herança.** Quanto se vive já se herda (`durar`), mas só para cima. O mesmo gene podia ir de −1 a 1, como o comprimento do corpo: em baixo vive-se metade e gasta-se menos um décimo parado. A conta já está feita para isso.

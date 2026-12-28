@@ -24,6 +24,7 @@ import { raised } from '../raising';
 import { endures } from '../lasting';
 import { dotes } from '../fondness';
 import { looms } from '../giants';
+import { minds } from '../kinfolk';
 import { fancies, flavourColor } from '../flavours';
 import { builds } from '../quality';
 import { carries } from '../stomach';
@@ -176,6 +177,7 @@ function baptise() { if (name.value.trim()) { send({ t: 'name', id: bicho.value!
       <p v-if="bicho.air && breathes(bicho.air)" class="facts">{{ breathes(bicho.air) }}</p>
       <p v-if="bicho.dams" class="facts">{{ dammer(bicho.dams) }}</p>
       <p v-if="bicho.tuning" class="facts">{{ tuner(bicho.tuning) }}</p>
+      <p v-if="bicho.kinfolk && minds(bicho.kinfolk)" class="facts">{{ minds(bicho.kinfolk) }}</p>
       <p v-if="bicho.raising" class="facts">{{ raised(bicho.raising) }}</p>
       <p v-if="bicho.lasting" class="facts">{{ endures(bicho.lasting) }}</p>
       <p v-if="bicho.giants && looms(bicho.giants)" class="facts">{{ looms(bicho.giants) }}</p>
