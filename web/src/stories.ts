@@ -247,6 +247,18 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'banquete', title: 'Banquete e inverno', lead: 'Uma floresta encheu o mar de fruta. Desde então, este mundo quase acaba todos os anos.', where: 'Maresia, anos 60 a 106',
+    body: [
+      'No ano 60, a Maresia tinha quatro árvores, e entre o pior e o melhor dia do ano ia de 289 a 551 bichos. Comiam algas e plâncton. Era pouco, mas havia sempre.',
+      'As árvores foram enchendo as ilhas novas e a água salgada à volta delas. No ano 84 eram 335, no ano 100 eram 848. Dão quase toda a fruta de uma vez, no verão, e muita cai na água. Num verão desses contei 5708 frutos e 412 pedaços de alga soltos, e quase metade do que os bichos tinham comido vinha de árvores.',
+      'Com um banquete assim nascem milhares. No verão do ano 105 chegaram a ser 1753. Depois a fruta acaba, e o mar continua a dar o que dava antes. Em cada cem que morrem, uns noventa são de fome. No fim desse inverno sobravam 147, metade do que sobrava no ano 60.',
+      'Não se perdem só bichos. Desde o ano 90 acabaram 161 espécies neste mundo, e 90 delas no inverno. Na primavera, as poucas que passaram voltam a enchê-lo, e aparecem outras.',
+      'No ano 103 juntei um gene para dormir fundo a quem adormece com fome, a zero em todos. Ninguém lhes diz que o inverno vem aí. Falta ver se algum aprende a esperar por ele a dormir.',
+    ],
+    figures: [{ kind: 'linhas', title: 'O mais e o menos que houve em cada ano', low: '0', high: '1800', top: 1800, series: [{ name: 'no melhor dia', colour: BLUE, above: true, points: [[60, 551, '551'], [65, 666, ''], [70, 738, ''], [75, 788, ''], [80, 847, ''], [85, 759, ''], [90, 1151, ''], [95, 1403, ''], [100, 1406, ''], [105, 1753, '1753']] }, { name: 'no pior dia', colour: RED, above: true, points: [[60, 289, '289'], [65, 275, ''], [70, 349, ''], [75, 430, ''], [80, 445, ''], [85, 239, ''], [90, 212, ''], [95, 282, ''], [100, 135, ''], [105, 147, '147']] }] }],
+    unknown: 'Se é mesmo a fruta. A floresta e a enchente cresceram juntas, mas é um mundo só, e entretanto também mudaram outras coisas. E não sei se a floresta lhes fez mal: há mais espécies no verão do que alguma vez houve sem ela.',
+  },
+  {
     key: 'toca', title: 'A casa que ninguém deixou vazia', lead: 'Alguém cavou uma toca. Doze anos depois ainda lá dormia gente que nunca o conheceu.', where: 'Ilha «eterna», anos 31 a 43',
     body: [
       'No nordeste da ilha alguém escavou um buraco para se abrigar. Aqui um bicho vive um ou dois anos. A toca esteve doze sem ficar vazia dois dias seguidos.',
