@@ -555,6 +555,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **Quanto vivem.** O painel Números mostra a idade antes da qual morre metade dos que nascem, quantos chegam a viver uma estação e quantos morrem de fome. Nasceu de uma pergunta: para que serve um cérebro que evolui, se quase ninguém acaba a estação? A conta é do último ano completo e fica guardada por estação. Não mexe em nada do mundo. Está em [server/src/lifespan.ts](server/src/lifespan.ts).
 
+**As órfãs.** Ao lado da conta de cima guarda-se outra, para já só na base de dados: das crias que chegaram às quatro horas de vida, quantas fizeram um dia, conforme ainda tinham a mãe, só o pai ou a avó, ou nenhum deles. Olha-se para todas com a mesma idade, porque quem vive mais tem mais tempo para perder a mãe, e pareceria que ser órfã faz viver muito. Uma diferença não prova que a mãe ajude: a fome que mata uma mata também a outra.
+
 **Coar a água** (só onde os cardumes são vivos). O plâncton é pequeno de mais para uma boca o apanhar, e por isso quase toda a luz do mar largo acabava nos cardumes. O gene `coar` é uma boca que deixa sair a água e fica com o que lá vinha, como a das baleias. O que apanha é o que havia na água por onde passou: a largura da boca vezes o caminho andado. Não há prémio por o ter. Trava quem nada, rapa pior o fundo, e o plâncton que um come falta aos cardumes. Começa a zero em todos.
 
 **As rochas do fundo** (vêm com os cardumes vivos). Onde o fundo é mais íngreme há pedra com fendas, e onde é plano há areia. Não as ponho no mapa: saem do relevo, e por isso um vulcão deixa recifes. Numa fenda cabe um tanto de peixe, só lá chega quem for pequeno, e à sombra crescem menos algas. Sem um sítio onde se esconder, quem caça come tudo e morre a seguir.

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SEASON, YEAR } from '../src/engine/config.ts';
+import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
 import { World } from '../src/engine/world.ts';
-import { count, HOUR, noToll, spanOf } from '../src/lifespan.ts';
+import { count, CUB, HOUR, Kept, noToll, spanOf, type Toll } from '../src/lifespan.ts';
 import { Store } from '../src/store.ts';
 
 test('conta metade, os que chegam a uma estação e a fome, só com um ano inteiro e mortes que cheguem', () => {
@@ -13,4 +13,10 @@ test('o mundo avisa de cada morte sem mudar nada, e a base guarda as estações 
   const a = new World(5), b = new World(5), t = noToll(); let told = 0; a.passed = (c, cause) => { told++; count(t, a.tick - c.born, cause); }; for (let i = 0; i < 2000; i++) { a.step(); b.step(); } assert.ok(told > 0); assert.equal(JSON.stringify(a.save()), JSON.stringify(b.save()));
   assert.equal(told, Object.values(a.year).reduce((s: number, v) => s + (v as number), 0) - a.year.births - a.year.spontaneous); const s = new Store(':memory:'); for (let k = 1; k <= 6; k++) s.bury(k * SEASON, { ages: { [k]: 100 }, hunger: 50 });
   assert.deepEqual(s.span(YEAR * 2), { vida: 4, estacao: 0, fome: 50 }); assert.deepEqual(s.span(SEASON * 3).vida, null);
+});
+test('vê quem uma cria tinha às quatro horas, e não conta a que não chegou lá nem a de quem não se sabe', () => {
+  const k = new Kept(), t = noToll(), at = CUB * HOUR, living = new Map([[1, { id: 1, born: 0, parent: 0 }], [9, { id: 9, born: 0, parent: 0 }]]), who = (id: number, parent: number, sire?: number) => ({ id, born: 0, parent, ...(sire && { sire }) });
+  k.pass(t, who(2, 9), at - 1, living); k.pass(t, who(3, 77), at - 1, living); assert.equal(t.kept, undefined);
+  k.pass(t, who(10, 1), DAY, living); k.pass(t, who(11, 1), at, living); k.pass(t, who(12, 2), DAY, living); k.pass(t, who(13, 3), DAY, living); k.pass(t, who(14, 3, 1), at, living); k.pass(t, who(15, 500), DAY, living); k.pass(t, who(16, 10), DAY, living);
+  assert.deepEqual(t.kept, { mae: [3, 2], outro: [2, 1], nenhum: [1, 1] }); k.forget(at); k.pass(t, who(17, 3), DAY, living); assert.deepEqual((t as Toll).kept?.nenhum, [1, 1]);
 });
