@@ -77,7 +77,7 @@ import { BIG as REEF_BIG, GRIP, LAYS, LIME, NEAR as REEF_NEAR, reaches, Reef, ty
 import { AHEAD, CAUGHT, fitsIn, UNDERWAY, type Gulp } from './gulp.ts';
 import { BLUNT, DRAGS, SIFTERS, SIFTS, strainOut, worth, type Sieve } from './sieve.ts';
 import { DOTES, FOND, FOND_CLAN, FOND_DAYS, Fondness, type SavedFondness } from './fondness.ts';
-import { BUILT, HEED, NURSERY, NURSERY_DAYS, Raising, STAYS, UNDONE, type SavedRaising } from './raising.ts';
+import { grows as builds, HEED, NURSERY, NURSERY_DAYS, Raising, STAYS, UNDONE, type SavedRaising } from './raising.ts';
 import { UNLIKE, firstGenome, type Origin } from './origin.ts';
 import { blends, groundOf, looks, seenFrom, SETTLE, SHOWY, SLOW } from './disguise.ts';
 import { APART as PAUSE, CROWD, LATER, type Dawn, type Hardship } from './dawn.ts';
@@ -1460,6 +1460,8 @@ export class World {
   foster(astray = false): void { if (this.childhood) throw new Error('aqui já todos nascem pequenos'); const had = this.extras; this.raising = new Raising(astray); this.wake(); this.adjust(had); }
   /** A partir daqui ninguém nasce de uma mãe já com o corpo todo. Quem já cá está fica como está. Traz os genes de `foster`, se ainda não os houver, e também não gasta a sorte da ilha. */
   belittle(): void { if (!this.raising) this.foster(); this.raising!.small = true; }
+  /** A partir daqui uma cria com fome deixa de crescer: o que come vai para as reservas até haver que chegue. Quem já está feito não muda. */
+  thrive(): void { if (!this.raising) throw new Error('para se crescer é preciso que se nasça por acabar'); this.raising.thrives = true; }
   /** A partir daqui cada um herda quanto o corpo se repara, e com isso quanto pode viver e quanto gasta. Começa a zero em todos. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
   outlast(astray = false): void { this.lasting = new Lasting(astray); }
   /** A partir daqui cada um herda quantas vezes o corpo é maior do que o de sempre. Começa a zero em todos. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
@@ -1595,7 +1597,7 @@ export class World {
   }
   /** Uma parte do que recebeu vira corpo, e sai das reservas. Quando já não falta nada, deixa de haver conta. */
   private build(c: Creature, gain: number): void {
-    const full = whole(this.adult(c.genome)), part = Math.max(0, Math.min(BUILT * gain, full - c.made!, c.energy)); c.energy -= part; c.made! += part; if (c.made! >= full - 1e-9) delete c.made;
+    const full = whole(this.adult(c.genome)), part = Math.max(0, Math.min(builds(this.raising!.thrives, c.energy / c.emax) * gain, full - c.made!, c.energy)); c.energy -= part; c.made! += part; if (c.made! >= full - 1e-9) delete c.made;
   }
   /** Em que degrau está o corpo. */
   private stageNow(c: Creature): number { const size = this.adult(c.genome); return this.childhood ? stageOf(size, c.grown!) : c.made === undefined ? GROWN : stageAt(c.made / whole(size)); }

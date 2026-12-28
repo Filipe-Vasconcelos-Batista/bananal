@@ -28,6 +28,10 @@ export const SMALL = 0.3;
 export const partBorn = (gene: number, /** a de quem tem o gene a zero */ most = 1): number => most - (most - FEWEST) * gene;
 /** Do que recebe, a parte que vira corpo enquanto não estiver feito. */
 export const BUILT = 0.5;
+/** Onde com fome não se cresce (regra `medrar`): abaixo desta parte das reservas não se cresce nada, e só daqui para cima é que se cresce como sempre. */
+export const BARE = 0.15, AMPLE = 0.45;
+/** A parte do que come que vira corpo, com as reservas assim cheias. */
+export const grows = (thrives: boolean, full: number): number => thrives ? BUILT * Math.max(0, Math.min(1, (full - BARE) / (AMPLE - BARE))) : BUILT;
 /** Parte do gasto parado que custa estar atento às crias, com o gene no máximo. */
 export const HEED = 0.05;
 /** Até onde uma cria sente quem a gerou, e quem a gerou sente que a mordem. */
@@ -39,7 +43,7 @@ export const UNDONE = 0.2, STAYS = 0.25, NURSERY = 12, NURSERY_DAYS = 12;
 /** Quem gerou a cria mordida, a cria, quem a mordeu e quando. */
 export type Alarm = [parent: number, kid: number, by: number, tick: number];
 /** O primeiro de cada par é dos que nascem por acabar, o segundo dos que ficam. */
-export interface SavedRaising { told: [boolean, boolean]; days: [number, number]; alarms: Alarm[]; /** só onde todos nascem pequenos */ small?: true }
+export interface SavedRaising { told: [boolean, boolean]; days: [number, number]; alarms: Alarm[]; /** só onde todos nascem pequenos */ small?: true; /** só onde com fome não se cresce */ thrives?: true }
 
 export class Raising {
   told: [boolean, boolean] = [false, false]; days: [number, number] = [0, 0];
@@ -47,6 +51,8 @@ export class Raising {
   readonly astray: boolean;
   /** Se ninguém nasce feito. */
   small = false;
+  /** Se com fome não se cresce. */
+  thrives = false;
   /** Pela ordem em que aconteceram: a última dentada na cria de cada um. */
   private alarms = new Map<number, Alarm>();
   /** O que sente quem está a pensar: quem o gerou, e quem lhe morde a cria. Quão perto, de que lado e quanto à frente. */
@@ -68,8 +74,8 @@ export class Raising {
     const a = this.alarms.get(c.id); if (!a || w.tick - a[3] > ALARM) return;
     const kid = w.byId.get(a[1]), by = w.byId.get(a[2]); if (kid && by && by.health > 0) toward(this.threat, c, by, 1 - Math.hypot(kid.x - c.x, kid.y - c.y) / NEARBY, c.genome[G.stay]!);
   }
-  save(tick: number): SavedRaising { return { told: [...this.told], days: [...this.days], alarms: [...this.alarms.values()].filter((a) => tick - a[3] <= ALARM).map((a) => [...a]), ...(this.small && { small: true as const }) }; }
-  static load(s: SavedRaising): Raising { const r = new Raising(); r.told = [...s.told]; r.days = [...s.days]; r.small = !!s.small; for (const a of s.alarms) r.alarms.set(a[0], [...a]); return r; }
+  save(tick: number): SavedRaising { return { told: [...this.told], days: [...this.days], alarms: [...this.alarms.values()].filter((a) => tick - a[3] <= ALARM).map((a) => [...a]), ...(this.small && { small: true as const }), ...(this.thrives && { thrives: true as const }) }; }
+  static load(s: SavedRaising): Raising { const r = new Raising(); r.told = [...s.told]; r.days = [...s.days]; r.small = !!s.small; r.thrives = !!s.thrives; for (const a of s.alarms) r.alarms.set(a[0], [...a]); return r; }
 }
 function toward(out: [number, number, number], c: Creature, o: Creature, near: number, force: number): void {
   if (near <= 0) return; const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy) + 1e-6, cos = Math.cos(c.a), sin = Math.sin(c.a);

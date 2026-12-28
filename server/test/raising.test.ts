@@ -6,7 +6,7 @@ import { STAGES } from '../src/engine/childhood.ts';
 import { DAY, MEAT, SEASON } from '../src/engine/config.ts';
 import { whole } from '../src/engine/flesh.ts';
 import { decodeGenome, encodeGenome, G, NG, NI, randomGenome } from '../src/engine/genome.ts';
-import { ALARM, BUILT, FEWEST, HEED, NEARBY, partBorn, SMALL } from '../src/engine/raising.ts';
+import { ALARM, AMPLE, BARE, BUILT, FEWEST, grows, HEED, NEARBY, partBorn, SMALL } from '../src/engine/raising.ts';
 import { Rng } from '../src/engine/rng.ts';
 import { World, type Creature } from '../src/engine/world.ts';
 import { bodyOf } from '../src/glossary.ts';
@@ -36,6 +36,10 @@ test('o que falta ao corpo sai do que come, até estar igual a quem nasceu feito
     for (let i = 0; i < 100 && kid.made !== undefined; i++) { const had = kid.energy + kid.made, was = kid.made; kid.energy += 2; a.w['fed'](kid, 2, 0); near(kid.energy + (kid.made ?? whole(0.5)), had + 2); assert.ok((kid.made ?? whole(0.5)) - was <= 2 * BUILT + 1e-9); assert.ok(kid.stage >= last); last = kid.stage; }
     assert.equal(kid.made, undefined); assert.deepEqual(body(kid), body(full)); assert.ok(!('made' in kid));
   }
+});
+test('onde com fome não se cresce, o que uma cria faminta come fica nas reservas, e guarda-se', () => {
+  assert.equal(grows(false, 0), BUILT); assert.equal(grows(true, BARE), 0); assert.equal(grows(true, AMPLE), BUILT); const a = nest(0.6, 0), kid = a.bear(); a.w.thrive(); assert.equal(World.load(JSON.parse(JSON.stringify(a.w.save()))).raising!.thrives, true);
+  kid.energy = kid.emax * 0.05; const was = kid.made!, had = kid.energy; kid.energy += 0.5; a.w['fed'](kid, 0.5, 0); assert.equal(kid.made, was); near(kid.energy, had + 0.5); kid.energy = kid.emax * 0.9; a.w['fed'](kid, 0.5, 0); near(kid.made!, was + 0.5 * BUILT);
 });
 test('quem morre por acabar só deixa a carne que já tinha', () => {
   const left = (u: number) => { const { w, bear } = nest(u), kid = bear(); w.nf = 0; const e = kid.energy; w['die'](kid, 'fome'); let v = 0; for (let i = 0; i < w.nf; i++) if (w.fk[i] === MEAT) v += w.fv[i]!; return v - e / 2; };
