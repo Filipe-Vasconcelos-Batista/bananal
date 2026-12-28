@@ -247,15 +247,16 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
-    key: 'escudo', title: 'O escudo de teia', lead: 'Deixei os insetos fiar para apanharem outros. Quase todos fiaram, mas para não serem apanhados.', where: 'Novena, anos 199 a 206',
+    key: 'escudo', title: 'O escudo de teia', lead: 'Deixei os insetos fiar para apanharem outros. Quase todos fiaram, mas para não serem apanhados.', where: 'Novena, anos 198 a 214',
     body: [
       'Na Novena há 2160 enxames. Dei-lhes um jeito novo, fiar teias, a zero em todos. Um enxame que fia apanha insetos dos outros, mas visita menos flores. Esperava ver umas quantas aranhas no meio de muitas abelhas.',
-      'As primeiras teias apareceram no ano 199. Quatro anos depois, 2060 dos 2160 enxames fiavam a sério. Uma terra só de aranhas não faz sentido: quem é que elas comem?',
+      'As primeiras teias apareceram no ano 200. Quatro anos depois, 2060 dos 2160 enxames fiavam a sério. Uma terra só de aranhas não faz sentido: quem é que elas comem?',
       'O engano era meu. Eu tinha escrito que uma aranha não cai nas teias dos outros. Assim, quem fiava ficava a salvo, mesmo que não apanhasse nada. A teia tinha deixado de ser uma armadilha e era um escudo. Quanto mais enxames fiavam, mais perigoso era não fiar.',
-      'A meio do ano 204 tirei essa proteção e fiz com que cada teia apanhasse menos. Não mexi em nenhum enxame. O jeito para fiar, que só tinha subido, começou logo a descer, e em dois anos perdeu um terço.',
+      'A meio do ano 205 tirei essa proteção e fiz com que cada teia apanhasse menos. Não mexi em nenhum enxame. O jeito para fiar, que só tinha subido, começou logo a descer, e nove anos depois ia em 13.',
+      'O ferrão fez o contrário. Quem pica bem solta-se de uma teia. Enquanto fiar servia de escudo, ninguém precisava de picar, e o ferrão desceu de 24 para 17. Mal o escudo acabou, começou a subir, e na primavera do ano 214 ia em 55. Trocaram uma defesa pela outra.',
     ],
-    figures: [{ kind: 'linhas', title: 'Jeito médio dos enxames para fiar, de 0 a 100', low: '0', high: '60', top: 60, series: [{ name: 'fiar', colour: BLUE, above: true, points: [[199.2, 0, '0'], [200.2, 18, ''], [201.2, 35, ''], [202.2, 46, ''], [203.2, 51, ''], [204.2, 58, '58'], [205.2, 51, ''], [206.4, 38, '38']] }] }],
-    unknown: 'Onde vai parar: se sobram algumas aranhas ou se acabam todas. E como mudei duas coisas ao mesmo tempo, não sei qual das duas pesou mais.',
+    figures: [{ kind: 'linhas', title: 'Jeito médio dos enxames para fiar e para picar, em cada primavera, de 0 a 100', low: '0', high: '60', top: 60, series: [{ name: 'fiar', colour: BLUE, above: true, points: [[198, 0, '0'], [199, 0, ''], [200, 0, ''], [201, 18, ''], [202, 36, ''], [203, 48, ''], [204, 50, ''], [205, 58, '58'], [206, 53, ''], [207, 36, ''], [208, 25, ''], [209, 21, ''], [210, 17, ''], [211, 16, ''], [212, 15, ''], [213, 15, ''], [214, 13, '13']] }, { name: 'picar', colour: RED, above: true, points: [[198, 11, ''], [199, 14, ''], [200, 21, ''], [201, 24, ''], [202, 24, ''], [203, 24, ''], [204, 23, ''], [205, 17, '17'], [206, 21, ''], [207, 32, ''], [208, 38, ''], [209, 39, ''], [210, 44, ''], [211, 46, ''], [212, 48, ''], [213, 53, ''], [214, 55, '55']] }] }],
+    unknown: 'Se sobram algumas aranhas ou se acabam todas. Também não sei se o ferrão subiu mesmo por causa delas: agora há menos teias e ele continua a subir, e também serve contra quem vem ao mel. E como mudei duas coisas ao mesmo tempo, não sei qual das duas pesou mais.',
   },
   {
     key: 'banquete', title: 'Banquete e inverno', lead: 'Uma floresta encheu o mar de fruta. Desde então, este mundo quase acaba todos os anos.', where: 'Maresia, anos 60 a 106',
