@@ -43,7 +43,7 @@ const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${s.points[0]![1]}
       </template>
       <ul v-else-if="f.kind === 'tentativas'" class="tries"><li v-for="[what, n, alive] in f.rows" :key="what"><span>{{ what }} <b>{{ n }}</b></span><div role="img" :aria-label="`${n} vezes, ${alive} com herdeiros`"><i v-for="i in n" :key="i" :class="{ lit: i > n - alive }" /></div></li></ul>
       <ol v-else-if="f.kind === 'momentos'" class="moments"><li v-for="[y, what] in f.list" :key="what"><b>Ano {{ y }}</b><span>{{ what }}</span></li></ol>
-      <div v-else-if="f.kind === 'mapas'" class="maps"><p v-for="[y, land, what] in f.maps" :key="y"><svg :viewBox="`0 0 ${MAP} ${land.length * 4 / MAP}`" role="img" :aria-label="`Mapa do ano ${y}: ${what}`"><path :d="ground(land)" /></svg><b>Ano {{ y }}</b>{{ what }}</p></div>
+      <div v-else-if="f.kind === 'mapas'" class="maps" :class="{ one: f.maps.length === 1 }"><p v-for="[y, land, what, reef] in f.maps" :key="y"><svg :viewBox="`0 0 ${MAP} ${land.length * 4 / MAP}`" role="img" :aria-label="`Mapa do ano ${y}: ${what}`"><path :d="ground(land)" /><path v-if="reef" class="reef" :d="ground(reef)" /></svg><b>Ano {{ y }}</b>{{ what }}</p></div>
       <div v-else-if="f.kind === 'formas'" class="bodies"><p v-for="[who, genes] in f.shapes" :key="who"><svg viewBox="-2.7 -1.25 4.6 2.5" role="img" :aria-label="`Silhueta: ${who}`"><path :d="body(genes)" /></svg>{{ who }}</p></div>
       <div v-else class="two"><p v-for="[v, what] in f.sides" :key="what"><b>{{ v }}</b>{{ what }}</p></div>
     </figure>
