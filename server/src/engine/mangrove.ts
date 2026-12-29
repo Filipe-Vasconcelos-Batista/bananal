@@ -19,6 +19,15 @@ export const stands = (mud: number, depth: number): boolean => depth <= 0 || dep
 export const GROVE = 8;
 /** Num ano: as que pegaram no mar, a fruta que caiu na água, e a que alguém lá comeu. */
 export type Tally = [took: number, fell: number, eaten: number];
-export interface Mangroves { told: boolean; year: Tally; last: Tally | null }
+/** Notícia: quantas árvores têm de ter pegado no mar, num ano, vindas de barrigas, e que parte delas tem de ser da mesma espécie. Só volta a ser notícia se passar a ser outra, e nunca antes de tantos anos. */
+export const GARDEN = 30, OURS = 0.2, AGAIN = 10;
+export interface Mangroves { told: boolean; year: Tally; last: Tally | null; /** quantas árvores do mar vieram este ano na barriga de cada espécie */ sowers?: Map<number, number>; /** a última espécie de que se disse que as planta, e em que ano */ gardener?: [species: number, year: number] }
+export interface SavedMangroves extends Omit<Mangroves, 'sowers'> { sowers?: [species: number, trees: number][] }
+/** Quem mais plantou neste ano, se é de dizer. */
+export function gardeners(m: Mangroves, year: number): [species: number, trees: number, all: number] | null {
+  const all = [...m.sowers ?? []].sort((a, b) => b[1] - a[1] || a[0] - b[0]), total = all.reduce((n, [, k]) => n + k, 0), top = all[0]; if (!top || total < GARDEN || top[1] < total * OURS) return null;
+  return m.gardener && (m.gardener[0] === top[0] || year - m.gardener[1] < AGAIN) ? null : [top[0], top[1], total];
+}
 export const mangroves = (): Mangroves => ({ told: false, year: [0, 0, 0], last: null });
-export const copyMangroves = (m: Mangroves): Mangroves => ({ told: m.told, year: [...m.year], last: m.last && [...m.last] });
+export const saveMangroves = (m: Mangroves): SavedMangroves => ({ told: m.told, year: [...m.year], last: m.last && [...m.last], ...(m.sowers?.size && { sowers: [...m.sowers] }), ...(m.gardener && { gardener: [...m.gardener] }) });
+export const loadMangroves = (m: SavedMangroves): Mangroves => ({ told: m.told, year: [...m.year], last: m.last && [...m.last], ...(m.sowers && { sowers: new Map(m.sowers) }), ...(m.gardener && { gardener: [...m.gardener] }) });

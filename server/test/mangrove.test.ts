@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DAY, SEA, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { F } from '../src/engine/flora.ts';
-import { GROVE, REACH, stands } from '../src/engine/mangrove.ts';
+import { gardeners, GROVE, loadMangroves, mangroves, REACH, saveMangroves, stands } from '../src/engine/mangrove.ts';
 import { World } from '../src/engine/world.ts';
 import { narrate } from '../src/chronicle.ts';
 import { welcome } from '../src/newcomers.ts';
@@ -36,4 +36,14 @@ test('entra num mundo já vivo sem mudar as árvores que lá estão, e a pressa 
 test('um grupo no mar é notícia uma vez', () => {
   const { w, at } = shore(0.01, 0.03); for (let k = 0; k < GROVE; k++) w.trees.push({ x: at[0], y: at[1], dies: 1e9, genes: with_(w, 1) }); w.treesRev++; const news: string[] = []; for (let i = 0; i < 3 * DAY; i++) { w.step(); for (const e of w.events) if (e.type === 'mangal') news.push(narrate(e)!.text); w.events.length = 0; }
   assert.equal(news.length, 1); assert.match(news[0]!, /8 árvores com as raízes dentro de água/);
+});
+test('quem mais plantou no mar é notícia uma vez, e outra se passar a ser uma espécie diferente', () => {
+  const m = mangroves(), sown = (...k: [number, number][]) => { m.sowers = new Map(k); return m; };
+  assert.equal(gardeners(m, 5), null); assert.equal(gardeners(sown([1, 29]), 5), null, 'poucas'); assert.equal(gardeners(sown(...Array.from({ length: 10 }, (_, k): [number, number] => [k, 6])), 5), null, 'ninguém se destaca');
+  assert.deepEqual(gardeners(sown([1, 10], [2, 25]), 5), [2, 25, 35]); m.gardener = [2, 5]; assert.equal(gardeners(m, 30), null, 'são os mesmos'); assert.equal(gardeners(sown([1, 40]), 14), null, 'é cedo'); assert.deepEqual(gardeners(m, 15), [1, 40, 40]);
+  assert.deepEqual(loadMangroves(JSON.parse(JSON.stringify(saveMangroves(m)))), m);
+  const say = (outra?: number) => narrate({ type: 'jardineiros', tick: 0, data: { id: 2, especie: 'Musapes', plantaram: 25, todas: 35, ...(outra && { outra }) } } as never)!; assert.match(say().text, /35 chegaram .* 25 foram plantadas por Musapes.*Nenhum deles sabe/); assert.match(say(1).title, /outros jardineiros/);
+});
+test('uma semente largada no mar conta para a espécie de quem a trazia', () => {
+  const { w, at } = shore(0.01, 0.03), c = { species: 7, x: at[0], y: at[1] }; w['rng'].chance = () => true; w['land']({ by: 1, due: 0, genes: with_(w, 1) } as never, c as never); assert.deepEqual([...w.mangroves!.sowers!], [[7, 1]]);
 });
