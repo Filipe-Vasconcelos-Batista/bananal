@@ -247,6 +247,18 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'terra-vazia', title: 'Até que ficaram', lead: 'Em quase todos os mundos que nasceram do mar, a terra ficou vazia. Num deles, saíram da água, desapareceram e voltaram a sair, mais de dez vezes.', where: 'Mundo «alvorada», anos 1 a 438, comparado com cinco outros',
+    body: [
+      'Fui ver quem vivia em terra nos mundos que começaram no mar. Na Semana, em 1097 anos, ninguém: houve quem andasse pela praia, mas sempre com o corpo inteiro de peixe. Na Novena, no Pélago e na Maresia, também ninguém. E atrás da praia, na Novena, havia erva intacta e fruta madura no chão.',
+      'A Alvorada foi diferente. No ano 71 já havia bichos com corpo de terra, e no 89 eram mais de um em cada quatro. No 121 não restava quase nenhum.',
+      'Voltaram a aparecer e a desaparecer. Contei mais de dez vezes em que passaram de cinco em cada cem e caíram outra vez. Entre os anos 205 e 219 quase não houve nenhum.',
+      'Depois do ano 252 nunca mais desceram daí. No ano 430 eram sete em cada dez. Quando parei este mundo, no ano 438, a terra tinha mais gente do que o mar.',
+      'Ninguém os lá pôs. Há mundos onde uma jangada traz de volta um modo de vida que se perdeu, mas neste não chegou nenhuma.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Em cada cem bichos, os que têm corpo de terra', low: '0', high: '80', top: 80, series: [{ name: 'Alvorada', colour: RED, above: true, points: [[1, 0, ''], [9, 0, ''], [17, 0, ''], [25, 0, ''], [33, 0, ''], [41, 0, ''], [49, 0, ''], [57, 0, ''], [65, 1, ''], [73, 4, ''], [81, 23, ''], [89, 28, ''], [97, 10, ''], [105, 27, ''], [113, 27, ''], [121, 0, ''], [129, 6, ''], [137, 0, ''], [145, 0, ''], [153, 11, ''], [161, 6, ''], [169, 2, ''], [177, 0, ''], [185, 0, ''], [193, 21, ''], [201, 3, ''], [209, 0, ''], [217, 0, ''], [225, 16, ''], [233, 34, ''], [241, 11, ''], [249, 3, ''], [257, 46, ''], [265, 30, ''], [273, 40, ''], [281, 40, ''], [289, 36, ''], [297, 48, ''], [305, 45, ''], [313, 54, ''], [321, 51, ''], [329, 59, ''], [337, 57, ''], [345, 45, ''], [353, 54, ''], [361, 52, ''], [369, 64, ''], [377, 53, ''], [385, 51, ''], [393, 24, ''], [401, 43, ''], [409, 42, ''], [417, 57, ''], [425, 59, ''], [433, 59, ''], [438, 62, '']] }, { name: 'Novena', colour: BLUE, above: false, points: [[1, 0, ''], [57, 0, ''], [113, 0, ''], [169, 0, ''], [226, 0, '']] }] }],
+    unknown: 'Porque é que aqui pegou. A Alvorada tem menos regras do que quase todos os outros: não tem erva, nem mato que atrapalhe quem anda, nem marés que descubram a praia. Qualquer destas coisas pode ser a razão, ou pode ter sido sorte. A Génesis, que também é mais simples, chegou a ter quatro em cada dez em terra, e perdeu-os.',
+  },
+  {
     key: 'sobe', title: 'O gene que subia sozinho', lead: 'Durante dias vi genes a subir e fiquei contente. Bastou uma pergunta para perceber que não queria dizer nada.', where: 'Fora das ilhas, só com contas',
     body: [
       'Quase todos os genes que juntei a estes mundos começam em zero. Quando um subia, eu ficava a olhar para ele: se subia, era porque servia para alguma coisa.',
