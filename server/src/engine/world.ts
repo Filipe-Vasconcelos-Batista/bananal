@@ -669,6 +669,10 @@ export class World {
   randomSeeds = false;
   /** Quantas árvores nasceram de fruta comida, de fruta esquecida no chão, de sementes leves, de fruta enterrada e de pinhas. Só para medir. */
   sown = { eaten: 0, forgotten: 0, blown: 0, stored: 0, freed: 0 };
+  /** Destas, as que pegaram dentro do mar. */
+  sownAtSea = { eaten: 0, forgotten: 0, blown: 0, stored: 0, freed: 0 };
+  /** Conta a árvore que acabou de nascer. */
+  private sowed(way: keyof World['sown']): void { this.sown[way]++; const t = this.trees[this.trees.length - 1]!; if (this.terrain.elevation[tileAt(t.x, t.y)]! <= this.sea) this.sownAtSea[way]++; }
   /** Nenhuma árvore deita sementes ao vento. Para as experiências: não faz parte do estado guardado. */
   heavy = false;
   private floraRng: Rng;
@@ -1903,7 +1907,7 @@ export class World {
   }
   /** Pegou uma semente que estava numa pinha. A primeira vez que são bastantes do mesmo fogo é notícia. */
   private risen(k: Cones, since: number, x: number, y: number): void {
-    this.trees[this.trees.length - 1]!.risen = this.tick; this.sown.freed++; k.year[3]++; if (this.volcano) this.rooted(x, y, 'fogo');
+    this.trees[this.trees.length - 1]!.risen = this.tick; this.sowed('freed'); k.year[3]++; if (this.volcano) this.rooted(x, y, 'fogo');
     if (k.flush?.since !== since) k.flush = { since, born: 0 }; k.flush!.born++; if (k.told || k.flush!.born < FLUSH) return;
     k.told = true; this.emit('pinhas', { quantas: k.flush!.born, onde: this.whereabouts(x, y), x: Math.round(x), y: Math.round(y) });
   }
@@ -2220,7 +2224,7 @@ export class World {
     let n = 0; while (n < l.all.length && this.tick - l.all[n]!.at > KEEPS) n++; if (!n) return;
     for (const b of l.all.splice(0, n)) {
       this.shelves.drop(b); if (!this.rng.chance(REBORN * this.terrain.fertility[tileAt(b.x, b.y)]!) || !this.sprout(b.x, b.y, ...this.cross(b.genes, b.tall, b.crown, b.bred, b.at, b.x, b.y))) continue;
-      l.year[3]++; this.sown.stored++; if (this.volcano) this.rooted(b.x, b.y, 'despensa');
+      l.year[3]++; this.sowed('stored'); if (this.volcano) this.rooted(b.x, b.y, 'despensa');
     }
   }
   /** Perde-se o que estava enterrado onde agora há mar, ou lava. */
@@ -2442,12 +2446,12 @@ export class World {
   private cast(t: Tree): void {
     const bred = this.sire(t), far = this.wind.force * FLIGHT * (1 - (t.genes ?? MEAN)[F.pulp]!) * this.rng.next(), x = t.x + Math.cos(this.wind.angle) * far, y = t.y + Math.sin(this.wind.angle) * far; if (x < 0 || y < 0 || x >= W || y >= H) return;
     const seed = bred ? this.cross(t.genes, t.tall, this.canopyOf(t), bred, this.tick, t.x, t.y) : [t.genes, t.tall, this.canopyOf(t)] as [Flora?, number?, number?];
-    if (this.rng.chance(TAKES / this.crop * this.bed(x, y, seed[0])) && this.sprout(x, y, ...seed)) { this.sown.blown++; if (this.volcano) this.rooted(x, y, 'vento'); }
+    if (this.rng.chance(TAKES / this.crop * this.bed(x, y, seed[0])) && this.sprout(x, y, ...seed)) { this.sowed('blown'); if (this.volcano) this.rooted(x, y, 'vento'); }
   }
   /** Uma semente esquecida que o vento leva: quanto menor o fruto de que veio, mais longe. */
   private adrift(i: number): void {
     const far = this.wind.force * FLIGHT * (1 - (this.flora ? this.fg[i * this.ng + F.pulp]! : 0.5)) * this.rng.next(), x = this.fx[i]! + Math.cos(this.wind.angle) * far, y = this.fy[i]! + Math.sin(this.wind.angle) * far; if (x < 0 || y < 0 || x >= W || y >= H) return;
-    const mother = this.motherOf(i); if (this.rng.chance(this.bed(x, y, mother[0])) && this.sprout(x, y, ...mother)) { this.sown.forgotten++; if (this.volcano) this.rooted(x, y, 'vento'); }
+    const mother = this.motherOf(i); if (this.rng.chance(this.bed(x, y, mother[0])) && this.sprout(x, y, ...mother)) { this.sowed('forgotten'); if (this.volcano) this.rooted(x, y, 'vento'); }
   }
   /** Larga as sementes que chegaram ao fim da viagem, ou todas as que este bicho leva, se morreu. */
   private drop(seeds: Seed[], dead?: Creature): void {
@@ -2455,7 +2459,7 @@ export class World {
     for (const s of seeds) { const now = dead ? dead.id === s.by : s.due <= this.tick, c = dead ?? this.byId.get(s.by); if (!now) seeds[k++] = s; else if (c) this.land(s, c); } seeds.length = k;
   }
   private land(s: Seed, c: Creature): void {
-    const x = clamp(c.x, 0, W - 1), y = clamp(c.y, 0, H - 1); if (this.rng.chance(dunged(this.bed(x, y, s.genes))) && this.sprout(x, y, s.genes, s.tall, s.crown, s.kin)) { this.sown.eaten++; if (this.volcano) this.rooted(x, y, 'barriga', c); }
+    const x = clamp(c.x, 0, W - 1), y = clamp(c.y, 0, H - 1); if (this.rng.chance(dunged(this.bed(x, y, s.genes))) && this.sprout(x, y, s.genes, s.tall, s.crown, s.kin)) { this.sowed('eaten'); if (this.volcano) this.rooted(x, y, 'barriga', c); }
   }
   /** Se está dentro de água, doce ou salgada. */
   private bathing(c: Creature): boolean { const i = tileAt(c.x, c.y); return !(this.wings && this.aloft(c)) && (!!this.now?.fresh[i] || this.awash(i)); }
@@ -3047,7 +3051,7 @@ export class World {
         // Uma banana esquecida pode tornar-se bananeira.
         if (k === BANANA && this.feast) this.feast.year[3]++;
         if (k === BANANA && this.air) { if (this.rng.chance(SETS * (1 / this.crop) * this.pulp(i))) this.adrift(i); }
-        else if (k === BANANA && this.rng.chance(0.012 * (1 / this.crop) * this.pulp(i) * this.bed(this.fx[i]!, this.fy[i]!, this.flora ? this.motherOf(i)[0] : undefined)) && this.sprout(this.fx[i]!, this.fy[i]!, ...this.motherOf(i))) { this.sown.forgotten++; if (this.volcano) this.rooted(this.fx[i]!, this.fy[i]!, 'chão'); }
+        else if (k === BANANA && this.rng.chance(0.012 * (1 / this.crop) * this.pulp(i) * this.bed(this.fx[i]!, this.fy[i]!, this.flora ? this.motherOf(i)[0] : undefined)) && this.sprout(this.fx[i]!, this.fy[i]!, ...this.motherOf(i))) { this.sowed('forgotten'); if (this.volcano) this.rooted(this.fx[i]!, this.fy[i]!, 'chão'); }
         continue;
       }
       if (i !== j) { this.fx[j] = this.fx[i]!; this.fy[j] = this.fy[i]!; this.fk[j] = k; this.fb[j] = this.fb[i]!; this.fv[j] = this.fv[i]!; this.ft[j] = this.ft[i]!; this.fd[j] = this.fd[i]!; this.fe[j] = this.fe[i]!; this.fw[j] = this.fw[i]!; this.fh[j] = this.fh[i]!; this.fc[j] = this.fc[i]!; this.fl[j] = this.fl[i]!; if (this.flora) this.fg.copyWithin(j * this.ng, i * this.ng, (i + 1) * this.ng); if (this.pollen) this.bred[j] = this.bred[i]!; }
@@ -3864,7 +3868,7 @@ export class World {
       // A semente cai longe da árvore-mãe.
       else { const a = this.rng.next() * 6.2832, d = this.rng.range(50, 260);
       const x = c.x + Math.cos(a) * d, y = c.y + Math.sin(a) * d;
-      if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!) && this.sprout(clamp(x, 0, W - 1), clamp(y, 0, H - 1), ...this.seedOf(i))) { this.sown.eaten++; if (this.volcano) this.rooted(x, y, 'barriga', c); } }
+      if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!) && this.sprout(clamp(x, 0, W - 1), clamp(y, 0, H - 1), ...this.seedOf(i))) { this.sowed('eaten'); if (this.volcano) this.rooted(x, y, 'barriga', c); } }
     }
     if (this.mangroves && kind === BANANA && this.afloatAt(i)) this.mangroves.year[2]++;
     if (this.unripe && kind === BANANA) { this.unripe.year[0]++; this.unripe.year[1] += Math.min(1, this.ripeness(i)); }

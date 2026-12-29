@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
 import { G, NG } from '../src/engine/genome.ts';
 import { World } from '../src/engine/world.ts';
-import { count, CUB, HOUR, Kept, meansOf, noToll, spanOf, type Toll, treesOf } from '../src/lifespan.ts';
+import { count, CUB, HOUR, Kept, meansOf, noToll, sownOf, spanOf, type Toll, treesOf } from '../src/lifespan.ts';
 import { Store } from '../src/store.ts';
 
 test('conta metade, os que chegam a uma estação e a fome, só com um ano inteiro e mortes que cheguem', () => {
@@ -28,4 +28,10 @@ test('guarda a média de cada gene, e cala os que ninguém tem', () => {
 test('a média dos genes das árvores guarda-se à parte da dos bichos, sem os que dão a volta', () => {
   const g = (mud: number) => { const v = Array.from({ length: 18 }, () => 0); v[3] = 0.9; v[14] = mud; return { genes: v }; };
   assert.deepEqual(treesOf([g(0.2), g(0.8)], 1), { 'árvore: lodo': 0.5, 'árvores no mar': 0.5 }); assert.deepEqual(treesOf([{}], 0), {});
+});
+
+test('quem semeou as árvores conta-se por estação, e à parte as que pegaram no mar', () => {
+  const none = { eaten: 0, forgotten: 0, blown: 0, stored: 0, freed: 0 }, w = { sown: { ...none, eaten: 5, blown: 2 }, sownAtSea: { ...none, eaten: 3 } };
+  assert.deepEqual(sownOf(w), { 'semeadas: barriga': 5, 'semeadas no mar: barriga': 3, 'semeadas: vento': 2 });
+  assert.deepEqual(sownOf(w), {}, 'a estação seguinte começa do zero');
 });

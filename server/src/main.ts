@@ -36,7 +36,7 @@ import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
 import { tileAt } from './engine/terrain.ts';
-import { count as tally, Kept, meansOf, noToll, type Span, type Toll, treesOf } from './lifespan.ts';
+import { count as tally, Kept, meansOf, noToll, type Span, sownOf, type Toll, treesOf } from './lifespan.ts';
 import { ranges, wanderings } from './ranges.ts';
 import { measure, river } from './river.ts';
 import { sidesOf } from './sides.ts';
@@ -407,7 +407,7 @@ const timer = setInterval(() => {
     world.step(); pedigree.watch(world); owed--; counted++;
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);
-    if (world.tick % SEASON === 0) { store.bury(world.tick, toll); if (world.creatures.length) store.gauge(world.tick, { ...meansOf(world.creatures), ...treesOf(world.trees, world.trees.filter((t) => world.terrain.elevation[tileAt(t.x, t.y)]! <= world.sea).length) }); toll = noToll(); kept.forget(world.tick - YEAR); span = store.span(world.tick); }
+    if (world.tick % SEASON === 0) { store.bury(world.tick, toll); if (world.creatures.length) store.gauge(world.tick, { ...meansOf(world.creatures), ...treesOf(world.trees, world.trees.filter((t) => world.terrain.elevation[tileAt(t.x, t.y)]! <= world.sea).length), ...sownOf(world) }); toll = noToll(); kept.forget(world.tick - YEAR); span = store.span(world.tick); }
     if (world.tick % DAY === 0) { store.film(world.tick, encodeFilm(world)); store.flow(world.tick, measure(world)); }
     if (world.climate?.equator && world.tick % SEASON === 0) store.roam(world.tick, ranges(world));
     if (world.tick % YEAR === 0 || !store.mapped) { store.chart(world.tick, encodeSheet(world)); store.mapped = true; }

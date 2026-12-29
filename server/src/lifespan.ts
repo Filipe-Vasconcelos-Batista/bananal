@@ -62,3 +62,9 @@ export function treesOf(trees: readonly { genes?: readonly number[] }[], wet: nu
   FLORA.forEach((name, i) => { if (i === F.hue || i === F.epoch || i === F.flavour) return; let sum = 0; for (const g of all) sum += g[i] ?? 0; if (sum) out[`árvore: ${name}`] = Math.round(sum / all.length * 1000) / 1000; });
   if (wet) out['árvores no mar'] = Math.round(wet / trees.length * 1000) / 1000; return out;
 }
+type Sown = Record<'eaten' | 'forgotten' | 'blown' | 'stored' | 'freed', number>;
+const WAYS: Record<keyof Sown, string> = { eaten: 'barriga', forgotten: 'chão', blown: 'vento', stored: 'enterradas', freed: 'fogo' };
+/** Quem semeou as árvores que nasceram nesta estação, e quantas dessas foi dentro do mar. Lê a conta do mundo e deixa-a a zero para a estação seguinte. */
+export function sownOf(w: { sown: Sown; sownAtSea: Sown }): Record<string, number> {
+  const out: Record<string, number> = {}; for (const k of Object.keys(w.sown) as (keyof Sown)[]) { if (w.sown[k]) out[`semeadas: ${WAYS[k]}`] = w.sown[k]; if (w.sownAtSea[k]) out[`semeadas no mar: ${WAYS[k]}`] = w.sownAtSea[k]; w.sown[k] = w.sownAtSea[k] = 0; } return out;
+}
