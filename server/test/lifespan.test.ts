@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
 import { G, NG } from '../src/engine/genome.ts';
 import { World } from '../src/engine/world.ts';
-import { count, CUB, HOUR, Kept, noToll, spanOf, type Toll } from '../src/lifespan.ts';
+import { count, CUB, HOUR, Kept, meansOf, noToll, spanOf, type Toll } from '../src/lifespan.ts';
 import { Store } from '../src/store.ts';
 
 test('conta metade, os que chegam a uma estação e a fome, só com um ano inteiro e mortes que cheguem', () => {
@@ -20,4 +20,8 @@ test('vê quem uma cria tinha às quatro horas, e não conta a que não chegou l
   k.pass(t, who(2, 9), at - 1, living); k.pass(t, who(3, 77), at - 1, living); assert.equal(t.kept, undefined);
   k.pass(t, who(10, 1), DAY, living); k.pass(t, who(11, 1), at, living); k.pass(t, who(12, 2), DAY, living); k.pass(t, who(13, 3), DAY, living); k.pass(t, who(14, 3, 1), at, living); k.pass(t, who(15, 500), DAY, living); k.pass(t, who(16, 10), DAY, living);
   assert.deepEqual(t.kept, { mae: [3, 2], outro: [2, 1], nenhum: [1, 1] }); assert.deepEqual(t.minded, { mae: [2, 1], outro: [1, 0], nenhum: [1, 1] }); k.forget(at); k.pass(t, who(17, 3), DAY, living); assert.deepEqual((t as Toll).kept?.nenhum, [1, 1]);
+});
+test('guarda a média de cada gene, e cala os que ninguém tem', () => {
+  const g = (size: number, tend: number) => { const v = new Float32Array(NG); v[G.size] = size; v[G.tend] = tend; return { genome: v }; };
+  assert.deepEqual(meansOf([g(0.2, -0.5), g(0.6, 0.1)]), { tamanho: 0.4, zelar: -0.2 }); const s = new Store(':memory:'); s.gauge(SEASON, { zelar: -0.2 }); s.gauge(SEASON * 2, {});
 });

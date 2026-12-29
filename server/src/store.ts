@@ -72,6 +72,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS snapshots(tick INTEGER PRIMARY KEY, body BLOB);
       CREATE TABLE IF NOT EXISTS ages(since INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS tolls(tick INTEGER PRIMARY KEY, body TEXT);
+      CREATE TABLE IF NOT EXISTS genes(tick INTEGER PRIMARY KEY, body TEXT);
       CREATE TABLE IF NOT EXISTS instincts(tick INTEGER PRIMARY KEY, body TEXT);`);
     const columns = new Set((this.db.prepare('PRAGMA table_info(stats)').all() as { name: string }[]).map((c) => c.name));
     for (const c of LATER) if (!columns.has(c)) this.db.exec(`ALTER TABLE stats ADD COLUMN ${c} INTEGER`);
@@ -88,7 +89,7 @@ export class Store {
     this.db.prepare('DELETE FROM river WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM atlas WHERE tick > ?').run(tick); this.mapped = this.charted().length > 0;
     this.db.prepare('DELETE FROM census WHERE tick > ?').run(tick);
-    this.db.prepare('DELETE FROM instincts WHERE tick > ?').run(tick); this.db.prepare('DELETE FROM tolls WHERE tick > ?').run(tick);
+    this.db.prepare('DELETE FROM instincts WHERE tick > ?').run(tick); this.db.prepare('DELETE FROM tolls WHERE tick > ?').run(tick); this.db.prepare('DELETE FROM genes WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM album WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM ranges WHERE tick > ?').run(tick);
     this.db.prepare('DELETE FROM species WHERE recognised > ?').run(tick);
@@ -231,6 +232,8 @@ export class Store {
     return { since: a, rows: rows.map((r) => ({ tick: r.tick, ranges: JSON.parse(r.body) as Range[] })) };
   }
   /** Guarda quem morreu na estação que acaba neste instante. */
+  /** A média de cada gene do corpo, uma vez por estação, para um dia se poder contar como lá chegaram. */
+  gauge(tick: number, means: Record<string, number>): void { this.db.prepare('INSERT OR REPLACE INTO genes VALUES(?, ?)').run(tick, JSON.stringify(means)); }
   bury(tick: number, t: Toll): void { this.db.prepare('INSERT OR REPLACE INTO tolls VALUES(?, ?)').run(tick, JSON.stringify(t)); }
   /** Quanto se viveu nas quatro estações que acabaram até este instante. */
   span(tick: number): Span { return spanOf((this.db.prepare('SELECT body FROM tolls WHERE tick <= ? ORDER BY tick DESC LIMIT 4').all(tick) as { body: string }[]).map((r) => JSON.parse(r.body) as Toll)); }

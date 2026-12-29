@@ -35,7 +35,7 @@ import { progress } from './progress.ts';
 import { inventions } from './inventions.ts';
 import { museum } from './museum.ts';
 import { Pedigree } from './pedigree.ts';
-import { count as tally, Kept, noToll, type Span, type Toll } from './lifespan.ts';
+import { count as tally, Kept, meansOf, noToll, type Span, type Toll } from './lifespan.ts';
 import { ranges, wanderings } from './ranges.ts';
 import { measure, river } from './river.ts';
 import { sidesOf } from './sides.ts';
@@ -406,7 +406,7 @@ const timer = setInterval(() => {
     world.step(); pedigree.watch(world); owed--; counted++;
     if (world.events.length) drain();
     if (world.tick % DAY === 0) pedigree.prune(world);
-    if (world.tick % SEASON === 0) { store.bury(world.tick, toll); toll = noToll(); kept.forget(world.tick - YEAR); span = store.span(world.tick); }
+    if (world.tick % SEASON === 0) { store.bury(world.tick, toll); if (world.creatures.length) store.gauge(world.tick, meansOf(world.creatures)); toll = noToll(); kept.forget(world.tick - YEAR); span = store.span(world.tick); }
     if (world.tick % DAY === 0) { store.film(world.tick, encodeFilm(world)); store.flow(world.tick, measure(world)); }
     if (world.climate?.equator && world.tick % SEASON === 0) store.roam(world.tick, ranges(world));
     if (world.tick % YEAR === 0 || !store.mapped) { store.chart(world.tick, encodeSheet(world)); store.mapped = true; }

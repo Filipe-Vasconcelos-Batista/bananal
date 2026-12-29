@@ -5,7 +5,7 @@
  * As medidas são sempre do último ano completo. Uma estação sozinha diria mais sobre o inverno do que sobre a vida.
  */
 import { DAY, SEASON } from './engine/config.ts';
-import { G } from './engine/genome.ts';
+import { G, GENES } from './engine/genome.ts';
 import type { Cause } from './engine/world.ts';
 /** Abaixo disto não se diz nada: com poucas mortes, uma ou duas mudam a conta toda. */
 export const ENOUGH = 200;
@@ -49,4 +49,9 @@ export class Kept {
   }
   /** Esquece quem morreu antes deste instante. */
   forget(before: number): void { for (const [id, [tick]] of this.died) if (tick < before) this.died.delete(id); }
+}
+
+/** A média de cada gene do corpo entre os vivos, pelo nome, só dos que alguém tem. */
+export function meansOf(all: readonly { genome: ArrayLike<number> }[]): Record<string, number> {
+  const out: Record<string, number> = {}; GENES.forEach((name, i) => { let sum = 0, any = false; for (const c of all) { const v = c.genome[i]!; sum += v; any ||= v !== 0; } if (any) out[name] = Math.round(sum / all.length * 1000) / 1000; }); return out;
 }
