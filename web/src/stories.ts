@@ -11,7 +11,9 @@ export interface Pair { kind: 'par'; title: string; sides: [value: string, what:
 /** O mesmo sítio em vários anos. Cada mapa tem `MAP` quadrados de largo, e cada algarismo (de 0 a f) diz quais de quatro são terra. */
 export const MAP = 64;
 export interface Maps { kind: 'mapas'; title: string; maps: [year: number, land: string, what: string][] }
-export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair | Maps)[]; /** só o que ficou dito antes de se saber */ expected?: string; unknown: string }
+/** O contorno do corpo, dos cinco genes da forma (ver outline.ts). */
+export interface Bodies { kind: 'formas'; title: string; shapes: [who: string, genes: [number, number, number, number, number]][] }
+export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair | Maps | Bodies)[]; /** só o que ficou dito antes de se saber */ expected?: string; unknown: string }
 
 const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
@@ -248,6 +250,22 @@ export const STORIES: Story[] = [
     ],
     figures: [{ kind: 'momentos', title: 'Como lá se chegou', list: [[29, 'O gene de coar chega, a zero em todos.'], [35, 'A primeira espécie que coa a água.'], [44, 'Há 361 vivos, e quase metade da comida é coada.'], [46, 'Um ano de frio e fome: restam 171.'], [65, 'São 481, quase todos a coar, e já nenhum é gigante.']] }],
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
+  },
+  {
+    key: 'forma', title: 'Três mares, a mesma forma', lead: 'Em três mundos que nunca se tocaram, todos nasceram redondos. Hoje quase todos são compridos e têm cauda.', where: 'Mundos «novena», «pelago» e «maresia»',
+    body: [
+      'A forma do corpo herda-se. Cinco genes dizem se é comprido ou largo, se tem cauda, barbatanas, e onde. Começaram todos a zero, que é o corpo quase redondo de sempre. O do comprimento pode ir para os dois lados: para cima estica, para baixo alarga.',
+      'Nos três mundos foi para cima. Em cem, onde cem é o mais comprido que pode haver, a Novena vai em 82, o Pélago em 89 e a Maresia em 82. Na última contagem, pelo menos 95 em cada cem bichos de cada mundo eram compridos.',
+      'A água explica uma boa parte. Um corpo estreito que afila para trás empurra menos água, e uma cauda larga leva-o mais longe com a mesma energia. Em troca vira-se mais devagar e perde calor. Fui eu que escrevi essas contas, que são as da física. Não escrevi que se devia ser comprido.',
+      'No resto não se parecem tanto. Na Maresia são muito mais grossos atrás do que à frente. No Pélago são quase iguais dos dois lados, e as barbatanas, que são pequenas, saem perto da cabeça.',
+      'No mar de verdade aconteceu o mesmo. Os tubarões são peixes, os golfinhos são mamíferos e os ictiossauros eram répteis. Não vêm uns dos outros, e acabaram com o mesmo feitio.',
+    ],
+    figures: [
+      { kind: 'formas', title: 'O corpo médio de cada mundo, visto de cima e com a cabeça à direita', shapes: [['Como nasceram todos', [0, 0, 0, 0, 0]], ['Novena, ano 269', [0.82, -0.17, 0.62, 0.18, 0.44]], ['Pélago, ano 230', [0.86, 0.08, 0.65, 0.09, 0.86]], ['Maresia, ano 157', [0.88, -0.64, 0.87, 0.13, 0.33]]] },
+      { kind: 'linhas', title: 'O gene do comprimento, em média: 0 é o corpo redondo, 100 o mais comprido', low: '0', high: '100', top: 100, series: [{ name: 'Maresia', colour: BLUE, above: true, points: [[28, 17, ''], [45, 77, ''], [83, 82, ''], [94, 79, ''], [104, 77, ''], [126, 92, ''], [144, 83, ''], [155, 82, '']] }, { name: 'Novena', colour: RED, above: false, points: [[57, 34, ''], [66, 33, ''], [108, 76, ''], [117, 76, ''], [197, 73, ''], [214, 88, ''], [222, 83, ''], [264, 82, '']] }] },
+      { kind: 'linhas', title: 'No Pélago, o mesmo gene', low: '0', high: '100', top: 100, series: [{ name: 'Pélago', colour: BLUE, above: true, points: [[50, 64, ''], [63, 61, ''], [73, 66, ''], [90, 77, ''], [115, 76, ''], [144, 80, ''], [161, 81, ''], [177, 85, ''], [224, 89, '']] }] },
+    ],
+    unknown: 'O que seria dele em terra. Nestes três mundos quase ninguém tem corpo de terra, e lá as contas são outras: não há água para empurrar, e virar-se depressa conta mais.',
   },
   {
     key: 'devagar', title: 'Devagar', lead: 'Em quatro mundos deixei as árvores escolher entre crescer depressa e viver muito. Escolheram todas o mesmo.', where: 'Mundos «novena», «maresia», «pelago» e «semana»',
