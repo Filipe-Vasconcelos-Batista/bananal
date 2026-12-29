@@ -250,6 +250,21 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'devagar', title: 'Devagar', lead: 'Em quatro mundos deixei as árvores escolher entre crescer depressa e viver muito. Escolheram todas o mesmo.', where: 'Mundos «novena», «maresia», «pelago» e «semana»',
+    body: [
+      'Há um gene que diz de que madeira se faz uma árvore. Com ele alto, a madeira é leve: cresce depressa e morre cedo. Com ele baixo é densa, demora a crescer e dura muitos anos. Nenhum dos lados é o bom. Ao sol ganha a apressada, e à sombra ganha a lenta.',
+      'Na Novena o gene ia em 48 no ano 57, quase a meio. Duzentos anos depois estava em 8. Na Semana passou de 34 para 5 em mil anos. Na Maresia, que é mais nova, já desceu de 55 para 29.',
+      'O Pélago fez uma coisa diferente, e é a que mais me agrada. Enquanto a terra crescia e estava quase vazia, as árvores foram ficando mais apressadas. Só quando a floresta se encheu é que o gene virou e começou a descer.',
+      'Nas florestas de verdade também é assim. Numa clareira aparecem primeiro as plantas de crescer depressa. Debaixo delas, à sombra, vão subindo as outras, e são essas que lá ficam.',
+      'Ninguém disse a estas árvores em que altura estavam. Quem calhou nascer com a madeira certa para o sítio deixou mais filhas.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'A pressa das árvores em dois mundos, em média, de 0 a 100', low: '0', high: '60', top: 60, series: [{ name: 'Maresia', colour: BLUE, above: true, points: [[28, 55, ''], [45, 52, ''], [83, 48, ''], [91, 51, ''], [110, 49, ''], [126, 43, ''], [144, 35, ''], [153, 29, '']] }, { name: 'Novena', colour: RED, above: true, points: [[57, 48, ''], [66, 41, ''], [108, 27, ''], [117, 26, ''], [197, 13, ''], [216, 10, ''], [264, 8, '']] }] },
+      { kind: 'linhas', title: 'No Pélago subiu enquanto havia terra vazia, e depois desceu', low: '0', high: '60', top: 60, series: [{ name: 'Pélago', colour: BLUE, above: true, points: [[50, 24, ''], [61, 28, ''], [76, 30, ''], [90, 29, ''], [115, 33, ''], [144, 31, ''], [161, 28, ''], [177, 24, ''], [222, 15, '']] }] },
+    ],
+    unknown: 'Se foi mesmo por a floresta se encher. As duas coisas aconteceram ao mesmo tempo, e no princípio o Pélago tinha tão poucas árvores que a subida pode ter sido sorte. A Alvorada, a Génesis e o Lume não têm esta regra, e por isso não contam para nenhum lado.',
+  },
+  {
     key: 'raizes', title: 'A floresta que entrou no mar', lead: 'Três em cada quatro árvores do Pélago já vivem com as raízes dentro de água. Foram para lá sozinhas, uma geração de cada vez.', where: 'Mundo «pelago», anos 62 a 224',
     body: [
       'As bananeiras têm um gene que diz até que fundura aguentam ter as raízes no mar. Começou a zero em todas. Viver no sal paga-se em fruta, e paga até quem tem o gene e nasce em terra.',
