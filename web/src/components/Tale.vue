@@ -7,7 +7,7 @@ const WIDE = 640, HIGH = 250, L = 8, R = 8, T = 34, B = 26;
 const span = (f: Lines) => { const y = f.series.flatMap((s) => s.points.map((p) => p[0])); return [Math.min(...y), Math.max(...y)] as const; };
 const px = (f: Lines, year: number) => { const [a, b] = span(f); return L + (year - a) / (b - a) * (WIDE - L - R); }, py = (f: Lines, v: number) => HIGH - B - v / f.top * (HIGH - T - B);
 const path = (f: Lines, p: Point[]) => p.map(([y, v], i) => `${i ? 'L' : 'M'}${px(f, y).toFixed(1)} ${py(f, v).toFixed(1)}`).join('');
-const marks = (f: Lines) => { const [a, b] = span(f), step = b - a > 200 ? 200 : b - a > 30 ? 10 : 5; return Array.from({ length: 20 }, (_, i) => i * step).filter((y) => y >= a && y <= b); };
+const marks = (f: Lines) => { const [a, b] = span(f), step = b - a > 200 ? 200 : b - a > 100 ? 50 : b - a > 30 ? 10 : 5, first = Math.ceil(a / step); return Array.from({ length: Math.floor(b / step) - first + 1 }, (_, i) => (first + i) * step); };
 /** O nome fica no fim da linha, por cima ou por baixo de tudo o que ela faz nesse canto. */
 const label = (f: Lines, k: number) => { const s = f.series[k]!, y = s.points.filter((p) => px(f, p[0]) > WIDE * 0.72).map((p) => py(f, p[1])); return { x: WIDE - R, y: s.above ? Math.min(...y) - 12 : Math.max(...y) + 22 }; };
 /** O ponto mais perto do ponteiro, para se ler o nome da espécie e o ano. */
