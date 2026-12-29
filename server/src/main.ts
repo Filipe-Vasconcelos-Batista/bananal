@@ -24,6 +24,7 @@ import { bodyOf, glossary } from './glossary.ts';
 import { FIRST } from './engine/origin.ts';
 import { descent } from './descent.ts';
 import { dig, timeline } from './ages.ts';
+import { reign } from './dynasty.ts';
 import { ask, due, newsOf } from './instincts.ts';
 import { gazette } from './gazette.ts';
 import { asked, welcome } from './newcomers.ts';
@@ -389,6 +390,7 @@ function drain(): void {
     if (e.type === 'jangada') e.data.vezes = store.told('jangada', String(e.data.modo), e.tick - 10 * YEAR) + 1;
     store.track(e);
     if (e.type === 'ano' && +e.data.ano! % 100 === 0) century(+e.data.ano!);
+    if (e.type === 'ano') { const n = reign(store, world); if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } }); }
     if (e.type === 'ano' && +e.data.ano! % 10 === 0) for (const n of dig(store, e.tick)) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });
     const n = narrate(e);
     if (n) broadcast({ t: 'cronica', entry: { ...store.add(n), date: dateOf(e.tick) } });

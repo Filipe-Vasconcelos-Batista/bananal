@@ -622,6 +622,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **O antepassado de todos.** Cada bicho sabe de que linhagem vem. Quando todos os vivos descendem em linha direta do mesmo, a crónica diz quem foi e há quanto tempo viveu, e a contagem recomeça. É a mesma ideia da «Eva mitocondrial» dos humanos.
 
+**Uma família a ficar com o mundo.** O antepassado só é notícia quando já não há mais ninguém. Uma vez por ano, a crónica olha também para a árvore das espécies e diz quando metade dos vivos já descende de uma só espécie, nascida há menos de sessenta anos ao lado de muitas outras. No Pélago, os *Paraceros tenax* passaram assim de 10% para 88% em quinze anos. Só se lê o que está escrito: não muda nada no mundo.
+
 **O que se mede dos dois lados.** O painel Números usa o mesmo código das experiências (`server/src/sides.ts`): a parte da diferença genética entre bichos de terra que só existe por viverem em lados opostos. Com clima, os lados são as metades oeste e leste; com mar, os dois pedaços de terra que ele separa. Se houver menos de oito bichos de um lado, a medida fica em branco. Mede-se uma vez por estação, com um dado à parte, e por isso não muda a história da ilha. Cada medida demora cerca de 4 milésimos de segundo, 0,2% do tempo que a ilha leva a viver essa estação. Uma ilha antiga começa a medir quando a abres, e o passado fica em branco. As faixas do mar não se guardam: calculam-se, e por isso também aparecem nos anos antigos.
 
 ## Porquê estas escolhas
