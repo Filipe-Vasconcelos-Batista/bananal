@@ -17,3 +17,16 @@ export function drawRocks(g: CanvasRenderingContext2D, rocks: readonly number[],
   }
   g.restore();
 }
+/** Os troncos das árvores que o mar tapou: dois ou três por casa, caídos cada um para seu lado, vistos através da água. */
+export function drawTrunks(g: CanvasRenderingContext2D, trunks: readonly number[], tw: number, tile: number, zoom: number, seen: (x: number, y: number) => boolean): void {
+  const many = zoom < 0.35 ? 1 : 3; g.save(); g.lineCap = 'round';
+  for (const [ink, wide, alpha] of [['#1f3b4a', 0.13, 0.5], ['#7d6a52', 0.075, 0.75]] as const) {
+    g.strokeStyle = ink; g.lineWidth = tile * wide; g.globalAlpha = alpha; g.beginPath();
+    for (const i of trunks) {
+      const x0 = i % tw * tile, y0 = Math.floor(i / tw) * tile; if (!seen(x0 + tile / 2, y0 + tile / 2)) continue;
+      for (let k = 0; k < many; k++) { const a = lot(i, k) * 6.2832, r = tile * (0.24 + 0.16 * lot(i, k + 3)), x = x0 + tile * (0.3 + 0.4 * lot(i, k + 5)), y = y0 + tile * (0.3 + 0.4 * lot(i, k + 9)); g.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+    }
+    g.stroke();
+  }
+  g.restore();
+}

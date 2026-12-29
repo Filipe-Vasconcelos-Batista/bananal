@@ -82,6 +82,7 @@ const RULES: [string, [string, string][]][] = [
     ['prender', 'Prender-se ao fundo: um bicho pode ficar agarrado à rocha, como um mexilhão, e a corrente passa por ele'],
     ['raspar', 'Raspar a rocha: quem rapa algas leva também um pouco do corpo de quem está agarrado ao fundo (traz a regra de se prender)'],
     ['recifes', 'Recifes: as conchas de quem vive preso ficam no fundo e fazem pedra, com fendas que dão abrigo (traz a regra de se prender ao fundo)'],
+    ['troncos', 'Florestas afogadas: as árvores que o mar tapa deixam os troncos no fundo, e entre eles esconde-se quem é pequeno'],
     ['atois', 'Atóis: a pedra de conchas cresce até quase à tona, e pode vir a ser terra (traz a regra dos recifes)'],
     ['repartir', 'Repartir: um bicho pode dar da sua energia a quem está encostado a ele, seja ou não da família'],
     ['retribuir', 'Lembrar-se de quem deu: quem reparte pode ir dando menos a quem só leva (traz a regra de repartir)'],

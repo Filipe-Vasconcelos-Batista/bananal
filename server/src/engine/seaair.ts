@@ -90,6 +90,9 @@ export class SeaAir {
   /** Cai cinza grossa nesta parte de uma casa de mar. */
   ash(i: number, much: number): void { this.food[plotOf(i)]! += ASH * much / (PLOT * PLOT); }
 
+  /** Madeira que apodrece nesta casa de mar. */
+  decay(i: number, much: number): void { this.rot[plotOf(i)]! += much / (PLOT * PLOT); }
+
   step(w: World): void { if (w.tick % EVERY === HALFWAY) this.turn(w); }
   /** Uma volta: o que entra, o que se gasta, e o que a corrente leva para o lado. */
   private turn(w: World): void {
