@@ -78,7 +78,7 @@ import { IDLES, LAYERS, LAYS as OVIPAROUS, LEAST as YOLK, LONG as AGES, LOOK as 
 import { esteem, HEEDS, NEARBY, SNUB, witness, type Fame } from './fame.ts';
 import { FRIENDS, note, RECALL, trusts, type Debt, type Repaying } from './repay.ts';
 import { FOREST, Sunken, type SavedSunken } from './sunken.ts';
-import { BIG as REEF_BIG, GRIP, LAYS, LIME, NEAR as REEF_NEAR, reaches, Reef, type SavedReef } from './reef.ts';
+import { LAGOON, lagoonOf, BIG as REEF_BIG, GRIP, LAYS, LIME, NEAR as REEF_NEAR, reaches, Reef, type SavedReef } from './reef.ts';
 import { AHEAD, CAUGHT, fitsIn, UNDERWAY, type Gulp } from './gulp.ts';
 import { BLUNT, DRAGS, SIFTERS, SIFTS, strainOut, worth, type Sieve } from './sieve.ts';
 import { DOTES, FOND, FOND_CLAN, FOND_DAYS, Fondness, type SavedFondness } from './fondness.ts';
@@ -1374,6 +1374,8 @@ export class World {
   private lookForAtoll(v: Reef): void {
     const g = v.growth!, [top, land] = v.heights(this.terrain.elevation, this.sea), tell = (type: string, all: number[]): void => { const i = all[0]!, [x, y] = this.middleOf(i); this.emit(type, { x: Math.round(x), y: Math.round(y), onde: this.whereabouts(x, y), casas: all.length }); };
     if (!g.top && top.length) { g.top = true; tell('recife à tona', top); } if (!g.land && land.length) { g.land = true; tell('terra viva', land); }
+    if (g.ring || seasonOf(this.tick) % 4 || top.length + land.length < LAGOON) return; const ours = new Set([...top, ...land]), lake = lagoonOf(this.terrain.elevation, this.sea, TW, (i) => ours.has(i), (i) => ours.has(i)); if (!lake) return; g.ring = true;
+    const [x, y] = this.middleOf(lake.at); this.emit('lagoa', { x: Math.round(x), y: Math.round(y), onde: this.whereabouts(x, y), casas: lake.size, parte: Math.round(lake.rim * 100) });
   }
   /** A concha que cada um fez neste bocado, e uma vez por dia o que o mar desfez. É notícia o primeiro recife a sério. */
   private accrete(v: Reef): void {

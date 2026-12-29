@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { narrate } from '../src/chronicle.ts';
-import { BIG, LIP, MOST, reaches, Reef, RUBBLE } from '../src/engine/reef.ts';
+import { LAGOON, lagoonOf, BIG, LIP, MOST, reaches, Reef, RUBBLE } from '../src/engine/reef.ts';
 import { SWIMMER } from '../src/engine/brine.ts';
 import { DAY, SEASON, TILE, TW, YEAR } from '../src/engine/config.ts';
 import { G, randomGenome } from '../src/engine/genome.ts';
@@ -42,4 +42,12 @@ test('num mundo vivo o recife faz terra, é notícia uma vez, e guarda-se', () =
   const w = sea(); assert.deepEqual(welcome(w, ['atois']), ['atois']); const c = put(w, 0.8), i = tileAt(c.x, c.y); w.creatures.length = 0; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) { w.reef!.shells.set(i + x + y * TW, MOST); w.terrain.elevation[i + x + y * TW] = w.sea - 0.001; }
   w.events.length = 0; const said: string[] = []; while (w.tick < SEASON * 5 + 5) { w.step(); for (const e of w.events) if (e.type === 'terra viva' || e.type === 'recife à tona') { said.push(e.type); assert.doesNotMatch(narrate(e)!.text, /undefined|NaN/); } w.events.length = 0; }
   assert.ok(said.includes('terra viva')); assert.equal(new Set(said).size, said.length); assert.ok(w.terrain.elevation[i]! > w.sea); const copy = World.load(JSON.parse(print(w))); copy.spontaneous = false; assert.ok(print(copy) === print(w)); assert.ok(print(run(copy, 200)) === print(run(w, 200)));
+});
+test('uma lagoa é água que o recife fechou, e uma baía de terra não conta', () => {
+  const tw = 12, sea = 0.36, ring = [...Array(144).keys()].filter((i) => { const x = i % tw, y = Math.floor(i / tw); return Math.max(Math.abs(x - 5), Math.abs(y - 5)) === 2; }), deep = () => new Float32Array(144).fill(0.2), is = (l: number[]) => { const s = new Set(l); return (i: number) => s.has(i); };
+  const l = lagoonOf(deep(), sea, tw, is(ring), is(ring))!; assert.equal(l.size, 9); assert.equal(l.rim, 1); assert.ok(l.size >= LAGOON);
+  const gap = ring.filter((i) => i !== 5 + 3 * tw); assert.equal(lagoonOf(deep(), sea, tw, is(gap), is(gap)), null, 'com uma aberta não é lagoa');
+  const land = deep(); for (const i of ring) land[i] = 0.5; assert.equal(lagoonOf(land, sea, tw, () => false, () => false), null, 'feita de terra é outra coisa');
+  const v = new Reef(); v.growth = { up: new Map([[1, 2]]), top: true, land: true, ring: true }; assert.deepEqual(Reef.load(JSON.parse(JSON.stringify(v.save()))).growth, v.growth);
+  assert.match(narrate({ type: 'lagoa', tick: 0, data: { onde: 'no sul', casas: 9, parte: 80 } })!.text, /^No sul .* 9 quadrados de água, e 80 em cada cem/);
 });

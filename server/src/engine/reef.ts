@@ -27,7 +27,23 @@ export const RISES = 0.0015, LIP = 0.003, RUBBLE = 0.012;
 export const FULL = 2, RINGED = 5;
 /** Quanto tem o recife de ter subido numa casa para a terra que ali houver ser obra dele. */
 export const OWN = 0.004;
-export interface Growth { /** quanto já subiu cada casa */ up: Map<number, number>; top: boolean; land: boolean }
+/** Notícia: uma lagoa com este tamanho pelo menos, e que parte da margem tem de ser obra dos bichos para lhe chamar deles. */
+export const LAGOON = 6, MADE = 0.5;
+/**
+ * A maior lagoa que o recife fechou: água do mar de onde já não se sai a direito para o mar aberto sem passar por terra ou por pedra quase à tona. Se a margem for sobretudo terra
+ * que já lá estava é uma baía, e não conta. `lip` diz se uma casa fecha a água, e `made` se foi o recife que a pôs assim.
+ */
+export function lagoonOf(e: Float32Array, sea: number, tw: number, lip: (i: number) => boolean, made: (i: number) => boolean): { at: number; size: number; rim: number } | null {
+  const n = e.length, th = n / tw, seen = new Uint8Array(n), shut = (i: number) => e[i]! > sea || lip(i); let best: { at: number; size: number; rim: number } | null = null;
+  for (let s = 0; s < n; s++) {
+    if (seen[s] || shut(s)) continue; const pool = [s], rim = new Set<number>(); seen[s] = 1; let open = false;
+    for (let k = 0; k < pool.length; k++) { const i = pool[k]!, x = i % tw, y = Math.floor(i / tw); if (!x || !y || x === tw - 1 || y === th - 1) open = true; for (const j of [x ? i - 1 : -1, x < tw - 1 ? i + 1 : -1, y ? i - tw : -1, y < th - 1 ? i + tw : -1]) { if (j < 0) continue; if (shut(j)) rim.add(j); else if (!seen[j]) { seen[j] = 1; pool.push(j); } } }
+    if (open || pool.length < LAGOON || best && pool.length <= best.size) continue; let ours = 0; for (const i of rim) if (made(i)) ours++; if (ours < rim.size * MADE) continue;
+    best = { at: pool[Math.floor(pool.length / 2)]!, size: pool.length, rim: ours / rim.size };
+  }
+  return best;
+}
+export interface Growth { /** se já se deu por uma lagoa */ ring?: true;  /** quanto já subiu cada casa */ up: Map<number, number>; top: boolean; land: boolean }
 export interface SavedReef { told: boolean; shells: [tile: number, lime: number][]; growth?: { up: [tile: number, much: number][]; top: boolean; land: boolean } }
 
 export class Reef {
@@ -52,7 +68,7 @@ export class Reef {
   /** As casas que o recife levou quase até à tona, e as que já são terra por causa dele. */
   heights(e: Float32Array, sea: number): [top: number[], land: number[]] { const top: number[] = [], land: number[] = []; for (const [i, much] of this.growth?.up ?? []) if (much >= OWN) { if (e[i]! > sea) land.push(i); else if (e[i]! > sea - 2 * LIP) top.push(i); } return [top, land]; }
   save(): SavedReef { return { told: this.told, shells: [...this.shells].map(([i, v]) => [i, v]), ...(this.growth && { growth: { ...this.growth, up: [...this.growth.up].map(([i, v]) => [i, v]) } }) }; }
-  static load(s: SavedReef): Reef { const r = new Reef(); r.told = s.told; for (const [i, v] of s.shells) r.shells.set(i, v); if (s.growth) r.growth = { up: new Map(s.growth.up), top: s.growth.top, land: s.growth.land }; return r; }
+  static load(s: SavedReef): Reef { const r = new Reef(); r.told = s.told; for (const [i, v] of s.shells) r.shells.set(i, v); if (s.growth) r.growth = { up: new Map(s.growth.up), top: s.growth.top, land: s.growth.land, ...(s.growth.ring && { ring: true as const }) }; return r; }
 }
 /** A parte de um corpo de raio `small`, metido na pedra, a que uma boca de raio `big` chega. */
 export const reaches = (small: number, big: number): number => 1 - barred(big) * (1 - barred(small));
