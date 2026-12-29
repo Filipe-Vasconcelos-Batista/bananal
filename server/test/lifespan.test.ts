@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
+import { G, NG } from '../src/engine/genome.ts';
 import { World } from '../src/engine/world.ts';
 import { count, CUB, HOUR, Kept, noToll, spanOf, type Toll } from '../src/lifespan.ts';
 import { Store } from '../src/store.ts';
@@ -15,8 +16,8 @@ test('o mundo avisa de cada morte sem mudar nada, e a base guarda as estações 
   assert.deepEqual(s.span(YEAR * 2), { vida: 4, estacao: 0, fome: 50 }); assert.deepEqual(s.span(SEASON * 3).vida, null);
 });
 test('vê quem uma cria tinha às quatro horas, e não conta a que não chegou lá nem a de quem não se sabe', () => {
-  const k = new Kept(), t = noToll(), at = CUB * HOUR, living = new Map([[1, { id: 1, born: 0, parent: 0 }], [9, { id: 9, born: 0, parent: 0 }]]), who = (id: number, parent: number, sire?: number) => ({ id, born: 0, parent, ...(sire && { sire }) });
+  const k = new Kept(), t = noToll(), at = CUB * HOUR, body = (stay: number) => { const g = new Float32Array(NG); g[G.stay] = stay; return g; }, living = new Map([[1, { id: 1, born: 0, parent: 0, genome: body(0.5) }], [9, { id: 9, born: 0, parent: 0, genome: body(0) }]]), who = (id: number, parent: number, sire?: number) => ({ id, born: 0, parent, genome: body(id === 3 ? 0.4 : 0), ...(sire && { sire }) });
   k.pass(t, who(2, 9), at - 1, living); k.pass(t, who(3, 77), at - 1, living); assert.equal(t.kept, undefined);
   k.pass(t, who(10, 1), DAY, living); k.pass(t, who(11, 1), at, living); k.pass(t, who(12, 2), DAY, living); k.pass(t, who(13, 3), DAY, living); k.pass(t, who(14, 3, 1), at, living); k.pass(t, who(15, 500), DAY, living); k.pass(t, who(16, 10), DAY, living);
-  assert.deepEqual(t.kept, { mae: [3, 2], outro: [2, 1], nenhum: [1, 1] }); k.forget(at); k.pass(t, who(17, 3), DAY, living); assert.deepEqual((t as Toll).kept?.nenhum, [1, 1]);
+  assert.deepEqual(t.kept, { mae: [3, 2], outro: [2, 1], nenhum: [1, 1] }); assert.deepEqual(t.minded, { mae: [2, 1], outro: [1, 0], nenhum: [1, 1] }); k.forget(at); k.pass(t, who(17, 3), DAY, living); assert.deepEqual((t as Toll).kept?.nenhum, [1, 1]);
 });
