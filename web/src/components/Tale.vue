@@ -9,7 +9,7 @@ const px = (f: Lines, year: number) => { const [a, b] = span(f); return L + (yea
 const path = (f: Lines, p: Point[]) => p.map(([y, v], i) => `${i ? 'L' : 'M'}${px(f, y).toFixed(1)} ${py(f, v).toFixed(1)}`).join('');
 const marks = (f: Lines) => { const [a, b] = span(f), step = b - a > 200 ? 200 : b - a > 100 ? 50 : b - a > 30 ? 10 : 5, first = Math.ceil(a / step); return Array.from({ length: Math.floor(b / step) - first + 1 }, (_, i) => (first + i) * step); };
 /** O nome fica no fim da linha, por cima ou por baixo de tudo o que ela faz nesse canto. */
-const label = (f: Lines, k: number) => { const s = f.series[k]!, y = s.points.filter((p) => px(f, p[0]) > WIDE * 0.72).map((p) => py(f, p[1])); return { x: WIDE - R, y: s.above ? Math.min(...y) - 12 : Math.max(...y) + 22 }; };
+const label = (f: Lines, k: number) => { const s = f.series[k]!, x = px(f, s.points.at(-1)![0]), y = s.points.filter((p) => px(f, p[0]) > x - WIDE * 0.28).map((p) => py(f, p[1])); return { x, y: s.above ? Math.min(...y) - 12 : Math.max(...y) + 22 }; };
 /** O ponto mais perto do ponteiro, para se ler o nome da espécie e o ano. */
 const at = ref<{ f: Lines; k: number; i: number } | null>(null);
 function near(e: PointerEvent, f: Lines) {
