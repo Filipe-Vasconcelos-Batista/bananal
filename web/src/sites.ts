@@ -35,7 +35,7 @@ export function crowd(points: readonly (readonly [number, number])[], r: number)
 export const WORTH = 12;
 /** O que a vida fez no mar: a maior floresta com as raízes na água, o maior recife e a maior floresta afogada, onde os houver. */
 export function madeByLife(groves: readonly (readonly [number, number])[], reefs: readonly (readonly [number, number])[], trunks: readonly (readonly [number, number])[]): Site[] {
-  return ([['m', 'A maior floresta do mar', groves, 'Estas árvores têm as raízes dentro de água. Quase todas chegaram aqui na barriga de quem lhes comeu a fruta.', (n) => `${n} árvores juntas`],
+  return ([['m', 'A maior floresta do mar', groves, 'Estas árvores têm as raízes dentro de água. Mais de metade das que nascem assim vieram na barriga de quem comeu a fruta de outra.', (n) => `${n} árvores juntas`],
     ['r', 'O maior recife', reefs, 'Fizeram esta pedra os bichos que se prendem ao fundo. Cada um deixou a sua concha, uns por cima dos outros.', (n) => `${n} quadrados de pedra`],
     ['t', 'A maior floresta afogada', trunks, 'Aqui houve terra com árvores, e o mar tapou-a. Os troncos ainda estão no fundo, e entre eles escondem-se os mais pequenos.', (n) => `${n} sítios com troncos`]] as [string, string, readonly (readonly [number, number])[], string, (n: number) => string][])
     .flatMap(([k, name, points, text, note]) => { const c = crowd(points, 300); return c && c.n >= WORTH ? [{ k, name, note: note(c.n), text, x: c.x, y: c.y, span: 420 }] : []; });
