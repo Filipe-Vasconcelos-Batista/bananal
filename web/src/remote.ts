@@ -1,7 +1,7 @@
 /** A ligação entre o telemóvel e a televisão. Passa pelo porteiro (server/src/gate.ts), que só deixa passar isto: que mundo, que sítio, que ângulo, que bicho, outra cena, e o que está na TV. Nada chega ao mundo. */
 import type { Focus } from './director';
 import type { Spot } from './sites';
-export type Order = { t: 'angulo'; v: Focus } | { t: 'mostrar'; id: number } | { t: 'cena' } | { /** ir a um sítio do mapa */ t: 'sitio'; k: string } | { /** a televisão passa para outro mundo, que está nesta porta */ t: 'mundo'; porta: number };
+export type Order = { t: 'angulo'; v: Focus } | { t: 'mostrar'; id: number } | { t: 'cena' } | { /** passar o filme do mundo, e depois voltar ao que se passa agora */ t: 'filme' } | { /** ir a um sítio do mapa */ t: 'sitio'; k: string } | { /** a televisão passa para outro mundo, que está nesta porta */ t: 'mundo'; porta: number };
 export interface Spots { t: 'sitios'; v: Spot[] }
 export type Word = Order | OnAir | Spots;
 export interface OnAir { t: 'tv'; angulo: Focus; cena: string; nome: string; sub: string; texto: string; id: number }

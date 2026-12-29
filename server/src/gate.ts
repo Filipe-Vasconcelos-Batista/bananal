@@ -32,7 +32,7 @@ const ANGLES = new Set(['tudo', 'lutas', 'encontros', 'evolução', 'ilha', 'seg
 /** O que passa entre um telemóvel e uma televisão que mostram o mesmo mundo. Fica-se pelo porteiro: o mundo nem sabe. */
 export function relayed(raw: string, ports: readonly number[] = []): string | null {
   try {
-    const m = JSON.parse(raw); if (m?.t === 'cena') return '{"t":"cena"}'; if (m?.t === 'sitio') return typeof m.k === 'string' && /^([avi]\d{0,6}|longe)$/.test(m.k) ? JSON.stringify({ t: 'sitio', k: m.k }) : null;
+    const m = JSON.parse(raw); if (m?.t === 'cena') return '{"t":"cena"}'; if (m?.t === 'filme') return '{"t":"filme"}'; if (m?.t === 'sitio') return typeof m.k === 'string' && /^([avi]\d{0,6}|longe)$/.test(m.k) ? JSON.stringify({ t: 'sitio', k: m.k }) : null;
     if (m?.t === 'mundo') return ports.includes(m.porta) ? JSON.stringify({ t: 'mundo', porta: m.porta }) : null;
     if (m?.t === 'sitios') return Array.isArray(m.v) ? JSON.stringify({ t: 'sitios', v: m.v.slice(0, 32).map((s: Record<string, unknown> | null) => ({ k: short(s?.k, 8), name: short(s?.name, 40), note: short(s?.note, 40) })) }) : null; if (m?.t === 'angulo') return ANGLES.has(m.v) ? JSON.stringify({ t: 'angulo', v: m.v }) : null; if (m?.t === 'mostrar') return Number.isInteger(m.id) ? JSON.stringify({ t: 'mostrar', id: m.id }) : null;
     return m?.t === 'tv' && ANGLES.has(m.angulo) ? JSON.stringify({ t: 'tv', angulo: m.angulo, cena: short(m.cena, 40), nome: short(m.nome, 90), sub: short(m.sub, 90), texto: short(m.texto, 900), id: Number.isInteger(m.id) ? m.id : 0 }) : null;

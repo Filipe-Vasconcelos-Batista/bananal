@@ -27,6 +27,10 @@ export function pickEvery(ticks: number[], years: number): number[] {
   const out: number[] = []; for (const t of ticks) if (!out.length || t - out.at(-1)! >= years * YEAR) out.push(t);
   if (ticks.length && out.at(-1) !== ticks.at(-1)) out.push(ticks.at(-1)!); return out;
 }
+/** Até `most` instantes repartidos por igual, sempre com o primeiro e o último. */
+export function frames(ticks: readonly number[], most: number): number[] {
+  if (ticks.length <= most) return [...ticks]; return Array.from({ length: most }, (_, i) => ticks[Math.round(i * (ticks.length - 1) / (most - 1))]!);
+}
 export interface Sums { bichos: number; /** com nome; nada nos anos sem folha */ especies: Set<number> | null; arvores: number | null; /** em cada cem casas do mapa, as de terra */ terra: number | null; /** em cada cem casas de terra, as que têm erva */ erva: number | null }
 export function sums(s: Scene): Sums {
   if (!s.relief) return { bichos: s.who.length, especies: null, arvores: null, terra: null, erva: null };

@@ -2,6 +2,7 @@
 /** Um mundo na televisão: o mapa conduzido pelo realizador, uma barra a explicar o que se vê, e seis ângulos à escolha com as setas do comando. Só se vê: nada aqui muda o mundo. */
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import Sticker from './components/Sticker.vue';
+import TvFilme, { type Reel } from './components/TvFilme.vue';
 import { mouthOf, onStage } from './craters';
 import { Camera, inside, type Pose } from './camera';
 import { crowd, Director, pace, type Caption, type Focus, type Scene, type Shot } from './director';
@@ -17,7 +18,7 @@ import { api, bicho, connect, follow, live, state, type Critter, type Look, type
 
 document.documentElement.classList.add('tv'); document.title = 'Bananal na TV';
 const canvas = ref<HTMLCanvasElement>(), caption = shallowRef<Caption | null>(null), scene = shallowRef<{ n: number; kind: Shot['kind']; species: number; waiting: boolean; prey: number; preySpecies: number } | null>(null);
-const at = ref(0), shown = ref(true), shut = ref(false), rows = shallowRef(new Map<number, SpeciesRow>());
+const film = ref(false), reel = shallowRef<Reel | null>(null), at = ref(0), shown = ref(true), shut = ref(false), rows = shallowRef(new Map<number, SpeciesRow>());
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, one = new URLSearchParams(location.search).get('angulo');
 let map: IslandMap | null = null, camera!: Camera, ro: ResizeObserver | null = null, notables: Scene['notables'] = null, asked = -1e9, stepped = 0, online = true, swap = 0, swapped = 0, seen = { x: 0, y: 0 }, relief = '', heights = new Uint8Array(0), hide = 0, timer = 0, lock: WakeLockSentinel | null = null;
 let place: (c: Critter) => { x: number; y: number } = (c) => c;
@@ -86,21 +87,21 @@ const load = async () => { try { rows.value = new Map((await api<{ rows: Species
 // ---------- o comando ----------
 const happen = new Happenings(), sites = () => [...happen.list(performance.now()), ...sitesOf(state.hello?.isles, live.volcano, live.craters)];
 let remote: Remote | null = null, beat = 0; const phone = ref('');
-const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: words.value?.[0] ?? '', nome: c?.title ?? '', sub: c?.sub ?? '', texto: c?.text ?? '', id: state.followId }); remote?.send({ t: 'sitios', v: sites().map(({ k, name, note }) => ({ k, name, note })) }); };
-watch([caption, scene, at], report);
+const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: film.value ? 'O mundo a mudar' : words.value?.[0] ?? '', nome: film.value ? '' : c?.title ?? '', sub: film.value ? '' : c?.sub ?? '', texto: film.value ? 'A televisão está a passar a história toda deste mundo. Volta sozinha no fim.' : c?.text ?? '', id: state.followId }); remote?.send({ t: 'sitios', v: sites().map(({ k, name, note }) => ({ k, name, note })) }); };
+watch([caption, scene, at], report); watch(film, () => { reel.value = null; report(); });
 function link(): void {
   if (!gated()) return; phone.value = `${location.hostname}:${document.querySelector<HTMLElement>('script[data-porta]')!.dataset.porta}/comando`; beat = window.setInterval(report, 5000);
-  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') director.next(); else if (m.t === 'sitio') visit(m.k);
-    else if (m.t === 'mundo') location.href = `http://${location.hostname}:${m.porta}/tv`; else if (m.t === 'mostrar') { director.show(m.id); at.value = ANGLES.length - 1; wake(); } }, (on) => { if (on) report(); });
+  remote = new Remote((m) => { if (m.t === 'angulo') choose(Math.max(0, ANGLES.findIndex((a) => a[0] === m.v))); else if (m.t === 'cena') { film.value = false; director.next(); } else if (m.t === 'filme') film.value = true; else if (m.t === 'sitio') visit(m.k);
+    else if (m.t === 'mundo') location.href = `http://${location.hostname}:${m.porta}/tv`; else if (m.t === 'mostrar') { film.value = false; director.show(m.id); at.value = ANGLES.length - 1; wake(); } }, (on) => { if (on) report(); });
 }
-function visit(k: string): void { const h = state.hello, s = k === FAR ? h && afar(h.w, h.h) : sites().find((x) => x.k === k); if (s) { director.visit(s); at.value = s.passing ? 0 : ANGLES.findIndex((a) => a[0] === 'ilha'); wake(); } }
+function visit(k: string): void { film.value = false; const h = state.hello, s = k === FAR ? h && afar(h.w, h.h) : sites().find((x) => x.k === k); if (s) { director.visit(s); at.value = s.passing ? 0 : ANGLES.findIndex((a) => a[0] === 'ilha'); wake(); } }
 function wake(): void { shown.value = true; clearTimeout(hide); hide = window.setTimeout(() => { shown.value = false; }, 7000); }
-function choose(i: number): void { at.value = (i + ANGLES.length) % ANGLES.length; const f = ANGLES[at.value]![0]; director.look(f as Focus); try { history.replaceState(null, '', `?angulo=${at.value + 1}`); } catch { /* sem isso também funciona */ } wake(); }
+function choose(i: number): void { film.value = false; at.value = (i + ANGLES.length) % ANGLES.length; const f = ANGLES[at.value]![0]; director.look(f as Focus); try { history.replaceState(null, '', `?angulo=${at.value + 1}`); } catch { /* sem isso também funciona */ } wake(); }
 const whole = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => { /* a televisão não deixou */ }); };
 function key(e: KeyboardEvent): void {
   const n = Number(e.key); let used = true;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') choose(at.value + 1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') choose(at.value - 1);
-  else if (e.key === '0') visit(FAR); else if (n >= 1 && n <= ANGLES.length) choose(n - 1); else if (e.key === 'Enter' || e.key === ' ') { director.next(); whole(); wake(); } else used = false;
+  if (e.key === '9') film.value = !film.value; else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') choose(at.value + 1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') choose(at.value - 1);
+  else if (e.key === '0') visit(FAR); else if (n >= 1 && n <= ANGLES.length) choose(n - 1); else if (e.key === 'Enter' || e.key === ' ') { film.value = false; director.next(); whole(); wake(); } else used = false;
   if (used) e.preventDefault();
 }
 async function awake(): Promise<void> { if (document.visibilityState !== 'visible') return; try { lock = await navigator.wakeLock.request('screen'); } catch { /* sem isso também funciona */ } }
@@ -116,10 +117,17 @@ watch(() => state.status?.season, (s) => { if (map) map.season = s ?? 0; });
   <div :class="['tv-page', { idle: !shown }]">
     <main>
       <canvas ref="canvas" class="tv-map" role="img" aria-label="O mundo ao vivo" @click="director.next(); whole()" /><div :class="['veil', { shut }]" />
+      <TvFilme v-if="film" @close="film = false" @year="reel = $event" />
       <p v-if="!state.online" class="tv-off" role="status">A ligar ao mundo…</p>
       <nav :class="['tv-angles', { shown }]" aria-label="Ângulos"><button v-for="(a, i) in ANGLES" :key="a[0]" :aria-pressed="at === i" @click="choose(i)"><i>{{ i + 1 }}</i>{{ a[1] }}</button></nav>
     </main>
-    <aside aria-live="off">
+    <aside v-if="film" aria-live="off" class="tv-reel">
+      <header><h1>{{ reel ? `Ano ${reel.year}` : 'O filme' }}</h1><span class="bar-of"><i :style="{ width: `${(reel?.part ?? 0) * 100}%` }" /></span><p class="tv-said">{{ reel?.text }}</p></header>
+      <section><h2>O mundo a mudar</h2><p class="tv-said">É a história toda deste mundo, uma imagem de cada vez. As ilhas nascem, juntam-se e afundam-se.</p></section>
+      <section><h2>Como se lê</h2><p class="tv-said">Cada bola é um bicho, com a cor do corpo dele. Cada triângulo é uma árvore.</p></section>
+      <footer>No fim volta ao que se passa agora.<span>OK: voltar já.</span></footer>
+    </aside>
+    <aside v-else aria-live="off">
       <header v-if="state.status"><h1>{{ state.status.date.split(',')[0] }}</h1><p>{{ state.status.date.split(', ')[1] }}<template v-if="state.status.light < 0.35">, de noite</template></p><p><b>{{ state.status.pop }}</b> bichos, <b>{{ state.status.speciesTotal }}</b> espécies</p></header>
       <section v-if="scene && words" class="tv-now">
         <h2>{{ words[0] }}</h2>

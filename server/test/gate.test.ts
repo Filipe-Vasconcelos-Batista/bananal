@@ -15,7 +15,7 @@ test('de quem vê só passa o bicho que está a seguir e o nome que lhe dá', ()
   for (const m of ['{"t":"velocidade","v":0}', '{"t":"ilha","nome":"x"}', '{"t":"bananas","x":1,"y":1}', '{"t":"tree","x":1,"y":1}', '{"t":"plague","x":1,"y":1}', '{"t":"name","id":1}', '{"t":"name","id":1.5,"name":"a"}', '{"t":"revive","id":1}', '{"t":"arrive"}', '{"t":"duelo","a":1,"b":2}', '{"t":"seguir","id":"7"}', 'null', '[]', 'lixo']) assert.equal(allowed(m), null, m);
 });
 test('entre o telemóvel e a televisão só passa o que é para ver', () => {
-  assert.equal(relayed('{"t":"angulo","v":"lutas","x":1}'), '{"t":"angulo","v":"lutas"}'); assert.equal(relayed('{"t":"mostrar","id":3}'), '{"t":"mostrar","id":3}'); assert.equal(relayed('{"t":"cena"}'), '{"t":"cena"}');
+  assert.equal(relayed('{"t":"angulo","v":"lutas","x":1}'), '{"t":"angulo","v":"lutas"}'); assert.equal(relayed('{"t":"mostrar","id":3}'), '{"t":"mostrar","id":3}'); assert.equal(relayed('{"t":"cena"}'), '{"t":"cena"}'); assert.equal(relayed('{"t":"filme","x":1}'), '{"t":"filme"}');
   for (const m of ['{"t":"angulo","v":"x"}', '{"t":"mostrar","id":"3"}', '{"t":"velocidade","v":0}', '{"t":"plague","x":1,"y":1}', 'nada', 'null']) assert.equal(relayed(m), null, m);
   assert.equal(JSON.parse(relayed(JSON.stringify({ t: 'tv', angulo: 'tudo', texto: 'a'.repeat(3000) }))!).texto.length, 900);
 });

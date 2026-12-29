@@ -17,6 +17,7 @@ const going = computed(() => spots.value.filter((x) => x.k.startsWith('a')));
 const visit = (s: Spot) => { clearTimeout(check); remote?.send({ t: 'sitio', k: s.k }); say(s.k === FAR ? 'A TV mostra o mundo inteiro.' : s.k.startsWith('a') ? 'A câmara vai já para lá.' : `A câmara vai a ${s.name}.`); };
 /** Muda a televisão, se houver uma, e o telemóvel vai atrás. */
 const go = (porta: number) => { if (porta === here) return; const there = `http://${location.hostname}:${porta}/comando`; if (!air.value) { location.href = there; return; } remote?.send({ t: 'mundo', porta }); say('A mudar de mundo…'); window.setTimeout(() => { location.href = there; }, 500); };
+const film = () => { clearTimeout(check); remote?.send({ t: 'filme' }); say('A TV vai passar a história toda deste mundo, em meio minuto.', 8000); };
 const skip = () => { clearTimeout(check); remote?.send({ t: 'cena' }); };
 onMounted(() => {
   remote = new Remote((m) => { if (m.t === 'tv') { air.value = m; last = Date.now(); } else if (m.t === 'sitios') spots.value = m.v; }, (on) => { linked.value = on; });
@@ -35,6 +36,7 @@ onUnmounted(() => { remote?.close(); clearInterval(timer); clearInterval(slow); 
     <h2>O que ver</h2>
     <div class="angles"><button v-for="a in ANGLES" :key="a[0]" :aria-pressed="air?.angulo === a[0]" :disabled="!air" @click="angle(a[0])">{{ a[1] }}</button></div>
     <button class="next far" :disabled="!air" @click="visit({ k: FAR, name: '', note: '' })">Ver ao longe</button>
+    <button class="next" :disabled="!air" @click="film">Ver o mundo a mudar</button>
     <button class="next" :disabled="!air" @click="skip">Outra cena</button>
     <p class="told" role="status">{{ said }}</p>
     <template v-if="air && spots.length"><h2>Ir a um sítio</h2><div class="picks"><button v-for="s in spots.filter((x) => !x.k.startsWith('a'))" :key="s.k" @click="visit(s)">{{ s.name }}<small v-if="s.note !== 'ilha'">Vulcão {{ s.note }}</small></button></div></template>

@@ -36,3 +36,6 @@ test('o que mudou são só contas entre duas imagens', () => {
   assert.deepEqual(changes(flat({ relief: null, who: crowd(0) }), b), ['Os bichos passaram de 1 para 2.'], 'de um ano sem mapa só se comparam os bichos');
   assert.deepEqual(changes(flat({ grass: Uint8Array.from([0, 0, 0, 0]) }), flat({ grass: Uint8Array.from([0, 0, 0, 3]) })).at(-1), 'A terra com erva passou de 0% para 50%.');
 });
+test('o filme da televisão reparte as folhas por igual, com a primeira e a última', async () => {
+  const { frames } = await import('../src/decades.ts'), t = Array.from({ length: 1000 }, (_, i) => i * 14400), f = frames(t, 70); assert.equal(f.length, 70); assert.deepEqual([f[0], f.at(-1)], [0, t.at(-1)]); assert.ok(f.every((v, i) => !i || v > f[i - 1]!)); assert.deepEqual(frames([1, 2], 70), [1, 2]);
+});
