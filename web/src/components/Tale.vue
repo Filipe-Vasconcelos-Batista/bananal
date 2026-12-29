@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { Lines, Point, Story } from '../stories';
+import { MAP, type Lines, type Point, type Story } from '../stories';
 defineProps<{ s: Story }>();
 // ---------- os desenhos de linhas ----------
 const WIDE = 640, HIGH = 250, L = 8, R = 8, T = 34, B = 26;
@@ -17,6 +17,9 @@ function near(e: PointerEvent, f: Lines) {
   f.series.forEach((s, k) => s.points.forEach(([yr, v], i) => { const d = Math.hypot(px(f, yr) - x, (py(f, v) - y) * 0.6); if (d < best) { best = d; at.value = { f, k, i }; } }));
 }
 const told = (f: Lines) => { const a = at.value; if (a?.f !== f) return null; const s = f.series[a.k]!, [y, v, name] = s.points[a.i]!; return { x: px(f, y), y: py(f, v), colour: s.colour, text: f.top === 1 ? `${name}, ano ${Math.floor(y)}: ${v.toFixed(2).replace('.', ',')}` : `${s.name}, ano ${y}: ${v}` }; };
+// ---------- os mapas ----------
+/** Cada fila de terra seguida é um retângulo só. */
+const ground = (land: string) => { const on = [...land].flatMap((c) => [8, 4, 2, 1].map((b) => parseInt(c, 16) & b)); let d = ''; for (let i = 0; i < on.length; i++) { if (!on[i]) continue; const x = i % MAP; let n = 1; while (x + n < MAP && on[i + n]) n++; d += `M${x} ${Math.floor(i / MAP)}h${n}v1h${-n}z`; i += n - 1; } return d; };
 const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${s.points[0]![1]} no ano ${Math.floor(s.points[0]![0])} a ${s.points.at(-1)![1]} no ano ${Math.floor(s.points.at(-1)![0])}`).join('. ');
 </script>
 <template>
@@ -37,6 +40,7 @@ const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${s.points[0]![1]}
       </template>
       <ul v-else-if="f.kind === 'tentativas'" class="tries"><li v-for="[what, n, alive] in f.rows" :key="what"><span>{{ what }} <b>{{ n }}</b></span><div role="img" :aria-label="`${n} vezes, ${alive} com herdeiros`"><i v-for="i in n" :key="i" :class="{ lit: i > n - alive }" /></div></li></ul>
       <ol v-else-if="f.kind === 'momentos'" class="moments"><li v-for="[y, what] in f.list" :key="what"><b>Ano {{ y }}</b><span>{{ what }}</span></li></ol>
+      <div v-else-if="f.kind === 'mapas'" class="maps"><p v-for="[y, land, what] in f.maps" :key="y"><svg :viewBox="`0 0 ${MAP} ${land.length * 4 / MAP}`" role="img" :aria-label="`Mapa do ano ${y}: ${what}`"><path :d="ground(land)" /></svg><b>Ano {{ y }}</b>{{ what }}</p></div>
       <div v-else class="two"><p v-for="[v, what] in f.sides" :key="what"><b>{{ v }}</b>{{ what }}</p></div>
     </figure>
     <p v-if="s.expected" class="unknown"><b>O que eu esperava.</b> {{ s.expected }}</p>

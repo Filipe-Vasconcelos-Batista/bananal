@@ -8,7 +8,10 @@ export interface Lines { kind: 'linhas'; title: string; low: string; high: strin
 export interface Tries { kind: 'tentativas'; title: string; rows: [what: string, times: number, living: number][] }
 export interface Moments { kind: 'momentos'; title: string; list: [year: number, what: string][] }
 export interface Pair { kind: 'par'; title: string; sides: [value: string, what: string][] }
-export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair)[]; /** só o que ficou dito antes de se saber */ expected?: string; unknown: string }
+/** O mesmo sítio em vários anos. Cada mapa tem `MAP` quadrados de largo, e cada algarismo (de 0 a f) diz quais de quatro são terra. */
+export const MAP = 64;
+export interface Maps { kind: 'mapas'; title: string; maps: [year: number, land: string, what: string][] }
+export interface Story { key: string; title: string; lead: string; where: string; body: string[]; figures: (Lines | Tries | Moments | Pair | Maps)[]; /** só o que ficou dito antes de se saber */ expected?: string; unknown: string }
 
 const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
@@ -245,6 +248,23 @@ export const STORIES: Story[] = [
     ],
     figures: [{ kind: 'momentos', title: 'Como lá se chegou', list: [[29, 'O gene de coar chega, a zero em todos.'], [35, 'A primeira espécie que coa a água.'], [44, 'Há 361 vivos, e quase metade da comida é coada.'], [46, 'Um ano de frio e fome: restam 171.'], [65, 'São 481, quase todos a coar, e já nenhum é gigante.']] }],
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
+  },
+  {
+    key: 'mar', title: 'O mar que volta', lead: 'Um mundo nasceu quase só mar, passou século e meio a ganhar terra, e agora está a perdê-la outra vez.', where: 'Mundo «pelago», anos 55 a 219',
+    body: [
+      'O Pélago começou com umas ilhotas no meio de muita água. Depois o mar desceu, devagar, durante cento e cinquenta anos. As ilhotas cresceram e juntaram-se umas às outras. No ano 55 havia oito bananeiras, e no 184 eram mais de quatro mil.',
+      'No ano 151 o cronista escreveu que o mar tinha parado de descer. Dez anos depois começaram as notícias ao contrário: a água passou pelo meio de um pedaço de terra, depois de outro, e de outro ainda.',
+      'No ano 219 resta pouco mais de um terço da terra que chegou a haver. As costas estão a voltar aos sítios onde estavam no ano 90, muito antes de nascer qualquer um dos que hoje vivem.',
+      'Quem lá vive tem quase todo corpo de mar. No ano 151 estavam em terra 18 em cada cem bichos. No 217 já só eram 10.',
+      'O mar há de subir até ao ano 300, e depois volta a descer. Uma volta inteira leva três séculos. Um bicho destes vive, em média, menos de um dia.',
+    ],
+    figures: [{ kind: 'mapas', title: 'O mesmo mundo em quatro anos', maps: [
+        [55, '000000000000000000000000000000000000000000004000004000000000400080c0000000000000c00000000000100080000ce000001800000000600000000400000000000000000200000000e0000002000000004000000000002000000100000000200004000000000000000600000000080000000000000000000000000000000000000000000000000000000000000000008000000000000000800000000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000100000006e0000001a0000006c00000000000000f8000003f8000000f0000007f8000000c000000018000000000000000000000000000000800018000000000000000000000000001000000000000000000000008000800400000000000000000000000000000000000008000000000000000000', '4% do mundo é terra'],
+        [90, '700800008000002f300010010000c000004010000000e00000e080000600e000c0e0f00000003800c060f8e010003800c000fffc1000381c000039e03c00180c000038201c000000020818001ce000000718106000e00000070060600000010000033062000e0200018738f0000623000100384000040000070038000200000001803800000000200000000000000030000000018000000000040001c0400000000000000000000000000000000000007800000000001d009c00000000001e0010000000000002007e0000003a0002047e0801003e0000067e000301fe000000f8000707fc000000f800060ffc00003ce0000001fc000007000000000c08180700000601c008180200000001d00010004001800279800000804100027d000000800080063d0000000d0080041000000000008004000018000000000000041060', '15%'],
+        [170, 'f80c1000c000c07ffc003861c000c066f0e0f001ce00f000c0e1f000cf00f000e0e0f000f800bcc0c0e0fff019003c60c0e0fffe1f00783cc060fff67f00381e023878603f800020071c38203df0002007be70601ce001800fbe70600020018083c7f8f3000e038019bff8f2000e37000787fcf3e707060007e07c048700000003e03c00030000300100100001c8003000040023c0f8003001040021c078007800000000806000104000000000200100fc00000000001f00ff00060000003f00be000680200027047e0002807e00078efe0c0300ff0007cefe080701ff00038ef8180f0fff00813ffb880f0fff00c1fff7883803ff00f83f07803401fc0c380703820601ec0c380700038601fc0c3807c3e38007fd800000c1e1800fff800003dfc1800fff8000031f00c00e180008002f00800c100c7c711e008200000e78f1', '32%'],
+        [219, '78000000c000002630000000c000c00000c00000c000c00000e0000084006000c0e0e00080000800c060f8400000180080407ee200003808006038e20c000000001038000c000000021c100018e00000071e00000060000003002060000001000000306000040000000038f00004030000003840200000000200380082000000000038000300002000000000000c002000000000007e000001000000807800000400000000000000000000000000000038000000000009001c00000000000c0010000000000000001e000000320000006e0000003a0000047c0003007c000000f8000707fc000000f1800607fc00003ce38000001c000007078000000000180703800600800818000000000080001000000100003080000380c0000038000007800000041c000007010000001000000300000004000008000000000000000020', '12%'],
+    ] }],
+    unknown: 'O que sobra quando o mar chegar ao alto. No princípio cabiam lá oito bananeiras, e agora há mais de três mil. Conto-o quando lá chegar.',
   },
   {
     key: 'fausto', title: 'Todos vêm do Fausto', lead: 'Um mundo com mil e quatrocentos anos ficou reduzido a caçadores do mar. Quem lá vive hoje descende todo de um deles.', where: 'Mundo «lume», anos 1291 a 1600',
