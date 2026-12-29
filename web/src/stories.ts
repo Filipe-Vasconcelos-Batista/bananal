@@ -267,17 +267,19 @@ export const STORIES: Story[] = [
     unknown: 'Se algum anel fica fechado. O recife daqui segue a costa às falhas, e para fazer um atol tinha de dar a volta a uma ilha inteira.',
   },
   {
-    key: 'fruta', title: 'O mar que aprendeu a comer fruta', lead: 'Durante setenta anos ninguém no Pélago vivia da fruta. Hoje quase metade do que o mar come cai das árvores.', where: 'Mundos «pelago» e «maresia»',
+    key: 'fruta', title: 'O mar que aprendeu a comer fruta', lead: 'Durante setenta anos ninguém no Pélago vivia da fruta. Hoje quase metade do que o mar come cai das árvores.', where: 'Mundos «pelago», «maresia» e «novena»',
     body: [
       'Estes mundos começaram só com água. Quem lá vivia comia algas, ou comia os outros. As árvores vieram muito depois, e durante décadas foram tão poucas que não contavam.',
       'Cada bicho guarda a conta do que comeu na vida. Fui abrir as cópias antigas do Pélago e somei. No ano 90 havia 159 árvores, e a fruta dava uma parte em cada mil. No ano 143 já eram 13 em cada cem. No ano 231 são 44.',
       'Na Maresia foi mais depressa. No ano 83 eram 3 em cada cem, e vinte e sete anos depois já eram 58.',
       'Quase nenhum destes bichos tem corpo de terra. Não foram eles que subiram à floresta: uma boa parte da floresta é que desceu até eles. No Pélago, oito em cada dez frutos estão hoje dentro de água, por baixo de árvores que têm lá as raízes.',
+      'E os bichos pagam sem saber. Engolem a semente com a fruta e largam-na mais tarde, onde estiverem a nadar. Durante um ano contei quem plantou cada árvore nova no Pélago, na Maresia e na Novena. Dentro de água pegaram 638, e 437 foram lá deixadas pela barriga de um bicho. O vento plantou 162. A floresta alimenta o mar, e o mar planta a floresta.',
       'Os corpos também mudaram, pelo menos ali. O gene que puxa para a carne ia em 60 no ano 50, e desceu para perto de 30. Quem digere melhor as plantas aproveita melhor a fruta.',
       'Há sítios verdadeiros assim. Na Amazónia, quando o rio sobe e entra pela floresta, há peixes que nadam entre os troncos à espera do que cai. O tambaqui parte as sementes com os dentes.',
     ],
     figures: [
       { kind: 'linhas', title: 'De cada cem partes do que comeram, quantas vieram das árvores', low: '0', high: '80', top: 80, series: [{ name: 'Maresia', colour: BLUE, above: true, points: [[28, 0, ''], [83, 3, ''], [94, 22, ''], [110, 58, ''], [126, 67, ''], [152, 57, ''], [157, 48, '']] }, { name: 'Pélago', colour: RED, above: true, points: [[50, 0, ''], [63, 0, ''], [73, 0, ''], [90, 0, ''], [143, 13, ''], [164, 21, ''], [175, 23, ''], [183, 35, ''], [222, 39, ''], [231, 44, '']] }] },
+      { kind: 'par', title: 'De cada cem árvores que pegaram no mar durante um ano, nos três mundos', sides: [['68', 'vieram na barriga de um bicho'], ['25', 'vieram com o vento']] },
       { kind: 'linhas', title: 'No Pélago, frutos que estão dentro de água, em cada cem', low: '0', high: '100', top: 100, series: [{ name: 'na água', colour: BLUE, above: true, points: [[143, 50, ''], [164, 43, ''], [175, 49, ''], [183, 55, ''], [222, 79, ''], [231, 82, '']] }] },
     ],
     unknown: 'O que veio primeiro. As árvores foram para o mar, os bichos passaram a gostar menos de carne e a fruta ficou mais perto, tudo nos mesmos cem anos. Na Maresia o gosto pela carne era pouco desde o princípio, e não desceu. E a parte da fruta tem lá baixado nos últimos trinta anos, sem que eu saiba porquê.',
