@@ -17,7 +17,6 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 - **Território que valha a pena.** Já se pode vigiar a fruta enterrada e os ovos (regra `vigiar`). Falta ver se alguém o faz, e se os da mesma família acabam por guardar um sítio juntos. As tocas ainda não valem uma briga: nos mundos vivos quase ninguém lá dorme.
 - **Viver em tribo.** Já se vê um companheiro a caçar, e já se pode repartir comida com quem não é cria (regra `repartir`). E já se pode lembrar de quem deu (regra `retribuir`). E já se pode reparar em quem dá e em quem só leva (regra `fama`). E já se pode atirar a quem morde os do lado (regra `defender`), o que serve também para as crias dos outros. Falta saber se com isto tudo aparece alguma vez um grupo que fique junto.
 - **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
-- **Os cimos como refúgio.** Se as serras frias guardam espécies que já não cabem em baixo.
 
 ## Das conversas de 27 de dezembro
 

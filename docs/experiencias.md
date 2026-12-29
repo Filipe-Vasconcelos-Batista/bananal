@@ -2537,3 +2537,17 @@ Duas ideias caíram. Hoje os pequenos são venenosos e os grandes não, mas nout
 Os mais caçados são os maiores. Os médios juntam a fome dos pequenos a serem caçados quase ao dobro deles.
 
 O que isto não mostra: se chega para explicar o buraco. Havia só uns 15 médios vivos de cada vez, foi uma cópia, e não contei quem deixa mais crias.
+
+## Os cimos que sobram servem de refúgio a alguém?
+
+A ideia era que, quando o mar sobe, os cimos guardassem espécies que já não cabem em baixo. A 29 de dezembro, com o Pélago quase todo debaixo de água, contei quem estava em cima de cada ilha, num só instante, em três mundos grandes.
+
+| Mundo | Ano | Terra | Ilhas | Vivos | Em terra | Espécies | Que vivem sobretudo em terra |
+|---|---|---|---|---|---|---|---|
+| Pélago | 250 | 6,2% | 68 | 1257 | 73 | 92 | 0 |
+| Maresia | 173 | 27,5% | 104 | 439 | 94 | 56 | 0 |
+| Novena | 289 | 33,6% | 26 | 1238 | 162 | 89 | 0 |
+
+A última coluna conta espécies com cinco vivos ou mais e pelo menos 70% deles em terra. **Não há refúgio, porque não há quem precise dele.** Quem está em terra está de visita, com corpo de mar. Quando as ilhas do Pélago se afundarem, perdem-se as árvores de lá e nenhuma espécie de bicho.
+
+O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis, onde metade dos bichos está em terra, ficou de fora por não ter mar que suba.
