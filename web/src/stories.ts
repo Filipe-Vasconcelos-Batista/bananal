@@ -247,6 +247,21 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'filhos', title: 'Muitos, e pouco a cada um', lead: 'Durante cem anos as mães deram cada vez mais a cada cria. Depois mudei uma regra, e passaram a dar cada vez menos.', where: 'Mundo «pelago», anos 50 a 210',
+    body: [
+      'Cada bicho herda quanto da sua energia dá a cada cria. Quem dá muito tem poucas e bem alimentadas. Quem dá pouco pode ter muitas.',
+      'No ano 61 do Pélago a média ia em 21, de 0 a 100. Foi subindo, e no ano 161 chegou a 48. Ninguém lhes disse para serem generosas.',
+      'No ano 162 deixei que as crias levassem tempo a formar-se e que se pudessem pôr ovos, e dois anos depois que o corpo crescesse com o que se come. A média virou logo. No ano 210 estava em 33.',
+      'As crias pagaram a diferença. No ano 174, de cada cem mortes, 7 eram de quem não chegou às quatro horas de vida. No 208 eram 23. Em compensação passou a nascer muito mais gente: morriam uns 4 mil por ano e passaram a morrer perto de 7 mil.',
+      'Os que passam esse princípio vivem como antes. Uns 20 em cada cem continuam a chegar a uma estação inteira. É assim que fazem muitos peixes e as tartarugas: milhares de filhos, e que algum se safe.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'Quanto as mães dão a cada cria, de 0 a 100', low: '0', high: '50', top: 50, series: [{ name: 'o que dão', colour: BLUE, above: true, points: [[50, 25, ''], [55, 22, ''], [61, 21, ''], [63, 22, ''], [70, 25, ''], [73, 25, ''], [76, 29, ''], [90, 36, ''], [115, 34, ''], [144, 43, ''], [161, 48, ''], [162, 44, ''], [165, 40, ''], [170, 37, ''], [175, 36, ''], [177, 37, ''], [178, 39, ''], [184, 36, ''], [210, 33, '']] }] },
+      { kind: 'linhas', title: 'Em cada cem mortes, as de quem não chegou às quatro horas', low: '0', high: '25', top: 25, series: [{ name: 'mortes', colour: RED, above: true, points: [[174, 7, ''], [175, 7, ''], [176, 6, ''], [177, 10, ''], [178, 8, ''], [179, 8, ''], [180, 10, ''], [181, 10, ''], [182, 12, ''], [183, 13, ''], [184, 14, ''], [185, 13, ''], [186, 16, ''], [187, 16, ''], [188, 17, ''], [189, 19, ''], [190, 17, ''], [191, 17, ''], [192, 16, ''], [193, 16, ''], [194, 16, ''], [195, 16, ''], [196, 15, ''], [197, 15, ''], [198, 16, ''], [199, 16, ''], [200, 18, ''], [201, 18, ''], [202, 18, ''], [203, 20, ''], [204, 19, ''], [205, 21, ''], [206, 21, ''], [207, 22, ''], [208, 23, ''], [209, 21, ''], [210, 19, '']] }] },
+    ],
+    unknown: 'Se foi mesmo a regra. Virou no ano em que lhe mexi, mas é um mundo só, e não tenho outro igual onde não tenha mexido. Também não contei as mortes antes do ano 174, por isso não sei como era quando as mães davam mais.',
+  },
+  {
     key: 'terra-vazia', title: 'Até que ficaram', lead: 'Em quase todos os mundos que nasceram do mar, a terra ficou vazia. Num deles, saíram da água, desapareceram e voltaram a sair, mais de dez vezes.', where: 'Mundo «alvorada», anos 1 a 438, comparado com cinco outros',
     body: [
       'Fui ver quem vivia em terra nos mundos que começaram no mar. Na Semana, em 1097 anos, ninguém: houve quem andasse pela praia, mas sempre com o corpo inteiro de peixe. Na Novena, no Pélago e na Maresia, também ninguém. E atrás da praia, na Novena, havia erva intacta e fruta madura no chão.',
