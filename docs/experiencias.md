@@ -2540,14 +2540,17 @@ O que isto não mostra: se chega para explicar o buraco. Havia só uns 15 médio
 
 ## Os cimos que sobram servem de refúgio a alguém?
 
-A ideia era que, quando o mar sobe, os cimos guardassem espécies que já não cabem em baixo. A 29 de dezembro, com o Pélago quase todo debaixo de água, contei quem estava em cima de cada ilha, num só instante, em três mundos grandes.
+A ideia era que, quando o mar sobe, os cimos guardassem espécies que já não cabem em baixo. A 29 de dezembro, com o Pélago quase todo debaixo de água, contei quem estava em cima de cada ilha, num só instante, em três mundos grandes. Juntei a Génesis para comparar.
 
 | Mundo | Ano | Terra | Ilhas | Vivos | Em terra | Espécies | Que vivem sobretudo em terra |
 |---|---|---|---|---|---|---|---|
 | Pélago | 250 | 6,2% | 68 | 1257 | 73 | 92 | 0 |
 | Maresia | 173 | 27,5% | 104 | 439 | 94 | 56 | 0 |
 | Novena | 289 | 33,6% | 26 | 1238 | 162 | 89 | 0 |
+| Génesis | 1401 | 55,3% | 8 | 1082 | 464 | 62 | 10 |
 
-A última coluna conta espécies com cinco vivos ou mais e pelo menos 70% deles em terra. **Não há refúgio, porque não há quem precise dele.** Quem está em terra está de visita, com corpo de mar. Quando as ilhas do Pélago se afundarem, perdem-se as árvores de lá e nenhuma espécie de bicho.
+A última coluna conta espécies com cinco vivos ou mais e pelo menos 70% deles em terra. **Nos três mundos grandes não há refúgio, porque não há quem precise dele.** Quem está em terra está de visita, com corpo de mar. Quando as ilhas do Pélago se afundarem, perdem-se as árvores de lá e nenhuma espécie de bicho.
 
-O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis, onde metade dos bichos está em terra, ficou de fora por não ter mar que suba.
+Na Génesis é o contrário: dez espécies vivem sobretudo em terra, e a maior tem 58 dos seus 63 bichos fora de água. Se o mar subisse ali, havia muito que perder.
+
+O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis é mais pequena e muito mais velha, por isso não se sabe se é o tempo ou o começo que faz a diferença.
