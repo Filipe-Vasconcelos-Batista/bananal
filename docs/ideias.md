@@ -10,7 +10,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## As próximas, por ordem
 
-1. **Haver sobras, e quem lá chegue.** Fui ver para onde vai a fruta em cópias de dois mundos, durante um ano. Na Génesis comem-se 34569 de 39136 frutas, quase todas verdes. Na Novena comem-se 811 de 12355: a floresta está cheia, e o mar está cheio de gente com fome. São dois problemas diferentes. Num falta comida, no outro falta quem saiba sair da água. A 29 de dezembro voltei a ver: nos mundos que nasceram do mar ninguém tem corpo de terra. A regra `metamorfose` abre-lhes um caminho. Falta ver se alguém o segue.
+1. **Haver sobras, e quem lá chegue.** Fui ver para onde vai a fruta em cópias de dois mundos, durante um ano. Na Génesis comem-se 34569 de 39136 frutas, quase todas verdes. Na Novena comem-se 811 de 12355: a floresta está cheia, e o mar está cheio de gente com fome. São dois problemas diferentes. Num falta comida, no outro falta quem saiba sair da água. A 29 de dezembro voltei a ver: nos mundos que nasceram do mar ninguém tem corpo de terra. A regra `metamorfose` abre-lhes um caminho. No mesmo dia percebi porque ninguém o seguia: um peixe em terra não pagava quase nada por ser peixe. A regra `secar` põe-lhe a pele a secar. Falta ver se alguém muda de corpo, ou se ficam só todos na praia.
 
 ## Que nunca chegaram a ser feitas
 

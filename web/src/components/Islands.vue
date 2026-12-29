@@ -83,6 +83,7 @@ const RULES: [string, [string, string][]][] = [
     ['raspar', 'Raspar a rocha: quem rapa algas leva também um pouco do corpo de quem está agarrado ao fundo (traz a regra de se prender)'],
     ['recifes', 'Recifes: as conchas de quem vive preso ficam no fundo e fazem pedra, com fendas que dão abrigo (traz a regra de se prender ao fundo)'],
     ['troncos', 'Florestas afogadas: as árvores que o mar tapa deixam os troncos no fundo, e entre eles esconde-se quem é pequeno'],
+    ['secar', 'Pele que seca: quem é feito para nadar perde mais água quando está em terra (só conta onde há sede)'],
     ['raizes', 'Berçário: entre as raízes das árvores que vivem no mar esconde-se quem é pequeno (traz a regra do mangal)'],
     ['atois', 'Atóis: a pedra de conchas cresce até quase à tona, e pode vir a ser terra (traz a regra dos recifes)'],
     ['repartir', 'Repartir: um bicho pode dar da sua energia a quem está encostado a ele, seja ou não da família'],

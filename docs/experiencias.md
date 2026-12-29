@@ -2553,4 +2553,6 @@ A última coluna conta espécies com cinco vivos ou mais e pelo menos 70% deles 
 
 Na Génesis é o contrário: dez espécies vivem sobretudo em terra, e a maior tem 58 dos seus 63 bichos fora de água. Se o mar subisse ali, havia muito que perder.
 
+Mas viver em terra não é ter corpo de terra. Fui ver o gene de nadar, e na Génesis está em 0,97, ainda mais alto do que nos mundos grandes (0,94 a 0,95). Essas dez espécies são peixes que vivem em terra. Podiam fazê-lo porque um peixe em terra só andava mais devagar e mordia menos, e nunca secava. Foi daqui que saiu a regra `secar`.
+
 O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis é mais pequena e muito mais velha, por isso não se sabe se é o tempo ou o começo que faz a diferença.
