@@ -28,7 +28,7 @@ const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${s.points[0]![1]}
       <template v-if="f.kind === 'linhas'">
         <svg :viewBox="`0 0 ${WIDE} ${HIGH}`" role="img" :aria-label="`${f.title}. ${said(f)}`" @pointermove="near($event, f)" @pointerdown="near($event, f)" @pointerleave="at = null">
           <g class="grid"><path :d="`M${L} ${py(f, f.top)}H${WIDE - R}M${L} ${py(f, 0)}H${WIDE - R}`" /><text :x="L" :y="py(f, f.top) - 7">{{ f.high }}</text><text :x="L" :y="py(f, 0) - 7">{{ f.low }}</text>
-            <text v-for="(y, i) in marks(f)" :key="y" :x="px(f, y)" :y="HIGH - 6" :text-anchor="px(f, y) < 24 ? 'start' : 'middle'">{{ i ? y : `ano ${y}` }}</text></g>
+            <text v-for="(y, i) in marks(f)" :key="y" :x="px(f, y)" :y="HIGH - 6" :text-anchor="px(f, y) < 24 ? 'start' : px(f, y) > WIDE - 24 ? 'end' : 'middle'">{{ i ? y : `ano ${y}` }}</text></g>
           <g v-for="(l, k) in f.series" :key="l.name"><path :d="path(f, l.points)" :stroke="l.colour" class="line" /><template v-if="f.top === 1"><circle v-for="p in l.points" :key="p[2]" :cx="px(f, p[0])" :cy="py(f, p[1])" r="4" :fill="l.colour" /></template>
             <text class="name" text-anchor="end" :x="label(f, k).x" :y="label(f, k).y" >{{ l.name }}</text></g>
           <g v-if="told(f)"><circle :cx="told(f)!.x" :cy="told(f)!.y" r="6.5" :fill="told(f)!.colour" class="ring" /></g>
