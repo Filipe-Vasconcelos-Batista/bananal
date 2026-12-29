@@ -2489,3 +2489,18 @@ Ficou uma suspeita, sem critério: onde se aprende com quem nos gerou, o cérebr
 DOCKER_ARGS="-e MUNDO=2 -e TERRA=continente" ./dev.sh server node src/openers.ts 2191 60 pais > ilhas/2191-pais.json # o outro braço é «sem»
 ./dev.sh server node src/openers.ts ilhas # junta uma pasta só com estes ficheiros e responde à pergunta
 ```
+
+## Uma cria que perde a mãe cedo safa-se pior?
+
+**Não sei.** Isto não é uma experiência: é uma conta feita nos mundos vivos, na noite de 28 para 29 de dezembro, sem mexer em nada e sem critério escrito antes. Olha-se para todas as crias que chegaram às 4 horas de vida e vê-se quantas fizeram um dia, conforme ainda tinham a mãe às 4 horas ou já não tinham nem mãe, nem pai, nem avó. A idade é a mesma para todas, porque quem vive mais tem mais tempo para perder a mãe. As crias de quem tem pelo menos 0,3 do gene de ficar com elas contam-se à parte.
+
+| Mundo | A mãe | Com mãe | Sem ninguém |
+|---|---|---|---|
+| Maresia | fica com as crias | 8383 de 13273 (63%) | 57 de 230 (25%) |
+| Maresia | não fica | 7947 de 14641 (54%) | 37 de 174 (21%) |
+| Novena | não fica | 15174 de 41122 (37%) | 95 de 199 (48%) |
+| Pélago | não fica | 14694 de 32737 (45%) | 180 de 376 (48%) |
+
+Na Maresia perder a mãe anda ligado a viver menos, e na Novena e no Pélago não. Mas se fosse a falta de cuidado, a perda devia pesar muito mais a quem tinha uma mãe que fica, e pesa quase o mesmo: 38 pontos contra 33. O mais certo é ser a fome daquele sítio, que mata mãe e cria.
+
+O que isto não mostra: a causa. As famílias que ficam com as crias podem ser mais fortes por outras razões, e há poucas órfãs tão novas, 3 em cada cem ou menos. O código está em [server/src/lifespan.ts](../server/src/lifespan.ts), e a conta guarda-se por estação na tabela `tolls`.
