@@ -272,11 +272,13 @@ export const STORIES: Story[] = [
       'Fui ver se era de agora. Não é. Em média, ano após ano, 59 em cada cem são pequenos, 34 são grandes e só 7 ficam no meio. Na Semana é ao contrário: lá os médios são 61.',
       'O buraco não é uma parede. Contei 78 espécies pequenas que vieram de uma linhagem grande, e 181 grandes que vieram de uma pequena. Passa-se por ali muitas vezes. O que quase ninguém faz é ficar.',
       'Julguei ter encontrado a razão. Hoje os pequenos são venenosos e os grandes não, como as rãs e os jaguares: ou metes medo ou metes respeito. Depois olhei para os outros séculos, e houve alturas em que eram os grandes os venenosos. Era só a herança de umas famílias, e a ideia caiu.',
+      'Tive outra: que um pequeno cabe num esconderijo, um grande não cabe numa boca, e quem é médio não tem nenhuma das duas defesas. Deixei correr uma cópia deste mundo durante dois anos e meio e contei quem morria, e de quê. Também não era bem isso. Os mais caçados são os grandes.',
+      'Mas os médios são os que morrem mais. Aqui vive-se pouco e nascem sempre outros, por isso conto quantos morrem num ano por cada lugar ocupado. De fome são quase cinco entre os médios, quatro entre os pequenos e menos de três entre os grandes logo acima. E são caçados quase duas vezes mais do que os pequenos. Ficaram com o pior de cada lado.',
     ],
     figures: [
       { kind: 'linhas', title: 'Bichos de tamanho médio, em cada cem', low: '0', high: '100', top: 100, series: [{ name: 'Semana', colour: BLUE, above: true, points: [[150, 55, ''], [300, 59, ''], [450, 70, ''], [600, 69, ''], [750, 69, ''], [900, 75, ''], [1050, 62, ''], [1200, 45, ''], [1350, 46, '']] }, { name: 'Génesis', colour: RED, above: true, points: [[100, 19, ''], [200, 15, ''], [300, 8, ''], [400, 8, ''], [500, 9, ''], [600, 6, ''], [700, 7, ''], [800, 11, ''], [900, 5, ''], [1000, 6, ''], [1100, 3, ''], [1200, 6, ''], [1300, 8, '']] }] },
     ],
-    unknown: 'Porquê. A minha suspeita é que há duas maneiras de não ser comido, caber num esconderijo ou não caber numa boca, e que quem fica a meio não tem nenhuma. Ainda não a pus à prova.',
+    unknown: 'Se isto chega para explicar o buraco. Quase não há médios, e por isso contei poucos. E só vi quem morre: não contei quem deixa mais crias, que é a outra metade da história.',
   },
   {
     key: 'atol', title: 'A primeira terra feita por bichos', lead: 'Um quadrado de pedra saiu da água na Maresia, e não o fez nenhum vulcão. Darwin tinha uma ideia sobre o que acontece a seguir.', where: 'Mundo «maresia», ano 158',
