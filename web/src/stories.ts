@@ -274,7 +274,7 @@ export const STORIES: Story[] = [
       'Na Maresia foi mais depressa. No ano 83 eram 3 em cada cem, e vinte e sete anos depois já eram 58.',
       'Quase nenhum destes bichos tem corpo de terra. Não foram eles que subiram à floresta: uma boa parte da floresta é que desceu até eles. No Pélago, oito em cada dez frutos estão hoje dentro de água, por baixo de árvores que têm lá as raízes.',
       'E os bichos pagam sem saber. Engolem a semente com a fruta e largam-na mais tarde, onde estiverem a nadar. Durante um ano contei quem plantou cada árvore nova no Pélago, na Maresia e na Novena. Dentro de água pegaram 638, e 437 foram lá deixadas pela barriga de um bicho. O vento plantou 162. A floresta alimenta o mar, e o mar planta a floresta.',
-      'Os corpos também mudaram, pelo menos ali. O gene que puxa para a carne ia em 60 no ano 50, e desceu para perto de 30. Quem digere melhor as plantas aproveita melhor a fruta.',
+      'Os corpos também mudaram, pelo menos no Pélago. O gene que puxa para a carne ia em 60 no ano 50, e desceu para perto de 30. Quem digere melhor as plantas aproveita melhor a fruta.',
       'Há sítios verdadeiros assim. Na Amazónia, quando o rio sobe e entra pela floresta, há peixes que nadam entre os troncos à espera do que cai. O tambaqui parte as sementes com os dentes.',
     ],
     figures: [
