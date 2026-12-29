@@ -35,7 +35,7 @@ onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmoun
       <ul><li v-for="a in ANSWERS" :key="a"><b>{{ found[a] }}</b> {{ a }}</li></ul>
       <p class="ways"><a class="solid" href="/descobertas">Ler as descobertas</a></p>
     </section>
-    <section id="historias" class="stories" aria-labelledby="t-historias"><h2 id="t-historias">As histórias</h2><p>A crónica conta tudo o que acontece. Aqui está só o que me pareceu bonito, em qualquer dos mundos.</p>
+    <section id="historias" class="stories" aria-labelledby="t-historias"><h2 id="t-historias">As histórias</h2><p>A crónica conta tudo o que acontece. Aqui está só o que me pareceu bonito, em qualquer dos mundos. As mais novas estão em cima.</p>
       <details v-for="s in STORIES" :id="`h-${s.key}`" :key="s.key" class="tale" :open="open === s.key"><summary><b>{{ s.title }}</b><span>{{ s.where }}</span></summary><Tale :s="s" /></details>
     </section>
   </main>

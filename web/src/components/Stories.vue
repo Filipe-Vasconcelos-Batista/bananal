@@ -9,7 +9,7 @@ const go = (key: string) => pages.value?.querySelector(`#h-${key}`)?.scrollIntoV
 <template>
   <dialog ref="box" class="river stories" aria-labelledby="historias" @close="emit('close')" @keydown.stop>
     <header><h2 id="historias">Histórias</h2><span /><button class="solid" @click="box!.close()">Voltar à ilha</button>
-      <p class="how">A crónica conta tudo o que acontece. Aqui está só o que me pareceu bonito, em qualquer dos mundos.</p></header>
+      <p class="how">A crónica conta tudo o que acontece. Aqui está só o que me pareceu bonito, em qualquer dos mundos. As mais novas estão em cima.</p></header>
     <div ref="pages" class="pages">
       <nav aria-label="Histórias"><button v-for="s in STORIES" :key="s.key" @click="go(s.key)"><b>{{ s.title }}</b><span>{{ s.where }}</span></button></nav>
       <div>
