@@ -24,6 +24,23 @@ export function sitesOf(isles: readonly { name: string; x: number; y: number }[]
   return [...fires, ...(isles ?? []).slice(0, 20).map((p, i) => ({ k: `i${i}`, name: p.name, note: 'ilha', text: '', x: p.x, y: p.y, span: 420 }))];
 }
 
+/** O sítio com mais pontos à volta, e quantos são: vê-se por quadrados de lado `r`, cada um com os oito vizinhos, e o centro é a média deles. */
+export function crowd(points: readonly (readonly [number, number])[], r: number): { x: number; y: number; n: number } | null {
+  const boxes = new Map<string, [n: number, x: number, y: number]>(); for (const [x, y] of points) { const k = `${Math.floor(x / r)},${Math.floor(y / r)}`, b = boxes.get(k) ?? [0, 0, 0]; b[0]++; b[1] += x; b[2] += y; boxes.set(k, b); }
+  let top: { x: number; y: number; n: number } | null = null;
+  for (const k of boxes.keys()) { const [i, j] = k.split(',').map(Number) as [number, number]; let n = 0, x = 0, y = 0; for (let v = j - 1; v <= j + 1; v++) for (let u = i - 1; u <= i + 1; u++) { const b = boxes.get(`${u},${v}`); if (b) { n += b[0]; x += b[1]; y += b[2]; } } if (!top || n > top.n) top = { x: x / n, y: y / n, n }; }
+  return top;
+}
+/** Quantos têm de estar juntos para valer a pena ir lá. */
+export const WORTH = 12;
+/** O que a vida fez no mar: a maior floresta com as raízes na água, o maior recife e a maior floresta afogada, onde os houver. */
+export function madeByLife(groves: readonly (readonly [number, number])[], reefs: readonly (readonly [number, number])[], trunks: readonly (readonly [number, number])[]): Site[] {
+  return ([['m', 'A maior floresta do mar', groves, 'Estas árvores têm as raízes dentro de água. Quase todas chegaram aqui na barriga de quem lhes comeu a fruta.', (n) => `${n} árvores juntas`],
+    ['r', 'O maior recife', reefs, 'Fizeram esta pedra os bichos que se prendem ao fundo. Cada um deixou a sua concha, uns por cima dos outros.', (n) => `${n} quadrados de pedra`],
+    ['t', 'A maior floresta afogada', trunks, 'Aqui houve terra com árvores, e o mar tapou-a. Os troncos ainda estão no fundo, e entre eles escondem-se os mais pequenos.', (n) => `${n} sítios com troncos`]] as [string, string, readonly (readonly [number, number])[], string, (n: number) => string][])
+    .flatMap(([k, name, points, text, note]) => { const c = crowd(points, 300); return c && c.n >= WORTH ? [{ k, name, note: note(c.n), text, x: c.x, y: c.y, span: 420 }] : []; });
+}
+
 /** Coisas que se veem e acabam. O botão existe enquanto elas durarem, e mais uns segundos: um fogo pode baixar e pegar outra vez, e uma caçada muda de mãos. */
 export interface Going { kind: 'fogo' | 'vulcão' | 'terramoto' | 'caçada'; x: number; y: number; span: number; name: string; text: string }
 export const LINGERS = 5000;

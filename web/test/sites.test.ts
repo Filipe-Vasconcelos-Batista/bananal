@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Happenings, LINGERS, mood, sitesOf, type Going } from '../src/sites.ts';
+import { crowd, Happenings, LINGERS, madeByLife, mood, sitesOf, type Going } from '../src/sites.ts';
 
 const vent = (id: number, more: object = {}) => ({ id, label: `V${id}`, x: 10, y: 20, most: 100, reach: 40, pit: 0, on: false, quiet: 28, name: '', dead: -1, dry: true, hot: [], ...more });
 test('de um vulcão diz-se se está acordado, a dormir ou apagado', () => {
@@ -17,4 +17,8 @@ test('o que acontece aparece logo, fica enquanto durar, e não se repete', () =>
   for (let t = 200; t <= 90_000; t += 200) assert.equal(h.feed([fire(t / 60)], t), false); assert.deepEqual(h.list(90_000).map((s) => [s.k, s.x]), [[k, 1500]]);
   assert.equal(h.feed([], 90_000 + LINGERS - 1), false); assert.equal(h.feed([], 90_000 + LINGERS), true); assert.deepEqual(h.list(90_000 + LINGERS), []);
   h.feed([fire(0)], 100_000); h.feed([fire(2000)], 101_000); h.feed([fire(4000)], 102_000); assert.deepEqual(h.list(102_000).map((s) => s.x), [4000, 2000]);
+});
+test('a televisão pode ir ao sítio mais cheio de árvores do mar, de recife ou de troncos, se houver que cheguem', () => {
+  const pile = (n: number, x: number): [number, number][] => Array.from({ length: n }, (_, i) => [x + i, 50]); assert.equal(crowd([], 300), null); assert.deepEqual(crowd([[10, 10], [20, 20], [5000, 5000]], 300), { x: 15, y: 15, n: 2 });
+  const l = madeByLife([...pile(20, 1000), ...pile(13, 9000)], pile(5, 0), pile(12, 4000)); assert.deepEqual(l.map((s) => [s.k, Math.round(s.x)]), [['m', 1010], ['t', 4006]]); assert.match(l[0]!.note, /20 árvores/); assert.ok(l.every((s) => !s.k.startsWith('a') && !s.k.startsWith('v')));
 });

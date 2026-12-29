@@ -39,7 +39,7 @@ onUnmounted(() => { remote?.close(); clearInterval(timer); clearInterval(slow); 
     <button class="next" :disabled="!air" @click="film">Ver o mundo a mudar</button>
     <button class="next" :disabled="!air" @click="skip">Outra cena</button>
     <p class="told" role="status">{{ said }}</p>
-    <template v-if="air && spots.length"><h2>Ir a um sítio</h2><div class="picks"><button v-for="s in spots.filter((x) => !x.k.startsWith('a'))" :key="s.k" @click="visit(s)">{{ s.name }}<small v-if="s.note !== 'ilha'">Vulcão {{ s.note }}</small></button></div></template>
+    <template v-if="air && spots.length"><h2>Ir a um sítio</h2><div class="picks"><button v-for="s in spots.filter((x) => !x.k.startsWith('a'))" :key="s.k" @click="visit(s)">{{ s.name }}<small v-if="s.note !== 'ilha'">{{ s.k.startsWith('v') ? `Vulcão ${s.note}` : s.note }}</small></button></div></template>
     <h2>Mostrar alguém</h2><p class="quiet">Também podes abrir o mundo no telemóvel, tocar num bicho e pedir «Mostrar na TV».</p>
     <ul><li v-for="c in cards" :key="c.id"><button :disabled="!air" @click="show(c)"><b>{{ c.name }}</b><span>{{ c.why }}</span><i>{{ c.species }}</i></button></li></ul>
     <p><a class="plain open" href="/">Abrir o mundo aqui</a></p>

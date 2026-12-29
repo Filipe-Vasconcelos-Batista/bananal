@@ -12,7 +12,7 @@ import { bytes } from './land';
 import { IslandMap } from './map';
 import { SEA } from './tide';
 import { gated, Remote } from './remote';
-import { afar, FAR, Happenings, sitesOf, type Going } from './sites';
+import { afar, FAR, Happenings, madeByLife, sitesOf, type Going } from './sites';
 import { ANGLES, changed, SCENES } from './tv';
 import { api, bicho, connect, follow, live, state, type Critter, type Look, type SpeciesRow } from './net';
 
@@ -85,7 +85,10 @@ const words = computed(() => scene.value ? SCENES[scene.value.kind] : null);
 const load = async () => { try { rows.value = new Map((await api<{ rows: SpeciesRow[] }>('especies')).rows.map((r) => [r.id, r])); } catch { /* tenta outra vez a seguir */ } };
 
 // ---------- o comando ----------
-const happen = new Happenings(), sites = () => [...happen.list(performance.now()), ...sitesOf(state.hello?.isles, live.volcano, live.craters)];
+const happen = new Happenings(), sites = () => [...happen.list(performance.now()), ...works(), ...sitesOf(state.hello?.isles, live.volcano, live.craters)];
+/** As casas do mapa, no meio de cada uma. */
+const spotsOf = (tiles: readonly number[]): [number, number][] => { const h = state.hello; return h ? tiles.map((i) => [(i % h.tw + 0.5) * h.tile, (Math.floor(i / h.tw) + 0.5) * h.tile]) : []; };
+function works() { if (!state.hello) return []; const grove: [number, number][] = []; if (state.hello.mangroves) for (let i = 0; i < live.trees.length; i += 2) if (wet(live.trees[i]!, live.trees[i + 1]!)) grove.push([live.trees[i]!, live.trees[i + 1]!]); return madeByLife(grove, spotsOf(live.reef), spotsOf(live.trunks)); }
 let remote: Remote | null = null, beat = 0; const phone = ref('');
 const report = () => { const c = caption.value; remote?.send({ t: 'tv', angulo: ANGLES[at.value]![0], cena: film.value ? 'O mundo a mudar' : words.value?.[0] ?? '', nome: film.value ? '' : c?.title ?? '', sub: film.value ? '' : c?.sub ?? '', texto: film.value ? 'A televisão está a passar a história toda deste mundo. Volta sozinha no fim.' : c?.text ?? '', id: state.followId }); remote?.send({ t: 'sitios', v: sites().map(({ k, name, note }) => ({ k, name, note })) }); };
 watch([caption, scene, at], report); watch(film, () => { reel.value = null; report(); });
