@@ -165,6 +165,10 @@ function tell(e: WorldEvent): Entry | null {
     case 'lago cheio': return entry('Um lago a menos', `Havia um lago ${d.onde}, e hoje quase tudo é terra firme. Os rios trouxeram-lhe areia, ou a água abriu caminho pela margem.`, 2);
     case 'serra': return entry('Está a nascer uma serra', `O chão levanta-se ${d.onde}, um pouco todos os anos. Daqui a umas décadas passar por lá custa mais, e quem ficar de cada lado pode deixar de se encontrar.`, 2);
     case 'mar baixo': return entry('O mar parou de descer', 'Descia há século e meio, e nunca houve tanta terra. A partir daqui volta a subir, devagar.', 3);
+    case 'terra que resta': {
+      const trees = +d.arvores! ? ` Das ${d.arvores} árvores, ${d.no_mar} têm as raízes dentro de água.` : '', here = `Estão em terra ${d.em_terra} dos ${d.bichos} bichos.${trees}`;
+      return d.sobe ? entry('A terra está a voltar', `Já há terra em mais de ${d.marca} de cada cem quadrados do mapa. ${here}`, 3) : entry('Já resta pouca terra', `A terra já não chega a ${d.marca} em cada cem quadrados do mapa. O resto é mar. ${here}`, 3);
+    }
     case 'mar alto': return entry('O mar parou de subir', 'Subia há século e meio, e está como no princípio do mundo. A partir daqui volta a descer, e a dar terra.', 3);
     case 'lago novo': return +d.mar! ? entry('Uma baía virou lago', `A areia fechou uma baía ${d.onde}. A água que lá ficou já não é do mar, e pode beber-se.`, 2) : entry('Nasceu um lago', `Fez-se uma cova ${d.onde}, e a chuva encheu-a. Há cinco anos não havia lá nada para beber.`, 2);
     case 'terra partida': return entry('A água passou pelo meio', `Um pedaço de terra ${d.onde} ficou separado do resto. Quem lá está só sai a nado.`, 3);

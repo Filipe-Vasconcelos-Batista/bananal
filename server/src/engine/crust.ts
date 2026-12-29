@@ -48,3 +48,7 @@ export function news(seed: number, year: number, plates = false): { type: 'serra
   for (const r of ranges(seed, year, plates)) if (Math.floor(r.start + GROWS / 2) === year) out.push({ type: 'serra', x: r.x * TILE, y: r.y * TILE });
   return out;
 }
+/** Notícia: a parte do mapa que ainda é terra, em percentagem, da maior para a mais pequena. Cada uma é dita uma vez ao descer. Ao subir só se diz com folga, para uma praia que vai e vem não encher a crónica. */
+export const REMAINS = [20, 10, 5, 2, 1], SLACK = 1.25;
+/** Quantas destas marcas ficaram para cima da terra que há. `was` é o que se sabia, ou null se ainda não se tinha visto. */
+export function sunkTo(part: number, was: number | null): number { const at = REMAINS.filter((m) => part < m).length; return was === null || at >= was ? at : Math.min(was, REMAINS.filter((m) => part < m * SLACK).length); }
