@@ -2504,3 +2504,36 @@ DOCKER_ARGS="-e MUNDO=2 -e TERRA=continente" ./dev.sh server node src/openers.ts
 Na Maresia perder a mãe anda ligado a viver menos, e na Novena e no Pélago não. Mas se fosse a falta de cuidado, a perda devia pesar muito mais a quem tinha uma mãe que fica, e pesa quase o mesmo: 38 pontos contra 33. O mais certo é ser a fome daquele sítio, que mata mãe e cria.
 
 O que isto não mostra: a causa. As famílias que ficam com as crias podem ser mais fortes por outras razões, e há poucas órfãs tão novas, 3 em cada cem ou menos. O código está em [server/src/lifespan.ts](../server/src/lifespan.ts), e a conta guarda-se por estação na tabela `tolls`.
+
+## Quem planta a floresta que cresce dentro do mar?
+
+**Sobretudo quem lhe come a fruta.** É uma conta feita a 29 de dezembro nos três mundos vivos que nasceram do mar, durante um ano deles, sem mexer em nada. Cada árvore que pega conta para quem trouxe a semente, e à parte se pegou dentro de água. Quem come a fruta leva a semente na barriga e larga-a mais tarde, onde estiver.
+
+| Mundo | Pegaram no mar | Da barriga | Do vento | Do chão |
+|---|---|---|---|---|
+| Pélago | 291 | 175 (60%) | 108 | 8 |
+| Novena | 239 | 203 (85%) | 28 | 8 |
+| Maresia | 108 | 59 (55%) | 26 | 22 |
+
+Uma da Maresia veio de uma pinha aberta pelo fogo. Na Semana, onde quase nenhuma árvore vive no mar, o vento planta 87 em cada cem.
+
+A mesma floresta passou a alimentar quem a planta. A parte da comida que vem das árvores, somada sobre a vida de quem estava vivo em cada cópia guardada, foi no Pélago de 0 no ano 72 a 13 em cada cem no 143, 35 no 183 e 44 no 231. Na Maresia foi de 3 no ano 83 a 67 no 126, e desceu para 48 no 157.
+
+O que isto não mostra: o que veio primeiro. As árvores foram para o mar, os bichos passaram a gostar menos de carne e a fruta ficou mais perto, tudo ao mesmo tempo. A conta está em `sownOf`, em [server/src/lifespan.ts](../server/src/lifespan.ts), e guarda-se por estação na tabela `genes`.
+
+## Porque quase não há bichos de tamanho médio na Génesis?
+
+**Não sei, mas são os que mais morrem.** Desde o ano 50, em média, 59 em cada cem são pequenos (gene do tamanho abaixo de 0,2), 7 são médios e 34 são grandes (acima de 0,4). Na Semana os médios são 61. Não é por ninguém passar de um lado para o outro: contei 78 espécies pequenas vindas de linhagens grandes, e 181 ao contrário.
+
+Duas ideias caíram. Hoje os pequenos são venenosos e os grandes não, mas noutros séculos foi ao contrário. E esperava que os médios fossem os mais caçados, por não caberem num esconderijo e ainda caberem numa boca. Deixei correr uma só cópia dois anos e meio, e contei as mortes num ano por cada lugar ocupado:
+
+| Corpo (raio) | Fome | Caça | Sede |
+|---|---|---|---|
+| Pequeno (4 e 5) | 4,1 | 1,1 | 2,1 |
+| Médio (6 e 7) | 4,9 | 2,1 | 2,5 |
+| Grande (8 e 9) | 2,8 | 1,6 | 2,1 |
+| Dos maiores (12 a 14) | 1,4 a 2,8 | 3,1 a 4,6 | 0,4 a 0,8 |
+
+Os mais caçados são os maiores. Os médios juntam a fome dos pequenos a serem caçados quase ao dobro deles.
+
+O que isto não mostra: se chega para explicar o buraco. Havia só uns 15 médios vivos de cada vez, foi uma cópia, e não contei quem deixa mais crias.
