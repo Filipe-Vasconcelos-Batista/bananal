@@ -249,7 +249,7 @@ export const STORIES: Story[] = [
   {
     key: 'fausto', title: 'Todos vêm do Fausto', lead: 'Um mundo com mil e quatrocentos anos ficou reduzido a caçadores do mar. Quem lá vive hoje descende todo de um deles.', where: 'Mundo «lume», anos 1291 a 1600',
     body: [
-      'O Lume teve quase sempre trinta espécies, umas em terra e outras no mar, umas a pastar e outras a caçar. A partir do ano 1300 foi perdendo uma a uma.',
+      'Durante treze séculos, o Lume teve quase sempre entre vinte e quarenta espécies, umas em terra e outras no mar, umas a pastar e outras a caçar. No ano 1291 eram trinta e quatro. Depois foram sendo cada vez menos.',
       'No ano 1431 já não havia ninguém com corpo de terra, e toda a gente vivia sobretudo de carne. No 1442 restavam cinco espécies, e quatro anos depois houve dias só com 171 bichos.',
       'Por essa altura o cronista fez as contas às famílias. Todos os que estavam vivos vinham de um só: Fausto, um Meloptera ferox, nascido oito anos antes. Era de porte médio e comia carne. As outras linhagens tinham acabado.',
       'Não chegou ninguém de fora. Mesmo assim, vinte anos depois já havia netos do Fausto a viver de plantas, e outros com corpo de terra. Esses ainda desapareceram, e voltaram a surgir.',
