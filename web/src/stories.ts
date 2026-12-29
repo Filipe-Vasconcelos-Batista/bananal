@@ -267,7 +267,7 @@ export const STORIES: Story[] = [
     ] },
       { kind: 'linhas', title: 'Terra, em cada cem quadrados do mapa', low: '0', high: '40', top: 40, series: [{ name: 'terra', colour: BLUE, above: true, points: [[1, 0, ''], [10, 0.1, ''], [20, 0.9, ''], [30, 1.6, ''], [40, 2.7, ''], [50, 4.4, ''], [60, 6.7, ''], [70, 9.9, ''], [80, 13.7, ''], [90, 18.1, ''], [100, 22.7, ''], [110, 27.1, ''], [120, 31, ''], [130, 33.9, ''], [140, 35.6, ''], [150, 36.5, ''], [160, 36.5, ''], [170, 36, ''], [180, 33.5, ''], [190, 29.1, ''], [200, 24.5, ''], [210, 19.4, ''], [220, 14.8, '']] }] },
       { kind: 'linhas', title: 'Bananeiras de pé', low: '0', high: '5000', top: 5000, series: [{ name: 'bananeiras', colour: BLUE, above: true, points: [[1, 0, ''], [10, 0, ''], [20, 0, ''], [30, 0, ''], [40, 6, ''], [50, 2, ''], [60, 13, ''], [70, 31, ''], [80, 79, ''], [90, 147, ''], [100, 206, ''], [110, 625, ''], [120, 845, ''], [130, 1346, ''], [140, 1895, ''], [150, 3245, ''], [160, 3564, ''], [170, 3347, ''], [180, 4501, ''], [190, 4691, ''], [200, 4419, ''], [210, 3868, ''], [220, 3273, '']] }] }],
-    expected: 'Escrevo isto no ano 220, antes de saber. Desde o ano 1 os vulcões fizeram ilhas que não existiam. Acho que são elas que vão ficar de fora, e que a floresta se salva lá em cima, com poucas centenas de árvores.',
+    expected: 'Escrevo isto no ano 220, antes de saber. Desde o ano 1 os vulcões fizeram ilhas, e nasceram serras. Acho que são os cimos delas que vão ficar de fora, e que a floresta se salva lá em cima, com poucas centenas de árvores.',
     unknown: 'Se sobra alguma árvore. Conto-o quando o mar chegar ao alto.',
   },
   {
