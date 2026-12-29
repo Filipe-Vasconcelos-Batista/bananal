@@ -250,12 +250,27 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'raizes', title: 'A floresta que entrou no mar', lead: 'Três em cada quatro árvores do Pélago já vivem com as raízes dentro de água. Foram para lá sozinhas, uma geração de cada vez.', where: 'Mundo «pelago», anos 62 a 224',
+    body: [
+      'As bananeiras têm um gene que diz até que fundura aguentam ter as raízes no mar. Começou a zero em todas. Viver no sal paga-se em fruta, e paga até quem tem o gene e nasce em terra.',
+      'No ano 62 havia doze bananeiras, e uma estava dentro de água, mesmo à beira. No ano 91 já eram 46 as que viviam no mar, em 159.',
+      'Depois não parou. Cada vez que medi, o gene estava mais alto e as raízes mais fundas. Primeiro foi enquanto o mar descia e a terra crescia. Continuou quando o mar virou e começou a subir.',
+      'No ano 224 havia 3596 árvores, e 2771 estavam no mar. Em terra tinham ficado 825. É por isso que a floresta continuou a crescer quarenta anos depois de a terra parar: já não crescia em terra.',
+      'Noutro mundo, a Maresia, aconteceu o mesmo por outras árvores. No ano 154 viviam no mar 60 em cada cem.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'Árvores que vivem no mar, em cada cem', low: '0', high: '100', top: 100, series: [{ name: 'no mar', colour: BLUE, above: true, points: [[62, 8, ''], [91, 29, ''], [115, 39, ''], [144, 45, ''], [170, 49, ''], [184, 57, ''], [224, 77, '']] }] },
+      { kind: 'linhas', title: 'O gene das raízes no mar, em média, de 0 a 100', low: '0', high: '100', top: 100, series: [{ name: 'o gene', colour: BLUE, above: true, points: [[62, 5, ''], [91, 23, ''], [115, 32, ''], [144, 48, ''], [170, 66, ''], [184, 71, ''], [224, 85, '']] }] },
+    ],
+    unknown: 'O que ganham ao certo. Pode ser só o sítio vazio, com sol e sem vizinhas a fazer sombra. O acaso também empurra para cima um gene que começa em zero, mas sozinho deixava-o a meio, e este vai em 85.',
+  },
+  {
     key: 'mar', title: 'O mar que volta', lead: 'Um mundo nasceu sem terra nenhuma. Passou século e meio a ganhá-la, e agora está a perdê-la outra vez.', where: 'Mundo «pelago», anos 1 a 220',
     body: [
       'O Pélago começou só com água. O mar foi descendo, devagar, durante cento e cinquenta anos. Apareceram umas ilhotas, cresceram e juntaram-se umas às outras. No ano 55 havia oito bananeiras no mundo inteiro.',
       'No ano 151 o cronista escreveu que o mar tinha parado de descer. Dez anos depois começaram as notícias ao contrário: a água passou pelo meio de um pedaço de terra, depois de outro, e de outro ainda.',
       'No ano 220 já só resta menos de metade da terra que chegou a haver. As costas estão a voltar aos sítios onde estavam no ano 90, muito antes de nascer qualquer um dos que hoje vivem.',
-      'A floresta chegou atrasada às duas coisas. Quando a terra deixou de crescer havia três mil bananeiras, e elas continuaram a aumentar durante quarenta anos, numa terra que já encolhia. Só depois do ano 190 começaram a ser menos.',
+      'A floresta chegou atrasada às duas coisas. Quando a terra deixou de crescer havia três mil bananeiras, e elas continuaram a aumentar durante quarenta anos. A terra já encolhia, mas muitas estavam a crescer dentro do mar. Só depois do ano 190 começaram a ser menos.',
       'Quem lá vive tem quase todo corpo de mar. No ano 151 estavam em terra 18 em cada cem bichos. No 217 já só eram 10.',
       'O mar há de subir até ao ano 300, e vai ficar tão alto como no ano 1, quando não havia terra. Depois volta a descer. Uma volta inteira leva três séculos. Um bicho destes vive, em média, menos de um dia.',
     ],
@@ -268,7 +283,7 @@ export const STORIES: Story[] = [
       { kind: 'linhas', title: 'Terra, em cada cem quadrados do mapa', low: '0', high: '40', top: 40, series: [{ name: 'terra', colour: BLUE, above: true, points: [[1, 0, ''], [10, 0.1, ''], [20, 0.9, ''], [30, 1.6, ''], [40, 2.7, ''], [50, 4.4, ''], [60, 6.7, ''], [70, 9.9, ''], [80, 13.7, ''], [90, 18.1, ''], [100, 22.7, ''], [110, 27.1, ''], [120, 31, ''], [130, 33.9, ''], [140, 35.6, ''], [150, 36.5, ''], [160, 36.5, ''], [170, 36, ''], [180, 33.5, ''], [190, 29.1, ''], [200, 24.5, ''], [210, 19.4, ''], [220, 14.8, '']] }] },
       { kind: 'linhas', title: 'Bananeiras de pé', low: '0', high: '5000', top: 5000, series: [{ name: 'bananeiras', colour: BLUE, above: true, points: [[1, 0, ''], [10, 0, ''], [20, 0, ''], [30, 0, ''], [40, 6, ''], [50, 2, ''], [60, 13, ''], [70, 31, ''], [80, 79, ''], [90, 147, ''], [100, 206, ''], [110, 625, ''], [120, 845, ''], [130, 1346, ''], [140, 1895, ''], [150, 3245, ''], [160, 3564, ''], [170, 3347, ''], [180, 4501, ''], [190, 4691, ''], [200, 4419, ''], [210, 3868, ''], [220, 3273, '']] }] }],
     expected: 'Escrevo isto no ano 220, antes de saber. Desde o ano 1 os vulcões fizeram ilhas, e nasceram serras. Acho que são os cimos delas que vão ficar de fora, e que a floresta se salva lá em cima, com poucas centenas de árvores.',
-    unknown: 'Se sobra alguma árvore. Conto-o quando o mar chegar ao alto.',
+    unknown: 'Se sobra alguma árvore. Horas depois de escrever o que esperava, fui contar e vi que três em cada quatro já viviam dentro do mar. Não apago o que escrevi, mas já não aposto nele. Conto-o quando o mar chegar ao alto.',
   },
   {
     key: 'fausto', title: 'Todos vêm do Fausto', lead: 'Um mundo com mil e quatrocentos anos ficou reduzido a caçadores do mar. Quem lá vive hoje descende todo de um deles.', where: 'Mundo «lume», anos 1291 a 1600',
