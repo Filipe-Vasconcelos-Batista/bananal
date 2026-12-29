@@ -6,7 +6,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **O que uma era quente faz à vida.** O gás dos vulcões já aquece o mundo por gerações (regra `estufa`). Falta ver, nos mundos vivos, quem ganha e quem se perde quando isso acontecer.
+- **O que uma era quente faz à vida.** O gás dos vulcões já aquece o mundo por gerações (regra `estufa`). O Pélago está quente desde o ano 151, e a Maresia desde o 144. No Pélago comparei o ano 151 com o 217: o tamanho médio é quase o mesmo (8,02 e 8,17), e a distância ao equador também (0,49 e 0,50). O pelo subiu de 0,18 para 0,33, ao contrário do que eu esperava. Pelo meio houve uma era gelada de trinta anos, e liguei várias regras novas, por isso não sei a quem dar a culpa. De calor morreram até 183 bichos por ano, em cerca de seis mil mortes: o calor pesa pouco. Falta ver a Maresia, que partiu agora.
 
 ## As próximas, por ordem
 
