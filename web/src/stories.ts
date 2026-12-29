@@ -252,6 +252,33 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'crescer', title: 'No mar, cresce-se', lead: 'Três mundos começaram com bichos pequenos. Nos três foram ficando grandes, e hoje a média é quase a mesma.', where: 'Mundos «novena», «pelago» e «maresia»',
+    body: [
+      'O tamanho herda-se. Há um gene que vai de 0, o corpo mais pequeno, a 100. Um corpo grande gasta mais todos os dias e precisa de mais comida para acabar de crescer. Em troca chega mais longe, aguenta mais fome e é mais difícil de comer.',
+      'A Novena começou com uma média de 14 e vai em 43. O Pélago começou em 13 e vai em 43. A Maresia ainda encolheu nos primeiros sessenta anos, até 4, e só depois virou. Também vai em 43.',
+      'Não subiram todos ao mesmo tempo, nem devagar. O Pélago deu um salto a seguir ao ano 160, e a Maresia a seguir ao 130, quando a floresta de cada um já ia nos milhares de árvores.',
+      'No nosso mar aconteceu o mesmo. Em 2015 juntaram-se as medidas de mais de dezassete mil géneros de animais marinhos, de há 542 milhões de anos até hoje. O tamanho médio cresceu umas 150 vezes. A ideia é antiga e chama-se regra de Cope. Também tem exceções: os camarões e os seus parentes ficaram mais pequenos.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'O gene do tamanho, em média, de 0 a 100', low: '0', high: '60', top: 60, series: [{ name: 'Pélago', colour: RED, above: true, points: [[20, 13, ''], [40, 20, ''], [60, 31, ''], [80, 29, ''], [100, 29, ''], [120, 29, ''], [140, 32, ''], [160, 34, ''], [180, 49, ''], [200, 46, ''], [220, 43, '']] }, { name: 'Novena', colour: BLUE, above: false, points: [[20, 14, ''], [40, 22, ''], [60, 24, ''], [80, 29, ''], [100, 30, ''], [120, 35, ''], [140, 31, ''], [160, 32, ''], [180, 33, ''], [200, 34, ''], [220, 39, ''], [240, 42, ''], [260, 43, '']] }] },
+      { kind: 'linhas', title: 'Na Maresia, o mesmo gene', low: '0', high: '60', top: 60, series: [{ name: 'Maresia', colour: BLUE, above: true, points: [[10, 22, ''], [20, 12, ''], [30, 9, ''], [40, 14, ''], [50, 8, ''], [60, 4, ''], [70, 5, ''], [80, 8, ''], [90, 8, ''], [100, 14, ''], [110, 13, ''], [120, 13, ''], [130, 17, ''], [140, 28, ''], [150, 36, ''], [160, 43, '']] }] },
+    ],
+    unknown: 'Se é uma regra. A Alvorada também nasceu do mar, e em quatrocentos anos ficou sempre à volta de 28. E pelo caminho fui ligando regras novas nos outros três, por isso não sei que parte desta subida é minha.',
+  },
+  {
+    key: 'meio', title: 'Ninguém no meio', lead: 'Na Génesis há bichos pequenos e bichos grandes. Dos médios, há mais de mil anos que quase não se vê nenhum.', where: 'Mundo «genesis», anos 50 a 1313',
+    body: [
+      'Hoje vivem na Génesis 935 bichos. Quase metade tem um corpo muito pequeno, e a outra metade um corpo grande. Entre uns e outros há um buraco.',
+      'Fui ver se era de agora. Não é. Em média, ano após ano, 59 em cada cem são pequenos, 34 são grandes e só 7 ficam no meio. Na Semana é ao contrário: lá os médios são 61.',
+      'O buraco não é uma parede. Contei 78 espécies pequenas que vieram de uma linhagem grande, e 181 grandes que vieram de uma pequena. Passa-se por ali muitas vezes. O que quase ninguém faz é ficar.',
+      'Julguei ter encontrado a razão. Hoje os pequenos são venenosos e os grandes não, como as rãs e os jaguares: ou metes medo ou metes respeito. Depois olhei para os outros séculos, e houve alturas em que eram os grandes os venenosos. Era só a herança de umas famílias, e a ideia caiu.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'Bichos de tamanho médio, em cada cem', low: '0', high: '100', top: 100, series: [{ name: 'Semana', colour: BLUE, above: true, points: [[150, 55, ''], [300, 59, ''], [450, 70, ''], [600, 69, ''], [750, 69, ''], [900, 75, ''], [1050, 62, ''], [1200, 45, ''], [1350, 46, '']] }, { name: 'Génesis', colour: RED, above: true, points: [[100, 19, ''], [200, 15, ''], [300, 8, ''], [400, 8, ''], [500, 9, ''], [600, 6, ''], [700, 7, ''], [800, 11, ''], [900, 5, ''], [1000, 6, ''], [1100, 3, ''], [1200, 6, ''], [1300, 8, '']] }] },
+    ],
+    unknown: 'Porquê. A minha suspeita é que há duas maneiras de não ser comido, caber num esconderijo ou não caber numa boca, e que quem fica a meio não tem nenhuma. Ainda não a pus à prova.',
+  },
+  {
     key: 'atol', title: 'A primeira terra feita por bichos', lead: 'Um quadrado de pedra saiu da água na Maresia, e não o fez nenhum vulcão. Darwin tinha uma ideia sobre o que acontece a seguir.', where: 'Mundo «maresia», ano 158',
     body: [
       'Na Maresia há bichos que se prendem ao fundo e deixam lá concha. Quando morrem, a concha fica, e outros prendem-se por cima. Onde há muita, vira pedra, e a pedra vai subindo.',
