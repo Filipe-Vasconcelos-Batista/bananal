@@ -44,7 +44,7 @@ export function lagoonOf(e: Float32Array, sea: number, tw: number, lip: (i: numb
   return best;
 }
 export interface Growth { /** se já se deu por uma lagoa */ ring?: true;  /** quanto já subiu cada casa */ up: Map<number, number>; top: boolean; land: boolean }
-export interface SavedReef { told: boolean; shells: [tile: number, lime: number][]; growth?: { up: [tile: number, much: number][]; top: boolean; land: boolean } }
+export interface SavedReef { told: boolean; shells: [tile: number, lime: number][]; growth?: { up: [tile: number, much: number][]; top: boolean; land: boolean; ring?: true } }
 
 export class Reef {
   told = false; /** muda quando aparece ou desaparece pedra */ rev = 0; readonly shells = new Map<number, number>(); /** Só onde o recife sobe. */ growth: Growth | null = null;
