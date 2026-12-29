@@ -5,6 +5,7 @@
  * As medidas são sempre do último ano completo. Uma estação sozinha diria mais sobre o inverno do que sobre a vida.
  */
 import { DAY, SEASON } from './engine/config.ts';
+import { F, FLORA } from './engine/flora.ts';
 import { G, GENES } from './engine/genome.ts';
 import type { Cause } from './engine/world.ts';
 /** Abaixo disto não se diz nada: com poucas mortes, uma ou duas mudam a conta toda. */
@@ -54,4 +55,10 @@ export class Kept {
 /** A média de cada gene do corpo entre os vivos, pelo nome, só dos que alguém tem. */
 export function meansOf(all: readonly { genome: ArrayLike<number> }[]): Record<string, number> {
   const out: Record<string, number> = {}; GENES.forEach((name, i) => { let sum = 0, any = false; for (const c of all) { const v = c.genome[i]!; sum += v; any ||= v !== 0; } if (any) out[name] = Math.round(sum / all.length * 1000) / 1000; }); return out;
+}
+/** O mesmo para as árvores, com «árvore» à frente do nome para não se confundir com os do corpo, e que parte delas vive no mar. A cor, a época e o sabor dão a volta, e uma média não diz nada. */
+export function treesOf(trees: readonly { genes?: readonly number[] }[], wet: number): Record<string, number> {
+  const out: Record<string, number> = {}, all = trees.flatMap((t) => t.genes ? [t.genes] : []); if (!all.length) return out;
+  FLORA.forEach((name, i) => { if (i === F.hue || i === F.epoch || i === F.flavour) return; let sum = 0; for (const g of all) sum += g[i] ?? 0; if (sum) out[`árvore: ${name}`] = Math.round(sum / all.length * 1000) / 1000; });
+  if (wet) out['árvores no mar'] = Math.round(wet / trees.length * 1000) / 1000; return out;
 }

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { DAY, SEASON, YEAR } from '../src/engine/config.ts';
 import { G, NG } from '../src/engine/genome.ts';
 import { World } from '../src/engine/world.ts';
-import { count, CUB, HOUR, Kept, meansOf, noToll, spanOf, type Toll } from '../src/lifespan.ts';
+import { count, CUB, HOUR, Kept, meansOf, noToll, spanOf, type Toll, treesOf } from '../src/lifespan.ts';
 import { Store } from '../src/store.ts';
 
 test('conta metade, os que chegam a uma estação e a fome, só com um ano inteiro e mortes que cheguem', () => {
@@ -24,4 +24,8 @@ test('vê quem uma cria tinha às quatro horas, e não conta a que não chegou l
 test('guarda a média de cada gene, e cala os que ninguém tem', () => {
   const g = (size: number, tend: number) => { const v = new Float32Array(NG); v[G.size] = size; v[G.tend] = tend; return { genome: v }; };
   assert.deepEqual(meansOf([g(0.2, -0.5), g(0.6, 0.1)]), { tamanho: 0.4, zelar: -0.2 }); const s = new Store(':memory:'); s.gauge(SEASON, { zelar: -0.2 }); s.gauge(SEASON * 2, {});
+});
+test('a média dos genes das árvores guarda-se à parte da dos bichos, sem os que dão a volta', () => {
+  const g = (mud: number) => { const v = Array.from({ length: 18 }, () => 0); v[3] = 0.9; v[14] = mud; return { genes: v }; };
+  assert.deepEqual(treesOf([g(0.2), g(0.8)], 1), { 'árvore: lodo': 0.5, 'árvores no mar': 0.5 }); assert.deepEqual(treesOf([{}], 0), {});
 });
