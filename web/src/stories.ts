@@ -247,6 +247,21 @@ export const STORIES: Story[] = [
     unknown: 'Porque encolheram. O meu palpite é que um corpo pequeno gasta menos por cada pedaço de água que coa. Também não sei se foi coar que os fez crescer. O gene dos gigantes já vinha a subir antes, e no ano 22 já houvera bichos enormes na água sem nada disto. É um mundo só, e não o comparei com outro igual sem este gene.',
   },
   {
+    key: 'fausto', title: 'Todos vêm do Fausto', lead: 'Um mundo com mil e quatrocentos anos ficou reduzido a caçadores do mar. Quem lá vive hoje descende todo de um deles.', where: 'Mundo «lume», anos 1291 a 1600',
+    body: [
+      'O Lume teve quase sempre trinta espécies, umas em terra e outras no mar, umas a pastar e outras a caçar. A partir do ano 1300 foi perdendo uma a uma.',
+      'No ano 1431 já não havia ninguém com corpo de terra, e toda a gente vivia sobretudo de carne. No 1442 restavam cinco espécies, e quatro anos depois houve dias só com 171 bichos.',
+      'Por essa altura o cronista fez as contas às famílias. Todos os que estavam vivos vinham de um só: Fausto, um Meloptera ferox, nascido oito anos antes. Era de porte médio e comia carne. As outras linhagens tinham acabado.',
+      'Não chegou ninguém de fora. Mesmo assim, vinte anos depois já havia netos do Fausto a viver de plantas, e outros com corpo de terra. Esses ainda desapareceram, e voltaram a surgir.',
+      'No ano 1600 eram vinte e três espécies. Metade dos bichos tinha corpo de terra, e só um em cada quatro vivia de carne. Um caçador do mar tinha dado outra vez um mundo inteiro.',
+    ],
+    figures: [
+      { kind: 'linhas', title: 'Espécies vivas, em média, de dez em dez anos', low: '0', high: '35', top: 35, series: [{ name: 'espécies', colour: BLUE, above: true, points: [[1291, 34, ''], [1301, 26, ''], [1311, 28, ''], [1321, 20, ''], [1331, 25, ''], [1341, 29, ''], [1351, 21, ''], [1361, 16, ''], [1371, 16, ''], [1381, 15, ''], [1391, 15, ''], [1401, 12, ''], [1411, 10, ''], [1421, 10, ''], [1431, 8, ''], [1441, 7, ''], [1451, 11, ''], [1461, 17, ''], [1471, 14, ''], [1481, 20, ''], [1491, 22, ''], [1501, 14, ''], [1511, 15, ''], [1521, 17, ''], [1531, 15, ''], [1541, 16, ''], [1551, 18, ''], [1561, 18, ''], [1571, 17, ''], [1581, 17, ''], [1591, 19, '']] }] },
+      { kind: 'linhas', title: 'Em cada cem bichos', low: '0', high: '100', top: 100, series: [{ name: 'vivem de carne', colour: RED, above: false, points: [[1291, 44, ''], [1301, 42, ''], [1311, 48, ''], [1321, 58, ''], [1331, 41, ''], [1341, 37, ''], [1351, 48, ''], [1361, 50, ''], [1371, 50, ''], [1381, 59, ''], [1391, 50, ''], [1401, 63, ''], [1411, 69, ''], [1421, 84, ''], [1431, 100, ''], [1441, 100, ''], [1451, 84, ''], [1461, 53, ''], [1471, 42, ''], [1481, 37, ''], [1491, 25, ''], [1501, 30, ''], [1511, 26, ''], [1521, 30, ''], [1531, 35, ''], [1541, 38, ''], [1551, 36, ''], [1561, 33, ''], [1571, 32, ''], [1581, 28, ''], [1591, 26, '']] }, { name: 'corpo de terra', colour: BLUE, above: true, points: [[1291, 37, ''], [1301, 24, ''], [1311, 36, ''], [1321, 41, ''], [1331, 38, ''], [1341, 31, ''], [1351, 52, ''], [1361, 59, ''], [1371, 50, ''], [1381, 45, ''], [1391, 56, ''], [1401, 49, ''], [1411, 39, ''], [1421, 17, ''], [1431, 0, ''], [1441, 0, ''], [1451, 0, ''], [1461, 11, ''], [1471, 6, ''], [1481, 0, ''], [1491, 17, ''], [1501, 38, ''], [1511, 12, ''], [1521, 8, ''], [1531, 14, ''], [1541, 21, ''], [1551, 21, ''], [1561, 53, ''], [1571, 44, ''], [1581, 53, ''], [1591, 47, '']] }] },
+    ],
+    unknown: 'O que começou a queda. Houve erupções, secas e pragas, mas já as tinha havido antes sem isto acontecer. E não sei se o mundo voltaria sempre: desta vez voltou.',
+  },
+  {
     key: 'filhos', title: 'Muitos, e pouco a cada um', lead: 'Durante cem anos as mães deram cada vez mais a cada cria. Depois mudei uma regra, e passaram a dar cada vez menos.', where: 'Mundo «pelago», anos 50 a 210',
     body: [
       'Cada bicho herda quanto da sua energia dá a cada cria. Quem dá muito tem poucas e bem alimentadas. Quem dá pouco pode ter muitas.',
