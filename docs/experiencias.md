@@ -2556,3 +2556,20 @@ Na Génesis é o contrário: dez espécies vivem sobretudo em terra, e a maior t
 Mas viver em terra não é ter corpo de terra. Fui ver o gene de nadar, e na Génesis está em 0,97, ainda mais alto do que nos mundos grandes (0,94 a 0,95). Essas dez espécies são peixes que vivem em terra. Podiam fazê-lo porque um peixe em terra só andava mais devagar e mordia menos, e nunca secava. Foi daqui que saiu a regra `secar`.
 
 O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis é mais pequena e muito mais velha, por isso não se sabe se é o tempo ou o começo que faz a diferença.
+
+## Os cérebros do Pélago abriram-se: foram muitas famílias, ou uma?
+
+**Foi uma.** Os seis genes que abrem o cérebro ao nascer começaram perto de zero. Segui-os em cópias antigas do Pélago (média de todos os vivos):
+
+| Ano | Corpo | Comida | Outros | Sítio | Cheiro | Som |
+|---|---|---|---|---|---|---|
+| 71 | 0,11 | 0,18 | 0,19 | 0,17 | 0,17 | 0,16 |
+| 161 | 0,40 | 0,31 | 0,66 | 0,18 | 0,28 | 0,15 |
+| 178 | 0,68 | 0,50 | 0,88 | 0,18 | 0,46 | 0,15 |
+| 259 | 0,75 | 0,76 | 0,77 | 0,14 | 0,58 | 0,24 |
+
+No ano 259, 33 das 34 espécies com dez vivos ou mais tinham o corpo aberto acima de 0,5. Parecia que todas tinham chegado ao mesmo. Mas as 43 espécies vivas descendem todas de uma só, *Paraceros tenax*, nascida no ano 228. Contam por um caso e não por 43. Na Maresia abriram-se outras portas: o som (0,93) e o sítio (0,63), e a comida quase não (0,25).
+
+A família dos *Paraceros tenax* era 10% dos bichos no ano 232, 37% no 238, 64% no 243 e 88% no 247. No ano 232 distinguia-se dos outros, entre mais genes, em `vigiar` (0,20 contra −0,41), `reabrir` (0,01 contra 0,58) e `veneno` (0,13 contra 0,33).
+
+O que isto não mostra: porque ganhou. Numa família os genes viajam juntos, e escolhi os que mais se destacavam depois de ver os números.

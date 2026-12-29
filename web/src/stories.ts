@@ -19,6 +19,19 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'familia', title: 'A família que ficou com o mundo', lead: 'No ano 228 nasceu no Pélago uma espécie igual a tantas outras. Trinta anos depois, todas as espécies vivas do mundo descendiam dela.', where: 'Mundo «pelago», anos 228 a 259',
+    body: [
+      'Chamavam-se Paraceros tenax. A crónica apresentou-os sem alarido: «São de porte médio e pastam algas junto à costa. Têm patas e zelo pelos seus.» Havia outras 38 espécies, e a terra estava a afundar-se.',
+      'Tenho cópias antigas do Pélago e fui contar em cada uma quantos eram da família. No ano 232 eram 10 em cada cem bichos. No 238 eram 37, no 243 eram 64, e no 247 já eram 88. Os Paraceros tenax acabaram no ano 248. Não morreram sem deixar nada: tinham-se transformado em quase toda a gente.',
+      'Descobri isto por engano. Tinha visto que os cérebros do Pélago nascem hoje muito mais abertos do que no princípio, e ia escrever que muitas famílias tinham chegado à mesma ideia. Afinal era só uma, muitas vezes repetida.',
+      'Que tinham eles de diferente? Comparei os 124 que havia no ano 232 com os outros 1114. Tinham um corpo mais simples: menos veneno, menos esquisitice a escolher par. Nasciam mais prontos a aprender com os outros bichos. E havia um gene que neles estava acima de zero e nos outros abaixo. É o de vigiar: quem o tem atira-se a quem se chega aos ovos ou à fruta que deixou no chão.',
+      'Fui ver se tinham mais crias. Em cada cópia, os vivos da família tinham até um pouco menos do que os outros. Mas essa conta engana: numa família que cresce há muitos novos, e um novo ainda não teve tempo.',
+      'Na Maresia aconteceu o mesmo mais cedo. Uma espécie do ano 90 tinha no ano 110 toda a gente por descendente. Na nossa história também houve disto. Quase todos os mamíferos com placenta, da baleia ao morcego, vêm de um antepassado comum, e a maior parte dos seus ramos abriu-se depois de os grandes dinossauros acabarem.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Bichos da família dos Paraceros tenax, em cada cem', low: '0', high: '100', top: 100, series: [{ name: 'A família', colour: RED, above: true, points: [[228, 0, ''], [232, 10, ''], [238, 37, ''], [243, 64, ''], [247, 88, '']] }] }],
+    unknown: 'Se foi o vigiar. Numa família vem tudo junto, e um gene pode ter ido só à boleia dos outros. Também pode ter sido sorte: estavam no sítio certo quando a costa se afundou. Na Maresia o mesmo gene também subiu, de 6 para 38 em trinta anos. Na Novena continua abaixo de zero.',
+  },
+  {
     key: 'pele', title: 'Os peixes que vivem em terra', lead: 'Na Génesis há dez espécies que vivem quase sempre fora de água. Fui ver-lhes o corpo, e são todas peixes.', where: 'Mundos «genesis», «novena» e «maresia»',
     body: [
       'Andava à procura de quem vive nas ilhas quando o mar sobe. No Pélago, na Maresia e na Novena não encontrei uma única espécie que passasse a vida em terra. Na Génesis encontrei dez. A maior tinha 58 dos seus 63 bichos fora de água.',
