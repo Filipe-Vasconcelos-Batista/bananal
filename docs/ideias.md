@@ -8,7 +8,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O que uma era quente faz à vida.** O gás dos vulcões já aquece o mundo por gerações (regra `estufa`). O Pélago está quente desde o ano 151, e a Maresia desde o 144. No Pélago comparei o ano 151 com o 217: o tamanho médio é quase o mesmo (8,02 e 8,17), e a distância ao equador também (0,49 e 0,50). O pelo subiu de 0,18 para 0,33, ao contrário do que eu esperava. Pelo meio houve uma era gelada de trinta anos, e liguei várias regras novas, por isso não sei a quem dar a culpa. De calor morreram até 183 bichos por ano, em cerca de seis mil mortes: o calor pesa pouco. Falta ver a Maresia, que partiu agora.
 
-- **O mundo que dá a volta, nos outros dois.** A Novena já não tem margem a este nem a oeste (regra `volta`). O Pélago vai a seguir, quando o mar passar o ponto mais alto, e a Maresia no fim.
+- **O mundo que dá a volta, na Maresia.** A Novena já não tem margem a este nem a oeste (regra `volta`), e o Pélago também não, desde que o mar chegou ao alto. Falta a Maresia.
 
 ## As próximas, por ordem
 
