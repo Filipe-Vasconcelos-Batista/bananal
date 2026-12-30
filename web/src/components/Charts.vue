@@ -8,7 +8,7 @@ import Chart from './Chart.vue';
 import Shares from './Shares.vue';
 const rows = ref<Stat[]>([]), hover = ref<number | null>(null), failed = ref(false);
 let timer = 0;
-const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r.map((s) => ({ ...s, calor: 50 + 50 * driftAt(state.hello?.eras ?? undefined, s.tick) })); failed.value = false; } catch { failed.value = true; } };
+const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r.map((s) => ({ ...s, calor: Math.round(50 + 50 * driftAt(state.hello?.eras, s.tick)) })); failed.value = false; } catch { failed.value = true; } };
 onMounted(() => { void load(); timer = window.setInterval(load, 6000); });
 onUnmounted(() => clearInterval(timer));
 
