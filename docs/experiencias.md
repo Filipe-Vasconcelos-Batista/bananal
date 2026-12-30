@@ -2666,7 +2666,7 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 
 Não fiz uma experiência com ilhas de propósito. Só procurei a força do fungo numa cópia da Novena com as árvores paradas, para que uns surtos se apagassem logo e outros crescessem. Com o alcance em 8 casas quase nenhum passava das cem árvores. Com 11, metade deles levou entre 900 e 1700, em cerca de oito anos. Ficou em 10.
 
-A Novena, no ano 338, tem 3129 árvores. Dividi a roda das cores em doze partes: quatro delas têm quase dois terços da floresta, e a variedade é a que haveria com 8,4 cores do mesmo tamanho. **Espero** que cem anos depois passe das 9, porque as famílias grandes são as que mais têm a perder. Se descer, o fungo só abriu espaço para a próxima família grande.
+A Novena, no ano 338, tem 3129 árvores. Dividi a roda das cores em doze partes: quatro delas têm quase dois terços da floresta, e a variedade é a que haveria com 8,4 cores do mesmo tamanho. No ano seguinte, ainda sem a regra, levou mais uma praga das antigas e ficou com 2083, mas com a mesma mistura: 8,3. Uma moeda ao ar não escolhe. **Espero** que cem anos depois passe das 9, porque as famílias grandes são as que mais têm a perder. Se descer, o fungo só abriu espaço para a próxima família grande.
 
 Fica por saber mesmo que acerte: é um mundo só, e a cor também muda ao acaso.
 
