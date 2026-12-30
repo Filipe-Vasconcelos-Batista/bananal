@@ -49,7 +49,8 @@ export const STORIES: Story[] = [
     body: [
       'Em todos os mundos há famílias que crescem até ficarem com quase tudo, e outras que desaparecem. Quis saber até onde isso vai. Se for sempre assim, mais tarde ou mais cedo todos os vivos hão de ser primos.',
       'Na Semana não são. As 13 espécies que caçam vêm todas de uma família, e as 11 que comem plantas vêm de outra. As duas estão separadas desde o princípio do mundo. Em cada século trocaram-se as espécies todas, muitas vezes, mas um caçador foi sempre filho de caçadores.',
-      'Na Novena é igual, com 301 anos. Em todos os mundos onde há caçadores, vivem quase todos no fundo do mar, e ninguém lhes disse para irem para lá.',
+      'Só mais tarde percebi quem eram as duas. A vida da Semana nasceu em quatro fontes de água quente, cada uma com o seu antepassado, sem nada em comum. Restam descendentes de duas. No ano 1868 contei-os: os 238 da Fonte Velha caçam todos, e dos 253 da Fonte da Moura não há um que cace. São duas origens da vida, e cada uma ficou com um ofício.',
+      'Na Novena é igual, com 340 anos: a gente da Fonte do Fumo caça, e a da Fonte da Lapa come plantas. Em todos os mundos onde há caçadores, vivem quase todos no fundo do mar, e ninguém lhes disse para irem para lá.',
       'Parece que uma família não conquista o mundo: conquista um ofício. Quem já é bom a caçar no fundo não perde o lugar para quem ainda está a aprender. Os biólogos têm um nome para isto, exclusão competitiva: dois não vivem muito tempo da mesma maneira no mesmo sítio, e quem lá está primeiro tem vantagem.',
       'Mas um ofício pode ficar vago. No Lume, no ano 1448, já não havia ninguém que vivesse de plantas. Quase trezentos anos depois eram 411. E no Pélago os últimos caçadores acabaram por volta do ano 258, enquanto a família dos Paraceros tenax ficava com tudo. Neste momento há 2331 bichos no Pélago, e nenhuma espécie vive da caça.',
     ],
@@ -366,7 +367,7 @@ export const STORIES: Story[] = [
       { kind: 'par', title: 'Vivos no ano 23, da maior família e da mais pequena', sides: [['709', 'da Fonte do Fumo'], ['32', 'da Fonte da Moura']] },
     ],
     expected: 'Antes de o mundo abrir, disse que na manhã seguinte restariam quatro ou cinco famílias. No ano 23, ainda de noite, restam cinco.',
-    unknown: 'Se a Fonte Morna teve azar ou se era um sítio mau para começar. Cada antepassado é tirado à sorte, e seis é pouco para saber. Também não sei se as cinco ficam. Na Terra só ficou uma, e aqui a crónica há de dizê-lo se acontecer.',
+    unknown: 'Se a Fonte Morna teve azar ou se era um sítio mau para começar. Cada antepassado é tirado à sorte, e seis é pouco para saber. No ano 340 restavam duas das cinco, a do Fumo e a da Lapa. A crónica chegou a dizer que só havia uma, mas enganou-se: quem nascia de um ovo depois de a mãe morrer perdia o nome da fonte. Na Terra só ficou uma linha.',
   },
   {
     key: 'mil', title: 'Mil anos numa ilha pequena', lead: 'Foi a primeira ilha, e viveu quase sempre com umas duas centenas de bichos. Tudo o que lá vive vem de uma só espécie do primeiro ano.', where: 'Ilha «natal-2026», anos 1 a 1002',
