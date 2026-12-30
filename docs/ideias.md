@@ -8,6 +8,8 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **O que uma era quente faz à vida.** O gás dos vulcões já aquece o mundo por gerações (regra `estufa`). O Pélago está quente desde o ano 151, e a Maresia desde o 144. No Pélago comparei o ano 151 com o 217: o tamanho médio é quase o mesmo (8,02 e 8,17), e a distância ao equador também (0,49 e 0,50). O pelo subiu de 0,18 para 0,33, ao contrário do que eu esperava. Pelo meio houve uma era gelada de trinta anos, e liguei várias regras novas, por isso não sei a quem dar a culpa. De calor morreram até 183 bichos por ano, em cerca de seis mil mortes: o calor pesa pouco. Falta ver a Maresia, que partiu agora.
 
+- **O mundo que dá a volta, nos outros dois.** A Novena já não tem margem a este nem a oeste (regra `volta`). O Pélago vai a seguir, quando o mar passar o ponto mais alto, e a Maresia no fim.
+
 ## As próximas, por ordem
 
 1. **Haver sobras, e quem lá chegue.** Fui ver para onde vai a fruta em cópias de dois mundos, durante um ano. Na Génesis comem-se 34569 de 39136 frutas, quase todas verdes. Na Novena comem-se 811 de 12355: a floresta está cheia, e o mar está cheio de gente com fome. São dois problemas diferentes. Num falta comida, no outro falta quem saiba sair da água. A 29 de dezembro voltei a ver: nos mundos que nasceram do mar ninguém tem corpo de terra. A regra `metamorfose` abre-lhes um caminho. No mesmo dia percebi uma razão para ninguém o seguir: um peixe em terra não pagava quase nada por ser peixe. Não chega como explicação, porque no Lume e na Alvorada há corpos de terra nas mesmas condições. A regra `secar` põe-lhe a pele a secar. Falta ver se alguém muda de corpo, ou se ficam só todos na praia.
@@ -18,7 +20,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **Território que valha a pena.** Já se pode vigiar a fruta enterrada e os ovos (regra `vigiar`). Falta ver se alguém o faz, e se os da mesma família acabam por guardar um sítio juntos. As tocas ainda não valem uma briga: nos mundos vivos quase ninguém lá dorme.
 - **Viver em tribo.** Já se vê um companheiro a caçar, e já se pode repartir comida com quem não é cria (regra `repartir`). E já se pode lembrar de quem deu (regra `retribuir`). E já se pode reparar em quem dá e em quem só leva (regra `fama`). E já se pode atirar a quem morde os do lado (regra `defender`), o que serve também para as crias dos outros. Falta saber se com isto tudo aparece alguma vez um grupo que fique junto.
-- **A vida debaixo do chão.** As tocas são abrigo. Ninguém vive lá nem sente quem anda por cima.
+- **Ver quem fica debaixo do chão.** Já se pode andar por baixo da terra a partir de uma toca, e comer lá raízes (regra `tuneis`, ligada na Génesis a 30 de dezembro). O gene começa a zero em todos. Falta ver se alguém o usa: a previsão está no [caderno](experiencias.md), para o ano 1713.
 
 ## Das conversas de 27 de dezembro
 
