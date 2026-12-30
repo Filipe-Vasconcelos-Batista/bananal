@@ -1,5 +1,5 @@
 /** As marés no mapa: a areia que fica à vista com a água em baixo, e a que ela cobre em cima. As contas têm de ser as do motor (server/src/engine/ebb.ts). */
-import { stretch } from './round.ts';
+import { stretch } from './stretch.ts';
 const TURN = 600, REACH = 0.018, STEPS = 6, MOON = 12000, SUN = 0.46;
 /** Quantas vezes a maré do meio vale a de agora, onde há uma lua. */
 export const pull = (tick: number): number => 1 + SUN * Math.cos(tick % MOON / MOON * 4 * Math.PI);

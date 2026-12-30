@@ -1,6 +1,7 @@
 /** A erva no mapa: tufos que se adensam onde ela cresce e terra à vista onde foi comida. */
 import { lawn } from './lawn.ts';
-import { column, fromColumn, stretch, toColumn } from './round.ts';
+import { column, fromColumn, toColumn } from './round.ts';
+import { stretch } from './stretch.ts';
 
 /** Cores por estação, e no fim as da seca: a folha escura, a clara e a sombra do prado. */
 const LOOKS: [dark: string, light: string, shade: string][] = [['#3f8f3a', '#cdea78', '60 140 62'], ['#5c8f2c', '#eaf08a', '86 138 40'], ['#9a7a2c', '#ffe9a0', '170 130 40'], ['#6d9483', '#f7fcf4', '110 150 135'], ['#a07c38', '#f3dfa8', '180 140 70']];

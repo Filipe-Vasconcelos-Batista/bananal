@@ -2,7 +2,8 @@
 import { bytes } from './land.ts';
 import type { Hello } from './net';
 import { FAMILIES } from './swarms.ts';
-import { column, globe, stretch } from './round.ts';
+import { column, globe } from './round.ts';
+import { stretch } from './stretch.ts';
 
 const F = FAMILIES.length;
 /** O lado de um pedaço, em casas do mapa, e o cheiro a partir do qual um sítio já é de alguém. O mesmo que em server/src/engine/marks.ts. */

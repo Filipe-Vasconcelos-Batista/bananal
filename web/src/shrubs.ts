@@ -1,6 +1,7 @@
 /** O mato no mapa: moitas escuras que se juntam até fechar, por cima da erva e por baixo dos bichos. */
 import { brush } from './brush.ts';
-import { column, fromColumn, globe, stretch, toColumn } from './round.ts';
+import { column, fromColumn, globe, toColumn } from './round.ts';
+import { stretch } from './stretch.ts';
 
 /** A moita, da sombra para a luz: mais escura e mais azulada do que qualquer erva, em todas as estações. */
 const DARK = '#1c4433', LEAF = ['#2c6146', '#356f4b', '#27573f'] as const, GLOW = '#5f9a63', SHADE = '24 62 48';
