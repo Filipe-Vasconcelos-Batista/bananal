@@ -2660,6 +2660,8 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 
 **O que espero, dito antes.** Na Novena, as ilhas Ventania e Bruma, que eram os dois fins do mundo, passam a ser vizinhas. Espero que ao fim de cinquenta anos mais de uma em cada cinco espécies viva nos dois extremos, em vez de uma em cada nove. Se continuar igual, é porque o mar largo entre elas pesa mais do que a borda pesava.
 
+Ligou-se à Novena no ano 329, ao Pélago no 301, quando o mar chegou ao alto, e à Maresia no 204. Coser os lados custou um pouco de costa: 42 casas de terra no Pélago e 158 na Maresia. Mesmo antes de se ligar, viviam nos dois extremos 5 de 37 espécies no Pélago e 5 de 68 na Maresia. São essas as contas com que hei de comparar.
+
 ## Um fungo que conhece famílias faz uma floresta mais variada?
 
 **Ainda não sei.** Até aqui uma praga levava 45 em cada cem árvores à sorte. Com a regra `fungo` passa de uma para a outra, e prefere as que têm a mesma cor, que são quase sempre da mesma família.
