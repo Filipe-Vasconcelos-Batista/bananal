@@ -254,6 +254,10 @@ export class Store {
     const rows = this.db.prepare('SELECT MAX(tick) tick, body FROM census GROUP BY CAST((? - tick) / ? AS INTEGER) ORDER BY tick').all(b, Math.max(1, Math.ceil((b - a) / YEAR / points)) * YEAR) as { tick: number; body: string }[];
     return rows.map((r) => { const [places, kin] = JSON.parse(r.body) as [Census['places'], Census['kin']]; return { tick: r.tick, census: { places, kin } }; });
   }
+  /** Os últimos censos, do mais velho ao mais novo. */
+  censuses(last: number): { tick: number; census: Census }[] {
+    return (this.db.prepare('SELECT tick, body FROM census ORDER BY tick DESC LIMIT ?').all(last) as { tick: number; body: string }[]).reverse().map((r) => { const [places, kin] = JSON.parse(r.body) as [Census['places'], Census['kin']]; return { tick: r.tick, census: { places, kin } }; });
+  }
   /** Quantos lugares tinham gente que chegasse da última vez que se contou. */
   livedLast(): number | null {
     const r = this.db.prepare('SELECT body FROM census ORDER BY tick DESC LIMIT 1').get() as { body: string } | undefined;

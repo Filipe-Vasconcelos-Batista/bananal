@@ -624,6 +624,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 
 **Uma família a ficar com o mundo.** O antepassado só é notícia quando já não há mais ninguém. Uma vez por ano, a crónica olha também para a árvore das espécies e diz quando metade dos vivos já descende de uma só espécie, nascida há menos de sessenta anos ao lado de muitas outras. No Pélago, os *Paraceros tenax* passaram assim de 10% para 88% em quinze anos. Só se lê o que está escrito: não muda nada no mundo.
 
+**Os ofícios que ficam vagos.** Dentro de um ofício as famílias substituem-se, mas entre quem caça e quem come plantas quase não há troca: na Semana estão separados há mais de mil e quinhentos anos. A crónica diz quando passam três anos sem ninguém que viva de um deles, e diz também se o ofício voltar. Vê-se nos censos que se guardam no fim de cada ano.
+
 **O que se mede dos dois lados.** O painel Números usa o mesmo código das experiências (`server/src/sides.ts`): a parte da diferença genética entre bichos de terra que só existe por viverem em lados opostos. Com clima, os lados são as metades oeste e leste; com mar, os dois pedaços de terra que ele separa. Se houver menos de oito bichos de um lado, a medida fica em branco. Mede-se uma vez por estação, com um dado à parte, e por isso não muda a história da ilha. Cada medida demora cerca de 4 milésimos de segundo, 0,2% do tempo que a ilha leva a viver essa estação. Uma ilha antiga começa a medir quando a abres, e o passado fica em branco. As faixas do mar não se guardam: calculam-se, e por isso também aparecem nos anos antigos.
 
 ## Porquê estas escolhas
