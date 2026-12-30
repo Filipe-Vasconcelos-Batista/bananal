@@ -19,6 +19,19 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'oficios', title: 'Dois ofícios que ninguém troca', lead: 'Na Semana há duas famílias separadas desde os primeiros anos do mundo. Uma caça no fundo do mar, a outra come plantas à tona. Já passaram 1590 anos.', where: 'Mundos «semana», «novena», «mundo» e «pelago»',
+    body: [
+      'Em todos os mundos há famílias que crescem até ficarem com quase tudo, e outras que desaparecem. Quis saber até onde isso vai. Se for sempre assim, mais tarde ou mais cedo todos os vivos hão de ser primos.',
+      'Na Semana não são. As 13 espécies que caçam vêm todas de uma família, e as 11 que comem plantas vêm de outra. As duas estão separadas desde o princípio do mundo. Em cada século trocaram-se as espécies todas, muitas vezes, mas um caçador foi sempre filho de caçadores.',
+      'Na Novena é igual, com 301 anos. Em todos os mundos onde há caçadores, vivem quase todos no fundo do mar, e ninguém lhes disse para irem para lá.',
+      'Parece que uma família não conquista o mundo: conquista um ofício. Quem já é bom a caçar no fundo não perde o lugar para quem ainda está a aprender. Os biólogos têm um nome para isto, exclusão competitiva: dois não vivem muito tempo da mesma maneira no mesmo sítio, e quem lá está primeiro tem vantagem.',
+      'Mas um ofício pode ficar vago. No Lume, no ano 1448, já não havia ninguém que vivesse de plantas. Quase trezentos anos depois eram 411. E no Pélago os últimos caçadores acabaram por volta do ano 258, enquanto a família dos Paraceros tenax ficava com tudo. Neste momento há 2331 bichos no Pélago, e nenhum vive da caça.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Semana: quantos bichos vivem de cada ofício', low: '0', high: '300', top: 300, series: [{ name: 'Carne', colour: RED, above: true, points: [[613, 231, ''], [858, 232, ''], [1103, 215, ''], [1348, 179, ''], [1593, 234, '']] }, { name: 'Plantas', colour: BLUE, above: false, points: [[613, 159, ''], [858, 128, ''], [1103, 231, ''], [1348, 202, ''], [1593, 136, '']] }] }],
+    expected: 'Isto foi escrito no ano 261 do Pélago. Os que mais carne comem são 77 Banamys natans, que já vão quase a meio caminho. Aposto que antes de dia 2 de janeiro volta a haver caçadores no Pélago, e que são netos dos Paraceros tenax. Não podem ser de mais ninguém: não há mais ninguém.',
+    unknown: 'Se é mesmo o lugar ocupado que os segura. Pode ser só que o corpo de caçador e o corpo de quem come plantas fiquem longe um do outro, e que a meio do caminho se morra de fome.',
+  },
+  {
     key: 'familia', title: 'A família que ficou com o mundo', lead: 'No ano 228 nasceu no Pélago uma espécie igual a tantas outras. Trinta anos depois, todas as espécies vivas do mundo descendiam dela.', where: 'Mundo «pelago», anos 228 a 259',
     body: [
       'Chamavam-se Paraceros tenax. A crónica apresentou-os sem alarido: «São de porte médio e pastam algas junto à costa. Têm patas e zelo pelos seus.» Havia outras 38 espécies, e a terra estava a afundar-se.',

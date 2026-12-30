@@ -2573,3 +2573,21 @@ No ano 259, 33 das 34 espécies com dez vivos ou mais tinham o corpo aberto acim
 A família dos *Paraceros tenax* era 10% dos bichos no ano 232, 37% no 238, 64% no 243 e 88% no 247. No ano 232 distinguia-se dos outros, entre mais genes, em `vigiar` (0,20 contra −0,41), `reabrir` (0,01 contra 0,58) e `veneno` (0,13 contra 0,33).
 
 O que isto não mostra: porque ganhou. Numa família os genes viajam juntos, e escolhi os que mais se destacavam depois de ver os números.
+
+## Uma família fica com o mundo, ou só com um ofício?
+
+**Parece que só com um ofício.** Usei os censos e a árvore das espécies que cada mundo já tinha guardados, sem correr nada de novo. Chamo caçadora a uma espécie com o gene da dieta em 60 ou mais, e de plantas a uma com 40 ou menos.
+
+| Mundo | Ano | Caçadores | No fundo do mar | De plantas | Antepassado comum dos dois ofícios |
+|---|---|---|---|---|---|
+| Semana | 1593 | 234 | 100% | 136 | nenhum, desde o princípio |
+| Novena | 301 | 471 | 100% | 455 | nenhum, desde o princípio |
+| Alvorada | 437 | 186 | 100% | 491 | há 437 anos |
+| Génesis | 1478 | 112 | 100% | 371 | há 784 anos |
+| Lume | 1990 | 154 | 95% | 147 | há 294 anos |
+| Pélago | 261 | 0 | | 2065 | |
+| Maresia | 182 | 0 | | 819 | |
+
+Dentro de cada ofício as famílias substituem-se: na Semana, os caçadores de hoje têm um antepassado comum de há 93 anos, e os de plantas de há 39. Entre ofícios quase nunca há troca, mas o Lume mostra que pode haver: no ano 1448 não tinha ninguém de plantas, e no 1719 tinha 411.
+
+O que isto não mostra: porquê. E olhei para cinco ou seis anos de cada mundo, não para todos: uma troca breve pelo meio passava-me ao lado. No Pélago os últimos caçadores acabaram por volta do ano 258. A aposta de que voltam, a partir da família que lá ficou, está escrita antes de se saber.
