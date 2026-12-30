@@ -1,5 +1,6 @@
 import { DEEP, SEA, TW } from './config.ts';
 import { packRelief, unpackRelief } from './geography.ts';
+import { GLOBE, beside as nextTo } from './round.ts';
 
 /**
  * As ervas e as algas que se adaptam, e o gelo que as mata. Nas ilhas de sempre o inverno só as faz crescer mais devagar, e as algas são iguais no mar todo.
@@ -43,9 +44,9 @@ export const sips = (v: number, lean: number): number => { const h = 1 - 0.9 * l
 const shifted = (v: number, p: number, q: number): number => Math.max(0, Math.min(1, v + STEP * Math.sqrt(-2 * Math.log(1 - p)) * Math.cos(2 * Math.PI * q)));
 /** Uma das oito casas do lado, à sorte, mais das que têm mais. −1 se não há nenhuma. */
 export function neighbour(much: Float32Array, i: number, luck: number): number {
-  const x = i % TW, a = x ? -1 : 0, b = x < TW - 1 ? 1 : 0; let all = 0, last = -1;
-  for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = i + r + d; if (j !== i && much[j]! > 0) all += much[j]!; }
-  let left = luck * all; if (all) for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = i + r + d; if (j === i || !(much[j]! > 0)) continue; last = j; left -= much[j]!; if (left < 0) return j; }
+  const x = i % TW, a = GLOBE || x ? -1 : 0, b = GLOBE || x < TW - 1 ? 1 : 0; let all = 0, last = -1;
+  for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = nextTo(i + r, d, 0); if (j !== i && much[j]! > 0) all += much[j]!; }
+  let left = luck * all; if (all) for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = nextTo(i + r, d, 0); if (j === i || !(much[j]! > 0)) continue; last = j; left -= much[j]!; if (left < 0) return j; }
   return last;
 }
 export interface SavedStrains { hardy: string; dim: string; lean: string; told: string[] }

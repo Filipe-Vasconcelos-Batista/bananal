@@ -1,4 +1,5 @@
 import { SEA, TH, TW } from './config.ts';
+import { column } from './round.ts';
 
 /**
  * Por onde corre a água doce. Só três regras: chove em todo o lado, a água desce sempre pelo sítio mais baixo, e uma cova enche até
@@ -24,12 +25,12 @@ export function drain(elevation: Float32Array, sea = SEA, rain?: (tile: number) 
   // O mar é o que está abaixo do nível e chega à borda do mapa. Uma cova funda no meio da terra é doce.
   const salt = (i: number) => { if (!seen[i] && elevation[i]! <= sea) { seen[i] = 1; level[i] = sea; stack.push(i); } }, stack: number[] = [];
   for (let x = 0; x < TW; x++) { salt(x); salt((TH - 1) * TW + x); } for (let y = 0; y < TH; y++) { salt(y * TW); salt(y * TW + TW - 1); }
-  while (stack.length) { const i = stack.pop()!; push(i); const x = i % TW, y = i / TW | 0; for (const [dx, dy] of STEPS) { const a = x + dx, b = y + dy; if (a >= 0 && b >= 0 && a < TW && b < TH) salt(b * TW + a); } }
+  while (stack.length) { const i = stack.pop()!; push(i); const x = i % TW, y = i / TW | 0; for (const [dx, dy] of STEPS) { const a = column(x + dx), b = y + dy; if (a >= 0 && b >= 0 && a < TW && b < TH) salt(b * TW + a); } }
   const ocean = seen.slice();
   while (size) {
     const i = pop(), x = i % TW, y = i / TW | 0; if (!ocean[i]) order.push(i);
     for (const [dx, dy] of STEPS) {
-      const a = x + dx, b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || seen[j]) continue;
+      const a = column(x + dx), b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || seen[j]) continue;
       seen[j] = 1; down[j] = i; level[j] = Math.max(elevation[j]!, level[i]!); push(j);
     }
   }
@@ -40,7 +41,7 @@ export function drain(elevation: Float32Array, sea = SEA, rain?: (tile: number) 
   for (const s of order) {
     if (done[s] || level[s]! - elevation[s]! < POND) continue;
     const pool = [s]; done[s] = 1;
-    for (let k = 0; k < pool.length; k++) { const x = pool[k]! % TW, y = pool[k]! / TW | 0; for (const [dx, dy] of STEPS) { const a = x + dx, b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || done[j] || ocean[j] || level[j]! - elevation[j]! < POND) continue; done[j] = 1; pool.push(j); } }
+    for (let k = 0; k < pool.length; k++) { const x = pool[k]! % TW, y = pool[k]! / TW | 0; for (const [dx, dy] of STEPS) { const a = column(x + dx), b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || done[j] || ocean[j] || level[j]! - elevation[j]! < POND) continue; done[j] = 1; pool.push(j); } }
     if (pool.length >= LAKE) for (const i of pool) fresh[i] = 2;
   }
   return { down, flow, fresh, level };
@@ -53,7 +54,7 @@ export function nearestFresh(fresh: Uint8Array, elevation: Float32Array, sea = S
   for (let k = 0; k < line.length; k++) {
     const i = line[k]!, x = i % TW, y = i / TW | 0;
     for (const [dx, dy] of STEPS) {
-      const a = x + dx, b = y + dy, j = b * TW + a;
+      const a = column(x + dx), b = y + dy, j = b * TW + a;
       if (a < 0 || b < 0 || a >= TW || b >= TH || near[j]! >= 0 || elevation[j]! <= sea) continue;
       near[j] = near[i]!; line.push(j);
     }

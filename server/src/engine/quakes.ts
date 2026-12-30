@@ -3,6 +3,7 @@ import { platesOf, type Seam } from './plates.ts';
 import { LAKE } from './rivers.ts';
 import { Rng } from './rng.ts';
 import type { World } from './world.ts';
+import { across, acrossTiles, column, fromColumn, toColumn, GLOBE, beside as nextTo } from './round.ts';
 
 /**
  * Os terramotos. As placas andam sempre, devagar, mas a rocha das bordas prende-se. Cada troço de borda vai juntando tensão ao ritmo a que as placas se mexem ali, e tem uma
@@ -52,7 +53,7 @@ export interface Wave { deep: Float32Array; from: Int32Array }
 
 /** O que cada troço de uma borda junta por ano. */
 export const paceOf = (s: Pick<Seam, 'closing' | 'sliding'>): number => LOADS * Math.hypot(s.sliding, s.closing > 0 ? s.closing : PULLED * s.closing);
-const apart = (i: number, j: number): number => Math.hypot(i % TW - j % TW, Math.floor(i / TW) - Math.floor(j / TW));
+const apart = (i: number, j: number): number => Math.hypot(acrossTiles(i % TW - j % TW), Math.floor(i / TW) - Math.floor(j / TW));
 /** Os troços das bordas desta semente. */
 export function patchesOf(seed: number): Patch[] {
   const out: Patch[] = []; for (const s of platesOf(seed).seams) {
@@ -127,8 +128,8 @@ export class Quakes {
   felt(broke: readonly (readonly [number, number])[]): Float32Array {
     const out = new Float32Array(TW * TH); for (const [k, q] of broke) {
       const { tiles } = this.patches[k]!, r = Math.ceil(NEAR * (Math.sqrt(q / FEEBLE) - 1)); if (r <= 0) continue;
-      const xs = tiles.map((i) => i % TW), ys = tiles.map((i) => Math.floor(i / TW));
-      for (let y = Math.max(0, Math.min(...ys) - r); y <= Math.min(TH - 1, Math.max(...ys) + r); y++) for (let x = Math.max(0, Math.min(...xs) - r); x <= Math.min(TW - 1, Math.max(...xs) + r); x++) { const i = y * TW + x; let d = Infinity; for (const j of tiles) d = Math.min(d, apart(i, j)); const s = shakes(q, d); if (s >= FEEBLE) out[i]! += s; }
+      const xs = tiles.map((i) => i % TW), ys = tiles.map((i) => Math.floor(i / TW)), x0 = fromColumn(Math.min(...xs) - r), x1 = Math.min(x0 + TW - 1, toColumn(Math.max(...xs) + r, TW - 1));
+      for (let y = Math.max(0, Math.min(...ys) - r); y <= Math.min(TH - 1, Math.max(...ys) + r); y++) for (let x = x0; x <= x1; x++) { const i = y * TW + column(x); let d = Infinity; for (const j of tiles) d = Math.min(d, apart(i, j)); const s = shakes(q, d); if (s >= FEEBLE) out[i]! += s; }
     }
     return out;
   }
@@ -137,7 +138,7 @@ export class Quakes {
     const old = w.terrain.elevation, e = old.slice(), over = new Set<number>(), toes: number[] = [], was = w.waters!.fresh; let n = 0;
     for (let i = 0; i < e.length; i++) {
       if (shake[i]! <= SLOPE[0] || old[i]! <= w.sea) continue; const x = i % TW, y = Math.floor(i / TW); let low = -1, drop = 0;
-      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { if (!a && !b || x + a < 0 || x + a >= TW || y + b < 0 || y + b >= TH) continue; const j = i + b * TW + a, d = (old[i]! - old[j]!) / Math.hypot(a, b); if (d > drop) { drop = d; low = j; } }
+      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { if (!a && !b || !GLOBE && (x + a < 0 || x + a >= TW) || y + b < 0 || y + b >= TH) continue; const j = nextTo(i, a, b), d = (old[i]! - old[j]!) / Math.hypot(a, b); if (d > drop) { drop = d; low = j; } }
       if (drop < STEEP || !luck.chance(gives(SLOPE, shake[i]!))) continue; const q = drop * SLIDES; e[i]! -= q; e[low] = Math.min(1, e[low]! + q); over.add(i); over.add(low); if (was[low]) toes.push(low); n++;
     }
     if (!n) return { n, over, lake: null };
@@ -145,8 +146,8 @@ export class Quakes {
     // Um lago conta como feito por ela se antes não estava lá, e se chega ao pé de uma casa de água que ficou tapada.
     const now = w.waters!.fresh, done = new Set<number>(); let lake: { at: number; size: number } | null = null;
     for (const t of toes) for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) {
-      const s = t + b * TW + a; if (Math.abs(s % TW - t % TW) > 2 || now[s] !== 2 || done.has(s)) continue; const pool = [s]; done.add(s); let fresh = 0;
-      for (const i of pool) { if (was[i] !== 2) fresh++; for (const j of [i - 1, i + 1, i - TW, i + TW, i - TW - 1, i - TW + 1, i + TW - 1, i + TW + 1]) if (now[j] === 2 && !done.has(j)) { done.add(j); pool.push(j); } }
+      const s = nextTo(t, a, b); if (Math.abs(acrossTiles(s % TW - t % TW)) > 2 || now[s] !== 2 || done.has(s)) continue; const pool = [s]; done.add(s); let fresh = 0;
+      for (const i of pool) { if (was[i] !== 2) fresh++; for (const j of [nextTo(i, -1, 0), nextTo(i, 1, 0), i - TW, i + TW, nextTo(i, -1, -1), nextTo(i, 1, -1), nextTo(i, -1, 1), nextTo(i, 1, 1)]) if (now[j] === 2 && !done.has(j)) { done.add(j); pool.push(j); } }
       if (fresh >= LAKE && fresh > pool.length / 2 && pool.length > (lake?.size ?? 0)) lake = { at: s, size: pool.length };
     }
     return { n, over, lake };
@@ -157,7 +158,7 @@ export class Quakes {
     while (line.length) {
       const next: number[] = []; for (const i of line) {
         const x = i % TW, y = Math.floor(i / TW); for (const [a, b] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
-          if (x + a < 0 || y + b < 0 || x + a >= TW || y + b >= TH) continue; const j = i + b * TW + a, wet = salt(j), v = wet ? h[i]! * KEEPS : h[i]! - DRAG, up = Math.max(0, e[j]! - sea); if (v < SPENT || v <= h[j]! + 1e-6 || !wet && up >= v) continue;
+          if (!GLOBE && (x + a < 0 || x + a >= TW) || y + b < 0 || y + b >= TH) continue; const j = nextTo(i, a, b), wet = salt(j), v = wet ? h[i]! * KEEPS : h[i]! - DRAG, up = Math.max(0, e[j]! - sea); if (v < SPENT || v <= h[j]! + 1e-6 || !wet && up >= v) continue;
           h[j] = v; from[j] = i; if (!wet) deep[j] = v - up; next.push(j);
         }
       } line = next;
@@ -181,7 +182,7 @@ export class Quakes {
   roar(tick: number, x: number, y: number): [much: number, dx: number, dy: number] | null {
     const t = this.last; if (!t || tick - t.at >= ROARS) return null; let much = 0, dx = 0, dy = 0;
     for (const [k, q] of t.broke) {
-      const { tiles } = this.patches[k]!; let d = Infinity, ax = 0, ay = 0; for (let n = 0; n < tiles.length; n += 3) { const a = (tiles[n]! % TW + 0.5) * TILE - x, b = (Math.floor(tiles[n]! / TW) + 0.5) * TILE - y, far = Math.hypot(a, b); if (far < d) { d = far; ax = a; ay = b; } }
+      const { tiles } = this.patches[k]!; let d = Infinity, ax = 0, ay = 0; for (let n = 0; n < tiles.length; n += 3) { const a = across((tiles[n]! % TW + 0.5) * TILE - x), b = (Math.floor(tiles[n]! / TW) + 0.5) * TILE - y, far = Math.hypot(a, b); if (far < d) { d = far; ax = a; ay = b; } }
       const s = shakes(q, d / TILE); if (s < FEEBLE) continue; much += s; dx += s * ax / (d + 1e-6); dy += s * ay / (d + 1e-6);
     }
     return much ? [much * LOUD, dx * LOUD, dy * LOUD] : null;

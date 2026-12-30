@@ -1,6 +1,7 @@
 import { DAY, H, TH, TILE, TW } from './config.ts';
 import { drought } from './rain.ts';
 import { drain, nearestFresh, SPRING, type Waters } from './rivers.ts';
+import { column, fromColumn, toColumn } from './round.ts';
 
 /**
  * A sede. Cada bicho leva água consigo, e só a volta a encher num rio, num lago ou na margem deles: o mar não se bebe, mas quem está feito para ele gasta ali menos água, e quem nada na perfeição não gasta nenhuma. Gasta mais quem corre
@@ -45,7 +46,7 @@ export function edged(fresh: Uint8Array, elevation: Float32Array, sea: number): 
   const bank = new Uint8Array(fresh.length), ponds: number[] = [];
   for (let i = 0; i < fresh.length; i++) {
     if (!fresh[i]) continue; if (fresh[i] === 2 && elevation[i]! > sea + 0.01) ponds.push(i);
-    const x = i % TW, y = i / TW | 0; for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(TW - 1, x + 1); u++) bank[v * TW + u] = 1;
+    const x = i % TW, y = i / TW | 0; for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = fromColumn(x - 1); u <= toColumn(x + 1, TW - 1); u++) bank[v * TW + column(u)] = 1;
   }
   // Vê-se por cima do mar, por isso aqui ele não corta o caminho.
   return { fresh, bank, near: nearestFresh(fresh, elevation, -1), ponds };

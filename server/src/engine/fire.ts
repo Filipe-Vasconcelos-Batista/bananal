@@ -4,6 +4,7 @@ import { F } from './flora.ts';
 import { Rng } from './rng.ts';
 import { tileAt } from './terrain.ts';
 import type { Creature, Tree, World } from './world.ts';
+import { across, column, beside as nextTo } from './round.ts';
 
 /**
  * O fogo. De vez em quando cai um raio num sítio qualquer de terra. Se houver lenha e estiver seca, pega. A lenha é o mato, e um pouco a erva. Uma casa a
@@ -81,14 +82,14 @@ export class Fire {
   strike(w: World, i: number): void { this.year[0]++; this.blaze ??= { size: 0, at: i, since: w.tick, trees: 0, dead: 0 }; this.light(w, [i]); }
   /** Há lava nestas casas: ao lado, o que estiver seco pode pegar. */
   touch(w: World, b: Brush, lava: ReadonlySet<number>): void {
-    for (const i of lava) for (const [dx, dy] of SIDES) { const x = i % TW + dx, k = i + dx + dy * TW; if (x < 0 || x >= TW || k < 0 || k >= b.wood.length || lava.has(k) || this.burning.has(k)) continue; const t = this.tinderAt(w, b, k); if (t > 0 && this.rng.chance(t * 0.5)) this.strike(w, k); }
+    for (const i of lava) for (const [dx, dy] of SIDES) { const x = column(i % TW + dx), k = nextTo(i, dx, dy); if (x < 0 || x >= TW || k < 0 || k >= b.wood.length || lava.has(k) || this.burning.has(k)) continue; const t = this.tinderAt(w, b, k); if (t > 0 && this.rng.chance(t * 0.5)) this.strike(w, k); }
   }
   /** Se este bicho está em cima do lume. */
   burns(w: World, c: Creature): boolean { return !c.hid && this.burning.has(tileAt(c.x, c.y)) && !(w.wings && w.aloft(c)); }
   private spread(w: World, b: Brush): void {
     const next: number[] = [], { angle, force } = w.wind, ex = Math.cos(angle) * force, ey = Math.sin(angle) * force, seen = new Set<number>();
     for (const [i] of this.burning) for (const [dx, dy] of SIDES) {
-      const x = i % TW + dx, k = i + dx + dy * TW; if (x < 0 || x >= TW || k < 0 || k >= b.wood.length || seen.has(k) || this.burning.has(k)) continue;
+      const x = column(i % TW + dx), k = nextTo(i, dx, dy); if (x < 0 || x >= TW || k < 0 || k >= b.wood.length || seen.has(k) || this.burning.has(k)) continue;
       const t = this.tinderAt(w, b, k); if (t > 0 && this.rng.chance(each(catching(t, dx * ex + dy * ey)))) { seen.add(k); next.push(k); }
     }
     for (const [i, until] of this.burning) if (w.tick >= until) { this.burning.delete(i); if (w.dung) w.dung.chem[i] = Math.min(3, w.dung.chem[i]! + ASH * b.wood[i]!); b.wood[i]! *= STUMPS; if (w.grass) w.grass.lawn[i] = 0; }
@@ -98,7 +99,7 @@ export class Fire {
   private light(w: World, tiles: readonly number[]): void {
     const now = new Set(tiles); for (const i of tiles) this.burning.set(i, w.tick + LASTS); this.year[1] += tiles.length; if (this.blaze) this.blaze.size += tiles.length;
     const eggs = w.scorchFruit(now); if (eggs && this.blaze) this.blaze.eggs = (this.blaze.eggs ?? 0) + eggs;
-    const since = this.blaze?.since ?? w.tick, by = (t: Tree): boolean => { const x = Math.floor(t.x / TILE), y = Math.floor(t.y / TILE); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (now.has((y + dy) * TW + x + dx) && Math.hypot((x + dx + 0.5) * TILE - t.x, (y + dy + 0.5) * TILE - t.y) <= EDGE) return true; return false; };
+    const since = this.blaze?.since ?? w.tick, by = (t: Tree): boolean => { const x = Math.floor(t.x / TILE), y = Math.floor(t.y / TILE); for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (now.has((y + dy) * TW + column(x + dx)) && Math.hypot((x + dx + 0.5) * TILE - t.x, (y + dy + 0.5) * TILE - t.y) <= EDGE) return true; return false; };
     for (const t of w.trees) { if (t.dies < w.tick || t.singed === since || !by(t)) continue; t.singed = since; w.unseal(t, since); if (t.leaves !== undefined) t.leaves = 0; this.year[2]++; if (this.rng.chance(perishes(this.corkOf(w.trees, t)))) { t.dies = w.tick - 1; this.year[3]++; if (this.blaze) this.blaze.trees++; } }
   }
   private corkOf(trees: readonly Tree[], t: Tree): number { return (this.astray ? this.rng.pick(trees) : t).genes?.[F.cork] ?? 0; }
@@ -110,7 +111,7 @@ export class Fire {
   feel(c: Creature, lava?: ReadonlyMap<number, number>): void {
     const f = this.felt; f[0] = f[1] = f[2] = 0; if (!this.burning.size && !lava?.size) return; const cos = Math.cos(c.a), sin = Math.sin(c.a); let all = 0, side = 0, ahead = 0;
     for (const hot of lava?.size ? [this.burning, lava] : [this.burning]) for (const i of hot.keys()) {
-      const dx = (i % TW + 0.5) * TILE - c.x, dy = (Math.floor(i / TW) + 0.5) * TILE - c.y; if (Math.abs(dx) >= WARM || Math.abs(dy) >= WARM) continue;
+      const dx = across((i % TW + 0.5) * TILE - c.x), dy = (Math.floor(i / TW) + 0.5) * TILE - c.y; if (Math.abs(dx) >= WARM || Math.abs(dy) >= WARM) continue;
       const d = Math.hypot(dx, dy) + 1e-6; if (d >= WARM) continue; const e = (1 - d / WARM) ** 2; all += e; side += e * (dy * cos - dx * sin) / d; ahead += e * (dx * cos + dy * sin) / d;
     }
     if (!all) return; const much = all / (all + 0.5); f[0] = much; f[1] = much * side / all; f[2] = much * ahead / all;

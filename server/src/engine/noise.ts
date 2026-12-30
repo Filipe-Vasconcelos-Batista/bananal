@@ -1,5 +1,6 @@
 import { H, W } from './config.ts';
 import type { Creature, World } from './world.ts';
+import { across, fromColumn, toColumn } from './round.ts';
 
 /**
  * O barulho. Quem se mexe ouve-se: tanto mais quanto mais pesado for e mais depressa for. Parado é silêncio, e devagarinho quase. Na água é igual,
@@ -57,9 +58,9 @@ export class Noise {
   /** O que `c` ouve, em `heard`. */
   listen(w: World, c: Creature): void {
     const o = this.astray ? this.stranger(w, c) : c, hers = this.made.get(o) ?? 0, cos = Math.cos(o.a), sin = Math.sin(o.a), cx = Math.floor(o.x / EARSHOT), cy = Math.floor(o.y / EARSHOT); let all = 0, side = 0, ahead = 0;
-    for (let gy = Math.max(0, cy - 1); gy <= Math.min(ROWS - 1, cy + 1); gy++) for (let gx = Math.max(0, cx - 1); gx <= Math.min(COLS - 1, cx + 1); gx++) {
-      const k = gy * COLS + gx, own = gx === cx && gy === cy ? hers : 0, l = this.sum[k]! - own; if (l < 1e-6) continue;
-      const dx = (this.east[k]! - own * o.x) / l - o.x, dy = (this.south[k]! - own * o.y) / l - o.y, d = Math.hypot(dx, dy) + 1e-6, e = l * carries(d);
+    for (let gy = Math.max(0, cy - 1); gy <= Math.min(ROWS - 1, cy + 1); gy++) for (let gx = fromColumn(cx - 1); gx <= toColumn(cx + 1, COLS - 1); gx++) {
+      const k = gy * COLS + (gx + COLS) % COLS, own = gx === cx && gy === cy ? hers : 0, l = this.sum[k]! - own; if (l < 1e-6) continue;
+      const dx = across((this.east[k]! - own * o.x) / l - o.x), dy = (this.south[k]! - own * o.y) / l - o.y, d = Math.hypot(dx, dy) + 1e-6, e = l * carries(d);
       all += e; side += e * (dy * cos - dx * sin) / d; ahead += e * (dx * cos + dy * sin) / d;
     }
     // O chão a tremer ouve-se como qualquer outro barulho, e mais longe.

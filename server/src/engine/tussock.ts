@@ -1,5 +1,6 @@
 import { TW } from './config.ts';
 import { ROOTS } from './grass.ts';
+import { GLOBE, beside as nextTo } from './round.ts';
 
 /**
  * A erva rija. Nas ilhas de sempre a erva é toda igual: uma quantidade por casa. As árvores e os bichos têm genes, ela não.
@@ -34,10 +35,10 @@ export const tussock = (n: number): Tussock => ({ tough: new Float32Array(n), to
 export const taken = (v: number, pace: number): number => pace > 0 ? pace * ROOTS / (v + pace * ROOTS) : 0;
 /** A casa de onde vem a erva que chega a esta, ou −1 se não há nenhuma ao lado. `luck` vai de 0 a 1. */
 export function donor(lawn: Float32Array, tough: Float32Array, i: number, luck: number): number {
-  const x = i % TW, a = x ? -1 : 0, b = x < TW - 1 ? 1 : 0; let all = 0;
-  for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = i + r + d; if (j !== i && lawn[j]! > 0) all += lawn[j]! * hurry(tough[j]!); }
+  const x = i % TW, a = GLOBE || x ? -1 : 0, b = GLOBE || x < TW - 1 ? 1 : 0; let all = 0;
+  for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = nextTo(i + r, d, 0); if (j !== i && lawn[j]! > 0) all += lawn[j]! * hurry(tough[j]!); }
   if (!all) return -1; let left = luck * all, last = -1;
-  for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = i + r + d; if (j === i || !(lawn[j]! > 0)) continue; last = j; left -= lawn[j]! * hurry(tough[j]!); if (left < 0) return j; }
+  for (let r = -TW; r <= TW; r += TW) for (let d = a; d <= b; d++) { const j = nextTo(i + r, d, 0); if (j === i || !(lawn[j]! > 0)) continue; last = j; left -= lawn[j]! * hurry(tough[j]!); if (left < 0) return j; }
   return last;
 }
 /** O gene que lá chega, com a mudança. `p` e `q` são dois números à sorte, de 0 a 1. */

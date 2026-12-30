@@ -4,6 +4,7 @@ import { filled } from './stomach.ts';
 import { tileAt } from './terrain.ts';
 import { familyOf } from './insects.ts';
 import type { Creature, World } from './world.ts';
+import { across } from './round.ts';
 
 /**
  * Sentidos a mais. As 22 entradas de sempre estão todas ocupadas, e estas só existem nas ilhas com a regra que precisa delas. Cada genoma diz
@@ -27,7 +28,7 @@ export const EXTRA: readonly Extra[] = [
   { name: 'água doce: lado', on: (w) => w.rivers, feel: (w) => w.scent[1] },
   { name: 'água doce: frente', on: (w) => w.rivers, feel: (w) => w.scent[2] },
   // Só o que o outro anda, e não o que se anda para ele: 1 vem direito a mim, −1 vai-se embora.
-  { name: 'bicho: vem ou vai', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? Math.max(-1, Math.min(1, o.v * ((c.x - o.x) * Math.cos(o.a) + (c.y - o.y) * Math.sin(o.a)) / (Math.hypot(c.x - o.x, c.y - o.y) + 1e-6) / BRISK)) : 0 },
+  { name: 'bicho: vem ou vai', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? Math.max(-1, Math.min(1, o.v * (across(c.x - o.x) * Math.cos(o.a) + (c.y - o.y) * Math.sin(o.a)) / (Math.hypot(across(c.x - o.x), c.y - o.y) + 1e-6) / BRISK)) : 0 },
   { name: 'bicho: anda a morder', on: (w) => !!w.encounters, other: true, feel: (w, _, o) => o ? Math.max(0, 1 - (w.tick - o.struck) / FIERCE) : 0 },
   { name: 'bicho: opinião', on: (w) => !!w.encounters, other: true, feel: (w, c, o) => o ? w.regard ? w.regard(c, hue(o)) : c.memory.views[hue(o)]! : 0 },
   { name: 'bicho: cor nova', on: (w) => !!w.encounters, other: true, feel: (_, c, o) => o ? 1 - c.memory.known[hue(o)]! : 0 },

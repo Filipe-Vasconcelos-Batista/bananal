@@ -1,5 +1,6 @@
 import { MAX_TREES } from './config.ts';
 import { REACH, shades, type Shaded } from './light.ts';
+import { across } from './round.ts';
 
 /**
  * As clareiras. Nas ilhas de sempre há um número máximo de árvores, posto por mim para o computador aguentar. Quando a floresta lá chega, uma semente só
@@ -16,7 +17,7 @@ export const KEEN = 2;
 /** A parte da luz que chega ao chão neste sítio. Onde as árvores não têm altura nem copa, contam como as do meio. */
 export function lightAt(trees: readonly Shaded[], x: number, y: number): number {
   let lit = 1;
-  for (const t of trees) { const dx = t.x - x; if (dx >= REACH || dx <= -REACH) continue; const away = Math.hypot(dx, t.y - y); if (away < REACH) lit *= 1 - shades(away, t.crown ?? 0.5, t.tall ?? 0.5); }
+  for (const t of trees) { const dx = across(t.x - x); if (dx >= REACH || dx <= -REACH) continue; const away = Math.hypot(dx, t.y - y); if (away < REACH) lit *= 1 - shades(away, t.crown ?? 0.5, t.tall ?? 0.5); }
   return lit;
 }
 /** Com que probabilidade pega uma semente a que chega esta luz. */

@@ -2,6 +2,7 @@ import { AREA, TILE, TW, TH, W, H } from './config.ts';
 import { SLIME } from './brine.ts';
 import { SCHOOL, type Depths, type Shoal } from './depths.ts';
 import type { Rng } from './rng.ts';
+import { across, lon, column, GLOBE } from './round.ts';
 
 /**
  * Cardumes vivos. Sem esta regra um cardume é comida que volta a crescer sozinha, e no mar há almoços grátis. Com ela, o indivíduo é o cardume, como o
@@ -60,7 +61,7 @@ export const hits = (s: Shoal, cover = 0): number => isLiving(s) ? (s.top + s.lo
 export function settle(s: Living): void { const all = s.top + s.low; s.low = all * s.genes[FISH.deep] * (1 - LEFT_UP); s.top = all - s.low; }
 export const newcomer = (id: number, x: number, y: number, a: number): Living => ({ id, x, y, a, top: ARRIVES, low: 0, genes: [0, 0, 0], bx: 0, by: 0, bt: -1e9 });
 
-const at = (x: number, y: number): number => Math.min(TH - 1, Math.max(0, Math.floor(y / TILE))) * TW + Math.min(TW - 1, Math.max(0, Math.floor(x / TILE)));
+const at = (x: number, y: number): number => Math.min(TH - 1, Math.max(0, Math.floor(y / TILE))) * TW + (GLOBE ? column(Math.floor(x / TILE)) : Math.min(TW - 1, Math.max(0, Math.floor(x / TILE))));
 const EDGE = 12;
 export interface Sea { tick: number; beat: number; soup: Float32Array; /** onde as algas precisam de sais, devolve à água os do que comeu */ back?: ((i: number, energy: number) => void) | null; /** as rochas do fundo, uma marca por casa */ rock: Uint8Array; /** se nesta casa há água do mar */ wet: (i: number) => boolean; /** onde pode começar um cardume novo */ shore: readonly number[]; /** se já é altura de a corrente trazer um, quando há poucos */ due: boolean }
 
@@ -76,9 +77,9 @@ export function live(s: Living, sea: Sea, rng: Rng): boolean {
   s.top += got - spent - (scared ? all * SPRINT * g[FISH.flee] : 0); if (s.top + s.low < LEAST) return false; settle(s);
   // Olha para três lados e vai para onde houver mais que comer. Com que comer, deixa-se levar.
   for (let k = 0; k < 3; k++) { const a = rng.next() * 6.2832, d = SCHOOL * rng.range(1, 3), x = s.x + Math.cos(a) * d, y = s.y + Math.sin(a) * d, i = at(x, y), v = sea.wet(i) ? sea.soup[i]! : 0; if (v > best) { best = v; tx = x; ty = y; } if (sea.rock[i] && !rock) { rock = true; rx = x; ry = y; } }
-  let go = 3; if (scared && sea.rock[at(s.x, s.y)]) go = 0; else if (scared) { s.a = rock ? Math.atan2(ry - s.y, rx - s.x) : Math.atan2(s.y - s.by, s.x - s.bx) + rng.gauss() * 0.3; go = DASH * g[FISH.flee]; } else if (got < spent * 1.5) { go = ROAM; if (best > 0) s.a = Math.atan2(ty - s.y, tx - s.x); } else s.a += rng.gauss() * 0.3;
+  let go = 3; if (scared && sea.rock[at(s.x, s.y)]) go = 0; else if (scared) { s.a = rock ? Math.atan2(ry - s.y, rx - s.x) : Math.atan2(s.y - s.by, across(s.x - s.bx)) + rng.gauss() * 0.3; go = DASH * g[FISH.flee]; } else if (got < spent * 1.5) { go = ROAM; if (best > 0) s.a = Math.atan2(ty - s.y, tx - s.x); } else s.a += rng.gauss() * 0.3;
   for (let k = 0; k < 4; k++) {
-    const x = Math.max(EDGE, Math.min(W - EDGE, s.x + Math.cos(s.a) * go)), y = Math.max(EDGE, Math.min(H - EDGE, s.y + Math.sin(s.a) * go));
+    const x = lon(s.x + Math.cos(s.a) * go, EDGE, W - EDGE), y = Math.max(EDGE, Math.min(H - EDGE, s.y + Math.sin(s.a) * go));
     if (sea.wet(at(x, y))) { s.x = x; s.y = y; return true; } s.a += rng.range(1, 2.5);
   }
   // Ficou em seco, sem água à volta: a maré leva-o para o mar mais perto, se o houver.

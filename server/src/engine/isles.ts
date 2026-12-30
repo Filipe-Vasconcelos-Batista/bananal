@@ -1,6 +1,7 @@
 import { AREA, DAY, H, ISLES, SEA, SIZE, TILE, TW, W, YEAR } from './config.ts';
 import { Rng } from './rng.ts';
 import type { Terrain } from './terrain.ts';
+import { across } from './round.ts';
 
 /**
  * As ilhas de um mundo grande. Entre elas não há jangadas que tragam de volta quem se perdeu: há tempestades, que apanham quem está
@@ -34,7 +35,7 @@ export function voyage<C extends { x: number; y: number }>(isles: readonly Isle[
     const first = rng.pick(creatures as C[]), a = Math.floor(first.x / TILE), b = Math.floor(first.y / TILE), e = terrain.elevation; if (e[b * TW + a]! <= SEA) continue;
     let beach = false; for (let j = -BEACH; j <= BEACH && !beach; j++) for (let i = -BEACH; i <= BEACH; i++) if ((e[(b + j) * TW + a + i] ?? 1) <= SEA) { beach = true; break; }
     if (!beach) continue;
-    const from = isleAt(isles, first.x, first.y), crew = [first, ...creatures.filter((c) => c !== first && (c.x - first.x) ** 2 + (c.y - first.y) ** 2 < NEAR * NEAR && e[Math.floor(c.y / TILE) * TW + Math.floor(c.x / TILE)]! > SEA)].slice(0, CREW);
+    const from = isleAt(isles, first.x, first.y), crew = [first, ...creatures.filter((c) => c !== first && across(c.x - first.x) ** 2 + (c.y - first.y) ** 2 < NEAR * NEAR && e[Math.floor(c.y / TILE) * TW + Math.floor(c.x / TILE)]! > SEA)].slice(0, CREW);
     for (let n = 0; n < 200; n++) {
       const t = rng.pick(terrain.shallow), x = (t % TW + 0.5) * TILE, y = (Math.floor(t / TW) + 0.5) * TILE, to = isleAt(isles, x, y); if (to !== from) return { crew, from, to, x, y };
     }

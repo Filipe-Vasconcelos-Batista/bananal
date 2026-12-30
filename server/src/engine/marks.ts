@@ -2,6 +2,7 @@ import { DAY, H, TILE, TW, W } from './config.ts';
 import { FAMILIES } from './insects.ts';
 import { rainAt } from './rain.ts';
 import { Rng } from './rng.ts';
+import { lon } from './round.ts';
 
 /**
  * O cheiro. Quem está num sítio deixa lá o seu, e ele fica depois de se ir embora: diz a quem vier que ali vive alguém. Há uma quantidade por cor,
@@ -26,7 +27,7 @@ export const REALM = 0.1;
 /** `scent` tem seis números inteiros por pedaço; `held` é o mais que cada cor já teve, em pedaços, desde a última vez que não tinha nenhum. */
 export interface Marks { scent: Uint16Array; held: number[] }
 export const noMarks = (): Marks => ({ scent: new Uint16Array(PW * PH * FAMILIES), held: new Array<number>(FAMILIES).fill(0) });
-export const patchAt = (x: number, y: number): number => Math.min(PH - 1, Math.max(0, Math.floor(y / PATCH))) * PW + Math.min(PW - 1, Math.max(0, Math.floor(x / PATCH)));
+export const patchAt = (x: number, y: number): number => Math.min(PH - 1, Math.max(0, Math.floor(y / PATCH))) * PW + Math.min(PW - 1, Math.floor(lon(x, 0, W - 1) / PATCH));
 /** Os pedaços com alguma terra seca: nos outros a água leva tudo. */
 export function dryPatches(elevation: Float32Array, sea: number, fresh: Uint8Array | undefined): Uint8Array {
   const dry = new Uint8Array(PW * PH); for (let i = 0; i < elevation.length; i++) if (elevation[i]! > sea && !fresh?.[i]) dry[Math.floor(i / TW / 4) * PW + Math.floor(i % TW / 4)] = 1; return dry;

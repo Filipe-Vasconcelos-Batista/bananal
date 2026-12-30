@@ -1,5 +1,6 @@
 import { DAY, SEA, SEASON, TH, TW, YEAR } from './config.ts';
 import { Rng } from './rng.ts';
+import { acrossTiles, column, fromColumn, toColumn, GLOBE, beside as nextTo } from './round.ts';
 
 /**
  * O vulcão. Uma boca no fundo do mar, longe de qualquer costa, que dorme anos e acorda por uns dias. Cada erupção levanta o relevo à volta dela
@@ -52,8 +53,8 @@ function offshore(e: Float32Array, far: number): Float32Array {
   const away = new Float32Array(e.length).fill(far); e.forEach((v, i) => {
     if (v <= SEA) return; const x = i % TW, y = Math.floor(i / TW); away[i] = 0;
     // Só contam as casas de terra com mar ao lado.
-    if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => x + a! >= 0 && x + a! < TW && y + b! >= 0 && y + b! < TH && e[i + b! * TW + a!]! <= SEA)) return;
-    for (let b = Math.max(0, y - far); b <= Math.min(TH - 1, y + far); b++) for (let a = Math.max(0, x - far); a <= Math.min(TW - 1, x + far); a++) { const d = Math.hypot(a - x, b - y), j = b * TW + a; if (d < away[j]!) away[j] = d; }
+    if (![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => (GLOBE || x + a! >= 0 && x + a! < TW) && y + b! >= 0 && y + b! < TH && e[nextTo(i, a!, b!)]! <= SEA)) return;
+    for (let b = Math.max(0, y - far); b <= Math.min(TH - 1, y + far); b++) for (let a = fromColumn(x - far); a <= toColumn(x + far, TW - 1); a++) { const d = Math.hypot(a - x, b - y), j = b * TW + column(a); if (d < away[j]!) away[j] = d; }
   });
   return away;
 }
@@ -71,14 +72,14 @@ export function makeVolcano(seed: number, e: Float32Array, first?: number): Volc
 const bend = (v: Volcano, turn: number): number => 1 + 0.14 * Math.sin(2 * turn + 6.2832 * v.bends[0]) + 0.1 * Math.sin(3 * turn + 6.2832 * v.bends[1]) + 0.05 * Math.sin(5 * turn + 6.2832 * v.bends[2]);
 /** A altura que o cone com este raio dá a esta casa. `open` abre-lhe a cratera. */
 export function cone(v: Volcano, i: number, reach: number, open: boolean): number {
-  const dx = i % TW - v.x, dy = Math.floor(i / TW) - v.y, d = Math.hypot(dx, dy), edge = Math.max(0, reach) * bend(v, Math.atan2(dy, dx)), up = edge - d, high = SEA + 0.01 + up * (up > 0 ? SLOPE : FLANK) + Math.min(0, reach) * FLANK;
+  const dx = acrossTiles(i % TW - v.x), dy = Math.floor(i / TW) - v.y, d = Math.hypot(dx, dy), edge = Math.max(0, reach) * bend(v, Math.atan2(dy, dx)), up = edge - d, high = SEA + 0.01 + up * (up > 0 ? SLOPE : FLANK) + Math.min(0, reach) * FLANK;
   // Lá dentro é tudo da mesma altura, um pouco abaixo da beira: a chuva faz o resto.
   return open && d <= CRATER ? SEA + 0.01 + (reach * 0.75 - CRATER - 1) * SLOPE - PIT : high;
 }
-export const inPit = (v: Volcano, i: number): boolean => Math.hypot(i % TW - v.x, Math.floor(i / TW) - v.y) <= CRATER;
+export const inPit = (v: Volcano, i: number): boolean => Math.hypot(acrossTiles(i % TW - v.x), Math.floor(i / TW) - v.y) <= CRATER;
 /** As casas a que este cone chega. */
 export function footprint(v: Volcano): number[] {
-  const out: number[] = [], n = Math.ceil(v.most * 1.29 + (SEA + 0.01) / FLANK); for (let y = Math.max(0, v.y - n); y <= Math.min(TH - 1, v.y + n); y++) for (let x = Math.max(0, v.x - n); x <= Math.min(TW - 1, v.x + n); x++) if (Math.hypot(x - v.x, y - v.y) <= n) out.push(y * TW + x); return out;
+  const out: number[] = [], n = Math.ceil(v.most * 1.29 + (SEA + 0.01) / FLANK); for (let y = Math.max(0, v.y - n); y <= Math.min(TH - 1, v.y + n); y++) for (let x = fromColumn(v.x - n); x <= toColumn(v.x + n, TW - 1); x++) if (Math.hypot(x - v.x, y - v.y) <= n) out.push(y * TW + column(x)); return out;
 }
 /** Se a ilha tem tamanho para ficar com uma cratera. */
 export const hollow = (v: Volcano): boolean => v.reach >= HOLLOW;
@@ -91,7 +92,7 @@ export function mouth(v: Volcano): number[] { const out: number[] = []; for (let
 /** O caminho da lava num rio, da boca até um pouco dentro do mar, até onde já chegou (`part`, de 0 a 1). */
 export function flow(v: Volcano, turn: number, part: number): number[] {
   const out = new Set<number>(), end = (v.reach * bend(v, turn) + 1.5) * part;
-  for (let d = 1; d <= end; d += 0.4) { const a = turn + 0.3 * Math.sin(d * 0.55 + turn * 7), x = Math.round(v.x + Math.cos(a) * d), y = Math.round(v.y + Math.sin(a) * d); if (x >= 0 && y >= 0 && x < TW && y < TH) out.add(y * TW + x); }
+  for (let d = 1; d <= end; d += 0.4) { const a = turn + 0.3 * Math.sin(d * 0.55 + turn * 7), x = column(Math.round(v.x + Math.cos(a) * d)), y = Math.round(v.y + Math.sin(a) * d); if (x >= 0 && y >= 0 && x < TW && y < TH) out.add(y * TW + x); }
   return [...out];
 }
 /** Quanto dá a rocha desta idade, em estações: nada, depois cada vez mais. */

@@ -2,6 +2,7 @@ import { H, W } from './config.ts';
 import { G } from './genome.ts';
 import { FAMILIES, familyOf } from './insects.ts';
 import type { Creature, World } from './world.ts';
+import { across, fromColumn, toColumn } from './round.ts';
 
 /**
  * O grito. O cérebro sempre teve uma saída, «brilhar», em que só contava o que ficava acima de zero. Aqui o que fica abaixo é a voz: quanto mais para
@@ -50,9 +51,9 @@ export class Shout {
   }
   listen(w: World, c: Creature): void {
     const o = this.astray ? this.stranger(w, c) : c, own = this.made.get(o) ?? 0, mine = familyOf(c.genome[G.hue]!), his = familyOf(o.genome[G.hue]!), cos = Math.cos(o.a), sin = Math.sin(o.a), cx = Math.floor(o.x / REACH), cy = Math.floor(o.y / REACH); let all = 0, side = 0, kin = 0;
-    for (let gy = Math.max(0, cy - 1); gy <= Math.min(ROWS - 1, cy + 1); gy++) for (let gx = Math.max(0, cx - 1); gx <= Math.min(COLS - 1, cx + 1); gx++) for (let f = 0, k = (gy * COLS + gx) * FAMILIES; f < FAMILIES; f++, k++) {
+    for (let gy = Math.max(0, cy - 1); gy <= Math.min(ROWS - 1, cy + 1); gy++) for (let gx = fromColumn(cx - 1); gx <= toColumn(cx + 1, COLS - 1); gx++) for (let f = 0, k = (gy * COLS + (gx + COLS) % COLS) * FAMILIES; f < FAMILIES; f++, k++) {
       const self = own && f === his && gx === cx && gy === cy ? own : 0, l = this.sum[k]! - self; if (l < 1e-6) continue;
-      const dx = (this.east[k]! - self * o.x) / l - o.x, dy = (this.south[k]! - self * o.y) / l - o.y, d = Math.hypot(dx, dy) + 1e-6, e = l * carries(d); all += e; side += e * (dy * cos - dx * sin) / d; if (f === mine) kin += e;
+      const dx = across((this.east[k]! - self * o.x) / l - o.x), dy = (this.south[k]! - self * o.y) / l - o.y, d = Math.hypot(dx, dy) + 1e-6, e = l * carries(d); all += e; side += e * (dy * cos - dx * sin) / d; if (f === mine) kin += e;
     }
     const much = all / (all + HUSH), h = this.heard; h[0] = much; h[1] = all ? much * side / all : 0; h[2] = all ? much * kin / all : 0;
   }

@@ -2,6 +2,7 @@ import { type Wind } from './breeze.ts';
 import { DAY } from './config.ts';
 import { calm, carry, SCENT, spot, type Drift } from './perfume.ts';
 import type { Tree } from './world.ts';
+import { across } from './round.ts';
 
 /**
  * O cheiro a folha roída. Uma folha rasgada cheira, e há plantas que cheiram muito mais do que o preciso quando as roem: o vento leva esse cheiro, e quem
@@ -47,5 +48,5 @@ export function exhale(o: Outcry, trees: readonly Tree[], wind: Wind, tick: numb
 /** Se quem matou tinha cheirado folha roída sem ver ninguém, veio dali para mais perto da árvore, e a presa era quem a tinha roído. */
 export function ledTo(o: Outcry, hunter: { id: number; x: number; y: number }, prey: number, tick: number): boolean {
   const s = o.smelt.get(hunter.id), b = o.bit.get(prey); if (!s || !b || tick - s[1] > FRESH || tick - b[1] > FRESH) return false;
-  return Math.hypot(s[2] - b[2], s[3] - b[3]) - Math.hypot(hunter.x - b[2], hunter.y - b[3]) >= CLOSER;
+  return Math.hypot(across(s[2] - b[2]), s[3] - b[3]) - Math.hypot(across(hunter.x - b[2]), hunter.y - b[3]) >= CLOSER;
 }

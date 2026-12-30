@@ -1,6 +1,8 @@
 import type { Flora } from './flora.ts';
 import { F, MEAN } from './flora.ts';
 import { CROWN } from './wings.ts';
+import { W } from './config.ts';
+import { across, GLOBE } from './round.ts';
 
 /**
  * A luz. Cada árvore vive da que apanha, e reparte-a: paga o tronco, paga a copa, e o que sobra é fruta e sementes leves. Uma copa densa apanha
@@ -57,6 +59,12 @@ export function lightOn(trees: readonly Shaded[], astray = false): Float64Array 
   for (let p = 0; p < order.length; p++) for (let q = p + 1; q < order.length; q++) {
     const i = order[p]!, j = order[q]!, a = trees[i]!, b = trees[j]!; if (b.x - a.x >= REACH) break;
     const away = Math.hypot(b.x - a.x, b.y - a.y); if (away >= REACH) continue; const rise = b.tall! - a.tall!;
+    lit[i]! *= 1 - shades(away, b.crown!, rise); lit[j]! *= 1 - shades(away, a.crown!, -rise);
+  }
+  // Num mundo que dá a volta, as da borda leste e as da oeste também se tapam.
+  if (GLOBE) for (let p = 0; p < order.length && trees[order[p]!]!.x < REACH; p++) for (let q = order.length - 1; q > p; q--) {
+    const i = order[p]!, j = order[q]!, a = trees[i]!, b = trees[j]!; if (b.x - a.x <= W - REACH) break;
+    const away = Math.hypot(across(b.x - a.x), b.y - a.y); if (away >= REACH) continue; const rise = b.tall! - a.tall!;
     lit[i]! *= 1 - shades(away, b.crown!, rise); lit[j]! *= 1 - shades(away, a.crown!, -rise);
   }
   if (!astray) return lit;

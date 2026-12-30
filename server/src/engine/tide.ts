@@ -1,5 +1,6 @@
 import { DEEP, SEA, SEASON, TH, TW, YEAR } from './config.ts';
 import { makeTerrain, type Terrain } from './terrain.ts';
+import { column, fromColumn, toColumn } from './round.ts';
 
 /**
  * O mar que sobe e desce. O nível só depende do instante e muda por degraus, um por estação. Fica mais de um quarto do ciclo
@@ -44,8 +45,8 @@ export function pieces(elevation: Float32Array, sea: number, reach = 1): number[
     const piece = [s]; seen[s] = 1;
     for (let n = 0; n < piece.length; n++) {
       const t = piece[n]!, x = t % TW, y = (t - x) / TW;
-      for (let b = Math.max(0, y - reach); b <= Math.min(TH - 1, y + reach); b++) for (let a = Math.max(0, x - reach); a <= Math.min(TW - 1, x + reach); a++) {
-        const u = b * TW + a; if (!seen[u] && elevation[u]! > sea) { seen[u] = 1; piece.push(u); }
+      for (let b = Math.max(0, y - reach); b <= Math.min(TH - 1, y + reach); b++) for (let a = fromColumn(x - reach); a <= toColumn(x + reach, TW - 1); a++) {
+        const u = b * TW + column(a); if (!seen[u] && elevation[u]! > sea) { seen[u] = 1; piece.push(u); }
       }
     }
     out.push(piece);

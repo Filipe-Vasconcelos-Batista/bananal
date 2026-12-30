@@ -3,6 +3,7 @@ import { G } from './genome.ts';
 import { SPRING, type Waters } from './rivers.ts';
 import { edged, FULLEST, type Fresh } from './thirst.ts';
 import type { Creature, Tree, World } from './world.ts';
+import { column, fromColumn, toColumn } from './round.ts';
 
 /**
  * As represas. Há um gene novo nos bichos, `obra`, que começa a zero em todos. Quem o tem, quando está acordado e parado à beira de um rio de boca fechada,
@@ -46,7 +47,7 @@ export const bed = (b: Waters, i: number): boolean => b.down[i]! >= 0 && b.fresh
 /** As casas que ficam debaixo de água atrás de uma represa em `at` com esta altura: as que escorrem para ela, a começar pela mais baixa. */
 export function pool(b: Waters, at: number, height: number): number[] {
   if (!bed(b, at)) return []; const out = [at], front: number[] = [], top = b.level[at]! + height;
-  const climb = (i: number) => { const x = i % TW, y = i / TW | 0; for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(TW - 1, x + 1); u++) { const j = v * TW + u; if (b.down[j] === i && b.fresh[j] !== 2 && b.level[j]! <= top) front.push(j); } };
+  const climb = (i: number) => { const x = i % TW, y = i / TW | 0; for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = fromColumn(x - 1); u <= toColumn(x + 1, TW - 1); u++) { const j = v * TW + column(u); if (b.down[j] === i && b.fresh[j] !== 2 && b.level[j]! <= top) front.push(j); } };
   climb(at);
   while (front.length && out.length < MOST) { let k = 0; for (let n = 1; n < front.length; n++) if (b.level[front[n]!]! < b.level[front[k]!]! || b.level[front[n]!] === b.level[front[k]!] && front[n]! < front[k]!) k = n; const i = front.splice(k, 1)[0]!; out.push(i); climb(i); }
   return out;
@@ -89,8 +90,8 @@ export class Dams {
   /** Onde vai parar um pau largado aqui, ou −1 se não há rio ao alcance: à represa deste charco, ou ao sítio do rio, dos que estão ao lado, com mais paus. Sem nenhum, fica onde passa mais água. */
   private snag(b: Waters, at: number): number {
     let best = -1; const x = at % TW, y = at / TW | 0, own = this.of.get(at); if (own !== undefined) return own;
-    for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(TW - 1, x + 1); u++) {
-      const j = v * TW + u, i = this.of.get(j) ?? (this.plain!.fresh[j] === 1 ? j : -1); if (i < 0) continue;
+    for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = fromColumn(x - 1); u <= toColumn(x + 1, TW - 1); u++) {
+      const j = v * TW + column(u), i = this.of.get(j) ?? (this.plain!.fresh[j] === 1 ? j : -1); if (i < 0) continue;
       const more = best < 0 ? 1 : this.heap[i]! - this.heap[best]! || b.flow[i]! - b.flow[best]!; if (more > 0) best = i;
     }
     return best;
@@ -99,7 +100,7 @@ export class Dams {
   lay(w: World, c: Creature, at: number, rest: number, tree: (i: number) => Tree | undefined): void {
     const effort = c.genome[G.dam]! * rest * c.tempo / WORK; if (effort <= 0) return; const d = this.snag(w.waters!, at); if (d < 0 || this.heap[d]! >= 1) return;
     let n = Math.min(effort, 1 - this.heap[d]!), from = -1, over: Tree | undefined; const x = at % TW, y = at / TW | 0, wood = w.brush?.wood;
-    for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(TW - 1, x + 1); u++) { const i = v * TW + u; if (wood && wood[i]! >= TWIGS && (from < 0 || wood[i]! > wood[from]!)) from = i; if (!over) { const t = tree(i); if (t && (t.owes ?? 0) < STRIPPED) over = t; } }
+    for (let v = Math.max(0, y - 1); v <= Math.min(TH - 1, y + 1); v++) for (let u = fromColumn(x - 1); u <= toColumn(x + 1, TW - 1); u++) { const i = v * TW + column(u); if (wood && wood[i]! >= TWIGS && (from < 0 || wood[i]! > wood[from]!)) from = i; if (!over) { const t = tree(i); if (t && (t.owes ?? 0) < STRIPPED) over = t; } }
     if (from >= 0) { n = Math.min(n, wood![from]! / WOOD); this.take(w, wood!, from, n * WOOD); } else if (over) { over.owes ??= 0; this.take(w, over, 'owes', -n * FRUIT); } else return;
     this.take(w, this.heap, d, -n); c.energy -= n * TOIL; this.year[0] += n; this.hands.set(c.id, w.tick);
   }

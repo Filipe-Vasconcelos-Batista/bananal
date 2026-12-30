@@ -7,6 +7,7 @@
  */
 import { APPETITE, type Swarm } from './insects.ts';
 import { MINERAL, MOST, type Dung } from './dung.ts';
+import { column } from './round.ts';
 /** A parte da energia de uma planta que ainda vai no estrume. */
 export const LEFT = 0.1;
 /** A parte do alimento do chão que levam para o ninho, com a bola. */
@@ -23,7 +24,7 @@ export const noBeetles = (): Beetles => ({ told: false, ate: 0, rolled: 0 });
 export function graze(b: Beetles, d: Dung, s: Swarm, tw: number, th: number, tile: number): number {
   let left = APPETITE * (s.roll ?? 0) * (1 - (s.web ?? 0)) * s.size; if (left < 0.005) return 0; const x0 = Math.floor(s.x / tile), y0 = Math.floor(s.y / tile), home = y0 * tw + x0; let got = 0;
   for (const [dx, dy] of NEAR) {
-    const x = x0 + dx, y = y0 + dy; if (x < 0 || y < 0 || x >= tw || y >= th) continue; const i = y * tw + x, n = Math.min(d.fresh[i]!, left * MINERAL / LEFT); if (n <= 0) continue;
+    const x = column(x0 + dx), y = y0 + dy; if (x < 0 || y < 0 || x >= tw || y >= th) continue; const i = y * tw + x, n = Math.min(d.fresh[i]!, left * MINERAL / LEFT); if (n <= 0) continue;
     d.fresh[i]! -= n; const e = n / MINERAL * LEFT; got += e; left -= e; if (i !== home) { const m = Math.max(0, Math.min(n * ROLLS, d.chem[i]!, MOST - d.chem[home]!)); d.chem[i]! -= m; d.chem[home]! += m; b.rolled += m; } if (left <= 1e-9) break;
   }
   b.ate += got; return got;

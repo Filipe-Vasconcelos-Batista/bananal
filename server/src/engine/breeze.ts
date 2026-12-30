@@ -1,5 +1,6 @@
 import { BANANA, DAY, H, MEAT, SEASON, TILE, W, YEAR } from './config.ts';
 import { Rng } from './rng.ts';
+import { lon, GLOBE } from './round.ts';
 
 /**
  * O vento. Sopra sobre o mundo todo, muda de rumo aos poucos e nunca pára de vez. Leva o cheiro da fruta madura e da carne para longe de onde estão, e
@@ -38,11 +39,11 @@ export function windAt(seed: number, tick: number): Wind {
 /** Os dois cheiros que andam no ar, um número por pedaço. */
 export interface Air { fruit: Float32Array; meat: Float32Array; /** o cheiro de quem come carne; falta nos mundos com vento de antes de haver */ hunt?: Float32Array }
 export const stillAir = (): Air => ({ fruit: new Float32Array(AW * AH), meat: new Float32Array(AW * AH) });
-export const airAt = (x: number, y: number): number => Math.min(AH - 1, Math.max(0, Math.floor(y / AIRY))) * AW + Math.min(AW - 1, Math.max(0, Math.floor(x / AIRY)));
+export const airAt = (x: number, y: number): number => Math.min(AH - 1, Math.max(0, Math.floor(y / AIRY))) * AW + Math.min(AW - 1, Math.floor(lon(x, 0, W - 1) / AIRY));
 /** O ar anda um passo: o que está em cada pedaço é o que lá chegou de onde sopra o vento, um pouco mais fraco. Fora do mapa não cheira a nada. */
 export function blow(f: Float32Array, wind: Wind): Float32Array {
   const out = new Float32Array(f.length), k = Math.exp(-GUST / LINGER), dx = Math.cos(wind.angle) * wind.force * SPEED * GUST / AIRY, dy = Math.sin(wind.angle) * wind.force * SPEED * GUST / AIRY;
-  const at = (x: number, y: number) => x < 0 || y < 0 || x >= AW || y >= AH ? 0 : f[y * AW + x]!;
+  const at = (x: number, y: number) => GLOBE ? y < 0 || y >= AH ? 0 : f[y * AW + (x % AW + AW) % AW]! : x < 0 || y < 0 || x >= AW || y >= AH ? 0 : f[y * AW + x]!;
   for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const u = x - dx, v = y - dy, i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j; const n = k * ((at(i, j) * (1 - s) + at(i + 1, j) * s) * (1 - t) + (at(i, j + 1) * (1 - s) + at(i + 1, j + 1) * s) * t); out[y * AW + x] = n < 1e-4 ? 0 : n; }
   return out;
 }

@@ -3,6 +3,7 @@ import type { Hole } from './burrows.ts';
 import type { Buried } from './larder.ts';
 import { NO } from './genome.ts';
 import type { Creature, World } from './world.ts';
+import { across } from './round.ts';
 
 /**
  * Decidir ao mesmo tempo. Sem esta regra os bichos vivem à vez, pela ordem da lista, que é a da idade: quem vem depois já vê o que os primeiros
@@ -81,7 +82,7 @@ export class AtOnce {
   }
 
   /** Quando chegou a este sítio, que alcança a esta distância. */
-  private when(c: Creature, s: Stride, x: number, y: number, reach: number): number { return arrival(Math.hypot(x - s.x, y - s.y) - reach, Math.hypot(c.x - s.x, c.y - s.y)); }
+  private when(c: Creature, s: Stride, x: number, y: number, reach: number): number { return arrival(Math.hypot(across(x - s.x), y - s.y) - reach, Math.hypot(across(c.x - s.x), c.y - s.y)); }
   want(c: Creature, s: Stride, want: Want, what: number | Swarm | Buried, x: number, y: number, reach: number, lands = false): void { this.claims.push({ t: this.when(c, s, x, y, reach), c, want, what, lands, done: false }); }
   bite(c: Creature, s: Stride, o: Creature, grip: number, even: number, inside: boolean, first: boolean, worth: number): void { this.bites.push({ t: this.when(c, s, o.x, o.y, c.r + o.r + 3), c, o, grip, even, inside, first, worth }); }
   touch(c: Creature, s: Stride, o: Creature): void { this.catches.push({ t: this.when(c, s, o.x, o.y, c.r + o.r + 6), c, o }); }

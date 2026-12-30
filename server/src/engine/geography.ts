@@ -1,6 +1,7 @@
 import { SEASON, SIZE, TW, YEAR } from './config.ts';
 import type { Waters } from './rivers.ts';
 import { pieces } from './tide.ts';
+import { GLOBE, beside as nextTo } from './round.ts';
 
 /**
  * A terra que muda. Uma vez por estação a água, as ondas e o fundo mexem no relevo (ver erosion.ts), e tudo o que dele vem conta-se outra vez.
@@ -44,7 +45,7 @@ export interface News { type: 'leito' | 'lago cheio' | 'lago novo' | 'terra part
 /** O que mudou entre dois mapas. De cada coisa só a maior. */
 export function newsBetween(was: Uint8Array, now: Uint8Array): News[] {
   const out: News[] = [], groups = (m: Uint8Array, of: (v: number) => boolean) => pieces(Float32Array.from(m, (v) => of(v) ? 1 : 0), 0.5), lake = (v: number) => v === 2, river = (v: number) => v === 1, land = (v: number) => v < 3;
-  const around = (i: number, r: number, of: (j: number) => boolean) => { for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (i % TW + a >= 0 && i % TW + a < TW && of(i + b * TW + a)) return true; return false; };
+  const around = (i: number, r: number, of: (j: number) => boolean) => { for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if ((GLOBE || i % TW + a >= 0 && i % TW + a < TW) && of(nextTo(i, a, b))) return true; return false; };
   const middle = (g: number[]) => g[g.length >> 1]!, share = (g: number[], of: (i: number) => boolean) => g.filter(of).length / g.length;
   const lost = groups(was, lake).find((g) => g.length >= LARGE && share(g, (i) => now[i] === 2) <= 0.1 && share(g, (i) => now[i]! < 2) > 0.5); if (lost) out.push({ type: 'lago cheio', at: middle(lost), size: lost.length });
   const born = groups(now, lake).find((g) => g.length >= LARGE && share(g, (i) => was[i] === 2) <= 0.1); if (born) out.push({ type: 'lago novo', at: middle(born), size: born.length, sea: share(born, (i) => was[i] === 3) > 0.5 });

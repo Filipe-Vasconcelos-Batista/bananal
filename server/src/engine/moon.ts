@@ -3,6 +3,7 @@ import { DAY, TH, TILE, TW } from './config.ts';
 import { REACH, SPRING, swell } from './ebb.ts';
 import { packRelief, unpackRelief } from './geography.ts';
 import type { World } from './world.ts';
+import { westOf, eastOf } from './round.ts';
 
 /**
  * A lua e as poças. A altura das marés vem da lua e do sol, que puxam a água cada um para seu lado. Quando se juntam, na lua nova e na lua cheia, a água vai mais longe e recua
@@ -45,7 +46,7 @@ export class Moon {
     const floor = new Float32Array(e.length), level = new Float32Array(e.length).fill(Infinity);
     for (let i = 0; i < e.length; i++) if (e[i]! <= low) level[i] = low; else if (fresh?.[i]) level[i] = e[i]!; else if (e[i]! <= high) { beach.push(i); floor[i] = e[i]! + (fate(w.seed, i, 0, 40) * 2 - 1) * ROUGH; }
     const settle = (i: number): boolean => {
-      const x = i % TW, out = Math.max(floor[i]!, Math.min(x ? level[i - 1]! : low, x < TW - 1 ? level[i + 1]! : low, i >= TW ? level[i - TW]! : low, i + TW < e.length ? level[i + TW]! : low));
+      const out = Math.max(floor[i]!, Math.min(level[westOf(i)] ?? low, level[eastOf(i)] ?? low, i >= TW ? level[i - TW]! : low, i + TW < e.length ? level[i + TW]! : low));
       if (out >= level[i]!) return false; level[i] = out; return true;
     };
     for (let moved = true; moved;) { moved = false; for (const i of beach) if (settle(i)) moved = true; for (let k = beach.length; k--;) if (settle(beach[k]!)) moved = true; }

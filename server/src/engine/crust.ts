@@ -1,6 +1,7 @@
 import { AREA, H, TH, TILE, TW, W } from './config.ts';
 import { fold } from './plates.ts';
 import { Rng } from './rng.ts';
+import { column, fromColumn, toColumn } from './round.ts';
 
 /**
  * Serras que nascem, e o mar que sobe e desce ao longo dos séculos. Quem mexe é a terra: baixar toda a gente ou subir o mar é a mesma coisa
@@ -34,10 +35,10 @@ export function resting(root: Float32Array, seed: number, year: number, plates =
   const up = lift(year), out = Float32Array.from(root, (v) => v + up);
   for (const r of ranges(seed, year, plates)) {
     const tall = PEAK * stature(year - r.start), cos = Math.cos(r.turn), sin = Math.sin(r.turn), reach = Math.ceil(r.long / 2 + WIDE * 3);
-    for (let y = Math.max(0, Math.floor(r.y) - reach); y <= Math.min(TH - 1, r.y + reach); y++) for (let x = Math.max(0, Math.floor(r.x) - reach); x <= Math.min(TW - 1, r.x + reach); x++) {
+    for (let y = Math.max(0, Math.floor(r.y) - reach); y <= Math.min(TH - 1, r.y + reach); y++) for (let x = fromColumn(Math.floor(r.x) - reach); x <= toColumn(r.x + reach, TW - 1); x++) {
       const dx = x - r.x, dy = y - r.y, along = (dx * cos + dy * sin) / (r.long / 2), across = (dy * cos - dx * sin - r.bend * WIDE * 3 * (1 - along * along)) / WIDE; if (Math.abs(along) >= 1) continue;
       // Cimos e colos, para se poder passar por algum lado.
-      out[y * TW + x]! += tall * (1 - along * along) * (0.75 + 0.25 * Math.cos(along * 9 + r.k)) * Math.exp(-across * across);
+      out[y * TW + column(x)]! += tall * (1 - along * along) * (0.75 + 0.25 * Math.cos(along * 9 + r.k)) * Math.exp(-across * across);
     }
   }
   return out;

@@ -10,6 +10,8 @@
  * Começa a zero em todos. Se aparecerem muitos, há menos quem vá às flores, e as árvores dão menos fruta. Ninguém disse às teias onde ficar.
  */
 import { APPETITE, BUG, LEAST, type Swarm } from './insects.ts';
+import { W } from './config.ts';
+import { across, lon, GLOBE } from './round.ts';
 /** Até onde chega uma teia. */
 export const SPAN = 100;
 /** O que aproveita do que apanha. */
@@ -28,7 +30,7 @@ export function snare(v: Webs, all: readonly Swarm[]): Float64Array {
   const spare = all.map((s, i) => { const n = s.size <= LEAST ? 0 : SNARED * (s.size - LEAST) * (1 - FREES * s.genes[BUG.sting]); if (n > 0) { const k = at(s.x, s.y), c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]); } return n; });
   const asks: [web: number, prey: number, n: number][] = [], asked = new Float64Array(all.length);
   for (const i of spins) {
-    const s = all[i]!, near: number[] = []; let there = 0; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) for (const j of cells.get(at(s.x, s.y) + y * 4096 + x) ?? []) if (j !== i && (all[j]!.x - s.x) ** 2 + (all[j]!.y - s.y) ** 2 < SPAN * SPAN) { near.push(j); there += spare[j]!; }
+    const s = all[i]!, near: number[] = []; let there = 0; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) for (const j of cells.get(GLOBE ? at(lon(s.x + x * SPAN, 0, W), s.y) + y * 4096 : at(s.x, s.y) + y * 4096 + x) ?? []) if (j !== i && across(all[j]!.x - s.x) ** 2 + (all[j]!.y - s.y) ** 2 < SPAN * SPAN) { near.push(j); there += spare[j]!; }
     const want = there > 0 ? Math.min(APPETITE * s.web! * s.size / KEEPS, there * s.web!) : 0; if (want <= 0) continue; for (const j of near) { const n = want * spare[j]! / there; asks.push([i, j, n]); asked[j]! += n; }
   }
   // Se várias teias quiserem mais do que um enxame pode perder, repartem o que há.

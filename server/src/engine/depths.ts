@@ -2,6 +2,7 @@ import { mouthOf } from './giants.ts';
 import { DEEP, H, SEA, TILE, TW, W } from './config.ts';
 import type { Fishery, Living } from './fish.ts';
 import type { Rng } from './rng.ts';
+import { across, lon } from './round.ts';
 
 /**
  * O fundo do mar. Um cardume é um ponto que a corrente leva devagar, com comida miúda em duas camadas: à superfície, para quem nada
@@ -44,7 +45,7 @@ export function wildShoals(tiles: readonly number[], rng: Rng): Shoal[] {
   const out: Shoal[] = []; if (!tiles.length) return out;
   for (let k = Math.round(tiles.length / WATERS), tries = k * 20; out.length < k && tries--;) {
     const t = rng.pick(tiles), x = inside((t % TW + rng.next()) * TILE, W), y = inside((Math.floor(t / TW) + rng.next()) * TILE, H);
-    if (!out.some((s) => (s.x - x) ** 2 + (s.y - y) ** 2 < APART ** 2)) out.push({ id: out.length + 1, x, y, a: rng.next() * 6.2832, top: TOP * rng.range(0.5, 1), low: LOW * rng.range(0.5, 1) });
+    if (!out.some((s) => across(s.x - x) ** 2 + (s.y - y) ** 2 < APART ** 2)) out.push({ id: out.length + 1, x, y, a: rng.next() * 6.2832, top: TOP * rng.range(0.5, 1), low: LOW * rng.range(0.5, 1) });
   }
   return out;
 }
@@ -54,8 +55,8 @@ export const breed = (v: number, cap: number, pace: number): number => Math.min(
 /** Um passo com a corrente. Cada cardume segue o seu caminho e vai mudando de rumo; no baixio, na borda do mapa ou perto de outro, dá a volta. Quem ficou em seco quando o mar desceu sai para o largo, para longe do centro (`cx`, `cy`). */
 export function drift(s: Shoal, all: readonly Shoal[], rng: Rng, cx: number, cy: number, deep: (x: number, y: number) => boolean): void {
   s.a += rng.gauss() * 0.12; const dry = !deep(s.x, s.y); if (dry) s.a = Math.atan2(s.y - cy, s.x - cx) + rng.range(-1, 1);
-  const x = inside(s.x + Math.cos(s.a) * CURRENT, W), y = inside(s.y + Math.sin(s.a) * CURRENT, H);
-  if (!dry && !deep(x, y) || all.some((o) => o !== s && (o.x - x) ** 2 + (o.y - y) ** 2 < Math.min(APART ** 2, (o.x - s.x) ** 2 + (o.y - s.y) ** 2))) { s.a += rng.range(1.5, 4.5); return; }
+  const x = lon(s.x + Math.cos(s.a) * CURRENT, EDGE, W - EDGE), y = inside(s.y + Math.sin(s.a) * CURRENT, H);
+  if (!dry && !deep(x, y) || all.some((o) => o !== s && across(o.x - x) ** 2 + (o.y - y) ** 2 < Math.min(APART ** 2, across(o.x - s.x) ** 2 + (o.y - s.y) ** 2))) { s.a += rng.range(1.5, 4.5); return; }
   if (x === s.x || y === s.y) s.a += rng.range(1.5, 4.5); s.x = x; s.y = y;
 }
 /** O que um corpo com este raio tira por instante de uma camada que tem `v`. */

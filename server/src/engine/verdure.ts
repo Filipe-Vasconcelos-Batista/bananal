@@ -1,5 +1,6 @@
 import { F, type Flora } from './flora.ts';
 import { DAY, SEA, TH, TW, YEAR } from './config.ts';
+import { column, westOf, eastOf, fromColumn, toColumn } from './round.ts';
 
 /**
  * A terra nua. No princípio não há em terra árvore, erva nem raiz: só rocha e areia. Um verde rasteiro pega nas margens molhadas, ao pé de água que já
@@ -42,8 +43,8 @@ export const herb = (wild: Flora): Flora => wild.map((v, i) => i === F.pulp ? HE
 export function dampness(elevation: Float32Array, sea: number, fresh: Uint8Array | undefined): Float32Array {
   const far = new Uint8Array(elevation.length).fill(255), line: number[] = [], out = new Float32Array(elevation.length); for (let i = 0; i < far.length; i++) if (elevation[i]! <= sea || fresh?.[i]) { far[i] = 0; line.push(i); }
   for (let n = 0; n < line.length; n++) {
-    const i = line[n]!, x = i % TW, d = far[i]! + 1; if (d > 60) break;
-    for (const j of [x > 0 ? i - 1 : -1, x < TW - 1 ? i + 1 : -1, i - TW, i + TW]) if (j >= 0 && j < far.length && far[j]! > d) { far[j] = d; line.push(j); }
+    const i = line[n]!, d = far[i]! + 1; if (d > 60) break;
+    for (const j of [westOf(i), eastOf(i), i - TW, i + TW]) if (j >= 0 && j < far.length && far[j]! > d) { far[j] = d; line.push(j); }
   }
   for (let i = 0; i < out.length; i++) if (far[i]) out[i] = DRIEST + (1 - DRIEST) * Math.exp(-(far[i]! - 1) / REACH);
   return out;
@@ -52,5 +53,5 @@ export function dampness(elevation: Float32Array, sea: number, fresh: Uint8Array
 export const yielding = (soil: number): number => soil < ROCKY ? 0 : soil;
 /** Se há mar a menos de `STRAND` casas. */
 export function byTheSea(elevation: Float32Array, i: number, sea = SEA): boolean {
-  const x = i % TW, y = Math.floor(i / TW); for (let b = Math.max(0, y - STRAND); b <= Math.min(TH - 1, y + STRAND); b++) for (let a = Math.max(0, x - STRAND); a <= Math.min(TW - 1, x + STRAND); a++) if (elevation[b * TW + a]! <= sea) return true; return false;
+  const x = i % TW, y = Math.floor(i / TW); for (let b = Math.max(0, y - STRAND); b <= Math.min(TH - 1, y + STRAND); b++) for (let a = fromColumn(x - STRAND); a <= toColumn(x + STRAND, TW - 1); a++) if (elevation[b * TW + column(a)]! <= sea) return true; return false;
 }

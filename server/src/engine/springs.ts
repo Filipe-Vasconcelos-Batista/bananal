@@ -2,6 +2,7 @@ import { AREA, H, SEA, TH, TILE, TW, W, YEAR } from './config.ts';
 import type { Genome } from './genome.ts';
 import { isleAt, type Isle } from './isles.ts';
 import { Rng } from './rng.ts';
+import { across, acrossTiles, column, westOf, eastOf, fromColumn, toColumn } from './round.ts';
 
 /**
  * As fontes. A vida não nasce igual em todo o lado: há poucas fontes de água quente no mar baixo, longe umas das outras, e cada uma tem o seu
@@ -44,13 +45,13 @@ const NAMES = ['Fonte Morna', 'Fonte Clara', 'Fonte do Fumo', 'Fonte da Lapa', '
 /** Casas a menos de `r` desta. */
 export function around(at: number, r: number): number[] {
   const x = at % TW, y = Math.floor(at / TW), n = Math.ceil(r), out: number[] = [];
-  for (let b = Math.max(0, y - n); b <= Math.min(TH - 1, y + n); b++) for (let a = Math.max(0, x - n); a <= Math.min(TW - 1, x + n); a++) if ((a - x) ** 2 + (b - y) ** 2 <= r * r) out.push(b * TW + a);
+  for (let b = Math.max(0, y - n); b <= Math.min(TH - 1, y + n); b++) for (let a = fromColumn(x - n); a <= toColumn(x + n, TW - 1); a++) if ((a - x) ** 2 + (b - y) ** 2 <= r * r) out.push(b * TW + column(a));
   return out;
 }
 /** Escolhe os sítios: mar baixo com espaço à volta, o mais longe possível das que já há. Num mundo de ilhas, a primeira volta dá uma a cada. */
 export function makeSprings(seed: number, shallow: readonly number[], elevation: Float32Array, isles: readonly Isle[]): Springs {
   const rng = new Rng(seed ^ 0x3c79ac49), names = [...NAMES], wells: Well[] = [], wet = shallow.filter((i) => elevation[i]! <= SEA), on = new Set(wet);
-  const place = (i: number) => [(i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE] as const, far = (i: number) => { let d = Infinity; const [x, y] = place(i); for (const w of wells) { const [a, b] = place(w.at); d = Math.min(d, ((x - a) / W) ** 2 + ((y - b) / H) ** 2); } return d; };
+  const place = (i: number) => [(i % TW + 0.5) * TILE, (Math.floor(i / TW) + 0.5) * TILE] as const, far = (i: number) => { let d = Infinity; const [x, y] = place(i); for (const w of wells) { const [a, b] = place(w.at); d = Math.min(d, (across(x - a) / W) ** 2 + ((y - b) / H) ** 2); } return d; };
   for (let k = 0; k < Math.max(WELLS, isles.length); k++) {
     const own = isles.length > k ? wet.filter((i) => isleAt(isles, ...place(i)) === k) : wet; if (!own.length) continue;
     let best = -1, high = -1; for (let n = 0; n < 40; n++) {
@@ -62,10 +63,10 @@ export function makeSprings(seed: number, shallow: readonly number[], elevation:
 }
 /** As algas do princípio: cheias junto a cada fonte, cada vez menos até à borda. */
 export function garden(f: Springs, algae: Float32Array, on: Uint8Array): void {
-  algae.fill(0); for (const w of f.wells) for (const i of around(w.at, GARDEN)) if (on[i]) algae[i] = Math.max(algae[i]!, Math.min(1, 1.4 * (1 - Math.hypot(i % TW - w.at % TW, Math.floor(i / TW) - Math.floor(w.at / TW)) / (GARDEN + 1))));
+  algae.fill(0); for (const w of f.wells) for (const i of around(w.at, GARDEN)) if (on[i]) algae[i] = Math.max(algae[i]!, Math.min(1, 1.4 * (1 - Math.hypot(acrossTiles(i % TW - w.at % TW), Math.floor(i / TW) - Math.floor(w.at / TW)) / (GARDEN + 1))));
 }
 /** Quantas das quatro casas do lado têm mais do que `least`. */
-export const beside = (v: Float32Array, i: number, least: number): number => { const x = i % TW; return +(x > 0 && v[i - 1]! > least) + +(x < TW - 1 && v[i + 1]! > least) + +(i >= TW && v[i - TW]! > least) + +(i + TW < v.length && v[i + TW]! > least); };
+export const beside = (v: Float32Array, i: number, least: number): number => { return +(v[westOf(i)]! > least) + +(v[eastOf(i)]! > least) + +(i >= TW && v[i - TW]! > least) + +(i + TW < v.length && v[i + TW]! > least); };
 /** Os pares de linhas que têm gente no mesmo quadrado do mapa. O bicho 0 de cada par é o que se viu primeiro. */
 export function meetings<C extends { x: number; y: number; well: number }>(all: readonly C[]): Map<number, [C, C]> {
   const cells = new Map<number, C[]>(), out = new Map<number, [C, C]>();

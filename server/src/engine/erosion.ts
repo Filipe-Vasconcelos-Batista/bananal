@@ -1,6 +1,7 @@
 import { SEA, SIZE, TH, TW } from './config.ts';
 import { Rng } from './rng.ts';
 import { drain, type Waters } from './rivers.ts';
+import { column, GLOBE } from './round.ts';
 
 /**
  * A terra que a água leva. Três regras: quanto mais água e mais descida, mais terra o rio consegue levar; se leva menos do que consegue,
@@ -49,7 +50,7 @@ export function erode(elevation: Float32Array, w: Waters = drain(elevation), sea
     for (let at = to, k = 0; q > 1e-9 && k < 12; k++) {
       q -= put(at, Math.min(q, Math.max(0, top - elevation[at]!))); if (q <= 1e-9) break;
       const x = at % TW, y = at / TW | 0; let best = at;
-      for (const [dx, dy] of STEPS.slice(0, 4)) { const a = x + dx, b = y + dy, j = b * TW + a; if (a >= 0 && b >= 0 && a < TW && b < TH && elevation[j]! < elevation[best]!) best = j; }
+      for (const [dx, dy] of STEPS.slice(0, 4)) { const a = column(x + dx), b = y + dy, j = b * TW + a; if (a >= 0 && b >= 0 && a < TW && b < TH && elevation[j]! < elevation[best]!) best = j; }
       if (best === at) break; at = best;
     }
     if (q > 0) put(i, q);
@@ -61,7 +62,7 @@ export function waves(elevation: Float32Array, w: Waters, sea = SEA): number {
   const worn: [land: number, water: number, q: number][] = []; let moved = 0;
   for (let i = 0; i < elevation.length; i++) {
     if (w.down[i]! < 0) continue; const x = i % TW, y = i / TW | 0; let open = 0, low = -1;
-    for (const [dx, dy] of STEPS) { const a = x + dx, b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || w.down[j]! >= 0) continue; open++; if (low < 0 || elevation[j]! < elevation[low]!) low = j; }
+    for (const [dx, dy] of STEPS) { const a = column(x + dx), b = y + dy, j = b * TW + a; if (a < 0 || b < 0 || a >= TW || b >= TH || w.down[j]! >= 0) continue; open++; if (low < 0 || elevation[j]! < elevation[low]!) low = j; }
     if (open) worn.push([i, low, WAVE * (open / 8) ** 2]);
   }
   for (const [i, to, want] of worn) {
@@ -80,7 +81,7 @@ export function heave(elevation: Float32Array, root: Float32Array, seed: number,
   const rng = new Rng(seed ^ 0x4e6f7a3d), span = () => rng.range(-2.5, 2.5) / TW * SIZE, swells = Array.from({ length: 3 }, () => ({ a: span(), b: span(), at: rng.next(), turn: rng.chance(0.5) ? 1 : -1 }));
   for (let i = 0; i < elevation.length; i++) {
     const x = i % TW, y = i / TW | 0, inland = Math.max(0, Math.min(1, (root[i]! - SEA) * 5)); let up = 0;
-    if (inland) for (const w of swells) up += Math.sin(6.2832 * (w.a * x + w.b * y + w.at + w.turn * year / AGE)) / swells.length;
+    if (inland) for (const w of swells) up += Math.sin(6.2832 * ((GLOBE ? Math.round(w.a * TW) / TW : w.a) * x + w.b * y + w.at + w.turn * year / AGE)) / swells.length;
     elevation[i] = Math.max(0, Math.min(1, elevation[i]! + LIFT * (rest[i]! + SWELL * inland * up - elevation[i]!)));
   }
 }

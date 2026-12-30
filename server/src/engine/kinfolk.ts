@@ -2,6 +2,7 @@ import { G } from './genome.ts';
 import { follow, handed } from './parents.ts';
 import { NEARBY } from './raising.ts';
 import type { Creature, World } from './world.ts';
+import { across } from './round.ts';
 
 /**
  * Aprender com a família. Uma cria aprende com quem a gerou (ver parents.ts), e se ele morre ou se afasta a lição pára. Com esta regra pode continuar com outro da família que esteja
@@ -24,7 +25,7 @@ export function tie(c: Creature, o: Creature): Tie | null {
   return o.parent === c.parent ? 'irmão' : !c.granny ? null : o.id === c.granny ? 'avó' : o.parent === c.granny ? 'tia' : null;
 }
 /** Quão perto está, de 0 a 1: a mesma conta com que uma cria sente quem a gerou. */
-export const nearness = (c: Creature, o: Creature): number => Math.max(0, 1 - Math.hypot(o.x - c.x, o.y - c.y) / NEARBY);
+export const nearness = (c: Creature, o: Creature): number => Math.max(0, 1 - Math.hypot(across(o.x - c.x), o.y - c.y) / NEARBY);
 /** Se quem a gerou lhe pode ensinar alguma coisa agora. */
 export function parentNear(w: World, c: Creature): boolean { const p = w.byId.get(c.parent); return !!p && p.health > 0 && !w.suckles(p) && nearness(c, p) > 0; }
 /** O adulto da família mais próximo, se houver algum por perto. */

@@ -17,6 +17,8 @@ services:
       # 1 é a ilha de sempre; 2 ou 3 fazem um mundo com 4 ou 9 vezes a área (TERRA: ilhas, continente ou mar).
       MUNDO: ${MUNDO:-1}
       TERRA: ${TERRA:-ilhas}
+      # 1 faz um mundo que dá a volta: quem sai a leste entra a oeste. Num mundo já vivo junta-se com a regra «volta».
+      VOLTA: ${VOLTA:-}
       # Regras novas para um mundo que já vive, uma vez cada: «nome da ilha:sabores,emboscada». Vazio não junta nada.
       JUNTAR: ${JUNTAR:-}
     volumes: ["dados:/data"]

@@ -56,6 +56,7 @@ import { GREENS, HOLDS, matter, PROTEIN, SUGAR, type Fare } from './quality.ts';
 import { COLONY, COLONY_DAYS, PUSHED, snatch, SWOOP, type Seabirds } from './seabirds.ts';
 import { calm, carry, foodSmell, MEMORY, rising, SCENT, spot, smelt, strength, whiffAt } from './perfume.ts';
 import { copyBelly, digestInto, digestion, emptyBelly, filled, GUT_KEEP, GUT_SLOW, holdsOf, keeps, SCRAPS, type Belly } from './stomach.ts';
+import { across, beside as nextTo, column, eastOf, fromColumn, GLOBE, gridColumn, hem, lon, off, toColumn, westOf } from './round.ts';
 import { LANDED, LANDLY, parches, type Drying } from './drying.ts';
 import { among, cradled, SPREAD as ROOTS_TO, type Stilts } from './stilts.ts';
 import { feathers, sizeAt, stageAt, STAGES as GROWN, stageOf, strides } from './childhood.ts';
@@ -285,7 +286,7 @@ export type Command =
 export interface Snapshot {
   version: 1; seed: number; tick: number; rng: [number, number, number, number]; nextId: number; nextSpecies: number;
   weather: Weather; everBorn: number; maxGen: number;
-  year: World['year']; records: World['records']; /** Só onde a pele de quem nada seca em terra. */ drying?: Drying; /** Só onde um corpo pode passar do maior de sempre. */ giants?: Giants; /** Só onde se aprende com a família. */ kinfolk?: Kinfolk; /** Só onde se pode coar o plâncton. */ sieve?: Sieve; /** Só onde se pode repartir. */ sharing?: Sharing; /** Só onde uma boca aberta engole quem lá cabe. */ gulp?: Gulp; /** Só onde se pode ficar preso ao fundo. */ anchors?: Anchors; /** Só onde as conchas fazem pedra. */ reef?: SavedReef; /** Só onde a madeira que o mar tapa fica no fundo. */ trunks?: SavedSunken; /** Só onde as raízes do mangal escondem quem é pequeno. */ stilts?: Stilts; /** Só onde se lembra de quem deu. */ repaying?: Repaying; /** Só onde se repara em quem dá. */ fame?: Fame; /** Só onde uma cria leva tempo a formar-se. */ nursery?: SavedNursery; /** Só onde uns se atiram a quem morde os outros. */ defending?: Defending; /** Só onde se pode vigiar o que se deixou no chão. */ ward?: Ward; /** Só onde se pode sentir e aquecer os seus. */ tending?: Tending; /** Só onde o corpo pode mudar de meio ao crescer. */ moult?: Moult; /** Só onde um enxame pode viver do estrume. */ beetles?: Beetles; /** Só onde um enxame pode fiar. */ webs?: Webs; /** Só onde se pode dormir fundo. */ torpor?: Torpor; /** Só onde quem raspa a rocha raspa quem lá está. */ rasp?: Rasp; /** Só onde o sangue cheira. */ gore?: Gore; /** Só onde o ar guarda calor. */ gas?: SavedGas; /** Só onde os cardumes são vivos: o plâncton. */ soup?: string; /** Só nas ilhas em que o mundo se complica aos poucos. */ dawn?: Dawn; /** Só nas ilhas em que há disfarces. */ guise?: true; /** Só nas ilhas em que há jubas. */ display?: Display; /** Só nas ilhas em que a fruta tem sabores. */ flavours?: Flavours; /** Só nas ilhas com mato. */ brush?: SavedBrush; /** Só nas ilhas com fogo. */ fire?: SavedFire; /** Só nas ilhas com festas de fruta. */ feast?: SavedFeast; /** Só nas ilhas em que a fruta verde pode ser dura. */ unripe?: Unripe; /** Só nas ilhas em que as árvores crescem. */ saplings?: Saplings; /** Só nas ilhas com mangal. */ mangroves?: SavedMangroves; /** Só nas ilhas em que as árvores podem dar seiva doce. */ guards?: Guards; /** Só nas ilhas em que uma semente pode ter pai. */ pollen?: SavedPollen; /** Só nas ilhas em que se morre à sombra. */ gloom?: Gloom; /** Só nas ilhas com árvores de inverno. */ winter?: Deciduous; /** Só nas ilhas com pinhas. */ cones?: Cones; /** Só nas ilhas em que a erva tem um gene. */ tussock?: SavedTussock; /** Só nas ilhas em que o limite das árvores está no sítio. */ clearings?: true; /** Só nas ilhas com o parasita de duas casas. */ lodgers?: SavedLodgers; /** Só nas ilhas em que o ritmo do corpo se herda. */ paced?: true; /** Só nas ilhas com mós. */ mills?: Mills; /** Só nas ilhas com represas. */ dams?: SavedDams; /** Só nas ilhas em que as ligações podem ficar por fechar. */ tuning?: { told: boolean; days: number }; /** Só nas ilhas em que se pode nascer por acabar. */ raising?: SavedRaising; /** Só nas ilhas em que quanto se vive se herda. */ lasting?: SavedLasting; /** Só nas ilhas em que se pode gostar das crias. */ fondness?: SavedFondness; /** Só nas ilhas em que as crias aprendem com quem as gerou. */ upbringing?: { told: boolean }; /** Só nas ilhas com estrume. */ dung?: SavedDung; /** Só nas ilhas em que quem se mexe se ouve. */ noise?: true; /** Só nas ilhas em que a fruta pode ser venenosa. */ poison?: SavedPoison; /** Só nas ilhas em que se grita. */ shout?: true; /** Só nas ilhas em que todos decidem ao mesmo tempo. */ atOnce?: true; /** Só nas ilhas em que se morde de dentro de uma toca. */ ambush?: Ambush; /** Só nas ilhas em que as árvores roídas cheiram. */ outcry?: SavedOutcry; /** Só nas ilhas em que a forma do corpo se herda. */ shape?: Figure; /** Só nas ilhas em que nascem serras, e nas que têm marés. */ crust?: true; remains?: number; /** Só nos mundos com placas. */ plates?: true; /** Enquanto não houver terra nenhuma. */ sunken?: true; ebb?: true; /** Só nas ilhas com uma lua. */ moon?: SavedMoon; /** Só nas ilhas em que faz mais frio em cima das serras. */ peaks?: true; /** Só nas ilhas em que é preciso dormir. */ sleep?: Sleep; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; /** Só nos mundos com equador e eras: onde vivia cada espécie no último auge. */ trail?: Trail; rain?: number; weight?: true; /** Só nas ilhas em que a água segura o peso. */ buoy?: Buoy; /** Só nas ilhas em que se nasce pequeno. */ childhood?: true; /** Só nas ilhas em que todos começam com o mesmo corpo. */ flesh?: true; /** Só nas ilhas em que nem toda a comida serve para fazer crias. */ quality?: true; /** Só nas ilhas com barriga. */ stomach?: true; /** Só nas ilhas em que o cheiro diz de onde vem, e as árvores têm perfume. */ perfume?: true; /** Só nas ilhas em que se sente o frio e o calor. */ warmth?: true; /** Só nas ilhas a que ninguém volta do mar. */ alone?: true; /** Só nas ilhas em que quem voa pesca. */ seabirds?: Seabirds; /** Só nas ilhas em que se bebe do mar. */ salty?: true; origin?: Origin; /** Só nas ilhas em que a vida começa no mar. */ brine?: SavedBrine; /** Só nas ilhas com fontes. */ springs?: SavedSprings; /** Só nas ilhas em que a terra começa nua. */ verdure?: SavedVerdure; /** Só nas ilhas em que as sementes viajam na barriga. */ seeds?: Seed[]; /** Só nas ilhas em que se guarda comida. */ larder?: Larder; /** Só nas ilhas com vento. */ air?: { fruit: string; meat: string; hunt?: string }; /** Só nas ilhas em que se aprende com o que acontece. */ lessons?: true; slips?: true; tide?: Tide; /** Só nas ilhas em que a terra muda. */ geo?: SavedGeography; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; /** Só nos mundos que começaram só com mar. */ open?: true; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com vários ataques. */ attacks?: Foes; /** Só nas ilhas com encontros. */ encounters?: [string, Pair][]; /** Só nas ilhas em que se escolhe o par. */ courtship?: [string, Couple][]; /** Só nas ilhas com olhos de noite. */ nights?: Nights; /** Só nas ilhas com erva. */ grass?: Omit<Grass, 'lawn'> & { lawn: string }; /** Só nas ilhas em que as árvores disputam a luz. */ thicket?: Thicket; /** Só nas ilhas em que se comem as folhas. */ leaves?: Leafage; /** Só nas ilhas em que se caça em companhia. */ company?: Company; /** Só nas ilhas com fundo do mar. */ depths?: Depths; /** Só nas ilhas com tocas. */ burrows?: Omit<Burrows, 'roots' | 'work'> & { roots: string; work: [number, number][] }; /** Só nas ilhas com cheiro. */ marks?: { scent: string; held: number[] }; /** Só nas ilhas com um vulcão. */ craters?: SavedCraters; /** Só nos mundos em que a terra treme. */ quakes?: SavedQuakes; /** Só nos mundos em que a água tem ar. */ seaAir?: SavedSeaAir; /** Só onde as algas precisam de sais. */ salts?: SavedSalts; /** Só onde o gelo mata a erva e as algas. */ strains?: SavedStrains; volcano?: SavedVolcano; /** Só nas ilhas com carraças. */ cleaning?: Cleaning; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
+  year: World['year']; records: World['records']; /** Só onde o mundo dá a volta. */ round?: true; /** Só onde a pele de quem nada seca em terra. */ drying?: Drying; /** Só onde um corpo pode passar do maior de sempre. */ giants?: Giants; /** Só onde se aprende com a família. */ kinfolk?: Kinfolk; /** Só onde se pode coar o plâncton. */ sieve?: Sieve; /** Só onde se pode repartir. */ sharing?: Sharing; /** Só onde uma boca aberta engole quem lá cabe. */ gulp?: Gulp; /** Só onde se pode ficar preso ao fundo. */ anchors?: Anchors; /** Só onde as conchas fazem pedra. */ reef?: SavedReef; /** Só onde a madeira que o mar tapa fica no fundo. */ trunks?: SavedSunken; /** Só onde as raízes do mangal escondem quem é pequeno. */ stilts?: Stilts; /** Só onde se lembra de quem deu. */ repaying?: Repaying; /** Só onde se repara em quem dá. */ fame?: Fame; /** Só onde uma cria leva tempo a formar-se. */ nursery?: SavedNursery; /** Só onde uns se atiram a quem morde os outros. */ defending?: Defending; /** Só onde se pode vigiar o que se deixou no chão. */ ward?: Ward; /** Só onde se pode sentir e aquecer os seus. */ tending?: Tending; /** Só onde o corpo pode mudar de meio ao crescer. */ moult?: Moult; /** Só onde um enxame pode viver do estrume. */ beetles?: Beetles; /** Só onde um enxame pode fiar. */ webs?: Webs; /** Só onde se pode dormir fundo. */ torpor?: Torpor; /** Só onde quem raspa a rocha raspa quem lá está. */ rasp?: Rasp; /** Só onde o sangue cheira. */ gore?: Gore; /** Só onde o ar guarda calor. */ gas?: SavedGas; /** Só onde os cardumes são vivos: o plâncton. */ soup?: string; /** Só nas ilhas em que o mundo se complica aos poucos. */ dawn?: Dawn; /** Só nas ilhas em que há disfarces. */ guise?: true; /** Só nas ilhas em que há jubas. */ display?: Display; /** Só nas ilhas em que a fruta tem sabores. */ flavours?: Flavours; /** Só nas ilhas com mato. */ brush?: SavedBrush; /** Só nas ilhas com fogo. */ fire?: SavedFire; /** Só nas ilhas com festas de fruta. */ feast?: SavedFeast; /** Só nas ilhas em que a fruta verde pode ser dura. */ unripe?: Unripe; /** Só nas ilhas em que as árvores crescem. */ saplings?: Saplings; /** Só nas ilhas com mangal. */ mangroves?: SavedMangroves; /** Só nas ilhas em que as árvores podem dar seiva doce. */ guards?: Guards; /** Só nas ilhas em que uma semente pode ter pai. */ pollen?: SavedPollen; /** Só nas ilhas em que se morre à sombra. */ gloom?: Gloom; /** Só nas ilhas com árvores de inverno. */ winter?: Deciduous; /** Só nas ilhas com pinhas. */ cones?: Cones; /** Só nas ilhas em que a erva tem um gene. */ tussock?: SavedTussock; /** Só nas ilhas em que o limite das árvores está no sítio. */ clearings?: true; /** Só nas ilhas com o parasita de duas casas. */ lodgers?: SavedLodgers; /** Só nas ilhas em que o ritmo do corpo se herda. */ paced?: true; /** Só nas ilhas com mós. */ mills?: Mills; /** Só nas ilhas com represas. */ dams?: SavedDams; /** Só nas ilhas em que as ligações podem ficar por fechar. */ tuning?: { told: boolean; days: number }; /** Só nas ilhas em que se pode nascer por acabar. */ raising?: SavedRaising; /** Só nas ilhas em que quanto se vive se herda. */ lasting?: SavedLasting; /** Só nas ilhas em que se pode gostar das crias. */ fondness?: SavedFondness; /** Só nas ilhas em que as crias aprendem com quem as gerou. */ upbringing?: { told: boolean }; /** Só nas ilhas com estrume. */ dung?: SavedDung; /** Só nas ilhas em que quem se mexe se ouve. */ noise?: true; /** Só nas ilhas em que a fruta pode ser venenosa. */ poison?: SavedPoison; /** Só nas ilhas em que se grita. */ shout?: true; /** Só nas ilhas em que todos decidem ao mesmo tempo. */ atOnce?: true; /** Só nas ilhas em que se morde de dentro de uma toca. */ ambush?: Ambush; /** Só nas ilhas em que as árvores roídas cheiram. */ outcry?: SavedOutcry; /** Só nas ilhas em que a forma do corpo se herda. */ shape?: Figure; /** Só nas ilhas em que nascem serras, e nas que têm marés. */ crust?: true; remains?: number; /** Só nos mundos com placas. */ plates?: true; /** Enquanto não houver terra nenhuma. */ sunken?: true; ebb?: true; /** Só nas ilhas com uma lua. */ moon?: SavedMoon; /** Só nas ilhas em que faz mais frio em cima das serras. */ peaks?: true; /** Só nas ilhas em que é preciso dormir. */ sleep?: Sleep; houses?: [number, House][]; ways?: (Way | null)[]; plagues?: Plague[]; nextPlague?: number; climate?: Climate; /** Só nos mundos com equador e eras: onde vivia cada espécie no último auge. */ trail?: Trail; rain?: number; weight?: true; /** Só nas ilhas em que a água segura o peso. */ buoy?: Buoy; /** Só nas ilhas em que se nasce pequeno. */ childhood?: true; /** Só nas ilhas em que todos começam com o mesmo corpo. */ flesh?: true; /** Só nas ilhas em que nem toda a comida serve para fazer crias. */ quality?: true; /** Só nas ilhas com barriga. */ stomach?: true; /** Só nas ilhas em que o cheiro diz de onde vem, e as árvores têm perfume. */ perfume?: true; /** Só nas ilhas em que se sente o frio e o calor. */ warmth?: true; /** Só nas ilhas a que ninguém volta do mar. */ alone?: true; /** Só nas ilhas em que quem voa pesca. */ seabirds?: Seabirds; /** Só nas ilhas em que se bebe do mar. */ salty?: true; origin?: Origin; /** Só nas ilhas em que a vida começa no mar. */ brine?: SavedBrine; /** Só nas ilhas com fontes. */ springs?: SavedSprings; /** Só nas ilhas em que a terra começa nua. */ verdure?: SavedVerdure; /** Só nas ilhas em que as sementes viajam na barriga. */ seeds?: Seed[]; /** Só nas ilhas em que se guarda comida. */ larder?: Larder; /** Só nas ilhas com vento. */ air?: { fruit: string; meat: string; hunt?: string }; /** Só nas ilhas em que se aprende com o que acontece. */ lessons?: true; slips?: true; tide?: Tide; /** Só nas ilhas em que a terra muda. */ geo?: SavedGeography; /** Só nos mundos maiores do que uma ilha. */ size?: number; isles?: boolean; /** Só nos mundos que começaram só com mar. */ open?: true; breath?: true; /** Só nas ilhas com asas. */ wings?: Flock; taste?: Taste; /** Só nas ilhas com carapaça e dentes. */ armour?: Arms; /** Só nas ilhas com rios. */ rivers?: true; /** Só nas ilhas com vários ataques. */ attacks?: Foes; /** Só nas ilhas com encontros. */ encounters?: [string, Pair][]; /** Só nas ilhas em que se escolhe o par. */ courtship?: [string, Couple][]; /** Só nas ilhas com olhos de noite. */ nights?: Nights; /** Só nas ilhas com erva. */ grass?: Omit<Grass, 'lawn'> & { lawn: string }; /** Só nas ilhas em que as árvores disputam a luz. */ thicket?: Thicket; /** Só nas ilhas em que se comem as folhas. */ leaves?: Leafage; /** Só nas ilhas em que se caça em companhia. */ company?: Company; /** Só nas ilhas com fundo do mar. */ depths?: Depths; /** Só nas ilhas com tocas. */ burrows?: Omit<Burrows, 'roots' | 'work'> & { roots: string; work: [number, number][] }; /** Só nas ilhas com cheiro. */ marks?: { scent: string; held: number[] }; /** Só nas ilhas com um vulcão. */ craters?: SavedCraters; /** Só nos mundos em que a terra treme. */ quakes?: SavedQuakes; /** Só nos mundos em que a água tem ar. */ seaAir?: SavedSeaAir; /** Só onde as algas precisam de sais. */ salts?: SavedSalts; /** Só onde o gelo mata a erva e as algas. */ strains?: SavedStrains; volcano?: SavedVolcano; /** Só nas ilhas com carraças. */ cleaning?: Cleaning; /** Só onde o cérebro cresce: o próximo número de origem. */ minds?: number; /** Só nas ilhas com insetos. */ insects?: Omit<Insects, 'swarms'> & { swarms: Omit<Swarm, 'hit'>[] };
   creatures: (Omit<Creature, 'stage' | 'size' | 'lore' | 'tuned' | 'genome' | 'out' | 'gave' | 'got' | 'r' | 'emax' | 'vmax' | 'range' | 'cosFov' | 'life' | 'upkeep' | 'gait' | 'neurons' | 'mind' | 'wind' | 'down' | 'wing' | 'lift' | 'reach' | 'likes' | 'hunch' | 'shell' | 'teeth' | 'water' | 'flask' | 'kit' | 'dose' | 'held' | 'memory' | 'struck' | 'wait' | 'court' | 'menu' | 'grazed' | 'fodder' | 'browsed' | 'neck' | 'stature' | 'prey' | 'bit' | 'bites' | 'shared' | 'hours' | 'dive' | 'lung' | 'under' | 'haul' | 'claws' | 'den' | 'nap' | 'tubers' | 'hid' | 'spade' | 'bared' | 'ready' | 'toll' | 'mites' | 'gleaned' | 'picking' | 'build' | 'lent' | 'groomed' | 'legs' | 'well' | 'basket' | 'scraped' | 'caught' | 'swooped' | 'busy' | 'winter' | 'stuff' | 'belly' | 'holds' | 'tempo' | 'gritty' | 'aroma' | 'temp' | 'anchor' | 'stock' | 'still' | 'tired' | 'asleep'> & { still?: number; tired?: number; asleep?: boolean; aroma?: number; anchor?: number; stock?: number; stuff?: number; belly?: Belly; temp?: number; caught?: number; well?: number; basket?: Basket; busy?: number; winter?: Winter; mites?: number; gleaned?: Part; den?: number; nap?: number; tubers?: Part; bared?: number; ready?: number; toll?: [number, number]; lung?: number; under?: boolean; haul?: Haul; prey?: number; bit?: number; bites?: Bites; shared?: number; hours?: Hours; wait?: number; menu?: Menu; fodder?: Menu; dose?: number; held?: number; genome: string; out: number[]; wind?: number; water?: number; memory?: Memory; struck?: number; down?: number; lore?: SavedLore; likes?: Likes; tuned?: SavedTuned; hunch?: Hunch })[];
   species: (Omit<Species, 'founder'> & { founder: string })[];
   trees: Tree[]; food: { x: number[]; y: number[]; kind: number[]; born: number[]; value: number[]; /** Os genes de cada banana, por ordem, quatro a quatro, ou seis a seis na segunda versão da flora. */ genes?: number[]; /** Onde a fruta engana, a cor de cada alimento. */ tint?: number[]; /** Onde se disputa a luz, a copa da mãe de cada fruto. */ crown?: number[]; /** Onde se caça em companhia, o morto de que veio cada pedaço de carne ainda guardado, ou 0. */ dead?: number[]; /** Onde há ovos, qual deles é cada alimento, ou 0. */ egg?: number[]; /** Onde há o parasita de duas casas, a larva que está em cada pedaço de carne (ver `fw`). */ guest?: number[]; /** Onde se comem as folhas, a altura da mãe de cada banana. */ tall?: number[]; /** Nas ilhas com barriga, a parte de cada alimento que ainda ninguém comeu. */ left?: number[] };
@@ -405,6 +406,12 @@ export class World {
   /** Se a pele de quem nada seca fora de água (ver drying.ts), ou null. Só pesa onde há sede. Liga-se com `parch`, também numa ilha já viva, e guarda-se com ela. */
   drying: Drying | null = null;
   /** A partir daqui quem é feito para nadar perde mais água em terra. Não gasta a sorte da ilha. */
+  curl(): void {
+    if (!GLOBE) throw new Error('para o mundo dar a volta é preciso arrancar com VOLTA=1'); this.globe = true; const g = this.geo; if (!g) return;
+    g.root = hem(g.root); if (g.next) { g.next = hem(g.next); if (g.waters) g.waters = basin(g.next, this.sea, this.rain, this.climate?.equator); } this.reland(hem(this.terrain.elevation));
+  }
+  /** Se quem sai por um lado entra pelo outro (ver round.ts). A conta vale para o processo inteiro; isto diz só que a borda já foi cosida, com `curl`, e guarda-se com a ilha. */
+  globe = false;
   parch(): void { this.drying = { told: !!this.landBodied() }; }
   /** Uma espécie com corpo de terra, se já houver alguma: conta-se com quanto nada um crescido. */
   private landBodied(): [species: number, alive: number, swims: number] | null {
@@ -949,12 +956,12 @@ export class World {
   private heedCall(c: Creature, range: number, cos: number, sin: number): void {
     let best = range * range, mate: Creature | null = null; this.call[0] = this.call[1] = 0;
     for (const o of this.biters[familyOf(c.genome[G.hue]!)]!) {
-      const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy;
+      const dx = across(o.x - c.x), dy = o.y - c.y, d = dx * dx + dy * dy;
       if (o === c || o.health <= 0 || o.hid && o.hid !== c.hid && this.tick >= o.bared || o.prey === c.id || d >= best || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
       best = d; mate = o;
     }
     if (!mate) return;
-    const d = Math.sqrt(best) + 1e-6, side = ((mate.y - c.y) * cos - (mate.x - c.x) * sin) / d; this.call[0] = 1 - d / range; this.call[1] = this.misled ? this.misled(c, mate, side) : side;
+    const d = Math.sqrt(best) + 1e-6, side = ((mate.y - c.y) * cos - across(mate.x - c.x) * sin) / d; this.call[0] = 1 - d / range; this.call[1] = this.misled ? this.misled(c, mate, side) : side;
   }
   /** Toma nota de uma dentada de `c` em `o`. Quando são vários a morder e a presa está em perigo, a caçada passa a ver-se. */
   private join(c: Creature, o: Creature): void {
@@ -1072,7 +1079,7 @@ export class World {
   /** Quanto mais depressa crescem as plantas nesta casa por causa do estrume. */
   dunged(i: number): number { return this.dung ? lush(this.dung.chem[i]!) : 1; }
   /** Onde cai o que este bicho larga: onde ele está, a não ser numa experiência. Aí é onde está outro, sempre o mesmo enquanto forem os mesmos vivos. */
-  private squat(c: Creature): number { const o = this.dungAstray && this.creatures.length ? this.creatures[(Math.imul(c.id ^ this.seed, 0x9e3779b1) >>> 0) % this.creatures.length]! : c; return tileAt(clamp(o.x, 0, W - 1), clamp(o.y, 0, H - 1)); }
+  private squat(c: Creature): number { const o = this.dungAstray && this.creatures.length ? this.creatures[(Math.imul(c.id ^ this.seed, 0x9e3779b1) >>> 0) % this.creatures.length]! : c; return tileAt(lon(o.x, 0, W - 1), clamp(o.y, 0, H - 1)); }
   private void(c: Creature, d: Dung, part?: number): void { const i = this.squat(c); dropDung(d, c.id, i, this.terrain.elevation[i]! <= this.sea || !!this.now?.fresh[i], part); }
   /** No fim do ano. O primeiro pedaço de terra que ficou bem mais rico do que era é notícia. */
   private lookForGarden(d: Dung): void {
@@ -1091,7 +1098,7 @@ export class World {
   private thickenAll(b: Brush): void {
     const cap = this.brushCaps(), was = b.wood, now = new Float32Array(was.length), over = this.canopy(), pace = BRUSH_GROW * this.growth, force = this.climate?.force ?? 0, equator = this.climate?.equator;
     for (let i = 0; i < now.length; i++) {
-      if (!cap[i]) continue; const x = i % TW, beside = ((x ? was[i - 1]! : 0) + (x < TW - 1 ? was[i + 1]! : 0) + (was[i - TW] ?? 0) + (was[i + TW] ?? 0)) / 4, v = was[i]!;
+      if (!cap[i]) continue; const beside = ((was[westOf(i)] ?? 0) + (was[eastOf(i)] ?? 0) + (was[i - TW] ?? 0) + (was[i + TW] ?? 0)) / 4, v = was[i]!;
       now[i] = thicken(v, beside, cap[i]!, pace * this.brushDamp(i) * vigour(i, 0, force, this.drift, equator)); if (now[i]! < v && over[i]) b.year[2] += v - now[i]!;
     }
     b.wood = now;
@@ -1155,7 +1162,7 @@ export class World {
     if (this.shadesRev === this.treesRev) return this.shades; this.shadesRev = this.treesRev;
     const all = this.shades = new Array<Tree | undefined>(this.terrain.elevation.length), away = new Map<number, number>(), n = Math.ceil(UNDER / TILE);
     for (const t of this.trees) for (let y = Math.floor(t.y / TILE) - n; y <= Math.floor(t.y / TILE) + n; y++) for (let x = Math.floor(t.x / TILE) - n; x <= Math.floor(t.x / TILE) + n; x++) {
-      const d = Math.hypot((x + 0.5) * TILE - t.x, (y + 0.5) * TILE - t.y), i = y * TW + x; if (x < 0 || y < 0 || x >= TW || i >= all.length || d >= (away.get(i) ?? UNDER)) continue;
+      const d = Math.hypot(across((x + 0.5) * TILE - t.x), (y + 0.5) * TILE - t.y), i = y * TW + column(x); if (!GLOBE && (x < 0 || x >= TW) || y < 0 || i >= all.length || d >= (away.get(i) ?? UNDER)) continue;
       away.set(i, d); all[i] = t;
     }
     return all;
@@ -1203,7 +1210,7 @@ export class World {
     k.told = true; this.emit('limpadores', { id: best.id, nome: best.name, parte: Math.round(part * 100), total: best.count });
   }
   /** Comeu: `gain` é o que esta boca tira da comida. É por aqui que passa tudo o que se come. */
-  private fed(c: Creature, gain: number, fare: Fare, /** a energia que a comida tinha: é ela que ocupa lugar */ raw = gain): void { this.dined?.(c, gain, fare, raw); if (this.salts && fare === GREENS && this.inSea(tileAt(clamp(c.x, 0, W - 1), clamp(c.y, 0, H - 1)))) this.salts.eaten(c.id, raw); if (this.dung) { const i = tileAt(clamp(c.x, 0, W - 1), clamp(c.y, 0, H - 1)), wet = this.terrain.elevation[i]! <= this.sea; if (wet || fare !== PROTEIN) swallowDung(this.dung, c.id, i, raw, wet); } if (this.lodgers && fare !== PROTEIN) this.lodgers.swallow(c.id, tileAt(clamp(c.x, 0, W - 1), clamp(c.y, 0, H - 1)), raw, this.tick, fate(this.seed, c.id, this.tick, 0x40000000)); if (this.stomach) this.stow(c, gain, fare, raw); else this.absorb(c, gain, fare); if (this.larder && this.season === 3) c.winter[1] += gain; if (c.lore) c.lore.joy += gain / c.emax; if (c.tuned) c.tuned.joy += gain / c.emax; if (this.brine) c.basket[1] += gain; if (this.cleaning) { c.gleaned[1] += gain; this.cleaning.year[2] += gain; } if (this.burrows) { c.tubers[1] += gain; this.burrows.dug[1] += gain; } if (this.nights) { const v = this.nights.year; c.hours[1] += gain; v[1] += gain; if (isNight(this.tick)) { c.hours[0] += gain; v[0] += gain; } } if (this.depths) { c.haul[1] += gain; this.depths.year[1] += gain; } if (this.leaves) { c.fodder[1] += gain; this.leaves.year[1] += gain; } if (!this.grass) return; c.menu[1] += gain; this.grass.year[1] += gain; }
+  private fed(c: Creature, gain: number, fare: Fare, /** a energia que a comida tinha: é ela que ocupa lugar */ raw = gain): void { this.dined?.(c, gain, fare, raw); if (this.salts && fare === GREENS && this.inSea(tileAt(lon(c.x, 0, W - 1), clamp(c.y, 0, H - 1)))) this.salts.eaten(c.id, raw); if (this.dung) { const i = tileAt(lon(c.x, 0, W - 1), clamp(c.y, 0, H - 1)), wet = this.terrain.elevation[i]! <= this.sea; if (wet || fare !== PROTEIN) swallowDung(this.dung, c.id, i, raw, wet); } if (this.lodgers && fare !== PROTEIN) this.lodgers.swallow(c.id, tileAt(lon(c.x, 0, W - 1), clamp(c.y, 0, H - 1)), raw, this.tick, fate(this.seed, c.id, this.tick, 0x40000000)); if (this.stomach) this.stow(c, gain, fare, raw); else this.absorb(c, gain, fare); if (this.larder && this.season === 3) c.winter[1] += gain; if (c.lore) c.lore.joy += gain / c.emax; if (c.tuned) c.tuned.joy += gain / c.emax; if (this.brine) c.basket[1] += gain; if (this.cleaning) { c.gleaned[1] += gain; this.cleaning.year[2] += gain; } if (this.burrows) { c.tubers[1] += gain; this.burrows.dug[1] += gain; } if (this.nights) { const v = this.nights.year; c.hours[1] += gain; v[1] += gain; if (isNight(this.tick)) { c.hours[0] += gain; v[0] += gain; } } if (this.depths) { c.haul[1] += gain; this.depths.year[1] += gain; } if (this.leaves) { c.fodder[1] += gain; this.leaves.year[1] += gain; } if (!this.grass) return; c.menu[1] += gain; this.grass.year[1] += gain; }
   /** O corpo recebeu energia de comida: na boca, ou só depois de digerida, onde há barriga. */
   private absorb(c: Creature, gain: number, fare: Fare): void { if (this.quality) c.stuff = Math.min(HOLDS * c.emax, c.stuff + gain * matter(fare, this.evenFare)); if (this.flesh) c.grown! += gain; if (c.made !== undefined) this.build(c, gain); if (c.stage < GROWN) this.fillOut(c); }
   /** A partir daqui há barriga. Só para as experiências, com `even` toda a comida enche e demora o mesmo. */
@@ -1246,7 +1253,7 @@ export class World {
   private enterHole(c: Creature, h: Hole): void { h.n++; h.used = this.tick; c.den = h.id; c.hid = this.holesNumb ? 0 : h.id; if (this.ambush) c.ready = this.tick + COVER; }
   /** A toca em cima da qual está. Nunca há duas tão perto. */
   private holeBy(c: Creature): Hole | null {
-    const at = tileAt(c.x, c.y); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const h = this.holeAt.get(at + dy * TW + dx); if (h && (h.x - c.x) ** 2 + (h.y - c.y) ** 2 <= MOUTH ** 2) return h; } return null;
+    const at = tileAt(c.x, c.y); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const h = this.holeAt.get(nextTo(at, dx, dy)); if (h && across(h.x - c.x) ** 2 + (h.y - c.y) ** 2 <= MOUTH ** 2) return h; } return null;
   }
   /** Quem está parado em cima de uma toca, cabe e tem lugar, entra. Sai quem trepar até deixar de estar em cima dela. */
   private nestle(c: Creature, force: number, s?: Stride): void {
@@ -1266,7 +1273,7 @@ export class World {
     }
     const old = this.holeAt.get(at); if (old) { if (b.wide && c.r > fitOf(old)) { const more = (b.work.get(at) ?? 0) + effort; if (more < widening(fitOf(old), c.r)) b.work.set(at, more); else { b.work.delete(at); this.enlarge(b, old, c); } } return; }
     if (b.holes.length >= MOST) return; const { x, y } = middle(at), done = (b.work.get(at) ?? 0) + effort;
-    const need = b.wide && c.r > FITS ? widening(0, c.r) : WORK; if (done < need || b.holes.some((h) => (h.x - x) ** 2 + (h.y - y) ** 2 < APART ** 2)) { b.work.set(at, Math.min(need, done)); return; }
+    const need = b.wide && c.r > FITS ? widening(0, c.r) : WORK; if (done < need || b.holes.some((h) => across(h.x - x) ** 2 + (h.y - y) ** 2 < APART ** 2)) { b.work.set(at, Math.min(need, done)); return; }
     const h: Hole = { id: b.next++, at, x, y, born: this.tick, used: this.tick, n: 0 }; b.holes.push(h); this.holeAt.set(at, h); b.work.delete(at); if (b.wide && c.r > FITS) this.enlarge(b, h, c);
   }
   /** A partir daqui cada um cava à sua medida. As tocas que já há ficam como estão, até alguém as alargar. */
@@ -1279,8 +1286,8 @@ export class World {
   /** Sente a toca mais próxima à distância da vista. Dentro de uma, é essa. */
   private nose(c: Creature, range: number, cos: number, sin: number, b: Burrows): void {
     let best = range * range, at: Hole | null = null; this.mouth[0] = this.mouth[1] = 0;
-    for (let i = 0; i < b.holes.length; i++) { const h = b.holes[i]!, dx = h.x - c.x; if (dx > range || dx < -range) continue; const dy = h.y - c.y, d = dx * dx + dy * dy; if (d < best) { best = d; at = h; } }
-    if (at) { const d = Math.sqrt(best) + 1e-6; this.mouth[0] = 1 - d / range; this.mouth[1] = ((at.y - c.y) * cos - (at.x - c.x) * sin) / d; }
+    for (let i = 0; i < b.holes.length; i++) { const h = b.holes[i]!, dx = across(h.x - c.x); if (dx > range || dx < -range) continue; const dy = h.y - c.y, d = dx * dx + dy * dy; if (d < best) { best = d; at = h; } }
+    if (at) { const d = Math.sqrt(best) + 1e-6; this.mouth[0] = 1 - d / range; this.mouth[1] = ((at.y - c.y) * cos - across(at.x - c.x) * sin) / d; }
   }
   /** A partir daqui quem está numa toca pode morder quem passa, e a ilha tem de ter tocas. Só para as experiências, com `numb` essas dentadas não fazem mal. */
   lurk(numb = false): void { if (!this.burrows) this.burrow(); this.ambush = { told: false }; this.ambushNumb = numb; }
@@ -1346,7 +1353,7 @@ export class World {
   private filter(c: Creature, soup: Float32Array, swim: number, saved: number): number {
     const held = this.moored(c); let i = this.under(c, soup);
     // A quem está preso, a água que lhe passa pela boca vem de um sítio qualquer à volta.
-    if (held) { const a = fate(this.seed, c.id, this.tick, 0x10000000) * 6.2832, d = FROM * Math.sqrt(fate(this.seed, c.id, this.tick, 0x18000000)), k = tileAt(clamp(c.x + Math.cos(a) * d, 0, W - 1), clamp(c.y + Math.sin(a) * d, 0, H - 1)); if (this.inSea(k)) i = k; }
+    if (held) { const a = fate(this.seed, c.id, this.tick, 0x10000000) * 6.2832, d = FROM * Math.sqrt(fate(this.seed, c.id, this.tick, 0x18000000)), k = tileAt(lon(c.x + Math.cos(a) * d, 0, W - 1), clamp(c.y + Math.sin(a) * d, 0, H - 1)); if (this.inSea(k)) i = k; }
     const p = soup[i]!; if (p <= 0 || !this.inSea(i)) return 0;
     let part = strainOut(c.r, held ? STREAM : Math.abs(c.v), c.genome[G.sieve]!, p); part *= this.fits(c, worth(part), GREENS); const raw = worth(part), gain = Math.min(this.spare(c), part * SOUP / THIN * yields(swim, c.genome[G.diet]!));
     if (this.atOnce) this.atOnce.owe(soup, i, part); else soup[i] = p - part; this.bank(c, gain, saved); this.fed(c, gain, GREENS, raw); return gain;
@@ -1365,10 +1372,10 @@ export class World {
   amongRoots(x: number, y: number): boolean {
     if (!this.stilts) return false; const e = this.terrain.elevation;
     if (this.rooting?.rev !== this.treesRev) {
-      const at = new Map<number, Tree[]>(); for (const t of this.trees) { if (e[tileAt(t.x, t.y)]! > this.sea) continue; const seen = new Set<number>(); for (let dy = -ROOTS_TO; dy <= ROOTS_TO; dy += ROOTS_TO / 2) for (let dx = -ROOTS_TO; dx <= ROOTS_TO; dx += ROOTS_TO / 2) seen.add(tileAt(clamp(t.x + dx, 0, W - 1), clamp(t.y + dy, 0, H - 1))); for (const i of seen) { const all = at.get(i); if (all) all.push(t); else at.set(i, [t]); } }
+      const at = new Map<number, Tree[]>(); for (const t of this.trees) { if (e[tileAt(t.x, t.y)]! > this.sea) continue; const seen = new Set<number>(); for (let dy = -ROOTS_TO; dy <= ROOTS_TO; dy += ROOTS_TO / 2) for (let dx = -ROOTS_TO; dx <= ROOTS_TO; dx += ROOTS_TO / 2) seen.add(tileAt(lon(t.x + dx, 0, W - 1), clamp(t.y + dy, 0, H - 1))); for (const i of seen) { const all = at.get(i); if (all) all.push(t); else at.set(i, [t]); } }
       this.rooting = { rev: this.treesRev, at };
     }
-    return !!this.rooting.at.get(tileAt(x, y))?.some((t) => !t.full && among(t.x - x, t.y - y, t.size ?? 1) && e[tileAt(t.x, t.y)]! <= this.sea);
+    return !!this.rooting.at.get(tileAt(x, y))?.some((t) => !t.full && among(across(t.x - x), t.y - y, t.size ?? 1) && e[tileAt(t.x, t.y)]! <= this.sea);
   }
   /** É notícia a primeira vez que as crias param entre as raízes bem mais do que os crescidos. */
   private lookForCradle(s: Stilts): void {
@@ -1378,7 +1385,7 @@ export class World {
   /** O que o mar tapou entre estas árvores fica no fundo. É notícia a primeira vez que tapa uma floresta. */
   private sinkTrees(under: (x: number, y: number) => boolean): void {
     const v = this.trunks; if (!v) return; const lost = this.trees.filter((t) => under(t.x, t.y) && !this.steeped(tileAt(t.x, t.y), t.genes)); for (const t of lost) v.sink(tileAt(t.x, t.y), t.tall ?? 0.5, t.size ?? 1);
-    if (v.told || lost.length < FOREST) return; v.told = true; const near = (a: Tree): number => lost.filter((t) => Math.hypot(t.x - a.x, t.y - a.y) < 12 * TILE).length, at = lost.map((t) => [near(t), t] as const).reduce((a, b) => b[0] > a[0] ? b : a)[1];
+    if (v.told || lost.length < FOREST) return; v.told = true; const near = (a: Tree): number => lost.filter((t) => Math.hypot(across(t.x - a.x), t.y - a.y) < 12 * TILE).length, at = lost.map((t) => [near(t), t] as const).reduce((a, b) => b[0] > a[0] ? b : a)[1];
     this.emit('floresta afogada', { x: Math.round(at.x), y: Math.round(at.y), onde: this.whereabouts(at.x, at.y), arvores: lost.length });
   }
   cement(): void { if (!this.anchors) throw new Error('para haver recifes é preciso que haja quem se prenda ao fundo'); this.reef = new Reef(); }
@@ -1395,7 +1402,7 @@ export class World {
   private accrete(v: Reef): void {
     for (const c of this.creatures) if (this.moored(c)) v.lay(tileAt(c.x, c.y), c.r, LAYS / YEAR);
     if (this.tick % DAY) return; v.wear(DAY / YEAR); if (v.told || v.shells.size < REEF_BIG) return; const [at, n] = v.best(TW); if (n < REEF_BIG) return; v.told = true;
-    const x = (at % TW + 0.5) * TILE, y = (Math.floor(at / TW) + 0.5) * TILE, by = new Map<number, number>(); for (const c of this.creatures) if (Math.hypot(c.x - x, c.y - y) < (REEF_NEAR + 1) * TILE && this.moored(c)) by.set(c.species, (by.get(c.species) ?? 0) + 1);
+    const x = (at % TW + 0.5) * TILE, y = (Math.floor(at / TW) + 0.5) * TILE, by = new Map<number, number>(); for (const c of this.creatures) if (Math.hypot(across(c.x - x), c.y - y) < (REEF_NEAR + 1) * TILE && this.moored(c)) by.set(c.species, (by.get(c.species) ?? 0) + 1);
     const top = [...by].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]; this.emit('recife', { casas: n, x: Math.round(x), y: Math.round(y), onde: this.whereabouts(x, y), ...(top && { id: top[0], nome: this.species.get(top[0])!.name }) });
   }
   /** A parte de `o` a que `c` chega: quem é pequeno e está entre as pedras do fundo do mar escapa às bocas grandes. */
@@ -1412,9 +1419,9 @@ export class World {
     const seen: [c: Creature, o: Creature, n: number][] = [];
     for (const o of this.creatures) {
       if (o.health <= 0 || !this.moored(o)) continue;
-      const far = o.r + this.widest, x0 = Math.max(0, Math.floor((o.x - far) / CELL)), x1 = Math.min(GW - 1, Math.floor((o.x + far) / CELL)), y0 = Math.max(0, Math.floor((o.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((o.y + far) / CELL));
-      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gx]!; i >= 0; i = this.cNext[i]!) {
-        const c = this.creatures[i]!; if (!c || c === o || c.health <= 0 || c.scraped !== this.tick || c.hid !== o.hid || c.under !== o.under || (o.x - c.x) ** 2 + (o.y - c.y) ** 2 > (OVER * (c.r + o.r)) ** 2) continue;
+      const far = o.r + this.widest, x0 = fromColumn(Math.floor((o.x - far) / CELL)), x1 = toColumn(Math.floor((o.x + far) / CELL), GW - 1), y0 = Math.max(0, Math.floor((o.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((o.y + far) / CELL));
+      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.cNext[i]!) {
+        const c = this.creatures[i]!; if (!c || c === o || c.health <= 0 || c.scraped !== this.tick || c.hid !== o.hid || c.under !== o.under || across(o.x - c.x) ** 2 + (o.y - c.y) ** 2 > (OVER * (c.r + o.r)) ** 2) continue;
         const n = rasps(c.r, c.tempo, pierce(o.shell, c.teeth) * this.cranny(o, c)); if (n > 0) seen.push([c, o, n]);
       }
     }
@@ -1432,10 +1439,10 @@ export class World {
     const seen: [d: number, by: Creature, o: Creature][] = [];
     for (const c of this.creatures) {
       const gene = c.genome[G.sieve]!; if (gene <= 0 || c.health <= 0 || c.asleep || c.hid || Math.abs(c.v) < UNDERWAY || !fitsIn(c.r, gene, 2) || this.wings && this.aloft(c) || !this.inSea(tileAt(c.x, c.y)) || !this.hungry(c)) continue;
-      const far = c.r * 1.5, x0 = Math.max(0, Math.floor((c.x - far) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + far) / CELL)), y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
-      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gx]!; i >= 0; i = this.cNext[i]!) {
+      const far = c.r * 1.5, x0 = fromColumn(Math.floor((c.x - far) / CELL)), x1 = toColumn(Math.floor((c.x + far) / CELL), GW - 1), y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
+      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.cNext[i]!) {
         const o = this.creatures[i]!; if (o === c || o.health <= 0 || o.hid || o.under !== c.under || !fitsIn(c.r, gene, o.r) || this.wings && this.aloft(o)) continue;
-        const dx = o.x - c.x, dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy); if (d > c.r + o.r || dx * Math.cos(c.a) + dy * Math.sin(c.a) < AHEAD * d || !this.inSea(tileAt(o.x, o.y)) || fate(this.seed, c.id, this.tick, o.id) >= CAUGHT * this.cranny(o, c)) continue;
+        const dx = across(o.x - c.x), dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy); if (d > c.r + o.r || dx * Math.cos(c.a) + dy * Math.sin(c.a) < AHEAD * d || !this.inSea(tileAt(o.x, o.y)) || fate(this.seed, c.id, this.tick, o.id) >= CAUGHT * this.cranny(o, c)) continue;
         seen.push([d, c, o]);
       }
     }
@@ -1476,8 +1483,8 @@ export class World {
   }
   private spot(c: Creature, range: number, cos: number, sin: number, d: Depths): void {
     let best = range * range, at: Shoal | null = null; this.glint[0] = this.glint[1] = 0;
-    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > range || dx < -range) continue; const dy = s.y - c.y, far = dx * dx + dy * dy; if (far < best && (this.loose(c, s) >= WORTH || c.dive > 0 && s.low >= WORTH)) { best = far; at = s; } }
-    if (at) { const far = Math.sqrt(best) + 1e-6; this.glint[0] = 1 - far / range; this.glint[1] = ((at.y - c.y) * cos - (at.x - c.x) * sin) / far; }
+    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = across(s.x - c.x); if (dx > range || dx < -range) continue; const dy = s.y - c.y, far = dx * dx + dy * dy; if (far < best && (this.loose(c, s) >= WORTH || c.dive > 0 && s.low >= WORTH)) { best = far; at = s; } }
+    if (at) { const far = Math.sqrt(best) + 1e-6; this.glint[0] = 1 - far / range; this.glint[1] = ((at.y - c.y) * cos - across(at.x - c.x) * sin) / far; }
   }
   /** A partir daqui a água segura o peso. */
   float(): void { this.buoy = { days: 0, told: false }; }
@@ -1508,7 +1515,7 @@ export class World {
   }
   /** Para a ficha: a temperatura do corpo, a de fora, para onde vai se ficar aqui parado, e o pelo. */
   private feverish(c: Creature): { temp: number; outside: number; to: number; fur: number } {
-    let n = 0; if (!this.aloof) for (const o of this.creatures) if (o !== c && o.hid === c.hid && (o.x - c.x) ** 2 + (o.y - c.y) ** 2 <= CLOSE * CLOSE) n++;
+    let n = 0; if (!this.aloof) for (const o of this.creatures) if (o !== c && o.hid === c.hid && across(o.x - c.x) ** 2 + (o.y - c.y) ** 2 <= CLOSE * CLOSE) n++;
     const air = this.outside(c, this.bathing(c), !!this.wings && this.aloft(c)), fur = c.genome[G.fur]!; return { temp: c.temp, outside: air, to: settles(huddled(air, n), retains(c.r, fur) * c.build.keep, 0, c.tempo), fur };
   }
   /** A partir daqui, quem voa pesca no mar e o vento leva-o. Sem asas, cardumes ou vento não havia regra, por isso traz os que faltarem. */
@@ -1551,9 +1558,9 @@ export class World {
   private rally(v: Defending): void {
     const hits: [by: Creature, to: Creature, harm: number, on: Creature][] = [], back: [Creature, Creature, number][] = [], seen = new Set<string>();
     for (const [c, o] of this.muggings) {
-      if (c.health <= 0) continue; const far = c.r + this.widest + LUNGE, x0 = Math.max(0, Math.floor((c.x - far) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + far) / CELL)), y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
-      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gx]!; i >= 0; i = this.cNext[i]!) {
-        const w = this.creatures[i]!; if (!w || w === c || w === o || w.health <= 0 || w.asleep || w.genome[G.defend]! <= 0 || w.hid !== c.hid || w.under !== c.under || (w.x - c.x) ** 2 + (w.y - c.y) ** 2 > (w.r + c.r + LUNGE) ** 2 || this.wings && this.aloft(w) !== this.aloft(c) || !gives(w.genome, o.genome)) continue;
+      if (c.health <= 0) continue; const far = c.r + this.widest + LUNGE, x0 = fromColumn(Math.floor((c.x - far) / CELL)), x1 = toColumn(Math.floor((c.x + far) / CELL), GW - 1), y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
+      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.cNext[i]!) {
+        const w = this.creatures[i]!; if (!w || w === c || w === o || w.health <= 0 || w.asleep || w.genome[G.defend]! <= 0 || w.hid !== c.hid || w.under !== c.under || across(w.x - c.x) ** 2 + (w.y - c.y) ** 2 > (w.r + c.r + LUNGE) ** 2 || this.wings && this.aloft(w) !== this.aloft(c) || !gives(w.genome, o.genome)) continue;
         // Um golpe por instante em cada atacante, morda ele quantos morder.
         const key = `${w.id} ${c.id}`; if (seen.has(key)) continue; seen.add(key); const gene = w.genome[G.defend]!; hits.push([w, c, clout(gene, w.r, c.r) * pierce(c.shell, w.teeth), o]); back.push([c, w, BACK * clout(gene, c.r, w.r) * pierce(w.shell, c.teeth)]); w.energy -= EFFORT * gene * w.emax;
       }
@@ -1579,11 +1586,11 @@ export class World {
     const own = this.belongings(), hits: [w: Creature, c: Creature, harm: number, back: number, what: Left][] = [];
     for (const [w, left] of own) {
       if (w.health <= 0 || w.asleep || w.hid) continue; const gene = w.genome[G.ward]!, far = w.r + this.widest + LUNGE, met = new Set<Creature>();
-      const x0 = Math.max(0, Math.floor((w.x - far) / CELL)), x1 = Math.min(GW - 1, Math.floor((w.x + far) / CELL)), y0 = Math.max(0, Math.floor((w.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((w.y + far) / CELL));
+      const x0 = fromColumn(Math.floor((w.x - far) / CELL)), x1 = toColumn(Math.floor((w.x + far) / CELL), GW - 1), y0 = Math.max(0, Math.floor((w.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((w.y + far) / CELL));
       for (const what of left) {
-        if ((what.x - w.x) ** 2 + (what.y - w.y) ** 2 > (far + this.widest + BESIDE) ** 2) continue;
-        for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gx]!; i >= 0; i = this.cNext[i]!) {
-          const c = this.creatures[i]!; if (!c || c === w || c.health <= 0 || met.has(c) || c.hid || c.under !== w.under || (w.x - c.x) ** 2 + (w.y - c.y) ** 2 > (w.r + c.r + LUNGE) ** 2 || (what.x - c.x) ** 2 + (what.y - c.y) ** 2 > (c.r + BESIDE) ** 2 || this.wings && this.aloft(w) !== this.aloft(c) || w.genome[G.own]! > 0 && gives(w.genome, c.genome)) continue;
+        if (across(what.x - w.x) ** 2 + (what.y - w.y) ** 2 > (far + this.widest + BESIDE) ** 2) continue;
+        for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.cNext[i]!) {
+          const c = this.creatures[i]!; if (!c || c === w || c.health <= 0 || met.has(c) || c.hid || c.under !== w.under || across(w.x - c.x) ** 2 + (w.y - c.y) ** 2 > (w.r + c.r + LUNGE) ** 2 || across(what.x - c.x) ** 2 + (what.y - c.y) ** 2 > (c.r + BESIDE) ** 2 || this.wings && this.aloft(w) !== this.aloft(c) || w.genome[G.own]! > 0 && gives(w.genome, c.genome)) continue;
           met.add(c); hits.push([w, c, HARDER * clout(gene, w.r, c.r) * pierce(c.shell, w.teeth), HARDER * BACK * clout(gene, c.r, w.r) * pierce(w.shell, c.teeth), what]); w.energy -= HARDER * EFFORT * gene * w.emax;
         }
       }
@@ -1593,7 +1600,7 @@ export class World {
       if (!v.told && !v.seen) v.seen = { by: w.id, to: c.id, at: this.tick, x: what.x, y: what.y, egg: what.egg, had: own.get(w)!.length };
     }
     const s = v.seen; if (!s || v.told || this.tick - s.at < AFTERWARDS) return; v.seen = null; const w = this.byId.get(s.by), c = this.byId.get(s.to);
-    if (!w || !c || w.health <= 0 || c.health <= 0 || (own.get(w)?.length ?? 0) < s.had || !own.get(w)!.some((l) => l.egg === s.egg && Math.hypot(l.x - s.x, l.y - s.y) < 1) || Math.hypot(c.x - s.x, c.y - s.y) < AWAY) return; v.told = true;
+    if (!w || !c || w.health <= 0 || c.health <= 0 || (own.get(w)?.length ?? 0) < s.had || !own.get(w)!.some((l) => l.egg === s.egg && Math.hypot(across(l.x - s.x), l.y - s.y) < 1) || Math.hypot(across(c.x - s.x), c.y - s.y) < AWAY) return; v.told = true;
     const a = this.species.get(w.species)?.name ?? '', b = this.species.get(c.species)?.name ?? ''; this.emit('vigiar', { x: Math.round(s.x), y: Math.round(s.y), id: w.id, nome: w.name ?? personName(w.id), especie: a, outro: c.name ?? personName(c.id), ...(a !== b && { outra: b }), ovo: s.egg ? 1 : 0, tinha: s.had });
   }
   /** A partir daqui cada um herda quanto sente os seus ovos e as suas crias, e os aquece. Começa a zero em todos. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
@@ -1607,11 +1614,11 @@ export class World {
       for (const k of this.creatures) if (k.parent && k.health > 0 && this.suckles(k)) { put(k.parent, k); if (k.sire) put(k.sire, k); }
       if (this.nursery?.eggs) for (let i = 0; i < this.nf; i++) if (this.fe[i] && this.fk[i]) { const d = { x: this.fx[i]!, y: this.fy[i]! }; put(this.layer.get(this.fe[i]!) ?? 0, d); put(this.sires.get(this.fe[i]!) ?? 0, d); }
     }
-    let best = Infinity, at: Dear | null = null; for (const d of this.dears.get(c.id) ?? []) { const q = (d.x - c.x) ** 2 + (d.y - c.y) ** 2; if (q < best) { best = q; at = d; } } return at;
+    let best = Infinity, at: Dear | null = null; for (const d of this.dears.get(c.id) ?? []) { const q = across(d.x - c.x) ** 2 + (d.y - c.y) ** 2; if (q < best) { best = q; at = d; } } return at;
   }
   /** Quanto calor dá a este ovo quem o fez, se lhe estiver encostado. Tira-lhe a energia que isso custa. */
   private brood(t: Tending, x: Unborn, px: number, py: number, who = x.mother): number {
-    const c = this.byId.get(who), gene = c?.genome[G.tend] ?? 0; if (!c || gene <= 0 || c.health <= 0 || c.hid !== (x.den ?? 0) || this.wings && this.aloft(c) || (c.x - px) ** 2 + (c.y - py) ** 2 > (c.r + LAP) ** 2) return 0;
+    const c = this.byId.get(who), gene = c?.genome[G.tend] ?? 0; if (!c || gene <= 0 || c.health <= 0 || c.hid !== (x.den ?? 0) || this.wings && this.aloft(c) || across(c.x - px) ** 2 + (c.y - py) ** 2 > (c.r + LAP) ** 2) return 0;
     x.due -= Math.round(TURNS * HASTE * gene); x.sat = (x.sat ?? 0) + TURNS; t.sat += TURNS; c.energy -= BODILY * gene * x.whole * TURNS / DAY; return GLOW * gene;
   }
   /** A partir daqui cada um herda para que lado o corpo muda ao crescer: da água para terra, ou ao contrário. Começa a zero em todos. Tem dado próprio. */
@@ -1679,9 +1686,9 @@ export class World {
   private get lot(): number { return this.nursery ? 0x40000000 + this.nursery.next + this.nextId : this.nextId; }
   /** Quem está perto e acordado, e repara, fica a saber que este deu e que aquele levou. */
   private beSeen(c: Creature, o: Creature, n: number, got: number): void {
-    const x0 = Math.max(0, Math.floor((c.x - NEARBY) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + NEARBY) / CELL)), y0 = Math.max(0, Math.floor((c.y - NEARBY) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + NEARBY) / CELL));
-    for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gx]!; i >= 0; i = this.cNext[i]!) {
-      const w = this.creatures[i]!; if (w.genome[G.fame]! <= 0 || w === c || w === o || w.health <= 0 || w.asleep || w.hid !== c.hid || w.under !== c.under || (w.x - c.x) ** 2 + (w.y - c.y) ** 2 > Math.min(NEARBY, this.sees(w)) ** 2) continue;
+    const x0 = fromColumn(Math.floor((c.x - NEARBY) / CELL)), x1 = toColumn(Math.floor((c.x + NEARBY) / CELL), GW - 1), y0 = Math.max(0, Math.floor((c.y - NEARBY) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + NEARBY) / CELL));
+    for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.cNext[i]!) {
+      const w = this.creatures[i]!; if (w.genome[G.fame]! <= 0 || w === c || w === o || w.health <= 0 || w.asleep || w.hid !== c.hid || w.under !== c.under || across(w.x - c.x) ** 2 + (w.y - c.y) ** 2 > Math.min(NEARBY, this.sees(w)) ** 2) continue;
       const all = w.seen ??= []; witness(all, c.id, n, 0); witness(all, o.id, 0, got);
     }
   }
@@ -1700,9 +1707,9 @@ export class World {
     const from: Creature[] = [], to: Creature[] = [], much: number[] = [];
     for (const c of this.creatures) {
       const gene = c.genome[G.share]!; if (gene <= 0 || c.health <= 0 || this.wings && this.aloft(c)) continue;
-      const far = Math.max(36, c.r + this.widest + 3), x0 = Math.max(0, Math.floor((c.x - far) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + far) / CELL)), y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
-      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gx]!; i >= 0; i = this.cNext[i]!) {
-        const o = this.creatures[i]!; if (o === c || o.health <= 0 || o.hid !== c.hid || o.under !== c.under || (o.x - c.x) ** 2 + (o.y - c.y) ** 2 > (c.r + o.r + 3) ** 2 || this.wings && this.aloft(o)) continue;
+      const far = Math.max(36, c.r + this.widest + 3), x0 = fromColumn(Math.floor((c.x - far) / CELL)), x1 = toColumn(Math.floor((c.x + far) / CELL), GW - 1), y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
+      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) for (let i = this.cHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.cNext[i]!) {
+        const o = this.creatures[i]!; if (o === c || o.health <= 0 || o.hid !== c.hid || o.under !== c.under || across(o.x - c.x) ** 2 + (o.y - c.y) ** 2 > (c.r + o.r + 3) ** 2 || this.wings && this.aloft(o)) continue;
         const n = trickle(gene, c.energy, c.emax, o.energy, o.emax) * (c.debts ? trusts(c.genome[G.repay]!, c.debts.find((d) => d[0] === o.id), c.emax) : 1), known = this.fame && c.seen ? esteem(c.genome[G.fame]!, c.seen, o.id, c.emax) : 1; if (n > 0 && gives(c.genome, o.genome)) { if (known < SNUB && !this.fame!.told) this.snub(this.fame!, c, o); if (known <= 0) continue; from.push(c); to.push(o); much.push(n * known); }
       }
     }
@@ -1727,7 +1734,7 @@ export class World {
   private under(c: Creature, heap: Float32Array): number {
     let best = tileAt(c.x, c.y); if (c.r <= LARGE) return best;
     const n = Math.floor(c.r / TILE), x0 = Math.floor(c.x / TILE), y0 = Math.floor(c.y / TILE);
-    for (let y = Math.max(0, y0 - n); y <= Math.min(TH - 1, y0 + n); y++) for (let x = Math.max(0, x0 - n); x <= Math.min(TW - 1, x0 + n); x++) if ((x - x0) ** 2 + (y - y0) ** 2 <= n * n && heap[y * TW + x]! > heap[best]!) best = y * TW + x;
+    for (let y = Math.max(0, y0 - n); y <= Math.min(TH - 1, y0 + n); y++) for (let x = fromColumn(x0 - n); x <= toColumn(x0 + n, TW - 1); x++) if ((x - x0) ** 2 + (y - y0) ** 2 <= n * n && heap[y * TW + column(x)]! > heap[best]!) best = y * TW + column(x);
     return best;
   }
   /** Uma vez por dia. É notícia uma só vez, na primeira espécie que dura muito mais do que as outras do seu tamanho. Só se se mantiver. */
@@ -1869,7 +1876,7 @@ export class World {
   /** Uma vez por dia: se já há bastantes árvores com as raízes no mar, é notícia uma vez. */
   private lookForGrove(m: Mangroves): void {
     if (m.told) return; const wet = this.trees.filter((t) => !t.full && this.terrain.elevation[tileAt(t.x, t.y)]! <= this.sea); if (wet.length < GROVE) return;
-    m.told = true; const near = (t: Tree) => wet.filter((o) => (o.x - t.x) ** 2 + (o.y - t.y) ** 2 < 400 ** 2).length, mid = wet.reduce((a, t) => near(t) > near(a) ? t : a, wet[0]!); this.emit('mangal', { quantas: wet.length, total: this.trees.length, onde: this.whereabouts(mid.x, mid.y), x: Math.round(mid.x), y: Math.round(mid.y) });
+    m.told = true; const near = (t: Tree) => wet.filter((o) => across(o.x - t.x) ** 2 + (o.y - t.y) ** 2 < 400 ** 2).length, mid = wet.reduce((a, t) => near(t) > near(a) ? t : a, wet[0]!); this.emit('mangal', { quantas: wet.length, total: this.trees.length, onde: this.whereabouts(mid.x, mid.y), x: Math.round(mid.x), y: Math.round(mid.y) });
   }
   /** Quem come a fruta leva a semente e larga-a a nadar. Uma vez por ano vê-se de que espécie foram as barrigas que plantaram a floresta do mar. */
   private lookForGardeners(m: Mangroves): void {
@@ -1942,7 +1949,7 @@ export class World {
       for (const c of cones) for (let n = 0; n < c.n; n++) {
         // Cada uma vale o que valia: uma semente leve como as que vão no vento, e a de um fruto como a de um que ninguém comeu.
         k.year[2]++; const worth = rng.chance(light) ? TAKES : (this.air ? SETS : 0.012) * pulpOf(pulp), a = rng.next() * 6.2832, d = 10 + 45 * rng.next(), far = this.air ? this.wind.force * FLIGHT * (1 - pulp) * rng.next() : 0;
-        const x = ma.x + Math.cos(a) * d + Math.cos(this.wind.angle) * far, y = ma.y + Math.sin(a) * d + Math.sin(this.wind.angle) * far, luck = rng.next(); if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        const x = ma.x + Math.cos(a) * d + Math.cos(this.wind.angle) * far, y = ma.y + Math.sin(a) * d + Math.sin(this.wind.angle) * far, luck = rng.next(); if (off(x) || y < 0 || y >= H) continue;
         const seed = this.pollen ? this.cross(ma.genes, ma.tall, ma.crown, { ma, pa: c.pa ?? null }, c.at ?? 0, ma.x, ma.y) : [ma.genes, ma.tall, ma.crown] as [Flora?, number?, number?];
         if (luck < worth / this.crop * this.bed(x, y, seed[0]) && this.sprout(x, y, ...seed)) this.risen(k, since, x, y);
       }
@@ -1971,7 +1978,7 @@ export class World {
   /** Uma vez por dia: a primeira vez que há bastantes árvores despidas pelo frio é notícia. */
   private lookForBare(w: Deciduous): void {
     const all = this.trees.filter((t) => t.bare && this.awake(t) < 0.5); if (all.length < BAREST) return; w.told = true;
-    const near = (t: Tree) => all.filter((o) => (o.x - t.x) ** 2 + (o.y - t.y) ** 2 < 400 ** 2).length, mid = all.reduce((a, t) => near(t) > near(a) ? t : a, all[0]!); this.emit('inverno', { quantas: all.length, total: this.trees.length, onde: this.whereabouts(mid.x, mid.y), x: Math.round(mid.x), y: Math.round(mid.y) });
+    const near = (t: Tree) => all.filter((o) => across(o.x - t.x) ** 2 + (o.y - t.y) ** 2 < 400 ** 2).length, mid = all.reduce((a, t) => near(t) > near(a) ? t : a, all[0]!); this.emit('inverno', { quantas: all.length, total: this.trees.length, onde: this.whereabouts(mid.x, mid.y), x: Math.round(mid.x), y: Math.round(mid.y) });
   }
   /** Quanto custa abrir a banana `i` agora. */
   private stiff(i: number): number {
@@ -2053,8 +2060,8 @@ export class World {
     }
     if (this.tick % DAY === 0) for (let n = 0; n < 40 * DAILY_RAFTS; n++) {
       // A maior parte dos pedaços perde-se: cai em terra, no mar fundo ou onde já as há.
-      const from = rng.int(on.length), a = rng.next() * 6.2832, d = rng.range(2, AFAR), x = Math.round(from % TW + Math.cos(a) * d), y = Math.round(Math.floor(from / TW) + Math.sin(a) * d), i = y * TW + x;
-      if (algae[from]! > THICK && rng.chance(1 / 40 * on.length / Math.max(1, this.terrain.shallow.length)) && x >= 0 && y >= 0 && x < TW && i < on.length && wet(i) && !algae[i]) algae[i] = SPECK;
+      const from = rng.int(on.length), a = rng.next() * 6.2832, d = rng.range(2, AFAR), x = Math.round(from % TW + Math.cos(a) * d), y = Math.round(Math.floor(from / TW) + Math.sin(a) * d), i = y * TW + column(x);
+      if (algae[from]! > THICK && rng.chance(1 / 40 * on.length / Math.max(1, this.terrain.shallow.length)) && (GLOBE || x >= 0 && x < TW) && y >= 0 && i < on.length && wet(i) && !algae[i]) algae[i] = SPECK;
     }
     f.rng = rng.s;
   }
@@ -2145,7 +2152,7 @@ export class World {
       const had = x.alive; x.alive = n[k]!; x.peak = Math.max(x.peak, x.alive); if (x.alive || x.left) return;
       if (x.since >= 0 && (had || x.tries)) { if (x.peak >= KNOWN) ended.push(x); else x.since = -1; }
       // Só tenta outra vez nos primeiros anos, onde não vive ninguém, e num mundo ainda com pouca vida.
-      if (late || !this.spontaneous || this.creatures.length >= FULL) return; const [a, b] = this.middleOf(x.at), r = (LIVES * TILE) ** 2; if (this.creatures.some((c) => (c.x - a) ** 2 + (c.y - b) ** 2 < r)) return;
+      if (late || !this.spontaneous || this.creatures.length >= FULL) return; const [a, b] = this.middleOf(x.at), r = (LIVES * TILE) ** 2; if (this.creatures.some((c) => across(c.x - a) ** 2 + (c.y - b) ** 2 < r)) return;
       if (!ended.includes(x)) this.beget(x, k);
     });
     const living = f.wells.filter((x) => x.alive);
@@ -2242,7 +2249,7 @@ export class World {
   hoard(forgetful = false): void { this.larder = noLarder(); this.shelves = new Shelves([]); this.hoardMutates = true; this.forgetful = forgetful; this.wake(); }
   /** Quantos frutos este bicho tem enterrados, e à espera. */
   stored(id: number): number { return this.shelves.mine(id).length; }
-  private hoarded(c: Creature): { gene: number; n: number; far: number | null; busy: boolean } { const l = this.shelves.mine(c.id); return { gene: c.genome[G.hoard]!, n: l.length, far: l.length ? Math.round(Math.min(...l.map((b) => Math.hypot(b.x - c.x, b.y - c.y)))) : null, busy: this.tick < c.busy }; }
+  private hoarded(c: Creature): { gene: number; n: number; far: number | null; busy: boolean } { const l = this.shelves.mine(c.id); return { gene: c.genome[G.hoard]!, n: l.length, far: l.length ? Math.round(Math.min(...l.map((b) => Math.hypot(across(b.x - c.x), b.y - c.y)))) : null, busy: this.tick < c.busy }; }
   /** Se está saciado que chegue para enterrar a próxima fruta madura em que tocar. */
   private content(c: Creature): boolean { return c.genome[G.hoard]! > 0 && (this.stomach ? filled(c.belly) > c.holds * contentAt(c.genome[G.hoard]!) : c.energy > c.emax * contentAt(c.genome[G.hoard]!)) && this.larder!.all.length < BURIED && this.stored(c.id) < RECALLS && !this.soaked(c.x, c.y); }
   /** Enterra a banana `i` onde ela está. */
@@ -2252,8 +2259,8 @@ export class World {
   }
   /** O fruto enterrado a que chega: um dos seus, ou o de outro se estiver mesmo em cima dele. */
   private buriedBy(c: Creature): Buried | undefined {
-    const away = (b: Buried) => (b.x - c.x) ** 2 + (b.y - c.y) ** 2, reach = this.forgetful ? SMELT : c.r + KNOWS; let at = this.shelves.mine(c.id).find((b) => away(b) <= reach * reach);
-    for (let y = -1; y <= 1 && !at; y += 2) for (let x = -1; x <= 1 && !at; x += 2) { const px = c.x + x * SMELT, py = c.y + y * SMELT; if (px >= 0 && py >= 0 && px < W && py < H) at = this.shelves.here(cellAt(px, py)).find((b) => away(b) <= SMELT * SMELT); }
+    const away = (b: Buried) => across(b.x - c.x) ** 2 + (b.y - c.y) ** 2, reach = this.forgetful ? SMELT : c.r + KNOWS; let at = this.shelves.mine(c.id).find((b) => away(b) <= reach * reach);
+    for (let y = -1; y <= 1 && !at; y += 2) for (let x = -1; x <= 1 && !at; x += 2) { const px = lon(c.x + x * SMELT, -W, 2 * W), py = c.y + y * SMELT; if (!off(px) && py >= 0 && py < H) at = this.shelves.here(cellAt(px, py)).find((b) => away(b) <= SMELT * SMELT); }
     return at;
   }
   /** Com fome e de boca aberta, desenterra e come o primeiro fruto a que chegar: um dos seus, ou o de outro se estiver mesmo em cima dele. */
@@ -2276,8 +2283,8 @@ export class World {
   /** Lembra-se do mais próximo dos seus. */
   private recall(c: Creature, cos: number, sin: number): void {
     this.cache[0] = this.cache[1] = 0; if (this.forgetful) return; let best = Infinity, at: Buried | null = null;
-    for (const b of this.shelves.mine(c.id)) { const d = (b.x - c.x) ** 2 + (b.y - c.y) ** 2; if (d < best) { best = d; at = b; } }
-    if (at) { const d = Math.sqrt(best) + 1e-6; this.cache[0] = recalled(d); this.cache[1] = ((at.y - c.y) * cos - (at.x - c.x) * sin) / d; }
+    for (const b of this.shelves.mine(c.id)) { const d = across(b.x - c.x) ** 2 + (b.y - c.y) ** 2; if (d < best) { best = d; at = b; } }
+    if (at) { const d = Math.sqrt(best) + 1e-6; this.cache[0] = recalled(d); this.cache[1] = ((at.y - c.y) * cos - across(at.x - c.x) * sin) / d; }
   }
   /** No fim de cada inverno. A primeira espécie com nome que tirou do que guardou uma boa parte do que comeu é notícia uma só vez. */
   private lookForKeepers(l: Larder): void {
@@ -2488,13 +2495,13 @@ export class World {
   private coin(c: Creature, which: number): number { return new Rng(Math.imul(c.id, 0x9e3779b1) ^ Math.imul(this.tick, 0x85ebca6b) ^ which).next() < 0.5 ? -1 : 1; }
   /** Uma árvore deita uma semente leve ao vento. */
   private cast(t: Tree): void {
-    const bred = this.sire(t), far = this.wind.force * FLIGHT * (1 - (t.genes ?? MEAN)[F.pulp]!) * this.rng.next(), x = t.x + Math.cos(this.wind.angle) * far, y = t.y + Math.sin(this.wind.angle) * far; if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const bred = this.sire(t), far = this.wind.force * FLIGHT * (1 - (t.genes ?? MEAN)[F.pulp]!) * this.rng.next(), x = t.x + Math.cos(this.wind.angle) * far, y = t.y + Math.sin(this.wind.angle) * far; if (off(x) || y < 0 || y >= H) return;
     const seed = bred ? this.cross(t.genes, t.tall, this.canopyOf(t), bred, this.tick, t.x, t.y) : [t.genes, t.tall, this.canopyOf(t)] as [Flora?, number?, number?];
     if (this.rng.chance(TAKES / this.crop * this.bed(x, y, seed[0])) && this.sprout(x, y, ...seed)) { this.sowed('blown'); if (this.volcano) this.rooted(x, y, 'vento'); }
   }
   /** Uma semente esquecida que o vento leva: quanto menor o fruto de que veio, mais longe. */
   private adrift(i: number): void {
-    const far = this.wind.force * FLIGHT * (1 - (this.flora ? this.fg[i * this.ng + F.pulp]! : 0.5)) * this.rng.next(), x = this.fx[i]! + Math.cos(this.wind.angle) * far, y = this.fy[i]! + Math.sin(this.wind.angle) * far; if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const far = this.wind.force * FLIGHT * (1 - (this.flora ? this.fg[i * this.ng + F.pulp]! : 0.5)) * this.rng.next(), x = this.fx[i]! + Math.cos(this.wind.angle) * far, y = this.fy[i]! + Math.sin(this.wind.angle) * far; if (off(x) || y < 0 || y >= H) return;
     const mother = this.motherOf(i); if (this.rng.chance(this.bed(x, y, mother[0])) && this.sprout(x, y, ...mother)) { this.sowed('forgotten'); if (this.volcano) this.rooted(x, y, 'vento'); }
   }
   /** Larga as sementes que chegaram ao fim da viagem, ou todas as que este bicho leva, se morreu. */
@@ -2503,7 +2510,7 @@ export class World {
     for (const s of seeds) { const now = dead ? dead.id === s.by : s.due <= this.tick, c = dead ?? this.byId.get(s.by); if (!now) seeds[k++] = s; else if (c) this.land(s, c); } seeds.length = k;
   }
   private land(s: Seed, c: Creature): void {
-    const x = clamp(c.x, 0, W - 1), y = clamp(c.y, 0, H - 1); if (this.rng.chance(dunged(this.bed(x, y, s.genes))) && this.sprout(x, y, s.genes, s.tall, s.crown, s.kin)) { this.sowed('eaten'); if (this.volcano) this.rooted(x, y, 'barriga', c); if (this.mangroves && this.terrain.elevation[tileAt(x, y)]! <= this.sea) { const by = this.mangroves.sowers ??= new Map<number, number>(); by.set(c.species, (by.get(c.species) ?? 0) + 1); } }
+    const x = lon(c.x, 0, W - 1), y = clamp(c.y, 0, H - 1); if (this.rng.chance(dunged(this.bed(x, y, s.genes))) && this.sprout(x, y, s.genes, s.tall, s.crown, s.kin)) { this.sowed('eaten'); if (this.volcano) this.rooted(x, y, 'barriga', c); if (this.mangroves && this.terrain.elevation[tileAt(x, y)]! <= this.sea) { const by = this.mangroves.sowers ??= new Map<number, number>(); by.set(c.species, (by.get(c.species) ?? 0) + 1); } }
   }
   /** Se está dentro de água, doce ou salgada. */
   private bathing(c: Creature): boolean { const i = tileAt(c.x, c.y); return !(this.wings && this.aloft(c)) && (!!this.now?.fresh[i] || this.awash(i)); }
@@ -2534,8 +2541,8 @@ export class World {
   private nipped(s: Living, c: Creature): void { s.bx = c.x; s.by = c.y; s.bt = this.tick; }
   /** O cardume em que está, a nadar ou por cima, se houver algum. */
   private schoolAt(c: Creature, d: Depths): Shoal | null {
-    if (d.fish ? this.terrain.elevation[tileAt(clamp(c.x, 0, W - 1), clamp(c.y, 0, H - 1))]! > this.sea : !this.isDeep(c.x, c.y)) return null; let at: Shoal | null = null, best = SCHOOL * SCHOOL;
-    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = s.x - c.x; if (dx > SCHOOL || dx < -SCHOOL) continue; const far = dx * dx + (s.y - c.y) ** 2; if (far < best) { best = far; at = s; } }
+    if (d.fish ? this.terrain.elevation[tileAt(lon(c.x, 0, W - 1), clamp(c.y, 0, H - 1))]! > this.sea : !this.isDeep(c.x, c.y)) return null; let at: Shoal | null = null, best = SCHOOL * SCHOOL;
+    for (let i = 0; i < d.shoals.length; i++) { const s = d.shoals[i]!, dx = across(s.x - c.x); if (dx > SCHOOL || dx < -SCHOOL) continue; const far = dx * dx + (s.y - c.y) ** 2; if (far < best) { best = far; at = s; } }
     return at;
   }
   /** Come do cardume que tem por baixo, se estiver a nadar no fundo, e desce quando tem ar. Em baixo também apanha o que passa à superfície, por isso mergulhar um pouco nunca é pior do que nada. */
@@ -2565,7 +2572,7 @@ export class World {
   /** O que fica de um instante ao pé do vizinho mais próximo. Só se sente de dois em dois. */
   private mingle(c: Creature): void {
     const o = this.beside; this.met?.(c, o);
-    if (o && this.tick - o.struck >= FIERCE && Math.hypot(o.x - c.x, o.y - c.y) < c.r + o.r + NEAR) linger(c.memory, familyOf(o.genome[G.hue]!), 2);
+    if (o && this.tick - o.struck >= FIERCE && Math.hypot(across(o.x - c.x), o.y - c.y) < c.r + o.r + NEAR) linger(c.memory, familyOf(o.genome[G.hue]!), 2);
   }
   /**
    * O que um bicho está a fazer por causa do vizinho que vê: pensa-se com ele e sem ele, no mesmo instante. `toward` é positivo se se vira ou anda mais
@@ -2603,7 +2610,7 @@ export class World {
   /** Uma vez por ano vê-se quanta terra há. É notícia quando passa uma das marcas, para baixo ou para cima. */
   private countLand(): void {
     const e = this.terrain.elevation; let dry = 0; for (let i = 0; i < e.length; i++) if (e[i]! > this.sea) dry++; const part = 100 * dry / e.length, was = this.remains, now = this.remains = sunkTo(part, was); if (was === null || now === was) return;
-    const wet = this.trees.filter((t) => e[tileAt(t.x, t.y)]! <= this.sea).length; this.emit('terra que resta', { ...(now < was ? { sobe: 1 } : {}), marca: REMAINS[now < was ? now : now - 1]!, em_terra: this.creatures.filter((c) => e[tileAt(clamp(c.x, 0, W - 1), clamp(c.y, 0, H - 1))]! > this.sea).length, bichos: this.creatures.length, arvores: this.trees.length, no_mar: wet });
+    const wet = this.trees.filter((t) => e[tileAt(t.x, t.y)]! <= this.sea).length; this.emit('terra que resta', { ...(now < was ? { sobe: 1 } : {}), marca: REMAINS[now < was ? now : now - 1]!, em_terra: this.creatures.filter((c) => e[tileAt(lon(c.x, 0, W - 1), clamp(c.y, 0, H - 1))]! > this.sea).length, bichos: this.creatures.length, arvores: this.trees.length, no_mar: wet });
   }
   shatter(): void { if (this.crust || this.craters) throw new Error('as placas escolhem-se antes das serras e dos vulcões'); this.plates = true; }
   /** A partir daqui nascem serras, e o mar sobe e desce com os séculos. Traz a terra que muda. Começa com o mar em cima. */
@@ -2816,14 +2823,14 @@ export class World {
   }
   private smell(c: Creature, range: number, cos: number, sin: number): void {
     const s = this.scent, t = this.now!.near[tileAt(c.x, c.y)]!; s[0] = s[1] = s[2] = 0; if (t < 0) return;
-    const dx = (t % TW + 0.5) * TILE - c.x, dy = (Math.floor(t / TW) + 0.5) * TILE - c.y, d = Math.hypot(dx, dy) + 1e-6; if (d >= range) return;
+    const dx = across((t % TW + 0.5) * TILE - c.x), dy = (Math.floor(t / TW) + 0.5) * TILE - c.y, d = Math.hypot(dx, dy) + 1e-6; if (d >= range) return;
     s[0] = 1 - d / range; s[1] = (dy * cos - dx * sin) / d; s[2] = (dx * cos + dy * sin) / d;
   }
   /** A partir daqui a fruta engana. A que já está no chão tem a cor da árvore mais próxima. */
   deceive(): void {
     const rng = new Rng(this.seed ^ 0x71c9a3e5), good = rng.int(2) as Tint; this.taste = { rng: rng.s, good, since: this.tick, next: this.tick + spell(rng) }; this.learnMutates = true;
     for (const t of this.trees) t.tint = rng.int(2) as Tint;
-    for (let i = 0; i < this.nf; i++) { let near = Infinity; for (const t of this.trees) { const d = (t.x - this.fx[i]!) ** 2 + (t.y - this.fy[i]!) ** 2; if (d < near) { near = d; this.ft[i] = t.tint!; } } }
+    for (let i = 0; i < this.nf; i++) { let near = Infinity; for (const t of this.trees) { const d = across(t.x - this.fx[i]!) ** 2 + (t.y - this.fy[i]!) ** 2; if (d < near) { near = d; this.ft[i] = t.tint!; } } }
   }
   /** As cores trocam. A fruta que já está no chão troca também. */
   private turnTaste(t: Taste): void {
@@ -2859,7 +2866,7 @@ export class World {
   /** Um sítio qualquer em terra. Num mundo que ainda não a tem, no mar baixo. */
   private anyLand(rng: Rng): { x: number; y: number } { const { land, shallow } = this.terrain, t = rng.pick(land.length ? land : shallow); return { x: (t % TW + rng.next()) * TILE, y: (Math.floor(t / TW) + rng.next()) * TILE }; }
   private dry(x: number, y: number): boolean { return x > 2 && y > 2 && x < W - 2 && y < H - 2 && this.terrain.elevation[tileAt(x, y)]! > this.sea; }
-  private settle(b: Insects, x: number, y: number, size: number, honey: number, genes: BugGenes): void { b.swarms.push({ id: b.next++, x: clamp(x, 2, W - 2), y: clamp(y, 2, H - 2), size, honey, genes, born: this.tick }); }
+  private settle(b: Insects, x: number, y: number, size: number, honey: number, genes: BugGenes): void { b.swarms.push({ id: b.next++, x: lon(x, 2, W - 2), y: clamp(y, 2, H - 2), size, honey, genes, born: this.tick }); }
   private indexBugs(): void {
     this.bHead.fill(-1); if (this.guards) { this.hives.clear(); for (const s of this.insects!.swarms) this.hives.set(s.id, s); }
     this.insects!.swarms.forEach((s, i) => { const k = Math.floor(s.y / CELL) * GW + Math.floor(s.x / CELL); this.bNext[i] = this.bHead[k]!; this.bHead[k] = i; });
@@ -2871,7 +2878,7 @@ export class World {
     const served = new Float64Array(trees.length), who: number[] = [], where: number[] = [];
     b.swarms.forEach((s, i) => {
       const power = nectarOf(s) * s.size; if (power < 0.5) return;
-      for (let k = 0; k < trees.length; k++) { const t = trees[k]!, dx = t.x - s.x, dy = t.y - s.y; if (dx * dx + dy * dy < NECTAR_REACH * NECTAR_REACH) { served[k]! += power; who.push(i); where.push(k); } }
+      for (let k = 0; k < trees.length; k++) { const t = trees[k]!, dx = across(t.x - s.x), dy = t.y - s.y; if (dx * dx + dy * dy < NECTAR_REACH * NECTAR_REACH) { served[k]! += power; who.push(i); where.push(k); } }
     });
     const flower = trees.map((t, k) => { t.bees = Math.round(served[k]! / (served[k]! + HALF) * 1000) / 1000; return NECTAR * open * (0.35 + this.bed(t.x, t.y, t.genes)) / (served[k]! + HALF); });
     const income = new Float64Array(b.swarms.length);
@@ -2889,7 +2896,7 @@ export class World {
       if (s.size < LEAST) continue;
       kept.push(s);
       // Quem não ganha para o que gasta procura outro sítio, a não ser que não haja flores em lado nenhum.
-      if (net < 0 && ((s.roll ?? 0) >= TRADE || (s.web ?? 0) >= SPINS || !homely(s.genes, open)) || !this.dry(s.x, s.y)) { const a = rng.next() * 6.2832, x = s.x + Math.cos(a) * 30, y = s.y + Math.sin(a) * 30; if (this.dry(x, y) || !this.dry(s.x, s.y)) { s.x = clamp(x, 2, W - 2); s.y = clamp(y, 2, H - 2); } }
+      if (net < 0 && ((s.roll ?? 0) >= TRADE || (s.web ?? 0) >= SPINS || !homely(s.genes, open)) || !this.dry(s.x, s.y)) { const a = rng.next() * 6.2832, x = s.x + Math.cos(a) * 30, y = s.y + Math.sin(a) * 30; if (this.dry(x, y) || !this.dry(s.x, s.y)) { s.x = lon(x, 2, W - 2); s.y = clamp(y, 2, H - 2); } }
       if (s.size >= SPLIT) ready.push(s);
     }
     for (const s of ready) {
@@ -2913,8 +2920,8 @@ export class World {
   private scavenge(s: Swarm, rng: Rng): number {
     let left = APPETITE * scrapOf(s) * s.size, got = 0; if (left < 0.05) return 0;
     const cx = Math.floor(s.x / CELL), cy = Math.floor(s.y / CELL);
-    for (let gy = Math.max(0, cy - 2); gy <= Math.min(GH - 1, cy + 2); gy++) for (let gx = Math.max(0, cx - 2); gx <= Math.min(GW - 1, cx + 2); gx++) for (let i = this.fHead[gy * GW + gx]!; i >= 0; i = this.fNext[i]!) {
-      const kind = this.fk[i]!; if (kind !== MEAT && (kind !== BANANA || this.hangs(i) || this.ripeness(i) < STALE) || (this.fx[i]! - s.x) ** 2 + (this.fy[i]! - s.y) ** 2 > SCRAP_REACH ** 2 || this.company && this.claimed(i, 0)) continue;
+    for (let gy = Math.max(0, cy - 2); gy <= Math.min(GH - 1, cy + 2); gy++) for (let gx = fromColumn(cx - 2); gx <= toColumn(cx + 2, GW - 1); gx++) for (let i = this.fHead[gy * GW + gridColumn(gx)]!; i >= 0; i = this.fNext[i]!) {
+      const kind = this.fk[i]!; if (kind !== MEAT && (kind !== BANANA || this.hangs(i) || this.ripeness(i) < STALE) || across(this.fx[i]! - s.x) ** 2 + (this.fy[i]! - s.y) ** 2 > SCRAP_REACH ** 2 || this.company && this.claimed(i, 0)) continue;
       const food = this.foodEnergy(i); if (food > left && !rng.chance(left / food)) return got;
       this.fk[i] = 0; got += food; left -= food; if (left <= 0) return got;
     }
@@ -2948,7 +2955,7 @@ export class World {
   addFood(kind: number, x: number, y: number, value = 0, born = this.tick, genes?: Flora, tint: Tint = this.taste?.good ?? 0, tall?: number, crown?: number): void {
     if (this.nf >= MAX_FOOD) return;
     const i = this.nf++;
-    this.fx[i] = clamp(x, 1, W - 1); this.fy[i] = clamp(y, 1, H - 1);
+    this.fx[i] = lon(x, 1, W - 1); this.fy[i] = clamp(y, 1, H - 1);
     this.fk[i] = kind; this.fb[i] = born; this.fv[i] = value; this.ft[i] = tint; this.fd[i] = 0; this.fe[i] = 0; this.fw[i] = 0; this.fl[i] = 1; if (this.pollen) this.bred[i] = null;
     // Bananas sem mãe (as do Natal, as dos visitantes) são de uma árvore qualquer da ilha, para não puxarem os genes para lado nenhum.
     if (this.flora && kind === BANANA) this.fg.set(genes ?? this.anyTree(), i * this.ng);
@@ -2980,7 +2987,7 @@ export class World {
   private sire(t: Tree): Bred | null {
     const k = this.pollen; if (!k) return null; const rng = new Rng(k.rng), visited = rng.next(), which = rng.next(), from = rng.next(), ma = this.parentOf(t); k.rng = rng.s; k.year[0]++;
     if (visited >= (t.bees ?? 0)) return { ma, pa: null }; k.year[1]++;
-    const near = (a: { x: number; y: number }, b: Swarm) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 < NECTAR_REACH * NECTAR_REACH, power = this.insects!.swarms.map((s) => { const p = near(t, s) ? nectarOf(s) * s.size : 0; return p < VISITS ? 0 : p; }), n = draw(power, which); if (n < 0) return { ma, pa: null };
+    const near = (a: { x: number; y: number }, b: Swarm) => across(a.x - b.x) ** 2 + (a.y - b.y) ** 2 < NECTAR_REACH * NECTAR_REACH, power = this.insects!.swarms.map((s) => { const p = near(t, s) ? nectarOf(s) * s.size : 0; return p < VISITS ? 0 : p; }), n = draw(power, which); if (n < 0) return { ma, pa: null };
     // O que este enxame bebe em cada árvore é a conta de `stepBugs`: a flor reparte-se por todos os que lá vão. E cada uma tem abertas as flores da fruta que dá agora.
     const s = this.insects!.swarms[n]!, open = this.place(this.weather === 'seca'), o = this.trees[draw(this.trees.map((o) => o.full || !near(o, s) ? 0 : (0.35 + this.bed(o.x, o.y, o.genes)) * (1 - (o.bees ?? 0)) * open(o)), from)];
     if (!o || o === t || asunder(t.genes!, o.genes!) > ALIKE) return { ma, pa: null }; k.year[2]++; return { ma, pa: this.pollenNumb ? ma : this.parentOf(o) };
@@ -3008,9 +3015,10 @@ export class World {
   }
   /** Sem `mother`, uma ilha a nascer recebe genes ao acaso e uma já viva os de uma árvore qualquer. */
   sprout(x: number, y: number, mother?: Flora, tall?: number, crown?: number, kin?: Kin): boolean {
+    if (GLOBE) x = lon(x, 0, W);
     const steeped = !!this.mangroves && this.steeped(tileAt(x, y), mother);
     if (this.trees.length >= (this.clearings ? BRIM : MAX_TREES) || !steeped && this.terrain.elevation[tileAt(x, y)]! <= this.sea || this.now?.fresh[tileAt(x, y)] || !steeped && ((this.volcano || this.craters) && !this.terrain.fertility[tileAt(x, y)] || this.verdure && this.verdure.soil[tileAt(x, y)]! < EARTHY)) return false;
-    for (const t of this.trees) if ((t.x - x) ** 2 + (t.y - y) ** 2 < 45 * 45) return false;
+    for (const t of this.trees) if (across(t.x - x) ** 2 + (t.y - y) ** 2 < 45 * 45) return false;
     // Onde as árvores crescem, a sombra já trava quem nasceu nela. Contá-la também aqui era contá-la duas vezes, e não havia viveiro debaixo da floresta.
     if (this.clearings && !this.saplings && !this.floraRng.chance(takes(lightAt(this.trees, x, y)))) return false;
     const first = !mother && !!this.verdure?.first && !this.trees.length; if (first) { tall = HERB.tall; crown = HERB.crown; }
@@ -3029,11 +3037,11 @@ export class World {
   /** Nasceu uma árvore com pai. A primeira é notícia. */
   private fathered(t: Tree, k: Pollen): void {
     k.year[4]++; if (k.told || this.pollenNumb) return; k.told = true; const [mx, my, px, py] = t.kin as [number, number, number, number];
-    this.emit('pólen', { onde: this.whereabouts(t.x, t.y), longe: Math.round(Math.hypot(mx - px, my - py)), x: Math.round(t.x), y: Math.round(t.y) });
+    this.emit('pólen', { onde: this.whereabouts(t.x, t.y), longe: Math.round(Math.hypot(across(mx - px), my - py)), x: Math.round(t.x), y: Math.round(t.y) });
   }
   /** Cai a fruta que ficou sem árvore. */
   private shed(): void {
-    for (let i = 0; i < this.nf; i++) if (this.hangs(i) && !this.trees.some((t) => (t.x - this.fx[i]!) ** 2 + (t.y - this.fy[i]!) ** 2 < (CROWN + 1) ** 2)) this.fb[i] = this.tick;
+    for (let i = 0; i < this.nf; i++) if (this.hangs(i) && !this.trees.some((t) => across(t.x - this.fx[i]!) ** 2 + (t.y - this.fy[i]!) ** 2 < (CROWN + 1) ** 2)) this.fb[i] = this.tick;
   }
   /** Se este alimento ainda está na copa. A data de nascimento de uma fruta presa é o dia em que cai. */
   hangs(i: number): boolean { return this.fb[i]! > this.tick; }
@@ -3178,7 +3186,7 @@ export class World {
     genome = fit(genome, this.extras);
     const c: Creature = {
       id: this.nextId++, parent: parent?.id ?? 0, species: 0, gen: (parent?.gen ?? 0) + 1, born: this.tick,
-      x: clamp(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
+      x: lon(x, 5, W - 5), y: clamp(y, 5, H - 5), a: this.rng.next() * 6.2832, v: 0,
       energy, health: 1, cooldown: MATURITY, kids: 0, kills: 0, eaten: 0, name: null,
       genome, out: new Float32Array(NO), attacker: 0, house: parent?.house ?? 0, plague: 0, key: 0, heals: 0, immuneKey: 0, immuneUntil: 0, gave: -1, got: -1, wind: 1, down: 0, wing: 0, lift: 0, reach: 0, likes: [0, 0], lore: null, tuned: null, hunch: new Array<number>(FAMILIES).fill(0), shell: 0, teeth: 0, /** com tanta sede como quem o gerou */ water: parent?.water ?? 1, flask: 1, kit: PLAIN, dose: 0, held: 0, memory: blank(), struck: -FIERCE, wait: 0, court: null, menu: [0, 0], grazed: -1, fodder: [0, 0], browsed: -1, neck: 0, stature: 0, prey: 0, bit: -BITING, bites: [], shared: 0, hours: [0, 0, 0, 0], dive: 0, lung: 1, under: false, haul: [0, 0], busy: 0, winter: [0, 0], stuff: 0, belly: emptyBelly(), holds: 1, tempo: 1, gritty: 1, /** com o calor de quem o gerou */ temp: parent?.temp ?? 0, anchor: parent?.anchor ?? latitude(clamp(y, 5, H - 5)), stock: parent?.stock ?? 0, still: 0, tired: 0, asleep: false, claws: 0, den: 0, nap: 0, tubers: [0, 0], hid: 0, spade: -1, bared: 0, ready: 0, toll: [0, 0], mites: 0, gleaned: [0, 0], picking: -1, groomed: null, legs: 0, build: USUAL, well: kin?.well ?? 0, basket: [0, 0], scraped: -1, caught: 0, aroma: -1, swooped: -1, r: 0, emax: 0, vmax: 0, range: 0, cosFov: 0, life: 0, upkeep: 0, gait: gaitOf(MIDDLE), neurons: 0, mind: genome, stage: GROWN, size: 0,
     };
@@ -3264,7 +3272,7 @@ export class World {
     const v = voyage(this.isles, this.terrain, this.creatures, this.rng); if (!v) return;
     const kinds = new Map<number, number>(); for (const c of v.crew) kinds.set(c.species, (kinds.get(c.species) ?? 0) + 1);
     const [most] = [...kinds].sort((a, b) => b[1] - a[1])[0]!, fresh = !this.creatures.some((c) => c.species === most && isleAt(this.isles, c.x, c.y) === v.to), first = v.crew.find((c) => c.species === most)!;
-    for (const c of v.crew) { c.x = clamp(v.x + this.rng.range(-40, 40), 2, W - 2); c.y = clamp(v.y + this.rng.range(-40, 40), 2, H - 2); }
+    for (const c of v.crew) { c.x = lon(v.x + this.rng.range(-40, 40), 2, W - 2); c.y = clamp(v.y + this.rng.range(-40, 40), 2, H - 2); }
     this.emit('travessia', { id: first.id, especie: this.species.get(most)!.name, conhecida: this.species.get(most)!.recognised ? 1 : 0, quantos: kinds.get(most)!, todos: v.crew.length, de: this.isles[v.from]!.name, para: this.isles[v.to]!.name, nova: fresh ? 1 : 0 });
   }
   /** Só na ilha de sempre, que não tem vizinhas de onde alguém possa vir. */
@@ -3343,7 +3351,7 @@ export class World {
   }
   /** Diz se lhe deu alguma coisa. */
   private nurses(c: Creature, p: Creature | undefined): boolean {
-    if (!p || p.health <= 0 || !this.tends(p) || (p.x - c.x) ** 2 + (p.y - c.y) ** 2 > Math.max(CARE_REACH, p.r + c.r + 6) ** 2) return false;
+    if (!p || p.health <= 0 || !this.tends(p) || across(p.x - c.x) ** 2 + (p.y - c.y) ** 2 > Math.max(CARE_REACH, p.r + c.r + 6) ** 2) return false;
     const most = p.energy - c.energy / c.emax * p.emax, give = Math.min(CARE_RATE * this.tends(p) * p.tempo * hungrier(p.size), most);
     if (give <= 0) return false;
     if (this.atOnce) this.atOnce.drink(p, c, give, most); else this.feed(p, c, give); return true;
@@ -3464,7 +3472,7 @@ export class World {
   }
   /** Um visitante larga uma doença: apanha o bicho mais próximo e até quatro parecidos à volta dele. Resulta mesmo com os parasitas desligados. */
   private sow(x: number, y: number): boolean {
-    const away = (c: Creature) => Math.hypot(c.x - x, c.y - y);
+    const away = (c: Creature) => Math.hypot(across(c.x - x), c.y - y);
     const near = this.creatures.filter((c) => !c.plague && away(c) < 160).sort((a, b) => away(a) - away(b) || a.id - b.id), first = near[0];
     if (!first || this.plagues.size >= MAX_PLAGUES) return false;
     const key = first.genome[G.hue]!, way = wayOf(first.genome), hit = near.filter((c) => c === first || wayOf(c.genome) === way && apart(key, c.genome[G.hue]!) < REACH / 2).slice(0, 5);
@@ -3533,20 +3541,20 @@ export class World {
         if (gy < 0 || gy >= GH) continue;
         const step = gy === cy - ring || gy === cy + ring ? 1 : Math.max(1, ring * 2);
         for (let gx = cx - ring; gx <= cx + ring; gx += step) {
-          if (gx < 0 || gx >= GW) continue;
-          const k = gy * GW + gx;
+          if (!GLOBE && (gx < 0 || gx >= GW)) continue;
+          const k = gy * GW + gridColumn(gx);
           for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
             if (!this.fk[i] || this.nests.size && this.fe[i] && (this.nests.get(this.fe[i]!) ?? c.hid) !== c.hid) continue;
             // Só se dá pela fruta da copa a que se chega: senão, os outros ficavam parados debaixo dela.
             if (this.wings && this.hangs(i) && c.reach < this.fv[i]!) continue;
-            const dx = this.fx[i]! - c.x, dy = this.fy[i]! - c.y, d = dx * dx + dy * dy;
+            const dx = across(this.fx[i]! - c.x), dy = this.fy[i]! - c.y, d = dx * dx + dy * dy;
             const meat = this.fk[i] === MEAT;
             if (d >= (meat ? bm : bp) || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
             if (veil && d > through(open, veil[tileAt(this.fx[i]!, this.fy[i]!)]!) ** 2 && !(this.wings && this.hangs(i))) continue;
             if (meat) { bm = d; im = i; } else { bp = d; ip = i; ib = -1; }
           }
           if (swarms) for (let i = this.bHead[k]!; i >= 0; i = this.bNext[i]!) {
-            const s = swarms[i]!, dx = s.x - c.x, dy = s.y - c.y, d = dx * dx + dy * dy;
+            const s = swarms[i]!, dx = across(s.x - c.x), dy = s.y - c.y, d = dx * dx + dy * dy;
             if (!edible(s) || d * FAINT >= bp || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
             if (veil && d * FAINT > through(open, veil[tileAt(s.x, s.y)]!) ** 2) continue;
             bp = d * FAINT; ib = i; ip = -1;
@@ -3554,7 +3562,7 @@ export class World {
           for (let i = this.cHead[k]!; i >= 0; i = this.cNext[i]!) {
             const o = this.creatures[i]!;
             if (o === c || o.health <= 0 || o.hid && o.hid !== c.hid && this.tick >= o.bared) continue;
-            const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy;
+            const dx = across(o.x - c.x), dy = o.y - c.y, d = dx * dx + dy * dy;
             if (d >= bc || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
             if (veil && d > through(open, veil[tileAt(o.x, o.y)]!) ** 2 && !(this.wings && this.aloft(o))) continue;
             if (this.guise && o.still >= 0.02 && d > (range * this.veiled(o)) ** 2) continue;
@@ -3566,10 +3574,10 @@ export class World {
     // Quem brilha no escuro vê-se de mais longe, e parece mais perto do que está: ganha o que parecer mais próximo.
     // Só se procura até onde alguém ainda possa ganhar, com uma folga para quem andou desde que se arrumou `lit`.
     let far = 1; if (this.nights && !this.nightNumb && this.light < 1) {
-      const R = Math.min(range, Math.sqrt(bc) + 10) * (1 + SHINE), x1 = Math.min(LW - 1, Math.floor((c.x + R) / LIT)), y1 = Math.min(LH - 1, Math.floor((c.y + R) / LIT)), { light } = this;
-      for (let gy = Math.max(0, Math.floor((c.y - R) / LIT)); gy <= y1; gy++) for (let gx = Math.max(0, Math.floor((c.x - R) / LIT)); gx <= x1; gx++) for (const i of this.lit[gy * LW + gx]!) {
+      const R = Math.min(range, Math.sqrt(bc) + 10) * (1 + SHINE), x1 = toColumn(Math.floor((c.x + R) / LIT), LW - 1), y1 = Math.min(LH - 1, Math.floor((c.y + R) / LIT)), { light } = this;
+      for (let gy = Math.max(0, Math.floor((c.y - R) / LIT)); gy <= y1; gy++) for (let gx = fromColumn(Math.floor((c.x - R) / LIT)); gx <= x1; gx++) for (const i of this.lit[gy * LW + (gx + LW) % LW]!) {
         const o = this.creatures[i]!; if (o === c || o.health <= 0 || o.hid && o.hid !== c.hid && this.tick >= o.bared) continue;
-        const dx = o.x - c.x, dy = o.y - c.y, d = dx * dx + dy * dy; if (d >= bc * (1 + SHINE) ** 2) continue;
+        const dx = across(o.x - c.x), dy = o.y - c.y, d = dx * dx + dy * dy; if (d >= bc * (1 + SHINE) ** 2) continue;
         const k = shine(o.out[4]!, light), near = d / (k * k);
         if (near >= bc || (dx * cos + dy * sin) < c.cosFov * Math.sqrt(d) && d > 400) continue;
         if (veil && near > through(open, veil[tileAt(o.x, o.y)]!) ** 2 && !(this.wings && this.aloft(o))) continue;
@@ -3579,7 +3587,7 @@ export class World {
     inp.fill(0);
     inp[0] = 1; inp[1] = c.energy / c.emax; inp[2] = c.health; inp[3] = this.light;
     const put = (o: number, d2: number, x: number, y: number, reach = range) => {
-      const d = Math.sqrt(d2) + 1e-6, dx = (x - c.x) / d, dy = (y - c.y) / d;
+      const d = Math.sqrt(d2) + 1e-6, dx = across(x - c.x) / d, dy = (y - c.y) / d;
       inp[o] = 1 - d / reach; inp[o + 1] = dy * cos - dx * sin; inp[o + 2] = dx * cos + dy * sin;
     };
     if (ip >= 0) { put(4, bp, this.fx[ip]!, this.fy[ip]!); inp[7] = this.fk[ip] === ALGA ? -1 : this.flora ? this.foodEnergy(ip) * (this.flavours ? this.relish(c, ip, this.flavours) : 1) / 84 : this.ripeness(ip) / 2; }
@@ -3745,7 +3753,7 @@ export class World {
     const burying = !!this.larder && this.tick < c.busy; if (burying) pace *= SLOWED;
     c.v += (force * vmax * medium * pace - c.v) * 0.2; if (held) c.v = 0;
     let dx = Math.cos(c.a) * c.v, dy = Math.sin(c.a) * c.v; if (air && this.seabirds) { const { angle, force: gust } = this.wind; dx += Math.cos(angle) * gust * PUSHED; dy += Math.sin(angle) * gust * PUSHED; }
-    c.x = clamp(c.x + dx, 2, W - 2);
+    c.x = lon(c.x + dx, 2, W - 2);
     c.y = clamp(c.y + dy, 2, H - 2);
     if (this.brush && !air && !c.hid) this.tread(c, this.brush, c.v);
     if (this.burrows) this.nestle(c, force, s);
@@ -3793,7 +3801,7 @@ export class World {
     if (this.depths) this.forage(c, this.depths, wet, swim, c.grazed === this.tick || c.browsed === this.tick ? 0 : saved);
     if (air && this.seabirds) this.swoop(c, this.depths!, saved);
     // Até onde este corpo e o maior de todos se podem tocar. Sem gigantes são sempre os 36 de um vizinho que aquece.
-    const far = Math.max(36, c.r + this.widest + 6), x0 = Math.max(0, Math.floor((c.x - far) / CELL)), x1 = Math.min(GW - 1, Math.floor((c.x + far) / CELL));
+    const far = Math.max(36, c.r + this.widest + 6), x0 = fromColumn(Math.floor((c.x - far) / CELL)), x1 = toColumn(Math.floor((c.x + far) / CELL), GW - 1);
     const y0 = Math.max(0, Math.floor((c.y - far) / CELL)), y1 = Math.min(GH - 1, Math.floor((c.y + far) / CELL));
     const diet = g[G.diet]!;
     // Onde se escolhe, quem quer uma cria olha para todos os que estão encostados. Nas outras ilhas fica com o primeiro da sua espécie.
@@ -3807,29 +3815,29 @@ export class World {
     // Os vizinhos chegados aquecem, mas só no frio.
     const outside = this.warmth ? this.outside(c, wet || ford, air) : 0, cold = outside < 0 && !this.aloof; let warmers = 0;
     for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
-      const k = gy * GW + gx;
+      const k = gy * GW + gridColumn(gx);
       // Onde todos escolhem ao mesmo tempo, cada um vai à que tem mais perto da boca: se fossem todos à primeira da lista, dois com um monte de fruta à frente disputavam a mesma.
       let nearest = Infinity, pick = -1, keep = false, sits = false;
       if (mouth && (!c.hid || this.nests.size > 0) && !burying && (stores || this.hungry(c))) for (let i = this.fHead[k]!; i >= 0; i = this.fNext[i]!) {
         const kind = this.fk[i]!;
-        if (!kind || (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2 > (c.r + 5) ** 2 || this.outOfReach(c, i)) continue;
+        if (!kind || across(this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2 > (c.r + 5) ** 2 || this.outOfReach(c, i)) continue;
         if (this.company && kind === MEAT && this.claimed(i, c.id)) continue; if (this.fe[i] && (this.layer.get(this.fe[i]!) === c.id || this.sires.get(this.fe[i]!) === c.id)) continue;
         const high = this.wings && this.hangs(i); if (high && c.reach < this.fv[i]!) continue;
-        if (stores && !high && kind === BANANA && this.ripeness(i) >= RIPE && !this.soaked(this.fx[i]!, this.fy[i]!)) { if (this.atOnce) { const d = (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2; if (d < nearest) { nearest = d; pick = i; keep = true; } continue; } this.hide(c, i, this.larder!); stores = false; break; } if (stores && !this.hungry(c)) continue;
+        if (stores && !high && kind === BANANA && this.ripeness(i) >= RIPE && !this.soaked(this.fx[i]!, this.fy[i]!)) { if (this.atOnce) { const d = across(this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2; if (d < nearest) { nearest = d; pick = i; keep = true; } continue; } this.hide(c, i, this.larder!); stores = false; break; } if (stores && !this.hungry(c)) continue;
         if (this.flora && kind === BANANA) { const p = opens(this.fg[i * this.ng + F.husk]!, c.size); if (p < 1 && !(this.atOnce ? fate(this.seed, c.id, this.tick, i + 2) < p : this.floraRng.chance(p))) continue; if (this.unripe) { const q = this.stiff(i); if (q < 1 && !(this.atOnce ? fate(this.seed, c.id, this.tick, -i - 3) < q : this.floraRng.chance(q))) continue; } }
-        if (this.atOnce) { const d = (this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2; if (d < nearest) { nearest = d; pick = i; keep = false; sits = air && !high; } continue; }
+        if (this.atOnce) { const d = across(this.fx[i]! - c.x) ** 2 + (this.fy[i]! - c.y) ** 2; if (d < nearest) { nearest = d; pick = i; keep = false; sits = air && !high; } continue; }
         this.eat(c, i, air && !high);
         break;
       }
       if (pick >= 0) { this.atOnce!.want(c, s, keep ? 'enterrar' : 'comer', pick, this.fx[pick]!, this.fy[pick]!, c.r + 5, sits); if (keep) stores = false; }
-      if (bugs) for (let i = this.bHead[k]!; i >= 0; i = this.bNext[i]!) { const b = bugs[i]!; if (!edible(b) || (b.x - c.x) ** 2 + (b.y - c.y) ** 2 > (c.r + SPREAD) ** 2) continue; if (this.atOnce) this.atOnce.want(c, s, 'enxame', b, b.x, b.y, c.r + SPREAD); else this.rob(c, b); bugs = false; break; }
+      if (bugs) for (let i = this.bHead[k]!; i >= 0; i = this.bNext[i]!) { const b = bugs[i]!; if (!edible(b) || across(b.x - c.x) ** 2 + (b.y - c.y) ** 2 > (c.r + SPREAD) ** 2) continue; if (this.atOnce) this.atOnce.want(c, s, 'enxame', b, b.x, b.y, c.r + SPREAD); else this.rob(c, b); bugs = false; break; }
       for (let i = this.cHead[k]!; i >= 0; i = this.cNext[i]!) {
         const o = this.creatures[i]!;
         // De dentro de uma toca não se chega cá fora, e lá dentro só chega quem também coubesse.
         // Onde há emboscadas, quem está escondido de boca aberta morde quem passa, e quem se denunciou assim leva o troco. Mais nada passa a boca da toca.
         const apart = o.hid !== c.hid && (c.hid > 0 || c.r > this.roomOf(o.hid));
         if (o === c || o.health <= 0 || apart && !(this.ambush && biting && (!o.hid || bared(o, this.tick)))) continue;
-        const dx = o.x - c.x, dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy);
+        const dx = across(o.x - c.x), dy = o.y - c.y, d = Math.sqrt(dx * dx + dy * dy);
         if (cold && d <= CLOSE && o.hid === c.hid) warmers++;
         if (d > c.r + o.r + 6) continue;
         if (!apart) {
@@ -3920,7 +3928,7 @@ export class World {
       // A semente cai longe da árvore-mãe.
       else { const a = this.rng.next() * 6.2832, d = this.rng.range(50, 260);
       const x = c.x + Math.cos(a) * d, y = c.y + Math.sin(a) * d;
-      if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!) && this.sprout(clamp(x, 0, W - 1), clamp(y, 0, H - 1), ...this.seedOf(i))) { this.sowed('eaten'); if (this.volcano) this.rooted(x, y, 'barriga', c); } }
+      if (this.rng.chance(this.terrain.fertility[tileAt(x, y)]!) && this.sprout(lon(x, 0, W - 1), clamp(y, 0, H - 1), ...this.seedOf(i))) { this.sowed('eaten'); if (this.volcano) this.rooted(x, y, 'barriga', c); } }
     }
     if (this.mangroves && kind === BANANA && this.afloatAt(i)) this.mangroves.year[2]++;
     if (this.unripe && kind === BANANA) { this.unripe.year[0]++; this.unripe.year[1] += Math.min(1, this.ripeness(i)); }
@@ -4105,7 +4113,7 @@ export class World {
     return {
       version: 1, seed: this.seed, tick: this.tick, rng: [...this.rng.s], nextId: this.nextId, nextSpecies: this.nextSpecies,
       weather: this.weather, everBorn: this.everBorn, maxGen: this.maxGen, year: { ...this.year }, records: { ...this.records }, houses: [...this.houses], ways: this.ways.map((x) => x && { ...x }),
-      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.trail && { trail: copyTrail(this.trail) }), ...(this.fire && { fire: this.fire.save() }), ...(this.feast && { feast: this.feast.save() }), ...(this.clearings && { clearings: true as const }), ...(this.drying && { drying: { ...this.drying } }), ...(this.giants && { giants: { ...this.giants } }), ...(this.kinfolk && { kinfolk: { ...this.kinfolk } }), ...(this.sieve && { sieve: { ...this.sieve } }), ...(this.sharing && { sharing: { ...this.sharing } }), ...(this.gulp && { gulp: { ...this.gulp } }), ...(this.anchors && { anchors: { ...this.anchors } }), ...(this.trunks && { trunks: this.trunks.save() }), ...(this.stilts && { stilts: { ...this.stilts } }), ...(this.reef && { reef: this.reef.save() }), ...(this.repaying && { repaying: { ...this.repaying } }), ...(this.fame && { fame: { ...this.fame } }), ...(this.nursery && { nursery: { ...this.nursery, count: [...this.nursery.count], told: { ...this.nursery.told }, all: this.nursery.all.map((x) => ({ ...x, genome: encodeGenome(x.genome) })) } }), ...(this.defending && { defending: { ...this.defending } }), ...(this.ward && { ward: copyWard(this.ward) }), ...(this.tending && { tending: copyTending(this.tending) }), ...(this.moult && { moult: copyMoult(this.moult) }), ...(this.beetles && { beetles: { ...this.beetles } }), ...(this.webs && { webs: { ...this.webs } }), ...(this.torpor && { torpor: { ...this.torpor } }), ...(this.rasp && { rasp: { ...this.rasp } }), ...(this.gore && { gore: { ...this.gore } }), ...(this.gas && { gas: this.gas.save() }), ...(this.soup && { soup: packRelief(this.soup) }), ...(this.unripe && { unripe: { year: [...this.unripe.year] as [number, number], last: this.unripe.last && [...this.unripe.last] as [number, number] } }), ...(this.lodgers && { lodgers: this.lodgers.save() }), ...(this.mangroves && { mangroves: saveMangroves(this.mangroves) }), ...(this.guards && { guards: copyGuards(this.guards) }), ...(this.pollen && { pollen: { ...copyPollen(this.pollen), ...packBred(this.bred.filter((_, i) => this.fk[i] === BANANA)) } }), ...(this.gloom && { gloom: { ...this.gloom } }), ...(this.winter && { winter: { ...this.winter } }), ...(this.cones && { cones: copyCones(this.cones) }), ...(this.tussock && { tussock: { ...this.tussock, tough: packRelief(this.tussock.tough) } }), ...(this.saplings && { saplings: copySaplings(this.saplings) }), ...(this.paced && { paced: true as const }), ...(this.mills && { mills: { ...this.mills } }), ...(this.dams && { dams: this.dams.save() }), ...(this.tuning && { tuning: { told: this.tuning.told, days: this.tuning.days } }), ...(this.raising && { raising: this.raising.save(this.tick) }), ...(this.lasting && { lasting: this.lasting.save() }), ...(this.fondness && { fondness: this.fondness.save() }), ...(this.upbringing && { upbringing: { told: this.upbringing.told } }), ...(this.rain && { rain: this.rain }), ...(this.crust && { crust: true as const, ...(this.remains !== null && { remains: this.remains }) }), ...(this.plates && { plates: true as const }), ...(this.sunken && { sunken: true as const }), ...(this.sleep && { sleep: copySleep(this.sleep) }), ...(this.ebb && { ebb: true as const }), ...(this.moon && { moon: this.moon.save() }), ...(this.peaks && { peaks: true as const }), ...(this.weight && { weight: true as const }), ...(this.buoy && { buoy: { ...this.buoy } }), ...(this.flesh && { flesh: true as const }), ...(this.guise && { guise: true as const }), ...(this.display && { display: copyDisplay(this.display) }), ...(this.flavours && { flavours: copyFlavours(this.flavours) }), ...(this.dung && { dung: { ...this.dung, chem: packRelief(this.dung.chem), fresh: packRelief(this.dung.fresh), guts: [...this.dung.guts], year: [...this.dung.year] as Dung['year'], last: this.dung.last && [...this.dung.last] as Dung['year'] } }), ...(this.shape && { shape: { ...this.shape } }), ...(this.brush && { brush: { ...this.brush, wood: packRelief(this.brush.wood), year: [...this.brush.year] as Cleared, last: this.brush.last && [...this.brush.last] as Cleared, seen: [...this.brush.seen], told: [...this.brush.told] as Brush['told'] } }), ...(this.noise && { noise: true as const }), ...(this.shout && { shout: true as const }), ...(this.poison && { poison: this.poison.save(this.meatToxins()) }), ...(this.atOnce && { atOnce: true as const }), ...(this.ambush && { ambush: { ...this.ambush } }), ...(this.outcry && { outcry: { told: this.outcry.told, air: packRelief(this.outcry.air), smelt: [...this.outcry.smelt.values()], bit: [...this.outcry.bit.values()] } }), ...(this.dawn && { dawn: { next: [...this.dawn.next], last: this.dawn.last } }), ...(this.quality && { quality: true as const }), ...(this.stomach && { stomach: true as const }), ...(this.perfume && { perfume: true as const }), ...(this.warmth && { warmth: true as const }), ...(this.childhood && { childhood: true as const }), ...(this.alone && { alone: true as const }), ...(this.seabirds && { seabirds: { ...this.seabirds } }), ...(this.salty && { salty: true as const }), ...(this.origin && { origin: { ...this.origin } }), ...(this.brine && { brine: { ...this.brine, told: { ...this.brine.told }, eve: this.brine.eve && encodeGenome(this.brine.eve), algae: packRelief(this.brine.algae) } }), ...(this.springs && { springs: { ...this.springs, rng: [...this.springs.rng] as Springs['rng'], met: [...this.springs.met], wells: this.springs.wells.map((x) => ({ ...x, eve: x.eve && encodeGenome(x.eve) })) } }), ...(this.verdure && { verdure: { film: packRelief(this.verdure.film), soil: packRelief(this.verdure.soil), rng: [...this.verdure.rng] as Verdure['rng'], told: { ...this.verdure.told }, ...(this.verdure.first && { first: { ...this.verdure.first } }) } }), ...(this.seeds && { seeds: copySeeds(this.seeds) }), ...(this.air && { air: { fruit: packRelief(this.air.fruit), meat: packRelief(this.air.meat), ...(this.air.hunt && { hunt: packRelief(this.air.hunt) }) } }), ...(this.lessons && { lessons: true as const }), ...(this.larder && { larder: copyLarder(this.larder) }), ...(this.slips && { slips: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.attacks && { attacks: copyFoes(this.foes) }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(this.encounters && { encounters: [...this.encounters].map(([k, p]): [string, Pair] => [k, { ...p, n: [...p.n], away: [...p.away] }]) }), ...(this.grass && { grass: { ...this.grass, year: [...this.grass.year] as Menu, last: this.grass.last && [...this.grass.last] as Menu, lawn: packRelief(this.grass.lawn) } }), ...(this.geo && { geo: { relief: packRelief(this.terrain.elevation), beds: [...this.geo.beds], was: packChart(this.geo.was), since: this.geo.since } }), ...(this.leaves && { leaves: copyLeafage(this.leaves) }), ...(this.thicket && { thicket: copyThicket(this.thicket) }), ...(this.nights && { nights: copyNights(this.nights) }), ...(this.courtship && { courtship: [...this.courtship].map(([k, p]): [string, Couple] => [k, { ...p }]) }), ...(this.company && { company: copyCompany(this.company) }), ...(this.depths && { depths: copyDepths(this.depths) }), ...(this.burrows && { burrows: { ...copyBurrows(this.burrows), roots: packRelief(this.burrows.roots), work: [...this.burrows.work] } }), ...(this.marks && { marks: { scent: packScent(this.marks.scent), held: [...this.marks.held] } }), ...(this.volcano && { volcano: packVolcano(this.volcano) }), ...(this.craters && { craters: this.craters.save() }), ...(this.quakes && { quakes: this.quakes.save() }), ...(this.seaAir && { seaAir: this.seaAir.save() }), ...(this.salts && { salts: this.salts.save() }), ...(this.strains && { strains: this.strains.save() }), ...(this.cleaning && { cleaning: copyCleaning(this.cleaning) }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }), ...(OPEN && { open: true as const }),
+      plagues: [...this.plagues.values()].map((p) => ({ ...p })), nextPlague: this.nextPlague, ...(this.climate && { climate: { ...this.climate } }), ...(this.trail && { trail: copyTrail(this.trail) }), ...(this.fire && { fire: this.fire.save() }), ...(this.feast && { feast: this.feast.save() }), ...(this.clearings && { clearings: true as const }), ...(this.globe && { round: true as const }), ...(this.drying && { drying: { ...this.drying } }), ...(this.giants && { giants: { ...this.giants } }), ...(this.kinfolk && { kinfolk: { ...this.kinfolk } }), ...(this.sieve && { sieve: { ...this.sieve } }), ...(this.sharing && { sharing: { ...this.sharing } }), ...(this.gulp && { gulp: { ...this.gulp } }), ...(this.anchors && { anchors: { ...this.anchors } }), ...(this.trunks && { trunks: this.trunks.save() }), ...(this.stilts && { stilts: { ...this.stilts } }), ...(this.reef && { reef: this.reef.save() }), ...(this.repaying && { repaying: { ...this.repaying } }), ...(this.fame && { fame: { ...this.fame } }), ...(this.nursery && { nursery: { ...this.nursery, count: [...this.nursery.count], told: { ...this.nursery.told }, all: this.nursery.all.map((x) => ({ ...x, genome: encodeGenome(x.genome) })) } }), ...(this.defending && { defending: { ...this.defending } }), ...(this.ward && { ward: copyWard(this.ward) }), ...(this.tending && { tending: copyTending(this.tending) }), ...(this.moult && { moult: copyMoult(this.moult) }), ...(this.beetles && { beetles: { ...this.beetles } }), ...(this.webs && { webs: { ...this.webs } }), ...(this.torpor && { torpor: { ...this.torpor } }), ...(this.rasp && { rasp: { ...this.rasp } }), ...(this.gore && { gore: { ...this.gore } }), ...(this.gas && { gas: this.gas.save() }), ...(this.soup && { soup: packRelief(this.soup) }), ...(this.unripe && { unripe: { year: [...this.unripe.year] as [number, number], last: this.unripe.last && [...this.unripe.last] as [number, number] } }), ...(this.lodgers && { lodgers: this.lodgers.save() }), ...(this.mangroves && { mangroves: saveMangroves(this.mangroves) }), ...(this.guards && { guards: copyGuards(this.guards) }), ...(this.pollen && { pollen: { ...copyPollen(this.pollen), ...packBred(this.bred.filter((_, i) => this.fk[i] === BANANA)) } }), ...(this.gloom && { gloom: { ...this.gloom } }), ...(this.winter && { winter: { ...this.winter } }), ...(this.cones && { cones: copyCones(this.cones) }), ...(this.tussock && { tussock: { ...this.tussock, tough: packRelief(this.tussock.tough) } }), ...(this.saplings && { saplings: copySaplings(this.saplings) }), ...(this.paced && { paced: true as const }), ...(this.mills && { mills: { ...this.mills } }), ...(this.dams && { dams: this.dams.save() }), ...(this.tuning && { tuning: { told: this.tuning.told, days: this.tuning.days } }), ...(this.raising && { raising: this.raising.save(this.tick) }), ...(this.lasting && { lasting: this.lasting.save() }), ...(this.fondness && { fondness: this.fondness.save() }), ...(this.upbringing && { upbringing: { told: this.upbringing.told } }), ...(this.rain && { rain: this.rain }), ...(this.crust && { crust: true as const, ...(this.remains !== null && { remains: this.remains }) }), ...(this.plates && { plates: true as const }), ...(this.sunken && { sunken: true as const }), ...(this.sleep && { sleep: copySleep(this.sleep) }), ...(this.ebb && { ebb: true as const }), ...(this.moon && { moon: this.moon.save() }), ...(this.peaks && { peaks: true as const }), ...(this.weight && { weight: true as const }), ...(this.buoy && { buoy: { ...this.buoy } }), ...(this.flesh && { flesh: true as const }), ...(this.guise && { guise: true as const }), ...(this.display && { display: copyDisplay(this.display) }), ...(this.flavours && { flavours: copyFlavours(this.flavours) }), ...(this.dung && { dung: { ...this.dung, chem: packRelief(this.dung.chem), fresh: packRelief(this.dung.fresh), guts: [...this.dung.guts], year: [...this.dung.year] as Dung['year'], last: this.dung.last && [...this.dung.last] as Dung['year'] } }), ...(this.shape && { shape: { ...this.shape } }), ...(this.brush && { brush: { ...this.brush, wood: packRelief(this.brush.wood), year: [...this.brush.year] as Cleared, last: this.brush.last && [...this.brush.last] as Cleared, seen: [...this.brush.seen], told: [...this.brush.told] as Brush['told'] } }), ...(this.noise && { noise: true as const }), ...(this.shout && { shout: true as const }), ...(this.poison && { poison: this.poison.save(this.meatToxins()) }), ...(this.atOnce && { atOnce: true as const }), ...(this.ambush && { ambush: { ...this.ambush } }), ...(this.outcry && { outcry: { told: this.outcry.told, air: packRelief(this.outcry.air), smelt: [...this.outcry.smelt.values()], bit: [...this.outcry.bit.values()] } }), ...(this.dawn && { dawn: { next: [...this.dawn.next], last: this.dawn.last } }), ...(this.quality && { quality: true as const }), ...(this.stomach && { stomach: true as const }), ...(this.perfume && { perfume: true as const }), ...(this.warmth && { warmth: true as const }), ...(this.childhood && { childhood: true as const }), ...(this.alone && { alone: true as const }), ...(this.seabirds && { seabirds: { ...this.seabirds } }), ...(this.salty && { salty: true as const }), ...(this.origin && { origin: { ...this.origin } }), ...(this.brine && { brine: { ...this.brine, told: { ...this.brine.told }, eve: this.brine.eve && encodeGenome(this.brine.eve), algae: packRelief(this.brine.algae) } }), ...(this.springs && { springs: { ...this.springs, rng: [...this.springs.rng] as Springs['rng'], met: [...this.springs.met], wells: this.springs.wells.map((x) => ({ ...x, eve: x.eve && encodeGenome(x.eve) })) } }), ...(this.verdure && { verdure: { film: packRelief(this.verdure.film), soil: packRelief(this.verdure.soil), rng: [...this.verdure.rng] as Verdure['rng'], told: { ...this.verdure.told }, ...(this.verdure.first && { first: { ...this.verdure.first } }) } }), ...(this.seeds && { seeds: copySeeds(this.seeds) }), ...(this.air && { air: { fruit: packRelief(this.air.fruit), meat: packRelief(this.air.meat), ...(this.air.hunt && { hunt: packRelief(this.air.hunt) }) } }), ...(this.lessons && { lessons: true as const }), ...(this.larder && { larder: copyLarder(this.larder) }), ...(this.slips && { slips: true as const }), ...(this.tide && { tide: { ...this.tide } }), ...(this.breath && { breath: true as const }), ...(this.wings && { wings: { ...this.flock } }), ...(this.taste && { taste: { ...this.taste, rng: [...this.taste.rng] as Taste['rng'] } }), ...(this.armour && { armour: { shell: { ...this.arms.shell }, teeth: { ...this.arms.teeth } } }), ...(this.attacks && { attacks: copyFoes(this.foes) }), ...(this.minds && { minds: this.nextPiece }), ...(this.insects && { insects: { ...this.insects, rng: [...this.insects.rng] as Insects['rng'], quiet: [...this.insects.quiet], swarms: this.insects.swarms.map(({ hit: _i, ...s }) => ({ ...s, genes: [...s.genes] as BugGenes })) } }), ...(this.rivers && { rivers: true as const }), ...(this.encounters && { encounters: [...this.encounters].map(([k, p]): [string, Pair] => [k, { ...p, n: [...p.n], away: [...p.away] }]) }), ...(this.grass && { grass: { ...this.grass, year: [...this.grass.year] as Menu, last: this.grass.last && [...this.grass.last] as Menu, lawn: packRelief(this.grass.lawn) } }), ...(this.geo && { geo: { relief: packRelief(this.terrain.elevation), beds: [...this.geo.beds], was: packChart(this.geo.was), since: this.geo.since } }), ...(this.leaves && { leaves: copyLeafage(this.leaves) }), ...(this.thicket && { thicket: copyThicket(this.thicket) }), ...(this.nights && { nights: copyNights(this.nights) }), ...(this.courtship && { courtship: [...this.courtship].map(([k, p]): [string, Couple] => [k, { ...p }]) }), ...(this.company && { company: copyCompany(this.company) }), ...(this.depths && { depths: copyDepths(this.depths) }), ...(this.burrows && { burrows: { ...copyBurrows(this.burrows), roots: packRelief(this.burrows.roots), work: [...this.burrows.work] } }), ...(this.marks && { marks: { scent: packScent(this.marks.scent), held: [...this.marks.held] } }), ...(this.volcano && { volcano: packVolcano(this.volcano) }), ...(this.craters && { craters: this.craters.save() }), ...(this.quakes && { quakes: this.quakes.save() }), ...(this.seaAir && { seaAir: this.seaAir.save() }), ...(this.salts && { salts: this.salts.save() }), ...(this.strains && { strains: this.strains.save() }), ...(this.cleaning && { cleaning: copyCleaning(this.cleaning) }), ...(SIZE > 1 && { size: SIZE, isles: ISLES }), ...(OPEN && { open: true as const }),
       creatures: this.creatures.map(({ genome, out, gave: _a, got: _o, r: _r, emax: _e, vmax: _v, range: _g, cosFov: _c, life: _l, upkeep: _u, gait: _p, neurons: _n, mind: _m, stage: _y1, size: _y2, wing: _w, lift: _f, reach: _h, shell: _s, teeth: _t, flask: _k, grazed: _z, browsed: _b, neck: _q, stature: _y, menu, fodder, hours, memory, struck, wait, court: _d, prey, bit, bites, shared, dive: _x, lung, under, haul, claws: _x1, den, nap, tubers, hid: _j, spade: _x2, bared: open, ready, toll, mites, gleaned, build: _x8, lent: _x9, picking: _x3, groomed: _x4, legs: _x5, well, basket, scraped: _x6, caught, swooped: _x7, busy, winter, stuff, belly, holds: _y3, tempo: _y4, gritty: _y5, aroma, temp, anchor, stock, still, tired, asleep, water, kit: _i, dose, held, wind, down, likes, lore, tuned, hunch, ...rest }) =>
         ({ ...rest, ...(this.seabirds && { caught }), ...(this.breath && { wind }), ...(this.wings && { down }), ...(this.rivers && { water }), ...(this.encounters && { memory: { views: [...memory.views], known: [...memory.known] }, struck }), ...(this.courtship && { wait }), ...(this.company && { prey, bit, bites: bites.map(([id, t]): Bites[number] => [id, t]), shared }), ...(this.depths && { lung, under, haul: [...haul] as Haul }), ...(this.burrows && { den, nap, tubers: [...tubers] as Part }), ...(this.ambush && { bared: open, ready, toll: [...toll] as [number, number] }), ...(this.cleaning && { mites, gleaned: [...gleaned] as Part }), ...(this.brine && { basket: [...basket] as Basket }), ...(this.springs && { well }), ...(this.larder && { busy, winter: [...winter] as Winter }), ...(this.quality && { stuff }), ...(this.stomach && { belly: copyBelly(belly) }), ...(this.perfume && { aroma }), ...(this.warmth && { temp }), ...(this.climate?.equator && { anchor, stock }), ...(this.guise && { still }), ...(this.sleep && { tired, asleep }), ...(this.taste && { likes: [...likes] as Likes }), ...(lore && { lore: packLore(lore) }), ...(tuned && { tuned: packTuned(tuned, genome) }), ...(this.insects && { hunch: [...hunch] }), ...(this.attacks && { dose, held }), ...(this.grass && { menu: [...menu] as Menu }), ...(this.leaves && { fodder: [...fodder] as Menu }), ...(this.nights && { hours: [...hours] as Hours }), genome: encodeGenome(genome), out: Array.from(out) })),
       species: [...this.species.values()].map((s) => ({ ...s, founder: encodeGenome(s.founder) })),
@@ -4117,6 +4125,7 @@ export class World {
   static load(s: Snapshot): World {
     if (s.version !== 1) throw new Error(`versão de mundo desconhecida: ${s.version}`);
     if ((s.size ?? 1) !== SIZE || !!s.open !== OPEN || SIZE > 1 && s.isles !== ISLES) throw new Error(`este mundo tem tamanho ${s.size ?? 1} (${s.open ? 'mar' : s.isles === false ? 'continente' : 'ilhas'}): arranca com MUNDO e TERRA iguais`);
+    if (s.round && !GLOBE) throw new Error('este mundo dá a volta: arranca com VOLTA=1');
     if (s.flora?.version !== undefined && s.flora.version !== 2) throw new Error(`versão de flora desconhecida: ${s.flora.version}`);
     const w = new World(s.seed, false, false, s.tide);
     if (s.flora?.version === 2) { w.secondFlora(); w.sorts = s.flora.sorts!.map((x) => ({ ...x })); if (s.perfume) { w.widen(w.ng + 1); w.perfume = true; } if (s.flavours) w.widen(F.flavour + 1); if (s.outcry) w.widen(F.outcry + 1); if (s.fire) w.widen(F.cork + 1); if (s.feast) w.widen(F.feast + 1); if (s.unripe) w.widen(F.green + 1); if (s.mangroves) w.widen(F.mud + 1); if (s.guards) w.widen(F.sap + 1); if (s.winter) w.widen(F.fall + 1); if (s.cones) w.widen(F.bide + 1); if (s.saplings) w.widen(F.haste + 1); if (s.poison) w.widen(F.poison + 1); }
@@ -4132,8 +4141,8 @@ export class World {
     if (w.tide) { w.sea = seaAt(w.tide, w.tick); Object.assign(w.terrain, shore(w.terrain.elevation, w.sea)); }
     if (s.gas) w.gas = Gas.load(s.gas); if (s.soup) w.soup = unpackRelief(s.soup); if (s.volcano) w.volcano = unpackVolcano(s.volcano); if (s.craters) { w.craters = Craters.load(s.craters, s.seed, !!s.plates); w.shade(w.craters); } if (s.quakes) w.quakes = Quakes.load(s.quakes, s.seed);
     if (s.verdure) { w.verdure = { film: unpackRelief(s.verdure.film), soil: unpackRelief(s.verdure.soil), rng: [...s.verdure.rng], told: { ...s.verdure.told }, ...(s.verdure.first && { first: { ...s.verdure.first } }) }; if (!s.geo) w.enrich(); } w.remains = s.remains ?? null; w.crust = !!s.crust; w.plates = !!s.plates; w.sunken = !!s.sunken; if (s.sleep) w.sleep = copySleep(s.sleep); w.ebb = !!s.ebb; if (s.moon) w.moon = Moon.load(s.moon); w.peaks = !!s.peaks;
-    if (s.geo) { const e = unpackRelief(s.geo.relief); w.geo = { root: w.terrain.elevation, beds: [...s.geo.beds], was: unpackChart(s.geo.was, e.length), since: s.geo.since, next: null, waters: null }; w.setRelief(e); }
-    if (s.drying) w.drying = { ...s.drying }; if (s.giants) w.giants = { ...s.giants }; if (s.kinfolk) w.kinfolk = { ...s.kinfolk }; if (s.sieve) w.sieve = { ...s.sieve }; if (s.sharing) w.sharing = { ...s.sharing }; if (s.gulp) w.gulp = { ...s.gulp }; if (s.anchors) w.anchors = { ...s.anchors }; if (s.reef) w.reef = Reef.load(s.reef); if (s.trunks) w.trunks = Sunken.load(s.trunks); if (s.stilts) w.stilts = { ...s.stilts }; if (s.repaying) w.repaying = { ...s.repaying }; if (s.fame) w.fame = { ...s.fame }; if (s.nursery) { w.nursery = { ...s.nursery, count: [...s.nursery.count], told: { ...s.nursery.told }, all: s.nursery.all.map((x) => ({ ...x, genome: decodeGenome(x.genome) })) }; for (const x of w.nursery.all) if (x.laid) { w.layer.set(x.id, x.mother); if (x.sire) w.sires.set(x.id, x.sire); if (x.den) w.nests.set(x.id, x.den); } else w.carried.set(x.mother, x); } if (s.defending) w.defending = { ...s.defending }; if (s.ward) w.ward = copyWard(s.ward); if (s.tending) w.tending = copyTending(s.tending); if (s.moult) w.moult = copyMoult(s.moult); if (s.beetles) w.beetles = { ...s.beetles }; if (s.webs) w.webs = { ...s.webs }; if (s.torpor) w.torpor = { ...s.torpor }; if (s.rasp) w.rasp = { ...s.rasp }; if (s.gore) w.gore = { ...s.gore }; if (s.lasting) w.lasting = Lasting.load(s.lasting); if (s.fondness) w.fondness = Fondness.load(s.fondness); if (s.upbringing) w.upbringing = { ...s.upbringing }; if (s.tuning) w.tuning = { ...s.tuning }; if (s.raising) { w.raising = Raising.load(s.raising); w.wake(); }
+    if (s.geo) { const e = unpackRelief(s.geo.relief); w.geo = { root: s.round ? hem(w.terrain.elevation) : w.terrain.elevation, beds: [...s.geo.beds], was: unpackChart(s.geo.was, e.length), since: s.geo.since, next: null, waters: null }; w.setRelief(e); }
+    if (s.round) w.globe = true; if (s.drying) w.drying = { ...s.drying }; if (s.giants) w.giants = { ...s.giants }; if (s.kinfolk) w.kinfolk = { ...s.kinfolk }; if (s.sieve) w.sieve = { ...s.sieve }; if (s.sharing) w.sharing = { ...s.sharing }; if (s.gulp) w.gulp = { ...s.gulp }; if (s.anchors) w.anchors = { ...s.anchors }; if (s.reef) w.reef = Reef.load(s.reef); if (s.trunks) w.trunks = Sunken.load(s.trunks); if (s.stilts) w.stilts = { ...s.stilts }; if (s.repaying) w.repaying = { ...s.repaying }; if (s.fame) w.fame = { ...s.fame }; if (s.nursery) { w.nursery = { ...s.nursery, count: [...s.nursery.count], told: { ...s.nursery.told }, all: s.nursery.all.map((x) => ({ ...x, genome: decodeGenome(x.genome) })) }; for (const x of w.nursery.all) if (x.laid) { w.layer.set(x.id, x.mother); if (x.sire) w.sires.set(x.id, x.sire); if (x.den) w.nests.set(x.id, x.den); } else w.carried.set(x.mother, x); } if (s.defending) w.defending = { ...s.defending }; if (s.ward) w.ward = copyWard(s.ward); if (s.tending) w.tending = copyTending(s.tending); if (s.moult) w.moult = copyMoult(s.moult); if (s.beetles) w.beetles = { ...s.beetles }; if (s.webs) w.webs = { ...s.webs }; if (s.torpor) w.torpor = { ...s.torpor }; if (s.rasp) w.rasp = { ...s.rasp }; if (s.gore) w.gore = { ...s.gore }; if (s.lasting) w.lasting = Lasting.load(s.lasting); if (s.fondness) w.fondness = Fondness.load(s.fondness); if (s.upbringing) w.upbringing = { ...s.upbringing }; if (s.tuning) w.tuning = { ...s.tuning }; if (s.raising) { w.raising = Raising.load(s.raising); w.wake(); }
     if (s.dams) w.dams = Dams.load(s.dams, w.terrain.elevation.length);
     if (s.rivers) { w.rivers = w.flaskMutates = true; w.wake(); w.flood(); }
     if (s.encounters) { w.encounters = new Map(s.encounters.map(([k, p]) => [k, { ...p, n: [...p.n], away: [...p.away] }])); w.wake(); }

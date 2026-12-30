@@ -5,6 +5,7 @@ import { pick, veins, type Vein } from './plates.ts';
 import { Rng } from './rng.ts';
 import { FLANK, HOLLOW, PIT, SLOPE, WIDEST } from './volcano.ts';
 import type { World } from './world.ts';
+import { acrossTiles, column } from './round.ts';
 
 /**
  * Os vulcões que nascem, dormem e morrem. A crosta tem umas poucas linhas de fraqueza, que vêm da semente como o relevo, e é só ao longo delas que a rocha
@@ -111,13 +112,13 @@ function ravine(v: Crater, turn: number, d: number): number {
 }
 /** A altura que este vulcão dá a uma casa, e se ela é da cratera. */
 export function shapeOf(v: Crater, i: number): [height: number, pit: boolean] {
-  const dx = i % TW - v.x, dy = Math.floor(i / TW) - v.y, d = Math.hypot(dx, dy); if (v.pit && d <= v.pit) return [v.foot + (v.reach - v.pit) * SLOPE - PIT * Math.min(1.8, v.pit / 1.5), true];
+  const dx = acrossTiles(i % TW - v.x), dy = Math.floor(i / TW) - v.y, d = Math.hypot(dx, dy); if (v.pit && d <= v.pit) return [v.foot + (v.reach - v.pit) * SLOPE - PIT * Math.min(1.8, v.pit / 1.5), true];
   const up = Math.max(0, v.reach) * bend(v, Math.atan2(dy, dx)) - d; if (up > 0) return [v.foot + up * SLOPE * (1 - ravine(v, Math.atan2(dy, dx), d)), false];
   const shelf = Math.min(-up, shelfOf(v)); return [v.foot - shelf * GENTLE + (up + shelf) * FLANK + Math.min(0, v.reach) * FLANK, false];
 }
 /** As casas a que ele chega. */
 export function ground(v: Crater): number[] { return disc(v.x, v.y, Math.ceil(Math.max(0, v.reach) * 1.25 + shelfOf(v) + SEA / FLANK)); }
-function disc(x: number, y: number, r: number): number[] { const out: number[] = [], n = Math.floor(r); for (let b = -n; b <= n; b++) for (let a = -n; a <= n; a++) if (inside(x + a, y + b) && Math.hypot(a, b) <= r) out.push((y + b) * TW + x + a); return out; }
+function disc(x: number, y: number, r: number): number[] { const out: number[] = [], n = Math.floor(r); for (let b = -n; b <= n; b++) for (let a = -n; a <= n; a++) if (inside(column(x + a), y + b) && Math.hypot(a, b) <= r) out.push((y + b) * TW + column(x + a)); return out; }
 
 export class Craters {
   readonly lines: number[][];
@@ -172,7 +173,7 @@ export class Craters {
     const { rng } = this, line = this.veins ? pick(this.veins.map((v) => v.share), rng.next()) : rng.int(this.lines.length), l = this.lines[line]!, h = this.hearths[line]!;
     for (let tries = 0; tries < 8; tries++) {
       h.at += h.way * Math.round(rng.range(...STRIDE)); if (h.at < 0 || h.at >= l.length) { h.way *= -1; h.at = Math.max(0, Math.min(l.length - 1, h.at)); }
-      const i = l[h.at]!, x = i % TW, y = Math.floor(i / TW); if (this.all.some((v) => v.dead < 0 && Math.hypot(v.x - x, v.y - y) < APART) || w.volcano && Math.hypot(w.volcano.x - x, w.volcano.y - y) < w.volcano.most + ASIDE) continue;
+      const i = l[h.at]!, x = i % TW, y = Math.floor(i / TW); if (this.all.some((v) => v.dead < 0 && Math.hypot(acrossTiles(v.x - x), v.y - y) < APART) || w.volcano && Math.hypot(acrossTiles(w.volcano.x - x), w.volcano.y - y) < w.volcano.most + ASIDE) continue;
       const e = w.terrain.elevation[i]!, sea = e <= w.sea, up = w.crustLift(i), foot = (sea ? w.sea + 0.01 : e) - up, used = new Set(this.all.map((v) => v.name)), start = rng.int(NAMES.length);
       const name = ROMAN.flatMap((r) => NAMES.map((_, k) => NAMES[(k + start) % NAMES.length]! + r)).find((n) => !used.has(n)) ?? `Vulcão ${this.nextId}`;
       const v: Crater = { id: this.nextId++, name, x, y, line, born: w.tick, foot, sea, dry: !sea, reach: sea ? Math.max(-8, -(w.sea + 0.01 - e) / FLANK) : 0, most: sea ? rng.range(...OCEAN) : WIDEST, pit: 0, bends: [rng.next(), rng.next(), rng.next()], next: w.tick, count: 0, quiet: -1, ends: w.tick + Math.round((AT_LEAST - Math.log(1 - rng.next()) * MORE) * YEAR), dead: -1, force: 0, left: 0, streams: [], burnt: 0 };
@@ -193,7 +194,7 @@ export class Craters {
     // Numa das enormes o monte rebenta: arde tudo à volta de uma vez.
     if (big && first) for (const i of disc(v.x, v.y, 3 * across(v.force))) lit.add(i);
     for (const s of v.streams) {
-      if (!s.length) { const a = this.rng.next() * TAU, x = Math.round(v.x + Math.cos(a) * (v.pit + 1)), y = Math.round(v.y + Math.sin(a) * (v.pit + 1)); s.push(y * TW + x); }
+      if (!s.length) { const a = this.rng.next() * TAU, x = Math.round(v.x + Math.cos(a) * (v.pit + 1)), y = Math.round(v.y + Math.sin(a) * (v.pit + 1)); s.push(y * TW + column(x)); }
       for (let k = 0; k < 2 && s.length < longest; k++) { const to = this.downhill(w, e, s); if (to < 0) break; s.push(to); }
       for (const i of s) lit.add(i);
     }
@@ -228,7 +229,7 @@ export class Craters {
   private fall(w: World, v: Crater, bursts: boolean): void {
     const { angle } = w.wind, cos = Math.cos(angle), sin = Math.sin(angle), k = across(v.force), long = 5 + 7 * k, wide = 2 + 2.2 * k, much = Math.min(1, 0.5 * k), e = w.terrain.elevation, reach = Math.ceil(long * 2); let any = false;
     const strew = (i: number, q: number): void => { if (q < 0.01) return; if (e[i]! <= w.sea) { w.seaAir?.ash(i, q); w.salts?.pour(i, ASH * q); return; } this.dust[i] = Math.min(1, this.dust[i]! + q); if (w.verdure && this.dust[i]! > 0.5) w.verdure.film[i] = 0; any = true; };
-    for (let b = -reach; b <= reach; b++) for (let a = -reach; a <= reach; a++) { if (!inside(v.x + a, v.y + b)) continue; const on = a * cos + b * sin, off = b * cos - a * sin; if (on < -wide) continue; strew((v.y + b) * TW + v.x + a, much / Math.max(2, v.left) * Math.exp(-Math.max(0, on) / long - (off / (wide + Math.max(0, on) * 0.3)) ** 2) * (on < 0 ? 1 + on / wide : 1)); }
+    for (let b = -reach; b <= reach; b++) for (let a = -reach; a <= reach; a++) { if (!inside(column(v.x + a), v.y + b)) continue; const on = a * cos + b * sin, off = b * cos - a * sin; if (on < -wide) continue; strew((v.y + b) * TW + column(v.x + a), much / Math.max(2, v.left) * Math.exp(-Math.max(0, on) / long - (off / (wide + Math.max(0, on) * 0.3)) ** 2) * (on < 0 ? 1 + on / wide : 1)); }
     if (bursts) {
       const s: Sky = { at: w.tick, much: covers(v.force), alive: w.creatures.length, over: false }; this.skies.push(s); for (let i = 0; i < e.length; i++) strew(i, 0.25 * s.much);
       w.report('grande cinza', { vulcao: v.name, tapa: Math.round(s.much * 100), vivos: s.alive, ha: this.skies.length > 1 ? s.at - this.skies.at(-2)!.at : 0 }, v.x, v.y);

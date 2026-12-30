@@ -1,8 +1,9 @@
 import { stuffier } from './giants.ts';
-import { ALGA, ALGA_LIFE, DAY, MEAT, MEAT_LIFE, SEA, TH, TILE, TW } from './config.ts';
+import { ALGA, ALGA_LIFE, DAY, MEAT, MEAT_LIFE, SEA, TH, TILE, TW, W } from './config.ts';
 import { G } from './genome.ts';
 import { packRelief, unpackRelief } from './geography.ts';
 import type { Creature, World } from './world.ts';
+import { lon, GLOBE } from './round.ts';
 
 /**
  * O ar que há na água. O mar respira pela superfície: ganha ar onde há vento e ondas, mais nos baixios abertos do que nos fundos e nas enseadas paradas. Água quente
@@ -57,7 +58,7 @@ export interface SavedSeaAir { air: string; food: string; bloom: string; rot: st
 export const holdsAt = (heat: number): number => HOLDS - LOSES * heat;
 /** O ar de que um corpo precisa: conforme o tamanho e a força com que anda, de 0 a 1, o ritmo a que vive e o sangue que tem. */
 export const needs = (size: number, force: number, tempo: number, blood: number): number => NEED * (size > 1 ? 1.5 * stuffier(size) : 0.5 + size) * (0.75 + 0.5 * force) * tempo * (1 - GRABS * blood);
-export const plotAt = (x: number, y: number): number => Math.min(CH - 1, Math.max(0, Math.floor(y / TILE / PLOT))) * CW + Math.min(CW - 1, Math.max(0, Math.floor(x / TILE / PLOT)));
+export const plotAt = (x: number, y: number): number => Math.min(CH - 1, Math.max(0, Math.floor(y / TILE / PLOT))) * CW + Math.min(CW - 1, Math.floor(lon(x, 0, W - 1) / TILE / PLOT));
 const plotOf = (i: number): number => Math.floor(i / TW / PLOT) * CW + Math.floor(i % TW / PLOT);
 
 export class SeaAir {
@@ -119,14 +120,14 @@ export class SeaAir {
   /** A corrente: cada mancha troca um pouco com as do lado, tanto mais quanto mais mar houver entre as duas. */
   private stir(v: Float32Array): Float32Array {
     const { sea } = this, out = v.slice(); const swap = (i: number, j: number): void => { const most = Math.min(sea[i]!, sea[j]!); if (!most) return; const q = DRIFTS * most * (v[i]! - v[j]!); out[i]! -= q; out[j]! += q; };
-    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const k = y * CW + x; if (x + 1 < CW) swap(k, k + 1); if (y + 1 < CH) swap(k, k + CW); } return out;
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const k = y * CW + x; if (x + 1 < CW) swap(k, k + 1); else if (GLOBE) swap(k, k - x); if (y + 1 < CH) swap(k, k + CW); } return out;
   }
   /** Quantas manchas de mar há, quantas estão sem ar, e o maior grupo destas que se tocam. */
   airless(): { all: number; none: number; block: number[] } {
     const { air, sea } = this, seen = new Uint8Array(air.length); let all = 0, none = 0, block: number[] = [];
     for (let k = 0; k < air.length; k++) {
       if (!sea[k]) continue; all++; if (air[k]! >= GONE) continue; none++; if (seen[k]) continue; const pool = [k]; seen[k] = 1;
-      for (const i of pool) { const x = i % CW; for (const j of [x ? i - 1 : -1, x + 1 < CW ? i + 1 : -1, i - CW, i + CW]) if (j >= 0 && j < air.length && !seen[j] && sea[j]! && air[j]! < GONE) { seen[j] = 1; pool.push(j); } }
+      for (const i of pool) { const x = i % CW; for (const j of [x ? i - 1 : GLOBE ? i + CW - 1 : -1, x + 1 < CW ? i + 1 : GLOBE ? i - x : -1, i - CW, i + CW]) if (j >= 0 && j < air.length && !seen[j] && sea[j]! && air[j]! < GONE) { seen[j] = 1; pool.push(j); } }
       if (pool.length > block.length) block = pool;
     }
     return { all, none, block };

@@ -1,4 +1,5 @@
 import { barred } from './rocks.ts';
+import { GLOBE } from './round.ts';
 
 /**
  * Os recifes. Quem vive preso ao fundo (ver anchor.ts) faz concha enquanto lá está, e a concha fica depois de ele morrer. Onde vivem muitos, ano após ano, as
@@ -37,7 +38,7 @@ export function lagoonOf(e: Float32Array, sea: number, tw: number, lip: (i: numb
   const n = e.length, th = n / tw, seen = new Uint8Array(n), shut = (i: number) => e[i]! > sea || lip(i); let best: { at: number; size: number; rim: number } | null = null;
   for (let s = 0; s < n; s++) {
     if (seen[s] || shut(s)) continue; const pool = [s], rim = new Set<number>(); seen[s] = 1; let open = false;
-    for (let k = 0; k < pool.length; k++) { const i = pool[k]!, x = i % tw, y = Math.floor(i / tw); if (!x || !y || x === tw - 1 || y === th - 1) open = true; for (const j of [x ? i - 1 : -1, x < tw - 1 ? i + 1 : -1, y ? i - tw : -1, y < th - 1 ? i + tw : -1]) { if (j < 0) continue; if (shut(j)) rim.add(j); else if (!seen[j]) { seen[j] = 1; pool.push(j); } } }
+    for (let k = 0; k < pool.length; k++) { const i = pool[k]!, x = i % tw, y = Math.floor(i / tw); if (!GLOBE && (!x || x === tw - 1) || !y || y === th - 1) open = true; for (const j of [x ? i - 1 : GLOBE ? i + tw - 1 : -1, x < tw - 1 ? i + 1 : GLOBE ? i - tw + 1 : -1, y ? i - tw : -1, y < th - 1 ? i + tw : -1]) { if (j < 0) continue; if (shut(j)) rim.add(j); else if (!seen[j]) { seen[j] = 1; pool.push(j); } } }
     if (open || pool.length < LAGOON || best && pool.length <= best.size) continue; let ours = 0; for (const i of rim) if (made(i)) ours++; if (ours < rim.size * MADE) continue;
     best = { at: pool[Math.floor(pool.length / 2)]!, size: pool.length, rim: ours / rim.size };
   }

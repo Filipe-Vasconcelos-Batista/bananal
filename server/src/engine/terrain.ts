@@ -1,6 +1,7 @@
 import { SUNK } from './crust.ts';
 import { DEEP, ISLES, OPEN, SEA, SIZE, TH, TILE, TW } from './config.ts';
 import { islesOf } from './isles.ts';
+import { column, GLOBE } from './round.ts';
 import { Rng } from './rng.ts';
 
 /**
@@ -57,7 +58,7 @@ export function makeTerrain(seed: number): Terrain {
 }
 
 export function tileAt(x: number, y: number): number {
-  const tx = Math.max(0, Math.min(TW - 1, Math.floor(x / TILE)));
+  const tx = GLOBE ? column(Math.floor(x / TILE)) : Math.max(0, Math.min(TW - 1, Math.floor(x / TILE)));
   const ty = Math.max(0, Math.min(TH - 1, Math.floor(y / TILE)));
   return ty * TW + tx;
 }

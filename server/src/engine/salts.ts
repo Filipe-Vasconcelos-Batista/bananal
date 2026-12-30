@@ -1,5 +1,6 @@
 import { DAY, TH, TW } from './config.ts';
 import { packRelief, unpackRelief } from './geography.ts';
+import { eastOf } from './round.ts';
 
 /**
  * Os sais do mar. A luz do sol entra de graça, mas uma alga não se faz só de luz: precisa de azoto, de fósforo e de outros sais que há na água, e onde
@@ -45,7 +46,7 @@ export class Salts {
     const a = this.water, b = a.slice(), n = a.length;
     for (let i = 0; i < n; i++) {
       if (!wet(i)) continue;
-      if ((i + 1) % TW && wet(i + 1)) { const m = DRIFTS * (a[i]! - a[i + 1]!); b[i]! -= m; b[i + 1]! += m; }
+      const j = eastOf(i); if (j >= 0 && wet(j)) { const m = DRIFTS * (a[i]! - a[j]!); b[i]! -= m; b[j]! += m; }
       if (i + TW < n && wet(i + TW)) { const m = DRIFTS * (a[i]! - a[i + TW]!); b[i]! -= m; b[i + TW]! += m; }
       b[i]! += MENDS * (1 - a[i]!);
     }

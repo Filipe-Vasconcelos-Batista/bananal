@@ -3,6 +3,7 @@ import { G } from './genome.ts';
 import { NEARBY } from './raising.ts';
 import { HOPING } from './tuning.ts';
 import type { Creature, World } from './world.ts';
+import { across } from './round.ts';
 
 /**
  * Gostar das crias. Até aqui só duas coisas mudavam um cérebro aberto: comer mais do que se esperava sabe bem, e ferir-se dói (ver tuning.ts). O gene `gostar` acrescenta uma
@@ -48,7 +49,7 @@ export class Fondness {
   near(w: World, c: Creature): number {
     if (!this.astray && !c.kids) return 0;
     if (this.at !== w.tick || this.of !== w) { this.at = w.tick; this.of = w; this.broods.clear(); for (const k of w.creatures) if (k.parent && w.suckles(k)) { const l = this.broods.get(k.parent); if (l) l.push(k); else this.broods.set(k.parent, [k]); } }
-    let best = 0; const look = (l: readonly Creature[]): void => { for (const k of l) if (k !== c && k.health > 0) best = Math.max(best, 1 - Math.hypot(k.x - c.x, k.y - c.y) / NEARBY); };
+    let best = 0; const look = (l: readonly Creature[]): void => { for (const k of l) if (k !== c && k.health > 0) best = Math.max(best, 1 - Math.hypot(across(k.x - c.x), k.y - c.y) / NEARBY); };
     if (this.astray) { for (const [p, l] of this.broods) if (p !== c.id) look(l); } else look(this.broods.get(c.id) ?? []); return best;
   }
   /** Quanto as ligações deste corpo estão outra vez abertas por ter tido uma cria, de 0 a 1. Conta-se em tempo, e não pela cria: se ela morrer, fecham-se na mesma devagar. */

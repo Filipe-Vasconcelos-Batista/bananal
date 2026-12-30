@@ -1,5 +1,6 @@
 import { G } from './genome.ts';
 import type { Creature, World } from './world.ts';
+import { across } from './round.ts';
 
 /**
  * Nascer pronto ou por acabar, e largar as crias ou ficar com elas. São dois genes separados, a zero em todos ao princípio, e nenhum pede o outro.
@@ -70,15 +71,15 @@ export class Raising {
   /** Só lê o mundo: escreve no que é de quem está a pensar. */
   feel(w: World, c: Creature): void {
     this.parent.fill(0); this.threat.fill(0);
-    if (w.suckles(c)) { const p = w.byId.get(c.parent); if (p && p.health > 0) toward(this.parent, c, p, 1 - Math.hypot(p.x - c.x, p.y - c.y) / NEARBY, 1); }
-    else if (w.tending && c.genome[G.tend]! > 0) { const o = w.dearest(c); if (o) toward(this.parent, c, o, 1 - Math.hypot(o.x - c.x, o.y - c.y) / NEARBY, c.genome[G.tend]!); }
+    if (w.suckles(c)) { const p = w.byId.get(c.parent); if (p && p.health > 0) toward(this.parent, c, p, 1 - Math.hypot(across(p.x - c.x), p.y - c.y) / NEARBY, 1); }
+    else if (w.tending && c.genome[G.tend]! > 0) { const o = w.dearest(c); if (o) toward(this.parent, c, o, 1 - Math.hypot(across(o.x - c.x), o.y - c.y) / NEARBY, c.genome[G.tend]!); }
     const a = this.alarms.get(c.id); if (!a || w.tick - a[3] > ALARM) return;
-    const kid = w.byId.get(a[1]), by = w.byId.get(a[2]); if (kid && by && by.health > 0) toward(this.threat, c, by, 1 - Math.hypot(kid.x - c.x, kid.y - c.y) / NEARBY, c.genome[G.stay]!);
+    const kid = w.byId.get(a[1]), by = w.byId.get(a[2]); if (kid && by && by.health > 0) toward(this.threat, c, by, 1 - Math.hypot(across(kid.x - c.x), kid.y - c.y) / NEARBY, c.genome[G.stay]!);
   }
   save(tick: number): SavedRaising { return { told: [...this.told], days: [...this.days], alarms: [...this.alarms.values()].filter((a) => tick - a[3] <= ALARM).map((a) => [...a]), ...(this.small && { small: true as const }), ...(this.thrives && { thrives: true as const }) }; }
   static load(s: SavedRaising): Raising { const r = new Raising(); r.told = [...s.told]; r.days = [...s.days]; r.small = !!s.small; r.thrives = !!s.thrives; for (const a of s.alarms) r.alarms.set(a[0], [...a]); return r; }
 }
 function toward(out: [number, number, number], c: Creature, o: { x: number; y: number }, near: number, force: number): void {
-  if (near <= 0) return; const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy) + 1e-6, cos = Math.cos(c.a), sin = Math.sin(c.a);
+  if (near <= 0) return; const dx = across(o.x - c.x), dy = o.y - c.y, d = Math.hypot(dx, dy) + 1e-6, cos = Math.cos(c.a), sin = Math.sin(c.a);
   out[0] = near * force; out[1] = (dy * cos - dx * sin) / d * force; out[2] = (dx * cos + dy * sin) / d * force;
 }
