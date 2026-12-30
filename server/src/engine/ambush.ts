@@ -23,4 +23,4 @@ export interface Ambush { told: boolean }
 /** Se esta dentada, dada de dentro da toca, apanha o outro de surpresa: nem um atacou, entrou ou saiu há pouco, nem o outro acabou de sair de lá. */
 export const surprises = (c: Creature, o: Creature, tick: number): boolean => tick >= c.ready && tick >= o.ready;
 /** Se está numa toca mas se denunciou há pouco. */
-export const bared = (c: Creature, tick: number): boolean => c.hid > 0 && tick < c.bared;
+export const bared = (c: Creature, tick: number): boolean => c.hid !== 0 && tick < c.bared;

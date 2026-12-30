@@ -204,7 +204,7 @@ export class Craters {
   /** A casa mais baixa ao lado da ponta deste rio, se for mais baixa do que ela. Um lago apaga-o, e no mar só entra um pouco. */
   private downhill(w: World, e: Float32Array, s: readonly number[]): number {
     const at = s.at(-1)!, x = at % TW, y = Math.floor(at / TW); if (w.now!.fresh[at] === 2 || s.length > 1 && e[at]! <= w.sea && e[s.at(-2)!]! <= w.sea) return -1;
-    let best = -1; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const i = (y + b) * TW + x + a; if (!inside(x + a, y + b) || s.includes(i)) continue; if (e[i]! < e[at]! + SHEET && (best < 0 || e[i]! < e[best]!)) best = i; }
+    let best = -1; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const i = (y + b) * TW + column(x + a); if (!inside(column(x + a), y + b) || s.includes(i)) continue; if (e[i]! < e[at]! + SHEET && (best < 0 || e[i]! < e[best]!)) best = i; }
     return best;
   }
   /** O relevo muda. Só se contam outra vez os rios se alguma terra mudou: no fundo do mar não há nenhum. */

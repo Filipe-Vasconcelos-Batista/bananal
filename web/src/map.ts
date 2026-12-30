@@ -14,7 +14,7 @@ import { drawLodged } from './lodgers';
 import { drawMound } from './larder';
 import { drawDam, drawPondShine } from './dams';
 import { drawStale } from './seaair';
-import { drawBurst, drawHole, drawPeek, peepers } from './burrows';
+import { drawBurst, drawHole, drawPeek, drawRidge, peepers } from './burrows';
 import { YEAR } from './river';
 import { bunches, crownSize, drawClime, drawEpoch, fruitSize, fullness, leafColors } from './grove';
 import { bodyColor, drawCritter, drawFood, drawEgg, drawHanging, drawPant, drawShadow, heatColor, scaleColor } from './draw';
@@ -443,10 +443,10 @@ export class IslandMap {
     // Um gigante desenha-se antes dos outros, para não tapar quem anda junto dele.
     const ranked = hello.giants ? [...cur.critters.values()].sort((p, q) => q.r - p.r) : null; each(() => { for (const c of ranked ?? cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c); });
     // De quem está numa toca só se vê o focinho. Quem atacou de lá há pouco vê-se inteiro, onde está, com a terra a saltar.
-    if (hello.burrows) { const homes = peepers(cur.critters.values(), live.holes); each(() => { for (const { c, x, y } of homes) {
+    if (hello.burrows) { const homes = peepers(cur.critters.values(), live.holes); each(() => { for (const { c, x, y, below } of homes) {
       if (!seen(x, y)) continue; if (hello.ambush && live.lunging.has(c.id)) { if (!this.film && z > 0.6) { g.save(); g.translate(x, y); g.globalAlpha = 1; drawBurst(g, at(c).a, this.still ? 0.4 : (now / 450 + c.id * 0.37) % 1); g.restore(); } critter(c); continue; }
       g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
-      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
+      const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; if (below && hello.tunnels) drawRidge(g, c.r); else drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
     } }); }
     if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); each(() => this.bubbles.draw(g, now, seen)); }
     if (hello.buoy && hello.deep && !this.film && !this.still) { this.spouts.look(cur.critters, now); each(() => this.spouts.draw(g, now, (id) => { const c = cur.critters.get(id), p = c && at(c); return p && seen(p.x, p.y) ? { x: p.x, y: p.y, r: c.r } : null; })); }

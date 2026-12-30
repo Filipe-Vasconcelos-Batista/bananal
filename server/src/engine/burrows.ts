@@ -1,5 +1,6 @@
 import { mouthOf } from './giants.ts';
 import { AREA, DAY, SEA, TILE, TW } from './config.ts';
+import { beside as nextTo } from './round.ts';
 import { SAND } from './grass.ts';
 
 /**
@@ -65,7 +66,7 @@ export const digs = (gene: number, force: number): number => gene * Math.max(0, 
 export const unearth = (r: number, v: number, effort: number): number => Math.min(v, UNEARTH * mouthOf(r) / 9 * effort * v / (v + SCARCE));
 /** De dentro de uma toca chega-se também às oito casas à volta, pelas galerias: aqui, qual delas tem mais raízes. */
 export function gallery(roots: Float32Array, at: number): number {
-  let best = at; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const i = at + dy * TW + dx; if (roots[i]! > roots[best]!) best = i; } return best;
+  let best = at; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const i = nextTo(at, dx, dy); if (roots[i]! > roots[best]!) best = i; } return best;
 }
 export const middle = (at: number): { x: number; y: number } => ({ x: (at % TW + 0.5) * TILE, y: (Math.floor(at / TW) + 0.5) * TILE });
 export const copyBurrows = (b: Burrows): Omit<Burrows, 'roots' | 'work'> => ({ holes: b.holes.map((h) => ({ ...h })), next: b.next, news: b.news, slept: [...b.slept], dug: [...b.dug], last: b.last && { slept: [...b.last.slept], dug: [...b.last.dug] }, ...(b.wide && { wide: { ...b.wide } }) });

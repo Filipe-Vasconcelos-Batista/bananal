@@ -181,7 +181,7 @@ export function encodeFrame(w: World): Buffer {
     b[o + NIGHT_AT] = w.nights ? byte(g[G.night]! * 255) : 0;
     b[o + DIVE_AT] = w.depths ? byte(g[G.dive]! * 127) | (c.under ? 128 : 0) : 0;
     b[o + NECK_AT] = w.leaves ? byte(g[G.neck]! * 255) : 0;
-    b[o + DIG_AT] = w.burrows ? byte(g[G.dig]! * 127) | (c.den ? 128 : 0) : 0;
+    b[o + DIG_AT] = w.burrows ? byte(g[G.dig]! * 127) | (c.den || c.hid ? 128 : 0) : 0;
     b[o + MITES_AT] = w.cleaning ? byte(c.mites * 127) | (c.picking >= 0 && w.tick - c.picking < 10 ? 128 : 0) : 0;
     b[o + LEGS_AT] = w.brine ? byte(g[G.legs]! * 255) : 0; b[o + STAGE_AT] = byte(c.stage / STAGES * 255);
     b[o + SLEEP_AT] = w.sleep ? byte(c.tired * 127) | (c.asleep ? 128 : 0) : 0;

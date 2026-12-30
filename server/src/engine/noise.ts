@@ -1,4 +1,5 @@
 import { H, W } from './config.ts';
+import { BELOW, RUMBLE } from './tunnels.ts';
 import type { Creature, World } from './world.ts';
 import { across, fromColumn, toColumn } from './round.ts';
 
@@ -49,7 +50,7 @@ export class Noise {
   constructor(astray = false) { this.astray = astray; }
 
   /** O barulho que este bicho está a fazer. */
-  of(w: World, c: Creature): number { return c.hid || c.health <= 0 ? 0 : loudness(c.r, c.v) * (w.wings && w.aloft(c) ? WINGBEAT : 1); }
+  of(w: World, c: Creature): number { return c.hid && c.hid !== BELOW || c.health <= 0 ? 0 : (c.hid ? RUMBLE : 1) * loudness(c.r, c.v) * (w.wings && w.aloft(c) ? WINGBEAT : 1); }
   gather(w: World): void {
     const { sum, east, south, made } = this; sum.fill(0); east.fill(0); south.fill(0); made.clear();
     for (const c of w.creatures) { const l = this.of(w, c); if (l < 1e-6) continue; made.set(c, l); const k = Math.floor(c.y / EARSHOT) * COLS + Math.floor(c.x / EARSHOT); sum[k]! += l; east[k]! += l * c.x; south[k]! += l * c.y; }

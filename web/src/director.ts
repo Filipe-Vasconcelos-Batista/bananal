@@ -43,7 +43,7 @@ const WEATHER: Record<string, string> = { seca: 'Seca', abundância: 'Fartura', 
 /** O que deixa de se ver depressa: ou se mostra logo, ou já não vale a pena. */
 const BRIEF = new Set(['natal', 'clima']);
 /** Entradas da crónica cujo `ref` é um bicho, ou uma espécie que se pode mostrar. As outras veem-se de longe. */
-const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior', 'emboscada', 'socorro', 'veneno guardado', 'repartir', 'retribuir', 'fama', 'defender', 'vigiar', 'zelar', 'casal', 'metamorfose', 'toca larga', 'ovo que esperou', 'engolir', 'raspar']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá', 'coar', 'ovos', 'presos', 'gigantes', 'recife']);
+const OF_BICHO = new Set(['natal', 'batismo', 'primeiro pé', 'primeira cria', 'pareceu maior', 'emboscada', 'socorro', 'veneno guardado', 'repartir', 'retribuir', 'fama', 'defender', 'vigiar', 'zelar', 'casal', 'metamorfose', 'toca larga', 'túneis', 'ovo que esperou', 'engolir', 'raspar']), OF_SPECIES = new Set(['espécie', 'jangada', 'chegada', 'regresso', 'espécie de lá', 'coar', 'ovos', 'presos', 'gigantes', 'recife']);
 /** As que se passam na ilha do vulcão, ou no mar onde ela há de estar. */
 const OF_VOLCANO = new Set(['erupção', 'vulcão nasce', 'vulcão acorda', 'vulcão sossega', 'vulcão morre', 'terra de fogo', 'grande cinza', 'vulcão calado', 'ilha nova', 'ilha levada', 'primeira planta', 'primeiro pé', 'primeira cria']);
 
@@ -103,6 +103,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'fundo', ok: (c) => slow(c) && !!c.b.depths?.under, say: [() => 'Mergulhou.', () => 'Está debaixo de água. Há de vir à tona respirar.'] },
   { key: 'boia', ok: (c) => slow(c) && !!c.b.buoy && c.b.buoy.water < 0.85 * c.b.buoy.land, say: [({ b }) => b.buoy!.wet ? 'É enorme, mas a água segura-lhe o peso.' : 'É enorme, e em terra paga o peso todo.', ({ b }) => b.buoy!.wet ? 'Em terra, um corpo destes gastava mais.' : 'Na água, um corpo destes gastava menos.'] },
   { key: 'emboscada', ok: (c) => slow(c) && !!c.b.burrow?.inside && !!(c.b.burrow.bared || c.b.burrow.lurks), say: [({ b }) => b.burrow!.bared ? 'Acabou de atacar de dentro da toca. Agora também o veem a ele.' : 'Está numa toca, de boca aberta. Morde quem lhe passar à porta.'] },
+  { key: 'tunel', ok: (c) => !!c.b.burrow?.below, say: [() => 'Anda debaixo do chão. Cá de cima só se vê a terra a mexer.'] },
   { key: 'toca', ok: (c) => slow(c) && !!c.b.burrow?.inside, say: [() => 'Está dentro de uma toca. Só se lhe veem os olhos.', ({ b }) => b.burrow!.others > 0 ? 'Não está sozinho nesta toca.' : 'Tem a toca só para si.'] },
   { key: 'cheiro', ok: (c) => slow(c) && !!c.b.scent && !c.b.scent.wet && c.b.scent.top !== null && c.b.scent.top !== c.b.scent.mine && c.b.scent.share > 0.6, say: [() => 'Aqui cheira a bichos de outra cor.', () => 'Anda por terra que cheira a outros.'] },
   { key: 'limpa', ok: (c) => slow(c) && !!c.b.cleaning?.picking, say: [() => 'Está a comer as carraças de um bicho maior.', () => 'Ninguém o mandou, mas está a limpar outro.'] },
