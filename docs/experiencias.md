@@ -2617,3 +2617,19 @@ O que isto não mostra: porquê. E olhei para cinco ou seis anos de cada mundo, 
 | Novena (311 anos) | 0 | 0 | | | |
 
 A saída que ficou na Alvorada não se distingue das outras 59 em nenhum dos genes do primeiro bicho da espécie. O que isto não mostra: uma espécie cuja média anda mesmo na linha dos 0,6 conta como sair e voltar sem ter mudado quase nada, por isso muitas das saídas curtas podem ser só isso.
+
+## O gene de repartir sobe na Maresia. Dão mais?
+
+**Não.** Contei em cópias do mesmo mundo, entre os bichos com mais de um dia de vida, quantos já tinham dado comida a alguém e quanto deram.
+
+| Maresia, ano | Gene `repartir` | Já deram | Já receberam | Dado por cabeça, em reservas cheias |
+|---|---|---|---|---|
+| 95 | 0,17 | 66% | 83% | 0,03 |
+| 127 | 0,22 | 27% | 20% | 0,01 |
+| 156 | 0,30 | 24% | 20% | 0,01 |
+| 170 | 0,48 | 36% | 27% | 0,03 |
+| 194 | 0,69 | 25% | 19% | 0,02 |
+
+O gene passou de 0,22 a 0,69, e no ano 194 estava alto em 30 das 36 espécies com dez vivos ou mais. O que se dá ficou na mesma. Ao mesmo tempo o gene `aosSeus`, que diz quão parecido tem de ser quem recebe, chegou a 0,87: com ele tão alto quase ninguém serve. No Pélago, com o gene a 0,15, já deram 68%. Um gene alto não quer dizer que se faça.
+
+Quem deu tem mais crias do que quem não deu (4,6 contra 1,6 no ano 194), mas isso não prova que dar compense: quem vive mais tem mais tempo para as duas coisas.
