@@ -66,6 +66,7 @@ Também podes criar e trocar de ilha na página, no botão **Ilhas**. Um mundo n
 | | Rios, lagos e sede |
 | | Terra que muda, e leva os rios com ela |
 | | Serras que nascem, e um mar que sobe e desce com os séculos |
+| | Um mapa que dá a volta: quem sai a leste entra a oeste |
 | | Mais frio quanto mais alto |
 | | Marés duas vezes por dia |
 | | Uma lua, com marés vivas, marés mortas e poças que secam |
@@ -409,6 +410,8 @@ web/src/             interface em Vue 3 e mapa em canvas
 **Os tipos de árvores** (só nas ilhas que nascem com eles). Às bananeiras com ADN juntam-se dois genes em que ninguém pode ser bom em tudo. O *clima* é a temperatura de que a árvore gosta: numa ilha com um lado gelado e outro quente, dá mais fruta no sítio certo e pouca longe dele. A *época* é a altura do ano em que dá fruta. Nenhum dos dois muda a comida que a ilha dá num ano normal, só quem a dá e quando. Não desenhei tipo nenhum. Se um dia houver dois grupos separados por um vazio, durante dez anos, a crónica dá-lhes nome e avisa que também pode ter sido o acaso. Ainda não aconteceu: em dez ilhas, ao fim de 30 anos, as árvores do frio e as do calor já eram diferentes, mas com todas as do meio entre elas.
 
 **O mundo grande.** Com `MUNDO=2` ou `3` ao arrancar, em vez de uma ilha há quatro ou nove, cada uma do tamanho da de sempre e com nome próprio, separadas por mar. Com `TERRA=continente` a mesma área é uma terra só. Perto de cada bicho nada muda; o que cresce com a área são os tetos e o ritmo das algas. Aqui não há jangadas que tragam de volta um modo de vida perdido: isso era uma muleta para uma ilha sozinha. Há tempestades, umas duas por ano num mundo de quatro ilhas, que apanham quem está numa praia e o deixam noutra ilha. São os mesmos bichos, e fazem falta de onde saíram. Se os caçadores acabarem numa ilha, só voltam se alguma vizinha os tiver, e se acabarem em todas, acabaram. O tamanho fica gravado com o mundo, que só se abre com o mesmo. Um mundo de quatro ilhas custa umas seis vezes mais por instante. Fi-lo porque numa ilha pequena os problemas acabam: ao fim de um século sabem quase todos ir buscar comida, e a novidade abranda. Se num mundo maior dura mais, ainda não sei. No primeiro que deixei a viver também foi abrandando: nos anos 11 a 20 nasceram 154 espécies, e nos anos 71 a 80 só 10.
+
+**O mundo que dá a volta.** Com `VOLTA=1` ao arrancar, os lados leste e oeste do mapa são o mesmo sítio. Quem sai por um entra pelo outro, e passam também o vento, os cheiros, os sons, o fogo, os rios e a corrente. A norte e a sul o mapa continua a acabar: ali são os polos, e o equador fica a meio. É um rolo e não uma esfera, porque um mapa direito não cobre uma bola sem se rasgar. Escolhi-o porque a borda era uma parede que não existe na natureza, com bichos encostados a ela. Num mundo já vivo junta-se com a regra `volta`, que também cose o relevo nas doze casas de cada lado, para não ficar um degrau. As placas e as linhas de vulcões ficam como a semente as deu, e a costura não é uma borda de placa. Sem `VOLTA=1` as contas são exatamente as de antes.
 
 ![Um mundo de quatro ilhas no ano 88, cada uma com o seu nome, e a crónica ao lado](docs/mundo.png)
 
