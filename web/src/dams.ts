@@ -1,5 +1,6 @@
 /** As represas: como chegam, como se desenham e o que a ficha diz de quem as faz. A regra está em server/src/engine/dams.ts. */
 import { middle, widthOf } from './water.ts';
+import { near } from './round.ts';
 
 /** Números por represa, na ordem em que o servidor os manda. */
 export const DAM = 5;
@@ -9,7 +10,7 @@ export function readDams(v: readonly number[]): Dam[] { const out: Dam[] = []; f
 const luck = (a: number, b: number): number => { const h = Math.imul(a * 73 + b + 1, 0x9e3779b1); return ((h ^ h >>> 15) >>> 0) / 4294967296; };
 /** Onde fica o monte: à saída da casa, atravessado na água. */
 export function siteOf(d: Dam, tw: number, tile: number): { x: number; y: number; turn: number; half: number } {
-  const [x, y] = middle(d.at, tw, tile), [a, b] = middle(d.down, tw, tile); return { x: (x + a) / 2, y: (y + b) / 2, turn: Math.atan2(b - y, a - x), half: widthOf(d.flow) / 2 + 5 + 7 * d.sticks / 100 };
+  const [x, y] = middle(d.at, tw, tile), [far, b] = middle(d.down, tw, tile), a = near(far, x); return { x: (x + a) / 2, y: (y + b) / 2, turn: Math.atan2(b - y, a - x), half: widthOf(d.flow) / 2 + 5 + 7 * d.sticks / 100 };
 }
 const BARK = ['#8a5a34', '#a5713f', '#6f4527', '#c08a52'], INK = '#2c1b14';
 /** Um molho de paus atravessado no rio, com a barriga virada para a água que segura. Quanto mais paus, mais largo e mais cheio. */

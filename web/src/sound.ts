@@ -1,4 +1,5 @@
 import type { Critter, Frame } from './net';
+import { gap } from './round';
 
 /** Escalas pentatónicas por estação: nunca desafinam, por muitos que nasçam ao mesmo tempo. */
 const SCALES = [[0, 2, 4, 7, 9], [0, 2, 5, 7, 9], [0, 3, 5, 7, 10], [0, 3, 5, 8, 10]];
@@ -33,7 +34,7 @@ export class IslandSound {
     const c = this.ctx, t = Math.max(c.currentTime, this.nextNote);
     if (t > c.currentTime + 0.6) return;
     this.nextNote = t + 0.075;
-    const near = Math.max(0.12, 1 - Math.hypot(x.x - ear.x, x.y - ear.y) / (ear.radius * 1.6)), scale = SCALES[season]!;
+    const near = Math.max(0.12, 1 - Math.hypot(gap(x.x - ear.x), x.y - ear.y) / (ear.radius * 1.6)), scale = SCALES[season]!;
     // Pequenos cantam agudo; a cor escolhe a nota, por isso cada espécie tem a sua melodia.
     const step = Math.floor(x.hue * 10), midi = (high ? 57 : 36) + Math.max(-1, Math.round((14 - x.r) / 10 * 12 / 12)) * 12 + scale[step % 5]! + (step > 4 ? 12 : 0);
     const o = c.createOscillator(), g = c.createGain(), p = c.createStereoPanner();

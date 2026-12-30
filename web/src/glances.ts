@@ -1,6 +1,7 @@
 /** Os encontros: quem se desvia de quem ou se vira para quem, como se mostra no mapa, e como se diz o que um bicho aprendeu das cores dos outros. */
 import type { Critter } from './net';
 import { FAMILIES } from './swarms.ts';
+import { gap, once, type Each } from './round.ts';
 export { FAMILIES };
 
 /** Números por olhar, na ordem em que o servidor os manda. */
@@ -53,29 +54,29 @@ export class Glances {
   private rev: readonly Glance[] | null = null; private was = new Map<number, number>();
   private on = new Map<number, Glance & { at: number }>(); private told = new Map<number, number>(); private last = -PACE;
   /** `at` dá a posição de um bicho, `zoom` os pontos por unidade, e `follow` quem se está a seguir: esse passa à frente. */
-  draw(g: CanvasRenderingContext2D, all: readonly Glance[], v: { now: number; still: boolean; zoom: number; follow: number; critters: Map<number, Critter>; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number } }): void {
+  draw(g: CanvasRenderingContext2D, all: readonly Glance[], v: { now: number; still: boolean; zoom: number; follow: number; critters: Map<number, Critter>; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number }; /** onde o mundo dá a volta */ each?: Each }): void {
     const { now, zoom } = v, place = (id: number) => { const c = v.critters.get(id), p = c && v.at(c); return c && p && v.seen(p.x, p.y) ? { ...p, c } : null; };
     for (const [id, s] of this.on) if (now - s.at > LIFE || !v.critters.has(id)) this.on.delete(id);
     if (this.rev !== all) {
       this.rev = all; for (const [id, t] of this.told) if (now - t > REST) this.told.delete(id);
       for (const s of [...all].sort((a, b) => +(b.id === v.follow) - +(a.id === v.follow))) {
         const mine = s.id === v.follow; if (this.was.get(s.id) === s.other || this.on.has(s.id) || !mine && (this.told.has(s.id) || this.on.size >= MOST || now - this.last < PACE)) continue;
-        const p = place(s.id), o = place(s.other); if (!p || !o || !mine && [...this.on.keys()].some((id) => { const q = place(id); return !!q && Math.hypot(q.x - p.x, q.y - p.y) * zoom < APART; })) continue;
+        const p = place(s.id), o = place(s.other); if (!p || !o || !mine && [...this.on.keys()].some((id) => { const q = place(id); return !!q && Math.hypot(gap(q.x - p.x), q.y - p.y) * zoom < APART; })) continue;
         this.on.set(s.id, { ...s, at: now }); this.told.set(s.id, now); this.last = now;
       }
       this.was = new Map(all.map((s) => [s.id, s.other]));
     }
     const size = Math.max(9, Math.min(16, 7 + 3.5 * zoom)) / zoom;
-    for (const s of this.on.values()) {
+    (v.each ?? once)(() => { for (const s of this.on.values()) {
       const p = place(s.id), o = place(s.other); if (!p) continue;
       const age = (now - s.at) / LIFE, pop = v.still ? 1 : age < 0.1 ? 1.12 * Math.sin(age / 0.1 * 1.8) : 1; g.globalAlpha = Math.min(1, (1 - age) * 5);
-      const a = o ? Math.atan2(o.y - p.y, o.x - p.x) : 0, from = p.c.r * 1.5, to = o ? Math.hypot(o.x - p.x, o.y - p.y) - o.c.r * 1.5 : 0;
+      const a = o ? Math.atan2(o.y - p.y, gap(o.x - p.x)) : 0, from = p.c.r * 1.5, to = o ? Math.hypot(gap(o.x - p.x), o.y - p.y) - o.c.r * 1.5 : 0;
       // Um tracejado até ao outro, para se ver de quem se trata. Quem escolhe par estava encostado a ele: se já se afastaram muito, não se desenha.
       if (to - from > 8 / zoom && (s.kind < 5 || (to - from) * zoom < 90)) for (const [ink, w] of [[INK, 5.4], [PAPER[s.kind]!, 3.4]] as const) {
         g.strokeStyle = ink; g.lineWidth = w / zoom; g.lineCap = 'round'; g.setLineDash([0.1, 8 / zoom]); g.beginPath(); g.moveTo(p.x + Math.cos(a) * from, p.y + Math.sin(a) * from); g.lineTo(p.x + Math.cos(a) * to, p.y + Math.sin(a) * to); g.stroke(); g.setLineDash([]);
       }
       g.save(); g.translate(p.x, p.y - p.c.r * 1.15); g.scale(pop, pop); drawSign(g, s.kind, size, a); g.restore();
-    }
+    } });
     g.globalAlpha = 1;
   }
 }

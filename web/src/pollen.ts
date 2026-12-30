@@ -1,5 +1,7 @@
 /** O pólen: quem foi a mãe e o pai de uma árvore, e os grãos que os enxames levam de umas para as outras. A regra está em server/src/engine/pollen.ts. */
 
+import { gap } from './round.ts';
+
 /** Até onde vai um enxame às flores: o mesmo número do servidor. */
 export const REACH = 130;
 /** Onde estavam a mãe e, se o houve, o pai. Zero onde não se sabe: as árvores de antes da regra, e as que ninguém semeou. */
@@ -13,7 +15,7 @@ export function whither(dx: number, dy: number): string {
 export function family(kin: Kin | undefined, trees: readonly number[], x: number, y: number): string {
   if (!kin) return 'Não se sabe quem foram os pais.';
   const stands = (px: number, py: number) => { for (let i = 0; i < trees.length; i += 2) if (trees[i] === px && trees[i + 1] === py) return true; return false; };
-  const [mx, my, px, py] = kin as number[], one = (ax: number, ay: number) => `${stands(ax, ay) ? 'está' : 'estava, e já morreu,'} ${whither(ax - x, ay - y)}`;
+  const [mx, my, px, py] = kin as number[], one = (ax: number, ay: number) => `${stands(ax, ay) ? 'está' : 'estava, e já morreu,'} ${whither(gap(ax - x), ay - y)}`;
   return px === undefined || py === undefined ? `Só tem mãe, que ${one(mx!, my!)}: a flor fez a semente sozinha.` : `Tem mãe e pai. A mãe, que deu a fruta, ${one(mx!, my!)}. O pai, de onde um enxame trouxe o pólen, ${one(px, py)}.`;
 }
 

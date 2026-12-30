@@ -1,8 +1,9 @@
 import { api, state, type Critter, type Frame, type Hello } from './net';
 import type { Painting } from './tide';
+import { gap, globe, once, type Each } from './round';
 
 /** O que o mapa diz aos efeitos em cada imagem. `at` dá a posição já suavizada de um bicho. */
-export interface View { now: number; cur: Frame; prev: Frame | null; x: number; y: number; zoom: number; dpr: number; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number } }
+export interface View { now: number; cur: Frame; prev: Frame | null; x: number; y: number; zoom: number; dpr: number; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number }; /** onde o mundo dá a volta: repete uma camada de cada lado da costura */ each?: Each }
 interface Mark { kind: 'birth' | 'death' | 'hit'; id: number; x: number; y: number; r: number; at: number; life: number }
 interface Label { name: string; x: number; y: number; size: number }
 
@@ -139,18 +140,18 @@ export class Effects {
   ground(g: CanvasRenderingContext2D, v: View): void {
     const dt = Math.min(200, v.now - this.now); this.now = v.now;
     if (v.cur !== this.last) { this.last = v.cur; if (v.prev) this.compare(v.prev, v.cur, v); }
-    this.drawSurf(g, v.now);
+    const each = v.each ?? once; each(() => this.drawSurf(g, v.now));
     this.drawWeather(g, v, dt);
-    this.drawMarks(g, v);
+    each(() => this.drawMarks(g, v));
     this.placeNames(g, v);
     g.globalAlpha = 1;
   }
 
   /** Quem apareceu, quem desapareceu e quem está a ser mordido, de um fotograma para o seguinte. */
   private compare(a: Frame, b: Frame, v: View): void {
-    const gap = b.tick - a.tick;
-    if (gap <= 0 || gap > MAX_GAP) return;
-    const fast = gap > FAST_GAP, max = fast ? 24 : MAX_MARKS;
+    const ticks = b.tick - a.tick;
+    if (ticks <= 0 || ticks > MAX_GAP) return;
+    const fast = ticks > FAST_GAP, max = fast ? 24 : MAX_MARKS;
     const add = (kind: Mark['kind'], c: Critter) => { if (v.seen(c.x, c.y)) this.marks.push({ kind, id: c.id, x: c.x, y: c.y, r: c.r, at: v.now, life: LIFE[kind] * (fast ? 0.5 : 1) }); };
     const born = [...b.critters.values()].filter((c) => !a.critters.has(c.id)), gone = [...a.critters.values()].filter((c) => !b.critters.has(c.id));
     // Se mudou mais de metade da ilha, não morreram nem nasceram: é outra ilha ou outro momento.
@@ -165,7 +166,7 @@ export class Effects {
     for (const o of hurt) {
       if (v.now - (this.lastHit.get(o.id) ?? -1e9) < 450) continue;
       // A mesma regra de contacto do motor: perto e à frente da boca.
-      const hit = biters.some((c) => { if (c === o) return false; const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy); return d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d; });
+      const hit = biters.some((c) => { if (c === o) return false; const dx = gap(o.x - c.x), dy = o.y - c.y, d = Math.hypot(dx, dy); return d < c.r + o.r + 3 && dx * Math.cos(c.a) + dy * Math.sin(c.a) > 0.4 * d; });
       if (hit) { add('hit', o); this.lastHit.set(o.id, v.now); }
     }
     if (this.lastHit.size > 400) for (const [id, t] of this.lastHit) if (v.now - t > 450) this.lastHit.delete(id);
@@ -213,14 +214,14 @@ export class Effects {
       const half = g.measureText(name).width / 2 + size * 0.2, r = c.r * 2.2;
       const spots = [[0, -r - size * 0.7], [0, r + size * 0.7], [r + half, 0], [-r - half, 0]].map(([x, y]) => ({ name, size, x: p.x + x!, y: p.y + y! }));
       const free = (l: Label) => {
-        const hits = (x: number, y: number, m: number) => Math.abs(x - l.x) < half + m && Math.abs(y - l.y) < size * 0.6 + m;
-        for (const o of v.cur.critters.values()) { if (o === c || Math.abs(o.x - l.x) > half + 60) continue; const q = v.at(o); if (hits(q.x, q.y, o.r * 1.2)) return false; }
+        const hits = (x: number, y: number, m: number) => Math.abs(gap(x - l.x)) < half + m && Math.abs(y - l.y) < size * 0.6 + m;
+        for (const o of v.cur.critters.values()) { if (o === c || Math.abs(gap(o.x - l.x)) > half + 60) continue; const q = v.at(o); if (hits(q.x, q.y, o.r * 1.2)) return false; }
         for (let i = 0; i < v.cur.nf; i++) if (hits(v.cur.food[i * 4]!, v.cur.food[i * 4 + 1]!, 6)) return false;
-        return !this.labels.some((o) => Math.abs(o.x - l.x) < half * 2 && Math.abs(o.y - l.y) < size * 1.2);
+        return !this.labels.some((o) => Math.abs(gap(o.x - l.x)) < half * 2 && Math.abs(o.y - l.y) < size * 1.2);
       };
       // Fica do lado onde já estava enquanto puder, para não andar aos saltos.
       const old = this.side.get(c.id) ?? 0, pick = [old, 0, 1, 2, 3].find((i) => free(spots[i]!));
-      if (pick === undefined) this.write(g, spots[old]!); else { this.side.set(c.id, pick); this.labels.push(spots[pick]!); }
+      if (pick === undefined) (v.each ?? once)(() => this.write(g, spots[old]!)); else { this.side.set(c.id, pick); this.labels.push(spots[pick]!); }
     }
     // De vez em quando pergunta outra vez, porque um bicho pode mudar de nome.
     if (any && v.now - this.askedAt > (unknown ? 2000 : 15000)) {
@@ -235,7 +236,7 @@ export class Effects {
     g.strokeStyle = INK; g.strokeText(l.name, l.x, l.y); g.fillStyle = WHITE; g.fillText(l.name, l.x, l.y);
   }
   /** Os nomes que têm lugar livre, por cima das copas e da noite. */
-  top(g: CanvasRenderingContext2D): void { for (const l of this.labels) this.write(g, l); }
+  top(g: CanvasRenderingContext2D, each: Each = once): void { each(() => { for (const l of this.labels) this.write(g, l); }); }
 
   // ---------- tempo ----------
   /** Quanto chove e quanto neva neste dia da ilha, de 0 a 1. */
@@ -251,7 +252,7 @@ export class Effects {
     const want = this.sky(), ease = 1 - Math.exp(-dt / 1200);
     this.rain += (want.rain - this.rain) * ease; this.snow += (want.snow - this.snow) * ease;
     // As gotas ficam presas à ilha quando o mapa se arrasta.
-    const c = this.camera; c.ox += (v.x - c.x) * v.zoom; c.oy += (v.y - c.y) * v.zoom; c.x = v.x; c.y = v.y;
+    const c = this.camera; c.ox += gap(v.x - c.x) * v.zoom; c.oy += (v.y - c.y) * v.zoom; c.x = v.x; c.y = v.y;
     const wind = this.still ? undefined : state.status?.wind;
     if (this.rain < 0.03 && this.snow < 0.03 && !wind) return;
     const d = v.dpr, w = g.canvas.width / d + 40, h = g.canvas.height / d + 40, area = w * h, t = this.still ? 0 : v.now / 1000;
@@ -303,11 +304,11 @@ export class Effects {
   /** Curvas de nível do mar baixo, cada uma em duas versões com falhas em sítios diferentes. `up` é quanto o mar está acima do de hoje. */
   *traceSurf(up: number): Painting<[Path2D, Path2D][]> {
     const surf: [Path2D, Path2D][] = [];
-    const { tw, th, tile } = this.hello, e = Uint8Array.from(atob(this.hello.elevation), (c) => c.charCodeAt(0)), S = 2, step = tile / S, nx = (tw - 1) * S, ny = (th - 1) * S;
+    const { tw, th, tile } = this.hello, e = Uint8Array.from(atob(this.hello.elevation), (c) => c.charCodeAt(0)), S = 2, step = tile / S, round = globe.w > 0, nx = (round ? tw : tw - 1) * S, ny = (th - 1) * S;
     const at = new Float32Array((nx + 1) * (ny + 1));
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-      const fx = Math.min(tw - 1.001, i / S), fy = Math.min(th - 1.001, j / S), a = Math.floor(fx), b = Math.floor(fy), u = fx - a, w = fy - b, k = b * tw + a;
-      at[j * (nx + 1) + i] = ((e[k]! * (1 - u) + e[k + 1]! * u) * (1 - w) + (e[k + tw]! * (1 - u) + e[k + tw + 1]! * u) * w) / 255;
+      const fx = round ? i / S % tw : Math.min(tw - 1.001, i / S), fy = Math.min(th - 1.001, j / S), a = Math.floor(fx), b = Math.floor(fy), u = fx - a, w = fy - b, k = b * tw + a, r = round ? b * tw + (a + 1) % tw : k + 1;
+      at[j * (nx + 1) + i] = ((e[k]! * (1 - u) + e[r]! * u) * (1 - w) + (e[k + tw]! * (1 - u) + e[r + tw]! * u) * w) / 255;
     }
     for (let l = 0; l < LEVELS; l++, yield) {
       const level = up + FROM + (TO - FROM) * l / (LEVELS - 1), pieces: [number[][], number[][]] = [[], []];

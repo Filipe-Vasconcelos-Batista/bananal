@@ -1,4 +1,6 @@
 /** A câmara do documentário: só contas, sem ecrã. */
+import { gap, globe, near } from './round.ts';
+
 export interface Pose { x: number; y: number; zoom: number }
 
 const RHO = 1.25;
@@ -22,10 +24,10 @@ export const ease = (t: number): number => { const p = Math.max(0, Math.min(1, t
 /** Aproxima o enquadramento do que a ilha permite, para não se filmar o vazio à volta. */
 export function inside(p: Pose, vw: number, vh: number, w: number, h: number): Pose {
   const zoom = Math.max(p.zoom, vw / w, vh / h), mx = vw / 2 / zoom, my = vh / 2 / zoom;
-  return { x: Math.max(mx, Math.min(w - mx, p.x)), y: Math.max(my, Math.min(h - my, p.y)), zoom };
+  return { x: globe.w ? p.x : Math.max(mx, Math.min(w - mx, p.x)), y: Math.max(my, Math.min(h - my, p.y)), zoom };
 }
 
-/** Viaja até um alvo que se mexe e depois acompanha-o com alguma inércia. */
+/** Viaja até um alvo que se mexe e depois acompanha-o com alguma inércia. Num mundo que dá a volta vai pelo lado mais perto, e o seu x pode passar das bordas. */
 export class Camera {
   pose: Pose;
   private from: Pose; private aim: Pose; private began = 0; private span = 0; private last = 0;
@@ -33,8 +35,8 @@ export class Camera {
   constructor(pose: Pose) { this.pose = { ...pose }; this.from = { ...pose }; this.aim = { ...pose }; }
   /** Parte para outro alvo. Devolve quantos milissegundos demora a chegar. `hurry` abaixo de 1 é para o que acaba depressa. */
   go(to: Pose, now: number, view: number, hurry = 1): number {
-    this.from = { ...this.pose }; this.aim = { ...to }; this.began = now;
-    this.span = hurry * Math.max(2600, Math.min(6500, path(this.from, to, view).length * 1300));
+    this.from = { ...this.pose }; this.aim = { ...to, x: near(to.x, this.pose.x) }; this.began = now;
+    this.span = hurry * Math.max(2600, Math.min(6500, path(this.from, this.aim, view).length * 1300));
     return this.span;
   }
   /** Salta para o alvo; só se usa com o ecrã tapado. */
@@ -43,7 +45,7 @@ export class Camera {
   move(to: Pose, now: number, view: number, lag: number): Pose {
     const dt = Math.max(0, Math.min(0.1, (now - this.last) / 1000)), k = 1 - Math.exp(-dt / lag), was = this.pose, t = now - this.began;
     this.last = now;
-    this.aim = { x: this.aim.x + (to.x - this.aim.x) * k, y: this.aim.y + (to.y - this.aim.y) * k, zoom: this.aim.zoom * (to.zoom / this.aim.zoom) ** k };
+    this.aim = { x: this.aim.x + gap(to.x - this.aim.x) * k, y: this.aim.y + (to.y - this.aim.y) * k, zoom: this.aim.zoom * (to.zoom / this.aim.zoom) ** k };
     if (t >= this.span) this.pose = { ...this.aim };
     else {
       // Quem vinha a acompanhar um bicho abranda antes de virar, em vez de estacar.

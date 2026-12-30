@@ -1,5 +1,6 @@
 /** A caça em companhia: como se mostra no mapa uma presa mordida por vários, e como se diz na ficha quantas foram a meias. */
 import type { Critter } from './net';
+import { gap, once, type Each } from './round.ts';
 
 /** Números por caçada, na ordem em que o servidor os manda. */
 export const HUNT = 7;
@@ -28,20 +29,20 @@ const LIFE = 1600, MOST = 4, APART = 90;
 export class Hunts {
   private rev: readonly Hunt[] | null = null; private on = new Map<number, Hunt & { at: number }>();
   /** `at` dá a posição de um bicho, `zoom` os pontos por unidade, e `follow` quem se está a seguir: as caçadas dele passam à frente. */
-  draw(g: CanvasRenderingContext2D, all: readonly Hunt[], v: { now: number; still: boolean; zoom: number; follow: number; critters: Map<number, Critter>; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number } }): void {
+  draw(g: CanvasRenderingContext2D, all: readonly Hunt[], v: { now: number; still: boolean; zoom: number; follow: number; critters: Map<number, Critter>; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number }; /** onde o mundo dá a volta */ each?: Each }): void {
     const { now, zoom } = v, mine = (h: Hunt) => h.id === v.follow || h.who.includes(v.follow);
     for (const [id, h] of this.on) if (now - h.at > LIFE) this.on.delete(id);
     if (this.rev !== all) {
       this.rev = all;
       for (const h of [...all].sort((a, b) => +mine(b) - +mine(a) || b.n - a.n)) {
-        if (!this.on.has(h.id) && (!v.seen(h.x, h.y) || !mine(h) && (this.on.size >= MOST || [...this.on.values()].some((o) => Math.hypot(o.x - h.x, o.y - h.y) * zoom < APART)))) continue;
+        if (!this.on.has(h.id) && (!v.seen(h.x, h.y) || !mine(h) && (this.on.size >= MOST || [...this.on.values()].some((o) => Math.hypot(gap(o.x - h.x), o.y - h.y) * zoom < APART)))) continue;
         this.on.set(h.id, { ...h, at: now });
       }
     }
     for (const h of this.on.values()) {
       const prey = v.critters.get(h.id); if (prey) Object.assign(h, v.at(prey));
-      const sides = h.who.flatMap((id) => { const c = v.critters.get(id), p = c && v.at(c); return p && Math.hypot(p.x - h.x, p.y - h.y) < h.r + c.r + 30 ? [Math.atan2(p.y - h.y, p.x - h.x)] : []; });
-      g.save(); g.translate(h.x, h.y); drawHunt(g, h, Math.max(0.7, Math.min(1.3, 0.5 + 0.3 * zoom)) / zoom, v.still ? 1 : Math.min(1, (1 - (now - h.at) / LIFE) * 2.5), sides); g.restore();
+      const sides = h.who.flatMap((id) => { const c = v.critters.get(id), p = c && v.at(c); return p && Math.hypot(gap(p.x - h.x), p.y - h.y) < h.r + c.r + 30 ? [Math.atan2(p.y - h.y, gap(p.x - h.x))] : []; });
+      (v.each ?? once)(() => { g.save(); g.translate(h.x, h.y); drawHunt(g, h, Math.max(0.7, Math.min(1.3, 0.5 + 0.3 * zoom)) / zoom, v.still ? 1 : Math.min(1, (1 - (now - h.at) / LIFE) * 2.5), sides); g.restore(); });
     }
   }
 }

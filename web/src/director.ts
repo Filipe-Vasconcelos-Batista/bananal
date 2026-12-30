@@ -12,6 +12,7 @@ import type { Bicho, Critter, Entry, Frame, Status } from './net';
 import { FAMILIES } from './swarms.ts';
 import { opinion } from './taste.ts';
 import type { Fire } from './volcano.ts';
+import { gap } from './round.ts';
 
 export interface Card { id: number; name: string; species: string; why: string }
 /** O que se sabe da ilha neste instante. `now` é o relógio de quem vê, em milissegundos. */
@@ -113,7 +114,7 @@ const TOPICS: Topic<Ctx>[] = [
   { key: 'companhia', ok: (c) => slow(c) && !!c.me && near(c, 150) > (c.held ? 0 : 1), say: [() => 'Tem outros da mesma espécie por perto.', () => 'Há mais da sua espécie aqui à volta.'] },
   { key: 'sozinho', ok: (c) => slow(c) && !!c.me && near(c, c.held ? 160 : 220) === 0, say: [() => 'Não há mais nenhum da sua espécie aqui à volta.', () => 'Por perto não se vê mais nenhum da sua espécie.'] },
 ];
-function near({ me, s }: Ctx, d: number): number { let n = 0; for (const o of s.frame.critters.values()) if (o.id !== me!.id && o.species === me!.species && Math.hypot(o.x - me!.x, o.y - me!.y) < d) n++; return n; }
+function near({ me, s }: Ctx, d: number): number { let n = 0; for (const o of s.frame.critters.values()) if (o.id !== me!.id && o.species === me!.species && Math.hypot(gap(o.x - me!.x), o.y - me!.y) < d) n++; return n; }
 
 /** Primeira frase de quem está nos notáveis. A chave é o começo do que o servidor diz. */
 const WHY: Record<string, ((c: Ctx) => string)[]> = {
@@ -329,12 +330,12 @@ export class Director {
     const young = s.entries.filter((e) => e.type === 'espécie' && e.ref).slice(0, 12); for (let i = 0; i < 4 && young.length; i++) {
       const e = young.splice(Math.floor(r() * young.length), 1)[0]!, kin = list.filter((x) => x.species === e.ref), c = crowd(kin);
       // Filma-se um deles, o mais perto do meio do grupo: de longe não se sabia quais eram.
-      if (c) body('linhagem', kin.reduce((p, q) => Math.hypot(q.x - c.x, q.y - c.y) < Math.hypot(p.x - c.x, p.y - c.y) ? q : p), 1, { key: `l${e.ref}`, species: e.ref!, entry: e, hold: 15_000, span: 120 });
+      if (c) body('linhagem', kin.reduce((p, q) => Math.hypot(gap(q.x - c.x), q.y - c.y) < Math.hypot(gap(p.x - c.x), p.y - c.y) ? q : p), 1, { key: `l${e.ref}`, species: e.ref!, entry: e, hold: 15_000, span: 120 });
     }
     if (!fast) {
       // Quando a câmara chega, uma luta sozinha já acabou. Vai-se aonde há mais, e a mais demorada costuma ser entre dois que se mordem.
       const fights = (s.fights ?? []).flatMap((x) => { const a = f.critters.get(x.by), b = f.critters.get(x.to); return a && b ? [{ a, b, both: x.both }] : []; });
-      const worth = (x: (typeof fights)[number]) => fights.filter((o) => Math.hypot(o.a.x - x.a.x, o.a.y - x.a.y) < 200).length + (x.both ? 2 : 0) + r();
+      const worth = (x: (typeof fights)[number]) => fights.filter((o) => Math.hypot(gap(o.a.x - x.a.x), o.a.y - x.a.y) < 200).length + (x.both ? 2 : 0) + r();
       const fight = fights.map((x) => [worth(x), x] as const).sort((p, q) => q[0] - p[0]).slice(0, 3); for (const [, x] of fight) body('luta', x.a, 1, { prey: x.b.id, why: this.bout(x.a, x.b, x.both), span: 110 + x.a.r * 4, hold: 14_000 });
       const meet = (kinds: number[]) => some((s.glances ?? []).filter((g) => kinds.includes(g.kind) && f.critters.has(g.id) && f.critters.has(g.other)));
       for (const [kind, g] of [['encontro', meet([1, 2, 3, 4])], ['par', meet([5, 6])]] as const) if (g) body(kind, f.critters.get(g.id)!, 1, { prey: g.other, why: String(g.kind), span: 130 });
@@ -351,7 +352,7 @@ export class Director {
     const hunters = list.filter((c) => c.diet > 0.45), from = Math.floor(this.random() * hunters.length); let best: [Critter, Critter] | null = null, bd = 110;
     for (let i = 0; i < Math.min(60, hunters.length); i++) {
       const h = hunters[(from + i) % hunters.length]!;
-      for (const o of list) { const d = Math.hypot(o.x - h.x, o.y - h.y); if (o.species !== h.species && o.r < h.r && d < bd && (o.x - h.x) * Math.cos(h.a) + (o.y - h.y) * Math.sin(h.a) > 0.4 * d) { bd = d; best = [h, o]; } }
+      for (const o of list) { const d = Math.hypot(gap(o.x - h.x), o.y - h.y); if (o.species !== h.species && o.r < h.r && d < bd && gap(o.x - h.x) * Math.cos(h.a) + (o.y - h.y) * Math.sin(h.a) > 0.4 * d) { bd = d; best = [h, o]; } }
     }
     return best;
   }
@@ -442,7 +443,7 @@ export class Director {
   private opening(t: Shot, s: Scene): Topic<Ctx> | null {
     if (t.kind === 'notável') { const k = t.why.split(':')[0]!; return { key: `n-${k}`, say: WHY[k] ?? [() => `${t.why}.`] }; }
     if (t.kind === 'caça') {
-      const close = () => { const f = this.scene.frame, h = f.critters.get(t.id), p = f.critters.get(t.prey); return h && p && Math.hypot(h.x - p.x, h.y - p.y) < 170 ? p : null; };
+      const close = () => { const f = this.scene.frame, h = f.critters.get(t.id), p = f.critters.get(t.prey); return h && p && Math.hypot(gap(h.x - p.x), h.y - p.y) < 170 ? p : null; };
       const prey = close(), name = prey && s.status.species.find((x) => x.id === prey.species)?.name;
       return prey ? { key: 'caça', ok: () => !!close(), say: name
         ? [() => `Gosta de carne. A poucos passos está um ${name}, mais pequeno.`, () => `Tem por perto um ${name}, mais pequeno, e gosta de carne.`, () => `Um caçador, com um ${name} a poucos passos.`]
@@ -471,4 +472,4 @@ const KINDS: Topic<KindCtx>[] = [
   { key: 'água-espécie', ok: ({ x }) => x.aqua > 0.65 || x.aqua < 0.25, say: [({ x }) => x.aqua > 0.65 ? 'São bons nadadores.' : 'Têm pouco jeito para nadar.', ({ x }) => x.aqua > 0.65 ? 'Mexem-se melhor na água do que em terra.' : 'Mexem-se melhor em terra do que na água.'] },
   { key: 'aqui', ok: ({ s, shot }) => s.status.speed <= 4 && here(s, shot) > 2, say: [({ s, shot }) => `Neste pedaço da ilha estão ${here(s, shot)}.`, ({ s, shot }) => `Aqui à volta há ${here(s, shot)}.`] },
 ];
-function here(s: Scene, t: Shot): number { let n = 0; for (const c of s.frame.critters.values()) if (c.species === t.species && Math.hypot(c.x - t.x, c.y - t.y) < 190) n++; return n; }
+function here(s: Scene, t: Shot): number { let n = 0; for (const c of s.frame.critters.values()) if (c.species === t.species && Math.hypot(gap(c.x - t.x), c.y - t.y) < 190) n++; return n; }

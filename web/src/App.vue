@@ -93,7 +93,7 @@ function up(e: PointerEvent) {
   if (film.value) return;
   const p = pos(e);
   if (tool.value === 'ver') { const c = map.pick(p.x, p.y); if (c) { follow(c.id); map.followId = c.id; tab.value = 'bicho'; } else { const said = map.describe(p.x, p.y); if (said) notify(said, 7000); } }
-  else { send({ t: tool.value, ...map.toWorld(p.x, p.y) }); if (tool.value === 'plague') tint.value = 'ill'; }
+  else { send({ t: tool.value, ...map.spot(p.x, p.y) }); if (tool.value === 'plague') tint.value = 'ill'; }
 }
 function wheel(e: WheelEvent) { const p = pos(e); map?.zoomAt(p.x, p.y, Math.exp(-e.deltaY * 0.0015)); }
 </script>

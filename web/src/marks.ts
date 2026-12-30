@@ -2,6 +2,7 @@
 import { bytes } from './land.ts';
 import type { Hello } from './net';
 import { FAMILIES } from './swarms.ts';
+import { column, globe, stretch } from './round.ts';
 
 const F = FAMILIES.length;
 /** O lado de um pedaço, em casas do mapa, e o cheiro a partir do qual um sítio já é de alguém. O mesmo que em server/src/engine/marks.ts. */
@@ -18,7 +19,7 @@ export function spread(m: Smells, sub: number): { w: number; h: number; at: Floa
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const px = Math.floor(x / sub), py = Math.floor(y / sub), wx = ways[x % sub]!, wy = ways[y % sub]!, o = (y * w + x) * F; let all = 0;
     for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
-      const qx = px + i - 1, qy = py + j - 1, p = (qy * m.across + qx) * F; if (qx < 0 || qy < 0 || qx >= m.across || qy >= m.down || m.v[p]! < 0) continue;
+      const qx = globe.w ? column(px + i - 1, m.across) : px + i - 1, qy = py + j - 1, p = (qy * m.across + qx) * F; if (qx < 0 || qy < 0 || qx >= m.across || qy >= m.down || m.v[p]! < 0) continue;
       const k = wx[i]! * wy[j]!; all += k; for (let f = 0; f < F; f++) at[o + f]! += k * m.v[p + f]!;
     }
     if (all) for (let f = 0; f < F; f++) at[o + f]! /= all;
@@ -33,8 +34,8 @@ export function borders(at: Float32Array, kin: Int8Array, w: number, h: number):
   const edge = (i: number, x: number, y: number, j: number, u: number, v: number) => {
     const a = kin[i]!, b = kin[j]!; if (a === b || a < 0 || b < 0) return; const p = at[i * F + a]! - at[i * F + b]!, q = at[j * F + b]! - at[j * F + a]!, t = p / (p + q || 1); cut.push(x + (u - x) * t, y + (v - y) * t);
   };
-  for (let y = 0; y + 1 < h; y++) for (let x = 0; x + 1 < w; x++) {
-    const i = y * w + x; cut.length = 0; edge(i, x, y, i + 1, x + 1, y); edge(i, x, y, i + w, x, y + 1); edge(i + 1, x + 1, y, i + w + 1, x + 1, y + 1); edge(i + w, x, y + 1, i + w + 1, x + 1, y + 1);
+  for (let y = 0; y + 1 < h; y++) for (let x = 0; x < (globe.w ? w : w - 1); x++) {
+    const i = y * w + x, r = y * w + (x + 1) % w; cut.length = 0; edge(i, x, y, r, x + 1, y); edge(i, x, y, i + w, x, y + 1); edge(r, x + 1, y, r + w, x + 1, y + 1); edge(i + w, x, y + 1, r + w, x + 1, y + 1);
     if (cut.length === 4) out.push(...cut);
     // Onde se encontram três cores, os troços juntam-se no meio.
     else if (cut.length > 4) { let mx = 0, my = 0; const n = cut.length / 2; for (let k = 0; k < cut.length; k += 2) { mx += cut[k]! / n; my += cut[k + 1]! / n; } for (let k = 0; k < cut.length; k += 2) out.push(cut[k]!, cut[k + 1]!, mx, my); }
@@ -55,7 +56,7 @@ export class Realms {
     if (this.now?.from !== m || this.now.land !== rev) { this.was = this.now; this.now = this.paint(m, hello, sea, rev, now); }
     const k = still ? 1 : Math.min(1, (now - this.now.since) / EASE), side = PATCH * hello.tile; g.save(); g.lineCap = g.lineJoin = 'round';
     for (const [s, a] of [[this.was, 1 - k], [this.now, k]] as const) {
-      if (!s || a <= 0) continue; g.globalAlpha = a; g.drawImage(s.wash, 0, 0, m.across * side, m.down * side);
+      if (!s || a <= 0) continue; g.globalAlpha = a; stretch(g, s.wash, m.across * side, m.down * side);
       g.strokeStyle = 'rgba(16,33,63,.3)'; g.lineWidth = 3.4 / zoom + 1.6; g.stroke(s.lines); g.strokeStyle = '#fffdf5'; g.lineWidth = 1.5 / zoom + 0.7; g.stroke(s.lines);
     }
     g.restore();
@@ -63,7 +64,7 @@ export class Realms {
   private paint(m: Smells, hello: Hello, sea: number, land: number, since: number): Sheet {
     const sub = m.across > 60 ? 4 : m.across > 30 ? 6 : 10, step = PATCH * hello.tile / sub, { w, h, at } = spread(m, sub), kin = new Int8Array(w * h), e = bytes(hello.elevation), { tw, th } = hello;
     const wash = document.createElement('canvas'); wash.width = w; wash.height = h; const g = wash.getContext('2d')!, img = g.createImageData(w, h);
-    const high = (i: number, j: number) => e[Math.max(0, Math.min(th - 1, j)) * tw + Math.max(0, Math.min(tw - 1, i))]! / 255;
+    const high = (i: number, j: number) => e[Math.max(0, Math.min(th - 1, j)) * tw + column(i, tw)]! / 255;
     for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
       const u = (x + 0.5) * step / hello.tile - 0.5, v = (y + 0.5) * step / hello.tile - 0.5, a = Math.floor(u), b = Math.floor(v), s = u - a, t = v - b;
       const up = (high(a, b) * (1 - s) + high(a + 1, b) * s) * (1 - t) + (high(a, b + 1) * (1 - s) + high(a + 1, b + 1) * s) * t - sea, k = kin[i] = up <= 0 ? -1 : kinAt(at, i); if (up <= 0) continue;
