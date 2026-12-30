@@ -125,6 +125,8 @@ export const encodeLeaves = (w: World): { v: string; quem: number[]; /** as árv
 export const encodeCones = (w: World): string | null => w.cones ? w.trees.map((t) => t.risen !== undefined && w.tick - t.risen < FRESH ? 'r' : String(Math.min(9, Math.ceil(held(t.cones) / 10)))).join('') : null;
 /** Onde há árvores de inverno, uma letra por árvore: `0` com a copa toda, de `1` a `9` quanto já caiu do que ela larga, e de `a` a `i` o mesmo, mas já a rebentar. */
 export const encodeWinter = (w: World): string | null => w.winter ? w.trees.map((t) => { const n = Math.ceil((t.bare ?? 0) * 9 - 1e-9); return !n ? '0' : t.cold ? String(n) : 'abcdefghi'[n - 1]!; }).join('') : null;
+/** Onde o fungo passa de árvore em árvore, uma letra por árvore: `1` se está doente. */
+export const encodeSick = (w: World): string | null => w.blight ? w.trees.map((t) => t.sick ? '1' : '0').join('') : null;
 /** O tamanho de cada árvore, em centésimos do que há de ter, onde elas crescem. */
 export const encodeSizes = (w: World): number[] | null => w.saplings ? w.trees.map((t) => t.full ? Math.min(99, Math.round(t.size! * 100)) : 100) : null;
 /** Números por árvore em `encodeLight`. */

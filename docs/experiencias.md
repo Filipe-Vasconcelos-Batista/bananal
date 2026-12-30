@@ -2660,6 +2660,16 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 
 **O que espero, dito antes.** Na Novena, as ilhas Ventania e Bruma, que eram os dois fins do mundo, passam a ser vizinhas. Espero que ao fim de cinquenta anos mais de uma em cada cinco espécies viva nos dois extremos, em vez de uma em cada nove. Se continuar igual, é porque o mar largo entre elas pesa mais do que a borda pesava.
 
+## Um fungo que conhece famílias faz uma floresta mais variada?
+
+**Ainda não sei.** Até aqui uma praga levava 45 em cada cem árvores à sorte. Com a regra `fungo` passa de uma para a outra, e prefere as que têm a mesma cor, que são quase sempre da mesma família.
+
+Não fiz uma experiência com ilhas de propósito. Só procurei a força do fungo numa cópia da Novena com as árvores paradas, para que uns surtos se apagassem logo e outros crescessem. Com o alcance em 8 casas quase nenhum passava das cem árvores. Com 11, metade deles levou entre 900 e 1700, em cerca de oito anos. Ficou em 10.
+
+A Novena, no ano 338, tem 3129 árvores. Dividi a roda das cores em doze partes: quatro delas têm quase dois terços da floresta, e a variedade é a que haveria com 8,4 cores do mesmo tamanho. **Espero** que cem anos depois passe das 9, porque as famílias grandes são as que mais têm a perder. Se descer, o fungo só abriu espaço para a próxima família grande.
+
+Fica por saber mesmo que acerte: é um mundo só, e a cor também muda ao acaso.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
