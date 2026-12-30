@@ -6,7 +6,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **Porque não mudam os bichos com as eras.** Fui ver o princípio e o fim de cada era: as árvores viram-se sempre para o clima que vem, e o pelo dos bichos não (está no [caderno](experiencias.md)). Falta saber porquê. Pode ser por poderem andar, e pode ser por o frio e o calor pesarem pouco na vida deles: de calor morreram até 183 por ano no Pélago, em cerca de seis mil mortes.
+- **O que as eras fazem aos bichos.** As árvores seguem o clima com um atraso de 11 a 17 anos, e os corpos da Semana são um pouco maiores no frio (está no [caderno](experiencias.md)). Falta ver se o mesmo acontece nos mundos grandes, que ainda têm poucas voltas, e se a cor também muda com o clima ou se foi acaso.
 
 ## As próximas, por ordem
 

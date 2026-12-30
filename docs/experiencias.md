@@ -2716,14 +2716,22 @@ No ano 1691 parecia estar a nascer uma família de toupeiras. Vinte anos depois 
 
 ## Quem muda quando o clima muda?
 
-O clima dá a volta de trinta em trinta anos. Os registos dos mundos guardam a média de cada gene, ano a ano, por isso não foi preciso experiência nenhuma: comparei o princípio e o fim de cada era (média de cinco anos em volta) nos quatro mundos que têm eras. Antes de contar, apostei que os bichos perdiam pelo nas eras quentes e o ganhavam nas geladas.
+O clima dá uma volta em sessenta anos. Os registos guardam a média de cada gene, ano a ano, por isso não foi preciso experiência nenhuma. Antes de contar, apostei que os bichos teriam mais pelo e corpos maiores no frio.
 
-| | Eras quentes: sobe | Eras geladas: desce |
+**Primeiro contei mal.** Comparei o ano em que a crónica anuncia uma era com o ano em que anuncia a seguinte, como se fossem o princípio e o fim dela. Mas o anúncio sai quando o clima já passou de sete décimos do máximo, uns sete anos antes do pico. Cheguei a publicar que os bichos não mudavam nada. Só reparei quando fui ver o calor dos sítios onde viviam, e ele descia ao longo das «eras quentes».
+
+A conta certa compara os picos verdadeiros do frio e do calor (cinco anos para cada lado), e procura com que atraso cada gene mais se parece com o clima.
+
+| | Semana | Novena | Pélago | Maresia |
+|---|---|---|---|---|
+| Árvores: parecença com o clima | 0,97 | 0,98 | 0,95 | 0,93 |
+| Árvores: atraso, em anos | 14 | 11 | 11 | 17 |
+
+| Bichos da Semana | Maior no frio | Diferença média |
 |---|---|---|
-| Clima de que as árvores gostam, Semana | 9 em 9 (+0,071) | 10 em 10 (−0,070) |
-| O mesmo na Novena, no Pélago e na Maresia | 2 em 2 | 3 em 3 |
-| Pelo dos bichos, Semana | 5 em 10 (−0,005) | 6 em 11 (+0,006) |
+| Tamanho | 10 voltas em 11 | +0,031 |
+| Pelo | 6 em 11 | +0,023 |
 
-As árvores seguem o clima sempre. A aposta no pelo falhou: não há sinal nenhum. Também olhei para o tamanho, as patas e o cantil, e não vi nada que se repetisse. O sangue só existe nos mundos novos e tem poucas eras para contar.
+As árvores seguem o clima com um atraso de perto de um quarto de volta. O tamanho dos bichos acompanha-o pouco, mas quase sempre. O pelo não. Os outros três mundos têm uma volta completa ou nenhuma, e não chegam para dizer nada sobre os bichos.
 
-Uma árvore não pode sair de onde nasceu, e um bicho pode. É uma explicação possível, mas não a provei: também pode ser que o clima pese pouco na vida de um bicho.
+Vi também as patas, o cantil, a velocidade e a cor. A cor deu 10 em 11, sem que eu o esperasse nem saiba porquê. Em sete genes, um pode calhar assim por acaso.
