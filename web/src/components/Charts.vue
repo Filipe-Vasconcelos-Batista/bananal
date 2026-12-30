@@ -3,15 +3,17 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { shown, when, YEAR, type Key, type Line } from '../chart';
 import { bandsOf } from '../lives';
 import { api, state, type Stat } from '../net';
-import { parted } from '../tide';
+import { driftAt, parted } from '../tide';
 import Chart from './Chart.vue';
 import Shares from './Shares.vue';
 const rows = ref<Stat[]>([]), hover = ref<number | null>(null), failed = ref(false);
 let timer = 0;
-const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r; failed.value = false; } catch { failed.value = true; } };
+const load = async () => { try { const r = await api<Stat[]>('historico'); if (hover.value !== null && hover.value >= r.length) hover.value = null; rows.value = r.map((s) => ({ ...s, calor: Math.round(50 + 50 * driftAt(state.hello?.eras, s.tick)) })); failed.value = false; } catch { failed.value = true; } };
 onMounted(() => { void load(); timer = window.setInterval(load, 6000); });
 onUnmounted(() => clearInterval(timer));
 
+/** Só onde cabem no gráfico: num mundo com mais de doze voltas do clima, a linha era um borrão. */
+const turns = computed(() => { const e = state.hello?.eras, r = rows.value; return !!e && r.length > 1 && r.at(-1)!.tick - r[0]!.tick < 12 * e * YEAR; });
 interface Plot { title: string; lines: Line[]; top?: number; /** o que se vê e o que não se pode concluir */ note: string }
 const one = (key: Key, title: string, note: string, top?: number): Plot => ({ title, lines: [{ key, label: title }], note, top });
 /** Só os gráficos do que esta ilha tem, e só depois de haver medidas que cheguem para uma linha. */
@@ -67,8 +69,8 @@ const plots = computed<Plot[]>(() => {
       note: 'Médias de todas as árvores. Com 50, a bananeira é a de sempre. Uma mudança não prova que foram os bichos a causá-la: o tempo e o acaso também mexem nelas.' },
     { title: 'Perfume das bananeiras', top: 100, lines: h?.perfume ? [{ key: 'perfume', label: 'perfume', hint: 'nenhum → todo' }] : [],
       note: 'A média de todas as árvores, que começam sem nenhum. Uma subida pequena não prova que os bichos sigam o cheiro: quem começa em zero só pode mudar para cima.' },
-    { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: belt ? 'pontas' : 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: belt ? 'equador' : 'leste', hint: 'metade quente' }] : [],
-      note: 'A temperatura de que gostam, em média, as árvores de cada metade: 0 é o frio e 100 o calor. Linhas afastadas não querem dizer que haja dois tipos de árvore: pode haver de tudo entre elas.' },
+    { title: 'Clima das bananeiras', top: 100, lines: cold && h?.tipos ? [{ key: 'climaOeste', label: belt ? 'pontas' : 'oeste', hint: 'metade gelada' }, { key: 'climaLeste', label: belt ? 'equador' : 'leste', hint: 'metade quente' }, ...(turns.value ? [{ key: 'calor', label: 'clima', hint: 'gelo → calor' } as const] : [])] : [],
+      note: 'A temperatura de que gostam, em média, as árvores de cada metade: 0 é o frio e 100 o calor. Linhas afastadas não querem dizer que haja dois tipos de árvore: pode haver de tudo entre elas.' + (turns.value ? ' O clima vai e volta, e a floresta costuma ir atrás dele com alguns anos de atraso.' : '') },
   ];
   return all.filter((p) => rows.value.filter((r) => p.lines.some((l) => r[l.key] !== null)).length >= 3);
 });

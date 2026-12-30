@@ -2713,3 +2713,47 @@ A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se es
 | 1712 | 0,06 | 472 de 954 | 2 | 3,6% |
 
 No ano 1691 parecia estar a nascer uma família de toupeiras. Vinte anos depois tinha voltado quase tudo ao princípio. Se tivesse parado aí, tinha contado uma história que não existia. A porta está aberta e há quem passe por ela, mas ninguém lá mora. **Não sei** se é por a vida lá em baixo render pouco, ou só por falta de tempo.
+
+## Quem muda quando o clima muda?
+
+O clima dá uma volta em sessenta anos. Os registos guardam a média de cada gene, ano a ano, por isso não foi preciso experiência nenhuma. Antes de contar, apostei que os bichos teriam mais pelo e corpos maiores no frio.
+
+**Primeiro contei mal.** Comparei o ano em que a crónica anuncia uma era com o ano em que anuncia a seguinte, como se fossem o princípio e o fim dela. Mas o anúncio sai quando o clima já passou de sete décimos do máximo, uns sete anos antes do pico. Cheguei a publicar que os bichos não mudavam nada. Só reparei quando fui ver o calor dos sítios onde viviam, e ele descia ao longo das «eras quentes».
+
+A conta certa compara os picos verdadeiros do frio e do calor (cinco anos para cada lado), e procura com que atraso cada gene mais se parece com o clima.
+
+| | Semana | Novena | Pélago | Maresia |
+|---|---|---|---|---|
+| Árvores: parecença com o clima | 0,97 | 0,98 | 0,95 | 0,93 |
+| Árvores: atraso, em anos | 14 | 11 | 11 | 17 |
+
+| Bichos da Semana | Maior no frio | Diferença média |
+|---|---|---|
+| Tamanho | 10 voltas em 11 | +0,031 |
+| Pelo | 6 em 11 | +0,023 |
+
+As árvores seguem o clima com um atraso de perto de um quarto de volta. O tamanho dos bichos acompanha-o pouco, mas quase sempre. O pelo não. Os outros três mundos têm uma volta completa ou nenhuma, e não chegam para dizer nada sobre os bichos.
+
+Vi também as patas, o cantil, a velocidade e a cor. A cor deu 10 em 11, sem que eu o esperasse nem saiba porquê. Em sete genes, um pode calhar assim por acaso.
+
+## Que corpo tem o primeiro caçador?
+
+O Pélago perdeu os caçadores no ano 257 e não voltou a tê-los. Fui aos recenseamentos dos sete mundos ver o tamanho (0 a 100) dos primeiros bichos com dieta de carne (60 ou mais em 100). Não foi feita nenhuma experiência, e a pergunta do tamanho só me surgiu ao olhar para os números.
+
+| Mundo | Quando ficam | Tamanho nos primeiros anos |
+|---|---|---|
+| Lume | 39 | 21 a 24 |
+| Génesis | 24 | 1 a 14 |
+| Semana | 15 | 13 a 24 |
+| Novena | 12 | 4 a 14 |
+| Pélago | 25 | 12 a 19 |
+| Alvorada | 58, depois de várias tentativas desde o 25 | 35 a 39, e 17 no ano 81 |
+| Maresia | nunca, em 211 anos | |
+
+O Lume ficou sem caçadores no ano 357. Os últimos tinham tamanho 60. Voltaram em seis anos, com 21, quando havia 338 bichos de dieta média e tamanho 14. A Génesis esteve perto, com 8 caçadores no ano 705, também eles muito pequenos, e recuperou.
+
+As quatro tentativas do Pélago desde 257 tinham 28, 50, 60 e 45. Somando os recenseamentos, houve lá 15490 bichos de dieta mista com tamanho 30 ou mais, e 233 abaixo disso.
+
+Experimentei antes outra explicação, a de faltarem presas pequenas, e não serve: a Novena quase não as tem desde o ano 110 e mantém uns 450 caçadores.
+
+**O que não prova.** Os mundos novos têm quase só bichos pequenos, por isso o tamanho pode vir da idade do mundo e não da caça. O Lume e a Alvorada apontam para a caça, mas são dois casos. Comer carne também não é o mesmo que matar: parte destes pode viver de restos.
