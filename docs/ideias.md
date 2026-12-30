@@ -6,7 +6,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **O que as eras fazem aos bichos.** As árvores seguem o clima com um atraso de 11 a 17 anos, e os corpos da Semana são um pouco maiores no frio (está no [caderno](experiencias.md)). Falta ver se o mesmo acontece nos mundos grandes, que ainda têm poucas voltas, e se a cor também muda com o clima ou se foi acaso.
+- **O que as eras fazem aos bichos.** As árvores seguem o clima com um atraso de 11 a 17 anos, e os corpos da Semana são um pouco maiores no frio (está no [caderno](experiencias.md)). Falta ver se o mesmo acontece nos mundos grandes, que ainda têm poucas voltas.
 
 ## As próximas, por ordem
 

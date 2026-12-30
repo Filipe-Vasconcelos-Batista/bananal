@@ -2734,7 +2734,7 @@ A conta certa compara os picos verdadeiros do frio e do calor (cinco anos para c
 
 As árvores seguem o clima com um atraso de perto de um quarto de volta. O tamanho dos bichos acompanha-o pouco, mas quase sempre. O pelo não. Os outros três mundos têm uma volta completa ou nenhuma, e não chegam para dizer nada sobre os bichos.
 
-Vi também as patas, o cantil, a velocidade e a cor. A cor deu 10 em 11, sem que eu o esperasse nem saiba porquê. Em sete genes, um pode calhar assim por acaso.
+Vi também as patas, o cantil, a velocidade e a cor. A cor deu 10 em 11, sem que eu o esperasse nem saiba porquê. Em sete genes, um pode calhar assim por acaso. E a média da cor não é de fiar: a cor anda em roda, e o vermelho está ao mesmo tempo no 0 e no 100. Não tiro daí conclusão nenhuma.
 
 ## Que corpo tem o primeiro caçador?
 
