@@ -2659,3 +2659,16 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 | Maresia | 191 | 54 | 4 | 123 de 1971 |
 
 **O que espero, dito antes.** Na Novena, as ilhas Ventania e Bruma, que eram os dois fins do mundo, passam a ser vizinhas. Espero que ao fim de cinquenta anos mais de uma em cada cinco espécies viva nos dois extremos, em vez de uma em cada nove. Se continuar igual, é porque o mar largo entre elas pesa mais do que a borda pesava.
+
+## Alguém vai viver debaixo do chão?
+
+A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
+
+| Mundo | Ano | Bichos | Com garras (gene acima de 0,2) | Tocas | Dentro delas | Energia que veio de raízes |
+|---|---|---|---|---|---|---|
+| Génesis | 1613 | 995 | 458 | 238 | 64 | 4,5% |
+| Pélago | 273 | 1756 | 223 | 15 | 6 | 0,1% |
+| Maresia | 191 | 1971 | 1672 | 173 | 6 | 0,7% |
+| Novena | 315 | 908 | 286 | 88 | 2 | 0,6% |
+
+**O que espero, dito antes.** O gene pode ser negativo, por isso não sobe só por acaso. Ao fim de cem anos na Génesis, espero que a média dele esteja acima de zero, mas que quem vive mesmo lá em baixo seja menos de um em cada dez: as raízes são pouca comida, e lá não se bebe. Se a média ficar em zero ou abaixo, o chão não compensa.
