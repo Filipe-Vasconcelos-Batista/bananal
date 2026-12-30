@@ -27,7 +27,7 @@ export function look(years: Year[], told: { tick: number; type: string; title: s
     if (last?.type !== 'ofício vago') {
       if (n.length > GONE && n.slice(-GONE).every((x) => x === 0) && n.some((x) => x >= CREW)) {
         const since = n.length - 1 - [...n].reverse().findIndex((x) => x > 0);
-        out.push({ tick: now.tick, type: 'ofício vago', title: `Já ninguém vive ${NAMES[t]}`, text: `No ano ${years[since]!.tick / YEAR} ainda havia quem vivesse ${NAMES[t]}: ${n[since] === 1 ? 'um só' : n[since]}. Há ${GONE} anos que não há uma única espécie. O lugar ficou vago, e quem o quiser tem de aprender tudo de novo.`, weight: 3, ref: null });
+        out.push({ tick: now.tick, type: 'ofício vago', title: `Já ninguém vive ${NAMES[t]}`, text: `No ano ${years[since]!.tick / YEAR} ainda havia quem vivesse ${NAMES[t]}: ${n[since] === 1 ? 'um só' : n[since]}. Há ${n.length - 1 - since} anos que não há uma única espécie. O lugar ficou vago, e quem o quiser tem de aprender tudo de novo.`, weight: 3, ref: null });
       }
     } else if (n.length >= STEADY && n.slice(-STEADY).every((x) => x >= CREW)) {
       const first = crew(now.census, t).sort((a, b) => b[1] - a[1])[0]!, years_ = Math.round((now.tick - last.tick) / YEAR) + GONE;
