@@ -1,9 +1,11 @@
 /** A seiva doce: néctar fora das flores, e os enxames que o bebem. A regra está em server/src/engine/guards.ts. */
 
+import { gap } from './round.ts';
+
 /** Até onde vão os enxames beber, e o menor tamanho com que ainda lá andam: os mesmos números do servidor. */
 export const REACH = 130;
 /** Quantos enxames que vivem mais de néctar do que de restos têm esta árvore ao alcance. */
-export const within = (swarms: readonly { x: number; y: number; diet: number }[], x: number, y: number): number => swarms.filter((s) => s.diet < 0.5 && (s.x - x) ** 2 + (s.y - y) ** 2 < REACH ** 2).length;
+export const within = (swarms: readonly { x: number; y: number; diet: number }[], x: number, y: number): number => swarms.filter((s) => s.diet < 0.5 && gap(s.x - x) ** 2 + (s.y - y) ** 2 < REACH ** 2).length;
 /** O que se diz de uma árvore. `gene` vai de 0 a 1, e `near` diz quantos enxames lá chegam. */
 export function oozes(gene: number, near: number): string {
   if (gene < 0.005) return 'Não dá seiva doce.';

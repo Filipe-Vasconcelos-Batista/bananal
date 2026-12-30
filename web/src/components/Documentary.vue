@@ -6,6 +6,7 @@ import { Camera, inside, type Pose } from '../camera';
 import { Director, pace, type Caption, type Scene, type Shot } from '../director';
 import { bytes } from '../land';
 import type { IslandMap } from '../map';
+import { gap, near } from '../round';
 import { SEA } from '../tide';
 import { api, bicho, follow, live, state, type Critter } from '../net';
 const props = defineProps<{ map: IslandMap }>(), emit = defineEmits<{ close: [] }>();
@@ -23,7 +24,7 @@ const size = () => { const c = document.querySelector<HTMLCanvasElement>('.map')
 /** Onde a câmara devia estar agora. Se o bicho já não existe, fica no último sítio onde esteve. */
 function target(t: Shot, now: number, at: (c: Critter) => { x: number; y: number }): Pose {
   const [vw, vh] = size(), c = t.id ? live.cur?.critters.get(t.id) : undefined, p = t.prey ? live.cur?.critters.get(t.prey) : undefined, held = still ? 0 : Math.max(0, now - t.arrive);
-  if (c) { const a = at(c), b = p && Math.hypot(p.x - c.x, p.y - c.y) < 170 ? at(p) : a; seen = { x: a.x * 0.7 + b.x * 0.3, y: a.y * 0.7 + b.y * 0.3 }; }
+  if (c) { const a = at(c), b = p && Math.hypot(gap(p.x - c.x), p.y - c.y) < 170 ? at(p) : a; seen = { x: a.x * 0.7 + near(b.x, a.x) * 0.3, y: a.y * 0.7 + b.y * 0.3 }; }
   // Nos planos largos a câmara desliza devagar; nos de perto, aproxima-se um pouco.
   const slide = t.id ? 0 : Math.min(held, 25_000) / 1000 * t.span * 0.014 * (t.n % 2 ? 1 : -1), zoom = Math.sqrt(vw * vh) / 2.6 / t.span * (1 + 0.08 * Math.min(1, held / t.hold));
   // Um pouco acima do centro, para a legenda não tapar quem se filma.
@@ -54,7 +55,7 @@ function pilot(now: number, at: (c: Critter) => { x: number; y: number }): void 
   const to = target(t, now, at), [vw, vh] = size(), speed = state.status ? pace(state.status) : 1;
   if (!still) camera.move(to, now, vw, speed > 16 ? 1.8 : speed > 4 ? 0.8 : 0.35);
   else {
-    const off = Math.max(Math.abs(to.x - camera.pose.x) / vw, Math.abs(to.y - camera.pose.y) / vh) * camera.pose.zoom;
+    const off = Math.max(Math.abs(gap(to.x - camera.pose.x)) / vw, Math.abs(to.y - camera.pose.y) / vh) * camera.pose.zoom;
     if (!swap && now > t.arrive && off > 0.3 && now - swapped > 4000) swap = now + 450;
     if (swap) { shut.value = true; if (now >= swap) { camera.cut(to); swap = 0; swapped = now; shut.value = false; } }
   }

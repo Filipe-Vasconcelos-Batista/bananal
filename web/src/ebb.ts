@@ -1,4 +1,5 @@
 /** As marés no mapa: a areia que fica à vista com a água em baixo, e a que ela cobre em cima. As contas têm de ser as do motor (server/src/engine/ebb.ts). */
+import { stretch } from './round.ts';
 const TURN = 600, REACH = 0.018, STEPS = 6, MOON = 12000, SUN = 0.46;
 /** Quantas vezes a maré do meio vale a de agora, onde há uma lua. */
 export const pull = (tick: number): number => 1 + SUN * Math.cos(tick % MOON / MOON * 4 * Math.PI);
@@ -16,7 +17,7 @@ export class Shore {
       for (let i = 0; i < tw * th; i++) { const v = heights[i]! / 255; if (step < 0 ? v > at && v <= sea : v > sea && v <= at) { img.data.set(tint, i * 4); img.data[i * 4 + 3] = 215; } }
       c.putImageData(img, 0, 0); this.by.set(step, cv);
     }
-    g.drawImage(cv, 0, 0, tw * tile, th * tile);
+    stretch(g, cv, tw * tile, th * tile);
   }
 }
 /** As poças que a maré deixou na praia, duas a duas: a casa e quanta água tem, de 1 a 9. Ao secar encolhem. Escrito em server/src/frame.ts. */

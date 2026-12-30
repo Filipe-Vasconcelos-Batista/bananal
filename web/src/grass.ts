@@ -1,5 +1,6 @@
 /** A erva no mapa: tufos que se adensam onde ela cresce e terra à vista onde foi comida. */
 import { lawn } from './lawn.ts';
+import { column, fromColumn, stretch, toColumn } from './round.ts';
 
 /** Cores por estação, e no fim as da seca: a folha escura, a clara e a sombra do prado. */
 const LOOKS: [dark: string, light: string, shade: string][] = [['#3f8f3a', '#cdea78', '60 140 62'], ['#5c8f2c', '#eaf08a', '86 138 40'], ['#9a7a2c', '#ffe9a0', '170 130 40'], ['#6d9483', '#f7fcf4', '110 150 135'], ['#a07c38', '#f3dfa8', '180 140 70']];
@@ -45,9 +46,9 @@ export class Meadow {
     for (let k = 0; k < 2 + tall; k++) { const x = r(k * 4) * CELL, y = r(k * 4 + 1) * CELL, big = (0.8 + tall * 0.24) * (0.7 + r(k * 4 + 2) * 0.8); g.fillStyle = MOSS[Math.floor(r(k * 4 + 3) * 3)]!; g.beginPath(); g.ellipse(x, y, big * 1.25, big, r(k) * 3, 0, 7); g.fill(); }
     this.sprites.set(key, cv); return cv;
   }
-  private stamp(g: CanvasRenderingContext2D, i: number, tw: number): void {
+  private stamp(g: CanvasRenderingContext2D, i: number, tw: number, x = i % tw): void {
     const tall = lawn.tall[i]!; if (!tall) return;
-    g.drawImage((lawn.sea[i] === 2 ? this.moss(tall, Math.floor(hash(i) * VARIANTS)) : lawn.sea[i] ? this.weed(tall, Math.floor(hash(i) * VARIANTS)) : this.sprite(tall, Math.floor(hash(i) * VARIANTS), lawn.tough[i] ?? 0)), i % tw * CELL - OUT, Math.floor(i / tw) * CELL - OUT, CELL + 2 * OUT, CELL + 2 * OUT);
+    g.drawImage((lawn.sea[i] === 2 ? this.moss(tall, Math.floor(hash(i) * VARIANTS)) : lawn.sea[i] ? this.weed(tall, Math.floor(hash(i) * VARIANTS)) : this.sprite(tall, Math.floor(hash(i) * VARIANTS), lawn.tough[i] ?? 0)), x * CELL - OUT, Math.floor(i / tw) * CELL - OUT, CELL + 2 * OUT, CELL + 2 * OUT);
   }
   private shade(i: number, tw: number): void {
     const t = this.tone!, x = i % tw, y = Math.floor(i / tw), tall = lawn.tall[i]!, worn = lawn.worn[i]!; t.clearRect(x, y, 1, 1);
@@ -58,7 +59,7 @@ export class Meadow {
   /** Limpa uma casa e pinta-a outra vez, com o que lhe chega das vizinhas. */
   private mend(g: CanvasRenderingContext2D, i: number, tw: number, th: number): void {
     const x = i % tw, y = Math.floor(i / tw); g.save(); g.beginPath(); g.rect(x * CELL, y * CELL, CELL, CELL); g.clip(); g.clearRect(x * CELL, y * CELL, CELL, CELL);
-    for (let b = Math.max(0, y - 1); b <= Math.min(th - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(tw - 1, x + 1); a++) this.stamp(g, b * tw + a, tw); g.restore();
+    for (let b = Math.max(0, y - 1); b <= Math.min(th - 1, y + 1); b++) for (let a = fromColumn(x - 1); a <= toColumn(x + 1, tw); a++) this.stamp(g, b * tw + column(a, tw), tw, a); g.restore();
   }
   /** Ao longe usa uma imagem guardada, em que só se emendam as casas que mudaram, uns milissegundos por imagem. De perto desenha as que se veem, com mais pormenor. */
   draw(g: CanvasRenderingContext2D, tw: number, th: number, season: number, dry: boolean, zoom: number, a: { x: number; y: number }, b: { x: number; y: number }): void {
@@ -69,9 +70,9 @@ export class Meadow {
     for (const until = performance.now() + 3; performance.now() < until && (lawn.stale.size || this.turning);) {
       const next = lawn.stale.values().next().value; if (next === undefined) { const i = --this.turning * 7919 % n; this.shade(i, tw); this.mend(c, i, tw, th); continue; }
       // Os tufos de uma casa passam um pouco para as do lado: emendam-se todas.
-      lawn.stale.delete(next); this.shade(next, tw); const x = next % tw, y = Math.floor(next / tw); for (let v = Math.max(0, y - 1); v <= Math.min(th - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(tw - 1, x + 1); u++) this.mend(c, v * tw + u, tw, th);
+      lawn.stale.delete(next); this.shade(next, tw); const x = next % tw, y = Math.floor(next / tw); for (let v = Math.max(0, y - 1); v <= Math.min(th - 1, y + 1); v++) for (let u = fromColumn(x - 1); u <= toColumn(x + 1, tw); u++) this.mend(c, v * tw + column(u, tw), tw, th);
     }
-    g.drawImage(this.tone.canvas, 0, 0, tw * CELL, th * CELL);
+    stretch(g, this.tone.canvas, tw * CELL, th * CELL);
     if (zoom < 1.5) { g.drawImage(cv, 0, 0, tw * CELL, th * CELL); return; }
     for (let y = Math.max(0, Math.floor(a.y / CELL)); y <= Math.min(th - 1, Math.floor(b.y / CELL)); y++) for (let x = Math.max(0, Math.floor(a.x / CELL)); x <= Math.min(tw - 1, Math.floor(b.x / CELL)); x++) this.stamp(g, y * tw + x, tw);
   }

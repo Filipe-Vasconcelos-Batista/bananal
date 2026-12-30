@@ -10,6 +10,7 @@ import { fire } from './fire';
 import { onFault } from './quakes';
 import { bytes } from './land';
 import { IslandMap } from './map';
+import { gap, near } from './round';
 import { SEA } from './tide';
 import { gated, Remote } from './remote';
 import { afar, FAR, Happenings, madeByLife, sitesOf, type Going } from './sites';
@@ -27,7 +28,7 @@ const wet = (x: number, y: number) => { const h = state.hello!; if (relief !== h
 
 function target(t: Shot, now: number, where: (c: Critter) => { x: number; y: number }): Pose {
   const [vw, vh] = size(), h = state.hello!, c = t.id ? live.cur?.critters.get(t.id) : undefined, p = t.prey ? live.cur?.critters.get(t.prey) : undefined, held = still ? 0 : Math.max(0, now - t.arrive);
-  if (c) { const a = where(c), b = p && Math.hypot(p.x - c.x, p.y - c.y) < 170 ? where(p) : a; seen = { x: a.x * 0.6 + b.x * 0.4, y: a.y * 0.6 + b.y * 0.4 }; }
+  if (c) { const a = where(c), b = p && Math.hypot(gap(p.x - c.x), p.y - c.y) < 170 ? where(p) : a; seen = { x: a.x * 0.6 + near(b.x, a.x) * 0.4, y: a.y * 0.6 + b.y * 0.4 }; }
   if (t.site?.k === FAR) return { x: h.w / 2, y: h.h / 2, zoom: Math.min(vw / h.w, vh / h.h) };
   const slide = t.id ? 0 : Math.min(held, 25_000) / 1000 * t.span * 0.014 * (t.n % 2 ? 1 : -1), zoom = Math.sqrt(vw * vh) / 2.6 / t.span * (1 + 0.08 * Math.min(1, held / Math.min(t.hold, 15_000)));
   return inside({ x: seen.x + slide, y: seen.y + slide * 0.3, zoom }, vw, vh, h.w, h.h);
@@ -64,7 +65,7 @@ function pilot(now: number, where: (c: Critter) => { x: number; y: number }): vo
   const t = director.shot; if (!t) return; const to = target(t, now, where), [vw, vh] = size(), speed = state.status ? pace(state.status) : 1;
   if (!still) camera.move(to, now, vw, speed > 16 ? 1.8 : speed > 4 ? 0.8 : 0.35);
   else {
-    const off = Math.max(Math.abs(to.x - camera.pose.x) / vw, Math.abs(to.y - camera.pose.y) / vh) * camera.pose.zoom;
+    const off = Math.max(Math.abs(gap(to.x - camera.pose.x)) / vw, Math.abs(to.y - camera.pose.y) / vh) * camera.pose.zoom;
     if (!swap && now > t.arrive && off > 0.3 && now - swapped > 4000) swap = now + 450;
     if (swap) { shut.value = true; if (now >= swap) { camera.cut(to); swap = 0; swapped = now; shut.value = false; } }
   }

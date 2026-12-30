@@ -50,6 +50,7 @@ import { drawRings, Edges, Shock } from './quakes';
 import { drawWake, Spouts, whale } from './whales';
 import { coverOf, drawSpring, lineColor, richOf, stone } from './springs';
 import { chillAt, warmAt, Coast, driftAt, finish, heatAt, SEA, seaAt, thinner, veilAt, type Painting } from './tide';
+import { column, gap, globe, near, once, turnsOf, wrap, type Each } from './round';
 
 const SEA_BANDS = ['#0f5f8f', '#1576a6', '#2b93bd', '#5cb8cf'], LAND_BANDS = [
   ['#f3dc9a', '#a9cf6b', '#86bb58', '#66a64c', '#4f9148'],
@@ -118,7 +119,7 @@ export class IslandMap {
     this.raf = requestAnimationFrame(this.frame);
   }
   destroy(): void { cancelAnimationFrame(this.raf); }
-  get minZoom(): number { return Math.min(this.canvas.clientWidth / this.hello.w, this.canvas.clientHeight / this.hello.h) * 0.95; }
+  get minZoom(): number { if (globe.w) return Math.min(this.canvas.clientWidth / this.hello.w, this.canvas.clientHeight / this.hello.h * 0.95); return Math.min(this.canvas.clientWidth / this.hello.w, this.canvas.clientHeight / this.hello.h) * 0.95; }
   resize(): void {
     const d = Math.min(this.sharp, devicePixelRatio || 1);
     this.canvas.width = Math.round(this.canvas.clientWidth * d); this.canvas.height = Math.round(this.canvas.clientHeight * d);
@@ -128,15 +129,17 @@ export class IslandMap {
   fit(): void { this.fitted = true; this.zoom = Math.max(this.minZoom, Math.min(1.1, this.canvas.clientHeight / this.hello.h)); this.x = this.hello.w / 2; this.y = this.hello.h / 2; }
   private bound(): void {
     this.zoom = Math.max(this.minZoom, Math.min(6, this.zoom));
-    this.x = Math.max(0, Math.min(this.hello.w, this.x)); this.y = Math.max(0, Math.min(this.hello.h, this.y));
+    this.x = globe.w ? wrap(this.x) : Math.max(0, Math.min(this.hello.w, this.x)); this.y = Math.max(0, Math.min(this.hello.h, this.y));
   }
   toWorld(px: number, py: number): { x: number; y: number } { return { x: this.x + (px - this.canvas.clientWidth / 2) / this.zoom, y: this.y + (py - this.canvas.clientHeight / 2) / this.zoom }; }
+  /** O mesmo, sempre dentro do mapa: é o que se diz ao servidor. */
+  spot(px: number, py: number): { x: number; y: number } { const p = this.toWorld(px, py); return { x: wrap(p.x), y: p.y }; }
   pan(dx: number, dy: number): void { this.x -= dx / this.zoom; this.y -= dy / this.zoom; this.bound(); }
   zoomAt(px: number, py: number, f: number): void { const a = this.toWorld(px, py); this.zoom *= f; this.bound(); const b = this.toWorld(px, py); this.x += a.x - b.x; this.y += a.y - b.y; this.bound(); }
   goTo(id: number): boolean { const c = live.cur?.critters.get(id); if (!c) return false; this.x = c.x; this.y = c.y; this.zoom = Math.max(this.zoom, 1.8); return true; }
   pick(px: number, py: number): Critter | null {
     const p = this.toWorld(px, py); let best: Critter | null = null, bd = Math.max(16 / this.zoom, 14);
-    for (const c of live.cur?.critters.values() ?? []) { const o = Math.hypot(c.x - p.x, c.y - p.y) - c.r, /* dentro de vários, o que estiver mais ao centro do seu: assim um gigante não tapa quem anda por cima dele */ d = o < 0 ? o / c.r : o; if (d < bd) { bd = d; best = c; } }
+    for (const c of live.cur?.critters.values() ?? []) { const o = Math.hypot(gap(c.x - p.x), c.y - p.y) - c.r, /* dentro de vários, o que estiver mais ao centro do seu: assim um gigante não tapa quem anda por cima dele */ d = o < 0 ? o / c.r : o; if (d < bd) { bd = d; best = c; } }
     return best;
   }
 
@@ -167,9 +170,9 @@ export class IslandMap {
     if (this.hello.brush && !this.film && !this.old) this.shrubs.draw(g, this.hello.tw, this.hello.th, zoom, a, b);
   }
   /** Rios e lagos por cima do chão. No filme mostram-se os de agora, a não ser que o mar tenha outra altura. */
-  private water(g: CanvasRenderingContext2D, now: number | null): void {
-    const { tw, tile, tide, born } = this.hello; if (this.old && born) { this.rivers.draw(g, born.rios, tw, tile, LAND_BANDS[this.season]![0]!, null, this.zoom); return; }
-    if (live.beds.length) this.rivers.beds(g, live.beds, tw, tile); if (live.rivers && !(this.film && tide)) this.rivers.draw(g, live.rivers, tw, tile, LAND_BANDS[this.season]![0]!, this.still ? null : now, this.zoom);
+  private water(g: CanvasRenderingContext2D, now: number | null, each: Each = once): void {
+    const { tw, tile, tide, born } = this.hello; if (this.old && born) { this.rivers.draw(g, born.rios, tw, tile, LAND_BANDS[this.season]![0]!, null, this.zoom, each); return; }
+    if (live.beds.length) this.rivers.beds(g, live.beds, tw, tile, each); if (live.rivers && !(this.film && tide)) this.rivers.draw(g, live.rivers, tw, tile, LAND_BANDS[this.season]![0]!, this.still ? null : now, this.zoom, each);
   }
   /** O chão desta estação. Com o mar a mexer-se, pinta-se a costa nova aos bocados. */
   private ground(): HTMLCanvasElement {
@@ -218,7 +221,7 @@ export class IslandMap {
   /** O rasto dos gigantes que nadam no mar, por baixo de todos os bichos. Só de quem se mexeu desde o último fotograma. */
   private wakes(g: CanvasRenderingContext2D, cur: Frame, prev: Frame | null, at: (c: Critter) => { x: number; y: number; a: number }, seen: (x: number, y: number) => boolean): void {
     for (const c of cur.critters.values()) {
-      const was = whale(c) && !c.under && !(this.highlight && c.species !== this.highlight) && prev?.critters.get(c.id); if (!was || Math.hypot(c.x - was.x, c.y - was.y) < 0.4 || !this.atSea(c.x, c.y)) continue;
+      const was = whale(c) && !c.under && !(this.highlight && c.species !== this.highlight) && prev?.critters.get(c.id); if (!was || Math.hypot(gap(c.x - was.x), c.y - was.y) < 0.4 || !this.atSea(c.x, c.y)) continue;
       const p = at(c); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); g.rotate(p.a); drawWake(g, c.r, this.zoom); g.restore();
     }
     g.globalAlpha = 1;
@@ -230,20 +233,25 @@ export class IslandMap {
     const sea = SEA_BANDS.map(rgb), land = LAND_BANDS[season]!.map(rgb), frost = FROST.map(rgb), dust = DUST.map(rgb), ice = rgb(ICE), fire = from === this.hello ? live.volcano : null, wide = fire ? extent(fire, tile) : 0;
     // Terra que não dá mesmo nada só a há onde caiu lava há pouco, ou cinza muito grossa.
     const bare = from === this.hello && this.hello.craters && !naked ? raw.map((q, i) => !q && e[i]! > 0.37 * 255 ? 255 : 0) : null;
-    const sample = (a: Uint8Array, x: number, y: number) => {
+    const sample = globe.w ? (a: Uint8Array, x: number, y: number) => {
+      const fx = x / tile - 0.5, fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + column(i, tw), r = j * tw + column(i + 1, tw);
+      return ((a[k]! * (1 - u) + a[r]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[r + tw]! * u) * v) / 255;
+    } : (a: Uint8Array, x: number, y: number) => {
       const fx = Math.max(0, Math.min(tw - 1.001, x / tile - 0.5)), fy = Math.max(0, Math.min(th - 1.001, y / tile - 0.5)), i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, k = j * tw + i;
       return ((a[k]! * (1 - u) + a[k + 1]! * u) * (1 - v) + (a[k + tw]! * (1 - u) + a[k + tw + 1]! * u) * v) / 255;
     };
+    // Num mundo que dá a volta, as margens onduladas do clima têm de caber nele um número certo de vezes.
+    const wave = globe.w && equator ? Math.max(1, Math.round(w / 130 / (2 * Math.PI))) * 2 * Math.PI / w : 1 / 130;
     return (x, y, data, o) => {
       const v = sample(e, x * S, y * S) - up;
       // Manchas lisas, como numa impressão a poucas tintas
       const heat = heatAt(x * S, y * S, w, h, 0, equator), lush = this.hello.rain ? 1.5 - 1.15 * (equator ? 1 - Math.abs(heat) : y * S / h) : 1, band = v < 0.385 ? 0 : 1 + Math.min(3, Math.floor(sample(f, x * S, y * S) * 4.6 * lush)), wet = v <= 0.36;
       let c: readonly number[] = wet ? sea[v < 0.12 ? 0 : v < 0.22 ? 1 : v < 0.32 ? 2 : 3]! : land[band]!;
       const green = !wet && naked ? sample(cover, x * S, y * S) : 1;
-      if (!wet && fire && Math.hypot(x * S - fire.x, y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && bare && sample(bare, x * S, y * S) > 0.5) c = rock(c, v, 0, false, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
+      if (!wet && fire && Math.hypot(gap(x * S - fire.x), y * S - fire.y) < wide) c = rock(c, v, Math.min(green, sample(f, x * S, y * S)), !band, season === 3); else if (!wet && bare && sample(bare, x * S, y * S) > 0.5) c = rock(c, v, 0, false, season === 3); else if (!wet && naked) c = stone(c, v, green, season === 3);
       if (this.hello.climate) {
         // Do sítio mais frio ao mais quente em degraus, com as margens a seguir o relevo.
-        const k = heat + drift - (this.hello.peaks && !wet ? thinner(v) : 0) + (v - 0.45) * 0.5 + Math.sin((equator ? x : y) * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
+        const k = heat + drift - (this.hello.peaks && !wet ? thinner(v) : 0) + (v - 0.45) * 0.5 + Math.sin(globe.w ? (equator ? x : y) * S * wave : (equator ? x : y) * S / 130) * 0.05, t = Math.min(4, Math.floor(Math.abs(k) * 5.5)) / 4 * (wet ? v < 0.12 ? 0 : v < 0.22 ? 0.2 : v < 0.32 ? 0.45 : 0.75 : 0.92);
         const to = wet ? k < 0 ? ice : c : (k < 0 ? frost : dust)[band]!; c = c.map((a, i) => a + (to[i]! - a) * t);
       }
       data[o] = c[0]!; data[o + 1] = c[1]!; data[o + 2] = c[2]!; data[o + 3] = 255;
@@ -251,9 +259,9 @@ export class IslandMap {
   }
   /** Os genes da árvore que está em `live.trees[i]`, entre 0 e 1, ou nada se a ilha não tem flora. */
   private dna(i: number): number[] | null { const a = live.treeGenes, n = a ? a.length / live.trees.length : 0; return a && a.slice(i * n, (i + 2) * n).map((v) => v / 100); }
-  /** As árvores feitas e em flor a que este enxame chega, x e y seguidos. */
-  private inBloom(s: { x: number; y: number }, tick: number): number[] {
-    const out: number[] = []; for (let i = 0; i < live.trees.length; i += 2) { const x = live.trees[i]!, y = live.trees[i + 1]!; if ((x - s.x) ** 2 + (y - s.y) ** 2 < POLLEN_REACH ** 2 && (live.treeSizes?.[i / 2] ?? 100) >= 100 && abloom(this.dna(i)?.[5] ?? 0, tick / YEAR)) out.push(x, y); } return out;
+  /** As árvores feitas e em flor a que este enxame chega, x e y seguidos, do lado da costura em que está `from`. */
+  private inBloom(s: { x: number; y: number }, tick: number, from: number): number[] {
+    const out: number[] = []; for (let i = 0; i < live.trees.length; i += 2) { const x = live.trees[i]!, y = live.trees[i + 1]!; if (gap(x - s.x) ** 2 + (y - s.y) ** 2 < POLLEN_REACH ** 2 && (live.treeSizes?.[i / 2] ?? 100) >= 100 && abloom(this.dna(i)?.[5] ?? 0, tick / YEAR)) out.push(near(x, from), y); } return out;
   }
   /** 1 se a árvore que está em `live.trees[i]` dá fruta vermelha. */
   private red(i: number): 0 | 1 { return live.treeTints?.[i / 2] ? 1 : 0; }
@@ -281,7 +289,7 @@ export class IslandMap {
   /** O que se diz da árvore que está neste ponto do ecrã, onde elas têm altura, perfume, sabor, cheiro a folha roída ou veneno. */
   describe(px: number, py: number): string | null {
     const p = this.toWorld(px, py); for (let i = 0; i < live.trees.length; i += 2) {
-      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings || this.hello.mangroves || this.hello.guards || this.hello.winter || this.hello.cones || this.hello.pollen ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(live.trees[i]! - p.x, live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
+      const t = this.stand(i), dna = this.hello.perfume || this.hello.flavours || this.hello.outcry || this.hello.fire || this.hello.poison || this.hello.feast || this.hello.unripe || this.hello.saplings || this.hello.mangroves || this.hello.guards || this.hello.winter || this.hello.cones || this.hello.pollen ? this.dna(i) : null; if (t.tall === null && !dna || Math.hypot(gap(live.trees[i]! - p.x), live.trees[i + 1]! - p.y) >= Math.max(12, 27 * t.by)) continue; const leaves = +(live.treeLeaves[i / 2] ?? 9) / 9;
       const cold = this.wintry(i, dna), naked = cold.stage === 'nua' && (dna?.[16] ?? 0) >= 0.9;
       const shape = t.tall === null ? '' : naked ? 'Está sem folhas: não apanha luz, não dá fruta e não faz sombra a ninguém.' : t.size < 1 ? young(t.size, t.sun?.light ?? 1, t.sun?.fruit ?? 0) + (this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim cresce mais devagar.' : '') : creeping(t.tall, this.hello.pioneer) ? herbText(t.tall, t.sun?.light ?? 1, leaves, t.sun?.fruit ?? 0) : t.sun ? `${budget(t.tall, t.sun)}${this.hello.leaves && leaves <= 0.9 ? ' Andam a comer-lhe as folhas, e assim dá ainda menos fruta.' : ''}` : tree(t.tall, leaves);
       return [shape, this.hello.gloom && !naked && t.size === 1 && t.sun && t.sun.fruit + t.sun.seeds < 0.005 ? 'Vive das reservas, e se a luz não voltar morre.' : '', dna && this.hello.perfume ? scent(dna[6] ?? 0, dna[0]!) : '', !dna || !this.hello.flavours ? '' : tasting(dna[7]!), dna && this.hello.outcry ? cries(dna[8]!) : '', dna && this.hello.fire ? corky(dna[9] ?? 0) : '', dna && this.hello.poison ? brews(dna[10]!) : '', dna && this.hello.feast ? hoards(dna[11] ?? 0) : '', dna && this.hello.unripe ? tough(dna[12] ?? 0) : '', dna && this.hello.saplings ? timber(dna[13] ?? 0.5) : '', dna && this.hello.mangroves ? wades(dna[14] ?? 0, this.atSea(live.trees[i]!, live.trees[i + 1]!)) : '', dna && this.hello.guards ? oozes(dna[15] ?? 0, within(live.swarms, live.trees[i]!, live.trees[i + 1]!)) : '', dna && this.hello.winter ? seasons(dna[16] ?? 0, cold.stage) : '', dna && this.hello.cones ? bides(dna[17] ?? 0, readCones(live.treeCones[i / 2])) : '', dna && this.hello.pollen ? family(live.treeKin?.[i / 2], live.trees, live.trees[i]!, live.trees[i + 1]!) : ''].filter(Boolean).join(' ');
@@ -334,66 +342,76 @@ export class IslandMap {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.fillStyle = this.film ? SEA_BANDS[0]! : this.fx.sea(SEA_BANDS[0]!); g.fillRect(0, 0, canvas.width, canvas.height);
     if (!cur) return;
-    const gap = prev ? Math.max(40, Math.min(300, cur.at - prev.at)) : 80, k = this.still ? 1 : Math.min(1, (now - cur.at) / gap);
+    const pause = prev ? Math.max(40, Math.min(300, cur.at - prev.at)) : 80, k = this.still ? 1 : Math.min(1, (now - cur.at) / pause);
     const at = (c: Critter) => {
       const p = prev?.critters.get(c.id); if (!p) return { x: c.x, y: c.y, a: c.a };
       const da = ((c.a - p.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-      return { x: p.x + (c.x - p.x) * k, y: p.y + (c.y - p.y) * k, a: p.a + da * k };
+      return { x: wrap(p.x + gap(c.x - p.x) * k), y: p.y + (c.y - p.y) * k, a: p.a + da * k };
     };
     this.pilot?.(now, at);
     const target = this.followId && !this.film && !this.pilot ? cur.critters.get(this.followId) : undefined;
-    if (target) { const p = at(target); this.x += (p.x - this.x) * 0.12; this.y += (p.y - this.y) * 0.12; }
+    if (target) { const p = at(target); this.x += gap(p.x - this.x) * 0.12; this.y += (p.y - this.y) * 0.12; }
+    this.x = wrap(this.x);
     const z = this.zoom * d;
-    const quake = this.film || this.old ? null : live.tremor, shaken = this.shock.look(quake, cur.tick, state.status?.speed ?? 1, now), inView = shaken >= 0 && quake!.spots.some((x, i) => i % 3 === 0 && Math.abs(x - this.x) * z < canvas.width && Math.abs(quake!.spots[i + 1]! - this.y) * z < canvas.height), off = shaken < 0 ? { x: 0, y: 0 } : this.shock.shift(quake!, shaken, inView);
-    g.setTransform(z, 0, 0, z, canvas.width / 2 - this.x * z + off.x * d, canvas.height / 2 - this.y * z + off.y * d);
+    const quake = this.film || this.old ? null : live.tremor, shaken = this.shock.look(quake, cur.tick, state.status?.speed ?? 1, now), inView = shaken >= 0 && quake!.spots.some((x, i) => i % 3 === 0 && Math.abs(gap(x - this.x)) * z < canvas.width && Math.abs(quake!.spots[i + 1]! - this.y) * z < canvas.height), off = shaken < 0 ? { x: 0, y: 0 } : this.shock.shift(quake!, shaken, inView);
+    const left = canvas.width / 2 - this.x * z + off.x * d, top = canvas.height / 2 - this.y * z + off.y * d; g.setTransform(z, 0, 0, z, left, top);
     g.imageSmoothingEnabled = true;
     const land = this.ground();
     // Enquanto a costa nova não está pronta, fica tudo como estava, e só se veste para a seca ou o frio uma vez.
     if (this.old || !this.coast.busy && !this.patch || !this.shown || this.film) this.shown = this.film || this.old ? land : this.fx.land(land, this.season, soil.rev);
     const a = this.toWorld(-60, -60), b = this.toWorld(canvas.clientWidth + 60, canvas.clientHeight + 60), seen0 = (v: { x: number; y: number; reach: number }) => v.x > a.x - v.reach && v.x < b.x + v.reach && v.y > a.y - v.reach && v.y < b.y + v.reach;
-    g.drawImage(this.shown, 0, 0, hello.w, hello.h); this.tides(g); if (live.pools.length && !this.film && !this.old) drawPools(g, live.pools, hello.tw, hello.tile, (x, y) => seen0({ x, y, reach: 20 })); this.grass(g, this.zoom, a, b);
-    if (this.realms && live.marks && !this.film && !this.old) this.kingdoms.draw(g, live.marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still);
-    const vents = !this.film && !this.old && hello.craters ? live.craters?.all ?? [] : []; for (const v of vents) if (worn(v) > 0.08 && seen0(v)) drawVent(g, v);
-    this.water(g, now);
-    if (hello.fire && !this.film && !this.old) drawAsh(g, hello.tw, hello.tile);
-    if (this.seams && hello.seams && !this.film && !this.old) this.edges.draw(g, hello.seams, hello.tw, hello.tile, this.zoom);
-    if (this.old) { if (hello.isles?.length) this.names(g, z, d); return; }
-    const seen = (x: number, y: number) => x > a.x && x < b.x && y > a.y && y < b.y;
-    if (live.stale.length && !this.film) drawStale(g, live.stale, hello.tw, hello.tile, (x, y) => x > a.x - 100 && x < b.x + 100 && y > a.y - 100 && y < b.y + 100);
+    // Num mundo que dá a volta, cada camada desenha-se uma vez por cada vez que ele aparece no ecrã, antes de se passar à seguinte: assim nada fica cortado na costura.
+    // Dentro de `each` tudo se passa como se só houvesse essa; fora dele, `seen` diz se se vê em alguma.
+    const turns = turnsOf(a.x, b.x), X = this.x, from = a.x, to = b.x; let single = !globe.w;
+    const each: Each = !globe.w ? once : (draw) => {
+      single = true; for (const s of turns) { this.x = X - s; a.x = from - s; b.x = to - s; g.setTransform(z, 0, 0, z, left + s * z, top); draw(); }
+      single = false; this.x = X; a.x = from; b.x = to; g.setTransform(z, 0, 0, z, left, top);
+    };
+    // Por baixo de cada costura vai uma tira da mesma terra, para não se ver o fundo entre as duas pontas.
+    if (globe.w) for (const s of turns) g.drawImage(this.shown, this.shown.width - 1, 0, 1, this.shown.height, s - 2 / z, 0, 4 / z, hello.h);
+    const shown = this.shown; each(() => g.drawImage(shown, 0, 0, hello.w, hello.h)); each(() => this.tides(g)); if (live.pools.length && !this.film && !this.old) each(() => drawPools(g, live.pools, hello.tw, hello.tile, (x, y) => seen0({ x, y, reach: 20 }))); each(() => this.grass(g, this.zoom, a, b));
+    if (this.realms && live.marks && !this.film && !this.old) { const marks = live.marks; each(() => this.kingdoms.draw(g, marks, hello, state.status?.sea ?? hello.sea ?? SEA, soil.rev, this.zoom, now, this.still)); }
+    const vents = !this.film && !this.old && hello.craters ? live.craters?.all ?? [] : []; each(() => { for (const v of vents) if (worn(v) > 0.08 && seen0(v)) drawVent(g, v); });
+    this.water(g, now, each);
+    if (hello.fire && !this.film && !this.old) each(() => drawAsh(g, hello.tw, hello.tile));
+    if (this.seams && hello.seams && !this.film && !this.old) { const seams = hello.seams; each(() => this.edges.draw(g, seams, hello.tw, hello.tile, this.zoom)); }
+    if (this.old) { if (hello.isles?.length) each(() => this.names(g, z, d)); return; }
+    const seen = (x: number, y: number) => (single ? x > a.x && x < b.x : turns.some((s) => x + s > a.x && x + s < b.x)) && y > a.y && y < b.y;
+    if (live.stale.length && !this.film) each(() => drawStale(g, live.stale, hello.tw, hello.tile, (x, y) => x > a.x - 100 && x < b.x + 100 && y > a.y - 100 && y < b.y + 100));
 
-    if (hello.cones && !this.film) for (let i = 0; i < live.trees.length; i += 2) if (readCones(live.treeCones[i / 2]).fresh && seen(live.trees[i]!, live.trees[i + 1]!)) drawShoots(g, live.trees[i]!, live.trees[i + 1]!, this.still ? 0 : now / 1000, this.zoom);
-    if (hello.dams && !this.film) { if (this.zoom > 0.6) drawPondShine(g, live.ponds, hello.tw, hello.tile, this.still ? null : now / 1000, seen); for (const d of live.dams) if (seen((d.at % hello.tw + 0.5) * hello.tile, (Math.floor(d.at / hello.tw) + 0.5) * hello.tile)) drawDam(g, d, hello.tw, hello.tile, this.zoom); }
-    if (!this.film) this.night.under(g, now, cur.tick);
-    if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at });
+    if (hello.cones && !this.film) each(() => { for (let i = 0; i < live.trees.length; i += 2) if (readCones(live.treeCones[i / 2]).fresh && seen(live.trees[i]!, live.trees[i + 1]!)) drawShoots(g, live.trees[i]!, live.trees[i + 1]!, this.still ? 0 : now / 1000, this.zoom); });
+    if (hello.dams && !this.film) each(() => { if (this.zoom > 0.6) drawPondShine(g, live.ponds, hello.tw, hello.tile, this.still ? null : now / 1000, seen); for (const d of live.dams) if (seen((d.at % hello.tw + 0.5) * hello.tile, (Math.floor(d.at / hello.tw) + 0.5) * hello.tile)) drawDam(g, d, hello.tw, hello.tile, this.zoom); });
+    if (!this.film) this.night.under(g, now, cur.tick, each);
+    if (!this.film) this.fx.ground(g, { now, cur, prev, x: this.x, y: this.y, zoom: this.zoom, dpr: d, seen, at, each });
 
-    const fire = live.volcano, sight = { now, zoom: this.zoom, dark: this.night.dark, seen }, burns = !this.film && this.fire.look(fire, now); if (burns) this.fire.ground(g, fire!, sight, hello);
+    const fire = live.volcano, sight = { now, zoom: this.zoom, dark: this.night.dark, seen }, burns = !this.film && this.fire.look(fire, now); if (burns) each(() => this.fire.ground(g, fire!, sight, hello));
     // Cada vulcão acordado acende-se e apaga-se por si.
-    const hot = vents.flatMap((v) => { if (!v.on && !v.hot.length && !this.vents.has(v.id)) return []; let x = this.vents.get(v.id); if (!x) this.vents.set(v.id, x = new Eruption(this.still)); const burns: boolean = x.look(v, now); if (burns) return [[v, x] as const]; if (!v.on) this.vents.delete(v.id); return []; }); for (const [v, x] of hot) x.ground(g, v, sight, hello);
+    const hot = vents.flatMap((v) => { if (!v.on && !v.hot.length && !this.vents.has(v.id)) return []; let x = this.vents.get(v.id); if (!x) this.vents.set(v.id, x = new Eruption(this.still)); const burns: boolean = x.look(v, now); if (burns) return [[v, x] as const]; if (!v.on) this.vents.delete(v.id); return []; }); each(() => { for (const [v, x] of hot) x.ground(g, v, sight, hello); });
 
     // As fontes veem-se de longe: ao afastar, não encolhem abaixo de um certo tamanho.
-    if (hello.springs?.length) hello.springs.forEach((p, k) => { if (!seen(p.x, p.y)) return; const big = Math.max(1, 0.42 / this.zoom); g.save(); g.translate(p.x, p.y); g.scale(big, big); drawSpring(g, k, this.still ? 0 : now / 1000); g.restore(); });
-    if (hello.fish && live.rocks.length && !this.film) drawRocks(g, live.rocks, hello.tw, hello.tile, this.zoom, seen);
-    if (hello.trunks && live.trunks.length && !this.film) drawTrunks(g, live.trunks, hello.tw, hello.tile, this.zoom, seen);
-    if (hello.reef && live.reef.length && !this.film) drawRocks(g, live.reef, hello.tw, hello.tile, this.zoom, seen, CORAL);
+    if (hello.springs?.length) each(() => hello.springs!.forEach((p, k) => { if (!seen(p.x, p.y)) return; const big = Math.max(1, 0.42 / this.zoom); g.save(); g.translate(p.x, p.y); g.scale(big, big); drawSpring(g, k, this.still ? 0 : now / 1000); g.restore(); }));
+    if (hello.fish && live.rocks.length && !this.film) each(() => drawRocks(g, live.rocks, hello.tw, hello.tile, this.zoom, seen));
+    if (hello.trunks && live.trunks.length && !this.film) each(() => drawTrunks(g, live.trunks, hello.tw, hello.tile, this.zoom, seen));
+    if (hello.reef && live.reef.length && !this.film) each(() => drawRocks(g, live.reef, hello.tw, hello.tile, this.zoom, seen, CORAL));
     if (hello.deep && !this.film) {
-      const t = this.still ? 0 : now / 1000; for (const s of live.shoals) { const p = this.schools.place(live.shoals, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); }
+      const t = this.still ? 0 : now / 1000, homes = live.shoals.map((s) => [s, this.schools.place(live.shoals, s)] as const); each(() => { for (const [s, p] of homes) { if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawShoal(g, s, t, this.zoom); g.restore(); } });
     }
-    if (hello.larder && !this.film && this.zoom > 1.4) for (const m of live.mounds) if (seen(m.x, m.y)) { g.save(); g.translate(m.x, m.y); drawMound(g, m, m.by === this.followId); g.restore(); }
-    if (hello.burrows && !this.film) for (const h of live.holes) { if (!seen(h.x, h.y)) continue; g.save(); g.translate(h.x, h.y); drawHole(g, h, this.zoom); g.restore(); }
+    if (hello.larder && !this.film && this.zoom > 1.4) each(() => { for (const m of live.mounds) if (seen(m.x, m.y)) { g.save(); g.translate(m.x, m.y); drawMound(g, m, m.by === this.followId); g.restore(); } });
+    if (hello.burrows && !this.film) each(() => { for (const h of live.holes) { if (!seen(h.x, h.y)) continue; g.save(); g.translate(h.x, h.y); drawHole(g, h, this.zoom); g.restore(); } });
     // Comida. A que está na copa desenha-se no fim, por cima das folhas.
-    const high: number[] = [];
-    for (let i = 0; i < cur.nf; i++) {
+    const high = new Set<number>();
+    each(() => { for (let i = 0; i < cur.nf; i++) {
       const x = cur.food[i * 4]!, y = cur.food[i * 4 + 1]!, kind = cur.food[i * 4 + 2]!, ripe = cur.food[i * 4 + 3]!;
       if (!seen(x, y)) continue;
-      if (ripe < 0) { high.push(i); continue; }
+      if (ripe < 0) { high.add(i); continue; }
       const pulp = cur.pulp?.[i], red = cur.red?.[i] ? 1 : 0;
       if (kind === 3 && pulp) { drawEgg(g, x, y); continue; }
       if (!pulp) { drawFood(g, kind, x, y, ripe, red); continue; }
       const s = fruitSize((pulp - 1) / 62); g.save(); g.translate(x, y); g.scale(s, s); drawFood(g, kind, 0, 0, ripe, red); g.restore();
-    }
+    } });
     // Bichos
     const simple = z < 0.9;
-    if (hello.buoy && !this.film) this.wakes(g, cur, prev, at, seen);
+    if (hello.buoy && !this.film) each(() => this.wakes(g, cur, prev, at, seen));
     const critter = (c: Critter) => {
       const p = at(c); if (!seen(p.x, p.y) && !(c.r > 14 && seen0({ ...p, reach: c.r * 2 }))) return;
       const dim = this.highlight && c.species !== this.highlight;
@@ -421,21 +439,21 @@ export class IslandMap {
       if (c.asleep && z > 1 && !dim && !this.film) drawZ(g, p.x, p.y, c.r, this.still ? 0.4 : (now / 2600 + c.id * 0.37) % 1);
       if (hello.breath && z > 1 && !dim && !this.film && spentOnMap(c.breath, c.wind)) { g.globalAlpha = 1; drawPant(g, p.x, p.y, p.a, c.r, this.still ? 0.5 : (now / 900 + c.id * 0.37) % 1); }
     };
-    if (hello.deep) for (const c of cur.critters.values()) if (c.under) critter(c);
+    if (hello.deep) each(() => { for (const c of cur.critters.values()) if (c.under) critter(c); });
     // Um gigante desenha-se antes dos outros, para não tapar quem anda junto dele.
-    for (const c of hello.giants ? [...cur.critters.values()].sort((p, q) => q.r - p.r) : cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c);
+    const ranked = hello.giants ? [...cur.critters.values()].sort((p, q) => q.r - p.r) : null; each(() => { for (const c of ranked ?? cur.critters.values()) if (!c.aloft && !c.under && !c.denned) critter(c); });
     // De quem está numa toca só se vê o focinho. Quem atacou de lá há pouco vê-se inteiro, onde está, com a terra a saltar.
-    if (hello.burrows) for (const { c, x, y } of peepers(cur.critters.values(), live.holes)) {
+    if (hello.burrows) { const homes = peepers(cur.critters.values(), live.holes); each(() => { for (const { c, x, y } of homes) {
       if (!seen(x, y)) continue; if (hello.ambush && live.lunging.has(c.id)) { if (!this.film && z > 0.6) { g.save(); g.translate(x, y); g.globalAlpha = 1; drawBurst(g, at(c).a, this.still ? 0.4 : (now / 450 + c.id * 0.37) % 1); g.restore(); } critter(c); continue; }
       g.save(); g.translate(x, y); if (c.id === this.followId) { g.strokeStyle = '#fff'; g.lineWidth = 2.5 / this.zoom + 1; g.beginPath(); g.arc(0, 0, 19, 0, 7); g.stroke(); }
       const big = Math.max(1, 0.6 / this.zoom); g.scale(big, big); g.rotate(c.a); g.globalAlpha = this.highlight && c.species !== this.highlight ? 0.18 : 1; drawPeek(g, c.r, this.tint === 'natural' || this.film ? bodyColor(c.hue) : this.tint === 'attack' ? attackColor(c) : this.tint === 'line' ? lineColor(live.lines.get(c.id)) : this.tint === 'warm' ? heatColor(c.warm ?? 0.5) : scaleColor(c[this.tint] ?? 0), c.night ?? 0); g.restore();
-    }
-    if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); this.bubbles.draw(g, now, seen); }
-    if (hello.buoy && hello.deep && !this.film && !this.still) { this.spouts.look(cur.critters, now); this.spouts.draw(g, now, (id) => { const c = cur.critters.get(id), p = c && at(c); return p && seen(p.x, p.y) ? { x: p.x, y: p.y, r: c.r } : null; }); }
+    } }); }
+    if (hello.deep && !this.film && !this.still) { this.bubbles.look(cur.critters.values(), now); each(() => this.bubbles.draw(g, now, seen)); }
+    if (hello.buoy && hello.deep && !this.film && !this.still) { this.spouts.look(cur.critters, now); each(() => this.spouts.draw(g, now, (id) => { const c = cur.critters.get(id), p = c && at(c); return p && seen(p.x, p.y) ? { x: p.x, y: p.y, r: c.r } : null; })); }
     g.globalAlpha = 1;
     // Copas por cima de tudo, transparentes quando se olha de perto
     g.globalAlpha = this.zoom > 1.6 ? 0.6 : 0.92;
-    if (!this.film) for (let i = 0; i < live.trees.length; i += 2) {
+    if (!this.film) each(() => { for (let i = 0; i < live.trees.length; i += 2) {
       const x = live.trees[i]!, y = live.trees[i + 1]!; if (!seen(x, y)) continue;
       const dna = this.dna(i);
       if (!dna) { this.fx.palm(g, this.palms[this.red(i)]!, x, y, now, this.season, z); continue; }
@@ -452,33 +470,33 @@ export class IslandMap {
       if (hello.perfume && this.zoom > 1.2) drawPerfume(g, dna[6] ?? 0, x, y, s, this.still ? 0 : now / 1000);
       if (hello.guards && this.zoom > 0.8) drawSap(g, dna[15] ?? 0, x, y, s);
       if (hello.poison && this.zoom > 0.8) drawPoison(g, dna[10]!, x, y, s);
-    }
+    } });
     g.globalAlpha = 1;
-    for (const i of high) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1);
+    each(() => { for (const i of high) if (!globe.w || seen(cur.food[i * 4]!, cur.food[i * 4 + 1]!)) drawHanging(g, cur.food[i * 4]!, cur.food[i * 4 + 1]!, cur.pulp?.[i] ? fruitSize((cur.pulp[i]! - 1) / 62) : 1); });
     // Os enxames andam por cima das folhas, e mal se notam ao longe.
     if (hello.insects && !this.film) {
       const t = this.still ? 0 : now / 1000; g.globalAlpha = this.highlight ? 0.3 : 0.95;
-      for (const s of live.swarms) { const p = this.hives.place(live.swarms, s); if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawSwarm(g, s, t, this.zoom); g.restore(); }
-      if (hello.pollen && this.zoom > 1.2) for (const s of live.swarms) { if (s.diet >= 0.5) continue; const p = this.hives.place(live.swarms, s); if (seen(p.x, p.y)) drawPollen(g, s.id, p.x, p.y, this.inBloom(s, cur.tick), this.still ? null : t, this.zoom); }
-      if (this.zoom > 1.2) for (const s of live.swarms) { const c = s.victim ? cur.critters.get(s.victim) : undefined; if (!c) continue; const p = at(c); if (seen(p.x, p.y)) drawSting(g, p.x, p.y, c.r, t); }
+      const homes = live.swarms.map((s) => ({ s, ...this.hives.place(live.swarms, s) })); each(() => { for (const { s, ...p } of homes) { if (!seen(p.x, p.y)) continue; g.save(); g.translate(p.x, p.y); drawSwarm(g, s, t, this.zoom); g.restore(); } });
+      if (hello.pollen && this.zoom > 1.2) { const busy = live.swarms.filter((s) => s.diet < 0.5).map((s) => ({ s, ...this.hives.place(live.swarms, s) })); each(() => { for (const { s, ...p } of busy) if (seen(p.x, p.y)) drawPollen(g, s.id, p.x, p.y, this.inBloom(s, cur.tick, p.x), this.still ? null : t, this.zoom); }); }
+      if (this.zoom > 1.2) each(() => { for (const s of live.swarms) { const c = s.victim ? cur.critters.get(s.victim) : undefined; if (!c) continue; const p = at(c); if (seen(p.x, p.y)) drawSting(g, p.x, p.y, c.r, t); } });
       g.globalAlpha = 1;
     }
     // Quem está no ar passa por cima das árvores.
-    if (hello.wings) { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } for (const c of cur.critters.values()) if (c.aloft) critter(c); g.globalAlpha = 1; }
-    if (burns) this.fire.sky(g, fire!, sight); for (const [v, x] of hot) x.sky(g, v, sight);
+    if (hello.wings) { each(() => { for (const c of cur.critters.values()) if (c.aloft) { const p = at(c); if (seen(p.x, p.y)) drawShadow(g, p.x, p.y, p.a, c.r, c.wings ?? 0); } }); each(() => { for (const c of cur.critters.values()) if (c.aloft) critter(c); }); g.globalAlpha = 1; }
+    each(() => { if (burns) this.fire.sky(g, fire!, sight); for (const [v, x] of hot) x.sky(g, v, sight); });
     const veil = hello.craters && !this.old ? veilAt(live.craters?.skies, cur.tick) : 0; if (veil) drawAshSky(g, canvas.width, canvas.height, veil, this.still || this.film ? null : now / 1000, d);
-    if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural' });
-    if (burns) this.fire.glow(g, fire!, sight, hello); for (const [v, x] of hot) x.glow(g, v, sight, hello);
-    if (hello.fire && !this.film && !this.old) drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6);
+    if (!this.film) this.night.over(g, { now, cur, trees: live.trees, seen, at, highlight: this.highlight, scale: this.tint !== 'natural', turns });
+    each(() => { if (burns) this.fire.glow(g, fire!, sight, hello); for (const [v, x] of hot) x.glow(g, v, sight, hello); });
+    if (hello.fire && !this.film && !this.old) each(() => drawFire(g, hello.tw, hello.tile, this.still ? 0 : now / 1000, this.zoom > 0.6));
     // Os olhos de quem vê de noite, por cima do escuro. Com a ilha pintada por uma escala não se acendem.
-    if (hello.nights && !this.film && this.tint === 'natural') for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z, c.shape === undefined ? 0 : ahead(c.shape, c.aqua)); }
-    if (shaken >= 0) drawRings(g, quake!, shaken, this.zoom, this.still);
-    if (!this.film) this.fx.top(g);
-    if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
-    if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at });
-    if (!this.film && hello.isles?.length) this.names(g, z, d);
-    if (hello.springs?.length && (this.zoom > 0.3 || this.tint === 'line')) this.wells(g, hello.springs, z, d);
-    if (!this.film && fire?.name && this.zoom < 1.9) this.islet(g, fire, z, d);
-    if (this.zoom < 1.9) for (const v of vents) if (v.on || v.name || v.dry && v.dead < 0) this.islet(g, { ...v, name: v.label }, z, d);
+    if (hello.nights && !this.film && this.tint === 'natural') each(() => { for (const c of cur.critters.values()) { if (c.denned) continue; const p = at(c); if (seen(p.x, p.y) && !(this.highlight && c.species !== this.highlight)) drawGleam(g, p.x, p.y, p.a, c.r, c.night ?? 0, this.night.dark, z, c.shape === undefined ? 0 : ahead(c.shape, c.aqua)); } });
+    if (shaken >= 0) each(() => drawRings(g, quake!, shaken, this.zoom, this.still));
+    if (!this.film) this.fx.top(g, each);
+    if ((hello.encounters || hello.courtship) && !this.film) this.glances.draw(g, live.glances, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at, each });
+    if (hello.company && !this.film) this.hunts.draw(g, live.hunts, { now, still: this.still, zoom: this.zoom, follow: this.followId, critters: cur.critters, seen, at, each });
+    if (!this.film && hello.isles?.length) each(() => this.names(g, z, d));
+    if (hello.springs?.length && (this.zoom > 0.3 || this.tint === 'line')) each(() => this.wells(g, hello.springs!, z, d));
+    if (!this.film && fire?.name && this.zoom < 1.9) each(() => this.islet(g, fire, z, d));
+    if (this.zoom < 1.9) each(() => { for (const v of vents) if (v.on || v.name || v.dry && v.dead < 0) this.islet(g, { ...v, name: v.label }, z, d); });
   };
 }

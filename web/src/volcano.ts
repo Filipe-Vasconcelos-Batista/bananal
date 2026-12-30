@@ -1,4 +1,5 @@
 import { bytes, land, type Relief } from './land.ts';
+import { beside } from './round.ts';
 
 /** O vulcão, em unidades da ilha: a boca, o maior raio e o de agora, se está a deitar lava, há quantas estações se calou (−1 se nunca acordou), o nome da ilha, vazio enquanto não a há, e as casas a arder, duas a duas: qual é, e o calor, de 1 a 9. Escrito em server/src/frame.ts. */
 export interface Fire { x: number; y: number; most: number; reach: number; on: boolean; quiet: number; name: string; hot: number[] }
@@ -6,6 +7,8 @@ interface View { now: number; zoom: number; dark: number; seen: (x: number, y: n
 type RGB = readonly number[];
 
 const TAU = Math.PI * 2, YEAR = 4;
+/** Uma casa e as quatro encostadas a ela: colunas e linhas. */
+const CROSS = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const;
 const hash = (n: number): number => { let h = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const mix = (a: RGB, b: RGB, k: number): RGB => a.map((v, i) => v + (b[i]! - v) * k);
 
@@ -58,9 +61,9 @@ export class Eruption {
     const key = f.hot.filter((_, k) => !(k % 2)).join();
     if (r.elevation !== this.relief || land.rev !== this.rev || key !== this.key) {
       this.relief = r.elevation; this.rev = land.rev; this.key = key; const e = bytes(r.elevation); this.wet = new Set();
-      for (let k = 0; k < f.hot.length; k += 2) for (const j of [0, 1, -1, tw, -tw]) { const i = f.hot[k]! + j; if (e[i]! <= 0.36 * 255) this.wet.add(i); }
+      for (let k = 0; k < f.hot.length; k += 2) for (const [x, y] of CROSS) { const i = beside(f.hot[k]!, x, y, tw); if (e[i]! <= 0.36 * 255) this.wet.add(i); }
     }
-    const edge: number[] = []; for (let k = 0; k < f.hot.length; k += 2) { const i = f.hot[k]!; if ([0, 1, -1, tw, -tw].some((j) => this.wet.has(i + j))) edge.push(i); }
+    const edge: number[] = []; for (let k = 0; k < f.hot.length; k += 2) { const i = f.hot[k]!; if (CROSS.some(([x, y]) => this.wet.has(beside(i, x, y, tw)))) edge.push(i); }
     return { sunk: (i) => this.wet.has(i), edge };
   }
   private *tiles(f: Fire, tw: number, tile: number): Generator<[i: number, x: number, y: number, heat: number]> {

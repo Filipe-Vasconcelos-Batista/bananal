@@ -1,6 +1,7 @@
 /** Os sítios de um mundo a que a televisão pode ir de propósito: as ilhas, e os vulcões, mesmo os que estão a dormir. */
 import type { Vents } from './craters.ts';
 import type { Fire } from './volcano.ts';
+import { column, gap, globe, wrap } from './round.ts';
 
 export interface Site { k: string; name: string; note: string; text: string; x: number; y: number; /** raio a mostrar, em unidades do mapa */ span: number; fire?: true; /** acaba sozinho: a câmara fica até lá, e não até se pedir outra coisa */ passing?: true }
 /** O que o telemóvel recebe: só o que se lê numa lista. */
@@ -27,8 +28,8 @@ export function sitesOf(isles: readonly { name: string; x: number; y: number }[]
 /** O sítio com mais pontos à volta, e quantos são: vê-se por quadrados de lado `r`, cada um com os oito vizinhos, e o centro é a média deles. */
 export function crowd(points: readonly (readonly [number, number])[], r: number): { x: number; y: number; n: number } | null {
   const boxes = new Map<string, [n: number, x: number, y: number]>(); for (const [x, y] of points) { const k = `${Math.floor(x / r)},${Math.floor(y / r)}`, b = boxes.get(k) ?? [0, 0, 0]; b[0]++; b[1] += x; b[2] += y; boxes.set(k, b); }
-  let top: { x: number; y: number; n: number } | null = null;
-  for (const k of boxes.keys()) { const [i, j] = k.split(',').map(Number) as [number, number]; let n = 0, x = 0, y = 0; for (let v = j - 1; v <= j + 1; v++) for (let u = i - 1; u <= i + 1; u++) { const b = boxes.get(`${u},${v}`); if (b) { n += b[0]; x += b[1]; y += b[2]; } } if (!top || n > top.n) top = { x: x / n, y: y / n, n }; }
+  let top: { x: number; y: number; n: number } | null = null; const across = Math.ceil(globe.w / r);
+  for (const k of boxes.keys()) { const [i, j] = k.split(',').map(Number) as [number, number]; let n = 0, x = 0, y = 0; for (let v = j - 1; v <= j + 1; v++) for (let u = i - 1; u <= i + 1; u++) { const c = globe.w ? column(u, across) : u, b = boxes.get(`${c},${v}`); if (b) { n += b[0]; x += b[1] + b[0] * Math.sign(u - c) * globe.w; y += b[2]; } } if (!top || n > top.n) top = { x: wrap(x / n), y: y / n, n }; }
   return top;
 }
 /** Quantos têm de estar juntos para valer a pena ir lá. */
@@ -53,7 +54,7 @@ export class Happenings {
     let fresh = false; const had = this.all.length; this.all = this.all.filter((e) => now - e.last < LINGERS);
     let moved = this.all.length !== had;
     for (const g of seen) {
-      const old = this.all.find((e) => e.kind === g.kind && (Math.hypot(e.x - g.x, e.y - g.y) < APART && now - e.last < LINGERS));
+      const old = this.all.find((e) => e.kind === g.kind && (Math.hypot(gap(e.x - g.x), e.y - g.y) < APART && now - e.last < LINGERS));
       if (old) Object.assign(old, g, { last: now }); else { this.all.push({ ...g, k: `a${++this.n % 100_000}`, since: now, last: now }); fresh = true; }
     }
     // De cada coisa chegam as duas últimas.

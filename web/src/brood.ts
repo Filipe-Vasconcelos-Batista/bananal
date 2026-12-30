@@ -1,3 +1,5 @@
+import { gap } from './round.ts';
+
 /** As crias que andam atrás de quem as gerou, para a câmara. O servidor diz quem é cria de quem; se o segue, vê-se do que os dois fazem. */
 export interface Pair { kid: number; parent: number }
 /** Números por par, na ordem em que o servidor os manda (`encodeBrood` em server/src/frame.ts). */
@@ -19,12 +21,12 @@ export class Following {
   look(pairs: readonly Pair[], at: (id: number) => Spot | undefined): void {
     const live = new Set<number>();
     for (const { kid, parent } of pairs) {
-      const c = at(kid), p = at(parent); if (!c || !p) continue; const dx = p.x - c.x, dy = p.y - c.y, d = Math.hypot(dx, dy); if (d > LOST) continue; live.add(kid);
+      const c = at(kid), p = at(parent); if (!c || !p) continue; const dx = gap(p.x - c.x), dy = p.y - c.y, d = Math.hypot(dx, dy); if (d > LOST) continue; live.add(kid);
       let t = this.on.get(kid); if (!t || t.parent !== parent) this.on.set(kid, t = { parent, px: p.x, py: p.y, x: c.x, y: c.y, looks: 0, facing: 0, walked: -1 });
       // Encostado a ele não há lado para onde se virar: não conta para nenhum.
       if (t.walked >= 0) t.walked++;
       if (d > 12) { t.looks = t.looks * FADE + 1; t.facing *= FADE; if ((dx * Math.cos(c.a) + dy * Math.sin(c.a)) / d > 0.6) t.facing++; }
-      if (Math.hypot(p.x - t.px, p.y - t.py) > WALK && Math.hypot(c.x - t.x, c.y - t.y) > WALK * 0.7) Object.assign(t, { px: p.x, py: p.y, x: c.x, y: c.y, walked: 0 });
+      if (Math.hypot(gap(p.x - t.px), p.y - t.py) > WALK && Math.hypot(gap(c.x - t.x), c.y - t.y) > WALK * 0.7) Object.assign(t, { px: p.x, py: p.y, x: c.x, y: c.y, walked: 0 });
     }
     for (const id of this.on.keys()) if (!live.has(id)) this.on.delete(id);
   }

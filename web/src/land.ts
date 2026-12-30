@@ -1,4 +1,6 @@
 /** Onde a terra muda: o relevo que a página tem, e em que volta mudou cada casa, para o mapa pintar só essas. */
+import { globe } from './round.ts';
+
 export interface Relief { elevation: string; fertility: string }
 export const land = { rev: 0, at: new Map<number, number>() };
 export const bytes = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -17,7 +19,7 @@ export function renew(old: Relief, now: Relief): void {
 /** Os quadrados entre meios de casas que é preciso pintar outra vez, por linhas: cada ponto do mapa mistura as quatro casas à volta. */
 export function stale(since: number, tw: number, th: number): [row: number, from: number, to: number][] {
   const hit = new Set<number>(), out: [number, number, number][] = [], n = tw + 1;
-  for (const [i, rev] of land.at) if (rev > since) { const x = i % tw, y = Math.floor(i / tw); for (const k of [y * n + x, y * n + x + 1, (y + 1) * n + x, (y + 1) * n + x + 1]) hit.add(k); }
+  for (const [i, rev] of land.at) if (rev > since) { const x = i % tw, y = Math.floor(i / tw); for (const k of [y * n + x, y * n + x + 1, (y + 1) * n + x, (y + 1) * n + x + 1]) hit.add(k); if (globe.w && (!x || x === tw - 1)) for (const k of [y, y + 1]) hit.add(k * n + (x ? 0 : tw)); }
   for (let y = 0; y <= th; y++) for (let x = 0; x < n; x++) { if (!hit.has(y * n + x)) continue; const from = x; while (x < n && hit.has(y * n + x)) x++; out.push([y - 1, from - 1, x - 1]); }
   return out;
 }

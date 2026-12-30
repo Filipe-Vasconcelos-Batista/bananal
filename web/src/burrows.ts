@@ -1,6 +1,7 @@
 /** As tocas: como chegam, como se desenham, quem espreita lá de dentro, e o que a ficha diz de quem escava. */
 import { drawEyes } from './eyes.ts';
 import type { Critter } from './net';
+import { gap } from './round.ts';
 
 /** Números por toca, na ordem em que o servidor os manda. */
 export const HOLE = 5;
@@ -21,7 +22,7 @@ const SPOTS = [[0, 0], [-4, -2.5], [4, 2.5], [4, -3]] as const;
 export function peepers(all: Iterable<Critter>, holes: readonly Hole[]): { c: Critter; x: number; y: number }[] {
   const full = new Map<number, number>(), out: { c: Critter; x: number; y: number }[] = [];
   for (const c of all) {
-    if (!c.denned) continue; let at: Hole | null = null, best = 30 * 30; for (const h of holes) { const d = (h.x - c.x) ** 2 + (h.y - c.y) ** 2; if (d < best) { best = d; at = h; } }
+    if (!c.denned) continue; let at: Hole | null = null, best = 30 * 30; for (const h of holes) { const d = gap(h.x - c.x) ** 2 + (h.y - c.y) ** 2; if (d < best) { best = d; at = h; } }
     if (!at) { out.push({ c, x: c.x, y: c.y }); continue; } const n = full.get(at.id) ?? 0, [x, y] = SPOTS[n % SPOTS.length]!; full.set(at.id, n + 1); out.push({ c, x: at.x + x, y: at.y + y });
   }
   return out;

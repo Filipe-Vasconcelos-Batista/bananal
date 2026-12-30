@@ -1,4 +1,5 @@
 import type { Critter, Frame, Hello } from './net';
+import { globe, once, type Each } from './round.ts';
 
 type RGB = [number, number, number];
 const DAY = 1200, TAU = Math.PI * 2;
@@ -47,11 +48,12 @@ export class Daylight {
 export interface Scene {
   now: number; cur: Frame; trees: number[]; seen: (x: number, y: number) => boolean; at: (c: Critter) => { x: number; y: number };
   /** Espécie em destaque, ou 0. */ highlight: number; /** O mapa está pintado por uma escala, que tem de se ler. */ scale: boolean;
+  /** Onde o mundo dá a volta: de quanto se desloca cada uma das vezes que se vê. */ turns?: readonly number[];
 }
 
 /** Quem brilha, onde, até onde e quanto. */
 type Light = [Critter, number, number, number, number];
-const HUES = 32, STRIPS = 48;
+const HUES = 32, STRIPS = 48, HERE: readonly number[] = [0];
 /** Meia largura e altura do rasto da lua, em unidades da ilha. */
 const MOON = [150, 520] as const;
 /**
@@ -79,11 +81,11 @@ export class Night {
   }
 
   /** Acerta a luz e pousa no mar o rasto da lua, antes de tudo o que se mexe. */
-  under(g: CanvasRenderingContext2D, now: number, tick: number): void {
+  under(g: CanvasRenderingContext2D, now: number, tick: number, each: Each = once): void {
     this.light.update(now, tick);
     const a = clamp((this.light.dark - 0.55) / 0.45); if (a < 0.02) return;
     g.fillStyle = '#fff6d8';
-    this.moon.forEach((p, i) => { g.globalAlpha = a * (this.still ? 0.7 : 0.7 + 0.2 * Math.sin(now / 1500 + i * Math.PI)); g.fill(p); });
+    each(() => this.moon.forEach((p, i) => { g.globalAlpha = a * (this.still ? 0.7 : 0.7 + 0.2 * Math.sin(now / 1500 + i * Math.PI)); g.fill(p); }));
     g.globalAlpha = 1;
   }
 
@@ -98,8 +100,10 @@ export class Night {
       const was = old.get(c.id) ?? c.glow, glow = was + (c.glow - was) * k; if (glow > 0.01) this.lit.set(c.id, glow);
       if (c.denned || !night && glow < 0.08) continue; const p = v.at(c); if (!v.seen(p.x, p.y)) continue;
       const aside = v.highlight && c.species !== v.highlight;
-      if (deep > 0.02 && !aside) bodies.push(p.x, p.y, Math.max(c.r * 0.76, Math.min(c.r * 1.1, small)));
-      if (glow >= 0.08) lights.push([c, p.x, p.y, Math.max(c.r * 4.4, far), glow * (aside ? 0.15 : 1)]);
+      for (const s of v.turns ?? HERE) {
+        if (deep > 0.02 && !aside) bodies.push(p.x + s, p.y, Math.max(c.r * 0.76, Math.min(c.r * 1.1, small)));
+        if (glow >= 0.08) lights.push([c, p.x + s, p.y, Math.max(c.r * 4.4, far), glow * (aside ? 0.15 : 1)]);
+      }
     }
     if (night) {
       // Com o mapa parado, a folha pinta-se imagem sim, imagem não: um bicho pouco anda nesse tempo, e custa metade.
@@ -117,15 +121,16 @@ export class Night {
     const { s, sheet, light: { dark, west, east }, hello } = this, soft = v.scale ? 0.5 : 1;
     if (sheet.width !== W || sheet.height !== H) { sheet.width = W; sheet.height = H; }
     s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'source-over'; s.globalAlpha = 1;
+    // Se o mundo dá a volta, a tinta vai e volta também, para as duas pontas serem iguais.
     // De oeste para leste em tiras tão parecidas que não se distinguem; um degradê a sério custa dez vezes mais.
     const step = Math.ceil(W / STRIPS); s.fillRect(0, 0, W, H);
     for (let i = 0; i < STRIPS; i++) {
-      const k = clamp(((i + 0.5) * step - m.e) / m.a / hello.w); s.fillStyle = `rgb(${west.map((a, j) => Math.round(255 + (a + (east[j]! - a) * k - 255) * soft)).join(' ')})`; s.fillRect(i * step, 0, step, H);
+      const u = ((i + 0.5) * step - m.e) / m.a / hello.w, k = globe.w ? 0.5 - 0.5 * Math.cos(u * TAU) : clamp(u); s.fillStyle = `rgb(${west.map((a, j) => Math.round(255 + (a + (east[j]! - a) * k - 255) * soft)).join(' ')})`; s.fillRect(i * step, 0, step, H);
     }
     s.setTransform(m);
-    if (deep > 0.02 && (hello.equator || -m.e / m.a < hello.w / 2)) for (const [n, a] of this.aurora.entries()) {
+    if (deep > 0.02 && (hello.equator || -m.e / m.a < hello.w / 2)) for (const turn of v.turns ?? HERE) for (const [n, a] of this.aurora.entries()) {
       // Cada cortina anda e respira por si, muito devagar.
-      const t = this.still ? 0 : v.now / 1000; s.save(); s.translate(Math.sin(t / 7 + n * 2) * 22, 0); s.fillStyle = a.ink; s.globalAlpha = deep * (0.085 + 0.02 * Math.sin(t / 3 + n * 2.4)); for (const p of a.folds) s.fill(p); s.restore();
+      const t = this.still ? 0 : v.now / 1000; s.save(); s.translate(Math.sin(t / 7 + n * 2) * 22 + turn, 0); s.fillStyle = a.ink; s.globalAlpha = deep * (0.085 + 0.02 * Math.sin(t / 3 + n * 2.4)); for (const p of a.folds) s.fill(p); s.restore();
     }
     s.globalCompositeOperation = 'lighter';
     // O corpo de cada um clareia um pouco, só ele, para a noite não esconder ninguém. De longe basta um quadradinho, que custa menos.
@@ -145,7 +150,7 @@ export class Night {
     if (!this.bulbs || a < 0.02) return;
     for (let i = 0; i < v.trees.length; i += 2) {
       const x = v.trees[i]!, y = v.trees[i + 1]!; if (!v.seen(x, y)) continue;
-      this.s.globalAlpha = a * (this.still ? 0.9 : 0.86 + 0.14 * Math.sin(v.now / 1700 + x)); this.s.drawImage(this.bulbs, x - 27, y - 27, 54, 54);
+      this.s.globalAlpha = a * (this.still ? 0.9 : 0.86 + 0.14 * Math.sin(v.now / 1700 + x)); for (const s of v.turns ?? HERE) this.s.drawImage(this.bulbs, x + s - 27, y - 27, 54, 54);
     }
   }
 

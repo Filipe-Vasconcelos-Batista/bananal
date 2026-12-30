@@ -1,4 +1,6 @@
 /** Os terramotos na página: o ecrã que abana um pouco, os anéis onde a borda cedeu, e as bordas das placas para quem as quiser ver. */
+import { gap, globe, near, wrap } from './round.ts';
+
 /** O último: quando foi, a força, em quantas casas de terra entrou a onda, e onde cedeu, três a três: x, y e quanto soltou, em centésimos. Escrito em server/src/frame.ts. */
 export interface Tremor { at: number; force: number; wave: number; spots: number[] }
 /** Uma borda: 0 se as placas chocam, 1 se se afastam, 2 se roçam, e as casas dela. */
@@ -12,7 +14,7 @@ const TAU = Math.PI * 2;
 
 /** O meio de onde cedeu, com mais peso onde soltou mais. */
 export function middleOf(t: Tremor): { x: number; y: number } {
-  let x = 0, y = 0, all = 0; for (let i = 0; i < t.spots.length; i += 3) { const q = t.spots[i + 2]!; x += t.spots[i]! * q; y += t.spots[i + 1]! * q; all += q; } return all ? { x: x / all, y: y / all } : { x: t.spots[0] ?? 0, y: t.spots[1] ?? 0 };
+  let x = 0, y = 0, all = 0; for (let i = 0; i < t.spots.length; i += 3) { const q = t.spots[i + 2]!; x += near(t.spots[i]!, t.spots[0]!) * q; y += t.spots[i + 1]! * q; all += q; } return all ? { x: wrap(x / all), y: y / all } : { x: t.spots[0] ?? 0, y: t.spots[1] ?? 0 };
 }
 /** O que a câmara filma: o último, se foi há pouco e se foi forte bastante para se dar por ele. */
 export function onFault(t: Tremor | null, tick: number, speed: number): { x: number; y: number; force: number; wave: number } | null {
@@ -45,8 +47,10 @@ export function drawRings(g: CanvasRenderingContext2D, t: Tremor, age: number, z
 export function strands(tiles: readonly number[], tw: number, tile: number, each = 4): { x: number; y: number }[][] {
   const left = tiles.map((i) => ({ x: (i % tw + 0.5) * tile, y: (Math.floor(i / tw) + 0.5) * tile })), out: { x: number; y: number }[][] = [];
   while (left.length) {
-    const walk = [left.shift()!]; for (;;) { const p = walk.at(-1)!; let best = -1, least = (3 * tile) ** 2; left.forEach((q, k) => { const d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d <= least) { least = d; best = k; } }); if (best < 0) break; walk.push(left.splice(best, 1)[0]!); }
-    const line = walk.filter((_, k) => k % each === 0 || k === walk.length - 1); if (line.length > 1) out.push(line);
+    let walk = [left.shift()!]; const done = () => { const line = walk.filter((_, k) => k % each === 0 || k === walk.length - 1); if (line.length > 1) out.push(line); }; for (;;) { const p = walk.at(-1)!; let best = -1, least = (3 * tile) ** 2; left.forEach((q, k) => { const d = gap(q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (d <= least) { least = d; best = k; } }); if (best < 0) break; const q = left.splice(best, 1)[0]!;
+      // Na costura acaba uma linha e começa outra, cada uma a passar um pouco da borda.
+      if (globe.w && Math.abs(q.x - p.x) > globe.w / 2) { walk.push({ x: near(q.x, p.x), y: q.y }); done(); walk = [{ x: near(p.x, q.x), y: p.y }, q]; } else walk.push(q); }
+    done();
   }
   return out;
 }

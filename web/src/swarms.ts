@@ -1,5 +1,6 @@
 /** Os enxames: como chegam, como se desenham e como se diz o que um bicho aprendeu deles. */
 import { opinion } from './taste.ts';
+import { gap, wrap } from './round.ts';
 
 /** Números por enxame, na ordem em que o servidor os manda. */
 export const SWARM = 11;
@@ -58,6 +59,6 @@ export class Hives {
   place(all: readonly { id: number }[], s: { id: number; x: number; y: number }): { x: number; y: number } {
     if (this.rev !== all) { this.rev = all; this.n++; for (const [id, p] of this.at) if (p.seen < this.n - 1) this.at.delete(id); }
     let p = this.at.get(s.id); if (!p) this.at.set(s.id, p = { x: s.x, y: s.y, seen: 0 });
-    p.seen = this.n; p.x += (s.x - p.x) * 0.06; p.y += (s.y - p.y) * 0.06; return p;
+    p.seen = this.n; p.x = wrap(p.x + gap(s.x - p.x) * 0.06); p.y += (s.y - p.y) * 0.06; return p;
   }
 }
