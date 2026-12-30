@@ -2599,6 +2599,8 @@ O que isto não mostra: porque ganhou. Numa família os genes viajam juntos, e e
 | Pélago | 261 | 0 | | 2065 | |
 | Maresia | 182 | 0 | | 819 | |
 
+«No fundo do mar» quer dizer que nadam bem e têm o gene do mergulho a 0,3 ou mais, que chega para passar em baixo um quinto do tempo. Conta-se pela espécie, e não por onde cada bicho estava. No Lume a separação é bem mais fraca: entre 1993 e 2018 havia quase sempre 130 a 460 bichos a comer de tudo, com a dieta mesmo à volta dos 40.
+
 Dentro de cada ofício as famílias substituem-se: na Semana, os caçadores de hoje têm um antepassado comum de há 93 anos, e os de plantas de há 39. Entre ofícios quase nunca há troca, mas o Lume mostra que pode haver: no ano 1448 não tinha ninguém de plantas, e no 1719 tinha 411.
 
 O que isto não mostra: porquê. E olhei para cinco ou seis anos de cada mundo, não para todos: uma troca breve pelo meio passava-me ao lado. No Pélago os últimos caçadores acabaram por volta do ano 258. A aposta de que voltam, a partir da família que lá ficou, está escrita antes de se saber.
