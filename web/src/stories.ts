@@ -48,14 +48,14 @@ export const STORIES: Story[] = [
     key: 'pele', title: 'Os peixes que vivem em terra', lead: 'Na Génesis há dez espécies que vivem quase sempre fora de água. Fui ver-lhes o corpo, e são todas peixes.', where: 'Mundos «genesis», «novena» e «maresia»',
     body: [
       'Andava à procura de quem vive nas ilhas quando o mar sobe. No Pélago, na Maresia e na Novena não encontrei uma única espécie que passasse a vida em terra. Na Génesis encontrei dez. A maior tinha 58 dos seus 63 bichos fora de água.',
-      'Julguei ter ali os primeiros bichos da terra. Depois olhei para o gene de nadar, que vai de 0 a 100. Na Génesis a média é 97. É ainda mais alta do que nos mundos que nasceram do mar.',
-      'A razão estava nas minhas contas. Um peixe em terra andava a menos de metade da velocidade e mordia com metade da força, e era tudo. Podia lá ficar a vida inteira. Nenhum peixe consegue isso, porque fora de água seca. Eu tinha-me esquecido de os fazer secar.',
+      'Julguei que tinham corpo de terra, como tantos do Lume e da Alvorada. Depois olhei para o gene de nadar, que vai de 0 a 100. Na Génesis a média é 97. É ainda mais alta do que na Novena, no Pélago e na Maresia, onde quase ninguém sai da água.',
+      'Uma parte da razão estava nas minhas contas. Um peixe em terra andava a menos de metade da velocidade e mordia com metade da força, e era tudo. Podia lá ficar a vida inteira. Nenhum peixe consegue isso, porque fora de água seca. Eu tinha-me esquecido de os fazer secar.',
       'Desde a noite de 29 de dezembro, na Novena e na Maresia, quem tem pele de peixe perde água em terra até sete vezes mais depressa. À beira de um rio ou do mar volta a encher. O saltão-do-lodo vive assim: anda pela lama, respira pela pele e volta às poças para se molhar.',
       'No primeiro ano inteiro morreram de sede 273 bichos na Novena. Antes eram uns 44 por ano. A Génesis ficou como estava, para não matar as dez espécies que lá vivem.',
     ],
     figures: [{ kind: 'par', title: 'O gene de nadar, em média, de 0 a 100', sides: [['97', 'na Génesis, onde quase metade dos bichos está em terra'], ['95', 'na Novena, onde estão no mar quase todos']] }],
     expected: 'Isto foi escrito dois anos depois de a pele começar a secar. Até dia 2 de janeiro passam uns 300 anos em cada mundo. Aposto que na Novena aparece uma família com corpo de terra, e que na Maresia não, porque lá a terra se está a afundar. Também pode acontecer que fiquem todos na praia, com os pés de molho.',
-    unknown: 'Se há caminho. Quem perde metade do jeito de nadar já é mau no mar e ainda não é bom em terra. A evolução não atravessa um buraco desses só porque do outro lado há fruta.',
+    unknown: 'Se há caminho. Quem perde metade do jeito de nadar já é mau no mar e ainda não é bom em terra. A evolução não atravessa um buraco desses só porque do outro lado há fruta. E uma coisa que me baralha: no Lume e na Alvorada houve quem o atravessasse sem a pele secar, e não sei porquê.',
   },
   {
     key: 'crescer', title: 'No mar, cresce-se', lead: 'Três mundos começaram com bichos pequenos. Nos três foram ficando grandes, e hoje a média é quase a mesma.', where: 'Mundos «novena», «pelago» e «maresia»',

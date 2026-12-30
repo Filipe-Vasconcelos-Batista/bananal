@@ -2555,6 +2555,17 @@ Na Génesis é o contrário: dez espécies vivem sobretudo em terra, e a maior t
 
 Mas viver em terra não é ter corpo de terra. Fui ver o gene de nadar, e na Génesis está em 0,97, ainda mais alto do que nos mundos grandes (0,94 a 0,95). Essas dez espécies são peixes que vivem em terra. Podiam fazê-lo porque um peixe em terra só andava mais devagar e mordia menos, e nunca secava. Foi daqui que saiu a regra `secar`.
 
+**Correção de 30 de dezembro.** Tinha escrito noutros sítios que isto era assim em todos os mundos, e só tinha medido quatro. Fui ver os outros, ao longo da vida toda (parte dos bichos com o gene de nadar em 0,6 ou menos):
+
+| Mundo | Quantos têm corpo de terra |
+|---|---|
+| Lume | 15 a 59% quase sempre, 0% à volta do ano 1450 |
+| Alvorada | 22% no ano 88, 0% no 175, 63% no 438 |
+| Génesis | nunca mais de 9% |
+| Semana, Novena, Pélago, Maresia | 0% |
+
+Portanto um corpo de terra pode aparecer sem a pele secar, e apareceu duas vezes na Alvorada, que nasceu do mar. Falta explicar porque só ali e no Lume.
+
 O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis é mais pequena e muito mais velha, por isso não se sabe se é o tempo ou o começo que faz a diferença.
 
 ## Os cérebros do Pélago abriram-se: foram muitas famílias, ou uma?
