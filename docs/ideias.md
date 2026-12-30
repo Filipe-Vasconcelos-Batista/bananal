@@ -6,7 +6,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## A ser feitas agora
 
-- **O que uma era quente faz à vida.** O gás dos vulcões já aquece o mundo por gerações (regra `estufa`). O Pélago está quente desde o ano 151, e a Maresia desde o 144. No Pélago comparei o ano 151 com o 217: o tamanho médio é quase o mesmo (8,02 e 8,17), e a distância ao equador também (0,49 e 0,50). O pelo subiu de 0,18 para 0,33, ao contrário do que eu esperava. Pelo meio houve uma era gelada de trinta anos, e liguei várias regras novas, por isso não sei a quem dar a culpa. De calor morreram até 183 bichos por ano, em cerca de seis mil mortes: o calor pesa pouco. Falta ver a Maresia, que partiu agora.
+- **Porque não mudam os bichos com as eras.** Fui ver o princípio e o fim de cada era: as árvores viram-se sempre para o clima que vem, e o pelo dos bichos não (está no [caderno](experiencias.md)). Falta saber porquê. Pode ser por poderem andar, e pode ser por o frio e o calor pesarem pouco na vida deles: de calor morreram até 183 por ano no Pélago, em cerca de seis mil mortes.
 
 ## As próximas, por ordem
 
@@ -18,7 +18,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 - **Território que valha a pena.** Já se pode vigiar a fruta enterrada e os ovos (regra `vigiar`). Falta ver se alguém o faz, e se os da mesma família acabam por guardar um sítio juntos. As tocas ainda não valem uma briga: nos mundos vivos quase ninguém lá dorme.
 - **Viver em tribo.** Já se vê um companheiro a caçar, e já se pode repartir comida com quem não é cria (regra `repartir`). E já se pode lembrar de quem deu (regra `retribuir`). E já se pode reparar em quem dá e em quem só leva (regra `fama`). E já se pode atirar a quem morde os do lado (regra `defender`), o que serve também para as crias dos outros. Falta saber se com isto tudo aparece alguma vez um grupo que fique junto.
-- **Ver quem fica debaixo do chão.** Já se pode andar por baixo da terra a partir de uma toca, e comer lá raízes (regra `tuneis`, ligada na Génesis a 30 de dezembro). O gene começa a zero em todos. Falta ver se alguém o usa: a previsão está no [caderno](experiencias.md), para o ano 1713.
+- **Ver quem fica debaixo do chão.** Já se pode andar por baixo da terra a partir de uma toca, e comer lá raízes (regra `tuneis`, ligada na Génesis a 30 de dezembro). O gene subiu até 0,2 no ano 1691 e no 1712 já tinha voltado quase a zero. Ver mais tarde se alguém fica.
 
 ## Das conversas de 27 de dezembro
 

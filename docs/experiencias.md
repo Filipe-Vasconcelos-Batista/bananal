@@ -2713,3 +2713,17 @@ A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se es
 | 1712 | 0,06 | 472 de 954 | 2 | 3,6% |
 
 No ano 1691 parecia estar a nascer uma família de toupeiras. Vinte anos depois tinha voltado quase tudo ao princípio. Se tivesse parado aí, tinha contado uma história que não existia. A porta está aberta e há quem passe por ela, mas ninguém lá mora. **Não sei** se é por a vida lá em baixo render pouco, ou só por falta de tempo.
+
+## Quem muda quando o clima muda?
+
+O clima dá a volta de trinta em trinta anos. Os registos dos mundos guardam a média de cada gene, ano a ano, por isso não foi preciso experiência nenhuma: comparei o princípio e o fim de cada era (média de cinco anos em volta) nos quatro mundos que têm eras. Antes de contar, apostei que os bichos perdiam pelo nas eras quentes e o ganhavam nas geladas.
+
+| | Eras quentes: sobe | Eras geladas: desce |
+|---|---|---|
+| Clima de que as árvores gostam, Semana | 9 em 9 (+0,071) | 10 em 10 (−0,070) |
+| O mesmo na Novena, no Pélago e na Maresia | 2 em 2 | 3 em 3 |
+| Pelo dos bichos, Semana | 5 em 10 (−0,005) | 6 em 11 (+0,006) |
+
+As árvores seguem o clima sempre. A aposta no pelo falhou: não há sinal nenhum. Também olhei para o tamanho, as patas e o cantil, e não vi nada que se repetisse. O sangue só existe nos mundos novos e tem poucas eras para contar.
+
+Uma árvore não pode sair de onde nasceu, e um bicho pode. É uma explicação possível, mas não a provei: também pode ser que o clima pese pouco na vida de um bicho.
