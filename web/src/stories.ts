@@ -19,6 +19,17 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'nao-sei', title: 'Sessenta e seis vezes não sei', lead: 'Guardei num caderno todas as perguntas que fiz a estes mundos. Fui ver como acabaram.', where: 'O caderno de experiências, até 30 de dezembro',
+    body: [
+      'São 134 perguntas. Quinze tiveram um sim claro. Nove tiveram um não. Em duas, deu-se o contrário do que eu perguntava. Quase todas as outras tiveram uma resposta pela metade, ou então esta, que é de longe a mais comum: não sei.',
+      'Um «não sei» não quer dizer que não se passou nada. Quer dizer que pus cinco ilhas com uma coisa e cinco sem ela, e que a diferença não era maior do que a que o acaso faz sozinho. Duas ilhas iguais em tudo, menos no primeiro lance de dados, ao fim de vinte e cinco anos já não se parecem.',
+      'O que mais me ensinou quase nunca veio dali. Veio de abrir os registos antigos de um mundo e segui-lo, ou de alguém fazer uma pergunta simples. Perguntaram-me porque não começavam os genes a meio, para se ver se baixavam. Foi assim que percebi que muitos só subiam porque não tinham para onde descer.',
+      'Fui também contando as vezes em que me enganei nas contas. Já aconteceu uma história desta página estar errada, e ser corrigida meia hora depois.',
+    ],
+    figures: [{ kind: 'par', title: 'Como acabaram as perguntas', sides: [['15', 'tiveram um sim claro'], ['66', 'ficaram em «não sei»']] }],
+    unknown: 'Quantos dos «não sei» seriam um sim com cinquenta ilhas em vez de cinco. Alguns, de certeza. Mas um efeito que só se vê com cinquenta ilhas também não muda muito a vida de quem vive numa.',
+  },
+  {
     key: 'indecisa', title: 'A família que nunca se decidiu', lead: 'No Lume há bichos de terra que descendem de peixes, que descendiam de bichos de terra, que descendiam de peixes. Fui atrás deles até ao princípio.', where: 'Mundo «lume», anos 1 a 2577',
     body: [
       'Escolhi uma espécie que vive hoje em terra, os Banapes celer, e subi pela árvore da família, de mãe em mãe, até ao primeiro ano do mundo. São 1387 espécies, umas atrás das outras.',
