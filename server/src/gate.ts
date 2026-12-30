@@ -57,10 +57,10 @@ export function openGate(places: Place[], first: number, names: string[], web: s
   const summary = async (): Promise<string> => JSON.stringify(await Promise.all(places.map(async (p, k) => {
     const base = { nome: p.nome, sobre: p.sobre, porta: first + 1 + k };
     try {
-      const [all, big, some] = await Promise.all([ask<{ atual: string; ilhas: { nome: string; quando: string; bichos: number; especies: number }[] }>(p, 'ilhas'), ask<Entry[]>(p, 'cronica?peso=3&limite=200'), ask<Entry[]>(p, 'cronica?peso=2&limite=200')]), i = all.ilhas.find((x) => x.nome === all.atual);
+      const [all, big, some] = await Promise.all([ask<{ atual: string; volta?: boolean; ilhas: { nome: string; quando: string; bichos: number; especies: number }[] }>(p, 'ilhas'), ask<Entry[]>(p, 'cronica?peso=3&limite=200'), ask<Entry[]>(p, 'cronica?peso=2&limite=200')]), i = all.ilhas.find((x) => x.nome === all.atual);
       // Só têm passos os mundos em que a vida começou no mar, e um mundo mais antigo pode nem saber responder.
       const steps = await ask<{ steps: { state: string }[] }>(p, 'passos').then((r) => r.steps ?? [], () => []), passos = steps.length ? { feitos: steps.filter((s) => s.state === 'feito').length, todos: steps.length } : null;
-      return { ...base, passos, vivo: i ? { quando: i.quando, bichos: i.bichos, especies: i.especies } : null, balanco: note(some.find((e) => e.type === 'ano')), seculo: note(big.find((e) => e.type === 'século')), novas: big.filter((e, i) => !DULL.has(e.type) && big.findIndex((o) => o.type === e.type) === i).slice(0, 6).map(note) };
+      return { ...base, passos, globo: !!all.volta, vivo: i ? { quando: i.quando, bichos: i.bichos, especies: i.especies } : null, balanco: note(some.find((e) => e.type === 'ano')), seculo: note(big.find((e) => e.type === 'século')), novas: big.filter((e, i) => !DULL.has(e.type) && big.findIndex((o) => o.type === e.type) === i).slice(0, 6).map(note) };
     } catch { return { ...base, vivo: null, balanco: null, seculo: null, novas: [] }; }
   })));
   // As décadas mudam devagar, e cada mundo lê as espécies todas para as contar: por mais aparelhos que peçam, pergunta-se uma vez por minuto. Se algum mundo faltou, volta-se a tentar mais cedo.

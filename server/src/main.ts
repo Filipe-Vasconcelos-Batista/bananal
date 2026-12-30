@@ -233,9 +233,9 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/familia') { pedigree.watch(world); return json(pedigree.family(world, q('id', 0, 2 ** 50))); }
     if (url.pathname === '/api/glossario') return json(glossary(store, world, islands.current));
     if (url.pathname === '/api/notaveis') return json(world.notables());
-    if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list() });
+    if (url.pathname === '/api/ilhas') return json({ atual: islands.current, ilhas: islands.list(), volta: world.globe });
     if (url.pathname === '/api/filme') { res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(store.reel()); return; }
-    if (url.pathname === '/api/atlas') return json(url.searchParams.has('quando') ? sheet(store, q('quando', 0, 2 ** 50), !!world.verdure) : { folhas: store.charted(), agora: world.tick });
+    if (url.pathname === '/api/atlas') return json(url.searchParams.has('quando') ? sheet(store, q('quando', 0, 2 ** 50), !!world.verdure) : { folhas: store.charted(), agora: world.tick, volta: world.globe, ilha: islands.current });
     // As duas partes do filme do mundo saem como estão guardadas: quem as abre é a página, e a ilha não faz contas nenhumas.
     if (url.pathname === '/api/atlas/folha' || url.pathname === '/api/filme/antes') { const body = url.pathname === '/api/filme/antes' ? store.early() : store.sheet(q('quando', 0, 2 ** 50)); if (!body) throw new Error('não existe'); res.writeHead(200, { 'content-type': 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body); return; }
     if (url.pathname === '/api/atlas/caminho') return json(trail(store, q('especie', 0, 2 ** 50)));
@@ -264,7 +264,7 @@ const server = createServer(async (req, res) => {
     }
     if (url.pathname === '/api/historico') return json(store.stats());
     if (url.pathname === '/api/decadas') return json(store.decades());
-    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/eras' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' || url.pathname === '/comando' ? '/index.html' : decodeURIComponent(url.pathname));
+    const path = normalize(url.pathname === '/' || url.pathname === '/livro' || url.pathname === '/glossario' || url.pathname === '/gazeta' || url.pathname === '/eras' || url.pathname === '/globo' || url.pathname === '/terra' || url.pathname === '/descobertas' || url.pathname === '/filme' || url.pathname === '/tv' || url.pathname === '/comando' ? '/index.html' : decodeURIComponent(url.pathname));
     const type = MIME[extname(path)];
     if (!type || path.includes('..')) throw new Error('não existe');
     const body = await readFile(join(WEB, path));
