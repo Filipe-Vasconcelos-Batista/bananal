@@ -2703,3 +2703,13 @@ A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se es
 | Novena | 315 | 908 | 286 | 88 | 2 | 0,6% |
 
 **O que espero, dito antes.** O gene pode ser negativo, por isso não sobe só por acaso. Ao fim de cem anos na Génesis, espero que a média dele esteja acima de zero, mas que quem vive mesmo lá em baixo seja menos de um em cada dez: as raízes são pouca comida, e lá não se bebe. Se a média ficar em zero ou abaixo, o chão não compensa.
+
+**O que aconteceu, no ano 1712.** A previsão acertou, mas não diz muito. O gene está em 0,06 de média, e em 954 bichos havia dois por baixo do chão.
+
+| Ano | Gene, em média | Bichos com garras | Por baixo nesse instante | Comida que vem de raízes |
+|---|---|---|---|---|
+| 1624 | 0,02 | 451 de 833 | 0 | 3,7% |
+| 1691 | 0,21 | 867 de 992 | 0 | 6,5% |
+| 1712 | 0,06 | 472 de 954 | 2 | 3,6% |
+
+No ano 1691 parecia estar a nascer uma família de toupeiras. Vinte anos depois tinha voltado quase tudo ao princípio. Se tivesse parado aí, tinha contado uma história que não existia. A porta está aberta e há quem passe por ela, mas ninguém lá mora. **Não sei** se é por a vida lá em baixo render pouco, ou só por falta de tempo.
