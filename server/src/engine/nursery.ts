@@ -28,7 +28,7 @@ export const COLD = 0.5, WARM = 1.2;
 export const LAYS = 0.5, LAYERS = 12, LONG = 2 * DAY;
 
 export interface Unborn {
-  /** De que fonte descende, só onde as há: se quem o gerou morrer antes de ele nascer, já não há a quem perguntar. */ well?: number;
+  /** De que fonte descende, só onde as há: se quem o gerou morrer antes de ele nascer, já não há a quem perguntar. */ well?: number; /** Pela mesma razão, onde vivia o antepassado de quem o gerou no último auge do clima, e de que espécie era (ver trail.ts). */ roots?: [anchor: number, stock: number];
   id: number; /** quem o gerou, a espécie dele, a casa, a geração e a mãe dele */ mother: number; species: number; house: number; gen: number; granny: number; water: number;
   genome: Genome; energy: number; /** a energia com que foi feito */ whole: number; /** a parte do corpo com que nasce */ part: number;
   /** quando foi gerado, quando sai da mãe e quando está pronto */ since: number; out: number; due: number; laid: boolean; /** a toca em que foi posto, se foi */ den?: number; /** os instantes que passou debaixo de quem o pôs (ver tend.ts) */ sat?: number; /** ardeu antes de se abrir */ burnt?: boolean; /** o pai, onde conta */ sire?: number;
