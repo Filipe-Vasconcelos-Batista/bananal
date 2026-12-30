@@ -19,6 +19,19 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'cinza', title: 'O ano sem sol e o mar sem ar', lead: 'Em trezentos anos, o Pélago nunca tinha ficado às escuras nem visto o mar perder o ar. Aconteceram as duas coisas no mesmo ano.', where: 'Mundo «pelago», anos 316 a 318',
+    body: [
+      'O Alambique é um vulcão que estava no fundo do mar, calado há dezanove anos. No princípio do ano 316 rebentou. Saiu da água e fez uma ilha nova, e a cinza espalhou-se pelo céu do mundo inteiro. Entrava menos luz, e a fruta e a erva cresciam mais devagar.',
+      'No inverno veio a segunda parte. As algas miúdas morreram em quase um quinto do mar, a sul. Ao apodrecer gastam o ar da água, e quem lá andava deixou de conseguir respirar. Durou pouco mais de um ano e matou 1304 bichos.',
+      'O ano 316 começou com 1249 bichos e o 317 com 624. Na pior altura eram uns quinhentos. No Pélago há todos os anos uma época em que morre muita gente, mas na última dúzia de anos tinham ficado sempre uns oitocentos ou mais.',
+      'E depois encheu-se outra vez. No princípio de 318 já eram 1481, mais do que antes de tudo começar. O ar voltou ao mar, e a última cinza caiu pouco depois.',
+      'Só que não voltaram os mesmos. Havia 54 espécies e ficaram 32. Uma delas, os Paradon vigilans, passou de 190 bichos para 586. Antes eram um em cada sete, e agora são dois em cada cinco.',
+    ],
+    figures: [{ kind: 'momentos', title: 'Quantos eram', list: [[316, '1249 bichos de 54 espécies. O vulcão rebenta logo a seguir.'], [317, '624 bichos de 41 espécies, com parte do mar sem ar.'], [318, '1481 bichos de 32 espécies. O ar voltou.']] }],
+    expected: 'Quando vi os números a cair, pensei que a culpa era da cinza. As árvores quase não tinham diminuído, por isso contei que recuperassem. Recuperaram, mas a cinza não explicava tudo: muitos morreram por falta de ar.',
+    unknown: 'Porque ganharam os Paradon. Já eram os mais numerosos, e isso pode ter bastado: quando quase todos morrem, quem tem mais gente tem mais hipóteses de sobrar alguém. Também podem ter tido a sorte de viver longe do sítio onde faltou o ar. Só aconteceu uma vez, e não chega para saber.',
+  },
+  {
     key: 'hospede', title: 'O hóspede que aprendeu a empurrar', lead: 'Na Maresia há um parasita que só tem filhos na barriga de quem comer o bicho onde vive. Já se acabou pelo menos duas vezes. Desta vez aprendeu uma coisa.', where: 'Mundo «maresia», anos 152 a 201',
     body: [
       'Começa por ser um ovo no chão. Um bicho engole-o com as algas, e a larva fica lá dentro à espera. Só cresce se esse bicho morrer e outro lhe comer a carne. Se ninguém o comer, acaba ali.',
