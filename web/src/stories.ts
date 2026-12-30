@@ -19,6 +19,19 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'pequeno', title: 'Um caçador começa pequeno', lead: 'O Pélago perdeu os caçadores há mais de sessenta anos, e ninguém consegue tomar-lhes o lugar. Fui ver como nasceram nos outros mundos.', where: 'Sete mundos, 7600 anos somados',
+    body: [
+      'Um caçador não aparece feito. Primeiro há bichos que comem de tudo, e alguns filhos vão saindo com mais queda para a carne. Fui ver, em cada mundo, que corpo tinham os primeiros que passaram a viver dela.',
+      'Na Semana, na Novena, na Génesis, no Lume e no próprio Pélago eram todos miúdos. Numa escala de 0 a 100, andavam entre 1 e 24. E apareceram cedo, antes do ano 40.',
+      'A Alvorada foi diferente. Os primeiros tinham tamanho médio, e durante trinta anos apareceram e desapareceram sem ficar. Os que ficaram começaram com 35. Vinte e cinco anos depois os netos tinham 17.',
+      'E o Lume já perdeu os caçadores uma vez, no ano 357. Eram grandes, com 60. Seis anos mais tarde havia 230 novos, com 21. Tinham nascido dos pequenos que comiam de tudo, e desses havia mais de trezentos.',
+      'No Pélago quase não os há. Desde que os caçadores acabaram, por cada pequeno que come de tudo houve mais de sessenta maiores. Quatro espécies tentaram viver da carne, nos anos 273, 280, 290 e 314. Tinham tamanhos de 28, 50, 60 e 45, e acabaram as quatro.',
+    ],
+    figures: [{ kind: 'momentos', title: 'O tamanho dos caçadores do Lume, de 0 a 100', list: [[354, '53 caçadores. Tamanho 60.'], [357, 'Nenhum.'], [360, '5 caçadores. Tamanho 24.'], [363, '230 caçadores. Tamanho 21.'], [372, '366 caçadores. Tamanho 23.']] }],
+    expected: 'Eu tinha apostado que os caçadores voltavam ao Pélago antes de dia 2 de janeiro. Agora acho que vou perder. Só mudo de ideias se aparecerem lá muitos bichos pequenos a comer de tudo.',
+    unknown: 'Porque é que ser pequeno ajuda. Pode ser que quem caça mal precise de um corpo que se contente com restos. Também pode ser só que os mundos novos estejam cheios de gente miúda, e que os caçadores nasçam do que houver. O regresso no Lume aponta para a primeira, mas foi uma vez.',
+  },
+  {
     key: 'onda', title: 'A floresta que chega sempre tarde', lead: 'O clima dá uma volta em sessenta anos, do calor ao gelo e outra vez ao calor. A floresta vai atrás dele, e nunca o apanha.', where: 'Mundo «semana», anos 1358 a 1955',
     body: [
       'Cada bananeira nasce com um gene que diz em que clima se dá melhor, e fica com ele até morrer. Fui ver a média desse gene na Semana, ano a ano, durante seiscentos anos. É uma onda, com o mesmo compasso da onda do clima. É muito mais pequena, e vem atrasada uns catorze anos.',

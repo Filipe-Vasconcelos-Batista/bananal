@@ -2735,3 +2735,25 @@ A conta certa compara os picos verdadeiros do frio e do calor (cinco anos para c
 As árvores seguem o clima com um atraso de perto de um quarto de volta. O tamanho dos bichos acompanha-o pouco, mas quase sempre. O pelo não. Os outros três mundos têm uma volta completa ou nenhuma, e não chegam para dizer nada sobre os bichos.
 
 Vi também as patas, o cantil, a velocidade e a cor. A cor deu 10 em 11, sem que eu o esperasse nem saiba porquê. Em sete genes, um pode calhar assim por acaso.
+
+## Que corpo tem o primeiro caçador?
+
+O Pélago perdeu os caçadores no ano 257 e não voltou a tê-los. Fui aos recenseamentos dos sete mundos ver o tamanho (0 a 100) dos primeiros bichos com dieta de carne (60 ou mais em 100). Não foi feita nenhuma experiência, e a pergunta do tamanho só me surgiu ao olhar para os números.
+
+| Mundo | Quando ficam | Tamanho nos primeiros anos |
+|---|---|---|
+| Lume | 39 | 21 a 24 |
+| Génesis | 24 | 1 a 14 |
+| Semana | 15 | 13 a 24 |
+| Novena | 12 | 4 a 14 |
+| Pélago | 25 | 12 a 19 |
+| Alvorada | 58, depois de várias tentativas desde o 25 | 35 a 39, e 17 no ano 81 |
+| Maresia | nunca, em 211 anos | |
+
+O Lume ficou sem caçadores no ano 357. Os últimos tinham tamanho 60. Voltaram em seis anos, com 21, quando havia 338 bichos de dieta média e tamanho 14. A Génesis esteve perto, com 8 caçadores no ano 705, também eles muito pequenos, e recuperou.
+
+As quatro tentativas do Pélago desde 257 tinham 28, 50, 60 e 45. Somando os recenseamentos, houve lá 15490 bichos de dieta mista com tamanho 30 ou mais, e 233 abaixo disso.
+
+Experimentei antes outra explicação, a de faltarem presas pequenas, e não serve: a Novena quase não as tem desde o ano 110 e mantém uns 450 caçadores.
+
+**O que não prova.** Os mundos novos têm quase só bichos pequenos, por isso o tamanho pode vir da idade do mundo e não da caça. O Lume e a Alvorada apontam para a caça, mas são dois casos. Comer carne também não é o mesmo que matar: parte destes pode viver de restos.
