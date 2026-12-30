@@ -1,3 +1,4 @@
+import { acrossTiles, GLOBE } from './engine/round.ts';
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
 import { TH, TILE, TW, YEAR } from './engine/config.ts';
 import { G } from './engine/genome.ts';
@@ -41,6 +42,6 @@ export function sheet(store: Store, tick: number, naked = false) {
 /** Por onde andou uma espécie: o meio dos seus bichos em cada folha onde havia pelo menos três. */
 export function trail(store: Store, id: number): [tick: number, x: number, y: number, n: number][] {
   const out: [number, number, number, number][] = [];
-  for (const body of store.sheets()) { const s = decodeSheet(body), own = s.who.filter((x) => x[3] === id); if (own.length < 3) continue; let x = 0, y = 0; for (const [t] of own) { x += t % s.tw + 0.5; y += Math.floor(t / s.tw) + 0.5; } out.push([s.tick, +(x / own.length).toFixed(2), +(y / own.length).toFixed(2), own.length]); }
+  for (const body of store.sheets()) { const s = decodeSheet(body), own = s.who.filter((x) => x[3] === id); if (own.length < 3) continue; const first = own[0]![0] % s.tw; let x = 0, y = 0; for (const [t] of own) { x += first + acrossTiles(t % s.tw - first) + 0.5; y += Math.floor(t / s.tw) + 0.5; } x /= own.length; if (GLOBE) x = (x + s.tw) % s.tw; out.push([s.tick, +x.toFixed(2), +(y / own.length).toFixed(2), own.length]); }
   return out;
 }

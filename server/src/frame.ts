@@ -1,3 +1,4 @@
+import { across, acrossTiles } from './engine/round.ts';
 import { FITS } from './engine/burrows.ts';
 import { radiusByte } from './engine/giants.ts';
 import { voice } from './engine/shout.ts';
@@ -244,7 +245,7 @@ export function encodeVolcano(w: World): { x: number; y: number; most: number; r
 export function encodeCraters(w: World): { all: { id: number; label: string; x: number; y: number; most: number; reach: number; pit: number; on: boolean; quiet: number; name: string; dead: number; dry: boolean; hot: number[] }[]; skies: [at: number, much: number][]; gas?: [number, number][] } | null {
   const c = w.craters; if (!c) return null; const hot = c.all.map(() => [] as number[]), awake = c.all.flatMap((v, k) => v.left || v.quiet >= 0 && w.tick - v.quiet < DAY ? [k] : []);
   // Cada casa a arder é do vulcão acordado mais próximo.
-  if (awake.length) for (const [i, until] of c.hot) { const far = (k: number) => Math.hypot(i % TW - c.all[k]!.x, Math.floor(i / TW) - c.all[k]!.y), k = awake.reduce((a, b) => far(b) < far(a) ? b : a); hot[k]!.push(i, Math.max(1, Math.ceil((until - w.tick) / COOLS * 9))); }
+  if (awake.length) for (const [i, until] of c.hot) { const far = (k: number) => Math.hypot(acrossTiles(i % TW - c.all[k]!.x), Math.floor(i / TW) - c.all[k]!.y), k = awake.reduce((a, b) => far(b) < far(a) ? b : a); hot[k]!.push(i, Math.max(1, Math.ceil((until - w.tick) / COOLS * 9))); }
   return { all: c.all.map((v, k) => ({ id: v.id, label: v.name, x: (v.x + 0.5) * TILE, y: (v.y + 0.5) * TILE, most: Math.max(1, v.reach) * TILE, reach: Math.round(Math.max(0, v.reach) * TILE), pit: Math.round(v.pit * TILE), on: v.left > 0, quiet: v.quiet < 0 ? -1 : seasonOf(w.tick) - seasonOf(v.quiet), name: v.sea && v.dry ? v.name : '', dead: v.dead < 0 ? -1 : Math.floor((w.tick - v.dead) / YEAR), dry: v.dry, hot: hot[k]! })), skies: c.skies.map((s) => [s.at, Math.round(s.much * 1000) / 1000]), ...(w.gas && { gas: w.gas.path }) };
 }
 /** As bordas das placas, para quem quiser ver o que está por baixo: de que maneira se mexem (0 chocam, 1 afastam-se, 2 roçam) e as casas de cada uma. Lido em web/src/quakes.ts. */
@@ -277,7 +278,7 @@ export function encodeHunts(w: World): number[] {
 /** Quem ainda é cria e tem por perto quem a gerou, dois a dois: a cria e quem a gerou. Só para a câmara da TV: se anda atrás dele ou não, vê-se do que os dois fazem. Lido em web/src/brood.ts. */
 export function encodeBrood(w: World): number[] {
   if (!w.raising) return []; const out: number[] = [];
-  for (const c of w.creatures) { const p = c.parent && w.suckles(c) ? w.byId.get(c.parent) : undefined; if (p && Math.hypot(p.x - c.x, p.y - c.y) < NEARBY) out.push(c.id, p.id); } return out;
+  for (const c of w.creatures) { const p = c.parent && w.suckles(c) ? w.byId.get(c.parent) : undefined; if (p && Math.hypot(across(p.x - c.x), p.y - c.y) < NEARBY) out.push(c.id, p.id); } return out;
 }
 /** Números por luta em `encodeFights`. */
 export const FIGHT = 3;
@@ -286,7 +287,7 @@ export function encodeFights(w: World): number[] {
   if (!w.encounters) return []; const fresh = (t: number) => t > 0 && w.tick - t < 30, out: number[] = [];
   for (const o of w.creatures) {
     if (!o.attacker) continue; const c = w.byId.get(o.attacker);
-    if (c && fresh(c.struck) && Math.hypot(c.x - o.x, c.y - o.y) < c.r + o.r + 25) out.push(c.id, o.id, c.attacker === o.id && fresh(o.struck) ? 1 : 0);
+    if (c && fresh(c.struck) && Math.hypot(across(c.x - o.x), c.y - o.y) < c.r + o.r + 25) out.push(c.id, o.id, c.attacker === o.id && fresh(o.struck) ? 1 : 0);
   } return out;
 }
 /** As medidas dos enxames para o painel Números. */
