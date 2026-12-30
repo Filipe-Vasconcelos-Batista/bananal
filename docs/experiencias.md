@@ -2757,3 +2757,14 @@ As quatro tentativas do Pélago desde 257 tinham 28, 50, 60 e 45. Somando os rec
 Experimentei antes outra explicação, a de faltarem presas pequenas, e não serve: a Novena quase não as tem desde o ano 110 e mantém uns 450 caçadores.
 
 **O que não prova.** Os mundos novos têm quase só bichos pequenos, por isso o tamanho pode vir da idade do mundo e não da caça. O Lume e a Alvorada apontam para a caça, mas são dois casos. Comer carne também não é o mesmo que matar: parte destes pode viver de restos.
+
+**Uma previsão, feita antes de ver.** No ano 2585 o Lume tinha 32 caçadores, com tamanho 95, e 281 bichos pequenos de dieta mista. Escrevi que, mesmo que se perdessem, voltavam em dez a vinte anos. Os grandes quase acabaram e os pequenos tomaram-lhes o lugar:
+
+| Ano | Caçadores pequenos | Dieta mais alta entre eles | Caçadores grandes |
+|---|---|---|---|
+| 2588 | 84 | 62 | 14 |
+| 2591 | 180 | 68 | 5 |
+| 2594 | 187 | 72 | 1 |
+| 2597 | 324 | 84 | 1 |
+
+Cumpriu-se, mas não é bem um regresso, porque os grandes não chegaram a desaparecer. E continua a ser o Lume, onde já tinha acontecido.

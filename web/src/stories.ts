@@ -40,8 +40,8 @@ export const STORIES: Story[] = [
       'No Pélago quase não os há. Desde que os caçadores acabaram, por cada pequeno que come de tudo houve mais de sessenta maiores. Quatro espécies tentaram viver da carne, nos anos 273, 280, 290 e 314. Tinham tamanhos de 28, 50, 60 e 45, e acabaram as quatro.',
     ],
     figures: [{ kind: 'momentos', title: 'O tamanho dos caçadores do Lume, de 0 a 100', list: [[354, '53 caçadores. Tamanho 60.'], [357, 'Nenhum.'], [360, '5 caçadores. Tamanho 24.'], [363, '230 caçadores. Tamanho 21.'], [372, '366 caçadores. Tamanho 23.']] }],
-    expected: 'Eu tinha apostado que os caçadores voltavam ao Pélago antes de dia 2 de janeiro. Agora acho que vou perder. Só mudo de ideias se aparecerem lá muitos bichos pequenos a comer de tudo.',
-    unknown: 'Porque é que ser pequeno ajuda. Pode ser que quem caça mal precise de um corpo que se contente com restos. Também pode ser só que os mundos novos estejam cheios de gente miúda, e que os caçadores nasçam do que houver. O regresso no Lume aponta para a primeira, mas foi uma vez.',
+    expected: 'Eu tinha apostado que os caçadores voltavam ao Pélago antes de dia 2 de janeiro. Agora acho que vou perder. Só mudo de ideias se aparecerem lá muitos bichos pequenos a comer de tudo. No mesmo dia o Lume deixou-me pôr a ideia à prova. No ano 2585 só tinha 32 caçadores, quase todos gigantes, mas havia 281 pequenos a comer de tudo. Escrevi que os caçadores voltavam em dez a vinte anos. Doze anos depois havia 324 pequenos caçadores, e um só dos grandes.',
+    unknown: 'Porque é que ser pequeno ajuda. Pode ser que quem caça mal precise de um corpo que se contente com restos. Também pode ser só que os mundos novos estejam cheios de gente miúda, e que os caçadores nasçam do que houver. O que se passou no Lume aponta para a primeira, mas foram duas vezes, e no mesmo mundo.',
   },
   {
     key: 'onda', title: 'A floresta que chega sempre tarde', lead: 'O clima dá uma volta em sessenta anos, do calor ao gelo e outra vez ao calor. A floresta vai atrás dele, e nunca o apanha.', where: 'Mundo «semana», anos 1358 a 1955',
