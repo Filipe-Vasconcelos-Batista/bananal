@@ -2645,3 +2645,21 @@ Quem deu tem mais crias do que quem não deu (4,6 contra 1,6 no ano 194), mas is
 | Novena | 8% | 12% | 18% | 20% |
 
 Há mais gente entre as raízes, crias e crescidos, mas as crias nunca lá estiveram mais do que os outros. A 29 à tarde houve um instante em que pareceu que sim, no Pélago, e duas horas depois já não. Uma razão possível: a sombra das raízes só esconde quem é pequeno, e quase ninguém o é. Com corpo pequeno havia 2 no Pélago, nenhum na Maresia e 87 na Novena.
+
+## O que muda quando o mundo dá a volta?
+
+A regra `volta` cose o lado leste ao lado oeste. É um mundo de cada vez e sem controlo, por isso só posso dizer o que se passou, e não que foi por causa dela.
+
+Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies com cinco bichos ou mais, e quantas viviam ao mesmo tempo no terço oeste e no terço leste do mapa (dois ou mais de cada lado).
+
+| Mundo | Ano | Espécies com 5 ou mais | Nos dois extremos | Bichos a menos de 15 casas da borda |
+|---|---|---|---|---|
+| Novena | 315 | 47 | 5 | 91 de 908 |
+| Pélago | 273 | 33 | 6 | 194 de 1756 |
+| Maresia | 191 | 54 | 4 | 123 de 1971 |
+
+**O que espero, dito antes.** Na Novena, as ilhas Ventania e Bruma, que eram os dois fins do mundo, passam a ser vizinhas. Espero que ao fim de cinquenta anos mais de uma em cada cinco espécies viva nos dois extremos, em vez de uma em cada nove. Se continuar igual, é porque o mar largo entre elas pesa mais do que a borda pesava.
+
+```sh
+docker run --rm -i -e MUNDO=3 -e TERRA=ilhas --entrypoint node bananal --input-type=module -e "$(cat margens.mjs)" < copia.gz # conta as espécies por terço do mapa
+```
