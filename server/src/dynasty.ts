@@ -24,7 +24,7 @@ export function dynasty(rows: Row[], up: (id: number) => number, living: Map<num
 }
 export function hail(d: Dynasty, tick: number): Entry {
   const years = Math.round((tick - d.born) / YEAR), per = Math.round(d.share * 100);
-  return { tick, type: 'dinastia', title: per >= 90 ? 'Uma família ficou com o mundo' : 'Uma família está a ficar com o mundo', text: `Há ${years === 1 ? 'um ano' : `${years} anos`} nasceu uma espécie, ${d.name}, ao lado de outras ${d.among}. Hoje ${per} em cada cem bichos descendem dela, repartidos por ${d.kinds} espécies. Pode ser do que têm no corpo, e pode ser de terem estado no sítio certo.`, weight: 3, ref: d.id };
+  return { tick, type: 'dinastia', title: per >= 90 ? 'Uma família ficou com o mundo' : 'Uma família está a ficar com o mundo', text: `Há ${years === 1 ? 'um ano' : `${years} anos`} nasceu uma espécie, ${d.name}, ao lado de outras ${d.among}. Hoje ${d.share === 1 ? 'descendem dela todos os bichos do mundo' : `${per} em cada cem bichos descendem dela`}, repartidos por ${d.kinds} espécies. Pode ser do que têm no corpo, e pode ser de terem estado no sítio certo.`, weight: 3, ref: d.id };
 }
 /** Vê se há uma, a contar da última que se contou. */
 export function reign(store: Store, w: World): Entry | null {
