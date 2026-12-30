@@ -19,6 +19,19 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'sessenta', title: 'Sessenta vezes para fora de água', lead: 'Na Alvorada, os bichos do mar tornaram-se bichos de terra sessenta vezes. Só uma delas durou.', where: 'Mundo «alvorada», anos 75 a 438',
+    body: [
+      'A Alvorada começou só com vida no mar. Fui à árvore das espécies e contei cada vez que uma mãe do mar deu uma filha com corpo de terra. Foram sessenta.',
+      'Sair era fácil. Ficar é que não. Metade destas famílias já tinha acabado, ou voltado ao mar, ao fim de dois anos. Três em cada quatro não chegaram aos cinco.',
+      'Vista de longe, a terra encheu-se e esvaziou-se como uma praia. No ano 90 viviam lá 28 em cada cem bichos, e no 122 quase nenhum. No 234 eram 39, e no 250 eram 3.',
+      'Foi nesse ano, com a terra quase vazia, que saíram os Melogale cursor. Os netos deles ficaram. Quando parei o relógio deste mundo, 189 anos mais tarde, havia 496 bichos em terra, e vinham todos dali.',
+      'O Lume tentou 242 vezes e ficaram nove, por mais de cinquenta anos. A Génesis tentou 227, e nenhuma chegou aos vinte e cinco. Na Novena, em trezentos anos, nunca nenhuma espécie saiu.',
+      'Os peixes verdadeiros também passam a vida a tentar. Em 2016, dois biólogos juntaram os casos conhecidos e encontraram 130 espécies, de 33 famílias, que saem da água por algum tempo. Quase todas voltam em segundos ou minutos. E, no entanto, todas as rãs, cobras, aves e pessoas descendem de uma só linhagem de peixes que ficou.',
+    ],
+    figures: [{ kind: 'momentos', title: 'As saídas que mais duraram na Alvorada', list: [[75, 'Plurilopus vagabundus: 16 anos em terra.'], [96, 'Paraphila marinus: 21 anos.'], [222, 'Rimovagus cursor: 18 anos.'], [225, 'Cavendicola cursor: 15 anos.'], [250, 'Melogale cursor: 189 anos, e lá estavam quando o relógio parou.'], [261, 'Frugiria vagabundus: 20 anos.']] }],
+    unknown: 'Porque foi aquela. Comparei os genes dela com os das outras 59 e não encontrei nenhum que a separasse. Pode ter sido só a primeira a chegar no momento certo. E algumas das saídas curtas podem nem o ter sido: bastava a uma espécie andar mesmo na fronteira entre os dois corpos.',
+  },
+  {
     key: 'oficios', title: 'Dois ofícios que ninguém troca', lead: 'Na Semana há duas famílias separadas desde os primeiros anos do mundo. Uma caça no fundo do mar, a outra come plantas à tona. Já passaram 1590 anos.', where: 'Mundos «semana», «novena», «lume» e «pelago»',
     body: [
       'Em todos os mundos há famílias que crescem até ficarem com quase tudo, e outras que desaparecem. Quis saber até onde isso vai. Se for sempre assim, mais tarde ou mais cedo todos os vivos hão de ser primos.',

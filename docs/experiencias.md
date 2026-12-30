@@ -2604,3 +2604,16 @@ O que isto não mostra: porque ganhou. Numa família os genes viajam juntos, e e
 Dentro de cada ofício as famílias substituem-se: na Semana, os caçadores de hoje têm um antepassado comum de há 93 anos, e os de plantas de há 39. Entre ofícios quase nunca há troca, mas o Lume mostra que pode haver: no ano 1448 não tinha ninguém de plantas, e no 1719 tinha 411.
 
 O que isto não mostra: porquê. E olhei para cinco ou seis anos de cada mundo, não para todos: uma troca breve pelo meio passava-me ao lado. No Pélago os últimos caçadores acabaram por volta do ano 258. A aposta de que voltam, a partir da família que lá ficou, está escrita antes de se saber.
+
+## Sair do mar é raro, ou ficar em terra é que é?
+
+**Ficar é que é raro.** Contei na árvore das espécies cada vez que uma espécie de mar (à tona ou no fundo) deu uma com corpo de terra, e quantos anos os descendentes ficaram sem voltar ao mar.
+
+| Mundo | Saídas | Voltas ao mar | Mediana em terra | Menos de 5 anos | Mais de 50 anos |
+|---|---|---|---|---|---|
+| Alvorada (438 anos) | 60 | 67 | 2,1 anos | 45 | 1 |
+| Lume (2061 anos) | 242 | 316 | 3,0 anos | 156 | 9 |
+| Génesis (1527 anos) | 227 | 117 | 1,7 anos | 205 | 0 |
+| Novena (311 anos) | 0 | 0 | | | |
+
+A saída que ficou na Alvorada não se distingue das outras 59 em nenhum dos genes do primeiro bicho da espécie. O que isto não mostra: uma espécie cuja média anda mesmo na linha dos 0,6 conta como sair e voltar sem ter mudado quase nada, por isso muitas das saídas curtas podem ser só isso.
