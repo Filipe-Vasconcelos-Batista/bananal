@@ -1662,7 +1662,7 @@ export class World {
   layEggs(): void { if (!this.nursery) throw new Error('para haver ovos é preciso que uma cria leve tempo a formar-se'); this.nursery.eggs = true; }
   /** Fica à espera de cria. A energia já saiu da mãe. */
   private conceive(v: Nursery, c: Creature, genome: Genome, energy: number, part: number, sire = 0): void {
-    const t = term(part * whole(this.adult(genome)), whole(0.5), c.tempo), x: Unborn = { id: v.next++, mother: c.id, species: c.species, house: c.house, gen: c.gen, granny: c.parent, water: c.water, genome, energy, whole: energy, part, since: this.tick, out: this.tick + (v.eggs ? Math.round(t * (1 - c.genome[G.egg]!)) : t), due: this.tick + t, laid: false, ...(sire && { sire }) };
+    const t = term(part * whole(this.adult(genome)), whole(0.5), c.tempo), x: Unborn = { id: v.next++, mother: c.id, species: c.species, house: c.house, gen: c.gen, granny: c.parent, water: c.water, genome, energy, whole: energy, part, since: this.tick, out: this.tick + (v.eggs ? Math.round(t * (1 - c.genome[G.egg]!)) : t), due: this.tick + t, laid: false, ...(c.well && { well: c.well }), ...(sire && { sire }) };
     v.all.push(x); this.carried.set(c.id, x);
   }
   /** Quem morre com uma cria por nascer perde-a. O que lhe tinha dado fica no corpo. */
@@ -1675,7 +1675,7 @@ export class World {
   }
   /** Nasce. Se quem o gerou já morreu, sabe-se na mesma de quem é. */
   private deliver(x: Unborn, mother: Creature | null, px: number, py: number): void {
-    const kin = mother ?? { id: x.mother, species: x.species, house: x.house, gen: x.gen, parent: x.granny, water: x.water } as Creature, kid = this.spawn(x.genome, px, py, kin, x.energy, undefined, x.part); if (x.sire) { kid.sire = x.sire; const f = this.byId.get(x.sire); if (f) f.kids++; } this.year.births++;
+    const kin = mother ?? { id: x.mother, species: x.species, house: x.house, gen: x.gen, parent: x.granny, water: x.water, well: x.well } as Creature, kid = this.spawn(x.genome, px, py, kin, x.energy, undefined, x.part); if (x.sire) { kid.sire = x.sire; const f = this.byId.get(x.sire); if (f) f.kids++; } this.year.births++;
     if (mother) { mother.kids++; if (this.fondness && mother.genome[G.reopen]! > 0) mother.bore = this.tick; }
     const den = x.laid ? x.den : mother?.den, h = den ? this.burrows!.holes.find((o) => o.id === den) : null; if (h && h.n < ROOM && kid.r <= fitOf(h)) { kid.x = h.x; kid.y = h.y; this.enterHole(kid, h); } else if (den === BELOW || !x.laid && mother?.hid === BELOW) kid.hid = BELOW;
   }
@@ -2182,7 +2182,7 @@ export class World {
     for (const [p, [a, b]] of meetings(this.creatures)) if (!f.met.includes(p)) {
       f.met.push(p); this.emit('linhas encontram-se', { id: a.id, a: a.name ?? personName(a.id), b: b.name ?? personName(b.id), fonteA: f.wells[a.well - 1]!.name, fonteB: f.wells[b.well - 1]!.name, primeira: f.met.length === 1 ? 1 : 0, onde: this.whereabouts(a.x, a.y) });
     }
-    if (f.one || !late || living.length !== 1 || f.wells.some((x) => x.left)) return;
+    if (f.one || !late || living.length !== 1 || f.wells.some((x) => x.left) || this.creatures.some((c) => !c.well)) return;
     f.one = true; this.emit('só uma linha', { fonte: living[0]!.name, vivos: living[0]!.alive, de: f.wells.length, ha: this.tick - f.since });
   }
   /** A partir daqui a terra está nua: nem árvore, nem erva, nem raiz. Precisa de `well`. Chama-se no fim, antes de haver bichos. */

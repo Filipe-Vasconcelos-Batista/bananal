@@ -31,6 +31,10 @@ test('o ovo sai cedo, é comida, perde-se se o morderem, e abre-se mesmo sem a m
   }
   const last = mother(1); last.pass(20); last.w['die'](last.c, 'fome'); last.w.fk[0] = 0; last.pass(10); assert.equal(last.w.species.has(last.x.species), false);
 });
+test('quem nasce de um ovo depois de a mãe morrer sabe na mesma de que fonte vem', () => {
+  const s = mother(1); s.c.well = 3; const g = s.c.genome.slice(); s.w.nursery!.all.length = 0; s.w['conceive'](s.w.nursery!, s.c, g, 60, 1); const x = s.w.nursery!.all[0]!; s.pass(20); s.w['die'](s.c, 'fome'); s.w.creatures.length = 0; s.pass(x.due - s.w.tick + 20);
+  assert.equal(s.w.creatures.length, 1); assert.equal(s.w.creatures[0]!.well, 3);
+});
 test('um ovo posto numa toca só o come quem lá está dentro, e a cria nasce na toca', () => {
   for (const where of ['dentro', 'fora', 'abatida']) {
     const e = mother(1), { w } = e; e.x.genome[G.size] = 0.1; w.spontaneous = false; w.burrow(); const h = { id: 1, at: 0, x: e.c.x, y: e.c.y, born: 0, used: w.tick, n: 0 }; w.burrows!.holes.push(h); w['enterHole'](e.c, h); e.pass(20); assert.equal(e.x.den, 1);
