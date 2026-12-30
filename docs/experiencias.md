@@ -2662,6 +2662,25 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 
 Ligou-se à Novena no ano 329, ao Pélago no 301, quando o mar chegou ao alto, e à Maresia no 204. Coser os lados custou um pouco de costa: 42 casas de terra no Pélago e 158 na Maresia. Mesmo antes de se ligar, viviam nos dois extremos 5 de 37 espécies no Pélago e 5 de 68 na Maresia. São essas as contas com que hei de comparar.
 
+## Cada ofício tem a sua origem?
+
+**Em dois mundos, sim. Mas não é obrigatório.** Em alguns mundos a vida nasceu em várias fontes de água quente, cada uma com um antepassado sem nada em comum com os outros. Contei de que vive cada bicho conforme a fonte de onde vem. Conta como caçador quem tem o gosto por carne em 0,6 ou mais, e como comedor de plantas quem o tem em 0,4 ou menos.
+
+| Mundo | Ano | Fonte | Bichos | Caçam | Comem plantas | A meio |
+|---|---|---|---|---|---|---|
+| Semana | 1868 | Velha | 238 | 238 | 0 | 0 |
+| Semana | 1868 | da Moura | 253 | 0 | 250 | 3 |
+| Novena | 342 | do Fumo | 393 | 393 | 0 | 0 |
+| Novena | 342 | da Lapa | 281 | 0 | 281 | 0 |
+
+Na Novena já era assim nos anos 66 e 214. As duas famílias nunca trocaram de lugar.
+
+O Pélago mostra que uma origem só pode dar os dois. Desde o ano 41 que lá só há gente de uma fonte, e no ano 60 eram 442 a caçar e 286 a comer plantas. No ano 20 ainda ninguém caçava. O ofício apareceu, portanto, num mundo novo, em menos de vinte anos. Perdeu-se por volta do 258, e até ao 308 ninguém o voltou a encontrar. Na Maresia, em 205 anos, também de uma origem só, nas contas que fiz de vinte em vinte anos nunca houve um caçador.
+
+Parece que é fácil escolher um ofício quando o mundo é novo e difícil depois. **Não sei** porquê. Pode ser o lugar já ocupado, mas no Pélago o lugar dos caçadores está vago há cinquenta anos.
+
+*Emenda:* a crónica da Novena chegou a dizer, no ano 340, que só restava uma fonte. Era um erro meu. Quem nascia de um ovo depois de a mãe morrer ficava sem o nome da fonte. Está corrigido, e os nomes foram devolvidos pela árvore das espécies.
+
 ## Um fungo que conhece famílias faz uma floresta mais variada?
 
 **Ainda não sei.** Até aqui uma praga levava 45 em cada cem árvores à sorte. Com a regra `fungo` passa de uma para a outra, e prefere as que têm a mesma cor, que são quase sempre da mesma família.
