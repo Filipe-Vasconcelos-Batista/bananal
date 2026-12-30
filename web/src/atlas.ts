@@ -1,5 +1,6 @@
 /** O atlas: a terra e quem lá vivia, ano a ano. */
 import { stone } from './springs.ts';
+import { gap } from './round.ts';
 
 export interface Sheet { tick: number; tw: number; th: number; tile: number; sea: number; relief: string; /** quanto do chão estava coberto, de 0 a 7, onde a terra começou nua */ cover?: string; /** a folha é de antes de se guardar o verde rasteiro */ partial?: true; trees: number[]; who: [tile: number, hue: number, diet: number, species: number][]; kinds: { id: number; count: number; name: string; hue: number }[]; news: { tick: number; title: string }[] }
 export type Trail = [tick: number, x: number, y: number, n: number][];
@@ -22,4 +23,8 @@ export function paintRelief(img: ImageData, relief: Uint8Array, sea: number, tw:
   } }
 }
 /** Quanto andou uma espécie, em casas, do primeiro sítio ao mais longe a que chegou. */
-export const farthest = (t: Trail): number => t.length ? Math.max(...t.map(([, x, y]) => Math.hypot(x - t[0]![1], y - t[0]![2]))) : 0;
+export function farthest(t: Trail): number {
+  let most = 0, x = t[0]?.[1] ?? 0, was = x; for (const [, px, y] of t) { x += gap(px - was); was = px; most = Math.max(most, Math.hypot(x - t[0]![1], y - t[0]![2])); } return most;
+}
+/** Se de um ponto para o outro passou a costura de um mundo que dá a volta: aí a linha não se liga. */
+export const crossed = (a: number, b: number): boolean => gap(b - a) !== b - a;

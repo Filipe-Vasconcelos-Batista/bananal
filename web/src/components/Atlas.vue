@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
-import { bytesOf, farthest, landShare, paintRelief, type Sheet, type Trail } from '../atlas';
+import { bytesOf, crossed, farthest, landShare, paintRelief, type Sheet, type Trail } from '../atlas';
 import { bodyColor, paintBeings } from '../draw';
 import { api } from '../net';
 import { yearOf } from '../river';
@@ -26,7 +26,7 @@ function draw() {
   if (ground?.key !== `${s.tick}`) { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const q = k.getContext('2d')!, img = q.createImageData(c.width, c.height); paintRelief(img, relief.value, s.sea, s.tw, s.th, K, null, s.cover ? bytesOf(s.cover) : null); q.putImageData(img, 0, 0); ground = { key: `${s.tick}`, cv: k }; }
   g.drawImage(ground.cv, 0, 0); paintBeings(g, s, K, 3.4, chosen.value);
   const t = trail.value; if (t.length > 1) {
-    g.lineJoin = 'round'; for (const [w, col] of [[6, 'rgba(20,26,66,.9)'], [3, '#fff']] as const) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); t.forEach(([, x, y], i) => i ? g.lineTo(x * K, y * K) : g.moveTo(x * K, y * K)); g.stroke(); }
+    g.lineJoin = 'round'; for (const [w, col] of [[6, 'rgba(20,26,66,.9)'], [3, '#fff']] as const) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); t.forEach(([, x, y], i) => i && !crossed(t[i - 1]![1], x) ? g.lineTo(x * K, y * K) : g.moveTo(x * K, y * K)); g.stroke(); }
     const now = t.filter(([k]) => k <= s.tick).at(-1); if (now) { g.fillStyle = '#ffd84d'; g.strokeStyle = 'rgba(20,26,66,.9)'; g.lineWidth = 2.5; g.beginPath(); g.arc(now[1] * K, now[2] * K, 8, 0, 7); g.fill(); g.stroke(); }
   }
 }

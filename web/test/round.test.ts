@@ -3,6 +3,7 @@ import { afterEach, test } from 'node:test';
 import { Camera, inside } from '../src/camera.ts';
 import { strands } from '../src/quakes.ts';
 import { beside, column, gap, near, OVER, spin, turnsOf, wrap } from '../src/round.ts';
+import { crossed, farthest } from '../src/atlas.ts';
 import { crowd } from '../src/sites.ts';
 
 const W = 2400, TW = 120;
@@ -28,4 +29,7 @@ test('a câmara atravessa a costura em vez de correr o mapa todo', () => {
 test('o que está dos dois lados da costura está junto', () => {
   spin(W); const lines = strands([117, 118, 119, 0, 1, 2], TW, 20, 1); assert.equal(lines.length, 2); for (const l of lines) for (const p of l) assert.ok(p.x > -20 && p.x < W + 20);
   const c = crowd([[2390, 700], [2380, 700], [10, 700], [20, 700]], 300)!; assert.equal(c.n, 4); assert.ok(Math.abs(gap(c.x)) < 1);
+});
+test('o rasto de uma espécie não risca o mapa quando passa a costura', () => {
+  spin(1000); assert.ok(crossed(980, 20)); assert.ok(!crossed(100, 300)); assert.equal(farthest([[1, 980, 0], [2, 20, 0], [3, 60, 0]] as never), 80); spin(0); assert.ok(!crossed(980, 20)); assert.equal(farthest([[1, 980, 0], [2, 20, 0]] as never), 960);
 });
