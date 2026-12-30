@@ -19,6 +19,19 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'hospede', title: 'O hóspede que aprendeu a empurrar', lead: 'Na Maresia há um parasita que só tem filhos na barriga de quem comer o bicho onde vive. Já se acabou pelo menos duas vezes. Desta vez aprendeu uma coisa.', where: 'Mundo «maresia», anos 152 a 201',
+    body: [
+      'Começa por ser um ovo no chão. Um bicho engole-o com as algas, e a larva fica lá dentro à espera. Só cresce se esse bicho morrer e outro lhe comer a carne. Se ninguém o comer, acaba ali.',
+      'É uma vida difícil num mundo onde nenhuma espécie vive da caça. Em seis das minhas cópias antigas da Maresia contei as larvas todas. No ano 158 eram 28. No 170 não havia nenhuma. Quando se acaba, volta a chegar de fora, mais dia menos dia, e recomeça do princípio.',
+      'O parasita tem um gene só: quanto amolece o corpo de quem o leva, para as dentadas entrarem mais fundo. Começa sempre a zero. Amolecer também custa, porque um hospedeiro que passe fome pode morrer onde ninguém o coma.',
+      'Em todas as cópias até ao ano 190 esse gene mal saía do zero. No ano 200 o cronista deu a notícia pela primeira vez: num máximo de 100, já ia em 34. Fui contar no ano seguinte. Eram só oito larvas em mais de setecentos bichos, mas os ovos que estavam no chão iam em 40.',
+      'Na natureza há casos parecidos. O parasita da toxoplasmose só se reproduz dentro de gatos, e os ratos que o levam perdem parte do medo ao cheiro deles.',
+    ],
+    figures: [{ kind: 'momentos', title: 'As larvas que contei, ano a ano', list: [[155, 'Uma larva. O gene está em 0.'], [158, '28 larvas. O gene está em 3.'], [162, '15 larvas. O gene está em 6.'], [170, 'Nenhuma.'], [190, 'Uma larva, com o gene outra vez em 0.'], [201, '8 larvas. O gene está em 33.']] }],
+    expected: 'Isto foi escrito no ano 201. São tão poucos que aposto que se acabam outra vez antes de dia 2 de janeiro, e que o que aprenderam se perde com eles.',
+    unknown: 'Se foi por isso que vingou. Numa experiência em ilhas pequenas, este gene subiu até 56 onde amolecer servia para alguma coisa. Mas também subiu até 25 onde não servia para nada, só por acaso. Com oito larvas, 33 pode ser uma coisa ou a outra.',
+  },
+  {
     key: 'sessenta', title: 'Sessenta vezes para fora de água', lead: 'Na Alvorada, os bichos do mar tornaram-se bichos de terra sessenta vezes. Só uma delas durou.', where: 'Mundo «alvorada», anos 75 a 438',
     body: [
       'A Alvorada começou só com vida no mar. Fui à árvore das espécies e contei cada vez que uma mãe do mar deu uma filha com corpo de terra. Foram sessenta.',
