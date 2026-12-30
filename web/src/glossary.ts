@@ -75,4 +75,5 @@ export const MEANS = [
   'Quanto se atira a quem se chegar à fruta que enterrou ou ao ovo que pôs. Só o pode fazer se estiver por perto. Cada golpe gasta energia, e um corpo maior magoa-o de volta.',
   'Quanto sente onde estão os seus ovos e as suas crias. Encostado a um ovo, aquece-o, e ele abre-se mais cedo. Gasta energia, e enquanto lá está não come.',
   'Quanto o corpo muda de meio ao crescer. Acima de zero nasce mais peixe e acaba mais bicho de terra, como uma rã. Abaixo de zero é ao contrário. Refazer o corpo gasta energia.',
+  'Com que força ainda anda por baixo do chão, em vez de sair de uma toca para a luz. Precisa também de garras. Cavar gasta muita energia, e lá em baixo não se bebe. Abaixo de zero não faz nada.',
 ];
