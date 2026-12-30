@@ -2659,7 +2659,3 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 | Maresia | 191 | 54 | 4 | 123 de 1971 |
 
 **O que espero, dito antes.** Na Novena, as ilhas Ventania e Bruma, que eram os dois fins do mundo, passam a ser vizinhas. Espero que ao fim de cinquenta anos mais de uma em cada cinco espécies viva nos dois extremos, em vez de uma em cada nove. Se continuar igual, é porque o mar largo entre elas pesa mais do que a borda pesava.
-
-```sh
-docker run --rm -i -e MUNDO=3 -e TERRA=ilhas --entrypoint node bananal --input-type=module -e "$(cat margens.mjs)" < copia.gz # conta as espécies por terço do mapa
-```
