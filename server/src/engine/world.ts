@@ -1636,7 +1636,8 @@ export class World {
   /** Um dia de fungo, e o que dele é notícia: quando já levou muitas, e quando se acaba. */
   private rotting(b: Blight): void {
     if (b.now === null) return; const { over, changed } = b.day(this.trees, this.tick, F.hue); if (changed) this.treesRev++;
-    const o = over ?? b.now!; if (o.told ? !over : o.dead < ROTTED) return; o.told = true;
+    const o = over ?? b.now!; if (over && !o.told) { this.emit('fungo que não pegou', { mortas: o.dead, restam: this.trees.length, onde: this.whereabouts(o.ax, o.ay), x: Math.round(o.ax), y: Math.round(o.ay) }); return; }
+    if (o.told ? !over : o.dead < ROTTED) return; o.told = true;
     let x = 0, y = 0; for (const t of this.trees) { const a = t.genes![F.hue]! * 2 * Math.PI; x += Math.cos(a); y += Math.sin(a); }
     this.emit('fungo', { fim: over ? 1 : 0, mortas: o.dead, restam: this.trees.length, anos: Math.round((this.tick - o.since) / YEAR * 10) / 10, iguais: Math.round(alike(o.x, o.y, o.dead) * 100), todas: Math.round(alike(x, y, this.trees.length) * 100), onde: this.whereabouts(o.ax, o.ay), x: Math.round(o.ax), y: Math.round(o.ay) });
   }

@@ -30,6 +30,10 @@ test('numa ilha viva: ninguém cai de repente, as doentes veem-se e morrem, e gr
   for (const t of w.trees) t.genes = t.genes!.map((v, k) => k === F.hue ? 0.2 : v); w.blight!.arrive(w.trees[0]!, w.tick, F.hue); assert.match(encodeSick(w)!, /^10+$/);
   run(w, DAY * 4); assert.ok(w.blight!.year[0] > 1 || w.blight!.now === null); const v = World.load(JSON.parse(print(w))); assert.equal(print(v), print(w)); run(v, DAY * 2 + 7); run(w, DAY * 2 + 7); assert.equal(print(v), print(w)); assert.ok(w.blight!.year[1] > 0);
 });
+test('também se conta quando não pega', () => {
+  const w = run(new World(7, true, 2), 20), b = w.blight = new Blight(1); b.arrive(w.trees[0]!, w.tick, F.hue); b.now!.dead = 1; for (const t of w.trees) delete t.sick; w.events.length = 0; w['rotting'](b);
+  assert.deepEqual(w.events.map((e) => e.type), ['fungo que não pegou']); assert.match(narrate(w.events[0]!)!.text, /ela morreu/); assert.equal(b.now, null);
+});
 test('é notícia quando já levou muitas, e quando se acaba', () => {
   const w = run(new World(7, true, 2), 20), b = w.blight = new Blight(1), tell = () => { w.events.length = 0; w['rotting'](b); return w.events.filter((e) => e.type === 'fungo'); }; assert.equal(tell().length, 0);
   b.arrive(w.trees[0]!, w.tick, F.hue); b.now!.dead = TOLL; b.now!.x = TOLL; const [first] = tell(); assert.match(narrate(first!)!.text, new RegExp(`já matou ${TOLL}.*mesma família`)); assert.equal(tell().length, 0);
