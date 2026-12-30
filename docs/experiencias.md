@@ -2633,3 +2633,15 @@ A saída que ficou na Alvorada não se distingue das outras 59 em nenhum dos gen
 O gene passou de 0,22 a 0,69, e no ano 194 estava alto em 30 das 36 espécies com dez vivos ou mais. O que se dá ficou na mesma. Ao mesmo tempo o gene `aosSeus`, que diz quão parecido tem de ser quem recebe, chegou a 0,87: com ele tão alto quase ninguém serve. No Pélago, com o gene a 0,15, já deram 68%. Um gene alto não quer dizer que se faça.
 
 Quem deu tem mais crias do que quem não deu (4,6 contra 1,6 no ano 194), mas isso não prova que dar compense: quem vive mais tem mais tempo para as duas coisas.
+
+## As raízes do mangal servem de berçário?
+
+**Não, até agora.** A regra `raizes` foi ligada em três mundos a 29 de dezembro, por volta das 16h30. Contei, num só instante de cada vez, que parte das crias e dos crescidos estava entre raízes.
+
+| Mundo | Crias antes | Crescidos antes | Crias 15 horas depois | Crescidos 15 horas depois |
+|---|---|---|---|---|
+| Pélago | 17% | 22% | 19% | 24% |
+| Maresia | 13% | 27% | 32% | 41% |
+| Novena | 8% | 12% | 18% | 20% |
+
+Há mais gente entre as raízes, crias e crescidos, mas as crias nunca lá estiveram mais do que os outros. A 29 à tarde houve um instante em que pareceu que sim, no Pélago, e duas horas depois já não. Uma razão possível: a sombra das raízes só esconde quem é pequeno, e quase ninguém o é. Com corpo pequeno havia 2 no Pélago, nenhum na Maresia e 87 na Novena.
