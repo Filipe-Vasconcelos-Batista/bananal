@@ -2936,3 +2936,9 @@ No Lume e na Génesis o tamanho dos caçadores anda às voltas: ficam grandes mu
 **Previsão, escrita no ano 2996.** Treze quedas em quase três mil anos dão uma por cada 230. Até ao ano 4400, que deve chegar no sábado de manhã, espero entre três e dez quedas novas. Se houver menos de três, ou mais de dez, isto não é um hábito do Lume, ou mudou.
 
 O que não se sabe: porque é que o fazem estes dois mundos e não os outros. São também os que têm mais anos de caçadores grandes, e sem gigantes não há de onde cair.
+
+**A primeira queda, e de quem não é a culpa.** No ano 3009 já não havia caçadores no Lume, e desta vez não acabaram: os gigantes foram baixando a dieta de perto de 90 (ano 3000) para perto de 52 (ano 3009), com o mesmo tamanho. Pela conta de cima ainda não é uma queda, porque para isso têm de voltar pequenos.
+
+Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bananeiras. Parecia a causa. Fui ver todas as pragas do Lume (`praga-caca.mjs`): em 210, a parte de caçadores passou de 0,28 para 0,31 nos quatro anos seguintes. Sem praga, ficou nos 0,28 e 0,29. Caíram para menos de metade em 5 de cada 100 pragas, e em 3 de cada 100 anos sem praga. Na Génesis, na Semana e na Novena também não se vê diferença. A praga não é a causa, ou é só de vez em quando.
+
+**Previsão, escrita no ano 3010.** Desta vez não há pequenos que comam de tudo, que foi de onde vieram os outros. Há gigantes. Se os caçadores voltarem até ao ano 3040, com doze ou mais, espero que sejam grandes (50 ou mais). Se voltarem pequenos, é porque começar pequeno conta mais do que quem lá está.
