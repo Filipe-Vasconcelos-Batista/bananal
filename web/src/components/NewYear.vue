@@ -14,8 +14,8 @@ function draw(t: number) {
   const c = cv.value; if (!c || !now.value) { raf = 0; sparks = []; return; } raf = requestAnimationFrame(draw);
   const dt = Math.min(0.05, (t - was) / 1000); was = t; const k = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight; if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); }
   if (t > next && !document.hidden && sparks.length < 400) { sparks.push(...burst(w * (0.12 + 0.76 * Math.random()), h * (0.1 + 0.38 * Math.random()), Math.min(w, h) * (0.35 + 0.25 * Math.random()), Math.random)); next = t + (now.value === 'voto' ? 350 : 900) * (0.6 + 0.8 * Math.random()); }
-  sparks = fly(sparks, dt); const g = c.getContext('2d')!; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineWidth = 3;
-  for (const s of sparks) { g.globalAlpha = 1 - (s.age / s.life) ** 2; g.strokeStyle = s.colour; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx * 0.06, s.y - s.vy * 0.06); g.stroke(); }
+  sparks = fly(sparks, dt); const g = c.getContext('2d')!; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineCap = 'round'; g.lineWidth = Math.max(3, Math.min(w, h) / 130);
+  for (const s of sparks) { g.globalAlpha = 1 - (s.age / s.life) ** 2; g.strokeStyle = s.colour; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x - s.vx * 0.13, s.y - s.vy * 0.13); g.stroke(); }
 }
 onMounted(() => { look(); clock = window.setInterval(look, 200); }); onUnmounted(() => { clearInterval(clock); cancelAnimationFrame(raf); });
 </script>
