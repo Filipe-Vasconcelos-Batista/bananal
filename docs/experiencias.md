@@ -2796,6 +2796,8 @@ Experimentei antes outra explicação, a de faltarem presas pequenas, e não ser
 
 Cumpriu-se, mas não é bem um regresso, porque os grandes não chegaram a desaparecer. E continua a ser o Lume, onde já tinha acontecido.
 
+**O Lume perdeu-os outra vez, e a previsão, escrita no ano 2953.** Eram 152 caçadores no ano 2947, com tamanhos à volta de 90, o máximo. Um fungo levou 308 bananeiras, e no 2952 não restava nenhum. No último censo há 65 bichos pequenos (tamanho 5) que comem de tudo, com a dieta em 42. **Espero caçadores outra vez até ao ano 2973, uma dúzia ou mais, com tamanho abaixo de 30 no primeiro censo em que apareçam.** Se vierem de bichos grandes, ou se não vierem em cinquenta anos, a ideia fica pior do que estava.
+
 ## Um mundo velho continua a inventar?
 
 **Continua variado. E ainda estreia coisas, mas cada vez menos.** Não foi preciso experiência: usei os recenseamentos guardados. Cada bicho fica numa de 36 maneiras de viver (come plantas, de tudo ou carne; pequeno, médio ou grande; no ar, em terra, à tona ou no fundo). A variedade é o número de maneiras que haveria se todas tivessem a mesma gente.
