@@ -2798,6 +2798,8 @@ Cumpriu-se, mas não é bem um regresso, porque os grandes não chegaram a desap
 
 **O Lume perdeu-os outra vez, e a previsão, escrita no ano 2953.** Eram 152 caçadores no ano 2947, com tamanhos à volta de 90, o máximo. Um fungo levou 308 bananeiras, e no 2952 não restava nenhum. No último censo há 65 bichos pequenos (tamanho 5) que comem de tudo, com a dieta em 42. **Espero caçadores outra vez até ao ano 2973, uma dúzia ou mais, com tamanho abaixo de 30 no primeiro censo em que apareçam.** Se vierem de bichos grandes, ou se não vierem em cinquenta anos, a ideia fica pior do que estava.
 
+**Será que os caçadores crescem até cair?** Não. Ocorreu-me por ver duas quedas com gigantes, e fui contar todas. Para cada ano com 60 caçadores ou mais, vi se nos dez seguintes caíam para menos de um quarto. No Lume aconteceu em 13% dos 131 anos em que eram pequenos (0 a 25), em 17% dos 161 em que tinham 25 a 50, em 7% dos 377 entre 50 e 75, e em 4% dos 871 em que eram gigantes. Na Génesis foi 1 a 3% com qualquer tamanho, e na Semana, na Novena e na Alvorada quase nunca. Os anos seguidos parecem-se uns com os outros, por isso estas percentagens valem menos do que parecem.
+
 ## Um mundo velho continua a inventar?
 
 **Continua variado. E ainda estreia coisas, mas cada vez menos.** Não foi preciso experiência: usei os recenseamentos guardados. Cada bicho fica numa de 36 maneiras de viver (come plantas, de tudo ou carne; pequeno, médio ou grande; no ar, em terra, à tona ou no fundo). A variedade é o número de maneiras que haveria se todas tivessem a mesma gente.
