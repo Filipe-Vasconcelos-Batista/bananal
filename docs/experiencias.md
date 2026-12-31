@@ -3034,4 +3034,17 @@ Zero em quase três mil e quinhentos anos não é azar. Sair também não chega:
 
 Bate certo com a ideia, e a Génesis conta mais do que as outras: em 1617 os moradores tinham o gene da água em 0,95, tão peixes como os do mar. Lá mora-se em terra antes de se ter corpo para isso. Falta saber porque é que nos outros ninguém se instala.
 
+**Será falta de comida em terra?** Pelo menos na Semana, não (`viver-em-terra.mjs`, um instante de cada mundo, em estações diferentes):
+
+| Mundo | Comida solta por mil casas, em terra e na água | Bichos por mil casas, em terra e na água |
+|---|---|---|
+| Lume | 80 e 70 | 19 e 17 |
+| Génesis | 133 e 15 | 18 e 43 |
+| Semana | 227 e 41 | 2 e 23 |
+| Novena | 71 e 96 | 2 e 18 |
+| Pélago | 63 e 72 | 3 e 10 |
+| Maresia | 601 e 125 | 47 e 47 |
+
+Na Semana há em terra mais comida do que na Génesis, e nove vezes menos bichos a comê-la. Na Maresia quase não há terra: são todas margens. A comida está lá, e alguma outra coisa os manda embora. Não sei qual.
+
 **Previsão, escrita no ano 388 do Pélago.** É o único dos quatro que já tem espécies a morar em terra, desde que a terra dele voltou a crescer. Se a ideia estiver certa, a primeira saída dos quatro mundos será lá. Dou uma hipótese em três de que aconteça até sábado, por volta do ano 520. Se acontecer primeiro na Novena, na Semana ou na Maresia sem lá haver moradores, a ideia está errada.
