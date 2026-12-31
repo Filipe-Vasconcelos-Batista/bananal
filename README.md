@@ -1,10 +1,35 @@
 # 🍌 Bananal
 
-**Uma ilha com vida artificial, e um cronista que lhe escreve a história.**
+**Mundos com vida artificial, e um cronista que lhes escreve a história.**
 
 ![A ilha vista de cima num verão de seca, com a crónica ao lado](docs/ilha.png)
 
 Cada bicho nasce com ADN e uma pequena rede neuronal. Os primeiros têm o cérebro **aleatório**: andam às voltas, não sabem para que serve a boca e quase todos morrem de fome. Ninguém lhes ensina nada e não existe nenhuma pontuação a maximizar. Quem come vive, quem vive tem crias, e as crias saem parecidas com quem as gerou, com alguns erros. O resto acontece sozinho: aparecem espécies, nadadores, caçadores, anos de fome e extinções.
+
+## O objetivo
+
+**Um mundo que nunca pare de se inventar**: que ao fim de séculos continue variado, com espécies aparentadas umas com as outras, sem ninguém lhe dizer como.
+
+Três regras decidem quase tudo o que aqui está:
+
+- **Escrevo o que as coisas são, nunca o que alguém deve fazer com elas.** Há fruta, veneno, lama e frio. Não há pontos nem prémios. Um gene novo começa a zero, e se subir foi porque serviu, ou por acaso.
+- **Tudo custa.** Um corpo grande come mais, um cérebro gasta, dar comida deixa quem deu com menos. Só o sol entra de graça.
+- **O que não se sabe fica escrito.** Cada resposta diz o que não prova. As previsões escrevem-se antes de ver, e as falhadas ficam.
+
+## O que se descobriu
+
+Alguns destes mundos já passaram dos dois mil anos. Foi isto que ficou:
+
+- **Continuam variados, mas o que é mesmo novo vai rareando.** No Lume, a variedade não desceu em 28 séculos, e ainda houve uma estreia no ano 2156.
+- **A vida ocupa ofícios.** Na Semana, uma família caça e outra come plantas há 2200 anos, sem uma acabar com a outra. Onde não há isso, de tempos a tempos uma só família fica com o mundo inteiro.
+- **Sair da água é fácil, ficar em terra é que não.** Em quase todos os mundos houve muitas tentativas, e quase todas voltaram ao mar ou acabaram.
+- **Os bichos mudam o mundo.** Na Maresia, os que se prendem ao fundo do mar já fizeram mais recife do que lá há terra.
+- **Ninguém vive em grupo.** Podem repartir comida, lembrar-se de quem deu e defender os outros, mas os vizinhos separam-se em dois dias.
+- **A resposta mais comum é «não sei».** Em 134 perguntas, foi a de 66.
+
+As contas, com o que cada uma não mostra, estão no [caderno de experiências](docs/experiencias.md). O que falta fazer está nas [ideias](docs/ideias.md). As histórias leem-se na página de entrada do porteiro (ver [Ver de outros aparelhos da casa](#ver-de-outros-aparelhos-da-casa)) e vivem em [web/src/stories.ts](web/src/stories.ts).
+
+**Neste documento:** [Correr](#correr) · [O que se pode fazer](#o-que-se-pode-fazer) · [Isto evolui mesmo?](#isto-evolui-mesmo) · [Como funciona](#como-funciona) · [Porquê estas escolhas](#porquê-estas-escolhas) · [Segurança e recursos](#segurança-e-recursos) · [Desenvolver](#desenvolver)
 
 ## Correr
 
@@ -41,7 +66,7 @@ O botão **Comparar os mundos**, na página de entrada do porteiro, abre `/lado-
 
 - **Durar conta desde que a espécie recebe nome.** Uma espécie acaba quando morrem todos, ou quando os descendentes mudaram tanto que já têm outro nome.
 - **O fim da série não engana.** Uma espécie com nome há menos de 5 anos ainda não pode ter durado 5. Essas aparecem à parte, por saber, e as frases só usam décadas acabadas em que já se sabe de todas. A década que vai a meio diz que vai a meio.
-- **Uma só régua.** A altura vale o mesmo em todos os gráficos, e os anos contam-se desde o princípio de cada mundo. O mais velho tem quase mil anos e esmagaria os outros: por isso a largura é a idade do segundo mais velho, e a história do mais velho continua em linhas por baixo, como um texto.
+- **Uma só régua.** A altura vale o mesmo em todos os gráficos, e os anos contam-se desde o princípio de cada mundo. O mais velho tem quase três mil anos e esmagaria os outros: por isso a largura é a idade do segundo mais velho, e a história do mais velho continua em linhas por baixo, como um texto.
 
 As contas são da ilha (`/api/decadas`), que as faz na base de dados sem ler os genomas: menos de 20 milésimos de segundo no mundo com mais espécies. O porteiro junta os mundos em `/api/lado-a-lado`, pergunta no máximo uma vez por minuto, e se um mundo estiver em baixo mostra os outros. A página só existe na primeira porta, e só lê.
 
