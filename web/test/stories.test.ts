@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MAP, STORIES } from '../src/stories.ts';
+import { FIRST, MAP, STORIES } from '../src/stories.ts';
 
 test('cada história diz de onde vem e o que não se sabe, e os desenhos têm o que mostrar', () => {
   assert.equal(new Set(STORIES.map((s) => s.key)).size, STORIES.length);
@@ -14,3 +14,5 @@ test('cada história diz de onde vem e o que não se sabe, e os desenhos têm o 
     }
   }
 });
+
+test('a lista de por onde começar só aponta para histórias que existem', () => { for (const k of FIRST) assert.ok(STORIES.some((s) => s.key === k), k); });

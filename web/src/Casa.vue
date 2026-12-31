@@ -4,14 +4,15 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import Tale from './components/Tale.vue';
 import { ANSWERS, DISCOVERIES, tally } from './discoveries';
 import { api } from './net';
-import { STORIES } from './stories';
+import { FIRST, STORIES } from './stories';
 interface Note { date: string; title: string; text: string }
 interface World { nome: string; sobre: string; porta: number; vivo: { quando: string; bichos: number; especies: number } | null; balanco: Note | null; seculo: Note | null; novas: Note[]; globo?: boolean; passos?: { feitos: number; todos: number } | null }
 document.documentElement.classList.add('reading'); document.title = 'Bananal: os mundos';
 const worlds = ref<World[]>([]), failed = ref(false), open = ref(location.hash.slice(3)); const found = tally(); let timer = 0;
+const first = FIRST.map((k) => STORIES.find((s) => s.key === k)!); const go = () => { if (location.hash.startsWith('#h-')) open.value = location.hash.slice(3); };
 const load = async () => { try { worlds.value = await api<World[]>('casa'); failed.value = false; } catch { failed.value = true; } };
 const link = (w: World, path = '/') => `http://${location.hostname}:${w.porta}${path}`;
-onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmounted(() => clearInterval(timer));
+onMounted(() => { load(); window.addEventListener('hashchange', go); timer = window.setInterval(load, 30_000); }); onUnmounted(() => { clearInterval(timer); window.removeEventListener('hashchange', go); });
 </script>
 <template>
   <header class="home-head"><h1>Bananal</h1><p>Mundos onde a vida se inventa sozinha. Podes ver tudo e dar nome aos bichos. O resto é com eles.</p><nav aria-label="Nesta página"><a href="#mundos">Mundos</a><a href="#descobertas">Descobertas</a><a href="#historias">Histórias</a></nav></header>
@@ -36,6 +37,7 @@ onMounted(() => { load(); timer = window.setInterval(load, 30_000); }); onUnmoun
       <p class="ways"><a class="solid" href="/descobertas">Ler as descobertas</a></p>
     </section>
     <section id="historias" class="stories" aria-labelledby="t-historias"><h2 id="t-historias">As histórias</h2><p>A crónica conta tudo o que acontece. Aqui está só o que me pareceu bonito, em qualquer dos mundos. As mais novas estão em cima.</p>
+      <div class="first"><h3>Se só leres cinco</h3><ol><li v-for="s in first" :key="s.key"><a :href="`#h-${s.key}`" @click="open = s.key">{{ s.title }}</a></li></ol></div>
       <details v-for="s in STORIES" :id="`h-${s.key}`" :key="s.key" class="tale" :open="open === s.key"><summary><b>{{ s.title }}</b><span>{{ s.where }}</span></summary><Tale :s="s" /></details>
     </section>
   </main>
@@ -47,5 +49,6 @@ main.home { overflow: visible; max-width: 720px; margin: 0 auto; padding: 8px 20
 .world .note { background: var(--pale); border-radius: 8px; padding: 12px 16px; } .world li { padding: 10px 0; border-top: 1px solid var(--line); } .world time { display: block; font-size: .875rem; color: var(--soft); } .world summary { padding: 8px 0; } .world details { margin-top: 8px; } .world ol { margin-top: 4px; }
 .beside { padding-top: 22px; } .beside h3 { font-size: 1.45rem; }
 .found ul { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px 28px; margin-top: 12px; } @media (min-width: 520px) { .found ul { display: flex; } } .found b { font: 400 1.35rem/1 'Bowlby One', sans-serif; margin-right: 3px; font-variant-numeric: tabular-nums; } .found { padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.first { background: var(--pale); border-radius: 8px; padding: 14px 18px; margin: 16px 0 10px; } .first h3 { font-size: 1.1rem; } .first ol { margin: 4px 0 0; padding-left: 1.3em; list-style: decimal; } .first a { display: inline-block; padding: 8px 0; }
 .tale { margin: 0; border-bottom: 1px solid var(--line); } .tale > summary { padding: 14px 0; } .tale > summary span { display: block; font-size: .875rem; color: var(--soft); font-weight: 400; } .home .stories article { padding: 10px 0 24px; border: 0; }
 </style>
