@@ -2709,7 +2709,7 @@ Fica por saber mesmo que acerte: é um mundo só, e a cor também muda ao acaso.
 | 384, durante | 3195 | 96 | 7,8 |
 | 387, depois | 3296 | 82 | 7,7 |
 
-Não foi às cores comuns. Foi a duas das mais raras, e ficaram em metade. Uma cor pode ser rara no mundo e comum numa encosta, porque os parentes crescem juntos, e o fungo só olha para os vizinhos. Entre as minhas contas estava uma floresta bem misturada, e a floresta não é assim. Continuo a medir no ano 440, mas agora espero menos: um fungo destes tanto pode segurar uma família grande como acabar com uma pequena.
+Não foi às cores comuns. Foi a duas das mais raras, e ficaram em metade. Uma cor pode ser rara no mundo e comum numa encosta, porque os parentes crescem juntos, e o fungo só olha para os vizinhos. Eu tinha imaginado uma floresta bem misturada, e ela não é assim. Continuo a medir no ano 440, mas agora espero menos: um fungo destes tanto pode segurar uma família grande como acabar com uma pequena.
 
 ## Alguém vai viver debaixo do chão?
 
