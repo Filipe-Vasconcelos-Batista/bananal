@@ -2566,6 +2566,10 @@ Mas viver em terra não é ter corpo de terra. Fui ver o gene de nadar, e na Gé
 
 Portanto um corpo de terra pode aparecer sem a pele secar, e apareceu duas vezes na Alvorada, que nasceu do mar. Falta explicar porque só ali e no Lume.
 
+**A pele a secar fez alguém mudar de corpo? Até agora, não.** Vi todos os censos desde que a regra chegou à Novena (ano 290) e à Maresia (ano 173). A 31 de dezembro, 121 e 67 anos depois, o número de bichos com corpo de terra é zero em cada censo que vi. O mais perto que uma espécie chegou foi 0,68 na Novena (Naniptera celer, 6 bichos, ano 348) e 0,72 na Maresia. O gene `muda`, que abria o caminho de nascer peixe e crescer para terra, anda abaixo de zero nos três mundos grandes.
+
+O meio do caminho não dá nada a ninguém. Um peixe quase perfeito (0,95) anda a 96% no mar e a 48% em terra. A meio caminho (0,6) anda a 70% no mar e a 67% em terra: perdeu um quarto da velocidade onde vive, para ficar mais rápido num sítio onde ainda não vive. Estas contas são as mesmas no Lume, onde o caminho se fez muitas vezes, por isso não chegam para explicar a diferença.
+
 O que isto não mostra: a hora e a estação contam, porque há quem saia da água só para comer e volte. E a Génesis é mais pequena e muito mais velha, por isso não se sabe se é o tempo ou o começo que faz a diferença.
 
 ## Os cérebros do Pélago abriram-se: foram muitas famílias, ou uma?
