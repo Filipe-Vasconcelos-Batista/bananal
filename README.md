@@ -22,7 +22,8 @@ Alguns destes mundos já passaram dos dois mil anos. Foi isto que ficou:
 
 - **Continuam variados, mas o que é mesmo novo vai rareando.** No Lume, a variedade não desceu em 28 séculos, e ainda houve uma estreia no ano 2156.
 - **A vida ocupa ofícios.** Na Semana, uma família caça e outra come plantas há 2200 anos, sem uma acabar com a outra. Onde não há isso, de tempos a tempos uma só família fica com o mundo inteiro.
-- **Sair da água é fácil, ficar em terra é que não.** Em quase todos os mundos houve muitas tentativas, e quase todas voltaram ao mar ou acabaram.
+- **Sair da água é raro, e ficar em terra é mais.** Em três mundos houve mais de mil famílias de peixes que ganharam corpo de terra, e metade não durou dois anos. Nos outros quatro, em quase 3500 anos somados, não houve nenhuma. Ainda não se sabe porquê.
+- **O caçador sai de quem já come de tudo.** Quando um mundo perde os caçadores, os que vêm a seguir têm o tamanho de quem lá comia um pouco de cada coisa. Previ-o três vezes, em dois mundos, e acertei.
 - **Os bichos mudam o mundo.** Na Maresia, os que se prendem ao fundo do mar já fizeram mais recife do que lá há terra.
 - **Ninguém vive em grupo.** Podem repartir comida, lembrar-se de quem deu e defender os outros, mas os vizinhos separam-se em dois dias.
 - **A resposta mais comum é «não sei».** Em 134 perguntas, foi a de 66.
