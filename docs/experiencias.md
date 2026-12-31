@@ -2662,6 +2662,16 @@ Antes de a ligar, contei nas cópias das 3 horas de 30 de dezembro as espécies 
 
 Ligou-se à Novena no ano 329, ao Pélago no 301, quando o mar chegou ao alto, e à Maresia no 204. Coser os lados custou um pouco de costa: 42 casas de terra no Pélago e 158 na Maresia. Mesmo antes de se ligar, viviam nos dois extremos 5 de 37 espécies no Pélago e 5 de 68 na Maresia. São essas as contas com que hei de comparar.
 
+**O que aconteceu na Novena, 51 anos depois.** No ano 380 viviam nos dois extremos 11 de 45 espécies, uma em cada quatro. A previsão acertou. O que mais me convence são três espécies que quase não têm ninguém no meio do mapa:
+
+| Espécie | Oeste | Meio | Leste |
+|---|---|---|---|
+| Zebunax mirabilis | 25 | 2 | 18 |
+| Guariptera oculatus | 15 | 2 | 22 |
+| Musalopus carnifex | 25 | 16 | 52 |
+
+Com o mapa antigo, só chegariam de uma ponta à outra atravessando tudo. Agora são vizinhas. Continua a ser um mundo só, contado duas vezes, e o número de espécies em cada extremo muda de ano para ano. Falta ver o Pélago por volta do ano 350 e a Maresia por volta do 254.
+
 ## Cada ofício tem a sua origem?
 
 **Em dois mundos, sim. Mas não é obrigatório.** Em alguns mundos a vida nasceu em várias fontes de água quente, cada uma com um antepassado sem nada em comum com os outros. Contei de que vive cada bicho conforme a fonte de onde vem. Conta como caçador quem tem o gosto por carne em 0,6 ou mais, e como comedor de plantas quem o tem em 0,4 ou menos.
