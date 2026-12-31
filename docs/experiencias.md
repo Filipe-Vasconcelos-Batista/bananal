@@ -2742,6 +2742,8 @@ A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mi
 
 **O ano 440, um século depois.** São 9,14 cores do mesmo tamanho, em 3541 árvores. Eram 8,4 quando comecei, e tinha dito que esperava mais de 9. Acertei por pouco, e por um caminho que não previ: o primeiro fungo grande tirou variedade, e foi o segundo que a devolveu com juros. Dois sorteios não chegam para dizer que é sempre assim.
 
+**Mais dois.** Entre os anos 441 e 464 houve outros dois fungos, de sete anos cada, que levaram 624 e 442 árvores. A variedade passou de 9,1 para 10,2, a maior até hoje, com 3220 árvores. São agora quatro fungos que se espalharam: o primeiro tirou cores e, nos outros três, a floresta acabou com mais do que tinha. A favor da ideia, mas é sempre a mesma floresta, e entre fungos as cores também mudam sozinhas.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
