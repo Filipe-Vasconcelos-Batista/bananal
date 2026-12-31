@@ -2789,3 +2789,21 @@ Experimentei antes outra explicação, a de faltarem presas pequenas, e não ser
 | 2597 | 324 | 84 | 1 |
 
 Cumpriu-se, mas não é bem um regresso, porque os grandes não chegaram a desaparecer. E continua a ser o Lume, onde já tinha acontecido.
+
+## Um mundo velho continua a inventar?
+
+**Continua variado. E ainda estreia coisas, mas cada vez menos.** Não foi preciso experiência: usei os recenseamentos guardados. Cada bicho fica numa de 36 maneiras de viver (come plantas, de tudo ou carne; pequeno, médio ou grande; no ar, em terra, à tona ou no fundo). A variedade é o número de maneiras que haveria se todas tivessem a mesma gente.
+
+| Mundo | Anos | Variedade no 1.º século | No último século completo | Menor e maior século | Vidas já vistas | Última estreia |
+|---|---|---|---|---|---|---|
+| Lume | 2822 | 4,4 | 4,4 | 2,7 e 6,3 | 32 | ano 2156 |
+| Génesis | 1988 | 4,8 | 5,7 | 3,3 e 6,9 | 26 | ano 1747 |
+| Semana | 2183 | 3,2 | 3,3 | 2,6 e 3,5 | 11 | ano 1207 |
+| Alvorada | 437 | 4,3 | 4,0 | 3,8 e 4,3 | 19 | ano 308 |
+| Novena | 395 | 3,6 | 2,8 | 2,8 e 3,6 | 11 | ano 391 |
+| Pélago | 356 | 2,4 | 2,1 | 2,1 e 2,6 | 12 | ano 256 |
+| Maresia | 233 | 1,3 | 1,7 | 1,3 e 1,7 | 7 | ano 171 |
+
+Nos três mundos com mais de mil anos, a variedade não desce com a idade. Nos grandes, que são novos, desceu um pouco na Novena e no Pélago, e subiu na Maresia. Uma vida só conta como vista se teve pelo menos doze bichos num recenseamento.
+
+**O que não prova.** Liguei regras novas a estes mundos ao longo do caminho, e algumas estreias podem vir daí. A lista tem 36 lugares escolhidos por mim: não vê o que caiba dentro do mesmo lugar, como um parasita ou uma toca, e quando estiver cheia não pode haver mais estreias.

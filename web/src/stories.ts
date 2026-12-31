@@ -19,6 +19,18 @@ const BLUE = '#0b5cad', RED = '#d7263d';
 const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137, 0], [3, 140, 0], [4, 107, 0], [5, 127, 0], [6, 94, 0], [7, 106, 0], [8, 92, 0], [9, 75, 0], [10, 72, 0], [11, 86, 0], [12, 89, 0], [13, 95, 0], [14, 91, 0], [15, 82, 0], [16, 77, 0], [17, 89, 0], [18, 80, 0], [19, 91, 1], [20, 83, 7], [21, 96, 9], [22, 114, 35], [23, 119, 60], [24, 154, 120], [25, 166, 163], [26, 152, 150], [27, 185, 178], [28, 203, 189], [29, 229, 200], [30, 237, 211], [31, 244, 216], [32, 242, 218], [33, 280, 248], [34, 262, 247], [35, 269, 243], [36, 281, 232], [37, 266, 194], [38, 308, 214], [39, 277, 205], [40, 305, 220], [41, 288, 231], [42, 286, 214], [43, 256, 183], [44, 276, 197], [45, 277, 196], [46, 256, 185], [47, 315, 224], [48, 305, 216]];
 export const STORIES: Story[] = [
   {
+    key: 'estreias', title: 'Ao fim de dois mil anos, uma estreia', lead: 'Quando comecei, queria um mundo que não parasse de inventar. Fui ver, século a século, se algum destes conseguiu.', where: 'Sete mundos, até 2822 anos',
+    body: [
+      'O que eu mais temia era que um mundo velho ficasse parado: sempre os mesmos bichos, a fazer as mesmas coisas. Aconteceu nas primeiras ilhas que fiz.',
+      'Dividi as maneiras de viver por três perguntas. Come plantas, carne ou de tudo? É pequeno, médio ou grande? Vive no fundo do mar, à tona, em terra ou no ar? Dá trinta e seis vidas possíveis. Depois fui aos registos ver quais havia em cada século.',
+      'No Lume, que é o mais velho, a variedade sobe e desce há vinte e oito séculos e não se perde. O pior século foi o décimo quinto. Três séculos depois tinha recuperado. Os bichos, esses, trocam-se todos: em cada século nascem mais de mil espécies com nome, e metade não dura dois anos.',
+      'E ainda há estreias. No ano 2003 apareceram no Lume caçadores de tamanho médio que viviam no ar. No 2156, bichos grandes que comiam plantas à tona da água. Em dois mil anos, nunca ninguém tinha vivido assim. Já lá se viram trinta e duas das trinta e seis vidas.',
+      'Não é igual em todo o lado. A Semana já passou dos dois mil anos e só viu onze. Vive bem, com vinte e tal espécies, mas faz quase sempre o mesmo.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Quantas maneiras de viver havia no Lume, em cada século', low: '0', high: '8', top: 8, series: [{ name: 'Lume', colour: BLUE, above: true, points: [[50, 4.4, ''], [150, 5.4, ''], [250, 4.7, ''], [350, 6.3, ''], [450, 5.2, ''], [550, 4.3, ''], [650, 4.6, ''], [750, 4.2, ''], [850, 4.9, ''], [950, 3.9, ''], [1050, 4.6, ''], [1150, 5.1, ''], [1250, 4.8, ''], [1350, 4.1, ''], [1450, 2.7, ''], [1550, 3.4, ''], [1650, 4.5, ''], [1750, 5.1, ''], [1850, 5.5, ''], [1950, 5.4, ''], [2050, 6.1, ''], [2150, 4.6, ''], [2250, 3.9, ''], [2350, 4.3, ''], [2450, 4.7, ''], [2550, 4.5, ''], [2650, 5.5, ''], [2750, 4.4, '']] }] }],
+    unknown: 'Quanto disto é obra deles e quanto é minha. Fui juntando regras a estes mundos já com eles a andar, e uma regra nova abre portas. Também fui eu que escolhi as três perguntas: com outras, a conta seria outra. E uma estreia não é uma invenção sem fim, porque a lista tem só trinta e seis lugares, e o Lume já quase os encheu.',
+  },
+  {
     key: 'nao-sei', title: 'Sessenta e seis vezes não sei', lead: 'Guardei num caderno todas as perguntas que fiz a estes mundos. Fui ver como acabaram.', where: 'O caderno de experiências, até 30 de dezembro',
     body: [
       'São 134 perguntas. Quinze tiveram um sim claro. Nove tiveram um não. Em duas, deu-se o contrário do que eu perguntava. Quase todas as outras tiveram uma resposta pela metade, ou então esta, que é de longe a mais comum: não sei.',
