@@ -2963,6 +2963,8 @@ No Lume e na Génesis o tamanho dos caçadores anda às voltas: ficam grandes mu
 
 **Um aviso sobre esta conta.** Os censos antigos vão sendo deitados fora aos poucos, para o registo não crescer sem fim. Às 17h do mesmo dia, com o mesmo passado, o mesmo guião já só achava 10 quedas no Lume: três foram tão curtas que os anos que as mostravam já lá não estão. As contas do passado são por isso um mínimo, e o ritmo verdadeiro é maior. As quedas novas vou contá-las enquanto os anos estão completos.
 
+**A primeira queda contada, no ano 3307.** Os gigantes acabaram em 3304, com 138 pequenos que comiam de tudo no mesmo censo. Três anos depois havia doze caçadores com tamanho 10, e em 3310 eram 43, com tamanho 13. No ano seguinte já eram grandes outra vez (74), porque também sobrava uma centena de gigantes que comiam de tudo, e voltaram eles à carne. Os dois viveiros existiam ao mesmo tempo, e cada um deu os seus.
+
 O que não se sabe: porque é que o fazem estes dois mundos e não os outros. São também os que têm mais anos de caçadores grandes, e sem gigantes não há de onde cair.
 
 **A primeira queda, e de quem não é a culpa.** No ano 3009 já não havia caçadores no Lume, e desta vez não acabaram: os gigantes foram baixando a dieta de perto de 90 (ano 3000) para perto de 52 (ano 3009), com o mesmo tamanho. Pela conta de cima ainda não é uma queda, porque para isso têm de voltar pequenos.
