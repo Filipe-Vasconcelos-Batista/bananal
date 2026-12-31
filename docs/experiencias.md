@@ -2716,6 +2716,8 @@ Fica por saber mesmo que acerte: é um mundo só, e a cor também muda ao acaso.
 
 Não foi às cores comuns. Foi a duas das mais raras, e ficaram em metade. Uma cor pode ser rara no mundo e comum numa encosta, porque os parentes crescem juntos, e o fungo só olha para os vizinhos. Eu tinha imaginado uma floresta bem misturada, e ela não é assim. Continuo a medir no ano 440, mas agora espero menos: um fungo destes tanto pode segurar uma família grande como acabar com uma pequena.
 
+**O terceiro, e a previsão, escrita a meio dele.** No ano 415 um fungo começou em Tâmara e matou 130 árvores em ano e meio. Desta vez as doentes são quase todas das três cores mais comuns do mundo (686, 643 e 706 árvores, nas 3795). A variedade estava em 7,8 cores do mesmo tamanho. Se a ideia de partida vale alguma coisa, é agora que tem de se ver: **espero que esteja acima de 7,8 quando ele acabar.** Se não estiver, nem quando acerta nas comuns este fungo faz a floresta mais variada.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
