@@ -2701,6 +2701,16 @@ A Novena, no ano 338, tem 3129 árvores. Dividi a roda das cores em doze partes:
 
 Fica por saber mesmo que acerte: é um mundo só, e a cor também muda ao acaso.
 
+**Os dois primeiros fungos.** Um chegou por volta do ano 360, apanhou uma árvore de uma cor rara, sem parecidas por perto, e morreu ali. O outro começou em Salitre no ano 382 e durou quatro anos. Levou 112 árvores, e fez o contrário do que eu esperava:
+
+| Ano | Árvores | Das duas cores que ele apanhou | Variedade, em cores do mesmo tamanho |
+|---|---|---|---|
+| 380, antes | 3248 | 167 | 8,2 |
+| 384, durante | 3195 | 96 | 7,8 |
+| 387, depois | 3296 | 82 | 7,7 |
+
+Não foi às cores comuns. Foi a duas das mais raras, e ficaram em metade. Uma cor pode ser rara no mundo e comum numa encosta, porque os parentes crescem juntos, e o fungo só olha para os vizinhos. Entre as minhas contas estava uma floresta bem misturada, e a floresta não é assim. Continuo a medir no ano 440, mas agora espero menos: um fungo destes tanto pode segurar uma família grande como acabar com uma pequena.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
