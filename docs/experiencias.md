@@ -2946,3 +2946,9 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 **Voltaram grandes.** Os caçadores do Lume tornaram a aparecer no ano 3011, com 127 bichos e tamanho 94, e onze anos depois eram 181. É o que estava escrito. Convém não lhe dar mais peso do que tem: o intervalo foi curto, e quem voltou à carne foram os mesmos gigantes que a tinham deixado.
 
 **E no Pélago começaram grandes.** No ano 378 há duas espécies do fundo, *Rimonella vigilans* e *Rimonella oculatus*, com dietas de 58 e 63 e tamanhos de 81 e 83. Não é só a dieta (`matam.mjs`): os 26 que estavam vivos somavam 68 mortes, 2,6 cada um. Os outros 778 bichos somavam 236, ou 0,3 cada um. A regra "um caçador começa pequeno" descreve o que vi até aqui, e não é uma lei. A minha previsão para o Pélago (ano 370) era que ninguém pegava, com uma hipótese em três de me enganar. O critério fica o mesmo: doze ou mais com dieta acima de 60, em dez censos seguidos.
+
+## Desta vez ficam em terra?
+
+31 de dezembro, só a ler os registos (`emterra.mjs`). No ano 2138 a Génesis tem outra vez uma família com corpo de terra. São os *Guariptera*, 80 bichos minúsculos que comem um pouco de tudo, no meio de quase 800 que nadam. A mudança foi depressa: os *Pluripes natans*, do ano 2103, tinham o gene da água em 0,83. Vinte e oito anos e dez espécies depois, os *Guariptera nanus* tinham-no a zero.
+
+**Previsão, escrita no ano 2138.** A família de terra que lá durou mais tempo durou 28 anos, e acabou em 1941. Na Alvorada, só uma de sessenta ficou. Espero que esta também acabe antes do ano 2190. Conto como fim um censo sem nenhum bicho com o gene da água abaixo de 0,5. Se passar daí, é a primeira a ficar.
