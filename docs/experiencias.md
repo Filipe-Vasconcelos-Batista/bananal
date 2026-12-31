@@ -2972,3 +2972,34 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 **Acabou no ano 2156.** Durou 41 anos com corpo de terra, mais do que os 28 da anterior, e a previsão cumpriu-se. Foram 52 espécies, todas vindas de uma só passagem (*Plurinax oculatus*, ano 2115, gene da água em 0,37, mãe com 0,61), e nenhuma voltou a ser peixe. No censo de 2152 eram 182, no de 2156 eram 77, e no seguinte nenhum. O fim apanhou uma primavera de seca, logo a seguir ao inverno, mas não chega para dizer que foi a seca: tinham aguentado dez, três delas no ano 2120.
 
 A história `pele` fala de um buraco a meio, onde já se nada mal e ainda não se anda bem. Esta família atravessou-o em nove anos, de 0,73 para 0,37. Na Génesis a pele de peixe não seca em terra, e talvez por isso se possa lá andar enquanto se muda. Continua a ser uma ideia por provar.
+
+## Porque é que só três mundos têm bichos com corpo de terra?
+
+31 de dezembro, só a ler os registos. Chamei saída a uma espécie com o gene da água abaixo de 0,5, filha de uma que o tinha acima (`saidas.mjs`).
+
+| Mundo | Anos | Saídas | Por século | Famílias que duraram 30 anos ou mais |
+|---|---|---|---|---|
+| Lume | 3126 | 919 | 29 | 34 |
+| Alvorada | 438 | 84 | 19 | 1 |
+| Génesis | 2182 | 153 | 7 | 2 |
+| Semana, Novena, Pélago e Maresia | 3490, somados | 0 | 0 | 0 |
+
+Zero em quase três mil e quinhentos anos não é azar. Sair também não chega: metade das famílias não dura dois anos.
+
+**O que não serve de explicação.** Há 21 coisas que os quatro mundos sem saídas têm todos e que os outros três não têm: marés, mato, erva, noites, sono, montanhas e mais. Vêm todas juntas, e por isso não se sabe qual conta, ou se conta alguma.
+
+**Uma conta que me enganou.** No registo de cada ano está o meio em que vive cada espécie. Contei por aí os bichos de terra, e nos quatro mundos dava zero. Parecia a resposta. Mas esse registo decide o meio pelo gene da água, e não pelo sítio onde o bicho está: eu perguntava pelo corpo e respondia com o corpo. Contei outra vez, com a posição de cada um neste instante (`onde-estao.mjs`):
+
+| Mundo | Bichos em terra seca | Espécies com a maioria em terra | Bichos dessas espécies |
+|---|---|---|---|
+| Alvorada | 58% | 15 | 806 |
+| Lume | 45% | 11 | 509 |
+| Génesis | 30% | 5 | 130 |
+| Pélago | 30% | 3 | 43 |
+| Novena | 10% | 0 | 0 |
+| Semana | 5% | 0 | 0 |
+| Maresia | 3% | 0 | 0 |
+
+**Uma ideia, e não uma resposta.** O corpo talvez só mude em quem já mora em terra, e não em quem lá vai comer e volta. Na Semana, na Novena e na Maresia há quem saia da água, mas não há uma única espécie que more fora dela. É um instante só, e a causa podia correr ao contrário: na Alvorada e no Lume mora-se em terra por já se ter corpo para isso. A Génesis é que diz mais, porque lá os moradores ainda são quase todos peixes.
+
+**Previsão, escrita no ano 388 do Pélago.** É o único dos quatro que já tem espécies a morar em terra, desde que a terra dele voltou a crescer. Se a ideia estiver certa, a primeira saída dos quatro mundos será lá. Dou uma hipótese em três de que aconteça até sábado, por volta do ano 520. Se acontecer primeiro na Novena, na Semana ou na Maresia sem lá haver moradores, a ideia está errada.
