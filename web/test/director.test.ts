@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Camera, inside, path, type Pose } from '../src/camera.ts';
 import { crowd, Director, doing, type Scene, type Shot } from '../src/director.ts';
@@ -35,7 +36,8 @@ class Island {
 }
 /** Sorteio sempre igual, para as falhas se poderem repetir. */
 const dice = (n: number) => () => { n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d) + 0x9e3779b9 | 0; return ((n ^ (n >>> 13)) >>> 0) / 4294967296; };
-const grown = (() => { const w = new World(7); while (w.tick < 14400 * 2.2) { w.step(); w.events.length = 0; } const c = w.creatures[5]!; w.apply({ type: 'name', id: c.id, name: 'Pipoca' }); return JSON.stringify(w.save()); })();
+/** Criar este mundo leva quase um minuto e dá sempre o mesmo. Com MUNDO_PRONTO, um ficheiro que quem corre as provas em partes só faz uma vez por versão do motor, lê-se em vez de se criar. */
+const READY = process.env.MUNDO_PRONTO, grown = (() => { if (READY && existsSync(READY)) return readFileSync(READY, 'utf8'); const w = new World(7); while (w.tick < 14400 * 2.2) { w.step(); w.events.length = 0; } const c = w.creatures[5]!; w.apply({ type: 'name', id: c.id, name: 'Pipoca' }); const all = JSON.stringify(w.save()); if (READY) writeFileSync(READY, all); return all; })();
 const island = (speed: number) => new Island(World.load(JSON.parse(grown)), speed);
 
 function watch(speed: number, seconds: number, each?: (i: Island, d: Director) => void) {
