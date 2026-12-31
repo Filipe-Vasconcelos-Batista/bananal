@@ -2844,3 +2844,23 @@ Mesmo quando a comida anda nos dois sentidos, um deu umas dez vezes mais do que 
 Na Maresia não há um único conhecido vivo de fora da família. O gene `aosSeus` já ia em 0,69 no ano 147, quando `repartir` estava em 0,24; no ano 227 iam em 0,87 e 0,82. No Pélago os dois andaram sempre entre 0,07 e 0,22. Na Novena a escolha subiu de 0,17 para 0,40, e o dar foi até 0,38 e voltou a 0,21. É o que se esperava se dar só pegasse onde se escolhe os parecidos, mas são três mundos e na Maresia uma família só tem metade dos bichos. De quem já não vive não sei se era família.
 
 **O gene subiu em várias famílias ou à boleia de uma?** De uma. Segui para trás as 41 espécies do censo do ano 235 da Maresia. Descendem todas da Lumiptera litoralis, nascida no ano 146 com `repartir` a 0,59 e `aosSeus` a 0,78, quando as médias do mundo eram 0,24 e 0,69. Quase toda a subida é essa família a ocupar o lugar das outras; dentro dela, `repartir` foi só de 0,59 a 0,72. Se ganhou por dar aos seus ou por outra coisa, não se sabe com um mundo só. Uma família que fica com tudo leva consigo todos os genes que tem, e isto vale para qualquer outro gene que tenha subido na Maresia desde então.
+
+## De quem descende toda a gente?
+
+**Depende do mundo, e a resposta muda com o tempo.** Em cada recenseamento, a 31 de dezembro, procurei a última espécie de que descendem todas as espécies vivas.
+
+| Mundo | Mudanças de antepassado comum | O de hoje apareceu há |
+|---|---|---|
+| Lume, 2866 anos | 11 | 335 anos |
+| Génesis, 2023 anos | 5 | 268 anos |
+| Alvorada, 437 anos (parada) | nenhuma | 437 anos |
+| Pélago, 361 anos | 5 | 49 anos |
+| Maresia, 236 anos | 9 | 41 anos |
+| Semana, 2212 anos | não há: duas origens | |
+| Novena, 402 anos | não há: duas origens | |
+
+O Lume, o Pélago e a Maresia começaram com várias origens, e ao fim de 12 a 45 anos já só restava uma. A primeira a ficar conta aqui como mudança. A Génesis e a Alvorada começaram com um antepassado só, que não conta.
+
+Na Semana e na Novena, as duas famílias que restam repartem os ofícios desde muito cedo: uma caça no fundo e a outra come plantas à tona, sem exceção nos censos que vi. Nos mundos onde uma só família ficou com tudo, volta a haver quem ocupe o título de tempos a tempos.
+
+**O que não mostra.** Só se segue a espécie-mãe de cada espécie, e não os cruzamentos. E uma família pode ficar sozinha só por acaso, sem ter nada de melhor.

@@ -21,6 +21,19 @@ const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137,
 export const FIRST = ['fontes', 'sessenta', 'cinza', 'atol', 'estreias'];
 export const STORIES: Story[] = [
   {
+    key: 'avo', title: 'O avô de toda a gente vai mudando', lead: 'Num destes mundos, todos os vivos descendem da mesma espécie. Mas não é sempre a mesma: em vinte e oito séculos, o título já mudou de mãos onze vezes.', where: 'Os mundos vivos e a Alvorada, até ao ano 2866',
+    body: [
+      'Se dois bichos quaisquer recuarem na família, mais tarde ou mais cedo encontram um antepassado comum. Fiz a conta para todos os vivos de cada mundo ao mesmo tempo: qual foi a última espécie de que toda a gente descende?',
+      'No Lume, a resposta de hoje é a Nanivagus curiosus, que apareceu por volta do ano 2531. Nessa altura era uma espécie entre muitas, e ninguém podia saber. Só no ano 2597, quando acabou o último ramo que não vinha dela, é que passou a ser avó de todos.',
+      'Antes dela houve outras. A Musagale mirabilis teve o título quase oitocentos anos. No aperto do século quinze, quando o mundo ficou quase vazio, houve quatro em dezoito anos. Quem perde o título não deixa de ser antepassado: fica só mais para trás.',
+      'Nos mundos grandes as mudanças vêm mais depressa. Na Maresia, só desde o ano 198, já houve quatro.',
+      'E há dois mundos onde não há avô nenhum. Na Semana vivem duas famílias que nasceram em fontes diferentes, sem nada em comum. Uma caça no fundo, a outra come plantas à tona. Estão assim há 2200 anos. Na Novena é igual. Enquanto cada uma tiver o seu ofício, nenhuma acaba com a outra.',
+      'Connosco também é assim. Todas as pessoas vivas descendem, de mãe em mãe, de uma mulher que viveu há muito tempo em África. Ela também não era a única no seu tempo, e se um ramo da família acabar, o título passa para outra mais recente.',
+    ],
+    figures: [{ kind: 'momentos', title: 'Lume: quando mudou o antepassado de todos', list: [[12, 'Bananella insularis'], [18, 'Zebumys audax'], [24, 'Moratheca hibernus'], [315, 'Musagale mirabilis'], [1104, 'Paraphila marinus'], [1428, 'Banaceros errans'], [1431, 'Pluritheca algivorus'], [1440, 'Meloptera vagabundus'], [1446, 'Meloptera algivorus'], [1776, 'Fruginella celer'], [2597, 'Nanivagus curiosus']] }],
+    unknown: 'Se é preciso ganhar para se ser avô de todos. Mesmo que todas as famílias fossem iguais, o acaso acabava por deixar uma só. Também só sigo a espécie-mãe de cada espécie: se houve cruzamentos entre famílias, não aparecem aqui.',
+  },
+  {
     key: 'seus', title: 'Dão, mas só aos seus', lead: 'Dois mares receberam a mesma possibilidade: dar de comer a outro. Num, quase todos a têm. No outro, nunca passou de um gesto raro.', where: 'Mundos «maresia» e «pelago», anos 147 a 360',
     body: [
       'Há um gene para dar parte da energia a quem está encostado. Quem dá fica com menos, e uma décima parte perde-se pelo caminho. Não há prémio nenhum. Há outro gene que escolhe a quem: a zero, dá-se a qualquer um; quanto mais alto, mais parecido tem de ser quem recebe. Os dois começaram a zero em toda a gente.',
