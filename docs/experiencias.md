@@ -2864,3 +2864,9 @@ O Lume, o Pélago e a Maresia começaram com várias origens, e ao fim de 12 a 4
 Na Semana e na Novena, as duas famílias que restam repartem os ofícios desde muito cedo: uma caça no fundo e a outra come plantas à tona, sem exceção nos censos que vi. Nos mundos onde uma só família ficou com tudo, volta a haver quem ocupe o título de tempos a tempos.
 
 **O que não mostra.** Só se segue a espécie-mãe de cada espécie, e não os cruzamentos. E uma família pode ficar sozinha só por acaso, sem ter nada de melhor.
+
+### Quem reconhece alguém volta para o pé dele?
+
+**Por saber.** A 31 de dezembro liguei a regra `reconhecer` na Maresia e no Pélago. Numa cópia da Maresia, 1104 de 4000 bichos lembravam-se de alguém, e 425 tinham um deles a menos de 240 passos.
+
+**O que espero, escrito antes de ver.** Que até sábado, 2 de janeiro, não se note nada. O cérebro nasce sem ligação a estes sentidos, e uma ligação nova tem de aparecer por acaso, servir para alguma coisa e espalhar-se, em cerca de cem anos. Conta como resultado se os pares que se conhecem ficarem juntos pelo menos o dobro das vezes que ficariam ao acaso, em dois instantes diferentes do mesmo mundo.
