@@ -61,7 +61,7 @@ for (const [name, more] of [['sozinha', () => {}], ['com as outras', (w: World) 
   } else for (let i = 0; i < SEASON && !(a.company!.claims.length && a.creatures.some((c) => c.bites.length > 1)); i++) run(a, 1);
   assert.ok(a.company!.claims.length && a.creatures.some((c) => c.bites.length > 1));
 
-  const b = World.load(JSON.parse(print(a))); assert.equal(print(b), print(a)); assert.equal(b.extras, other ? EXTRA.reduce((m, e, k) => /^ar na água|quem me gerou|morde-me a cria/.test(e.name) ? m : m + 2 ** k, 0) : MASK);
+  const b = World.load(JSON.parse(print(a))); assert.equal(print(b), print(a)); assert.equal(b.extras, other ? EXTRA.reduce((m, e, k) => /^ar na água|quem me gerou|morde-me a cria|conhecido/.test(e.name) ? m : m + 2 ** k, 0) : MASK);
   for (let i = 0; i < SEASON + DAY; i++) { a.step(); b.step(); assert.deepEqual(b.events, a.events); a.events.length = b.events.length = 0; if (i % 50 === 0) { for (const c of b.creatures.slice(0, 5)) b.inspect(c.id); encodeFrame(b); encodeGlances(b); encodeHunts(b); } }
   assert.equal(print(b), print(a)); assert.ok(other || a.company!.kills[0] + a.company!.kills[1] > 0);
 });

@@ -90,4 +90,8 @@ export const EXTRA: readonly Extra[] = [
   // Quanto ar lhe falta, a quem está no mar, e de que lado há mais: positivo é o lado para onde vira a saída `virar` quando é positiva.
   { name: 'ar na água: falta', on: (w) => !!w.seaAir, feel: (w, c) => w.seaAir!.short(w, c) },
   { name: 'ar na água: lado', on: (w) => !!w.seaAir, feel: (w, c) => w.seaAir!.side(w, c) },
+  // O mais próximo dos que se lembra, por ter havido comida entre os dois. Não diz se deu ou se levou, nem o que fazer.
+  { name: 'bicho: conhecido, perto', on: (w) => !!w.faces, feel: (w) => w.faces!.felt[0] },
+  { name: 'bicho: conhecido, lado', on: (w) => !!w.faces, feel: (w) => w.faces!.felt[1] },
+  { name: 'bicho: conhecido, frente', on: (w) => !!w.faces, feel: (w) => w.faces!.felt[2] },
 ];

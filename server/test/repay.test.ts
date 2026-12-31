@@ -28,3 +28,11 @@ test('liga-se num mundo vivo sem mudar nada, herda-se e guarda-se', () => {
   const w = run(new World(5), 600); w.divvy(); const plain = World.load(JSON.parse(print(w))); assert.deepEqual(welcome(w, ['retribuir']), ['retribuir']); w.events.length = 0; run(w, 1); run(plain, 1); assert.deepEqual(w.creatures.map((c) => [c.x, c.energy]), plain.creatures.map((c) => [c.x, c.energy]));
   for (const c of w.creatures) c.genome[G.share] = c.genome[G.repay] = 0.7; run(w, 200); assert.ok(w.creatures.some((c) => c.debts?.length)); const copy = World.load(JSON.parse(print(w))); assert.equal(print(copy), print(w)); assert.equal(print(run(copy, 150)), print(run(w, 150)));
 });
+test('reconhecer: sente o mais próximo de quem se lembra, e só ele, sem que isso mude nada a quem ainda não tem a ligação', () => {
+  const w = run(new World(5), 600); w.divvy(); assert.deepEqual(welcome(w, ['retribuir']), ['retribuir']); const plain = World.load(JSON.parse(print(w))); assert.deepEqual(welcome(w, ['reconhecer']), ['reconhecer']); w.events.length = 0; assert.equal(w['extra'].length, plain['extra'].length + 3);
+  run(w, 1); run(plain, 1); assert.deepEqual(w.creatures.map((c) => [c.x, c.y]), plain.creatures.map((c) => [c.x, c.y]));
+  const [a, b, d] = w.creatures as [Creature, Creature, Creature], f = w.faces!; a.genome[G.repay] = 0.8; a.debts = [[b.id, 1, 0], [d.id, 1, 0]]; a.a = 0; for (const o of [b, d]) { o.hid = a.hid; o.under = a.under; o.health = 1; } b.x = a.x + 50; d.x = a.x + 120; b.y = d.y = a.y;
+  f.feel(w, a); const [near, side, ahead] = f.felt; assert.ok(near > 0 && ahead > 0 && Math.abs(side) < 1e-9); a.debts = [[d.id, 1, 0]]; f.feel(w, a); assert.ok(f.felt[0] > 0 && f.felt[0] < near);
+  b.x = a.x - 50; a.debts = [[b.id, 0, 1]]; f.feel(w, a); assert.ok(f.felt[2] < 0); a.genome[G.repay] = 0; f.feel(w, a); assert.deepEqual([...f.felt], [0, 0, 0]); a.genome[G.repay] = 0.8; b.health = 0; f.feel(w, a); assert.deepEqual([...f.felt], [0, 0, 0]); b.health = 1;
+  run(w, 200); const copy = World.load(JSON.parse(print(w))); assert.ok(copy.faces); assert.equal(print(copy), print(w)); assert.equal(print(run(copy, 150)), print(run(w, 150)));
+});

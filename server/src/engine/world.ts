@@ -80,7 +80,7 @@ import { FUEL as BODILY, GLOW, HASTE, LAP, MINDFUL, copyTending, noTending, SAT,
 import { BACK, blow as clout, EFFORT, LUNGE, noDefending, type Defending, type Mugging } from './defend.ts';
 import { IDLES, LAYERS, LAYS as OVIPAROUS, LEAST as YOLK, LONG as AGES, LOOK as TURNS, noNursery, opens as thaws, term, type Nursery, type SavedNursery, type Unborn } from './nursery.ts';
 import { esteem, HEEDS, NEARBY, SNUB, witness, type Fame } from './fame.ts';
-import { FRIENDS, note, RECALL, trusts, type Debt, type Repaying } from './repay.ts';
+import { Faces, FRIENDS, note, RECALL, trusts, type Debt, type Repaying } from './repay.ts';
 import { FOREST, Sunken, type SavedSunken } from './sunken.ts';
 import { LAGOON, lagoonOf, BIG as REEF_BIG, GRIP, LAYS, LIME, NEAR as REEF_NEAR, reaches, Reef, type SavedReef } from './reef.ts';
 import { AHEAD, CAUGHT, fitsIn, UNDERWAY, type Gulp } from './gulp.ts';
@@ -428,6 +428,8 @@ export class World {
   stilts: Stilts | null = null;
   /** Se se pode lembrar de quem deu (ver repay.ts), ou null. Liga-se com `reckonUp`, também numa ilha já viva, e guarda-se com ela. */
   repaying: Repaying | null = null;
+  /** O que se sente dos conhecidos que passam, ou null (ver repay.ts). Liga-se com `recognise`, também numa ilha já viva. */
+  faces: Faces | null = null;
   /** Se se repara em quem dá e em quem leva (ver fame.ts), ou null. Liga-se com `heed`, também numa ilha já viva, e guarda-se com ela. */
   fame: Fame | null = null;
   /** Se uma cria leva tempo a formar-se (ver nursery.ts), ou null. Liga-se com `gestate`, e os ovos com `layEggs`, também numa ilha já viva, e guarda-se com ela. */
@@ -1557,6 +1559,8 @@ export class World {
   divvy(): void { this.sharing = { told: false }; }
   /** A partir daqui cada um herda quanto conta o que os outros lhe devolvem. Começa a zero em todos. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
   reckonUp(): void { if (!this.sharing) throw new Error('para se lembrar de quem deu é preciso que se possa repartir'); this.repaying = { told: false }; }
+  /** A partir daqui quem se lembra de alguém reconhece-o quando ele está perto. */
+  recognise(): void { if (!this.repaying) throw new Error('para reconhecer alguém é preciso que se possa lembrar de quem deu'); const had = this.extras; this.repaying.faces = true; this.faces = new Faces(); this.wake(); this.adjust(had); }
   /** A partir daqui cada um herda quanto conta o que vê os outros fazerem uns aos outros. Começa a zero em todos. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
   heed(): void { if (!this.sharing) throw new Error('para haver fama é preciso que se possa repartir'); this.fame = { told: false }; }
   /** A partir daqui cada um herda quanto se atira a quem morde quem está ao lado. Começa a zero em todos. Tem dado próprio, por isso ligá-lo não gasta a sorte da ilha. */
@@ -3643,7 +3647,7 @@ export class World {
     if (this.air) this.scentOnWind(c, this.air);
     if (this.larder) this.recall(c, cos, sin);
     if (this.poison) this.poison.opinion = ip >= 0 && this.fk[ip] === BANANA ? this.poison.view(c.id, familyOf(this.fg[ip * this.ng + F.hue]!)) : 0;
-    if (this.noise) this.noise.listen(this, c); if (this.shout) this.shout.listen(this, c); if (this.raising) this.raising.feel(this, c); if (this.fire) this.fire.feel(c, this.craters?.hot);
+    if (this.noise) this.noise.listen(this, c); if (this.shout) this.shout.listen(this, c); if (this.raising) this.raising.feel(this, c); if (this.faces) this.faces.feel(this, c); if (this.fire) this.fire.feel(c, this.craters?.hot);
     this.beside = ic < 0 ? null : this.creatures[ic]!;
     for (let j = 0; j < this.extra.length; j++) inp[NI + j] = this.extra[j]!.feel(this, c, this.beside);
   }
@@ -4169,7 +4173,7 @@ export class World {
     if (s.gas) w.gas = Gas.load(s.gas); if (s.soup) w.soup = unpackRelief(s.soup); if (s.volcano) w.volcano = unpackVolcano(s.volcano); if (s.craters) { w.craters = Craters.load(s.craters, s.seed, !!s.plates); w.shade(w.craters); } if (s.quakes) w.quakes = Quakes.load(s.quakes, s.seed);
     if (s.verdure) { w.verdure = { film: unpackRelief(s.verdure.film), soil: unpackRelief(s.verdure.soil), rng: [...s.verdure.rng], told: { ...s.verdure.told }, ...(s.verdure.first && { first: { ...s.verdure.first } }) }; if (!s.geo) w.enrich(); } w.remains = s.remains ?? null; w.crust = !!s.crust; w.plates = !!s.plates; w.sunken = !!s.sunken; if (s.sleep) w.sleep = copySleep(s.sleep); w.ebb = !!s.ebb; if (s.moon) w.moon = Moon.load(s.moon); w.peaks = !!s.peaks;
     if (s.geo) { const e = unpackRelief(s.geo.relief); w.geo = { root: s.round ? hem(w.terrain.elevation) : w.terrain.elevation, beds: [...s.geo.beds], was: unpackChart(s.geo.was, e.length), since: s.geo.since, next: null, waters: null }; w.setRelief(e); }
-    if (s.round) w.globe = true; if (s.drying) w.drying = { ...s.drying }; if (s.giants) w.giants = { ...s.giants }; if (s.kinfolk) w.kinfolk = { ...s.kinfolk }; if (s.sieve) w.sieve = { ...s.sieve }; if (s.sharing) w.sharing = { ...s.sharing }; if (s.gulp) w.gulp = { ...s.gulp }; if (s.anchors) w.anchors = { ...s.anchors }; if (s.reef) w.reef = Reef.load(s.reef); if (s.trunks) w.trunks = Sunken.load(s.trunks); if (s.stilts) w.stilts = { ...s.stilts }; if (s.repaying) w.repaying = { ...s.repaying }; if (s.fame) w.fame = { ...s.fame }; if (s.nursery) { w.nursery = { ...s.nursery, count: [...s.nursery.count], told: { ...s.nursery.told }, all: s.nursery.all.map((x) => ({ ...x, genome: decodeGenome(x.genome) })) }; for (const x of w.nursery.all) if (x.laid) { w.layer.set(x.id, x.mother); if (x.sire) w.sires.set(x.id, x.sire); if (x.den) w.nests.set(x.id, x.den); } else w.carried.set(x.mother, x); } if (s.defending) w.defending = { ...s.defending }; if (s.ward) w.ward = copyWard(s.ward); if (s.tending) w.tending = copyTending(s.tending); if (s.tunnels) w.tunnels = { ...s.tunnels }; if (s.blight) w.blight = Blight.load(s.blight); if (s.moult) w.moult = copyMoult(s.moult); if (s.beetles) w.beetles = { ...s.beetles }; if (s.webs) w.webs = { ...s.webs }; if (s.torpor) w.torpor = { ...s.torpor }; if (s.rasp) w.rasp = { ...s.rasp }; if (s.gore) w.gore = { ...s.gore }; if (s.lasting) w.lasting = Lasting.load(s.lasting); if (s.fondness) w.fondness = Fondness.load(s.fondness); if (s.upbringing) w.upbringing = { ...s.upbringing }; if (s.tuning) w.tuning = { ...s.tuning }; if (s.raising) { w.raising = Raising.load(s.raising); w.wake(); }
+    if (s.round) w.globe = true; if (s.drying) w.drying = { ...s.drying }; if (s.giants) w.giants = { ...s.giants }; if (s.kinfolk) w.kinfolk = { ...s.kinfolk }; if (s.sieve) w.sieve = { ...s.sieve }; if (s.sharing) w.sharing = { ...s.sharing }; if (s.gulp) w.gulp = { ...s.gulp }; if (s.anchors) w.anchors = { ...s.anchors }; if (s.reef) w.reef = Reef.load(s.reef); if (s.trunks) w.trunks = Sunken.load(s.trunks); if (s.stilts) w.stilts = { ...s.stilts }; if (s.repaying) { w.repaying = { ...s.repaying }; if (s.repaying.faces) { w.faces = new Faces(); w.wake(); } } if (s.fame) w.fame = { ...s.fame }; if (s.nursery) { w.nursery = { ...s.nursery, count: [...s.nursery.count], told: { ...s.nursery.told }, all: s.nursery.all.map((x) => ({ ...x, genome: decodeGenome(x.genome) })) }; for (const x of w.nursery.all) if (x.laid) { w.layer.set(x.id, x.mother); if (x.sire) w.sires.set(x.id, x.sire); if (x.den) w.nests.set(x.id, x.den); } else w.carried.set(x.mother, x); } if (s.defending) w.defending = { ...s.defending }; if (s.ward) w.ward = copyWard(s.ward); if (s.tending) w.tending = copyTending(s.tending); if (s.tunnels) w.tunnels = { ...s.tunnels }; if (s.blight) w.blight = Blight.load(s.blight); if (s.moult) w.moult = copyMoult(s.moult); if (s.beetles) w.beetles = { ...s.beetles }; if (s.webs) w.webs = { ...s.webs }; if (s.torpor) w.torpor = { ...s.torpor }; if (s.rasp) w.rasp = { ...s.rasp }; if (s.gore) w.gore = { ...s.gore }; if (s.lasting) w.lasting = Lasting.load(s.lasting); if (s.fondness) w.fondness = Fondness.load(s.fondness); if (s.upbringing) w.upbringing = { ...s.upbringing }; if (s.tuning) w.tuning = { ...s.tuning }; if (s.raising) { w.raising = Raising.load(s.raising); w.wake(); }
     if (s.dams) w.dams = Dams.load(s.dams, w.terrain.elevation.length);
     if (s.rivers) { w.rivers = w.flaskMutates = true; w.wake(); w.flood(); }
     if (s.encounters) { w.encounters = new Map(s.encounters.map(([k, p]) => [k, { ...p, n: [...p.n], away: [...p.away] }])); w.wake(); }
