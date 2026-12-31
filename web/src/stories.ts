@@ -136,7 +136,7 @@ export const STORIES: Story[] = [
     ],
     figures: [{ kind: 'momentos', title: 'O tamanho dos caçadores do Lume, de 0 a 100', list: [[354, '53 caçadores. Tamanho 60.'], [357, 'Nenhum.'], [360, '5 caçadores. Tamanho 24.'], [363, '230 caçadores. Tamanho 21.'], [372, '366 caçadores. Tamanho 23.']] }],
     expected: 'Eu tinha apostado que os caçadores voltavam ao Pélago antes de dia 2 de janeiro. Agora acho que vou perder. Só mudo de ideias se aparecerem lá muitos bichos pequenos a comer de tudo. No mesmo dia o Lume deixou-me pôr a ideia à prova. No ano 2585 só tinha 32 caçadores, quase todos gigantes, mas havia 281 pequenos a comer de tudo. Escrevi que os caçadores voltavam em dez a vinte anos. Doze anos depois havia 324 pequenos caçadores, e um só dos grandes.',
-    unknown: 'Porque é que ser pequeno ajuda. Pode ser que quem caça mal precise de um corpo que se contente com restos. Também pode ser só que os mundos novos estejam cheios de gente miúda, e que os caçadores nasçam do que houver. O que se passou no Lume aponta para a primeira, mas foram três vezes, e no mesmo mundo. A Génesis fez o mesmo uma vez.',
+    unknown: 'Porque é que ser pequeno ajuda. Pode ser que quem caça mal precise de um corpo que se contente com restos. Também pode ser só que os mundos novos estejam cheios de gente miúda, e que os caçadores nasçam do que houver. Durante uns dias achei que era a primeira. O que se passou a 31 de dezembro no Lume e na Génesis aponta para a segunda. São poucas vezes, em dois mundos.',
   },
   {
     key: 'onda', title: 'A floresta que chega sempre tarde', lead: 'O clima dá uma volta em sessenta anos, do calor ao gelo e outra vez ao calor. A floresta vai atrás dele, e nunca o apanha.', where: 'Mundo «semana», anos 1358 a 1955',
