@@ -4,8 +4,8 @@ import { tileAt } from './terrain.ts';
 import type { World } from './world.ts';
 
 /**
- * Rio abaixo. Os rios sempre desceram a encosta, mas a fruta que lá caía ficava parada no meio deles até apodrecer. Num mundo com nove ilhas, uma em cada dez frutas do chão estava assim,
- * enquanto o mar ao lado passava fome.
+ * Rio abaixo. Os rios sempre desceram a encosta, mas a fruta que lá caía ficava parada no meio deles até apodrecer. É pouca: num mundo com nove ilhas eram 39 de cada
+ * vez, e o mar já recebia das árvores do mangal umas quarenta vezes mais do que os rios lhe levam.
  *
  * Com a regra, a água leva a fruta caída, casa a casa, pelo mesmo caminho por onde o rio corre. Num lago a água está parada e a fruta também: fica ali. Em chegando ao mar bóia, se for
  * baixo, como toda a que lá cai (ver mangrove.ts), e na funda perde-se. É assim que uma parte do que a terra faz vai alimentar o mar, e que uma semente chega a uma praia onde a mãe nunca esteve.
