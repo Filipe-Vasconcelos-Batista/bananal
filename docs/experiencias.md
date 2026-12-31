@@ -3047,4 +3047,6 @@ Bate certo com a ideia, e a Génesis conta mais do que as outras: em 1617 os mor
 
 Na Semana há em terra mais comida do que na Génesis, e nove vezes menos bichos a comê-la. Na Maresia quase não há terra: são todas margens. A comida está lá, e alguma outra coisa os manda embora. Não sei qual.
 
+**Nem falta de água doce, na Semana e na Novena** (`rios.mjs`). Há uma casa de rio ou lago por cada 17 de terra na Semana e por cada 30 na Novena, contra 27 na Génesis e 35 no Lume. A diferença é que estão quase vazios: 0,3 e 0,2 bichos em cada cem, contra 2,2 e 1,7. No Pélago (uma por 377) e na Maresia (nenhuma) pode ser essa a razão. Corri também menos de meio ano da Génesis e da Semana em cópias, só a ver (`visitas.mjs`): em ambas as visitas a terra são curtas, e a sede acaba com 4 em cada cem na Génesis e com 1 na Semana. Ficam de pé as marés, o mato, a erva, as noites e as montanhas.
+
 **Previsão, escrita no ano 388 do Pélago.** É o único dos quatro que já tem espécies a morar em terra, desde que a terra dele voltou a crescer. Se a ideia estiver certa, a primeira saída dos quatro mundos será lá. Dou uma hipótese em três de que aconteça até sábado, por volta do ano 520. Se acontecer primeiro na Novena, na Semana ou na Maresia sem lá haver moradores, a ideia está errada.
