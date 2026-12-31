@@ -2698,7 +2698,7 @@ Parece que é fácil escolher um ofício quando o mundo é novo e difícil depoi
 
 ## Um fungo que conhece famílias faz uma floresta mais variada?
 
-**Ainda não sei.** Até aqui uma praga levava 45 em cada cem árvores à sorte. Com a regra `fungo` passa de uma para a outra, e prefere as que têm a mesma cor, que são quase sempre da mesma família.
+**Neste mundo ficou, mas pouco, e podia ter calhado ao contrário.** Até aqui uma praga levava 45 em cada cem árvores à sorte. Com a regra `fungo` passa de uma para a outra, e prefere as que têm a mesma cor, que são quase sempre da mesma família.
 
 Não fiz uma experiência com ilhas de propósito. Só procurei a força do fungo numa cópia da Novena com as árvores paradas, para que uns surtos se apagassem logo e outros crescessem. Com o alcance em 8 casas quase nenhum passava das cem árvores. Com 11, metade deles levou entre 900 e 1700, em cerca de oito anos. Ficou em 10.
 
@@ -2729,6 +2729,8 @@ Não foi às cores comuns. Foi a duas das mais raras, e ficaram em metade. Uma c
 | 436 | 3234 | 5602 | 9,15 |
 
 A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mistura igual (8,4 e 8,3). Este acertou nas famílias grandes, e a mistura mudou. Quando a floresta tornou a crescer perdeu parte do que ganhara: falta ver o ano 440 e, mais tarde, se dura. Os bichos sentiram pouco. Com menos um quarto de comida, no pior ano eram menos 12 em cada cem. São dois fungos grandes, com resultados contrários, num mundo só.
+
+**O ano 440, um século depois.** São 9,14 cores do mesmo tamanho, em 3541 árvores. Eram 8,4 quando comecei, e tinha dito que esperava mais de 9. Acertei por pouco, e por um caminho que não previ: o primeiro fungo grande tirou variedade, e foi o segundo que a devolveu com juros. Dois sorteios não chegam para dizer que é sempre assim.
 
 ## Alguém vai viver debaixo do chão?
 
@@ -2958,6 +2960,8 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 **Voltaram grandes.** Os caçadores do Lume tornaram a aparecer no ano 3011, com 127 bichos e tamanho 94, e onze anos depois eram 181. É o que estava escrito. Convém não lhe dar mais peso do que tem: o intervalo foi curto, e quem voltou à carne foram os mesmos gigantes que a tinham deixado.
 
 **E no Pélago começaram grandes.** No ano 378 há duas espécies do fundo, *Rimonella vigilans* e *Rimonella oculatus*, com dietas de 58 e 63 e tamanhos de 81 e 83. Não é só a dieta (`matam.mjs`): os 26 que estavam vivos somavam 68 mortes, 2,6 cada um. Os outros 778 bichos somavam 236, ou 0,3 cada um. A regra "um caçador começa pequeno" descreve o que vi até aqui, e não é uma lei. A minha previsão para o Pélago (ano 370) era que ninguém pegava, com uma hipótese em três de me enganar. O critério fica o mesmo: doze ou mais com dieta acima de 60, em dez censos seguidos.
+
+**As *Rimonella* não pegaram.** Chegaram a 48 bichos acima da dieta de 55, no ano 379. No 386 restavam dois. Desde o ano 370, nunca houve doze com dieta de 60 ou mais em dois censos seguidos, quanto mais em dez. Mataram a sério enquanto duraram, e eram grandes, mas o Pélago continua sem caçadores desde o ano 257. A previsão de que ninguém pegava, escrita no ano 370, está de pé.
 
 ## Desta vez ficam em terra?
 
