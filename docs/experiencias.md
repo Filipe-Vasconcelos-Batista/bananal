@@ -2876,3 +2876,35 @@ Na Semana e na Novena, as duas famílias que restam repartem os ofícios desde m
 **O que espero, escrito antes de ver.** Que até sábado, 2 de janeiro, não se note nada. O cérebro nasce sem ligação a estes sentidos, e uma ligação nova tem de aparecer por acaso, servir para alguma coisa e espalhar-se, em cerca de cem anos. Conta como resultado se os pares que se conhecem ficarem juntos pelo menos o dobro das vezes que ficariam ao acaso, em dois instantes diferentes do mesmo mundo.
 
 **O ponto de partida, um quarto de hora depois de ligar.** Na Maresia (ano 239), de 11 pares em que um se lembrava do outro, 3 continuaram juntos ao fim de 0,7 dias; ao acaso seria perto de 1. No Pélago (ano 366), 1 de 10 ao fim de um dia e meio; ao acaso, metade disso. São pares a menos: uma medida destas passa ou falha por um só bicho. Por isso acrescento ao critério que só conto o resultado com cem pares ou mais, somando vários instantes, e que esta medida, feita ainda sem ninguém ter a ligação, serve de comparação.
+
+## Alguém guarda o que é seu?
+
+**Sim, e muito.** O gene `vigiar` faz atirar-se a quem se chegar à fruta enterrada ou aos ovos que se deixou no chão. Os mundos contam os golpes desde que a regra chegou:
+
+| Mundo, a 31 de dezembro | Golpes | Mortos por isso | Gene `vigiar` ao longo do tempo |
+|---|---|---|---|
+| Maresia, ano 240 | 2 877 460 | 7 760 | 0,06 (ano 147), 0,37 (167), 0,16 (227) |
+| Pélago, ano 370 | 679 538 | 2 802 | −0,26 (233), 0,44 (253), −0,23 (293), 0,02 (353) |
+| Novena, ano 412 | 813 573 | 957 | sempre abaixo de zero, −0,37 (412) |
+
+Bate-se de cinco em cinco instantes enquanto o outro lá estiver, por isso um só encontro dá muitos golpes. As mortes são poucas ao pé das milhares que há por ano. O gene sobe e desce, e na Novena a média diz que quase ninguém o tem, mas os poucos que o têm chegam para isto. Não se sabe se guardar compensa.
+
+## Num mundo sem caçadores, quem mata?
+
+**Quase toda a gente, um pouco.** No Pélago e na Maresia não havia espécies a viver de carne, e mesmo assim 17 a 18 em cada cem mortes são por dentada. Contei, num instante de cada mundo, quantos dos vivos já tinham matado:
+
+| Mundo | Comem sobretudo plantas (0 a 40) | De tudo (40 a 60) | Sobretudo carne (80 a 100) |
+|---|---|---|---|
+| Maresia | 5% | 7% | não há |
+| Pélago | 5% | 11% | não há |
+| Alvorada (parada) | 14% | 29% | 54% |
+| Lume | 1% | 7% | 61% |
+| Génesis | 2% | 1% | 49% |
+| Semana | 1% | 10% | 4% |
+| Novena | 0% (1 em 1304) | 0% | 46% |
+
+Vi primeiro só três mundos, e parecia que onde há caçadores só eles matam. A Alvorada estragou a ideia: tem caçadores, e lá mata-se em toda a mesa. Fica só isto: morder até matar não é um ofício, e o costume de o fazer muda muito de mundo para mundo sem eu saber porquê.
+
+### Os caçadores vão voltar ao Pélago? A previsão, escrita no ano 370
+
+No censo do ano 369 apareceram 51 bichos pequenos que comem de tudo, em três espécies, duas delas com a dieta em 58, mesmo ao pé da linha dos 60. Pouco depois, 28 dos vivos já a tinham passado. É assim que os caçadores começaram em cinco de seis mundos. Mas no Pélago já houve pequenos destes cinco vezes desde o ano 272, e nunca deram em nada. **Espero que desta vez também não**, com uma hipótese em três de me enganar. Conta como regresso uma dúzia ou mais de bichos com dieta acima de 60 em dez censos seguidos.

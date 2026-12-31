@@ -16,7 +16,7 @@ Vale para todas a mesma regra: escreve-se o que as coisas são, e nunca o que ca
 
 ## Que nunca chegaram a ser feitas
 
-- **Território que valha a pena.** Já se pode vigiar a fruta enterrada e os ovos (regra `vigiar`). Falta ver se alguém o faz, e se os da mesma família acabam por guardar um sítio juntos. As tocas ainda não valem uma briga: nos mundos vivos quase ninguém lá dorme.
+- **Território que valha a pena.** Já se pode vigiar a fruta enterrada e os ovos (regra `vigiar`). Há quem o faça, com milhões de golpes (está no [caderno](experiencias.md)). Falta ver se lhes compensa, e se os da mesma família acabam por guardar um sítio juntos. As tocas ainda não valem uma briga: nos mundos vivos quase ninguém lá dorme.
 - **Viver em tribo.** Já se vê um companheiro a caçar, e já se pode repartir comida com quem não é cria (regra `repartir`). E já se pode lembrar de quem deu (regra `retribuir`). E já se pode reparar em quem dá e em quem só leva (regra `fama`). E já se pode atirar a quem morde os do lado (regra `defender`), o que serve também para as crias dos outros. Mas os vizinhos separam-se em dois dias, nos três mundos grandes (está no [caderno](experiencias.md)). Desde 31 de dezembro quem se lembra de alguém também sente de que lado ele está (regra `reconhecer`). Falta ver se alguém usa isso para voltar aos mesmos.
 - **Ver quem fica debaixo do chão.** Já se pode andar por baixo da terra a partir de uma toca, e comer lá raízes (regra `tuneis`, ligada na Génesis a 30 de dezembro). O gene subiu até 0,2 no ano 1691 e no 1712 já tinha voltado quase a zero. Ver mais tarde se alguém fica.
 
