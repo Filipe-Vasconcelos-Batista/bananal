@@ -3,12 +3,14 @@
  * É só da página: nos mundos ninguém vê nem ouve nada, e não há lá nenhum bicho que mude por isso. Com `?passagem` no endereço vê-se quando se quiser, para experimentar.
  */
 export const COUNT = 10, WISH = 12, LASTS = 900;
+/** De quantos em quantos segundos volta o voto, para quem só abrir a página depois da meia-noite. */
+export const AGAIN = 60;
 /** Quantos segundos passam da meia-noite do ano novo mais próximo; negativo antes dela. */
 export function sinceMidnight(now: Date): number {
   const y = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear(); return (now.getTime() - new Date(y, 0, 1).getTime()) / 1000;
 }
 /** O que se vê a tantos segundos da meia-noite: o número da contagem, o voto, só o fogo, ou nada. */
-export function scene(s: number): { count: number } | 'voto' | 'fogo' | null { return s < -COUNT || s >= LASTS ? null : s < 0 ? { count: Math.ceil(-s) } : s < WISH ? 'voto' : 'fogo'; }
+export function scene(s: number): { count: number } | 'voto' | 'fogo' | null { return s < -COUNT || s >= LASTS ? null : s < 0 ? { count: Math.ceil(-s) } : s % AGAIN < WISH ? 'voto' : 'fogo'; }
 export interface Spark { x: number; y: number; vx: number; vy: number; age: number; life: number; colour: string }
 export const COLOURS = ['#ffd84d', '#fffdf5', '#ff8a5c', '#8fd3ff'] as const;
 /** Um rebentar: faíscas para todos os lados, com a mesma força a menos de um terço. */
