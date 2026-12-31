@@ -2718,6 +2718,18 @@ Não foi às cores comuns. Foi a duas das mais raras, e ficaram em metade. Uma c
 
 **O terceiro, e a previsão, escrita a meio dele.** No ano 415 um fungo começou em Tâmara e matou 130 árvores em ano e meio. Desta vez as doentes são quase todas das três cores mais comuns do mundo (686, 643 e 706 árvores, nas 3795). A variedade estava em 7,8 cores do mesmo tamanho. Se a ideia de partida vale alguma coisa, é agora que tem de se ver: **espero que esteja acima de 7,8 quando ele acabar.** Se não estiver, nem quando acerta nas comuns este fungo faz a floresta mais variada.
 
+**Ficou acima.** Durou vinte e um anos e levou 5602 árvores, o maior de todos. No ano 436 restava uma doente.
+
+| Ano | Árvores | Mortas até ali | Variedade, em cores do mesmo tamanho |
+|---|---|---|---|
+| 415 | 3795 | 93 | 7,8 |
+| 419 | 3285 | 834 | 8,25 |
+| 424 | 3015 | 3023 | 8,8 |
+| 430 | 2166 | 5340 | 9,9 |
+| 436 | 3234 | 5602 | 9,15 |
+
+A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mistura igual (8,4 e 8,3). Este acertou nas famílias grandes, e a mistura mudou. Quando a floresta tornou a crescer perdeu parte do que ganhara: falta ver o ano 440 e, mais tarde, se dura. Os bichos sentiram pouco. Com menos um quarto de comida, no pior ano eram menos 12 em cada cem. São dois fungos grandes, com resultados contrários, num mundo só.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
