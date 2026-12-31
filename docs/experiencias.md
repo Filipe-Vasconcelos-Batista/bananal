@@ -2825,3 +2825,20 @@ Ao fim de dois dias, quase nove em cada dez vizinhos da Novena já se tinham sep
 A primeira medida, sozinha, dizia que na Novena os da mesma espécie se juntavam o dobro. A seguinte já quase não o dizia.
 
 **O que não mostra.** São poucos dias de cada mundo. Entre mães e crias, e entre irmãos, os pares são poucos e os números saltam de uma medida para a outra. E um grupo que se separa de dia e volta à noite ao mesmo sítio não se via assim.
+
+### Quem recebe volta a dar?
+
+**Raramente.** Quem tem o gene `retribuir` guarda, dos últimos oito com quem trocou comida, quanto deu e quanto recebeu. Contei essas memórias num instante de cada mundo, a 31 de dezembro. Família quer dizer mãe, pai, cria ou irmão de mãe.
+
+| Mundo | Com quem | Conhecidos | Comida nos dois sentidos |
+|---|---|---|---|
+| Pélago, ano 360 | família | 670 | 7,5% |
+| Pélago, ano 360 | outros | 450 | 5,8% |
+| Pélago, ano 360 | já não vivem | 956 | 2,9% |
+| Maresia, ano 235 | família | 390 | 10,3% |
+| Maresia, ano 235 | outros | 0 | |
+| Maresia, ano 235 | já não vivem | 448 | 3,8% |
+
+Mesmo quando a comida anda nos dois sentidos, um deu umas dez vezes mais do que o outro.
+
+Na Maresia não há um único conhecido vivo de fora da família. O gene `aosSeus` já ia em 0,69 no ano 147, quando `repartir` estava em 0,24; no ano 227 iam em 0,87 e 0,82. No Pélago os dois andaram sempre entre 0,07 e 0,22. Na Novena a escolha subiu de 0,17 para 0,40, e o dar foi até 0,38 e voltou a 0,21. É o que se esperava se dar só pegasse onde se escolhe os parecidos, mas são três mundos e na Maresia uma família só tem metade dos bichos. De quem já não vive não sei se era família.
