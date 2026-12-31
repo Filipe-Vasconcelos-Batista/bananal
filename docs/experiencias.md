@@ -2916,3 +2916,23 @@ Vi primeiro só três mundos, e parecia que onde há caçadores só eles matam. 
 ### Os caçadores vão voltar ao Pélago? A previsão, escrita no ano 370
 
 No censo do ano 369 apareceram 51 bichos pequenos que comem de tudo, em três espécies, duas delas com a dieta em 58, mesmo ao pé da linha dos 60. Pouco depois, 28 dos vivos já a tinham passado. É assim que os caçadores começaram em cinco de seis mundos. Mas no Pélago já houve pequenos destes cinco vezes desde o ano 272, e nunca deram em nada. **Espero que desta vez também não**, com uma hipótese em três de me enganar. Conta como regresso uma dúzia ou mais de bichos com dieta acima de 60 em dez censos seguidos.
+
+## Os caçadores andam às voltas?
+
+31 de dezembro, só a ler os registos (`ciclos.mjs` e `donde.mjs`). Chamei subida a passar de um tamanho médio de 15 ou menos para 55 ou mais, só com os censos em que havia pelo menos doze caçadores.
+
+| Mundo | Anos | Subidas | Quedas | Censos com caçadores grandes (55 ou mais) |
+|---|---|---|---|---|
+| Lume | 2996 | 14 | 13 | 1276 de 1667 |
+| Génesis | 2094 | 7 | 6 | 853 de 1383 |
+| Semana | 2313 | 1 | 1 | 3 de 1442 |
+| Novena | 423 | 1 | 0 | 1 de 412 |
+| Alvorada | 438 | 0 | 0 | 0 de 384 |
+
+No Lume e na Génesis o tamanho dos caçadores anda às voltas: ficam grandes muito tempo, caem, e tornam a subir. Nos outros três quase não se vê isso.
+
+**De onde vêm os grandes?** Segui os gigantes de cada subida do Lume até ao antepassado que vivia quando a média era pequena. Em sete das catorze vezes, a maior parte vinha de uma linha pequena, que cresceu. Nas outras sete vinha de uma linha que já era média ou grande, e que voltou a ocupar o lugar. A subida deste século é do primeiro tipo: a média era 2 no ano 2967 e 77 no 2995, e os 212 gigantes do ano 2985 descendem todos de caçadores pequenos.
+
+**Previsão, escrita no ano 2996.** Treze quedas em quase três mil anos dão uma por cada 230. Até ao ano 4400, que deve chegar no sábado de manhã, espero entre três e dez quedas novas. Se houver menos de três, ou mais de dez, isto não é um hábito do Lume, ou mudou.
+
+O que não se sabe: porque é que o fazem estes dois mundos e não os outros. São também os que têm mais anos de caçadores grandes, e sem gigantes não há de onde cair.
