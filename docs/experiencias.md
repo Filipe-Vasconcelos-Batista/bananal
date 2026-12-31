@@ -2963,6 +2963,8 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 
 **As *Rimonella* não pegaram.** Chegaram a 48 bichos acima da dieta de 55, no ano 379. No 386 restavam dois. Desde o ano 370, nunca houve doze com dieta de 60 ou mais em dois censos seguidos, quanto mais em dez. Mataram a sério enquanto duraram, e eram grandes, mas o Pélago continua sem caçadores desde o ano 257. A previsão de que ninguém pegava, escrita no ano 370, está de pé.
 
+**Agora a Génesis, e a previsão, escrita no ano 2190.** No último censo não havia lá um só caçador. Há 205 pequenos que comem de tudo, como havia no Lume antes de os caçadores voltarem pequenos. Espero que voltem até ao ano 2230, doze ou mais, e com tamanho abaixo de 30.
+
 ## Desta vez ficam em terra?
 
 31 de dezembro, só a ler os registos (`emterra.mjs`). No ano 2138 a Génesis tem outra vez uma família com corpo de terra. São os *Guariptera*, 80 bichos minúsculos que comem um pouco de tudo, no meio de quase 800 que nadam. A mudança foi depressa: os *Pluripes natans*, do ano 2103, tinham o gene da água em 0,83. Vinte e oito anos e dez espécies depois, os *Guariptera nanus* tinham-no a zero.
