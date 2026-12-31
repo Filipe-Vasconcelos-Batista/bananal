@@ -15,5 +15,8 @@ import LadoALado from './LadoALado.vue';
 import Livro from './Livro.vue';
 import Terra from './Terra.vue';
 import Tv from './Tv.vue';
+import NewYear from './components/NewYear.vue';
 import './style.css';
 createApp(location.pathname === '/casa' ? Casa : location.pathname === '/livro' ? Livro : location.pathname === '/glossario' ? Glossario : location.pathname === '/gazeta' ? Gazeta : location.pathname === '/descobertas' ? Descobertas : location.pathname === '/lado-a-lado' ? LadoALado : location.pathname === '/terra' ? Terra : location.pathname === '/eras' ? Eras : location.pathname === '/globo' ? Globo : location.pathname === '/filme' ? Filme : location.pathname === '/tv' ? Tv : location.pathname === '/comando' ? Comando : App).mount('#app');
+// Por cima de todas as páginas, e só na passagem de ano (ver newyear.ts).
+createApp(NewYear).mount(document.body.appendChild(document.createElement('div')));

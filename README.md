@@ -222,7 +222,7 @@ A terra que muda não se junta com o mar que sobe e desce, e traz sempre os rios
 
 ### Pormenores
 
-Uma vez por ano, a meio do inverno, é Natal na ilha: o bicho com mais fome acorda rodeado de bananas maduras. De 24 de dezembro aos Reis, as bananeiras têm luzes e os bichos batizados usam gorro.
+Uma vez por ano, a meio do inverno, é Natal na ilha: o bicho com mais fome acorda rodeado de bananas maduras. De 24 de dezembro aos Reis, as bananeiras têm luzes e os bichos batizados usam gorro. Na passagem de ano, pelo relógio de quem está a ver, todas as páginas contam os últimos dez segundos e há três minutos de fogo de artifício. É só enfeite: nos mundos ninguém dá por nada. Com `?passagem` no endereço vê-se quando se quiser.
 
 A ajuda dentro da página explica os símbolos do mapa. Teclas: espaço pausa, `Esc` deixa de seguir.
 
