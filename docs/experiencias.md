@@ -2961,7 +2961,9 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 
 **E no Pélago começaram grandes.** No ano 378 há duas espécies do fundo, *Rimonella vigilans* e *Rimonella oculatus*, com dietas de 58 e 63 e tamanhos de 81 e 83. Não é só a dieta (`matam.mjs`): os 26 que estavam vivos somavam 68 mortes, 2,6 cada um. Os outros 778 bichos somavam 236, ou 0,3 cada um. A regra "um caçador começa pequeno" descreve o que vi até aqui, e não é uma lei. A minha previsão para o Pélago (ano 370) era que ninguém pegava, com uma hipótese em três de me enganar. O critério fica o mesmo: doze ou mais com dieta acima de 60, em dez censos seguidos.
 
-**As *Rimonella* não pegaram.** Chegaram a 48 bichos acima da dieta de 55, no ano 379. No 386 restavam dois. Desde o ano 370, nunca houve doze com dieta de 60 ou mais em dois censos seguidos, quanto mais em dez. Mataram a sério enquanto duraram, e eram grandes, mas o Pélago continua sem caçadores desde o ano 257. A previsão de que ninguém pegava, escrita no ano 370, está de pé.
+**As *Rimonella*: dei-as por acabadas cedo demais.** Escrevi isto no ano 387, com o título "não pegaram". Chegaram a 48 bichos acima da dieta de 55, no ano 379. No 386 restavam dois. Desde o ano 370, nunca houve doze com dieta de 60 ou mais em dois censos seguidos, quanto mais em dez. Mataram a sério enquanto duraram, e eram grandes, mas o Pélago continua sem caçadores desde o ano 257. A previsão de que ninguém pegava, escrita no ano 370, estava de pé.
+
+Dois anos depois, uma filha delas, a *Rimonella gigas*, tinha 16 bichos com dieta de 62 e tamanho 91. Treze já tinham matado, 40 vezes ao todo. No censo de 389 contaram-se doze, como só tinha acontecido no de 378. Faltam nove seguidos. Desta vez espero pelos dez antes de dizer seja o que for.
 
 **Agora a Génesis, e a previsão, escrita no ano 2190.** No último censo não havia lá um só caçador. Há 205 pequenos que comem de tudo, como havia no Lume antes de os caçadores voltarem pequenos. Espero que voltem até ao ano 2230, doze ou mais, e com tamanho abaixo de 30.
 
