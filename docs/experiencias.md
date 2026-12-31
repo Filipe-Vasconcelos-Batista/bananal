@@ -2807,3 +2807,21 @@ Cumpriu-se, mas não é bem um regresso, porque os grandes não chegaram a desap
 Nos três mundos com mais de mil anos, a variedade não desce com a idade. Nos grandes, que são novos, desceu um pouco na Novena e no Pélago, e subiu na Maresia. Uma vida só conta como vista se teve pelo menos doze bichos num recenseamento.
 
 **O que não prova.** Liguei regras novas a estes mundos ao longo do caminho, e algumas estreias podem vir daí. A lista tem 36 lugares escolhidos por mim: não vê o que caiba dentro do mesmo lugar, como um parasita ou uma toca, e quando estiver cheia não pode haver mais estreias.
+
+## Há grupos que ficam juntos?
+
+**Não vi nenhum.** Guardei quatro instantes seguidos de cada um dos três mundos grandes, a 31 de dezembro. Para cada dois bichos a menos de 90 passos um do outro, vi se continuavam assim mais tarde. Para saber o que daria o acaso, troquei o caminho do vizinho pelo de outro bicho da mesma espécie que andava por perto. Só contam os que se mexeram mais de 90 passos.
+
+| Mundo | Tempo | Mesma espécie, sem parentesco próximo | Se cada um andasse por si | Outra espécie | Se cada um andasse por si |
+|---|---|---|---|---|---|
+| Novena | 0,6 dias | 26% | 12% | 13% | 11% |
+| Novena | os 0,6 dias seguintes | 14% | 10% | 14% | 10% |
+| Novena | 2 dias | 12% | 5% | 4% | 4% |
+| Pélago | 1,5 dias | 2% | 3% | 4% | 2% |
+| Maresia | 0,7 dias | 14% | 10% | 15% | 10% |
+
+Ao fim de dois dias, quase nove em cada dez vizinhos da Novena já se tinham separado. Os que ficam são mais do que o acaso daria, mas no Pélago e na Maresia isso acontece tanto ou mais entre espécies diferentes. Parece mais gente à volta da mesma comida do que companhia.
+
+A primeira medida, sozinha, dizia que na Novena os da mesma espécie se juntavam o dobro. A seguinte já quase não o dizia.
+
+**O que não mostra.** São poucos dias de cada mundo. Entre mães e crias, e entre irmãos, os pares são poucos e os números saltam de uma medida para a outra. E um grupo que se separa de dia e volta à noite ao mesmo sítio não se via assim.
