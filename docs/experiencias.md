@@ -3022,4 +3022,16 @@ Zero em quase três mil e quinhentos anos não é azar. Sair também não chega:
 
 **Uma ideia, e não uma resposta.** O corpo talvez só mude em quem já mora em terra, e não em quem lá vai comer e volta. Na Semana, na Novena e na Maresia há quem saia da água, mas não há uma única espécie que more fora dela. É um instante só, e a causa podia correr ao contrário: na Alvorada e no Lume mora-se em terra por já se ter corpo para isso. A Génesis é que diz mais, porque lá os moradores ainda são quase todos peixes.
 
+**Mais instantes.** Um só podia ser azar. Fiz a mesma conta em cópias antigas (`onde-estao-copia.mjs`), todas as que experimentei:
+
+| Mundo e ano | Bichos em terra seca | Espécies com a maioria em terra |
+|---|---|---|
+| Semana 503 | 6% | 0 |
+| Novena 116, 216, 380 e 415 | 3%, 8%, 6% e 14% | 0, 0, 0 e 0 |
+| Pélago 72, 175, 300 e 365 | 3%, 8%, 10% e 4% | 0, 0, 0 e 1 (10 bichos) |
+| Maresia 28 e 225 | 4% e 7% | 0 e 0 |
+| Génesis 1617 | 41% | 14 (372 bichos) |
+
+Bate certo com a ideia, e a Génesis conta mais do que as outras: em 1617 os moradores tinham o gene da água em 0,95, tão peixes como os do mar. Lá mora-se em terra antes de se ter corpo para isso. Falta saber porque é que nos outros ninguém se instala.
+
 **Previsão, escrita no ano 388 do Pélago.** É o único dos quatro que já tem espécies a morar em terra, desde que a terra dele voltou a crescer. Se a ideia estiver certa, a primeira saída dos quatro mundos será lá. Dou uma hipótese em três de que aconteça até sábado, por volta do ano 520. Se acontecer primeiro na Novena, na Semana ou na Maresia sem lá haver moradores, a ideia está errada.
