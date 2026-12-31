@@ -2670,7 +2670,8 @@ Ligou-se à Novena no ano 329, ao Pélago no 301, quando o mar chegou ao alto, e
 | Guariptera oculatus | 15 | 2 | 22 |
 | Musalopus carnifex | 25 | 16 | 52 |
 
-Com o mapa antigo, só chegariam de uma ponta à outra atravessando tudo. Agora são vizinhas. Continua a ser um mundo só, contado duas vezes, e o número de espécies em cada extremo muda de ano para ano. Falta ver o Pélago por volta do ano 350 e a Maresia por volta do 254.
+Com o mapa antigo, só chegariam de uma ponta à outra atravessando tudo. Agora são vizinhas. Continua a ser um mundo só, contado duas vezes, e o número de espécies em cada extremo muda de ano para ano. 
+**E no Pélago, 49 anos depois.** No ano 350 são 21 de 40 espécies nos dois extremos, mais de metade. Antes de ligar eram 5 de 37. Misturou-se muito mais do que a Novena, e é o que se espera: no Pélago quase tudo é mar, e quem nada não tem ilhas pelo caminho. Falta a Maresia, por volta do ano 254.
 
 ## Cada ofício tem a sua origem?
 
