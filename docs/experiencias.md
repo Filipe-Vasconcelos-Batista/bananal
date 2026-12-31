@@ -2964,3 +2964,7 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 31 de dezembro, só a ler os registos (`emterra.mjs`). No ano 2138 a Génesis tem outra vez uma família com corpo de terra. São os *Guariptera*, 80 bichos minúsculos que comem um pouco de tudo, no meio de quase 800 que nadam. A mudança foi depressa: os *Pluripes natans*, do ano 2103, tinham o gene da água em 0,83. Vinte e oito anos e dez espécies depois, os *Guariptera nanus* tinham-no a zero.
 
 **Previsão, escrita no ano 2138.** A família de terra que lá durou mais tempo durou 28 anos, e acabou em 1941. Na Alvorada, só uma de sessenta ficou. Espero que esta também acabe antes do ano 2190. Conto como fim um censo sem nenhum bicho com o gene da água abaixo de 0,5. Se passar daí, é a primeira a ficar.
+
+**Acabou no ano 2156.** Durou 41 anos com corpo de terra, mais do que os 28 da anterior, e a previsão cumpriu-se. Foram 52 espécies, todas vindas de uma só passagem (*Plurinax oculatus*, ano 2115, gene da água em 0,37, mãe com 0,61), e nenhuma voltou a ser peixe. No censo de 2152 eram 182, no de 2156 eram 77, e no seguinte nenhum. O fim apanhou uma primavera de seca, logo a seguir ao inverno, mas não chega para dizer que foi a seca: tinham aguentado dez, três delas no ano 2120.
+
+A história `pele` fala de um buraco a meio, onde já se nada mal e ainda não se anda bem. Esta família atravessou-o em nove anos, de 0,73 para 0,37. Na Génesis a pele de peixe não seca em terra, e talvez por isso se possa lá andar enquanto se muda. Continua a ser uma ideia por provar.

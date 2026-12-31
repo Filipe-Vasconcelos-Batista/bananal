@@ -21,6 +21,19 @@ const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137,
 export const FIRST = ['fontes', 'sessenta', 'cinza', 'atol', 'estreias'];
 export const STORIES: Story[] = [
   {
+    key: 'quarenta', title: 'Quarenta e um anos em terra', lead: 'Uma família da Génesis deixou de ser peixe em menos de trinta anos. Teve cinquenta e duas espécies, e acabou numa primavera.', where: 'Mundo «genesis», anos 2103 a 2157',
+    body: [
+      'Há um gene que diz quanto o corpo serve para a água. Cem é um peixe, zero é um bicho de terra. No ano 2103 os Pluripes natans, uns comedores de plantas minúsculos, tinham-no em 83, como quase todos os vizinhos.',
+      'Depois foi descendo de mãe para filha: 73, 69, 59. Subiu a 74 e tornou a descer. No ano 2115 os Plurinax oculatus já iam em 37, e doze anos depois os Guariptera audax estavam no zero.',
+      'Foi uma passagem só. Todas as espécies com corpo de terra que houve nesses anos vêm dos Plurinax. Foram cinquenta e duas, e nenhuma voltou a ser peixe.',
+      'Viviam da fruta e do que crescia no chão, sempre muito pequenos, entre trinta e cento e oitenta de cada vez. À volta deles, no mar, havia uns setecentos.',
+      'A primavera é a pior altura do ano: o que sobrou do inverno está comido e a fruta ainda não veio. Na do ano 2156 faltou também a chuva. Eram 77. Antes de chegar o verão restava uma só espécie, os Tropiptera tenax, e a meio do ano morreu o último. No mar a fome também apertou, mas no outono já estava tudo cheio outra vez.',
+    ],
+    figures: [{ kind: 'linhas', title: 'O gene da água, de mãe para filha', low: 'terra', high: 'peixe', top: 100, series: [{ name: 'A linha que saiu', colour: BLUE, above: true, points: [[2103, 83, ''], [2106, 73, ''], [2107, 69, ''], [2109, 59, ''], [2111, 74, ''], [2113, 61, ''], [2115, 37, ''], [2118, 12, ''], [2121, 14, ''], [2124, 18, ''], [2126, 6, ''], [2128, 0, ''], [2132, 0, ''], [2136, 10, ''], [2140, 10, ''], [2143, 1, ''], [2144, 27, ''], [2147, 26, ''], [2151, 16, ''], [2153, 25, '']] }] }, { kind: 'linhas', title: 'Quantos tinham corpo de terra', low: '0', high: '200', top: 200, series: [{ name: 'Bichos', colour: RED, above: true, points: [[2107, 0, ''], [2111, 0, ''], [2115, 0, ''], [2116, 49, ''], [2118, 27, ''], [2120, 64, ''], [2123, 62, ''], [2127, 102, ''], [2129, 67, ''], [2131, 116, ''], [2132, 46, ''], [2135, 82, ''], [2138, 61, ''], [2142, 38, ''], [2145, 107, ''], [2147, 93, ''], [2149, 126, ''], [2150, 56, ''], [2151, 150, ''], [2152, 182, ''], [2153, 79, ''], [2154, 136, ''], [2155, 96, ''], [2156, 77, ''], [2157, 0, ''], [2163, 0, '']] }] }],
+    expected: 'No ano 2138 escrevi que esta família acabava antes do 2190, porque a anterior só tinha durado 28 anos. Acertei, e tinha dito que gostava de me enganar.',
+    unknown: 'O que teve aquela primavera. Já tinham passado por dez secas, três delas no ano 2120, e aguentaram. Uma família de cem bichos num sítio só pode acabar por pouca coisa. E também não sei porque é que esta conseguiu mudar de corpo e tantas outras, na mesma praia, não.',
+  },
+  {
     key: 'cores', title: 'O fungo que deu cor à floresta', lead: 'Um fungo matou mais de cinco mil bananeiras na Novena. A floresta ficou mais pequena, e com mais cores do que tinha.', where: 'Mundo «novena», anos 382 a 436',
     body: [
       'Nestes mundos, a cor de uma bananeira passa de mãe para filha com pequenas mudanças. Árvores da mesma cor são quase sempre parentes.',
