@@ -21,6 +21,20 @@ const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137,
 export const FIRST = ['fontes', 'sessenta', 'cinza', 'atol', 'estreias'];
 export const STORIES: Story[] = [
   {
+    key: 'cores', title: 'O fungo que deu cor à floresta', lead: 'Um fungo matou mais de cinco mil bananeiras na Novena. A floresta ficou mais pequena, e com mais cores do que tinha.', where: 'Mundo «novena», anos 382 a 432',
+    body: [
+      'Nestes mundos, a cor de uma bananeira passa de mãe para filha com pequenas mudanças. Árvores da mesma cor são quase sempre parentes.',
+      'Antes, uma praga levava quase metade das árvores à sorte. Isso muda o tamanho da floresta, mas não a mistura: numa dessas, a Novena perdeu mil árvores e ficou com as mesmas cores. Então fiz um fungo que passa de uma árvore para as vizinhas e pega melhor às que têm a cor da que adoeceu.',
+      'O primeiro que se espalhou não fez o que eu esperava. Durou quatro anos e apanhou duas famílias das mais raras, que por acaso cresciam juntas. A floresta ficou mais igual.',
+      'O seguinte começou no ano 414, numa árvore só, em Tâmara. Desta vez calhou-lhe a cor das famílias maiores. Andou por lá mais de dezassete anos. As três maiores famílias encolheram para metade ou menos, e no espaço vazio cresceram outras que quase não se viam.',
+      'De 3861 bananeiras ficaram 2138. Mas se antes a floresta tinha tantas cores como se fossem oito em partes iguais, no fim eram quase dez.',
+      'E os bichos? Com quase metade das árvores a menos, havia menos um quarto de comida. No pior ano faltava um bicho em cada oito. Esperava muito pior, e não sei porque não foi.',
+    ],
+    figures: [{ kind: 'linhas', title: 'As bananeiras da Novena', low: '0', high: '4000', top: 4000, series: [{ name: 'Bananeiras', colour: RED, above: true, points: [[405, 3569, ''], [407, 3771, ''], [409, 3770, ''], [411, 3691, ''], [413, 3807, ''], [414, 3861, 'chega o fungo'], [416, 3262, ''], [418, 3331, ''], [420, 3020, ''], [422, 2943, ''], [424, 2834, ''], [426, 2376, ''], [428, 2229, ''], [430, 2138, ''], [431, 2234, '']] }, { name: 'Bichos', colour: BLUE, above: true, points: [[405, 1040, ''], [408, 979, ''], [411, 1009, ''], [414, 1044, ''], [417, 1015, ''], [420, 1029, ''], [423, 1035, ''], [426, 882, ''], [429, 888, ''], [431, 958, '']] }] }, { kind: 'linhas', title: 'Quantas cores, se fossem todas do mesmo tamanho', low: '0', high: '12', top: 12, series: [{ name: 'Cores', colour: BLUE, above: true, points: [[415, 7.8, ''], [418, 8.25, ''], [419, 8.2, ''], [421, 8.4, ''], [422, 8.6, ''], [424, 8.8, ''], [425, 8.9, ''], [426, 9.2, ''], [428, 9.8, ''], [430, 9.9, ''], [431, 9.7, '']] }] }],
+    expected: 'A meio deste fungo, no ano 416, escrevi que a floresta ia acabar mais variada do que os 7,8 que tinha. Acertei. Mas do anterior também esperava isso, e aconteceu o contrário.',
+    unknown: 'Se dura. As famílias que cresceram agora podem ser as grandes de amanhã, e outro fungo pode acertar-lhes, ou acabar com uma das pequenas. São dois surtos grandes e um mundo só, e a cor também muda ao acaso.',
+  },
+  {
     key: 'nomes', title: 'Cento e catorze mil nomes', lead: 'O cronista dá nome a cada espécie que aparece. Fui contar quantas ainda cá estão, e o que ficou das outras.', where: 'Sete mundos, até 31 de dezembro',
     body: [
       'Até à manhã de 31 de dezembro, o cronista tinha dado nome a 114 346 espécies em sete mundos. Estavam vivas 289. Por cada uma que se vê nadar, houve quase quatrocentas que acabaram.',
