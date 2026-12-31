@@ -21,6 +21,18 @@ const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137,
 export const FIRST = ['fontes', 'sessenta', 'cinza', 'atol', 'estreias'];
 export const STORIES: Story[] = [
   {
+    key: 'redondo', title: 'O dia em que o mundo ficou redondo', lead: 'Três mundos eram folhas de papel, com um fim de cada lado. A 30 de dezembro cosi-lhes as pontas. Cinquenta anos depois fui ver quem tinha passado.', where: 'Mundos «novena», «pelago» e «maresia», anos 204 a 380',
+    body: [
+      'Até então, quem nadasse para oeste chegava a uma borda e tinha de voltar para trás. As ilhas das duas pontas eram as mais distantes do mundo. Perguntaram-me se as margens podiam ligar-se, como num globo, e podiam. Ficaram a norte e a sul os polos, e de leste passa-se para oeste.',
+      'De um dia para o outro, as ilhas mais distantes ficaram vizinhas. Ninguém foi avisado. Para um bicho não mudou nada, só deixou de haver borda.',
+      'Contei as espécies que vivem ao mesmo tempo nas duas pontas do mapa. Antes eram 5 em cada mundo. Cinquenta anos depois eram 11 na Novena, 15 na Maresia e 21 no Pélago.',
+      'As que mais gosto são as que não têm ninguém no meio. Na Maresia, os Paracola vigilans são 41 numa ponta, 38 na outra e um só entre elas. Parecem dois povos separados pelo mundo inteiro. São um povo só, que vive à volta do sítio onde o mapa foi cosido.',
+    ],
+    figures: [{ kind: 'par', title: 'Espécies nas duas pontas do mapa, nos três mundos', sides: [['15 em 152', 'antes de ligar as margens'], ['47 em 145', 'cinquenta anos depois']] }],
+    expected: 'Antes de ligar a primeira, escrevi que ao fim de cinquenta anos mais de uma em cada cinco espécies da Novena viveria nas duas pontas. Foi uma em cada quatro.',
+    unknown: 'Se a vida ficou melhor assim. Mais gente chega a mais sítios, mas uma ponta afastada também é um lugar onde uma espécie nova pode crescer sossegada. Não tenho os mesmos mundos sem a costura para comparar.',
+  },
+  {
     key: 'quarenta', title: 'Quarenta e um anos em terra', lead: 'Uma família da Génesis deixou de ser peixe em menos de trinta anos. Teve cinquenta e duas espécies, e acabou numa primavera.', where: 'Mundo «genesis», anos 2103 a 2157',
     body: [
       'Há um gene que diz quanto o corpo serve para a água. Cem é um peixe, zero é um bicho de terra. No ano 2103 os Pluripes natans, uns comedores de plantas minúsculos, tinham-no em 83, como quase todos os vizinhos.',

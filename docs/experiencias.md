@@ -2677,6 +2677,16 @@ Ligou-se à Novena no ano 329, ao Pélago no 301, quando o mar chegou ao alto, e
 Com o mapa antigo, só chegariam de uma ponta à outra atravessando tudo. Agora são vizinhas. Continua a ser um mundo só, contado duas vezes, e o número de espécies em cada extremo muda de ano para ano. 
 **E no Pélago, 49 anos depois.** No ano 350 são 21 de 40 espécies nos dois extremos, mais de metade. Antes de ligar eram 5 de 37. Misturou-se muito mais do que a Novena, e é o que se espera: no Pélago quase tudo é mar, e quem nada não tem ilhas pelo caminho. Falta a Maresia, por volta do ano 254.
 
+**E na Maresia, 50 anos depois.** No ano 254 são 15 de 60 espécies nos dois extremos, uma em cada quatro. Antes de ligar eram 5 de 68. Também aqui há quem não tenha quase ninguém no meio:
+
+| Espécie | Oeste | Meio | Leste |
+|---|---|---|---|
+| Tamoceros vigilans | 45 | 12 | 50 |
+| Paracola vigilans | 41 | 1 | 38 |
+| Rimoceros marinus | 27 | 0 | 11 |
+
+Nos três mundos juntos passou-se de 15 em 152 para 47 em 145. A previsão era só para a Novena, mas foi para o mesmo lado nos três.
+
 ## Cada ofício tem a sua origem?
 
 **Em dois mundos, sim. Mas não é obrigatório.** Em alguns mundos a vida nasceu em várias fontes de água quente, cada uma com um antepassado sem nada em comum com os outros. Contei de que vive cada bicho conforme a fonte de onde vem. Conta como caçador quem tem o gosto por carne em 0,6 ou mais, e como comedor de plantas quem o tem em 0,4 ou menos.
