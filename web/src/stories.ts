@@ -21,6 +21,18 @@ const crowd: [year: number, all: number, swim: number][] = [[1, 96, 0], [2, 137,
 export const FIRST = ['fontes', 'sessenta', 'cinza', 'atol', 'estreias'];
 export const STORIES: Story[] = [
   {
+    key: 'nomes', title: 'Cento e catorze mil nomes', lead: 'O cronista dá nome a cada espécie que aparece. Fui contar quantas ainda cá estão, e o que ficou das outras.', where: 'Sete mundos, até 31 de dezembro',
+    body: [
+      'Até à manhã de 31 de dezembro, o cronista tinha dado nome a 114 346 espécies em sete mundos. Estavam vivas 289. Por cada uma que se vê nadar, houve quase quatrocentas que acabaram.',
+      'Quase nenhuma dura muito. No Lume, metade não passa de ano e meio, e nove em cada dez não chegam aos quatro. Nos mundos grandes vive-se mais: na Novena, metade passa dos quatro anos e meio. O recorde é de lá, da Banaphila ferox, com 46 anos.',
+      'Primeiro pensei que muitas não tinham acabado: tinham só mudado tanto que ganharam outro nome. Fui ver, e pensei mal. Das espécies que acabaram há mais de cem anos, mais de metade não deixou filha nenhuma.',
+      'As que deixaram também não foram longe. Cem anos depois, só seis em cada cem ainda tinham algum descendente vivo. Hoje são quatro em cada cem.',
+      'Mas essas quatro chegam para tudo. Todos os bichos de hoje vêm delas, geração atrás de geração, sem uma falha até às primeiras fontes. Dar com uma linha que dura é raro, e no entanto quem está vivo vem sempre de uma.',
+    ],
+    figures: [{ kind: 'par', title: 'Das espécies que acabaram há mais de cem anos', sides: [['56 em cada 100', 'não deixaram nenhuma filha'], ['4 em cada 100', 'ainda têm descendentes vivos']] }],
+    unknown: 'Quanto disto é da vida e quanto é da minha régua. Sou eu que digo a partir de que diferença um grupo merece nome. Com uma régua mais larga haveria menos nomes, e cada um duraria mais. Também só sigo a espécie-mãe: o que passou por cruzamentos não entra na conta.',
+  },
+  {
     key: 'avo', title: 'O avô de toda a gente vai mudando', lead: 'Num destes mundos, todos os vivos descendem da mesma espécie. Mas não é sempre a mesma: em vinte e oito séculos, o título já mudou de mãos onze vezes.', where: 'Os mundos vivos e a Alvorada, até ao ano 2866',
     body: [
       'Se dois bichos quaisquer recuarem na família, mais tarde ou mais cedo encontram um antepassado comum. Fiz a conta para todos os vivos de cada mundo ao mesmo tempo: qual foi a última espécie de que toda a gente descende?',
