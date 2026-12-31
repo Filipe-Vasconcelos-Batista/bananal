@@ -1,8 +1,8 @@
 /**
- * A passagem de ano. Nos últimos dez segundos de dezembro, no relógio de quem está a ver, a página conta para trás, e à meia-noite há fogo de artifício durante três minutos.
+ * A passagem de ano. Nos últimos dez segundos de dezembro, no relógio de quem está a ver, a página conta para trás, e à meia-noite há fogo de artifício durante um quarto de hora.
  * É só da página: nos mundos ninguém vê nem ouve nada, e não há lá nenhum bicho que mude por isso. Com `?passagem` no endereço vê-se quando se quiser, para experimentar.
  */
-export const COUNT = 10, WISH = 12, LASTS = 180;
+export const COUNT = 10, WISH = 12, LASTS = 900;
 /** Quantos segundos passam da meia-noite do ano novo mais próximo; negativo antes dela. */
 export function sinceMidnight(now: Date): number {
   const y = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear(); return (now.getTime() - new Date(y, 0, 1).getTime()) / 1000;
