@@ -2965,6 +2965,10 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 
 **Agora a Génesis, e a previsão, escrita no ano 2190.** No último censo não havia lá um só caçador. Há 205 pequenos que comem de tudo, como havia no Lume antes de os caçadores voltarem pequenos. Espero que voltem até ao ano 2230, doze ou mais, e com tamanho abaixo de 30.
 
+**Voltaram no ano 2192**, dois anos depois de o escrever: 23 caçadores com tamanho 3. Quatro anos mais tarde eram 24, com tamanho 2, e os pequenos que comem de tudo tinham descido de 210 para 53. Parte deles virou-se para a carne.
+
+São três previsões seguidas certas, em dois mundos: pequenos no Lume quando havia pequenos que comiam de tudo, grandes no Lume quando só havia grandes, e pequenos na Génesis. O que as três dizem é mais simples do que "um caçador começa pequeno": **o caçador sai de quem já come de tudo, com o tamanho que esse tiver.** O Pélago mostra que isso não chega para durar.
+
 ## Desta vez ficam em terra?
 
 31 de dezembro, só a ler os registos (`emterra.mjs`). No ano 2138 a Génesis tem outra vez uma família com corpo de terra. São os *Guariptera*, 80 bichos minúsculos que comem um pouco de tudo, no meio de quase 800 que nadam. A mudança foi depressa: os *Pluripes natans*, do ano 2103, tinham o gene da água em 0,83. Vinte e oito anos e dez espécies depois, os *Guariptera nanus* tinham-no a zero.
