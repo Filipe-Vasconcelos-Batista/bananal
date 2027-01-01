@@ -2802,7 +2802,9 @@ Com todas as voltas sobrepostas, a Semana e a Novena fazem quase a mesma curva. 
 
 É a regra de Bergmann, que já tinha aparecido no espaço, na primeira ilha com clima, e agora aparece no tempo. Há um caso parecido na natureza: os ratos *Neotoma*, medidos pelas fezes fósseis, encolheram nos períodos quentes dos últimos 25 mil anos ([resumo com a referência de 1995](https://paleo.ltrr.arizona.edu/slidesets/packrat/packrat23.txt), [USGS](https://pubs.usgs.gov/publication/70003890)).
 
-**O que não prova.** O preço do tamanho no frio fui eu que o escrevi, e as árvores também seguem o clima: pode ser a comida. **Previsão, escrita no ano 490 da Novena:** os que não caçam tinham 49 de tamanho no pico do frio (460 a 470), e entre os anos 498 e 505 terão em média menos de 47.
+**Frio ou comida?** Parece o frio (`fases.mjs`). Na Novena o tamanho tem o máximo no ano 53 da volta, nas duas metades da história dela, e a comida e as árvores não têm volta certa. Na Semana há mais comida e mais árvores por volta do ano 20, e é aí que os bichos são mais pequenos. Se a comida os fizesse crescer, era ao contrário.
+
+**O que não prova.** O preço do tamanho no frio fui eu que o escrevi. Com mais comida também há mais gente, e a concorrência pode pesar. **Previsão, escrita no ano 490 da Novena:** os que não caçam tinham 49 de tamanho no pico do frio (460 a 470), e entre os anos 498 e 505 terão em média menos de 47.
 
 ## Que corpo tem o primeiro caçador?
 
@@ -3106,6 +3108,23 @@ Na Maresia tinha sido igual, com a *Lumiptera litoralis* do ano 146. São dois m
 Dar e escolher os seus são positivos nos três mundos. Os que nenhum mundo quis são negativos nos três. Mas sozinho nenhum mundo chega para o provar, e juntos ficam à justa. Experimentei nove genes, e com nove é fácil que um ou dois calhem bem. Fica assim: parece que dar ajuda um pouco uma espécie a deixar descendentes, sobretudo a quem escolhe os seus, e não está provado.
 
 **Previsão, escrita no ano 410.** Se dar ajuda mesmo, a próxima família a ficar com o Pélago também há de dar: acima de 0,4. Se vier uma das que não dão, a ideia perde força.
+
+**Cumpriu-se, e vale pouco (ano 421).** A família seguinte é a dos *Guariptera cursor*, nascida no ano 410. Dá 0,86, e hoje a família tem 0,88 contra 0,53 dos outros. Mas a aposta era fácil: nessa altura a média de todos já era 0,55.
+
+**A conta que faltava.** O cronista avisa sempre que uma família fica com metade do mundo. Para cada uma, vi em que lugar estava a fundadora, ao nascer, entre todos os bichos vivos (`vencedoras.mjs`). O acaso dá 50.
+
+| Mundo | Famílias | Dar | Escolher os seus | Comer carne | Tamanho |
+|---|---|---|---|---|---|
+| Pélago | 9 | 51 ± 19 | 52 ± 19 | 34 ± 19 | 48 ± 19 |
+| Maresia | 4 | 65 ± 29 | 63 ± 29 | 29 ± 29 | 48 ± 29 |
+| Novena | 5 | 34 ± 26 | 30 ± 26 | 27 ± 26 | 39 ± 26 |
+| Semana | 23 | não há | não há | 47 ± 12 | 51 ± 12 |
+| Génesis | 37 | não há | não há | 45 ± 10 | 36 ± 10 |
+| Lume | 110 | não há | não há | 47 ± 6 | 37 ± 6 |
+
+- **Dar não decide quem ganha.** Nos três mundos juntos a média das vencedoras é 49. Eu tinha olhado para as duas famílias que davam e esquecido as que ganharam sem dar nada, como a *Paradon vigilans* ou a *Oroceros obscurus*. Pode continuar a ajudar um pouco (a conta de cima), mas não é por isso que uma família fica com o mundo.
+- **Um palpite que caiu.** Nos três mundos grandes, as vencedoras eram quase sempre das que menos carne comiam. Como só dei por isso depois de ver os números, fui experimentar nos outros três, com 170 famílias. Não se repetiu.
+- **O que ficou.** No Lume e na Génesis, quem fica com o mundo começa por ser dos pequenos. Na Semana não. Também não o procurava, mas são 147 famílias em dois mundos, e a distância ao acaso é de quatro e de quase três erros-padrão. Não sei a razão. Pode ser por um corpo pequeno ter crias mais depressa.
 
 ## O que nenhum mundo quis
 
