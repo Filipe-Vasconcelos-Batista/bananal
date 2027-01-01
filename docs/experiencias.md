@@ -2746,7 +2746,7 @@ A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mi
 
 **O sexto, ao contrário.** Andou do ano 483 ao 495 e levou 1221 árvores. A variedade era 10,4 antes dele. No ano 514 é 9,1, com 3611 árvores. Não medi no dia em que acabou, e nos dezanove anos seguintes as cores também mudaram sozinhas, mas o que vejo é uma descida. São agora três fungos em cinco que deixaram mais cores. Já não chega para dizer que é isso que eles fazem.
 
-**O sétimo, e a previsão (ano 514).** Começou no ano 513 numa das cores mais raras: 146 árvores em 3611. Se a ideia serve para alguma coisa, um fungo que ataca uma cor rara não dá variedade. Espero que mate menos de 300 árvores e que, quando acabar, a variedade não esteja acima de 9,1.
+**O sétimo, e a previsão (ano 514).** Começou no ano 513 numa das cores mais raras: 146 árvores em 3611. Se a ideia serve para alguma coisa, um fungo que ataca uma cor rara não dá variedade. Espero que mate menos de 300 árvores e que, quando acabar, a variedade não esteja acima de 9,1. **Acertei nas duas.** Acabou no fim do ano 519. Levou 212 árvores, e sete meses depois a variedade era 9,0. Mas a segunda parte era fácil: um fungo tão pequeno quase não mexe na mistura, e por isso não conta a favor nem contra a ideia.
 
 ## Alguém vai viver debaixo do chão?
 
