@@ -2844,6 +2844,8 @@ Cumpriu-se, mas não é bem um regresso, porque os grandes não chegaram a desap
 
 Nos três mundos com mais de mil anos, a variedade não desce com a idade. Nos grandes, que são novos, desceu um pouco na Novena e no Pélago, e subiu na Maresia. Uma vida só conta como vista se teve pelo menos doze bichos num recenseamento.
 
+**Seis séculos depois (1 de janeiro).** No Lume, os seis séculos completos desde o 2800 deram 4,7, 4,5, 4,4, 5,5, 4,5 e 5,0. Não desceu, e não estreou nada desde 2156. Das 36 vidas faltam-lhe quatro: as três dos bichos grandes no ar e a dos caçadores pequenos no ar. A Génesis estreou caçadores pequenos de terra no ano 2292. A Semana estreou pequenos voadores que comem plantas, no 2224, e bichos médios do fundo que comem de tudo, no 2554. Estas três só passaram a dúzia num recenseamento, portanto são visitas e não ofícios. Um aviso: os recenseamentos antigos vão sendo desbastados, e quem correr hoje `novidade.mjs` vê datas de estreia mais tardias do que as da tabela. Valem as da tabela.
+
 **O que não prova.** Liguei regras novas a estes mundos ao longo do caminho, e algumas estreias podem vir daí. A lista tem 36 lugares escolhidos por mim: não vê o que caiba dentro do mesmo lugar, como um parasita ou uma toca, e quando estiver cheia não pode haver mais estreias.
 
 ## Há grupos que ficam juntos?
