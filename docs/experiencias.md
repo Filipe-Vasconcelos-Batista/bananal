@@ -2748,6 +2748,8 @@ A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mi
 
 **O sétimo, e a previsão (ano 514).** Começou no ano 513 numa das cores mais raras: 146 árvores em 3611. Se a ideia serve para alguma coisa, um fungo que ataca uma cor rara não dá variedade. Espero que mate menos de 300 árvores e que, quando acabar, a variedade não esteja acima de 9,1. **Acertei nas duas.** Acabou no fim do ano 519. Levou 212 árvores, e sete meses depois a variedade era 9,0. Mas a segunda parte era fácil: um fungo tão pequeno quase não mexe na mistura, e por isso não conta a favor nem contra a ideia.
 
+**O oitavo, e a previsão que conta (ano 532).** Começou no ano 531 nas duas cores mais comuns, que juntas são 1134 das 3152 árvores. Medi aos 1,4 anos de surto: 210 mortas, variedade 9,8. É o caso em que a ideia devia funcionar. Espero mais de 800 mortas e, quando acabar, variedade acima de 9,8. Se ficar abaixo, são três em sete a favor, e largo a ideia.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
