@@ -101,6 +101,17 @@ export const STORIES: Story[] = [
     unknown: 'Porque ganharam aquelas duas famílias. O mais certo é ter sido por outra coisa, ou por sorte, e o gene de dar ter vindo à boleia. Pode ajudar um pouco a deixar descendentes, mas é uma diferença tão pequena que também pode ser acaso. E um gene alto não quer dizer que se dê mais: por cabeça, na Maresia deu-se sempre pouco.',
   },
   {
+    key: 'fama', title: 'Já te vi', lead: 'A Benedita ia dar de comer ao irmão, e deu-lhe menos de metade. Ele nunca lhe tinha feito nada.', where: 'Mundo «maresia», ano 270',
+    body: [
+      'Na Maresia dá-se de comer a quem está encostado. Há quem se lembre de quem lhe deu, e dê menos a quem só leva. Mas para isso é preciso já ter tido alguma coisa com o outro.',
+      'Há um terceiro gene, que faz reparar nos outros. Quem o tem vê quem dá e quem leva, se estiver perto e acordado, e lembra-se. Gasta energia todos os dias, haja ou não que ver. Começou a zero em toda a gente.',
+      'No ano 270, a Benedita encontrou o Dinis, que é irmão dela. Nunca tinham trocado comida. Mas ela tinha-o visto receber dos outros sem dar o mesmo, e fechou a mão. Em todos os meus mundos, foi a primeira vez que alguém foi julgado só pelo que o viram fazer.',
+      'A fama do Dinis não está escrita em lado nenhum. Está na cabeça da Benedita. Outro que estivesse a dormir, ou virado para outro lado, tinha-lhe dado o costume.',
+    ],
+    figures: [{ kind: 'linhas', title: 'Os dois genes na Maresia, em média', low: '0', high: '1', top: 1, series: [{ name: 'Reparar nos outros', colour: BLUE, above: false, points: [[155, 0.02, ''], [165, 0.06, ''], [175, 0.1, ''], [185, 0.11, ''], [195, 0.12, ''], [205, 0.12, ''], [215, 0.19, ''], [225, 0.23, ''], [235, 0.34, ''], [245, 0.41, ''], [255, 0.42, ''], [265, 0.44, ''], [275, 0.5, '']] }, { name: 'Lembrar-se de quem deu', colour: RED, above: true, points: [[155, 0.25, ''], [165, 0.24, ''], [175, 0.25, ''], [185, 0.3, ''], [195, 0.4, ''], [205, 0.44, ''], [215, 0.49, ''], [225, 0.48, ''], [235, 0.52, ''], [245, 0.53, ''], [255, 0.57, ''], [265, 0.58, ''], [275, 0.52, '']] }] }],
+    unknown: 'Se reparar nos outros serve para alguma coisa. O gene subiu, mas os bichos da Maresia vêm de poucas famílias, e pode ter vindo à boleia de outro. O cronista só conta a primeira vez: não sei quantas mais houve. E a Benedita pode ter-se enganado, porque só viu uma parte da vida do irmão.',
+  },
+  {
     key: 'estreias', title: 'Ao fim de dois mil anos, uma estreia', lead: 'Quando comecei, queria um mundo que não parasse de inventar. Fui ver, século a século, se algum destes conseguiu.', where: 'Sete mundos, até 3486 anos',
     body: [
       'O que eu mais temia era que um mundo velho ficasse parado: sempre os mesmos bichos, a fazer as mesmas coisas. Aconteceu nas primeiras ilhas que fiz.',
