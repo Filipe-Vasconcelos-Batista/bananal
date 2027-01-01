@@ -3169,6 +3169,8 @@ Comparei a casa da lagoa em três cópias do mundo (`lagoa.mjs`, `baia.mjs JANEL
 
 **O que não mostra.** Não é o atol clássico, com o recife só à volta. Os bichos cobriram a ilha quase toda enquanto ela descia, e a lagoa é um buraco que ficou por tapar. É uma só, num mundo só.
 
+**Ano 273: taparam-na.** A lagoa de seis quadrados já não existe. Ficou uma poça de um quadrado, com recife e terra de bichos à volta (`lagoas-pequenas.mjs`). O recife perto da tona passou de 1298 para 1627 casas, e a terra feita por bichos de 255 para 314. Numa regra onde a pedra cresce onde quer que haja quem se agarre, uma lagoa pequena enche-se. Não vi se alguma coisa a podia manter aberta.
+
 ## O parasita da Maresia, outra vez (ano 266)
 
 No ano 201 apostei que o parasita com duas casas se acabava antes de dia 2 de janeiro. Contei-o em sete cópias antigas (`hospedes.mjs`, `hospedes-genes.mjs`). O gene é quanto a larva amolece quem a leva, de 0 a 1.
