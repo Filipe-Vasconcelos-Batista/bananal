@@ -3124,7 +3124,7 @@ Dar e escolher os seus são positivos nos três mundos. Os que nenhum mundo quis
 
 - **Dar não decide quem ganha.** Nos três mundos juntos a média das vencedoras é 49. Eu tinha olhado para as duas famílias que davam e esquecido as que ganharam sem dar nada, como a *Paradon vigilans* ou a *Oroceros obscurus*. Pode continuar a ajudar um pouco (a conta de cima), mas não é por isso que uma família fica com o mundo.
 - **Um palpite que caiu.** Nos três mundos grandes, as vencedoras eram quase sempre das que menos carne comiam. Como só dei por isso depois de ver os números, fui experimentar nos outros três, com 170 famílias. Não se repetiu.
-- **O que ficou.** No Lume e na Génesis, quem fica com o mundo começa por ser dos pequenos. Na Semana não. Também não o procurava, mas são 147 famílias em dois mundos, e a distância ao acaso é de quatro e de quase três erros-padrão. Não sei a razão. Pode ser por um corpo pequeno ter crias mais depressa.
+- **O que ficou.** No Lume e na Génesis, quem fica com o mundo começa mais vezes por ser dos pequenos do que o acaso daria. Não é sempre: no Lume, 32 das 110 eram maiores do que metade dos outros. Na Semana não se vê. Também não o procurava, mas são 147 famílias em dois mundos, e a distância ao acaso é de quatro e de quase três erros-padrão. Não sei a razão. Pode ser por um corpo pequeno ter crias mais depressa.
 
 ## O que nenhum mundo quis
 
