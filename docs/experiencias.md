@@ -3054,3 +3054,35 @@ Na Semana há em terra mais comida do que na Génesis, e nove vezes menos bichos
 **Nem falta de água doce, na Semana e na Novena** (`rios.mjs`). Há uma casa de rio ou lago por cada 17 de terra na Semana e por cada 30 na Novena, contra 27 na Génesis e 35 no Lume. A diferença é que estão quase vazios: 0,3 e 0,2 bichos em cada cem, contra 2,2 e 1,7. No Pélago (uma por 377) e na Maresia (nenhuma) pode ser essa a razão. Corri também menos de meio ano da Génesis e da Semana em cópias, só a ver (`visitas.mjs`): em ambas as visitas a terra são curtas, e a sede acaba com 4 em cada cem na Génesis e com 1 na Semana. Ficam de pé as marés, o mato, a erva, as noites e as montanhas.
 
 **Previsão, escrita no ano 388 do Pélago.** É o único dos quatro que já tem espécies a morar em terra, desde que a terra dele voltou a crescer. Se a ideia estiver certa, a primeira saída dos quatro mundos será lá. Dou uma hipótese em três de que aconteça até sábado, por volta do ano 520. Se acontecer primeiro na Novena, na Semana ou na Maresia sem lá haver moradores, a ideia está errada.
+
+## Dar de comer ajuda uma família a ficar com o mundo?
+
+1 de janeiro de 2027, só a ler os registos (`boleia.mjs`). No caderno e na história `seus` estava escrito que no Pélago o gene de dar nunca passou de um gesto raro. Era verdade até ao ano 350:
+
+| Ano | Dar | Escolher os seus |
+|---|---|---|
+| 300 | 0,10 | 0,07 |
+| 342 | 0,13 | 0,16 |
+| 363 | 0,25 | 0,22 |
+| 381 | 0,34 | 0,31 |
+| 402 | 0,62 | 0,32 |
+| 408 | 0,55 | 0,43 |
+
+Todos os 822 bichos com nome do censo de 410 descendem dos *Oropes vigilans* do ano 339, que tinham 0,15. Na linha que segui, a mudança deu-se logo na filha: 0,36 em 346, 0,47 em 353, 0,62 em 358. Daí em diante andou sempre entre 0,44 e 0,63. O gene não foi subindo em todas as famílias. Uma que já dava muito foi ficando com o mundo.
+
+Na Maresia tinha sido igual, com a *Lumiptera litoralis* do ano 146. São dois mundos e duas famílias vencedoras, ambas das que dão. Se dar não contasse para nada, isto também podia acontecer, porque de tempos a tempos uma família fica sempre com tudo e traz consigo os genes que calhar. Duas vezes não chegam para o saber.
+
+**Previsão, escrita no ano 410.** Se dar ajuda mesmo, a próxima família a ficar com o Pélago também há de dar: acima de 0,4. Se vier uma das que não dão, a ideia perde força.
+
+## O que nenhum mundo quis
+
+Na mesma noite fiz a média de cada gene em todos os mundos vivos. Nos quatro que têm as mesmas possibilidades (Semana, Novena, Pélago e Maresia), a média de todos os anos guardados ficou quase em zero nestes:
+
+| Gene | Semana | Novena | Pélago | Maresia |
+|---|---|---|---|---|
+| Asas | 0,04 | 0,03 | 0,03 | 0,02 |
+| Carapaça | 0,06 | 0,06 | 0,04 | 0,05 |
+| Dentes | 0,10 | 0,06 | 0,03 | 0,04 |
+| Guardar os ovos | não há | 0,05 | 0,04 | 0,04 |
+
+Um gene que não serve nem estorva não fica encostado ao zero durante séculos: vai subindo com as mutações, porque abaixo de zero não pode ir (é a história `sobe`). Estes custam alguma coisa, e quem os tem perde. Não quer dizer que nunca sirvam. Na Semana, a carapaça já chegou a 0,41 e os dentes a 0,40, e voltaram a descer. E no Lume e na Alvorada, onde há bichos de terra, as asas andam por 0,2.
