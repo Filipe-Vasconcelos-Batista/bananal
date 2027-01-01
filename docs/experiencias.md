@@ -2808,6 +2808,8 @@ Com todas as voltas sobrepostas, a Semana e a Novena fazem quase a mesma curva. 
 
 **E outra, para a Semana.** Escrevi-a quando o mundo já ia no ano 2747, mas só tinha visto os números até ao 2739: a média entre 2740 e 2750 há de ficar acima da média dos dois picos de calor vizinhos, 2710 a 2720 (foi 45,0) e 2770 a 2780. Pelas voltas passadas, deve acertar em três de cada quatro vezes.
 
+**A da Semana acertou, por pouco (ano 2780).** No frio tinham 38,7. Nos dois picos de calor tiveram 44,4 (com mais censos do que os 45,0 de cima) e 31,5, o que dá 38,0 de média. Mas a linha desceu o tempo todo, do primeiro calor ao segundo. Acerta na conta, e quem olhasse só para estes setenta anos não via a regra.
+
 ## Que corpo tem o primeiro caçador?
 
 O Pélago perdeu os caçadores no ano 257 e não voltou a tê-los. Fui aos recenseamentos dos sete mundos ver o tamanho (0 a 100) dos primeiros bichos com dieta de carne (60 ou mais em 100). Não foi feita nenhuma experiência, e a pergunta do tamanho só me surgiu ao olhar para os números.
