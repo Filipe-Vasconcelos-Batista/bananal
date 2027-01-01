@@ -2806,6 +2806,8 @@ Com todas as voltas sobrepostas, a Semana e a Novena fazem quase a mesma curva. 
 
 **O que não prova.** O preço do tamanho no frio fui eu que o escrevi. Com mais comida também há mais gente, e a concorrência pode pesar. **Previsão, escrita no ano 490 da Novena:** os que não caçam tinham 49 de tamanho no pico do frio (460 a 470), e entre os anos 498 e 505 terão em média menos de 47.
 
+**A da Novena acertou.** De 498 a 504 tiveram 46,2, 46,6, 46,6, 45,3, 45,0, 45,3 e 46,4, com média de 45,9. Falta o censo de 505, que já não pode mudar o resultado: só um valor acima de 54 o fazia.
+
 **E outra, para a Semana.** Escrevi-a quando o mundo já ia no ano 2747, mas só tinha visto os números até ao 2739: a média entre 2740 e 2750 há de ficar acima da média dos dois picos de calor vizinhos, 2710 a 2720 (foi 45,0) e 2770 a 2780. Pelas voltas passadas, deve acertar em três de cada quatro vezes.
 
 **A da Semana acertou, por pouco (ano 2780).** No frio tinham 38,7. Nos dois picos de calor tiveram 44,4 (com mais censos do que os 45,0 de cima) e 31,5, o que dá 38,0 de média. Mas a linha desceu o tempo todo, do primeiro calor ao segundo. Acerta na conta, e quem olhasse só para estes setenta anos não via a regra.
