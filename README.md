@@ -25,6 +25,8 @@ Alguns destes mundos já passaram dos dois mil anos. Foi isto que ficou:
 - **Sair da água é raro, e ficar em terra é mais.** Em três mundos houve mais de mil famílias de peixes que ganharam corpo de terra, e metade não durou dois anos. Nos outros quatro, em quase 3500 anos somados, não houve nenhuma. Ainda não se sabe porquê.
 - **O caçador sai de quem já come de tudo.** Quando um mundo perde os caçadores, os que vêm a seguir têm o tamanho de quem lá comia um pouco de cada coisa. Previ-o três vezes, em dois mundos, e acertei.
 - **Os bichos mudam o mundo.** Na Maresia, os que se prendem ao fundo do mar já fizeram mais recife do que lá há terra.
+- **Crescem com o frio.** O clima dá uma volta em sessenta anos, e o tamanho dos que não caçam vai atrás dele: eram maiores no frio em 33 de 45 voltas na Semana e em sete de sete na Novena. O preço do tamanho no frio está escrito, a resposta deles não.
+- **Dar de comer não faz ganhar.** As 18 famílias que já ficaram com um dos mundos grandes não davam mais nem menos do que as outras. No Lume e na Génesis ganham mais vezes os pequenos, porque cabem mais.
 - **Ninguém vive em grupo.** Podem repartir comida, lembrar-se de quem deu e defender os outros, mas os vizinhos separam-se em dois dias.
 - **A resposta mais comum é «não sei».** Em 134 perguntas, foi a de 66.
 
