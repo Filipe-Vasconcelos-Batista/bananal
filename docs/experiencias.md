@@ -2983,7 +2983,7 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 
 Dois anos depois, uma filha delas, a *Rimonella gigas*, tinha 16 bichos com dieta de 62 e tamanho 91. Treze já tinham matado, 40 vezes ao todo. No censo de 389 contaram-se doze, como só tinha acontecido no de 378. Faltam nove seguidos. Desta vez espero pelos dez antes de dizer seja o que for.
 
-**Ano 413: outros, e pelo mesmo caminho.** As *Rimonella gigas* sumiram dos censos no ano 398 sem chegar aos dez seguidos. No 412 apareceram 26 caçadores de duas espécies, *Moranax algivorus* e a filha dela, *Ventoceros carnifex*. No 413 eram 18. A linha das mães dá 30 de dieta no ano 408, 38 no 411, 60 e 61 no 412, sempre com tamanho à volta de 60. É o que a regra diz: o caçador sai de quem já come de tudo, com o tamanho que esse tiver. São da família que hoje enche o Pélago, não da das *Rimonella*. A aposta de que os caçadores não pegam ali continua de pé, com dois censos em dez.
+**Ano 413: outros, e pelo mesmo caminho.** As *Rimonella gigas* sumiram dos censos no ano 398 sem chegar aos dez seguidos. No 412 apareceram 26 caçadores de duas espécies, *Moranax algivorus* e a filha dela, *Ventoceros carnifex*. No 413 eram 18. A linha das mães dá 30 de dieta no ano 408, 38 no 411, 60 e 61 no 412, sempre com tamanho à volta de 60. É o que a regra diz: o caçador sai de quem já come de tudo, com o tamanho que esse tiver. São da família que hoje enche o Pélago, não da das *Rimonella*. Duraram pouco: 12 no ano 414, sete no 415 e nenhum no 416. Já são duas famílias que chegaram à carne no Pélago e não se aguentaram.
 
 **Agora a Génesis, e a previsão, escrita no ano 2190.** No último censo não havia lá um só caçador. Há 205 pequenos que comem de tudo, como havia no Lume antes de os caçadores voltarem pequenos. Espero que voltem até ao ano 2230, doze ou mais, e com tamanho abaixo de 30.
 
@@ -3118,3 +3118,21 @@ Comparei a casa da lagoa em três cópias do mundo (`lagoa.mjs`, `baia.mjs JANEL
 **O que isto mostra.** Uma ilha afundou-se, o recife ficou no lugar dela, e há uma lagoa fechada lá dentro. Fui eu que escrevi que a terra desce e que a concha sobe por baixo de quem lá vive. Ninguém escreveu o anel.
 
 **O que não mostra.** Não é o atol clássico, com o recife só à volta. Os bichos cobriram a ilha quase toda enquanto ela descia, e a lagoa é um buraco que ficou por tapar. É uma só, num mundo só.
+
+## O parasita da Maresia, outra vez (ano 266)
+
+No ano 201 apostei que o parasita com duas casas se acabava antes de dia 2 de janeiro. Contei-o em sete cópias antigas (`hospedes.mjs`, `hospedes-genes.mjs`). O gene é quanto a larva amolece quem a leva, de 0 a 1.
+
+| Ano | Larvas | Gene nas larvas | Adultos | Ovos | Gene nos ovos |
+|---|---|---|---|---|---|
+| 158 | 28 | 0,03 | 13 | 104 | 0,05 |
+| 170 | 0 | | 0 | 0 | |
+| 190 | 1 | 0,00 | 0 | 26 | 0,03 |
+| 225 | 28 | 0,29 | 48 | 356 | 0,27 |
+| 238 | 11 | 0,14 | 13 | 44 | 0,04 |
+| 254 | 117 | 0,17 | 128 | 2797 | 0,16 |
+| 266 | 164 | 0,24 | 248 | 5944 | 0,26 |
+
+Entre 225 e 238 quase de certeza acabou-se e voltou de fora, onde o gene vem sempre a zero. No 225 havia ovos com 0,8. No 238 nenhum passava de 0,3, e 27 dos 44 estavam exatamente em zero. Não há cópia do momento em que se acabou.
+
+Desde então voltou a subir, e há mais parasitas do que em qualquer cópia anterior. Ao mesmo tempo cresceram os bichos que comem de tudo: eram 48 no censo de 263 e 202 no de 265. Como o parasita só se reproduz em quem come carne, pode ser por isso, mas a subida dele é mais antiga e não experimentei.

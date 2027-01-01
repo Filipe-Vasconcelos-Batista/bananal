@@ -179,17 +179,19 @@ export const STORIES: Story[] = [
     unknown: 'Porque ganharam os Paradon. Já eram os mais numerosos, e isso pode ter bastado: quando quase todos morrem, quem tem mais gente tem mais hipóteses de sobrar alguém. Também podem ter tido a sorte de viver longe do sítio onde faltou o ar. Só aconteceu uma vez, e não chega para saber.',
   },
   {
-    key: 'hospede', title: 'O hóspede que aprendeu a empurrar', lead: 'Na Maresia há um parasita que só tem filhos na barriga de quem comer o bicho onde vive. Já se acabou pelo menos duas vezes. Desta vez aprendeu uma coisa.', where: 'Mundo «maresia», anos 152 a 201',
+    key: 'hospede', title: 'O hóspede que aprendeu a empurrar', lead: 'Na Maresia há um parasita que só tem filhos na barriga de quem comer o bicho onde vive. Já se acabou pelo menos duas vezes. Desta vez aprendeu uma coisa.', where: 'Mundo «maresia», anos 152 a 266',
     body: [
       'Começa por ser um ovo no chão. Um bicho engole-o com as algas, e a larva fica lá dentro à espera. Só cresce se esse bicho morrer e outro lhe comer a carne. Se ninguém o comer, acaba ali.',
       'É uma vida difícil num mundo onde nenhuma espécie vive da caça. Em seis das minhas cópias antigas da Maresia contei as larvas todas. No ano 158 eram 28. No 170 não havia nenhuma. Quando se acaba, volta a chegar de fora, mais dia menos dia, e recomeça do princípio.',
       'O parasita tem um gene só: quanto amolece o corpo de quem o leva, para as dentadas entrarem mais fundo. Começa sempre a zero. Amolecer também custa, porque um hospedeiro que passe fome pode morrer onde ninguém o coma.',
       'Em todas as cópias até ao ano 190 esse gene mal saía do zero. No ano 200 o cronista deu a notícia pela primeira vez: num máximo de 100, já ia em 34. Fui contar no ano seguinte. Eram só oito larvas em mais de setecentos bichos, mas os ovos que estavam no chão iam em 40.',
       'Na natureza há casos parecidos. O parasita da toxoplasmose só se reproduz dentro de gatos, e os ratos que o levam perdem parte do medo ao cheiro deles.',
+      'No ano 225 ainda cá estavam, e havia larvas com o gene em 80. No 238 não restava nenhuma acima de 40, e a maior parte dos ovos tinha o gene em 0, como os que chegam de fora. Não vi o fim, mas quase de certeza acabaram-se e recomeçaram.',
+      'E estão a aprender outra vez. No ano 254 a média das larvas era 17, e no 266 já era 24, com algumas acima dos 70. Nunca tinha contado tantos adultos: 248, em 107 bichos.',
     ],
-    figures: [{ kind: 'momentos', title: 'As larvas que contei, ano a ano', list: [[155, 'Uma larva. O gene está em 0.'], [158, '28 larvas. O gene está em 3.'], [162, '15 larvas. O gene está em 6.'], [170, 'Nenhuma.'], [190, 'Uma larva, com o gene outra vez em 0.'], [201, '8 larvas. O gene está em 33.']] }],
-    expected: 'Isto foi escrito no ano 201. São tão poucos que aposto que se acabam outra vez antes de dia 2 de janeiro, e que o que aprenderam se perde com eles.',
-    unknown: 'Se foi por isso que vingou. Numa experiência em ilhas pequenas, este gene subiu até 56 onde amolecer servia para alguma coisa. Mas também subiu até 25 onde não servia para nada, só por acaso. Com oito larvas, 33 pode ser uma coisa ou a outra.',
+    figures: [{ kind: 'momentos', title: 'As larvas que contei, ano a ano', list: [[155, 'Uma larva. O gene está em 0.'], [158, '28 larvas. O gene está em 3.'], [162, '15 larvas. O gene está em 6.'], [170, 'Nenhuma.'], [190, 'Uma larva, com o gene outra vez em 0.'], [201, '8 larvas. O gene está em 33.'], [225, '28 larvas. O gene está em 29.'], [238, '11 larvas. O gene está em 14, e nos ovos em 4.'], [254, '117 larvas. O gene está em 17.'], [266, '164 larvas. O gene está em 24.']] }],
+    expected: 'Isto foi escrito no ano 201. São tão poucos que aposto que se acabam outra vez antes de dia 2 de janeiro, e que o que aprenderam se perde com eles. Nota do ano 266: pelas contas, foi o que aconteceu entre o ano 225 e o 238. O que eu não esperava era que os seguintes o voltassem a aprender tão depressa.',
+    unknown: 'Se foi por isso que vingou. Numa experiência em ilhas pequenas, este gene subiu até 56 onde amolecer servia para alguma coisa. Mas também subiu até 25 onde não servia para nada, só por acaso. Com oito larvas, 33 podia ser uma coisa ou a outra. Duas subidas dizem mais do que uma, mas continuam a ser no mesmo mundo.',
   },
   {
     key: 'sessenta', title: 'Sessenta vezes para fora de água', lead: 'Na Alvorada, os bichos do mar tornaram-se bichos de terra sessenta vezes. Só uma delas durou.', where: 'Mundo «alvorada», anos 75 a 438',
