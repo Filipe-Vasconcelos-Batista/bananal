@@ -3088,6 +3088,20 @@ Na Semana há em terra mais comida do que na Génesis, e nove vezes menos bichos
 
 **Nem falta de água doce, na Semana e na Novena** (`rios.mjs`). Há uma casa de rio ou lago por cada 17 de terra na Semana e por cada 30 na Novena, contra 27 na Génesis e 35 no Lume. A diferença é que estão quase vazios: 0,3 e 0,2 bichos em cada cem, contra 2,2 e 1,7. No Pélago (uma por 377) e na Maresia (nenhuma) pode ser essa a razão. Corri também menos de meio ano da Génesis e da Semana em cópias, só a ver (`visitas.mjs`): em ambas as visitas a terra são curtas, e a sede acaba com 4 em cada cem na Génesis e com 1 na Semana. Ficam de pé as marés, o mato, a erva, as noites e as montanhas.
 
+**1 de janeiro: uma régua melhor, e duas correções.** Até aqui contei instantes soltos. Corri cópias de três mundos durante três a cinco anos, e contei doze vezes por ano quem estava em terra seca (`sem-suspeitos.mjs`). Moradora é uma espécie com oito bichos ou mais e a maioria fora de água.
+
+| Cópia | Anos | Bichos em terra | Espécies moradoras | Bichos dessas espécies | Com corpo de terra |
+|---|---|---|---|---|---|
+| Lume, ano 3525 | 3 | 35% | 4,4 | 117 | 51 |
+| Génesis, ano 2521 | 3 | 26% | 5,4 | 247 | 21 |
+| Semana, ano 2891 | 5 | 13% | 1,4 | 34 | 0 |
+| Semana sem oito regras | 4 | 15% | 1,9 | 42 | 0 |
+
+- **Na Semana há moradores, ao contrário do que escrevi.** São poucos e vão e vêm: na cópia havia 75 num dia, e no mundo vivo, treze anos depois, nenhum. Nos instantes que tinha medido calhou não haver. Para a Novena e a Maresia só tenho instantes, e o zero delas vale o mesmo que valia este.
+- **Oito dos suspeitos saem da lista, pelo menos na Semana.** Tirei-lhe de uma vez as marés, as luas, o sono, as noites, o mato, a sombra, o inverno das árvores e o frio das montanhas. Quase nada mudou. Ao quarto ano a cópia parou, porque sem inverno nem sombra havia mais fruta do que o programa aguenta. É uma cópia só e poucos anos: chega para ver quem se muda para terra, e não para ver corpos a mudar. A erva e o frio do corpo ficaram por experimentar, porque sem eles a cópia morre logo. Fica também de pé o mapa: a Semana é um continente, e os três mundos com corpos de terra são ilhas.
+
+A ideia de que o corpo muda em quem já mora em terra fica assim: onde há corpos de terra há várias vezes mais moradores. Mas em parte é por isso mesmo, porque quem tem corpo de terra mora lá.
+
 **Previsão, escrita no ano 388 do Pélago.** É o único dos quatro que já tem espécies a morar em terra, desde que a terra dele voltou a crescer. Se a ideia estiver certa, a primeira saída dos quatro mundos será lá. Dou uma hipótese em três de que aconteça até sábado, por volta do ano 520. Se acontecer primeiro na Novena, na Semana ou na Maresia sem lá haver moradores, a ideia está errada.
 
 ## Dar de comer ajuda uma família a ficar com o mundo?
