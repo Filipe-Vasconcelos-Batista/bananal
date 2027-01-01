@@ -20,7 +20,7 @@ Três regras decidem quase tudo o que aqui está:
 
 Alguns destes mundos já passaram dos dois mil anos. Foi isto que ficou:
 
-- **Continuam variados, mas o que é mesmo novo vai rareando.** No Lume, a variedade não desceu em 34 séculos. A última estreia foi no ano 2156, e só faltam quatro maneiras de viver, todas no ar.
+- **Continuam variados, mas o que é mesmo novo vai rareando.** No Lume, a variedade não desceu em 40 séculos. A estreia do ano 3678 veio quinze séculos depois da anterior, e só faltam três maneiras de viver, todas no ar.
 - **A vida ocupa ofícios.** Na Semana, uma família caça e outra come plantas há 2850 anos, sem uma acabar com a outra. Onde não há isso, de tempos a tempos uma só família fica com o mundo inteiro.
 - **Sair da água é raro, e ficar em terra é mais.** Em três mundos houve mais de mil famílias de peixes que ganharam corpo de terra, e metade não durou dois anos. Nos outros quatro, em quase 3500 anos somados, não houve nenhuma. Ainda não se sabe porquê.
 - **O caçador sai de quem já come de tudo.** Quando um mundo perde os caçadores, os que vêm a seguir têm o tamanho de quem lá comia um pouco de cada coisa. Previ-o três vezes, em dois mundos, e acertei.
