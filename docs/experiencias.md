@@ -2981,6 +2981,8 @@ Nesta vez, como na anterior, houve antes uma praga que levou umas trezentas bana
 
 Dois anos depois, uma filha delas, a *Rimonella gigas*, tinha 16 bichos com dieta de 62 e tamanho 91. Treze já tinham matado, 40 vezes ao todo. No censo de 389 contaram-se doze, como só tinha acontecido no de 378. Faltam nove seguidos. Desta vez espero pelos dez antes de dizer seja o que for.
 
+**Ano 413: outros, e pelo mesmo caminho.** As *Rimonella gigas* sumiram dos censos no ano 398 sem chegar aos dez seguidos. No 412 apareceram 26 caçadores de duas espécies, *Moranax algivorus* e a filha dela, *Ventoceros carnifex*. No 413 eram 18. A linha das mães dá 30 de dieta no ano 408, 38 no 411, 60 e 61 no 412, sempre com tamanho à volta de 60. É o que a regra diz: o caçador sai de quem já come de tudo, com o tamanho que esse tiver. São da família que hoje enche o Pélago, não da das *Rimonella*. A aposta de que os caçadores não pegam ali continua de pé, com dois censos em dez.
+
 **Agora a Génesis, e a previsão, escrita no ano 2190.** No último censo não havia lá um só caçador. Há 205 pequenos que comem de tudo, como havia no Lume antes de os caçadores voltarem pequenos. Espero que voltem até ao ano 2230, doze ou mais, e com tamanho abaixo de 30.
 
 **Voltaram no ano 2192**, dois anos depois de o escrever: 23 caçadores com tamanho 3. Quatro anos mais tarde eram 24, com tamanho 2, e os pequenos que comem de tudo tinham descido de 210 para 53. Parte deles virou-se para a carne.
