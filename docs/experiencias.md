@@ -3223,6 +3223,14 @@ O gene de reparar na fama começou em 0,03 no ano 158. Foi 0,12 no 196, 0,33 no 
 
 O vulcão Lareira abriu-se no fundo do mar em 254 e só à quinta erupção, no inverno de 282, chegou à tona. Essa erupção tapou o sol no mundo inteiro, a primeira a fazê-lo em 46 anos. Na cópia do ano 285,4 a ilha era um anel fechado, com uma lagoa de 42 quadrados e 0,011 de fundura no centro (`anel.mjs`, `des.mjs`). O abatimento depois de uma grande erupção é regra minha (`craters.ts`, campo `pit`). Na erupção seguinte, em 285,8, a lava encheu a lagoa: na cópia do 286,3 o centro está 0,017 acima da água.
 
-Aposta feita no ano 286, sem árvores na ilha: pelo menos uma antes do ano 300.
+Aposta feita no ano 286, sem árvores na ilha: pelo menos uma antes do ano 300. **Ganha.** Na cópia do 289,7 havia 18 árvores à volta, todas na água. Na do 292,4 há 36 na água e uma em terra, num sítio que no 266 estava 0,105 abaixo do mar.
 
 Que a Sarça se tenha apagado em 283,2, no nordeste, é coincidência. O pico de população mais baixo do ano 282 não se explica pela cinza, que só veio no inverno desse ano.
+
+## Os gigantes que passaram a comer de tudo (Lume, anos 3947 a 3981)
+
+Os caçadores do Lume desceram de 177 no ano 3947 para 2 no 3955. Parecia a quarta queda desde o ano 2996. Não foi: em 3972 eram 120, com tamanho 84, e nunca houve caçadores pequenos pelo meio (`lume-ultimos.mjs`).
+
+Segui a linha de mães (`linha.mjs`). Os gigantes não chegaram a desaparecer, mudaram de comida. Os *Paranella tenax* tinham 97 em 100 de gosto pela carne. Os netos de netos deles, no ano 3957, tinham perto de 50 e continuavam com tamanho 100. Deixaram de contar como caçadores, porque a minha conta começa nos 60. Os descendentes voltaram a 94 por volta de 3980.
+
+Nas três quedas anteriores os gigantes acabaram mesmo, e quem caçou a seguir começou pequeno. Aqui vejo outra saída. É um caso, e não sei o que a tornou possível desta vez.
