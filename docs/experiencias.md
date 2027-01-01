@@ -3102,3 +3102,19 @@ Na mesma noite fiz a média de cada gene em todos os mundos vivos. Nos quatro qu
 | Guardar os ovos | não há | 0,05 | 0,04 | 0,04 |
 
 Um gene que não serve nem estorva não fica encostado ao zero durante séculos: vai subindo com as mutações, porque abaixo de zero não pode ir (é a história `sobe`). Estes custam alguma coisa, e quem os tem perde. Não quer dizer que nunca sirvam. Na Semana, a carapaça já chegou a 0,41 e os dentes a 0,40, e voltaram a descer. E no Lume e na Alvorada, onde há bichos de terra, as asas andam por 0,2.
+
+## Uma lagoa onde havia uma ilha (Maresia, ano 265)
+
+O mundo avisou no ano 265: um anel de recife fechou-se no sudoeste, com seis quadrados de água lá dentro. A regra (`lagoonOf`) pede seis quadrados no mínimo e metade da margem feita por bichos. Aqui é toda. Seis é mesmo o mínimo, portanto é uma lagoa pequena.
+
+Comparei a casa da lagoa em três cópias do mundo (`lagoa.mjs`, `baia.mjs JANELA=0,161`):
+
+| Ano | Altura da casa em relação ao mar | Terra no mundo | Feita por bichos | Casas de pedra de concha |
+|---|---|---|---|---|
+| 158 | +0,095 (meio de uma ilha) | 23 074 | 1 | 1470 |
+| 254 | −0,027 | 3573 | 146 | 13 720 |
+| 266 | −0,014 | 2752 | 255 | 15 190 |
+
+**O que isto mostra.** Uma ilha afundou-se, o recife ficou no lugar dela, e há uma lagoa fechada lá dentro. Fui eu que escrevi que a terra desce e que a concha sobe por baixo de quem lá vive. Ninguém escreveu o anel.
+
+**O que não mostra.** Não é o atol clássico, com o recife só à volta. Os bichos cobriram a ilha quase toda enquanto ela descia, e a lagoa é um buraco que ficou por tapar. É uma só, num mundo só.
