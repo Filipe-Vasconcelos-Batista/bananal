@@ -2750,6 +2750,8 @@ A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mi
 
 **O oitavo, e a previsão que conta (ano 532).** Começou no ano 531 nas duas cores mais comuns, que juntas são 1134 das 3152 árvores. Medi aos 1,4 anos de surto: 210 mortas, variedade 9,8. É o caso em que a ideia devia funcionar. Espero mais de 800 mortas e, quando acabar, variedade acima de 9,8. Se ficar abaixo, são três em sete a favor, e largo a ideia.
 
+**Acertei nas duas.** Acabou no ano 557,4, ao fim de 26,4 anos e 3979 árvores mortas. Ficaram 3235 de pé, com variedade 10,7. No máximo, aos 15 anos de surto, tinha chegado a 11,2. Desceu depois de o fungo passar das cores comuns para outras mais raras. As duas cores por onde começou foram de 1134 árvores para 583. Não há uma Novena igual sem fungo para comparar, e a cor também muda sozinha. O que fica de pé é mais estreito do que a ideia de partida: um fungo que apanha as cores comuns deixa mais variedade, e dois em dois que o fizeram com previsão escrita antes deram certo.
+
 ## Alguém vai viver debaixo do chão?
 
 A regra `tuneis` começa só na Génesis. Escolhi-a porque é lá que mais se escava. Contei nas cópias de 30 de dezembro, antes de a ligar em mundo nenhum.
