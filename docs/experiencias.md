@@ -3174,3 +3174,9 @@ No ano 201 apostei que o parasita com duas casas se acabava antes de dia 2 de ja
 Entre 225 e 238 quase de certeza acabou-se e voltou de fora, onde o gene vem sempre a zero. No 225 havia ovos com 0,8. No 238 nenhum passava de 0,3, e 27 dos 44 estavam exatamente em zero. Não há cópia do momento em que se acabou.
 
 Desde então voltou a subir, e há mais parasitas do que em qualquer cópia anterior. Ao mesmo tempo cresceram os bichos que comem de tudo: eram 48 no censo de 263 e 202 no de 265. Como o parasita só se reproduz em quem come carne, pode ser por isso, mas a subida dele é mais antiga e não experimentei.
+
+## «Já te vi» (Maresia, ano 270)
+
+Há uma regra para reparar em quem dá e em quem só leva, mesmo sem se ter trocado nada com ele. O cronista só dá a notícia da primeira vez que alguém fecha a mão a outro apenas pelo que viu. Aconteceu no ano 270, na Maresia, e nunca tinha acontecido em nenhum dos meus mundos. A Benedita não deu ao Dinis, que era irmão dela, porque o tinha visto receber dos outros sem dar o mesmo.
+
+O gene de reparar na fama começou em 0,03 no ano 158. Foi 0,12 no 196, 0,33 no 233 e 0,50 no 271. O de retribuir passou de 0,25 para 0,53. Subiram os dois, mas todos os bichos da Maresia vêm de poucas famílias, e um gene também sobe à boleia. Foi uma vez só, entre dois irmãos: não é ainda uma sociedade onde a fama pese.
