@@ -3072,6 +3072,18 @@ Todos os 822 bichos com nome do censo de 410 descendem dos *Oropes vigilans* do 
 
 Na Maresia tinha sido igual, com a *Lumiptera litoralis* do ano 146. São dois mundos e duas famílias vencedoras, ambas das que dão. Se dar não contasse para nada, isto também podia acontecer, porque de tempos a tempos uma família fica sempre com tudo e traz consigo os genes que calhar. Duas vezes não chegam para o saber.
 
+**Uma conta mais apertada.** Em vez de olhar só para quem ganhou no fim, comparei as espécies vivas de cinco em cinco anos (`preco.mjs`): as que têm mais do gene deixam mais descendentes cinco anos depois? O número é a vantagem de quem está um desvio-padrão acima da média (0,05 são mais 5% de descendentes). O intervalo são dois erros-padrão.
+
+| Gene | Pélago | Maresia | Novena | Os três juntos |
+|---|---|---|---|---|
+| Dar | 0,04 ± 0,09 | 0,07 ± 0,10 | 0,05 ± 0,08 | 0,05 ± 0,05 |
+| Escolher os seus | 0,09 ± 0,09 | 0,11 ± 0,11 | 0,03 ± 0,05 | 0,06 ± 0,04 |
+| Carapaça | −0,02 ± 0,08 | −0,09 ± 0,11 | −0,01 ± 0,05 | |
+| Dentes | −0,01 ± 0,07 | −0,07 ± 0,13 | −0,01 ± 0,04 | |
+| Guardar os ovos | −0,02 ± 0,09 | −0,10 ± 0,07 | −0,04 ± 0,06 | |
+
+Dar e escolher os seus são positivos nos três mundos. Os que nenhum mundo quis são negativos nos três. Mas sozinho nenhum mundo chega para o provar, e juntos ficam à justa. Experimentei nove genes, e com nove é fácil que um ou dois calhem bem. Fica assim: parece que dar ajuda um pouco uma espécie a deixar descendentes, sobretudo a quem escolhe os seus, e não está provado.
+
 **Previsão, escrita no ano 410.** Se dar ajuda mesmo, a próxima família a ficar com o Pélago também há de dar: acima de 0,4. Se vier uma das que não dão, a ideia perde força.
 
 ## O que nenhum mundo quis
