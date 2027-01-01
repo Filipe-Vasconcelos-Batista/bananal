@@ -3236,3 +3236,10 @@ Os caçadores do Lume desceram de 177 no ano 3947 para 2 no 3955. Parecia a quar
 Segui a linha de mães (`linha.mjs`). Os gigantes não chegaram a desaparecer, mudaram de comida. Os *Paranella tenax* tinham 97 em 100 de gosto pela carne. Os netos de netos deles, no ano 3957, tinham perto de 50 e continuavam com tamanho 100. Deixaram de contar como caçadores, porque a minha conta começa nos 60. Os descendentes voltaram a 94 por volta de 3980.
 
 Nas três quedas anteriores os gigantes acabaram mesmo, e quem caçou a seguir começou pequeno. Aqui vejo outra saída. É um caso, e não sei o que a tornou possível desta vez.
+
+## Duas eras ao contrário (previsão de 1 de janeiro, 21h15)
+
+O Pélago entrou numa era gelada no ano 458,5, e a Novena numa era quente no 548,5. Se a regra dos maiores no frio vale nos dois, os tamanhos vão em sentidos opostos (`tam.mjs`, quem não caça):
+
+- Pélago: 53,1 no ano 458 e já 56,4 no 464. Espero média acima de 56 nos anos 470 a 480.
+- Novena: média de 47,3 nos anos 543 a 547. Espero abaixo de 46 nos anos 556 a 565.
