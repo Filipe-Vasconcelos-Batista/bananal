@@ -3,7 +3,7 @@
  * Tudo é verdade: os nomes, os anos e os números vêm dos mundos, e cada história diz o que eu esperava, se o tinha dito antes de ver, e no fim o que não se sabe. Não se escrevem histórias novas sozinhas.
  */
 export type Point = [year: number, value: number, name: string];
-export interface Lines { kind: 'linhas'; title: string; low: string; high: string; top: number; series: { name: string; colour: string; points: Point[]; /** onde fica o nome em relação ao fim da linha */ above: boolean }[] }
+export interface Lines { kind: 'linhas'; title: string; low: string; high: string; top: number; /** o que se desconta ao ler um valor, quando o meio do desenho é que é o zero */ zero?: number; series: { name: string; colour: string; points: Point[]; /** onde fica o nome em relação ao fim da linha */ above: boolean }[] }
 /** Quantas vezes cada coisa foi inventada, e de quantas ainda há herdeiros. */
 export interface Tries { kind: 'tentativas'; title: string; rows: [what: string, times: number, living: number][] }
 export interface Moments { kind: 'momentos'; title: string; list: [year: number, what: string][] }
@@ -497,6 +497,18 @@ export const STORIES: Story[] = [
     ],
     figures: [{ kind: 'par', title: 'Vivos que descendiam todos da mesma, no dia em que a crónica deu por isso', sides: [['921', 'da Graça, 188 anos depois de ela nascer'], ['1339', 'da Iria, 291 anos depois de ela nascer']] }],
     unknown: 'Se tinham alguma coisa que as outras não tinham. Num mundo com poucos bichos, mais cedo ou mais tarde sobra uma família só, mesmo que sejam todas iguais.',
+  },
+  {
+    key: 'bergmann', title: 'Maiores no frio', lead: 'De sessenta em sessenta anos o clima dá uma volta. Os bichos crescem e encolhem com ela, sempre um pouco atrasados.', where: 'Mundos «semana» e «novena», até aos anos 2717 e 490',
+    body: [
+      'Nestes mundos há trinta anos em que aquece e trinta em que arrefece. O tamanho de cada bicho vem da mãe, com pequenas diferenças. Nenhum cresce por estar frio.',
+      'Fui aos recenseamentos ver o tamanho dos que não caçam. Na Semana o clima já deu 45 voltas, e em 33 delas eram maiores no auge do frio do que no auge do calor, antes e depois. Na Novena foram sete em sete.',
+      'A diferença é pequena, perto de três em cem. Um bicho não a vê, porque nenhum vive o bastante. Mas juntei as voltas todas numa só, e os dois mundos desenharam quase a mesma linha. O ponto mais baixo vem uns sete anos depois do maior calor. É o tempo que uma linhagem leva a perceber.',
+      'Chama-se regra de Bergmann, e em 1847 já estava escrita: entre bichos parecidos, os das terras frias costumam ser maiores. Também acontece no tempo. Nos desertos da América há ratos que guardam lixo em tocas durante milhares de anos. Pelo tamanho das caganitas viu-se que, nos últimos 25 mil anos, encolheram quando aqueceu.',
+    ],
+    figures: [{ kind: 'linhas', title: 'O tamanho dos que não caçam ao longo de uma volta do clima. O maior calor é no ano 15, e o maior frio no 45', low: '3 abaixo da média', high: '3 acima da média', top: 6, zero: 3, series: [{ name: 'Semana', colour: BLUE, above: false, points: [[2.5, 3.3, ''], [7.5, 2.6, ''], [12.5, 2.1, ''], [17.5, 1.0, ''], [22.5, 0.3, ''], [27.5, 2.4, ''], [32.5, 3.5, ''], [37.5, 3.8, ''], [42.5, 4.6, ''], [47.5, 4.4, ''], [52.5, 4.5, ''], [57.5, 3.8, '']] }, { name: 'Novena', colour: RED, above: true, points: [[2.5, 3.9, ''], [7.5, 3.5, ''], [12.5, 2.6, ''], [17.5, 1.5, ''], [22.5, 1.2, ''], [27.5, 1.3, ''], [32.5, 2.3, ''], [37.5, 2.5, ''], [42.5, 4.0, ''], [47.5, 5.3, ''], [52.5, 4.9, ''], [57.5, 4.1, '']] }] }],
+    expected: 'Isto foi escrito no ano 490 da Novena, com uma era quente a começar. No último auge do frio os que não caçam tinham 49 de tamanho. Espero que entre os anos 498 e 505 tenham em média menos de 47.',
+    unknown: 'Se é o frio ou a comida. Fui eu que escrevi que um corpo grande sai mais barato no frio, e isso chega para explicar a linha. Mas quando o clima muda também mudam as árvores. No Pélago e na Maresia ainda houve poucas voltas, e não se vê nada de certo. E a regra não manda em cada volta: na Semana, uma em cada quatro correu ao contrário.',
   },
   {
     key: 'frio', title: 'Atrás do frio', lead: 'Uma espécie dura uma dúzia de anos e o clima muda durante trinta. Ninguém viveu o bastante para fazer a viagem toda.', where: 'Mundo «semana», anos 40 a 242',

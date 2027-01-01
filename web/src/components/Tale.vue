@@ -17,13 +17,14 @@ function near(e: PointerEvent, f: Lines) {
   const b = (e.currentTarget as SVGElement).getBoundingClientRect(), x = (e.clientX - b.left) / b.width * WIDE, y = (e.clientY - b.top) / b.height * HIGH; let best = Infinity;
   f.series.forEach((s, k) => s.points.forEach(([yr, v], i) => { const d = Math.hypot(px(f, yr) - x, (py(f, v) - y) * 0.6); if (d < best) { best = d; at.value = { f, k, i }; } }));
 }
-const told = (f: Lines) => { const a = at.value; if (a?.f !== f) return null; const s = f.series[a.k]!, [y, v, name] = s.points[a.i]!; return { x: px(f, y), y: py(f, v), colour: s.colour, text: f.top === 1 ? `${name}, ano ${Math.floor(y)}: ${v.toFixed(2).replace('.', ',')}` : `${s.name}, ano ${y}: ${v}` }; };
+const told = (f: Lines) => { const a = at.value; if (a?.f !== f) return null; const s = f.series[a.k]!, [y, v, name] = s.points[a.i]!; return { x: px(f, y), y: py(f, v), colour: s.colour, text: f.top === 1 ? `${name}, ano ${Math.floor(y)}: ${v.toFixed(2).replace('.', ',')}` : `${s.name}, ano ${y}: ${read(f, v)}` }; };
 // ---------- os mapas ----------
 /** Cada fila de terra seguida é um retângulo só. */
 const ground = (land: string) => { const on = [...land].flatMap((c) => [8, 4, 2, 1].map((b) => parseInt(c, 16) & b)); let d = ''; for (let i = 0; i < on.length; i++) { if (!on[i]) continue; const x = i % MAP; let n = 1; while (x + n < MAP && on[i + n]) n++; d += `M${x} ${Math.floor(i / MAP)}h${n}v1h${-n}z`; i += n - 1; } return d; };
 // ---------- as formas do corpo ----------
 const body = (genes: readonly number[]) => { const h = outline(genes, 1.12, 0.92), n = h.length / 2, at = (i: number, side: number) => `${h[2 * i]!.toFixed(3)} ${(side * h[2 * i + 1]!).toFixed(3)}`; return `M${Array.from({ length: n }, (_, i) => at(i, 1)).join('L')}L${Array.from({ length: n }, (_, i) => at(n - 1 - i, -1)).join('L')}Z`; };
-const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${s.points[0]![1]} no ano ${Math.floor(s.points[0]![0])} a ${s.points.at(-1)![1]} no ano ${Math.floor(s.points.at(-1)![0])}`).join('. ');
+function read(f: Lines, v: number) { const r = +(v - (f.zero ?? 0)).toFixed(2); return f.zero && r > 0 ? `+${r}` : `${r}`; }
+const said = (f: Lines) => f.series.map((s) => `${s.name}: de ${read(f, s.points[0]![1])} no ano ${Math.floor(s.points[0]![0])} a ${read(f, s.points.at(-1)![1])} no ano ${Math.floor(s.points.at(-1)![0])}`).join('. ');
 </script>
 <template>
   <article>

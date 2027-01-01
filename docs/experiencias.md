@@ -2789,6 +2789,21 @@ As árvores seguem o clima com um atraso de perto de um quarto de volta. O taman
 
 Vi também as patas, o cantil, a velocidade e a cor. A cor deu 10 em 11, sem que eu o esperasse nem saiba porquê. Em sete genes, um pode calhar assim por acaso. E a média da cor não é de fiar: a cor anda em roda, e o vermelho está ao mesmo tempo no 0 e no 100. Não tiro daí conclusão nenhuma.
 
+**Visto outra vez, com mais voltas (1 de janeiro).** A tabela de cima usou a média dos genes, que na Novena só tinha uma volta. Os recenseamentos guardam o tamanho de cada espécie desde o princípio, e dão sete. Para cada volta tirei ao tamanho no pico do frio a média dos dois picos de calor vizinhos (`tamanho-clima.mjs`, `volta-clima.mjs`). Só contam os que não caçam, e o intervalo são dois erros-padrão.
+
+| Mundo | Maiores no frio | Diferença, em 100 |
+|---|---|---|
+| Semana | 33 voltas em 45 | 2,6 ± 1,5 |
+| Novena | 7 em 7 | 3,4 ± 2,4 |
+| Pélago | 4 em 6 | 3,5 ± 6,4 |
+| Maresia | 2 em 4 | 0,1 ± 4,6 |
+
+Com todas as voltas sobrepostas, a Semana e a Novena fazem quase a mesma curva. O mínimo fica uns sete anos depois do pico do calor. Lume, Génesis e Alvorada não têm esta volta do clima.
+
+É a regra de Bergmann, que já tinha aparecido no espaço, na primeira ilha com clima, e agora aparece no tempo. Há um caso parecido na natureza: os ratos *Neotoma*, medidos pelas fezes fósseis, encolheram nos períodos quentes dos últimos 25 mil anos ([resumo com a referência de 1995](https://paleo.ltrr.arizona.edu/slidesets/packrat/packrat23.txt), [USGS](https://pubs.usgs.gov/publication/70003890)).
+
+**O que não prova.** O preço do tamanho no frio fui eu que o escrevi, e as árvores também seguem o clima: pode ser a comida. **Previsão, escrita no ano 490 da Novena:** os que não caçam tinham 49 de tamanho no pico do frio (460 a 470), e entre os anos 498 e 505 terão em média menos de 47.
+
 ## Que corpo tem o primeiro caçador?
 
 O Pélago perdeu os caçadores no ano 257 e não voltou a tê-los. Fui aos recenseamentos dos sete mundos ver o tamanho (0 a 100) dos primeiros bichos com dieta de carne (60 ou mais em 100). Não foi feita nenhuma experiência, e a pergunta do tamanho só me surgiu ao olhar para os números.
