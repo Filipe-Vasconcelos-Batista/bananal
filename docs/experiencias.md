@@ -3216,3 +3216,11 @@ Desde então voltou a subir, e há mais parasitas do que em qualquer cópia ante
 Há uma regra para reparar em quem dá e em quem só leva, mesmo sem se ter trocado nada com ele. O cronista só dá a notícia da primeira vez que alguém fecha a mão a outro apenas pelo que viu. Aconteceu no ano 270, na Maresia, e nunca tinha acontecido em nenhum dos meus mundos. A Benedita deu ao Dinis, que era irmão dela, menos de metade do que daria, porque o tinha visto receber dos outros sem dar o mesmo.
 
 O gene de reparar na fama começou em 0,03 no ano 158. Foi 0,12 no 196, 0,33 no 233 e 0,50 no 271. O de retribuir passou de 0,25 para 0,53. Subiram os dois, mas todos os bichos da Maresia vêm de poucas famílias, e um gene também sobe à boleia. Foi uma vez só, entre dois irmãos: não é ainda uma sociedade onde a fama pese.
+
+## Uma ilha em anel (Maresia, anos 254 a 286)
+
+O vulcão Lareira abriu-se no fundo do mar em 254 e só à quinta erupção, no inverno de 282, chegou à tona. Essa erupção tapou o sol no mundo inteiro, a primeira a fazê-lo em 46 anos. Na cópia do ano 285,4 a ilha era um anel fechado, com uma lagoa de 42 quadrados e 0,011 de fundura no centro (`anel.mjs`, `des.mjs`). O abatimento depois de uma grande erupção é regra minha (`craters.ts`, campo `pit`). Na erupção seguinte, em 285,8, a lava encheu a lagoa: na cópia do 286,3 o centro está 0,017 acima da água.
+
+Aposta feita no ano 286, sem árvores na ilha: pelo menos uma antes do ano 300.
+
+Que a Sarça se tenha apagado em 283,2, no nordeste, é coincidência. O pico de população mais baixo do ano 282 não se explica pela cinza, que só veio no inverno desse ano.
