@@ -3126,7 +3126,17 @@ Dar e escolher os seus são positivos nos três mundos. Os que nenhum mundo quis
 
 - **Dar não decide quem ganha.** Nos três mundos juntos a média das vencedoras é 49. Eu tinha olhado para as duas famílias que davam e esquecido as que ganharam sem dar nada, como a *Paradon vigilans* ou a *Oroceros obscurus*. Pode continuar a ajudar um pouco (a conta de cima), mas não é por isso que uma família fica com o mundo.
 - **Um palpite que caiu.** Nos três mundos grandes, as vencedoras eram quase sempre das que menos carne comiam. Como só dei por isso depois de ver os números, fui experimentar nos outros três, com 170 famílias. Não se repetiu.
-- **O que ficou.** No Lume e na Génesis, quem fica com o mundo começa mais vezes por ser dos pequenos do que o acaso daria. Não é sempre: no Lume, 32 das 110 eram maiores do que metade dos outros. Na Semana não se vê. Também não o procurava, mas são 147 famílias em dois mundos, e a distância ao acaso é de quatro e de quase três erros-padrão. Não sei a razão. Pode ser por um corpo pequeno ter crias mais depressa.
+- **O que ficou.** No Lume e na Génesis, quem fica com o mundo começa mais vezes por ser dos pequenos do que o acaso daria. Não é sempre: no Lume, 32 das 110 eram maiores do que metade dos outros. Na Semana não se vê. Também não o procurava, mas são 147 famílias em dois mundos, e a distância ao acaso é de quatro e de quase três erros-padrão. A razão parece ser simples, e está a seguir.
+
+**Porque ganham mais os pequenos? Porque cabem mais.** Parti cada recenseamento em três, pelo tamanho, e vi o que era de cada espécie dez anos depois (`arrisca.mjs`).
+
+| | Lume, pequenos | Lume, grandes | Génesis, pequenos | Génesis, grandes |
+|---|---|---|---|---|
+| Não deixaram ninguém | 81% | 72% | 75% | 73% |
+| Cresceram cinco vezes ou mais | 6,0% | 6,0% | 6,4% | 6,8% |
+| Ficaram com metade do mundo | 2,8% | 0,3% | 0,9% | 0,1% |
+
+Em média não deixam mais descendentes, e multiplicam-se tantas vezes como os grandes. A diferença está só no fim. Nos anos em que os bichos do Lume são mais pequenos vivem lá 749, e nos anos de maiores 445 (Génesis: 837 e 719). A mesma comida dá para mais bocas pequenas, e o cronista conta cabeças. Na Semana os tamanhos são quase todos parecidos, e não há diferença. Portanto «ficar com o mundo» quer dizer ser mais de metade dos bichos, e não comer mais de metade da comida.
 
 ## O que nenhum mundo quis
 
