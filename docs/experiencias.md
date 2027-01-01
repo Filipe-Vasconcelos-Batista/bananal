@@ -2965,6 +2965,8 @@ No Lume e na Génesis o tamanho dos caçadores anda às voltas: ficam grandes mu
 
 **A primeira queda contada, no ano 3307.** Os gigantes acabaram em 3304, com 138 pequenos que comiam de tudo no mesmo censo. Três anos depois havia doze caçadores com tamanho 10, e em 3310 eram 43, com tamanho 13. No ano seguinte já eram grandes outra vez (74), porque também sobrava uma centena de gigantes que comiam de tudo, e voltaram eles à carne. Os dois viveiros existiam ao mesmo tempo, e cada um deu os seus.
 
+**A segunda, entre 3432 e 3442.** Até 3430 mandavam os gigantes, com tamanhos à volta de 80. Nos anos seguintes o ofício foi passando para bichos de tamanho 20, depois 30, e em 3442 a média já estava nos 15 ou abaixo. No ano 3454 são 217 caçadores. As duas espécies mais numerosas, *Nanidon carnifex* e *Rimogale carnifex*, têm tamanhos de 9 e 8. Descendem ambas de *Oroptera marinus*, que no ano 3433 quase só comia plantas (dieta 7, tamanho 28). Os descendentes primeiro encolheram e começaram a comer de tudo, e só depois passaram à carne: vinte anos ao todo. Desta vez, ao fim de doze anos, ainda não há gigantes de volta. São duas quedas em 459 anos. A previsão é de três a dez até ao ano 4400.
+
 O que não se sabe: porque é que o fazem estes dois mundos e não os outros. São também os que têm mais anos de caçadores grandes, e sem gigantes não há de onde cair.
 
 **A primeira queda, e de quem não é a culpa.** No ano 3009 já não havia caçadores no Lume, e desta vez não acabaram: os gigantes foram baixando a dieta de perto de 90 (ano 3000) para perto de 52 (ano 3009), com o mesmo tamanho. Pela conta de cima ainda não é uma queda, porque para isso têm de voltar pequenos.
