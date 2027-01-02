@@ -3274,3 +3274,5 @@ Nos 23 anos anteriores os caçadores tinham quase sempre tamanho entre 64 e 97. 
 Os três maiores grupos de caçadores de 4123 vêm da mesma linha (`linha.mjs`): *Tamodon pusillus*, de 4082, pequeno e com 27 em 100 de gosto pela carne. Os descendentes passaram a 48 em 4095 e a mais de 90 em 4118, sempre pequenos. É a mesma história dos outros mundos: um caçador novo nasce de um pequeno que já comia de tudo.
 
 Em 3955 os gigantes salvaram-se porque uma parte da família passou a comer de tudo e continuou grande. Desta vez não.
+
+**Ano 4400: a conta fechada.** Foram cinco quedas desde o ano 2996: 3307, 3442, 3567, 4097 e 4142. Esperava entre três e dez, por isso a aposta está ganha, na parte de baixo do intervalo. Os censos antigos vão sendo desbastados, e `ciclos.mjs` já não mostra a de 3307, que foi contada na altura.
