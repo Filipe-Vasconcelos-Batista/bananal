@@ -278,7 +278,7 @@ export const STORIES: Story[] = [
       'No primeiro ano inteiro morreram de sede 273 bichos na Novena. Antes eram uns 44 por ano. A Génesis ficou como estava, para não matar as dez espécies que lá vivem.',
     ],
     figures: [{ kind: 'par', title: 'O gene de nadar, em média, de 0 a 100', sides: [['97', 'na Génesis, onde quase metade dos bichos está em terra'], ['95', 'na Novena, onde estão no mar quase todos']] }],
-    expected: 'Isto foi escrito dois anos depois de a pele começar a secar. Até dia 2 de janeiro passam uns 300 anos em cada mundo. Aposto que na Novena aparece uma família com corpo de terra, e que na Maresia não, porque lá a terra se está a afundar. Também pode acontecer que fiquem todos na praia, com os pés de molho. Nota de 31 de dezembro: ao fim de 121 anos na Novena, ninguém mudou de corpo. Já conto perder.',
+    expected: 'Isto foi escrito dois anos depois de a pele começar a secar. Até dia 2 de janeiro passam uns 300 anos em cada mundo. Aposto que na Novena aparece uma família com corpo de terra, e que na Maresia não, porque lá a terra se está a afundar. Também pode acontecer que fiquem todos na praia, com os pés de molho. Nota de 31 de dezembro: ao fim de 121 anos na Novena, ninguém mudou de corpo. Já conto perder. Nota de 2 de janeiro: a Novena vai no ano 569, e o corpo de terra não apareceu. Perdi. Na Maresia também não, e aí acertei. Ficaram todos na praia, com os pés de molho.',
     unknown: 'Se há caminho. Quem perde metade do jeito de nadar já é mau no mar e ainda não é bom em terra. A evolução não atravessa um buraco desses só porque do outro lado há fruta. E uma coisa que me baralha: no Lume e na Alvorada houve quem o atravessasse sem a pele secar, e não sei porquê.',
   },
   {
