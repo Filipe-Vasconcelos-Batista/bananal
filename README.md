@@ -21,10 +21,10 @@ Três regras decidem quase tudo o que aqui está:
 Alguns destes mundos já passaram dos dois mil anos. Foi isto que ficou:
 
 - **Continuam variados, mas o que é mesmo novo vai rareando.** No Lume, a variedade não desceu em 40 séculos. A estreia do ano 3678 veio quinze séculos depois da anterior, e só faltam três maneiras de viver, todas no ar.
-- **A vida ocupa ofícios.** Na Semana, uma família caça e outra come plantas há 2850 anos, sem uma acabar com a outra. Onde não há isso, de tempos a tempos uma só família fica com o mundo inteiro.
-- **Sair da água é raro, e ficar em terra é mais.** Em três mundos houve mais de mil famílias de peixes que ganharam corpo de terra, e metade não durou dois anos. Nos outros quatro, em quase 3500 anos somados, não houve nenhuma. Ainda não se sabe porquê.
+- **A vida ocupa ofícios.** Na Semana, uma família caça e outra come plantas há mais de 3000 anos, sem uma acabar com a outra. Onde não há isso, de tempos a tempos uma só família fica com o mundo inteiro.
+- **Sair da água é raro, e ficar em terra é mais.** Em três mundos houve mais de mil famílias de peixes que ganharam corpo de terra, e metade não durou dois anos. Nos outros quatro, em mais de 4800 anos somados, não houve nenhuma. Ainda não se sabe porquê.
 - **O caçador sai de quem já come de tudo.** Quando um mundo perde os caçadores, os que vêm a seguir têm o tamanho de quem lá comia um pouco de cada coisa. Previ-o três vezes, em dois mundos, e acertei.
-- **Os bichos mudam o mundo.** Na Maresia, os que se prendem ao fundo do mar já fizeram mais recife do que lá há terra.
+- **Os bichos mudam o mundo.** Na Maresia, os que se prendem ao fundo do mar já fizeram mais recife do que lá há terra, e mais de um quinto da terra que resta. Duas vezes o recife fechou uma lagoa onde tinha havido o meio de uma ilha, como Darwin imaginou.
 - **Crescem com o frio.** O clima dá uma volta em sessenta anos, e o tamanho dos que não caçam vai atrás dele: eram maiores no frio em 33 de 45 voltas na Semana e em sete de sete na Novena. O preço do tamanho no frio está escrito, a resposta deles não.
 - **Dar de comer não faz ganhar.** As 18 famílias que já ficaram com um dos mundos grandes não davam mais nem menos do que as outras. No Lume e na Génesis ganham mais vezes os pequenos, porque cabem mais.
 - **Ninguém vive em grupo.** Podem repartir comida, lembrar-se de quem deu e defender os outros, mas os vizinhos separam-se em dois dias.
@@ -33,6 +33,21 @@ Alguns destes mundos já passaram dos dois mil anos. Foi isto que ficou:
 As contas, com o que cada uma não mostra, estão no [caderno de experiências](docs/experiencias.md). O que falta fazer está nas [ideias](docs/ideias.md). As histórias leem-se na página de entrada do porteiro (ver [Ver de outros aparelhos da casa](#ver-de-outros-aparelhos-da-casa)) e vivem em [web/src/stories.ts](web/src/stories.ts).
 
 **Neste documento:** [Correr](#correr) · [O que se pode fazer](#o-que-se-pode-fazer) · [Isto evolui mesmo?](#isto-evolui-mesmo) · [Como funciona](#como-funciona) · [Porquê estas escolhas](#porquê-estas-escolhas) · [Segurança e recursos](#segurança-e-recursos) · [Desenvolver](#desenvolver)
+
+## Onde ficaram
+
+A experiência correu de 25 de dezembro de 2026 a 2 de janeiro de 2027. Às 13h desse dia os relógios pararam. Nada se apagou: os mundos continuam guardados, as páginas abrem e, se alguém lhes der outra vez velocidade (`VELOCIDADE`, ver [Correr](#correr)), seguem do sítio onde estavam.
+
+| Mundo | Como começou | Ano, às 11h15 | Espécies com nome |
+|---|---|---|---|
+| Lume | ilhas e um vulcão | 4513 | 74 526 |
+| Semana | um continente | 3418 | 23 872 |
+| Génesis | ilhas, vida nascida no mar | 2904 | 46 091 |
+| Natal | a primeira ilha, parada a 26 de dezembro | 1002 | |
+| Novena | ilhas grandes, num globo | 596 | 4 994 |
+| Pélago | só mar, num globo | 501 | 4 553 |
+| Alvorada | vida nascida no mar, parada a 28 de dezembro | 438 | 6 924 |
+| Maresia | só mar, num globo | 312 | 3 584 |
 
 ## Correr
 

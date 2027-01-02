@@ -3278,3 +3278,13 @@ Os três maiores grupos de caçadores de 4123 vêm da mesma linha (`linha.mjs`):
 Em 3955 os gigantes salvaram-se porque uma parte da família passou a comer de tudo e continuou grande. Desta vez não.
 
 **Ano 4400: a conta fechada.** Foram cinco quedas desde o ano 2996: 3307, 3442, 3567, 4097 e 4142. Esperava entre três e dez, por isso a aposta está ganha, na parte de baixo do intervalo. Os censos antigos vão sendo desbastados, e `ciclos.mjs` já não mostra a de 3307, que foi contada na altura.
+
+## Uma segunda lagoa, na última manhã (Maresia, ano 312)
+
+Na cópia do ano 312,7 há uma lagoa fechada de 17 quadrados no norte (casa 59, 24), com a margem toda de recife a rasar a água. Não é terra seca. No ano 158, um quadrado de 11 por 11 casas à volta dela tinha 119 de terra, com 0,134 no ponto mais alto. Foi descendo: 17 no ano 225, 3 no 254, e o recife raso subiu de 0 para 66. Nas cópias de 285 e 300 não havia lagoa nenhuma no mundo, portanto esta tem menos de 13 anos.
+
+Desde que a terra deixou de descer, a que é feita por bichos passou de 411 casas (ano 300) para 615, em 2776 no total: 22 em cada cem.
+
+## O Pélago que voltou a aquecer: até onde deu
+
+Previ menos de 58 de tamanho médio entre os anos 498 e 505. Nos três censos que houve, 498 a 500, foram 55,3, 53,8 e 53,3: média 54,1. Está do lado certo, mas o intervalo ficou por acabar.
