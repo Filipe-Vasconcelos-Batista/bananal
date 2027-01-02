@@ -3199,6 +3199,8 @@ Comparei a casa da lagoa em três cópias do mundo (`lagoa.mjs`, `baia.mjs JANEL
 
 **Ano 273: taparam-na.** A lagoa de seis quadrados já não existe. Ficou uma poça de um quadrado, com recife e terra de bichos à volta (`lagoas-pequenas.mjs`). O recife perto da tona passou de 1298 para 1627 casas, e a terra feita por bichos de 255 para 314. Numa regra onde a pedra cresce onde quer que haja quem se agarre, uma lagoa pequena enche-se. Não vi se alguma coisa a podia manter aberta.
 
+**Ano 300: a aposta fechada.** A terra acabou de descer. Na baía da primeira janela (`baia.mjs JANELA=4,80`) a terra passou de 909 casas no ano 158 para 24, e o recife debaixo de água de 530 para 1434. No mundo há 2945 casas de recife perto da tona (a aposta era mais de cem) e 411 de terra feita por bichos, em 2388 (17 em cada cem). Não há nenhuma lagoa fechada. A aposta era fácil: já estava ganha no ano 170. O que ela não deixava dizer, e agora se vê, é que o recife aguentou a descida inteira.
+
 ## O parasita da Maresia, outra vez (ano 266)
 
 No ano 201 apostei que o parasita com duas casas se acabava antes de dia 2 de janeiro. Contei-o em sete cópias antigas (`hospedes.mjs`, `hospedes-genes.mjs`). O gene é quanto a larva amolece quem a leva, de 0 a 1.
@@ -3227,7 +3229,7 @@ O gene de reparar na fama começou em 0,03 no ano 158. Foi 0,12 no 196, 0,33 no 
 
 O vulcão Lareira abriu-se no fundo do mar em 254 e só à quinta erupção, no inverno de 282, chegou à tona. Essa erupção tapou o sol no mundo inteiro, a primeira a fazê-lo em 46 anos. Na cópia do ano 285,4 a ilha era um anel fechado, com uma lagoa de 42 quadrados e 0,011 de fundura no centro (`anel.mjs`, `des.mjs`). O abatimento depois de uma grande erupção é regra minha (`craters.ts`, campo `pit`). Na erupção seguinte, em 285,8, a lava encheu a lagoa: na cópia do 286,3 o centro está 0,017 acima da água.
 
-Aposta feita no ano 286, sem árvores na ilha: pelo menos uma antes do ano 300. **Ganha.** Na cópia do 289,7 havia 18 árvores à volta, todas na água. Na do 292,4 há 36 na água e uma em terra, num sítio que no 266 estava 0,105 abaixo do mar.
+Aposta feita no ano 286, sem árvores na ilha: pelo menos uma antes do ano 300. **Ganha.** Na cópia do 289,7 havia 18 árvores à volta, todas na água. Na do 292,4 há 36 na água e uma em terra, num sítio que no 266 estava 0,105 abaixo do mar. Na do 300,5 há 39 na água e 15 em terra.
 
 Que a Sarça se tenha apagado em 283,2, no nordeste, é coincidência. O pico de população mais baixo do ano 282 não se explica pela cinza, que só veio no inverno desse ano.
 
