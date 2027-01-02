@@ -2883,6 +2883,8 @@ Nos três mundos com mais de mil anos, a variedade não desce com a idade. Nos g
 
 **Ano 4020 (1 de janeiro, à noite): uma estreia.** Os séculos 34 a 39 deram 5,2, 4,5, 5,3, 4,6, 5,4 e 4,6. E o Lume estreou a 33.ª vida no ano 3678: *Rimotheca celer*, corpo de ar, tamanho 68 a 72, a comer de tudo. Eram 12 em 3678 e 21 em 3680. O limite de «grande» está nos 67, por isso passaram à justa. Ainda assim, a estreia anterior era de 2156. Faltam os grandes do ar que comem plantas, os grandes do ar que caçam e os caçadores pequenos do ar.
 
+**Fim da contagem (2 de janeiro, 11h).** O Lume, no ano 4497, continua nas 33. Na Génesis os *Rimovagus celer* do ano 2809, 49 bichos de corpo de ar, contam como uma vida nova, a 28.ª. Estão mesmo na fronteira (41 de gosto pela carne, com o limite nos 40, e tamanho 34, também no limite) e só aparecem num censo: é uma visita. A Semana ficou nas 11.
+
 **O que não prova.** Liguei regras novas a estes mundos ao longo do caminho, e algumas estreias podem vir daí. A lista tem 36 lugares escolhidos por mim: não vê o que caiba dentro do mesmo lugar, como um parasita ou uma toca, e quando estiver cheia não pode haver mais estreias.
 
 ## Há grupos que ficam juntos?
