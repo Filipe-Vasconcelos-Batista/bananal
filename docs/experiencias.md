@@ -2538,6 +2538,8 @@ Os mais caçados são os maiores. Os médios juntam a fome dos pequenos a serem 
 
 O que isto não mostra: se chega para explicar o buraco. Havia só uns 15 médios vivos de cada vez, foi uma cópia, e não contei quem deixa mais crias.
 
+**Ano 2778 (2 de janeiro): o buraco continua.** Com a mesma régua, século a século (`medios.mjs REGUA=1 PASSO=100`), os médios da Génesis ficaram entre 2 e 14 em cada cem desde o ano 200, e os da Semana entre 43 e 76. Os pequenos foram de 27 a 75 em cada cem e os grandes de 16 a 70. Muda quem ganha, e o meio fica vazio. Nos últimos anos da Génesis, de 2774 a 2778, os médios andam entre 8 e 15, mais do que o costume.
+
 ## Os cimos que sobram servem de refúgio a alguém?
 
 A ideia era que, quando o mar sobe, os cimos guardassem espécies que já não cabem em baixo. A 29 de dezembro, com o Pélago quase todo debaixo de água, contei quem estava em cima de cada ilha, num só instante, em três mundos grandes. Juntei a Génesis para comparar.
