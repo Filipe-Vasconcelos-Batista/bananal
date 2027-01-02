@@ -2752,7 +2752,7 @@ A praga antiga, que mata à sorte, levara mil árvores no ano 339 e deixara a mi
 
 **Acertei nas duas.** Acabou no ano 557,4, ao fim de 26,4 anos e 3979 árvores mortas. Ficaram 3235 de pé, com variedade 10,7. No máximo, aos 15 anos de surto, tinha chegado a 11,2. Desceu depois de o fungo passar das cores comuns para outras mais raras. As duas cores por onde começou foram de 1134 árvores para 583. Não há uma Novena igual sem fungo para comparar, e a cor também muda sozinha. O que fica de pé é mais estreito do que a ideia de partida: um fungo que apanha as cores comuns deixa mais variedade, e dois em dois que o fizeram com previsão escrita antes deram certo.
 
-**O nono (ano 565).** Começou numa cor do meio da tabela, 216 das 3257 árvores. Aos 2,6 anos tinha 40 mortas, e a variedade era 10,5. Pela ideia mais estreita, não é um fungo destes que dá variedade. Espero que não acabe acima de 10,7. Pode não acabar antes de os mundos pararem, no sábado às 13h.
+**O nono (ano 565).** Começou numa cor do meio da tabela, 216 das 3257 árvores. Aos 2,6 anos tinha 40 mortas, e a variedade era 10,5. Pela ideia mais estreita, não é um fungo destes que dá variedade. Espero que não acabe acima de 10,7. Pode não acabar antes de os mundos pararem, no sábado às 13h. **Acabou depressa:** no ano 567,1, com 74 mortas. A variedade ficou em 10,4. A previsão está certa, mas um fungo tão pequeno quase não mexe em nada, e por isso também não conta.
 
 ## Alguém vai viver debaixo do chão?
 
