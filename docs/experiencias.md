@@ -2944,6 +2944,17 @@ Na Semana e na Novena, as duas famílias que restam repartem os ofícios desde m
 
 **Por saber.** A 31 de dezembro liguei a regra `reconhecer` na Maresia e no Pélago. Numa cópia da Maresia, 1104 de 4000 bichos lembravam-se de alguém, e 425 tinham um deles a menos de 240 passos.
 
+**Medido a 2 de janeiro: não se nota.** Previ que não desse nada até sábado. Tirei seis cópias de cada mundo, de quatro em quatro minutos, na Maresia no ano 302 e no Pélago no 483 (`rec.sh`, `juntos2.mjs`). Procurei pares em que os dois se lembram um do outro e estavam lado a lado, e vi se continuavam lado a lado na cópia seguinte, um a cinco dias depois.
+
+| | pares | ainda ao lado | por acaso |
+|---|---|---|---|
+| lembram-se os dois | 330 | 3,9% | 5,0% |
+| mãe ou pai e cria | 663 | 6,6% | 4,5% |
+| irmãos | 182 | 10,4% | 5,7% |
+| mesma espécie, sem parentesco | 2540 | 8,3% | 5,6% |
+
+Cada par conta duas vezes, uma por cada lado. A medida marcada era pelo menos cem pares e o dobro do acaso, e não chegou lá. Na primeira comparação, com 53 pares, os do Pélago ficavam juntos dez vezes mais do que por acaso. Com mais pares, desapareceu. Os mundos não caçam em grupo e a regra só tem dois dias de gente a viver com ela (uns 64 anos na Maresia e 118 no Pélago), por isso isto não diz que nunca faria falta.
+
 **O que espero, escrito antes de ver.** Que até sábado, 2 de janeiro, não se note nada. O cérebro nasce sem ligação a estes sentidos, e uma ligação nova tem de aparecer por acaso, servir para alguma coisa e espalhar-se, em cerca de cem anos. Conta como resultado se os pares que se conhecem ficarem juntos pelo menos o dobro das vezes que ficariam ao acaso, em dois instantes diferentes do mesmo mundo.
 
 **O ponto de partida, um quarto de hora depois de ligar.** Na Maresia (ano 239), de 11 pares em que um se lembrava do outro, 3 continuaram juntos ao fim de 0,7 dias; ao acaso seria perto de 1. No Pélago (ano 366), 1 de 10 ao fim de um dia e meio; ao acaso, metade disso. São pares a menos: uma medida destas passa ou falha por um só bicho. Por isso acrescento ao critério que só conto o resultado com cem pares ou mais, somando vários instantes, e que esta medida, feita ainda sem ninguém ter a ligação, serve de comparação.
