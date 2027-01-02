@@ -3250,6 +3250,8 @@ O Pélago entrou numa era gelada no ano 458,5, e a Novena numa era quente no 548
 - Pélago: 53,1 no ano 458 e já 56,4 no 464. Espero média acima de 56 nos anos 470 a 480.
 - Novena: média de 47,3 nos anos 543 a 547. Espero abaixo de 46 nos anos 556 a 565.
 
+**Uma ganha e uma perdida.** No Pélago a média dos anos 470 a 480 foi 62,5, e em 458 eram 53,1. Na Novena a média dos anos 556 a 565 foi 46,1: desceu 1,2, mas não passou o limite que marquei. Os dois foram para o lado esperado, e no Pélago sete vezes mais. No Pélago a população média desceu quase um terço com o frio, e por isso parte da mudança pode ser de quem morreu, e não do preço do corpo.
+
 ## Quarta queda dos gigantes do Lume (anos 4095 a 4097)
 
 Nos 23 anos anteriores os caçadores tinham quase sempre tamanho entre 64 e 97. No censo de 4095 restavam 16, com 96 de tamanho médio. No de 4097 havia 169, com 3. Em 4123 são 423, com 5 (`lume-ultimos.mjs`, `ciclos.mjs`). É a 14.ª desde o princípio do mundo e a quarta desde 2996. A aposta (3 a 10 quedas até 4400) já estava ganha no mínimo.
